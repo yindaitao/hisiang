@@ -29,7 +29,7 @@
       </Field>
 
       <Field Name="CompanyId" Description="公司编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="Yes" IsNoNull="Yes"/>
-      <Field Name="CompanyName" Description="公司名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""　IsLink="Yes" LinkTable="Company" ShowField="CompnayName" LeftField="CompanyId"  RightField="CompanyId"/>
+      <Field Name="CompanyName" Description="公司名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
     </Table>
   </TableStructure>
   <ObjectStructure>

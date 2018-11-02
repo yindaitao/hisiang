@@ -1,0 +1,200 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using MagicBox;
+using MagicBox.Core.BusinessObject.Base;
+using MagicBox.Core.BusinessObject.Mapping;
+
+namespace SmartOffice.Models
+{
+    /// <summary>
+    /// 菜单
+    /// </summary>
+    public class Menu : BusinessObjectBase, IMenu
+    {
+        /// <summary>
+        /// 菜单
+        /// </summary>
+		[Newtonsoft.Json.JsonIgnore]
+		[PropertyMapping(PropertyType = true, TableName = "Menu")]
+        public override string TableName
+        {
+            get { return "Menu"; }
+        }
+        #region properties
+        
+        /// <summary>
+        /// 对象
+        /// </summary>
+        [PropertyMapping(FieldName = "ObjType", DbType = typeof(String))]
+        public System.String ObjectType
+        {
+            get { return this.GetPropertyValue<System.String>("ObjectType"); }
+            set { this.SetPropertyValue<System.String>("ObjectType", value); }
+        }
+        
+        /// <summary>
+        /// 可用
+        /// </summary>
+        [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "Y")]
+        public Enumerator.emYesOrNo Activated
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
+        }
+        
+        /// <summary>
+        /// 创建人
+        /// </summary>
+        [PropertyMapping(FieldName = "Creator", DbType = typeof(Int32))]
+        public System.Int32 Creator
+        {
+            get { return this.GetPropertyValue<System.Int32>("Creator"); }
+            set { this.SetPropertyValue<System.Int32>("Creator", value); }
+        }
+        
+        /// <summary>
+        /// 创建时间
+        /// </summary>
+        [PropertyMapping(FieldName = "CreateDate", DbType = typeof(DateTime))]
+        public System.DateTime CreateDate
+        {
+            get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
+            set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
+        }
+        
+        /// <summary>
+        /// 更新人
+        /// </summary>
+        [PropertyMapping(FieldName = "Updator", DbType = typeof(Int32))]
+        public System.Int32? Updator
+        {
+            get { return this.GetPropertyValue<System.Int32?>("Updator"); }
+            set { this.SetPropertyValue<System.Int32?>("Updator", value); }
+        }
+        
+        /// <summary>
+        /// 更新时间
+        /// </summary>
+        [PropertyMapping(FieldName = "UpdateDate", DbType = typeof(DateTime))]
+        public System.DateTime? UpdateDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
+        }
+        
+        /// <summary>
+        /// 数据版本
+        /// </summary>
+        [PropertyMapping(FieldName = "Version", DbType = typeof(Int32))]
+        public System.Int32 Version
+        {
+            get { return this.GetPropertyValue<System.Int32>("Version"); }
+            set { this.SetPropertyValue<System.Int32>("Version", value); }
+        }
+        
+        /// <summary>
+        /// 备注
+        /// </summary>
+        [PropertyMapping(FieldName = "Remarks", DbType = typeof(String))]
+        public System.String Remarks
+        {
+            get { return this.GetPropertyValue<System.String>("Remarks"); }
+            set { this.SetPropertyValue<System.String>("Remarks", value); }
+        }
+        
+        /// <summary>
+        /// 显示顺序
+        /// </summary>
+        [PropertyMapping(FieldName = "VisOrder", DbType = typeof(Int32))]
+        public System.Int32? VisOrder
+        {
+            get { return this.GetPropertyValue<System.Int32?>("VisOrder"); }
+            set { this.SetPropertyValue<System.Int32?>("VisOrder", value); }
+        }
+        
+        /// <summary>
+        /// 菜单编码
+        /// </summary>
+        [PropertyMapping(FieldName = "Code", DbType = typeof(String), IsPrimary = true)]
+        public System.String Code
+        {
+            get { return this.GetPropertyValue<System.String>("Code"); }
+            set { this.SetPropertyValue<System.String>("Code", value); }
+        }
+        
+        /// <summary>
+        /// 菜单名称
+        /// </summary>
+        [PropertyMapping(FieldName = "Name", DbType = typeof(String))]
+        public System.String Name
+        {
+            get { return this.GetPropertyValue<System.String>("Name"); }
+            set { this.SetPropertyValue<System.String>("Name", value); }
+        }
+        
+        /// <summary>
+        /// 菜单图标
+        /// </summary>
+        [PropertyMapping(FieldName = "Icon", DbType = typeof(String))]
+        public System.String Icon
+        {
+            get { return this.GetPropertyValue<System.String>("Icon"); }
+            set { this.SetPropertyValue<System.String>("Icon", value); }
+        }
+        
+        /// <summary>
+        /// 上级编码
+        /// </summary>
+        [PropertyMapping(FieldName = "Parent", DbType = typeof(String))]
+        public System.String Parent
+        {
+            get { return this.GetPropertyValue<System.String>("Parent"); }
+            set { this.SetPropertyValue<System.String>("Parent", value); }
+        }
+        
+        /// <summary>
+        /// 菜单类型
+        /// </summary>
+        [PropertyMapping(FieldName = "MenuType", DbType = typeof(String), DefaultValue = "U")]
+        public Enumerator.emMenuType MenuType
+        {
+            get { return this.GetPropertyValue<Enumerator.emMenuType>("MenuType"); }
+            set { this.SetPropertyValue<Enumerator.emMenuType>("MenuType", value); }
+        }
+        
+        /// <summary>
+        /// 菜单数据类型
+        /// </summary>
+        [PropertyMapping(FieldName = "MenuDataType", DbType = typeof(String), DefaultValue = "O")]
+        public Enumerator.emMenuDataType MenuDataType
+        {
+            get { return this.GetPropertyValue<Enumerator.emMenuDataType>("MenuDataType"); }
+            set { this.SetPropertyValue<Enumerator.emMenuDataType>("MenuDataType", value); }
+        }
+        
+        /// <summary>
+        /// 菜单数据
+        /// </summary>
+        [PropertyMapping(FieldName = "MenuDataCode", DbType = typeof(String))]
+        public System.String MenuDataCode
+        {
+            get { return this.GetPropertyValue<System.String>("MenuDataCode"); }
+            set { this.SetPropertyValue<System.String>("MenuDataCode", value); }
+        }
+        
+        #endregion
+        #region Collection
+        
+        #endregion
+        /// <summary>
+        /// 菜单构造函数
+        /// </summary>
+        public Menu()
+        {
+            
+            this.ObjectType = "Menu";
+        }
+    }
+}
