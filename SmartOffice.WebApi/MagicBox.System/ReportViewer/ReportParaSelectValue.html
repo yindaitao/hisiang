@@ -1,0 +1,47 @@
+﻿
+<button type="button" class="viewform-header-btn-close" aria-hidden="true" data-bind="click: eventHandle.cancel"><i class="glyphicon glyphicon-remove"></i></button>
+<div class="row">
+    <div class="col-sm-10">
+        <div class="input-group">
+            <div class="input-group-btn">
+                <select class="form-control input-sm" style="width:auto;"
+                        data-bind="options:searchFields,optionsText:'Name',optionsValue:'Code',value:currentSearchFieldName"></select>
+            </div>
+            <!--<input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
+           data-bind="value:currentFieldValue,event:{keypress:eventHandle.enterKey}, valueUpdate: 'afterkeydown'">-->
+            <input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
+                   data-bind="value:currentFieldValue">
+            <span class="input-group-btn">
+                <button type="button" class="btn btn-default  btn-sm" data-bind="click:eventHandle.searchEvent">查找</button>
+            </span>
+        </div>
+    </div>
+</div>
+<hr>
+<div class="row">
+    <div id="HtmlStringTemplate-message-gridview" class="ChooseFormList-gridview">
+        <table>
+            <thead>
+                <tr>
+                    <th width="20"></th>
+                    <!-- ko foreach:fields-->
+                    <th width="80" data-bind="text:Name"></th>
+                    <!-- /ko -->
+
+                </tr>
+            </thead>
+            <tbody data-bind="foreach:results">
+                <tr data-bind="event: {dblclick: $parent.eventHandle.selectedLineEvent.bind($data,$parent) }">
+                    <td data-bind="text:$index()+1"></td>
+                    <!-- ko foreach:$parent.fields-->
+                    <td data-bind="text:$parent[$data.Name]"></td>
+                    <!-- /ko -->
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="viewform-footer">
+    <!--<button type="button" class="btn btn-default" data-bind="click: eventHandle.Selected,text:'已选中(' + selectedCounter() + ')行', enable: selectedCounter() > 0,css:{'btn-success': selectedCounter() > 0}">选择</button>-->
+    <button type="button" class="btn btn-default" data-dismiss="modal" data-bind="click: eventHandle.cancel">Close</button>
+</div>

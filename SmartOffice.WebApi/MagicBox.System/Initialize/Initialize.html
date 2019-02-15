@@ -1,0 +1,87 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">初始化</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="Simple-frame">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <input type="text" class="form-control input-xs" placeholder="图标" />
+                                    <span class="input-group-btn">
+                                        <button type="button" class="btn btn-default btn-glyphicon btn-xs">
+                                            <i class="glyphicon glyphicon-barcode"></i>
+                                        </button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="input-group">
+                                <input type="text" class="form-control input-xs" placeholder="日期类型" />
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default btn-glyphicon btn-xs">
+                                        <i class="glyphicon glyphicon-calendar"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <button type="button" class="btn btn-default btn-glyphicon">
+                                <i class="glyphicon glyphicon-import"></i>
+                            </button>
+                            <my-upload id="HtmlStringTemplate-upload"
+                                       params="element:'HtmlStringTemplate-upload'
+                                                       ,title:'上传'
+                                                       ,autoClosedUploadForm:false
+                                                       ,successCallback:uploadComplated
+                                                       ,allSuccessCallback:allUploadComplated
+                                                       ,buttonClickEvent:uploadButtonClickEvent" style="display:inline-block">上</my-upload>
+                        </div>
+                        <div class="row">
+                            <button type="button" class="btn btn-default btn-glyphicon" data-bind="click:importJHInEvent">
+                                借货库数据入库
+                            </button>
+                            <button type="button" class="btn btn-default btn-glyphicon" data-bind="click:importJHOutEvent">
+                                借货库数据出库
+                            </button>
+                        </div>
+                        <div class="row">
+                            <button type="button" class="btn btn-default btn-glyphicon" data-bind="click:lendOrderEvent">
+                                借货出库（借货给客户（经销商、医院））
+                            </button>
+                        </div>
+                        <div class="row">
+                            <button type="button" class="btn btn-default btn-glyphicon" data-bind="click:deliveryReturnRequestEvent">
+                                还回入库（借货还回）
+                            </button>
+                        </div>
+                        <div class="row">
+                            <button type="button" class="btn btn-default btn-glyphicon" data-bind="click:handleEvent">
+                                经销商上线补单
+                            </button>
+                        </div>
+                        <div class="row">
+                            <button type="button" class="btn btn-default btn-glyphicon" data-bind="click:salesorder">
+                                上线补销售单
+                            </button>
+                        </div>                        
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

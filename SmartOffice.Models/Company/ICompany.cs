@@ -1,9 +1,8 @@
 using System;
 using MagicBox;
-using MagicBox.Core.BusinessObject.Base;
-using MagicBox.Core.BusinessObjectType;
+using MagicBox.Core;
 
-namespace SmartOffice.Models
+namespace MagicBox.Models
 {
     /// <summary>
     /// 公司
@@ -31,7 +30,15 @@ namespace SmartOffice.Models
         /// 公司注册日期
         /// </summary>
         System.String  RegiesterDate { get; set; }
-        
+
+        /// <summary>
+        /// 创建人名称
+        /// </summary>
+        System.String Creator { get; set; }
+        /// <summary>
+        /// 更新人名称
+        /// </summary>
+        System.String Updator { get; set; }
         /// <summary>
         /// 公司法人
         /// </summary>

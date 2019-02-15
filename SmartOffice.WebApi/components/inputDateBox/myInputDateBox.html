@@ -1,0 +1,16 @@
+﻿<div class="input-group date form_date" data-date="" data-date-format="yyyy-mm-dd"
+     data-bind="attr:{id:myElementId()}">
+    <input class="form-control input-xs" type="text"
+           data-bind="value:myBindField,valueUpdate:'afterkeydown',
+           attr:{placeholder:myBindFieldName},
+           event:{focus:myFocus},
+           enable:myEnable"
+           placeholder="选择日期">
+    <span class="input-group-addon" style="padding: 0px 0px;background-color: #FFFFFF">
+        <button type="button" class="btn btn-xs btn-default btn-glyphicon"
+                data-bind="click:datepickerClickEvent,
+                enable:myEnable">
+            <i class="glyphicon glyphicon-calendar" style="color: #555"></i>
+        </button>
+    </span>
+</div>

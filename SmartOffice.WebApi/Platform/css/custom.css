@@ -1,0 +1,122 @@
+﻿/****
+    Boby
+    ****/
+body {
+    /*background-color: snow !important;*/
+}
+
+.page-sidebar.navbar-collapse, .page-sidebar-closed.page-sidebar-fixed .page-sidebar:hover.navbar-collapse {
+    overflow-y: scroll !important;
+}
+
+
+.footer-text {
+    float: left;
+    height: auto;
+    padding: 9px 9px;
+    font-size: 12px;
+    line-height: 12px;
+    color: #ffffff;
+}
+
+.footer {
+    height: 30px;
+    width: 100%;
+    background-color: #3598DC;
+}
+
+    .footer .ver-info {
+        position: absolute;
+        bottom: 0px;
+        left: 0px;
+        padding-left: 20px;
+        height: 100%;
+        width: 16%;
+    }
+
+    .footer .sys-messages {
+        position: absolute;
+        bottom: 0px;
+        left: 16%;
+        height: 100%;
+        width: 84%;
+    }
+
+hr {
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+    border-top: 1px solid #eee;
+}
+
+.panel-tab {
+    padding: 5px;
+    border-bottom: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+}
+
+.row {
+    margin-left: 0px;
+    margin-right: 0px;
+    padding-bottom: 1px;
+}
+
+.col-xs-1, .col-sm-1, .col-md-1, .col-lg-1, .col-xs-2, .col-sm-2, .col-md-2, .col-lg-2, .col-xs-3, .col-sm-3, .col-md-3, .col-lg-3, .col-xs-4, .col-sm-4, .col-md-4, .col-lg-4, .col-xs-5, .col-sm-5, .col-md-5, .col-lg-5, .col-xs-6, .col-sm-6, .col-md-6, .col-lg-6, .col-xs-7, .col-sm-7, .col-md-7, .col-lg-7, .col-xs-8, .col-sm-8, .col-md-8, .col-lg-8, .col-xs-9, .col-sm-9, .col-md-9, .col-lg-9, .col-xs-10, .col-sm-10, .col-md-10, .col-lg-10, .col-xs-11, .col-sm-11, .col-md-11, .col-lg-11, .col-xs-12, .col-sm-12, .col-md-12, .col-lg-12 {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+.nav-tabs, .nav-pills {
+    margin-bottom: 0;
+}
+
+.checkbox {
+    display: inline-block;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 20px;
+}
+
+    .checkbox input[type=checkbox], .checkbox-inline input[type=checkbox], .radio input[type=radio], .radio-inline input[type=radio] {
+        margin-left: -15px;
+    }
+
+.input-xs {
+    height: 21px;
+    padding: 0px 3px;
+    font-size: 12px;
+    line-height: 1.5;
+    border-radius: 3px;
+}
+
+.nav > li > a {
+    padding: 1px 15px;
+}
+
+.badge {
+    right: 10px !important;
+}
+
+.inputselectbox-btn-group {
+    width: 25px !important;
+}
+
+.platform-logo {
+    width: 50px;
+    height: 50px;
+}
+
+div[data-date] > span[class="input-group-addon"] {
+    border: 0px !important;
+}
+
+div[class='page-content'] .panel {
+    margin-bottom: 10px;
+}
+div[class='page-content'] .page-header {
+    margin: 0px 0 10px !important;
+}
+    div[class='page-content'] .page-header > h3 {
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }

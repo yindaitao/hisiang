@@ -1,9 +1,8 @@
 using System;
 using MagicBox;
-using MagicBox.Core.BusinessObject.Base;
-using MagicBox.Core.BusinessObjectType;
+using MagicBox.Core;
 
-namespace SmartOffice.Models
+namespace MagicBox.Models
 {
     /// <summary>
     /// 用户
@@ -36,7 +35,12 @@ namespace SmartOffice.Models
         /// 微信ID
         /// </summary>
         System.String  WechatOpenID { get; set; }
-        
+
+        /// <summary>
+        /// 组织机构
+        /// </summary>
+        System.String Organization { get; set; }
+
         /// <summary>
         /// 超级用户
         /// </summary>

@@ -1,0 +1,42 @@
+﻿<div class="row">
+    <div class="col-sm-5">
+        <div class="btn-group">
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:myNewEvent,visible:isNewButton,text:myBindNewTitle">添加</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:myDeleteEvent,visible:isDeleteButton,text:myBindDeleteTitle">作废</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:mysaveEvent,visible:isSaveButton,enable:myisSave">保存</button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:myPrintEvent,visible:isPrintButton,text:myBindPrintTitle">打印</button>
+            <button type="button" class="btn btn-default  btn-sm"
+                    data-bind="click:myExportEvent,
+                    visible:isExportButton,
+                    text:myBindExportTitle">
+                导出
+            </button>
+            <button type="button" class="btn btn-default  btn-sm" data-bind="click:myImportEvent,visible:isImportButton,text:myBindImportTitle">导入</button>
+        </div>
+    </div>
+    <div class="col-sm-5">
+        <div class="input-group" data-bind="visible:isSearchButton">
+            <div class="input-group-btn">
+                <select class="form-control input-sm" style="width:auto;"
+                        data-bind="options:searchFields,optionsText:'Name',value:currentSearchField"></select>
+            </div>
+            <input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
+                   data-bind="value:currentFieldValue,event:{keypress:enterKey}, valueUpdate: 'afterkeydown'">
+            <span class="input-group-btn">
+                <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySearchEvent,visible:mySearchEvent">查找</button>
+            </span>
+        </div>
+
+    </div>
+    <div class="col-sm-2 text-right">
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-default btn-sm" data-bind="click:myAdvancedSearchEvent,visible:isAdvancedSearchButton">
+                <span class="glyphicon glyphicon-filter" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="btn btn-default btn-sm" data-bind="click:myGridSettingEvent,visible:isGridSettingButton">
+                <span class="glyphicon glyphicon-cog" aria-hidden="true"></span>
+            </button>
+        </div>
+
+    </div>
+</div>

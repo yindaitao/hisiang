@@ -1,0 +1,11 @@
+﻿.ReportManager-frame {
+    height: 350px;
+    width: 500px;
+    border: 1px solid #999;
+    padding: 2px;
+    overflow: auto;
+}
+
+.ReportEditor-QueryString {
+    width: 500px;
+}

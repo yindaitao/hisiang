@@ -1,9 +1,6 @@
-using System;
-using MagicBox;
-using MagicBox.Core.BusinessObject.Base;
-using MagicBox.Core.BusinessObjectType;
+using MagicBox.Core;
 
-namespace SmartOffice.Models
+namespace MagicBox.Models
 {
     /// <summary>
     /// 组织架构

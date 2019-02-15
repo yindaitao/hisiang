@@ -1,0 +1,81 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <button type="button" class="close" aria-hidden="true" data-bind="click: closing">&times;</button>
+                    <h4 class="viewform-title" id="HtmlStringTemplateFormTitle">菜单管理</h4>
+                </div>
+                <div class="viewform-body" style="width:800px;">
+                    <button type="button" class="btn btn-default" data-bind="click:AddNode,enable:isSave()===false">添加</button>
+                    <button type="button" class="btn btn-default" data-bind="click:DeleteNode,enable:isDelete">删除</button>
+                    <button type="button" class="btn btn-default" data-bind="click:SaveNode,enable:isSave">保存</button>
+                    <hr />
+                    <div class="menu-frame">
+                        <div class="row">
+                            <div class="col-sm-5">
+                                <div class="menu-left-frame">
+                                    <input type="text" data-bind="text:dataModel.length"/>
+                                    <div class="tree" id="HtmlStringTemplate-Menutree" data-bind="template: { name: 'ko-template-HtmlStringTemplate', foreach: dataModel }">
+                                    </div>
+                                    <script type="text/template" id="ko-template-HtmlStringTemplate">
+                                        <div class="tree-folder">
+                                            <!-- ko if : $data.children().length > 0 -->
+                                            <div class="tree-item nodeClick">
+                                                <i class="icon-folder-open"></i>
+                                                <span class="tree-folder-name" data-bind="text: Name"></span>
+                                            </div>
+                                            <div class="tree-folder-content" style="display:block" data-bind="template: { name: 'ko-template-HtmlStringTemplate', foreach: children }" />
+                                            <!-- /ko -->
+                                            <!-- ko if : $data.children().length === 0 -->
+                                            <div class="tree-item nodeClick">
+                                                <i class="icon-calendar"></i>
+                                                <span class="tree-folder-name" data-bind="text:Name"></span>
+                                            </div>
+                                            <!-- /ko -->
+                                        </div>
+                                    </script>
+                                </div>
+                            </div>
+                            <div class="col-sm-1">
+                                <div class="row menu-middle-frame">
+                                    <div class="row">
+                                        <button type="button" class="btn" data-bind="visible:nodeLength() > 1 ,click:up">上</button>
+                                    </div>
+                                    <div class="row">
+                                        <button type="button" class="btn" data-bind="visible:nodeLength() > 1 ,click:down">下</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="menu-right-frame">
+                                    <div class="form-group">
+                                        <label for="txtCode">编码</label>
+                                        <input type="text" class="form-control input-sm" placeholder="编码" disabled data-bind="value:editor.Code" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="txtName">名称</label>
+                                        <input type="text" class="form-control input-sm" placeholder="名称" data-bind="value:editor.Name,valueUpdate:'afterkeydown',enable:editor.MenuType()==='User'" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="txtName">上级菜单</label>
+                                        <input type="text" class="form-control input-sm" placeholder="上级菜单" data-bind="value:parentName,valueUpdate:'afterkeydown',enable:editor.MenuType()==='User'" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="txtRemarks">备注</label>
+                                        <textarea class="form-control input-sm" rows="3" data-bind="value:editor.Remarks,valueUpdate:'afterkeydown',enable:editor.MenuType()==='User'" placeholder="备注"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

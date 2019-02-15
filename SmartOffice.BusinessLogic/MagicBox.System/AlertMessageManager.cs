@@ -1,0 +1,219 @@
+﻿using MagicBox.Core;
+using NewMediaOperationalPlatform.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using MagicBox.Models;
+
+namespace MagicBox.BusinessLogic
+{
+    /// <summary>
+    /// 消息管理
+    /// </summary>
+    public static class MessageManager
+    {
+        public static void WebSocketStart()
+        {
+            //启动Web Socket服务
+            MagicBox.WebSocket.WebSocketServer.Start();
+
+            MagicBox.WebSocket.WebSocketServer.Listenning += WebSocketServer_Listenning;
+
+        }
+
+        /// <summary>
+        /// 按指定的警报记录发送信息
+        /// </summary>
+        /// <param name="DocEntry"></param>
+        /// <param name="parser"></param>
+        public static void SendMessage(int DocEntry, BusinessObjectParser parser = null)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = DocEntry;
+            if (parser == null) parser = new BusinessObjectParser();
+            var result = parser.Search<IAlertMessage>(cri);
+            foreach (var am in result.BusinessObjects)
+            {
+                var ws = MagicBox.WebSocket.WebSocketServer.workWebSockets.Where(key => key.UserId == am.To).FirstOrDefault();
+                if (ws != null)
+                {
+                    ws.Send(am.Content);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 获取在线人员
+        /// </summary>
+        /// <returns></returns>
+        public static object GetOnlineUser(int currentUserId)
+        {
+            var OnlineUserList = new List<Object>();
+            var websockets = MagicBox.WebSocket.WebSocketServer.workWebSockets.Where(key => key.UserId != currentUserId);
+            foreach (var websocket in websockets)
+            {
+                var OnlineUser = new
+                {
+                    UserId = websocket.UserId,
+                    UserName = websocket.UserName
+                };
+                if (OnlineUserList.Contains(OnlineUser) == false) OnlineUserList.Add(OnlineUser);
+            }
+            return OnlineUserList;
+        }
+
+        /// <summary>
+        /// 获取WebSocket地址
+        /// </summary>
+        /// <returns></returns>
+        public static object GetWebSocketUrl()
+        {
+            var wsUrl = MagicBox.WebSocket.WebSocketServer.WebSocketURL;
+            if (wsUrl == null) return "";
+            if (wsUrl.Split(':')[0] == "0.0.0.0")
+            {
+                wsUrl = "localhost:" + wsUrl.Split(':')[1];
+            }
+            return new
+            {
+                address = wsUrl.Split(':')[0],
+                port = wsUrl.Split(':')[1]
+            };
+        }
+
+        /// <summary>
+        /// 获取未读信息的条数
+        /// </summary>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public static int GetUnreadMessageCounter(int currentUserId)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "MessageType";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "S";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "isRead";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "N";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "To";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = currentUserId;
+            var parser = new BusinessObjectParser();
+            return parser.SearchCounter<IAlertMessage>(cri);
+        }
+
+
+        private static void WebSocketServer_Listenning(WebSocket.workSocketHandler socket, string message)
+        {
+            Console.Write(message);
+        }
+    }
+
+    public class AlertMessageManager
+    {
+        /// <summary>
+        /// 发送审批记录
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="OriginatorId"></param>
+        /// <param name="TargetEntry"></param>
+        /// <param name="ToUser"></param>
+        /// <param name="ObjectType"></param>
+        public static void SendApproveMessage(BusinessObjectParser parser, int OriginatorId, int TargetEntry, int ToUser, string ObjectType)
+        {
+            var Subject = "审批";
+            string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
+            string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
+            string approveContent = "【" + Originator
+                + "】新建一条【"
+                + BusinessObject + "】；单据编码：<a class=\"businessObjectEvent\" data-bo=\""
+                + "ApprovalNote:DocEntry:"
+                + TargetEntry.ToString() + "\" href=\"#\">"
+                + TargetEntry.ToString() + "</a>";
+            string message = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
+                + approveContent + "</h5>";
+
+            SendMessage(parser, TargetEntry, null, ToUser, Subject, message);
+        }
+
+        /// <summary>
+        /// 发送消息记录
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="TargetEntry"></param>
+        /// <param name="FromUser"></param>
+        /// <param name="ToUser"></param>
+        /// <param name="Subject"></param>
+        /// <param name="message"></param>
+        public static void SendMessage(BusinessObjectParser parser, int? TargetEntry, int? FromUser, int ToUser, string Subject, string message)
+        {
+            #region write alert message quanue
+            var am = new AlertMessage();
+            am.TargetEntry = TargetEntry;
+            am.From = FromUser;
+            am.To = ToUser;
+            am.Subject = Subject;
+            am.Content = message;
+            am.isRead = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+            am.MessageType = MagicBox.MagicBoxEnumerator.emMessageType.System;
+            am.MessageDate = DateTime.Now;
+            am.CreatorId = -1;
+            am.CreateDate = DateTime.Now;
+            var amSaveResult = parser.Save<IAlertMessage>(am);
+            if (amSaveResult.ResultFlag == false) throw new Exception(amSaveResult.ResultMessage);
+            #endregion
+
+            //推送弹出消息
+            MessageManager.SendMessage(am.DocEntry, parser);
+        }
+
+        /// <summary>
+        /// 关闭未的消息记录
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="TargetEntry"></param>
+        /// <param name="toUser"></param>
+        public static void CloseAlertMessage(BusinessObjectParser parser, int TargetEntry, int toUser)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "MessageType";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "S";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "isRead";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "N";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "TargetEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = TargetEntry;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "To";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = toUser;
+
+            var result = parser.Search<IAlertMessage>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            foreach (var am in result.BusinessObjects)
+            {
+                am.isRead = Core.Data.Enumerator.emYesOrNo.Yes;
+                var saveResult = parser.Save<IAlertMessage>(am);
+                if (saveResult.ResultFlag == false) throw new Exception(result.ResultMessage);
+            }
+        }
+    }
+}

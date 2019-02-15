@@ -1,0 +1,24 @@
+﻿
+.ApprovalTemplateList {
+    width: 700px;
+}
+
+.ApprovalTemplateList-gridview {
+    height: 400px;
+}
+
+.ApprovalTemplate-panel-tab{
+    height: 240px;
+}
+
+.ApprovalTemplate-frame {
+    width: 700px;
+}
+
+.ApprovalTemplate-line-gridview {
+    height: 172px;
+}
+
+.ApprovalTemplate-tab {
+    height: 185px;
+}

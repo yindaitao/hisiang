@@ -1,0 +1,56 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div data-bind="visible:showViewer">
+        <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+            <div class="viewform-dialog">
+                <div class="viewform-content">
+                    <div class="viewform-header">
+                        <div class="viewform-header-btn-close" aria-hidden="true">
+                            <i class="min glyphicon glyphicon-minus"></i>
+                            <i class="max glyphicon glyphicon-unchecked"></i>
+                            <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                        </div>
+                        <h4 class="viewform-title" id="HtmlStringTemplate" data-bind="text:ReportName">报表</h4>
+                    </div>
+                    <div class="viewform-body">
+                        <div class="ReportViewer-frame">
+                            <div class="row">
+                                <div class="col-sm-5">
+                                    <button type="button" class="btn btn-default  btn-sm" data-bind="click:ReportRunning">执行</button>
+                                    <button type="button" class="btn btn-default  btn-sm" data-bind="click:ReportDownload">下载</button>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row reportviewergridview">
+                                <div id="HtmlStringTemplate-gridview" class="ReportViewer-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="20"></th>
+                                                <!-- ko foreach:fields-->
+                                                <th width="80" data-bind="text:Name"></th>
+                                                <!-- /ko -->
+
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:results">
+                                            <tr>
+                                                <td data-bind="text:$index()+1"></td>
+                                                <!-- ko foreach:$parent.fields-->
+                                                <td data-bind="text:$parent[$data.Name]"></td>
+                                                <!-- /ko -->
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
+
+

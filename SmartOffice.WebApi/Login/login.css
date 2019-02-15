@@ -1,0 +1,69 @@
+﻿.loading {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    display: -ms-flexbox;
+    position: absolute;
+    /*background-color: #ffd800;*/
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    /*opacity: 0.5;*/
+    -ms-flex-align: center;
+    -ms-flex-pack: center;
+    cursor: wait;
+}
+
+.login-title {
+    margin-bottom: 20px;
+    margin-top: 25px;
+}
+
+.login-title-content {
+    display: inline;
+    font-weight: 500 !important;
+}
+
+.login-title-content-subline {
+    display: inline;
+}
+
+.loading-text {
+    float: left;
+    height: 50px;
+    font-size: 30px;
+    padding-left: 30px;
+    display: block;
+}
+
+.loading-img {
+    height: auto;
+    width: auto;
+    display: block;
+}
+
+#Login {
+    /*background-color: snow !important;*/
+}
+
+.login {
+    margin: 20% auto;
+    width: 400px;
+    float: none;
+    border-radius: 8px;
+}
+
+.User_password {
+    border-color: red;
+}
+
+.User_Name {
+    border-color: red;
+}
+
+.logo {
+    width: 300px;
+    height: 100px;
+    margin-left: -13px;
+}

@@ -1,0 +1,206 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">审批模板</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="ApprovalTemplate-frame">
+                        <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                        <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
+                        <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
+                        
+                        <hr />
+                        <div class="row">
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">模板编码</label>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <input class="form-control input-xs" type="text" placeholder="编码" data-bind="value:ApprovalTemplate.Code,enable:ApprovalTemplate.UIStatus()==='New'" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">模板名称</label>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <input class="form-control input-xs" type="text" placeholder="名称" data-bind="value:ApprovalTemplate.Name" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">业务对象</label>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                                                                   bindField:ApprovalTemplate.BusinessTypeName,
+                                                                                   bindTitle:'业务对象',
+                                                                                   selectEvent:selectedBusinessTypeEvent.bind(null,null),
+                                                                                   changedEvent:changeBusinessTypeEvent">
+                                        </my-inputselectbox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                    <li class="active">
+                                        <a href="#HtmlStringTemplate-Stages-tabinfo">阶段</a>
+                                    </li>
+                                    <li>
+                                        <a href="#HtmlStringTemplate-Terms-tabinfo">条件</a>
+                                    </li>
+                                    <li>
+                                        <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">例外</a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div id="HtmlStringTemplate-Stages-tabinfo" class="tab-pane fade in active">
+                                        <div class="panel-tab ApprovalTemplate-panel-tab">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-default  btn-xs" data-bind="click: StagesNew">添加行</button>
+                                                <button type="button" class="btn btn-default  btn-xs" data-bind="click: StagesDelete">删除行</button>
+                                                <hr />
+                                            </div>
+                                            <div id="HtmlStringTemplate-gridviews" class="ApprovalTemplate-line-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="20">#</th>
+                                                            <th width="220">审批阶段</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:ApprovalTemplateStages">
+                                                        <tr>
+                                                            <td width="20" data-bind="text:$index()+1"></td>
+                                                            <td width="220">
+                                                                <my-inputselectbox params="vm:$parent,
+                                                                                   element:'HtmlStringTemplate-inputselectbox-StageCode-'+($index()+1),
+                                                                                   bindField:StageName,
+                                                                                   selectEvent:$parent.selectedApprovalStageEvent.bind($data,$data,null),
+                                                                                   changedEvent:$parent.changeApprovalStageEvent.bind($data,$data)">
+                                                                </my-inputselectbox>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade">
+                                        <div class="panel-tab ApprovalTemplate-panel-tab">
+                                            <div class="row">
+                                                <div class="col-sm-9">
+                                                    <textarea class="form-control input-xs" rows="12" placeholder="查询条件" data-bind="value:ApprovalTemplate.QueryString"></textarea>
+                                                </div>
+                                                <div class="col-sm-3">
+                                                    <h3><span class="label label-success">提示：</span></h3>
+                                                    <h5><strong><span class="badge badge-info">1</span>此外可以添加SQL语句控制单据是否进行审批流。</strong></h5>
+                                                    <h5><strong><span class="badge badge-info">2</span>获取当前单据号可以添加<span class="label label-warning">“{key}”。</span></strong></h5>
+                                                    <h5><strong><span class="badge badge-info">3</span>查询条件值≤0时不进行审批。</strong></h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade">
+                                        <div class="panel-tab ApprovalTemplate-panel-tab">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-default  btn-xs" data-bind="click: newLine">添加行</button>
+                                                <button type="button" class="btn btn-default  btn-xs" data-bind="click: newDelete">删除行</button>
+                                                <hr />
+                                            </div>
+                                            <div id="HtmlStringTemplate-gridview" class="ApprovalTemplate-line-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="20">#</th>
+                                                            <th width="120">创建人</th>
+                                                            <th width="120">创建人部门</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:ApprovalTemplateOriginators">
+                                                        <tr>
+                                                            <td data-bind="text:$index()+1"></td>
+                                                            <td width="120">
+                                                                <my-inputselectbox params="vm:$parent,
+                                                                       element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1),
+                                                                       bindField:UserName,
+                                                                       selectEvent:$parent.selectedUserEvent.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeUserEvent.bind($data,$data)">
+                                                                </my-inputselectbox>
+                                                            </td>
+                                                            <td width="120">
+                                                                <my-inputselectbox params="vm:$parent,
+                                                                       element:'HtmlStringTemplate-inputselectbox-UserId-'+($index()+1),
+                                                                       bindField:OrganizationName,
+                                                                       selectEvent:$parent.selectedUserEvent.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeUserEvent.bind($data,$data)">
+                                                                </my-inputselectbox>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <textarea class="form-control input-xs" rows="4" placeholder="备注" data-bind="value:ApprovalTemplate.Remarks"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:ApprovalTemplate.Creator" />
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:ApprovalTemplate.CreateDate" />
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:ApprovalTemplate.Updator" />
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:ApprovalTemplate.UpdateDate" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

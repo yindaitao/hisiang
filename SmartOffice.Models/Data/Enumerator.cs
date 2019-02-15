@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using MagicBox.Common.Attribute;
 
-namespace SmartOffice
+namespace MagicBox
 {
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
@@ -48,7 +48,21 @@ namespace SmartOffice
             Report,
             
         }
-        
+        /// <summary>
+        /// 排序规则
+        /// </summary>
+        public enum SortType
+        {
+
+            [Value("A")]
+            [Description("正序")]
+            Ascending,
+
+            [Value("D")]
+            [Description("倒序")]
+            Descending,
+
+        }
     }
 }
 

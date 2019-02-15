@@ -1,0 +1,374 @@
+﻿require.config({
+    //版本号 => 日期
+    urlArgs: "bust=" + (new Date()).getTime(),
+    paths: {
+        Layout: "/Platform/Layout",
+        MagicBoxGridview: "/components/MagicBox/gridView/js/MagicBox.GridView",
+        PersonalProfile: "/PersonalProfile/PersonalProfile",
+        Menu: "/MagicBox.System/Menu/js/MenuViewModel",
+        UserListViewModel: "/MagicBox.System/User/UserListViewModel",
+        ChangedPassword: "/MagicBox.System/User/ChangedPassword",
+        Authorization: "/MagicBox.System/Authorization/AuthorizationViewModel",
+        OrganizationListViewModel: "/MagicBox.System/Organization/OrganizationListViewModel",
+        Debug: "/debug/Debug",
+        ChatViewModel: "/Chat/ChatViewModel",
+        selfPageViewModel: "/Views/first/selfPage",
+        /*=====================================================================================*/
+        router: "router"
+    }
+});
+define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewModel', 'ChangedPassword'
+    , 'Authorization', 'OrganizationListViewModel', 'Debug', "ChatViewModel", "selfPageViewModel"
+    /*=====================================================================================*/
+    , "router"
+],
+    function (Layout, MagicBoxGridview, PersonalProfile, Menu, UserListViewModel, ChangedPassword
+        , Authorization, OrganizationListViewModel, Debug, ChatViewModel, selfPageViewModel
+        /*=====================================================================================*/
+        , router
+    ) {
+        return function Platform(app) {
+            var self = this;
+
+            self.myName = "PlatformInfo";
+
+            self.CompanyName = ko.observable("麦哲克");
+
+            //未读的限时通讯消息数
+            self.unreadRecordChatCounter = ko.observable(0);
+
+            //存储当前窗体
+            var CurrentFormId = undefined;
+
+            //用户名
+            self.userName = ko.computed(function () {
+                var userNameHtml = app.user.userName();
+                if (app.OpenHandlingTasks() > 0)
+                    userNameHtml = userNameHtml + " " + "<span class='badge'>" + app.OpenHandlingTasks() + "</span>";
+                return userNameHtml;
+            });
+
+            //当前打开的窗体
+            self.openWindows = ko.computed(function () {
+                return app.OpenWindows();
+            });
+
+            {
+                //注消
+                self.logOff = function () {
+                    $.ajax("api/Account/Logout", {
+                        type: "POST",
+                    }).fail(function (error) {
+                        app.closeWebSocket();
+                        app.navigateToLoggedOff();//注销系统
+                    });
+                };
+
+                //个人概述
+                self.PersonalProfileEvent = function () {
+                    var modelId = app.newGuid("PersonalProfile");
+                    app.register({
+                        modelId: modelId,
+                        modelType: "PersonalProfile",
+                        htmlURL: "PersonalProfile/PersonalProfile.html",
+                        factory: PersonalProfile,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    var options = {
+                        modelId: modelId,
+                    };
+                    app["navigateToPersonalProfile"](options);
+                };
+
+                //更改密码事件
+                self.changePasswordEvent = function () {
+                    var modelId = app.newGuid("ChangedPassword");
+                    app.register({
+                        modelId: modelId,
+                        modelType: "ChangedPassword",
+                        htmlURL: "MagicBox.System/User/ChangedPassword.html",
+                        factory: ChangedPassword,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    var options = {
+                        modelId: modelId,
+                    };
+                    app["navigateToChangedPassword"](options);
+                }
+            }
+
+            //菜单处理
+            {
+                //菜单
+                self.menus = ko.observableArray([]);
+
+                //加载采购数据
+                var getMenuList = function (parentMenuId) {
+                    var menuList = null;
+                    $.ajax("api/Menu/Get", {
+                        type: "POST",
+                        dataType: "json",
+                        contentType: "application/json",
+                        async: false,//同步加载html
+                        data: parentMenuId
+                    }).done(function (response) {
+                        menuList = response.data;
+                    }).fail(function (error) {
+                        app.message(error);
+                    });
+                    return menuList;
+                };
+
+                //菜单点击事件
+                self.menuClickEvent = function (currentMenu) {
+                    if (currentMenu.hasOwnProperty("ChildItems") && currentMenu.ChildItems().length <= 0) {
+                        app.loading(true);
+                        Common.Utilities.ajax("api/Menu/Get", currentMenu.Code, function (response) {
+                            var menuList = response.data;
+                            menuList.forEach(function (menu) {
+                                if (menu.MenuDataType === "Collection") {
+                                    menu.ChildItems = ko.observableArray([]);
+                                }
+                                menu.menuClickEvent = self.menuClickEvent;
+                                currentMenu.ChildItems.push(menu);
+                            });
+                            app.loading(false);
+                        }, function (error) {
+                            app.message(error);
+                        });
+                    } else {
+                        if (currentMenu.hasOwnProperty("ChildItems") === false) {
+                            menuClick(currentMenu);
+                        }
+                    }
+                }
+
+                //初始化菜单
+                var MenuDataLoading = function (parentMenuId) {
+                    app.loading(true);
+                    Common.Utilities.ajax("api/Menu/Get", parentMenuId, function (response) {
+                        var menuList = response.data;
+                        menuList.forEach(function (menu) {
+                            if (menu.MenuDataType === "Collection") {
+                                menu.ChildItems = ko.observableArray([]);
+                            }
+                            menu.menuClickEvent = self.menuClickEvent;
+                        });
+                        self.menus(menuList)
+                        app.loading(false);
+                    }, function (error) {
+                        app.message(error);
+                    });
+                };
+
+                //注册报表
+                var ReportsViewerRegister = function (reportId, reportName) {
+                    //获取报表浏览器最大ID
+                    var ReportsViewerId = app.newGuid("ReportViewer");
+                    //报表浏览器
+                    app.register({
+                        modelId: ReportsViewerId,
+                        modelType: "ReportViewer",
+                        htmlURL: "MagicBox.System/ReportViewer/ReportViewer.html",
+                        factory: ReportViewer,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    var options = {
+                        modelId: ReportsViewerId,
+                        reportId: reportId,
+                        reportName: reportName,
+                    };
+                    app["navigateToReportViewer"](options);
+                }
+
+                //菜单单击
+                var menuClick = function (menu) {
+                    try {
+                        if (menu.MenuType === "System") {
+                            //系统菜单
+                            switch (menu.MenuDataType) {
+                                case "Object"://对象
+                                    if (menu.MenuDataCode === "" || menu.MenuDataCode === null) {
+                                        app.message("正在建设中……");
+                                    }
+                                    else {
+                                        //注册模块
+                                        BusinessModelRegister(menu.MenuDataCode, menu.Name);
+                                    }
+                                    break;
+                                case "Report"://报表
+                                    ReportsViewerRegister(menu.MenuDataCode, menu.Name);
+                                    break;
+                            }
+                        }
+                        else {
+                            //自定义菜单
+                            switch (menu.MenuDataType) {
+                                case "Report":
+                                    ReportsViewerRegister(menu.MenuDataCode, menu.Name);
+                                    break;
+                                default:
+                                    app.message("正在建设中……");
+                                    break;
+                            }
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+            }
+
+            //注册
+            var BusinessModelRegister = function (ModelCode, ModelName) {
+                var modelId = app.newGuid(ModelCode);
+                switch (ModelCode) {
+                    case "Menu":
+                        //菜单信息
+                        app.register({
+                            modelId: modelId,
+                            modelType: "Menu",
+                            htmlURL: "MagicBox.System/Menu/html/Menu.html",
+                            factory: Menu,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "UserList":
+                        //用户信息
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "MagicBox.System/User/UserList.html",
+                            factory: UserListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "OrganizationList":
+                        //组织架构信息
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "MagicBox.System/Organization/OrganizationList.html",
+                            factory: OrganizationListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "Authorization":
+                        //权限
+                        app.register({
+                            modelId: modelId,
+                            modelType: "Authorization",
+                            htmlURL: "MagicBox.System/Authorization/Authorization.html",
+                            factory: Authorization,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+                        });
+                        break;
+                    case "ReportManager":
+                        //报表管理器
+                        app.register({
+                            modelId: modelId,
+                            modelType: "ReportManager",
+                            htmlURL: "MagicBox.System/ReportManager/ReportManager.html",
+                            factory: ReportManager,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+                        });
+                        break;
+                    case "ReportEditor":
+                        //报表编译器
+                        app.register({
+                            modelId: modelId,
+                            modelType: "ReportEditor",
+                            htmlURL: "MagicBox.System/ReportManager/ReportEditor.html",
+                            factory: ReportEditor,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+                        });
+                        break;
+                    case "Debug":
+                        app.register({
+                            modelId: modelId,
+                            modelType: "Debug",
+                            htmlURL: "debug/Debug.html",
+                            factory: Debug,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+                        });
+                        break;
+                    default:
+                        router.register(app, modelId, ModelCode);
+                        break;
+                }
+                var options = {
+                    modelId: modelId,
+                    modelName: ModelName,
+                };
+                app["navigateTo" + ModelCode](options);
+            }
+
+            //初始化
+            self.initialize = function () {
+                try {
+                    MenuDataLoading("-1");//初始化菜单                    
+                    Layout();//home页的布局   
+
+                    /*================================================================================*/
+                    /*
+                        WebSocket配置信息
+                    */
+                    app.ConnectWebSocketServer();
+                    /*================================================================================*/
+
+
+                } catch (e) {
+                    app.message(e);
+                }
+
+            }
+
+
+            //加载TM模块
+            self.showChatEvent = function () {
+                try {
+                    var modelId = app.newGuid("Chat");
+                    app.register({
+                        modelId: modelId,
+                        modelType: "Chat",
+                        htmlURL: "Chat/Chat.html",
+                        factory: ChatViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    var options = {
+                        modelId: modelId,
+                    };
+                    app["navigateToChat"](options);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //加载警报消息
+            self.showAlertMessageEvent = function () { }
+
+            self.selfPage = new selfPageViewModel(app);
+        }
+    });

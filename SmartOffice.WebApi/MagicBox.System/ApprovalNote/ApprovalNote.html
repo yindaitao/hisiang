@@ -1,0 +1,129 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate" data-bind="text:'审批 - '+ApprovalNote.DocEntry()">审批</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="ApprovalNote-frame">
+                        <div class="row">
+                            <div class="row">
+                                <div class="mt-element-step">
+                                    <div class="row step-line">
+                                        <!-- ko foreach:approvalStage -->
+                                        <!-- ko if:$index()===0 -->
+                                        <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col first done col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                                            <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                                            <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+                                            <div class="mt-step-content font-grey-cascade">发起人</div>
+                                        </div>
+                                        <!-- /ko -->
+                                        <!-- ko if:$index() > 0 && $data.stageUserList().length > 0 && Common.Utilities.isEmpty($data.ApproveDatetime()) ===false -->
+                                        <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col done col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                                            <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                                            <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+                                            <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
+                                        </div>
+                                        <!-- /ko -->
+                                        <!-- ko if:$index() > 0 && $data.stageUserList().length > 0 && Common.Utilities.isEmpty($data.ApproveDatetime()) === true -->
+                                        <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col active col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                                            <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                                            <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+                                            <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
+                                        </div>
+                                        <!-- /ko -->
+                                        <!-- ko if:$index() > 0 && $data.stageUserList().length <= 0 && $data.Code() !== 'Finish' -->
+                                        <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                                            <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                                            <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+                                            <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
+                                        </div>
+                                        <!-- /ko -->
+                                        <!-- ko if:$index()===$parent.approvalStage().length-1 -->
+                                        <div class="" data-bind="attr:{class:'mt-step-col last col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                                            <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                                            <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+                                        </div>
+                                        <!-- /ko -->
+                                        <!-- /ko -->
+                                    </div>
+                                </div>
+                            </div>
+                            <hr />
+                            <div class="row">
+                                <div class="row">
+                                    <button type="button" class="btn btn-block btn-info" data-bind="click:openSourceOrderEvent">查看原始单据</button>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <textarea class="form-control input-xs" rows="6" placeholder="审批意见"
+                                          data-bind="value:ApprovalNote.ApprovalComments,valueUpdate:'afterkeydown'"></textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <!-- ko if:ApprovalNote.ApproveStatus()==="Pending" -->
+                                    <button type="button" class="btn btn-success" data-bind="click:approvedEvent,enable:isSave()">同意</button>
+                                    <button type="button" class="btn btn-danger" data-bind="click:rejectedEvent,enable:isSave()">拒绝</button>
+                                    <!-- /ko -->
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">审批人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="审批人" disabled="disabled" data-bind="value:ApprovalNote.ApproverName" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:ApprovalNote.Creator" />
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:ApprovalNote.CreateDate" />
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:ApprovalNote.Updator" />
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:ApprovalNote.UpdateDate" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

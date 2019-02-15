@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using MagicBox;
-using MagicBox.Core.BusinessObject.Base;
-using MagicBox.Core.BusinessObject.Mapping;
+using MagicBox.Core;
 
-namespace SmartOffice.Models
+namespace MagicBox.Models
 {
     /// <summary>
     /// 组织架构

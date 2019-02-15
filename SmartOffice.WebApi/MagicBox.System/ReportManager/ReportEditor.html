@@ -1,0 +1,45 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">报表编辑器</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="row">
+                        <div class="row">
+                            <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
+                            <button type="button" class="btn btn-default" data-bind="click:reportParaSettingEvent,enable:isSave()===false&&Report.UIStatus()!='New'">
+                                参数配置
+                            </button>
+                        </div>
+                        <div class="row">
+                            <hr />
+                        </div>
+                        <div class="row">
+                            <textarea class="form-control input-xs ReportEditor-QueryString"
+                                      wrap="hard" rows="20" placeholder="查询语句"
+                                      data-bind="value:Report.ReportContent,valueUpdate:'afterkeydown'"></textarea>
+                        </div>
+                        <div class="row">
+                            {CurrentUserId}：查看报表的用户
+                            <hr />
+                            {BranchId}：查看报表的用户分支机构
+                            <hr />
+                            {Organization}：查看报表的用户公司
+
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

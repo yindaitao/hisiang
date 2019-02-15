@@ -1,0 +1,204 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">项目信息表</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="project-frame">
+                        <div class="row">
+                            <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                            <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
+                            <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
+                        </div>
+                        <hr />
+                        <div class="row" data-bind="allDisable:OrderEdit">
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">项目编号</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control input-xs" placeholder="项目编号"
+                                               data-bind="value:Project.ProjectId,valueUpdate:'afterkeydown',disable:Project.UIStatus()!=='New'" />
+                                        <span class="input-group-btn inputselectbox-btn-group">
+                                            <button type="button" class="btn btn-xs btn-default btn-glyphicon"
+                                                    data-bind="click:getNewProjectCodeEvent,disable:Project.UIStatus()!=='New'">
+                                                <i class="glyphicon glyphicon-search"></i>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">项目名称</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="项目名称"
+                                           data-bind="value:Project.ProjectName,valueUpdate:'afterkeydown'" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">负责人</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                                           bindField:Project.ManagerName,
+                                                           bindTitle:'负责人',
+                                                           selectEvent:selectedManagerEvent.bind(null,null),
+                                                           changedEvent:changeManagerEvent">
+                                    </my-inputselectbox>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <ul id="HtmlStringTemplate-Project-tabs" class="nav nav-tabs">
+                                    <li class="active">
+                                        <a href="#HtmlStringTemplate-baseinfo">基本信息</a>
+                                    </li>
+                                    <li>
+                                        <a href="#HtmlStringTemplate-devs">运维人员</a>
+                                    </li>
+                                    <li>
+                                        <a href="#HtmlStringTemplate-users">目标用户</a>
+                                    </li>
+
+                                </ul>
+                                <div class="tab-content">
+                                    <div id="HtmlStringTemplate-baseinfo" class="tab-pane fade in active">
+                                        <div class="panel-tab project-panel-tab">
+                                            <div class="row">
+
+                                                <my-richeditor id="HtmlStringTemplate-richeditor"
+                                                               params="element:'HtmlStringTemplate-richeditor'
+                                                               ,bindText:Project.Description">
+                                                </my-richeditor>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="HtmlStringTemplate-devs" class="tab-pane fade">
+                                        <div class="panel-tab project-panel-tab">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newDevloperLineEvent">添加运维人员</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteDevloperLineEvent,enable:ProjectDevloperGridView.isSelected()">删除行</button>
+                                                <hr />
+                                            </div>
+                                            <div id="HtmlStringTemplate-Devloper-gridview" class="Devloper-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="20">#</th>
+                                                            <th width="150">运维</th>
+                                                            <th width="230">备注</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:Project.ProjectEngineers">
+                                                        <tr>
+                                                            <td data-bind="text:$index()+1" data-edit="false"></td>
+                                                            <td width="150">
+                                                                <my-inputselectbox params="vm:$parent,
+                                                                       element:'HtmlStringTemplate-inputselectbox'+($index()+1),
+                                                                       bindField:UserName,
+                                                                       selectEvent:$parent.selectedDevloperLineEvent.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeDevloperLineEvent.bind($data,$data)">
+                                                                </my-inputselectbox>
+                                                            </td>
+                                                            <td width="230">
+                                                                <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="HtmlStringTemplate-users" class="tab-pane fade">
+                                        <div class="panel-tab project-panel-tab">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-default  btn-xs" data-bind="click:newUserLineEvent">添加目标用户</button>
+                                                <button type="button" class="btn btn-default  btn-xs" data-bind="click:deleteUserLineEvent,enable:ProjectUserGridView.isSelected()">删除行</button>
+                                                <hr />
+                                            </div>
+                                            <div id="HtmlStringTemplate-User-gridview" class="User-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="20">#</th>
+                                                            <th width="150">用户</th>
+                                                            <th width="230">备注</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:Project.ProjectUsers">
+                                                        <tr>
+                                                            <td data-bind="text:$index()+1" data-edit="false"></td>
+                                                            <td width="150">
+                                                                <my-inputselectbox params="vm:$parent,
+                                                                       element:'HtmlStringTemplate-inputselectbox'+($index()+1),
+                                                                       bindField:UserName,
+                                                                       selectEvent:$parent.selectedUserLineEvent.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeUserLineEvent.bind($data,$data)">
+                                                                </my-inputselectbox>
+                                                            </td>
+                                                            <td width="230">
+                                                                <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Project.Creator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Project.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Project.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Project.UpdateDate,disable:true">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

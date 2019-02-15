@@ -1,0 +1,46 @@
+﻿<div class="row">
+    <div class="mt-element-step">
+        <div class="row step-line">
+            <!-- ko foreach:approvalStage -->
+            <!-- ko if:$index()===0 -->
+            <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col first done col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+                <div class="mt-step-content font-grey-cascade">发起人</div>
+            </div>
+            <!-- /ko -->
+
+            <!-- ko if:$index() > 0 && $data.stageUserList().length > 0 && Common.Utilities.isEmpty($data.ApproveDatetime()) ===false -->
+            <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col done col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+                <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
+            </div>
+            <!-- /ko -->
+
+            <!-- ko if:$index() > 0 && $data.stageUserList().length > 0 && Common.Utilities.isEmpty($data.ApproveDatetime()) === true -->
+            <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col active col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+                <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
+            </div>
+            <!-- /ko -->
+
+            <!-- ko if:$index() > 0 && $data.stageUserList().length <= 0 && $data.Code() !== 'Finish' -->
+            <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+                <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
+            </div>
+            <!-- /ko -->
+
+            <!-- ko if:$index()===$parent.approvalStage().length-1 -->
+            <div class="" data-bind="attr:{class:'mt-step-col last col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+            </div>
+            <!-- /ko -->
+            <!-- /ko -->
+        </div>
+    </div>
+</div>

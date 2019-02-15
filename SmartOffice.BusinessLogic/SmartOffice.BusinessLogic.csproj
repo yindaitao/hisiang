@@ -55,8 +55,39 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Common\Common.cs" />
+    <Compile Include="Common\DocumentData.cs" />
+    <Compile Include="Common\FieldMapping.cs" />
+    <Compile Include="Common\JsonHelper.cs" />
+    <Compile Include="Common\LinkTableCondition\LinkConditionHelper.cs" />
+    <Compile Include="Common\MasterData.cs" />
+    <Compile Include="Common\MasterDataList.cs" />
+    <Compile Include="Common\ObjectData.cs" />
+    <Compile Include="Common\OpenXMl\Attr.cs" />
+    <Compile Include="Common\OpenXMl\CreateJSon.cs" />
+    <Compile Include="Common\OpenXMl\ErrorMessage.cs" />
+    <Compile Include="Common\OpenXMl\ExcelHelper.cs" />
+    <Compile Include="Common\OpenXMl\FilesAttribute.cs" />
+    <Compile Include="Common\OpenXMl\ValidationException.cs" />
+    <Compile Include="Common\OpenXMl\XmlAttribute.cs" />
+    <Compile Include="Common\OpenXMl\XMLRead.cs" />
+    <Compile Include="MagicBox.System\AlertMessageManager.cs" />
+    <Compile Include="MagicBox.System\ApprovalNoteManager.cs" />
+    <Compile Include="MagicBox.System\ApprovalStageManager.cs" />
+    <Compile Include="MagicBox.System\ApprovalTemplateManager.cs" />
+    <Compile Include="MagicBox.System\ApproveNotice.cs" />
+    <Compile Include="MagicBox.System\AuthorizationManager.cs" />
+    <Compile Include="MagicBox.System\BusinessObjectManager.cs" />
+    <Compile Include="MagicBox.System\InitializeManager.cs" />
+    <Compile Include="MagicBox.System\MenuManager.cs" />
+    <Compile Include="MagicBox.System\OrganizationManager.cs" />
+    <Compile Include="MagicBox.System\OrganizationUser.cs" />
+    <Compile Include="MagicBox.System\PermanentMemory.cs" />
+    <Compile Include="MagicBox.System\QueryParameter.cs" />
+    <Compile Include="MagicBox.System\ReportResult.cs" />
+    <Compile Include="MagicBox.System\ReportViewerManager.cs" />
+    <Compile Include="MagicBox.System\UserManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="UserManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SmartOffice.Models\SmartOffice.Models.csproj">

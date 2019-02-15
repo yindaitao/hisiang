@@ -1,0 +1,59 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">报表管理器</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="row">
+                        <button type="button" class="btn btn-default" data-bind="click:newReportEvent,enable:menuDataType()==='Collection'">添加</button>
+                        <button type="button" class="btn btn-default" data-bind="click:deleteReportEvent,enable:menuDataType()==='Report'">删除</button>
+                    </div>
+                    <div class="row">
+                        <div class="ReportManager-frame">
+                            <div class="tree" id="HtmlStringTemplate-MenuBusinesstree"
+                                 data-bind="template: { name: 'MenuBusinessTree-template-HtmlStringTemplate', foreach: treeMenu }">
+                            </div>
+                            <script type="text/template" id="MenuBusinessTree-template-HtmlStringTemplate">
+                                <div class="tree-folder">
+                                    <!-- ko if : $data.children().length > 0 -->
+                                    <div class="tree-item">
+                                        <i class="icon-folder-open"></i>
+                                        <span class="tree-folder-name" data-bind="text: Name,click:$root['HtmlStringTemplate']().menuClickEvent.bind(null,$data)"></span>
+                                    </div>
+                                    <div class="tree-folder-content" style="display:block"
+                                         data-bind="template: { name: 'MenuBusinessTree-template-HtmlStringTemplate', foreach: children }">
+                                    </div>
+                                    <!-- /ko -->
+                                    <!-- ko if : $data.children().length === 0 -->
+                                    <div class="tree-item">
+                                        <!-- ko if : $data.MenuDataType() !== "Report" -->
+                                        <i class="icon-puzzle"></i>
+                                        <span class="tree-folder-name"
+                                              data-bind="text:Name,click:$root['HtmlStringTemplate']().menuClickEvent.bind(null,$data),event: {dblclick:$root['HtmlStringTemplate']().menuDblClickEvent.bind(null,$data)}"></span>
+                                        <!-- /ko -->
+                                        <!-- ko if : $data.MenuDataType() === "Report" -->
+                                        <i class="icon-bar-chart"></i>
+                                        <span class="tree-folder-name"
+                                              data-bind="text:Name,click:$root['HtmlStringTemplate']().menuClickEvent.bind(null,$data),event: {dblclick:$root['HtmlStringTemplate']().menuDblClickEvent.bind(null,$data)}"></span>
+                                        <!-- /ko -->
+                                    </div>
+                                    <!-- /ko -->
+                                </div>
+                            </script>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

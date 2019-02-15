@@ -1,0 +1,168 @@
+﻿using MagicBox.Log;
+using MagicBox.Download;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Text;
+using System.Web.Http;
+using MagicBox.WebApi;
+using MagicBox.Common.WebApi;
+using MagicBox.BusinessLogic;
+using MagicBox.Models;
+using MagicBox.Core;
+
+namespace MagicBox.Controllers
+{
+    /// <summary>
+    /// 报表展示
+    /// </summary>
+    [Authorize]
+    public class ReportViewerController : ApiControllerManager
+    {
+        public class ReportObject
+        {
+            public string MenuId { get; set; }
+            public Report Report { get; set; }
+        }
+        [Zip]
+        [HttpPost]
+        [Route("api/ReportViewer/GetReports")]
+        public WebApiResponse GetRecords(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ReportViewerManager();
+
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/ReportView/GetMenuTree")]
+        public IList<MenuManager.TreeMenu> GetCollectionMenus()
+        {
+            try
+            {
+                var manager = new ReportViewerManager();
+                var treeMenuList = manager.GetTreeMenu();
+                return treeMenuList;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="reportObject"></param>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/ReportViewer/Save")]
+        public WebApiResponse Save(ReportObject reportObject)
+        {
+            try
+            {
+                var manager = new ReportViewerManager();
+                return manager.Save(reportObject.MenuId, reportObject.Report, CurrentUserId.Value ,Organization);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取报表参数
+        /// </summary>
+        /// <param name="ReportId"></param>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/ReportViewer/GetReportParameters")]
+        public IList<QueryParameter> GetReportParameters([FromBody]int ReportId)
+        {
+            try
+            {
+                var manager = new ReportViewerManager();
+                return manager.GetReportParameters(ReportId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+        /// <summary>
+        /// 根据报表参数 展示可选择表
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/ReportViewer/GetReportParameterSelectTable")]
+        public ReportResult GetReportParameterSelectTable(WebApiRequest request)
+        {
+            var manager = new ReportViewerManager();
+            return manager.GetReportParameterSelectTable(request,CurrentUserId,BranchId,Organization);
+        }
+        /// <summary>
+        /// 执行报表
+        /// </summary>
+        /// <param name="ReportId"></param>
+        /// <param name="pars"></param>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/ReportViewer/ReportRunning")]
+        public ReportResult ReportRunning(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ReportViewerManager();
+                var result = manager.ReportRunning(request, CurrentUserId.Value , Organization);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 报表下载
+        /// </summary>
+        /// <param name="ReportId"></param>
+        /// <param name="pars"></param>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/ReportViewer/DownLoad")]
+        public DownloadResult DownLoad(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ReportViewerManager();
+                var stream = manager.DownLoad(request, CurrentUserId.Value);
+                var result = new DownloadResult(stream);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+    }
+}

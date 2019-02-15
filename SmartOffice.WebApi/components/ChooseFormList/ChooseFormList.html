@@ -1,0 +1,62 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <button type="button" class="viewform-header-btn-close" aria-hidden="true" data-bind="click: closing"><i class="glyphicon glyphicon-remove"></i></button>
+                    <h4 class="viewform-title" id="HtmlStringTemplateFormTitle" data-bind="text: title"></h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="ChooseFormList-frame">
+                        <div class="row">
+                            <div class="col-sm-10">
+                                <div class="input-group">
+                                    <div class="input-group-btn">
+                                        <select class="form-control input-sm" style="width:auto;" 
+                                                data-bind="options:searchFields,optionsText:'Name',optionsValue:'Code',value:currentSearchFieldName"></select>
+                                    </div>
+                                    <input type="text" placeholder="请输入要查的内容" class="form-control input-sm" 
+                                           data-bind="value:currentFieldValue,event:{keypress:enterKey}, valueUpdate: 'afterkeydown'">
+                                    <span class="input-group-btn">
+                                        <button type="button" class="btn btn-default  btn-sm" data-bind="click:searchEvent">查找</button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-ChooseFormList-gridview" class="ChooseFormList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="20">#</th>
+                                            <th width="20">
+                                                <!-- ko if : isSingle() === false -->
+                                                <input type="checkbox" data-bind="checked:selectedAll,click:selectedAllEvent">
+                                                <!-- /ko -->
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach: dataList">
+                                        <tr data-bind="event: {dblclick: $parent.selectedLineEvent }">
+                                            <td data-bind="text: $index() + 1"></td>
+                                            <td>
+                                                <input type="checkbox" data-bind="checked: Choosed,click:$parent.selectedLineCheckboxChangedEvent" />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: Selected,text:'已选中(' + selectedCounter() + ')行', enable: selectedCounter() > 0,css:{'btn-success': selectedCounter() > 0}">选择</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

@@ -1,0 +1,12 @@
+﻿<div class="input-group" style="width:100%;">
+    <input type="text" class="form-control input-xs"
+           data-bind="value:myBindFieldValue,valueUpdate:'afterkeydown',
+           attr:{placeholder:myBindFieldName},
+           event:{focus:myFocusIn,focusout:myFocusOut},
+           enable:myEnable" />
+    <span class="input-group-btn inputselectbox-btn-group">
+        <button type="button" class="btn btn-xs btn-default btn-glyphicon" data-bind="click:mySelectEvent,enable:myEnable">
+            <i class="glyphicon glyphicon-filter"></i>
+        </button>
+    </span>
+</div>

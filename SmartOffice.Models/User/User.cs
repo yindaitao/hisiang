@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using MagicBox;
-using MagicBox.Core.BusinessObject.Base;
-using MagicBox.Core.BusinessObject.Mapping;
+using MagicBox.Core;
 
-namespace SmartOffice.Models
+namespace MagicBox.Models
 {
     /// <summary>
     /// 用户
@@ -57,13 +56,22 @@ namespace SmartOffice.Models
         /// <summary>
         /// 创建人
         /// </summary>
-        [PropertyMapping(FieldName = "Creator", DbType = typeof(Int32))]
-        public System.Int32 Creator
+        [PropertyMapping(FieldName = "CreatorId", DbType = typeof(Int32))]
+        public System.Int32 CreatorId
         {
-            get { return this.GetPropertyValue<System.Int32>("Creator"); }
-            set { this.SetPropertyValue<System.Int32>("Creator", value); }
+            get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
+            set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
+        /// <summary>
+        /// 创建人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "Creator", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "CreatorId", RightField = "UserId")]
+        public System.String Creator
+        {
+            get { return this.GetPropertyValue<System.String>("Creator"); }
+            set { this.SetPropertyValue<System.String>("Creator", value); }
+        }
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -77,13 +85,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 更新人
         /// </summary>
-        [PropertyMapping(FieldName = "Updator", DbType = typeof(Int32))]
-        public System.Int32? Updator
+        [PropertyMapping(FieldName = "UpdatorId", DbType = typeof(Int32))]
+        public System.Int32? UpdatorId
         {
-            get { return this.GetPropertyValue<System.Int32?>("Updator"); }
-            set { this.SetPropertyValue<System.Int32?>("Updator", value); }
+            get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
+            set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+        /// <summary>
+        /// 更新人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "Updator", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "UpdatorId", RightField = "UserId")]
+        public System.String Updator
+        {
+            get { return this.GetPropertyValue<System.String>("Updator"); }
+            set { this.SetPropertyValue<System.String>("Updator", value); }
+        }
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -183,10 +199,19 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
-        
+        /// <summary>
+        /// 组织机构
+        /// </summary>
+        [PropertyMapping(FieldName = "Organization", DbType = typeof(String))]
+        public System.String Organization
+        {
+            get { return this.GetPropertyValue<System.String>("Organization"); }
+            set { this.SetPropertyValue<System.String>("Organization", value); }
+        }
+
         #endregion
         #region Collection
-        
+
         #endregion
         /// <summary>
         /// 用户构造函数

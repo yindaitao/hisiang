@@ -1,0 +1,32 @@
+﻿<div class="row">
+    <!-- ko foreach:reportParameters -->
+    <div class="row">
+        <div class="col-sm-4">
+            <label class="control-label" data-bind="text:$data.PlainData().replace('{','').replace('}','')"></label>
+        </div>
+        <div class="col-sm-8">
+            <!-- ko if: $data.ParameterType() == 'AnyValue' -->
+            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                                       bindField:$data.ParameterValue,
+                                                       bindTitle:$data.PlainData().replace('{','').replace('}',''),
+                                                       selectEvent:$parent.eventHandle.selectedParaValueEvent.bind(null,$data),
+                                                       changedEvent:console.log(1)">
+            </my-inputselectbox>
+            <!--<input class="form-control input-sm" data-bind="value:$data.ParameterValue" />-->
+            <!-- /ko -->
+            <!-- ko if: $data.ParameterType() == 'Datatime' -->
+            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox'+$index(),
+                                                       bindField:$data.ParameterValue"></my-inputdatebox>
+            <!--<my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                               bindField:$data.ParameterValue"></my-inputdatebox>-->
+            <!-- /ko -->
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
+<div class="row">
+    <hr />
+    <button class="btn btn-default" data-bind="click:eventHandle.ReportRunning">提交</button>
+    <button class="btn btn-default" data-bind="click:eventHandle.Resetting">重置</button>
+    <button class="btn btn-default btn-right" data-bind="click:eventHandle.cancel">取消</button>
+</div>

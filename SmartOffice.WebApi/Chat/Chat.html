@@ -1,0 +1,62 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <button type="button" class="viewform-header-btn-close" aria-hidden="true" data-bind="click: closing"><i class="glyphicon glyphicon-remove"></i></button>
+                    <h4 class="viewform-title" id="HtmlStringTemplateFormTitle">Chat</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="chat-frame">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="chat-left-frame">
+                                    <div class="page-quick-sidebar-list">
+                                        <div class="page-quick-sidebar-chat-users">
+                                            <ul class="media-list list-items" data-bind="foreach:OnlineUserList">
+
+                                                <li class="chat-user" data-bind="click:$parent.selectedUserEvent.bind($data,$data)">
+
+                                                    <img class="chat-user-icon" src="../../../Images/logo.png" alt="...">
+                                                    <span class="media-heading" data-bind="text:UserName">xxxxx</span>
+                                                    <span class="badge badge-danger">3</span>
+
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-8">
+                                <div class="chat-right-frame">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <h5 class="chat-currentuser" data-bind="text:sendToUserName"></h5>
+                                            <div class="messageShowPlatform" data-bind="html:messageShowPlatform"></div>
+                                        </div>
+                                    </div>
+                                    <div class="row" data-bind="allDisable:Common.Utilities.isEmpty(sendToUserName())">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <textarea class="form-control input-xs" rows="6" data-bind="value:message"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:sendMessageEvent">发送消息给</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:resetEvent">重置</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

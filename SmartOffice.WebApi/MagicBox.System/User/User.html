@@ -1,0 +1,152 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">用户管理</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="user-frame">
+                        <div class="row">
+                            <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                            <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
+                            <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div class="row">
+                                <div class="col-sm-2 col-sm-offset-1">
+                                    <label class="control-label">角色</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:User.Activated,
+                                                          bindTitle:'活动用户'"></my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:User.SuperUser,
+                                                          bindTitle:'超级用户'"></my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:User.isHr,
+                                                          bindTitle:'人事行政'"></my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:User.isMedia,
+                                                          bindTitle:'媒介'"></my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:User.isOrder,
+                                                          bindTitle:'经纪'"></my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:User.isLegal,
+                                                          bindTitle:'法务'"></my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:User.isFinance,
+                                                          bindTitle:'财务'"></my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:User.isProject,
+                                                          bindTitle:'项目'"></my-inputcheckbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2 col-sm-offset-1">
+                                    <label class="control-label" for="inputUserName">编码</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control  input-xs" type="text" placeholder="编码" required data-bind="value:User.UserCode,valueUpdate:'afterkeydown',enable:User.UIStatus()==='New'" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2 col-sm-offset-1">
+                                    <label class="control-label">名称</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control input-xs" placeholder="名称" data-bind="value:User.UserName,valueUpdate:'afterkeydown'" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2 col-sm-offset-1">
+                                    <label class="control-label">公司</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                                       bindField:User.BranchName,
+                                                       selectEvent:UserBranchEvent,
+                                                       changedEvent:UserBranchEvent"></my-inputselectbox>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2 col-sm-offset-1">
+                                    <label class="control-label">部门</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                                       bindField:User.OrganizationName,
+                                                       selectEvent:UserOrganizationEvent,
+                                                       changedEvent:UserOrganizationEvent"></my-inputselectbox>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2 col-sm-offset-1">
+                                    <label class="control-label">密码</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input type="password" class="form-control input-xs" placeholder="密码" data-bind="value:User.PasswordMask,valueUpdate:'afterkeydown'" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2 col-sm-offset-1">
+                                    <label class="control-label">确认密码</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input type="password" class="form-control input-xs" placeholder="确认密码" data-bind="value:User.ConfirmPwd,valueUpdate:'afterkeydown'" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2 col-sm-offset-1">
+                                    <label class="control-label" for="txtRemarks">备注</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <textarea class="form-control input-xs" rows="3" data-bind="value:User.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

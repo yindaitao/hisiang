@@ -3,7 +3,7 @@ using MagicBox.Log;
 using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.Cookies;
 using Microsoft.Owin.Security.OAuth;
-using SmartOffice.BusinessLogic;
+using MagicBox.BusinessLogic;
 using System;
 using System.Collections.Generic;
 using System.Security.Claims;
@@ -44,6 +44,12 @@ namespace MagicBox.Providers
                 //声明
                 var claims = new List<Claim>();
                 claims.Add(new Claim(ClaimTypes.Name, user.UserId.ToString()));
+                claims.Add(new Claim("UserId", user.UserId.ToString()));
+                claims.Add(new Claim("UserCode", user.UserCode == null ? "" : user.UserCode));
+                claims.Add(new Claim("UserName", user.UserName == null ? "" : user.UserName));
+                claims.Add(new Claim("CompanyId", user.CompanyId == null ? "" : user.CompanyId));
+                claims.Add(new Claim("CompanyName", user.CompanyName == null ? "" : user.CompanyName));
+                claims.Add(new Claim("Organization", user.Organization == null ? "" : user.Organization));
 
                 //Bearer授权
                 ClaimsIdentity oAuthIdentity = new ClaimsIdentity(claims, OAuthDefaults.AuthenticationType);

@@ -1,0 +1,62 @@
+﻿<div data-bind="if:(fileList().length<=0||myAllwaysShow()===true)">
+    <button class="btn btn-info btn-xs active"
+            data-bind="click:selectedFilesEvent.bind($element,$element),text:myTitle()">
+        请选择要上传的文件
+    </button>
+    <input type="file" multiple style="display:none" />
+</div>
+<div data-bind="if:fileList().length>0">
+    <div class="upload-viewform-backdrop in">
+    </div>
+    <div class="modal fade in" role="dialog" aria-labelledby="gridModalLabel" style="display: block;">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <hr />
+                        </div>
+                    </div>
+                    <div class="row" data-bind="foreach:fileList" style="max-height: 400px; overflow-x:hidden">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <span class="label label-info" data-bind="text:fileName"></span>
+                            </div>
+                            <div class="col-md-3 text-right">
+                                <span class="label label-default" data-bind="text:uploadSize() + ' / ' + fileSize"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="progress">
+                                    <div class="progress-bar"
+                                         role="progressbar"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100"
+                                         style="min-width: 2em;"
+                                         data-bind="attr:{'aria-valuenow':rate},text:progressbarValue,style:{width:progressbarValue}">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-md-12" data-bind="if:isComplated()===false">
+                            <button class="btn btn-primary" data-bind="click:upload">开始上传</button>
+                            <button class="btn btn-default" data-bind="click:cancel">取消</button>
+                        </div>
+                        <div class="col-md-12" data-bind="if:isComplated()===true">
+                            <button class="btn btn-success btn-block" data-bind="click:complated">上传成功</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <hr />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

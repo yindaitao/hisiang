@@ -1,0 +1,19 @@
+﻿.ApprovalNoteList {
+    width: 700px;
+}
+
+.ApprovalNoteList-gridview {
+    height: 400px;
+}
+
+.ApprovalNote-panel-tab{
+    height: 240px;
+}
+
+.ApprovalNote-frame {
+    width: 700px;
+}
+
+.ApprovalNote-line-gridview{
+    height:185px;
+}

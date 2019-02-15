@@ -1,0 +1,381 @@
+/**************************************************************
+    MagicBox自动生成
+    "AlertMessage" - 警报
+***************************************************************/
+require.config({
+    //版本号
+    urlArgs: "bust=" + (new Date()).getTime(),
+    paths: {
+        
+    },
+});
+define([], function () {
+    var entityModel = function () {
+		//数据model
+		var myModel = this;
+
+		//Model状态
+		myModel.Status = ko.observable(false);
+		
+
+		//警报消息
+		myModel.AlertMessage = function (entity) {
+			var self = this;		
+			
+			self.Status = ko.observable(false);
+
+			
+			//单据编号
+			self.DocEntry = ko.observable(entity.DocEntry);
+			self.DocEntry.subscribe(function (oldValue) {
+				//todo
+			}, self.DocEntry, "beforeChange");
+			self.DocEntry.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DocEntry);
+			
+			//单据编码
+			self.DocNum = ko.observable(entity.DocNum);
+			self.DocNum.subscribe(function (oldValue) {
+				//todo
+			}, self.DocNum, "beforeChange");
+			self.DocNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DocNum);
+			
+			//对象
+			self.ObjectType = ko.observable(entity.ObjectType);
+			self.ObjectType.subscribe(function (oldValue) {
+				//todo
+			}, self.ObjectType, "beforeChange");
+			self.ObjectType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ObjectType);
+			
+			//创建人Id
+			self.CreatorId = ko.observable(entity.CreatorId);
+			self.CreatorId.subscribe(function (oldValue) {
+				//todo
+			}, self.CreatorId, "beforeChange");
+			self.CreatorId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CreatorId);
+			
+			//创建人
+			self.Creator = ko.observable(entity.Creator);
+			self.Creator.subscribe(function (oldValue) {
+				//todo
+			}, self.Creator, "beforeChange");
+			self.Creator.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Creator);
+			
+			//创建时间
+			self.CreateDate = ko.observable(entity.CreateDate);
+			self.CreateDate.subscribe(function (oldValue) {
+				//todo
+			}, self.CreateDate, "beforeChange");
+			self.CreateDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CreateDate);
+			
+			//更新人Id
+			self.UpdatorId = ko.observable(entity.UpdatorId);
+			self.UpdatorId.subscribe(function (oldValue) {
+				//todo
+			}, self.UpdatorId, "beforeChange");
+			self.UpdatorId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.UpdatorId);
+			
+			//更新人
+			self.Updator = ko.observable(entity.Updator);
+			self.Updator.subscribe(function (oldValue) {
+				//todo
+			}, self.Updator, "beforeChange");
+			self.Updator.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Updator);
+			
+			//更新时间
+			self.UpdateDate = ko.observable(entity.UpdateDate);
+			self.UpdateDate.subscribe(function (oldValue) {
+				//todo
+			}, self.UpdateDate, "beforeChange");
+			self.UpdateDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.UpdateDate);
+			
+			//数据版本
+			self.Version = ko.observable(entity.Version);
+			self.Version.subscribe(function (oldValue) {
+				//todo
+			}, self.Version, "beforeChange");
+			self.Version.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Version);
+			
+			//备注
+			self.Remarks = ko.observable(entity.Remarks);
+			self.Remarks.subscribe(function (oldValue) {
+				//todo
+			}, self.Remarks, "beforeChange");
+			self.Remarks.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Remarks);
+			
+			//可用
+			self.Activated = ko.observable(entity.Activated);
+			self.Activated.subscribe(function (oldValue) {
+				//todo
+			}, self.Activated, "beforeChange");
+			self.Activated.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Activated);
+			
+			//消息主题
+			self.Subject = ko.observable(entity.Subject);
+			self.Subject.subscribe(function (oldValue) {
+				//todo
+			}, self.Subject, "beforeChange");
+			self.Subject.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Subject);
+			
+			//消息日期
+			self.MessageDate = ko.observable(entity.MessageDate);
+			self.MessageDate.subscribe(function (oldValue) {
+				//todo
+			}, self.MessageDate, "beforeChange");
+			self.MessageDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.MessageDate);
+			
+			//消息内容
+			self.Content = ko.observable(entity.Content);
+			self.Content.subscribe(function (oldValue) {
+				//todo
+			}, self.Content, "beforeChange");
+			self.Content.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Content);
+			
+			//消息类型
+			self.MessageType = ko.observable(entity.MessageType);
+			self.MessageType.subscribe(function (oldValue) {
+				//todo
+			}, self.MessageType, "beforeChange");
+			self.MessageType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.MessageType);
+			
+			//发件人
+			self.From = ko.observable(entity.From);
+			self.From.subscribe(function (oldValue) {
+				//todo
+			}, self.From, "beforeChange");
+			self.From.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.From);
+			
+			//收件人
+			self.To = ko.observable(entity.To);
+			self.To.subscribe(function (oldValue) {
+				//todo
+			}, self.To, "beforeChange");
+			self.To.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.To);
+			
+			//已读/已推送
+			self.ReadedOrPushed = ko.observable(entity.ReadedOrPushed);
+			self.ReadedOrPushed.subscribe(function (oldValue) {
+				//todo
+			}, self.ReadedOrPushed, "beforeChange");
+			self.ReadedOrPushed.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ReadedOrPushed);
+					
+		    //取消
+			self.Canceled = ko.observable(entity.Canceled);
+			self.Canceled.subscribe(function (oldValue) {
+			    //todo
+			}, self.Canceled, "beforeChange");
+			self.Canceled.subscribe(function (newValue) {
+			    if (self.UIStatus() !== undefined) {
+			        if (self.UIStatus() === "Original") {
+			            self.UIStatus("Modify");
+			            self.Status(true);
+			            myModel.Status(true);
+			        }
+			    }
+			}, self.Canceled);
+
+		    //关闭
+			self.Closed = ko.observable(entity.Closed);
+			self.Closed.subscribe(function (oldValue) {
+			    //todo
+			}, self.Closed, "beforeChange");
+			self.Closed.subscribe(function (newValue) {
+			    if (self.UIStatus() !== undefined) {
+			        if (self.UIStatus() === "Original") {
+			            self.UIStatus("Modify");
+			            self.Status(true);
+			            myModel.Status(true);
+			        }
+			    }
+			}, self.Closed);
+
+		    //单据状态
+			self.DocStatus = ko.observable(entity.DocStatus);
+			self.DocStatus.subscribe(function (oldValue) {
+			    //todo
+			}, self.DocStatus, "beforeChange");
+			self.DocStatus.subscribe(function (newValue) {
+			    if (self.UIStatus() !== undefined) {
+			        if (self.UIStatus() === "Original") {
+			            self.UIStatus("Modify");
+			            self.Status(true);
+			            myModel.Status(true);
+			        }
+			    }
+			}, self.DocStatus);
+
+			//UI状态
+			self.UIStatus = ko.observable(entity.UIStatus);
+            self.UIStatus.subscribe(function (oldValue) {
+                //todo
+            }, self.UIStatus, "beforeChange");
+            self.UIStatus.subscribe(function (newValue) {
+                if (newValue === "Original") {
+					self.Status(false);
+                    myModel.Status(false);
+                }
+                else {
+					self.Status(true);
+                    myModel.Status(true);
+                }
+            }, self.UIStatus);
+
+			/***************************************************************************/
+			
+			/***************************************************************************/
+		};
+
+    }
+    return entityModel;
+});

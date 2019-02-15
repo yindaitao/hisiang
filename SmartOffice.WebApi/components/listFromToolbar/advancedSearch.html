@@ -1,0 +1,56 @@
+﻿
+<div class="row" style="width:800px">
+    <div class="col-sm-4 col-sm-offset-8">
+        <button class="btn btn-danger" data-bind="click:eventHandle.searchEvent">查找</button>
+        <button class="btn btn-danger" data-bind="click:eventHandle.resetEvent">重置</button>
+    </div>
+    <div id="HtmlStringTemplate-gridview">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th width="20">#</th>
+
+
+                    <!--<th width="80">前括号</th>-->
+                    <th width="80">字段</th>
+                    <th width="20">判断</th>
+                    <th width="120">值</th>
+                    <!--<th width="60">后括号</th>-->
+                    <!--<th width="80">关系</th>-->
+                </tr>
+            </thead>
+            <tbody data-bind="foreach:conditions">
+                <tr>
+                    <td width="20" data-bind="text:$index()+1"></td>
+
+                    <!--<td width="60">
+                        <select class="form-control input-sm" style="width:auto;"
+                                data-bind="options:$parent.emBracketOpenNum,
+                    optionsText:'Name',optionsValue:'Code',
+                    value:BracketOpenNum"></select>
+                    </td>-->
+                    <td width="80" data-bind="text:FieldTitle"></td>
+                    <td width="20">
+                        <select class="form-control input-sm" style="width:auto;"
+                                data-bind="options:$parent.emOperation,optionsText:'Name',optionsValue:'Code',value:Operation"></select>
+                    </td>
+                    <td width="120">
+                        <input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
+                               data-bind="value:ConditionValue, valueUpdate: 'afterkeydown'">
+                    </td>
+                    <!--<td width="60">
+                        <select class="form-control input-sm" style="width:auto;"
+                                data-bind="options:$parent.emBracketCloseNum,
+                    optionsText:'Name',optionsValue:'Code',
+                    value:BracketCloseNum"></select>
+                    </td>-->
+                    <!--<td width="60">
+                        <select class="form-control input-sm" style="width:auto;"
+                                data-bind="options:$parent.emRelationship,optionsText:'Name',optionsValue:'Code',value:Relationship"></select>
+                    </td>-->
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+

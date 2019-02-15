@@ -1,0 +1,44 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+using MagicBox.BusinessLogic;
+using MagicBox.Common.WebApi;
+using MagicBox.WebApi;
+using MagicBox.Core;
+using MagicBox.Models;
+
+namespace MagicBox.Controllers
+{
+    /// <summary>
+    /// 业务对象
+    /// </summary>
+    [Authorize]
+    public class BusinessObjectController : ApiControllerManager
+    {
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="Object"></param>
+        /// <returns></returns>
+        [Zip]
+        [Route("api/BusinessObject/GetBusinessObjects")]
+        [HttpPost]
+        public WebApiResponse GetRecords(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BusinessObjectManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
+    }
+}

@@ -1,0 +1,75 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">报表编辑器</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="row">
+                        <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
+                        <hr />
+                        <div id="HtmlStringTemplate-gridview" class="DeliveryReturnRequestList-gridview">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th width="20">#</th>
+                                        <th width="80">原数据</th>
+                                        <th width="80">选择类型</th>
+                                        <th width="120">参数类型</th>
+                                        <th width="120">默认值</th>
+                                        <th width="80">可选值类型</th>
+                                        <th width="300">可选值(表)</th>
+                                        <th width="200">参数字段</th>
+                                        <th width="80">备注</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-bind="foreach:Report.ReportParameters">
+                                    <tr>
+                                        <td width="30" data-bind="text:$index()+1"></td>
+                                        <td width="80">
+                                            <input type="text" data-bind="value:PlainData,valueUpdate:'afterkeydown'">
+                                        </td>
+                                        <td width="80">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emChooseType,optionsText:'Name',optionsValue:'Code',value:ChooseType" />
+                                        </td>
+                                        <td width="80">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emParameterType,optionsText:'Name',optionsValue:'Code',value:ParameterType" />
+                                        </td>
+                                        <td width="80">
+                                            <input type="text" data-bind="value:DefaultValue,valueUpdate:'afterkeydown'">
+                                        </td>
+                                        <td width="80">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emSelectValueType,optionsText:'Name',optionsValue:'Code',value:SelectValueType" />
+                                        </td>
+                                        <td width="80">
+                                            <input type="text" data-bind="value:SelectValue,valueUpdate:'afterkeydown'">
+                                        </td>
+                                        <td width="80">
+                                            <input type="text" data-bind="value:SelectFieldName,valueUpdate:'afterkeydown'">
+                                        </td>
+                                        <td data-bind="text:Remarks"></td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
+
+

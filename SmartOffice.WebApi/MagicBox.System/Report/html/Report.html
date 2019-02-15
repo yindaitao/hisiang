@@ -1,0 +1,22 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <button type="button" class="close" aria-hidden="true" data-bind="click: closing">&times;</button>
+                    <h4 class="viewform-title" id="HtmlStringTemplateFormTitle" data-bind="text:title">报表</h4>
+                </div>
+                <div class="viewform-body">
+                    <div>
+                        <iframe name="HtmlStringTemplate-ReportList"  scrolling="auto" class="ReportList-frame"></iframe>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
