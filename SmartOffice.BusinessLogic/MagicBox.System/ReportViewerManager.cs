@@ -1,6 +1,6 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.Core;
-using MagicBox.Models;
+using SmartOffice.Models;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -10,6 +10,9 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using MagicBox.BusinessLogic;
+using MagicBox.Models;
+using SmartOffice.BusinessLogic;
 
 namespace MagicBox.BusinessLogic
 {
@@ -177,7 +180,7 @@ namespace MagicBox.BusinessLogic
                 }
                 #endregion
                 
-                parser.EndTransaction(Database.TransactionOptions.Commit);
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 //var uiEntity = Adapter.DIModeltoUIModel<UIReport, Report>(diEntity, DIToUI);
                 return new WebApiResponse
                 {
@@ -187,7 +190,7 @@ namespace MagicBox.BusinessLogic
             }
             catch (Exception ex)
             {
-                parser.EndTransaction(Database.TransactionOptions.Rollback);
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw ex;
             }
         }

@@ -5,7 +5,7 @@ using System.Text;
 using MagicBox;
 using MagicBox.Core;
 
-namespace MagicBox.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 用户
@@ -63,15 +63,15 @@ namespace MagicBox.Models
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
 
-        /// <summary>
-        /// 创建人名称
-        /// </summary>
-        [PropertyMapping(FieldName = "Creator", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "CreatorId", RightField = "UserId")]
-        public System.String Creator
-        {
-            get { return this.GetPropertyValue<System.String>("Creator"); }
-            set { this.SetPropertyValue<System.String>("Creator", value); }
-        }
+        ///// <summary>
+        ///// 创建人名称
+        ///// </summary>
+        //[PropertyMapping(FieldName = "Creator", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "CreatorId", RightField = "UserId")]
+        //public System.String Creator
+        //{
+        //    get { return this.GetPropertyValue<System.String>("Creator"); }
+        //    set { this.SetPropertyValue<System.String>("Creator", value); }
+        //}
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -199,15 +199,24 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
+
         /// <summary>
         /// 组织机构
         /// </summary>
         [PropertyMapping(FieldName = "Organization", DbType = typeof(String))]
-        public System.String Organization
+        public System.String OrganizationCode
         {
-            get { return this.GetPropertyValue<System.String>("Organization"); }
-            set { this.SetPropertyValue<System.String>("Organization", value); }
+            get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
+            set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
         }
+
+        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "Organization", RightField = "Code")]
+        public System.String OrganizationName
+        {
+            get { return this.GetPropertyValue<System.String>("OrganizationName"); }
+            set { this.SetPropertyValue<System.String>("OrganizationName", value); }
+        }
+
 
         #endregion
         #region Collection

@@ -52,16 +52,48 @@
     <Compile Include="Company\Company.cs" />
     <Compile Include="Company\ICompany.cs" />
     <Compile Include="Data\Enumerator.cs" />
-    <Compile Include="Menu\IMenu.cs" />
-    <Compile Include="Menu\Menu.cs" />
-    <Compile Include="Organization\IOrganization.cs" />
-    <Compile Include="Organization\Organization.cs" />
+    <Compile Include="MagicBox.System\AlertMessage\AlertMessage.cs" />
+    <Compile Include="MagicBox.System\AlertMessage\IAlertMessage.cs" />
+    <Compile Include="MagicBox.System\ApprovalNote\ApprovalNote.cs" />
+    <Compile Include="MagicBox.System\ApprovalNote\IApprovalNote.cs" />
+    <Compile Include="MagicBox.System\ApprovalStage\ApprovalStage.cs" />
+    <Compile Include="MagicBox.System\ApprovalStage\ApprovalStageLine.cs" />
+    <Compile Include="MagicBox.System\ApprovalStage\ApprovalStageLines.cs" />
+    <Compile Include="MagicBox.System\ApprovalStage\IApprovalStage.cs" />
+    <Compile Include="MagicBox.System\ApprovalStage\IApprovalStageLine.cs" />
+    <Compile Include="MagicBox.System\ApprovalStage\IApprovalStageLines.cs" />
+    <Compile Include="MagicBox.System\ApprovalTemplate\ApprovalTemplate.cs" />
+    <Compile Include="MagicBox.System\ApprovalTemplate\ApprovalTemplateOriginator.cs" />
+    <Compile Include="MagicBox.System\ApprovalTemplate\ApprovalTemplateOriginators.cs" />
+    <Compile Include="MagicBox.System\ApprovalTemplate\ApprovalTemplateStage.cs" />
+    <Compile Include="MagicBox.System\ApprovalTemplate\ApprovalTemplateStages.cs" />
+    <Compile Include="MagicBox.System\ApprovalTemplate\IApprovalTemplate.cs" />
+    <Compile Include="MagicBox.System\ApprovalTemplate\IApprovalTemplateOriginator.cs" />
+    <Compile Include="MagicBox.System\ApprovalTemplate\IApprovalTemplateOriginators.cs" />
+    <Compile Include="MagicBox.System\ApprovalTemplate\IApprovalTemplateStage.cs" />
+    <Compile Include="MagicBox.System\ApprovalTemplate\IApprovalTemplateStages.cs" />
+    <Compile Include="MagicBox.System\Authorization\Authorization.cs" />
+    <Compile Include="MagicBox.System\Authorization\IAuthorization.cs" />
+    <Compile Include="MagicBox.System\Data\MagicBoxEnumerator.cs" />
+    <Compile Include="MagicBox.System\Initialize\IInitialize.cs" />
+    <Compile Include="MagicBox.System\Initialize\Initialize.cs" />
+    <Compile Include="MagicBox.System\Menu\IMenu.cs" />
+    <Compile Include="MagicBox.System\Menu\Menu.cs" />
+    <Compile Include="MagicBox.System\Organization\IOrganization.cs" />
+    <Compile Include="MagicBox.System\Organization\Organization.cs" />
+    <Compile Include="MagicBox.System\Report\IReport.cs" />
+    <Compile Include="MagicBox.System\Report\IReportParameter.cs" />
+    <Compile Include="MagicBox.System\Report\IReportParameters.cs" />
+    <Compile Include="MagicBox.System\Report\Report.cs" />
+    <Compile Include="MagicBox.System\Report\ReportParameter.cs" />
+    <Compile Include="MagicBox.System\Report\ReportParameters.cs" />
+    <Compile Include="MagicBox.System\User\IUser.cs" />
+    <Compile Include="MagicBox.System\User\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="User\IUser.cs" />
-    <Compile Include="User\User.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

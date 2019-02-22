@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!---
+  ExcelIndex : Excel中引用列
+  PrevExcelIndex：Excel 上一列坐标
+  DefaultValue：默认值
+  Separator:分隔符
+  SeparatorIndex：分隔以后取数组中的第几个元素 默认下标从零开始，以便于理解
+  Convert：是否需要转换 值为 1时表示ConvertValue取，值为2时需按条件从表内查询
+  ConvertValue：
+            001：普通报关单;002：为带报关单清单的报关单;003：无纸报关;004：既是清单又是无纸报关单;005：无纸化通关;
+            或者
+            ParentTable：引用表名;ColName:引用表列名
+  ChildEnd:子表结束标签 
+  Description:字段描述 必须与Excel一致，当需要根据名称查找时使用
+  Start:起始行
+  -->
+<DataStructure>
+  <TableStructure>
+    <Table  Name="UIJournalAccountImport" Description="资金主数据" Type="Document" Start="2" ClassName="JournalAccount">
+      <Field Name="DocEntry" Description="资金流水号" DbType="int" DefaultValue="" ExcelIndex="A" IsNoNull=""/>
+      <Field Name="FinanceCode" Description="资金编码" DbType="nvarchar"  DefaultValue="" ExcelIndex="B" IsNoNull=""/>
+      <Field Name="DocStatusTicket" Description="单据状态" DbType="nvarchar"  DefaultValue="" ExcelIndex="C" IsNoNull=""/>
+      <Field Name="Balance" Description="金额" DbType="numeric"  DefaultValue="" ExcelIndex="D"   IsNoNull=""/>
+      <Field Name="BalanceType" Description="资金类型" DbType="nvarchar" DefaultValue="" ExcelIndex="E"  IsNoNull=""/>
+      <Field Name="BankAccountName" Description="银行" DbType="nvarchar" DefaultValue="" ExcelIndex="F"  IsNoNull=""/>
+      <Field Name="SerialNumber" Description="银行流水号" DbType="nvarchar" DefaultValue="" ExcelIndex="G" IsNoNull=""/>
+      <Field Name="Poundage" Description="手续费" DbType="numeric"  DefaultValue="" ExcelIndex="H" IsNoNull=""/>
+      <Field Name="SerialDate" Description="流水时间" DbType="Datetime" DefaultValue="" ExcelIndex="I"  IsNoNull=""/>
+      <Field Name="AccountTypeName" Description="记账类型" DbType="nvarchar"  DefaultValue="" ExcelIndex="J"   IsNoNull=""/>
+      <Field Name="OtherAccountName" Description="对方户名" DbType="nvarchar"  DefaultValue="" ExcelIndex="K" IsNoNull=""/>
+      <Field Name="OtherAccountCode" Description="对方账号" DbType="nvarchar" DefaultValue="" ExcelIndex="L" IsNoNull=""/>
+      <Field Name="OtherCompany" Description="对方公司" DbType="nvarchar" DefaultValue="" ExcelIndex="M" IsNoNull=""/>
+      <Field Name="Summary" Description="摘要" DbType="nvarchar"   DefaultValue="" ExcelIndex="N"  IsNoNull=""/>     
+    </Table>
+  </TableStructure>
+</DataStructure>
+

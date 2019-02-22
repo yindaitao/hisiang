@@ -1,10 +1,10 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.Core;
-using MagicBox.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Data;
+using MagicBox.Models;
 
 namespace MagicBox.BusinessLogic
 {
@@ -13,7 +13,7 @@ namespace MagicBox.BusinessLogic
     /// <summary>
     /// 审核阶段
     /// </summary>
-    public class ApprovalNoteManager : DocumentData< ApprovalNote>
+    public class ApprovalNoteManager : DocumentData<ApprovalNote>
     {
         /// <summary>
         /// 审批完成后触发
@@ -131,7 +131,7 @@ group by BusinessType; ";
                         approveNote.BusinessOrderKey = Entity.BusinessOrderKey;
                         approveNote.BusinessOrderNo = Entity.BusinessOrderNo;
                         approveNote.ApprovalStage = nextStage.StageCode;//审批阶段
-                        approveNote.ApproveStatus = MagicBox.MagicBoxEnumerator.emApproveStatus.Pending;
+                        approveNote.ApproveStatus = MagicBoxEnumerator.emApproveStatus.Pending;
                         approveNote.Originator = Entity.Originator;
                         //补充
                         approveNote.BusinessObjectName = Entity.BusinessObjectName;
@@ -176,10 +176,10 @@ group by BusinessType; ";
                     note.Approver = Entity.Approver;
                     note.ApproveStatus = Entity.ApproveStatus;
                     note.ApprovalComments = Entity.ApprovalComments;
-                    if (note.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Pending)
+                    if (note.ApproveStatus != MagicBox.Core.Data.Enumerator.emApproveStatus.Pending)
                     {
-                        note.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
-                        note.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                        note.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        note.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                     }
                     note.UpdatorId = Entity.UpdatorId;
                     note.UpdateDate = DateTime.Now;
@@ -193,7 +193,7 @@ group by BusinessType; ";
                 #endregion
 
                 #region 审批通过发出通知事件
-                if (nextStage == null && Entity.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Pending)
+                if (nextStage == null && Entity.ApproveStatus != MagicBox.Core.Data.Enumerator.emApproveStatus.Pending)
                 {
                     #region 回写业务单据的审批状态
                     var ass = typeof(ApprovalNote).Assembly;
@@ -236,11 +236,11 @@ group by BusinessType; ";
                 }
                 #endregion
 
-                parser.EndTransaction(Database.TransactionOptions.Commit);
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
             catch (Exception ex)
             {
-                parser.EndTransaction(Database.TransactionOptions.Rollback);
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw ex;
             }
 

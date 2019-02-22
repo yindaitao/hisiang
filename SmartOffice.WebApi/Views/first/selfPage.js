@@ -22,64 +22,64 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
         self.currentUser = new myUserModel.User({});
 
         //获取当前用户
-        {
-            var criteria = {
-                type: "Search",
-                Parameter: {
-                    Conditions: [
-                        { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), },
-                    ],
-                },
-            };
-            Common.Utilities.ajax("api/User/GetUsers", JSON.stringify(criteria), function (response) {
+        //{
+        //    var criteria = {
+        //        type: "Search",
+        //        Parameter: {
+        //            Conditions: [
+        //                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), },
+        //            ],
+        //        },
+        //    };
+        //    Common.Utilities.ajax("api/User/GetUsers", JSON.stringify(criteria), function (response) {
 
-                ko.mapping.fromJS(response.data[0], {}, self.currentUser);
+        //        ko.mapping.fromJS(response.data[0], {}, self.currentUser);
 
-                if (Common.Utilities.isEmpty(self.currentUser.WechatOpenID())) {
-                    $.ajax("api/WeChat/followQRCode", {
-                        type: "GET"
-                    }).done(function (qrcodeurl) {
+        //        if (Common.Utilities.isEmpty(self.currentUser.WechatOpenID())) {
+        //            $.ajax("api/WeChat/followQRCode", {
+        //                type: "GET"
+        //            }).done(function (qrcodeurl) {
 
-                        var htmlContent = Common.Utilities.getHtmlString("Views/first/QRCode.html");
-                        //使用正则全部匹配
-                        var reg = new RegExp("HtmlStringTemplate", "g");
-                        var newString = self.modelId;
-                        htmlContent = htmlContent.replace(reg, newString);
+        //                var htmlContent = Common.Utilities.getHtmlString("Views/first/QRCode.html");
+        //                //使用正则全部匹配
+        //                var reg = new RegExp("HtmlStringTemplate", "g");
+        //                var newString = self.modelId;
+        //                htmlContent = htmlContent.replace(reg, newString);
 
-                        var args = {
-                            init: {
-                                title: "请关注公众号",
-                                data: {
-                                    qrcodeurl: qrcodeurl,
-                                },
-                                htmlContent: htmlContent,
-                                initialize: function (messageSelf) {
-                                    var intvalue = -1
-                                    intvalue = setInterval(function () {
+        //                var args = {
+        //                    init: {
+        //                        title: "请关注公众号",
+        //                        data: {
+        //                            qrcodeurl: qrcodeurl,
+        //                        },
+        //                        htmlContent: htmlContent,
+        //                        initialize: function (messageSelf) {
+        //                            var intvalue = -1
+        //                            intvalue = setInterval(function () {
 
-                                        Common.Utilities.ajax("api/User/GetOpenId", app.user.userId(), function (result) {
-                                            if (Common.Utilities.isEmpty(result) === false) {
-                                                clearInterval(intvalue);
-                                                messageSelf.closing();
-                                            }
-                                        });
+        //                                Common.Utilities.ajax("api/User/GetOpenId", app.user.userId(), function (result) {
+        //                                    if (Common.Utilities.isEmpty(result) === false) {
+        //                                        clearInterval(intvalue);
+        //                                        messageSelf.closing();
+        //                                    }
+        //                                });
 
-                                    }, 1000);
-                                }
-                            }
-                        };
-                        Common.message.ShowNoTitle(app, args);
-                    }).fail(function (error) {
-                        self.message(error);
-                    });
+        //                            }, 1000);
+        //                        }
+        //                    }
+        //                };
+        //                Common.message.ShowNoTitle(app, args);
+        //            }).fail(function (error) {
+        //                self.message(error);
+        //            });
 
 
-                }
+        //        }
 
-            }, function (error) {
-                app.message(error);
-            });
-        }
+        //    }, function (error) {
+        //        app.message(error);
+        //    });
+        //}
 
     }
     return selfPageViewModel;

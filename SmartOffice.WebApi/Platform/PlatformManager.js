@@ -148,7 +148,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                 }
 
                 //初始化菜单
-                var MenuDataLoading = function (parentMenuId) {
+                var MenuDataLoading = function (parentMenuId) {                    
                     app.loading(true);
                     Common.Utilities.ajax("api/Menu/Get", parentMenuId, function (response) {
                         var menuList = response.data;
@@ -189,7 +189,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
 
                 //菜单单击
                 var menuClick = function (menu) {
-                    try {
+                    try {                                                
                         if (menu.MenuType === "System") {
                             //系统菜单
                             switch (menu.MenuDataType) {

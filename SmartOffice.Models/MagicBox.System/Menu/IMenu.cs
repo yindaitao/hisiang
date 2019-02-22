@@ -39,12 +39,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 菜单类型
         /// </summary>
-        Enumerator.emMenuType  MenuType { get; set; }
-        
+        MagicBoxEnumerator.emMenuType  MenuType { get; set; }
+
         /// <summary>
         /// 菜单数据类型
         /// </summary>
-        Enumerator.emMenuDataType  MenuDataType { get; set; }
+        MagicBoxEnumerator.emMenuDataType  MenuDataType { get; set; }
         
         /// <summary>
         /// 菜单数据

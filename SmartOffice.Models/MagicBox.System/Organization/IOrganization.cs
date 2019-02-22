@@ -23,17 +23,18 @@ namespace MagicBox.Models
         /// 名称
         /// </summary>
         System.String  Name { get; set; }
-        
+
         /// <summary>
-        /// 上级部门编码
+        /// 类型
         /// </summary>
-        System.String  ParentId { get; set; }
-        
+        MagicBoxEnumerator.emOrganizationType OrganizationType { get; set; }
         /// <summary>
-        /// 上级部门名称
+        /// 上级编码
         /// </summary>
-        System.String  ParentName { get; set; }
-        
+        System.String ParentCode { get; set; }
+
+        System.String ParentName { get; set; }
+
         /// <summary>
         /// 公司编码
         /// </summary>
@@ -44,6 +45,7 @@ namespace MagicBox.Models
         /// </summary>
         System.String  CompanyName { get; set; }
         
+
         #endregion
         #region Collection
 		

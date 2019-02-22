@@ -2,16 +2,76 @@
 <html>
 <head>
     <meta charset="utf-8" />
-    <title></title>
+    <title>SmartOffice</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+    <!-- 禁止缓存HTML -->
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="expires" content="Wed, 26 Feb 1997 08:21:57 GMT" />
+    <meta http-equiv="expires" content="0">
+    <!-- BEGIN GLOBAL MANDATORY STYLES -->
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css" />
+    <link href="plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="plugins/simple-line-icons/simple-line-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="Content/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+    <link href="Platform/css/components.css" rel="stylesheet" />
+    <link href="Platform/css/plugins.css" rel="stylesheet" />
+    <link href="Platform/css/layout.css" rel="stylesheet" />
+    <link href="Platform/css/darkblue.css" rel="stylesheet" />
+    <link href="Platform/css/custom.css" rel="stylesheet" />
+
+    <link href="components/windows/windows.css" rel="stylesheet" />
+    <link href="components/messageBox/messageBox.css" rel="stylesheet" />
+    <link href="components/MagicBox/gridView/css/MagicBox-GridView.css" rel="stylesheet" />
+    <link href="components/MagicBox/tree/css/tree.css" rel="stylesheet" />
+    <link href="components/ChooseFormList/chooseFormList.css" rel="stylesheet" />
+
+    <link href="Login/login.css" rel="stylesheet" />
+    <link href="PersonalProfile/PersonalProfile.css" rel="stylesheet" />
+    <link href="MagicBox.System/User/changePassword.css" rel="stylesheet" />
+    <link href="MagicBox.System/Organization/organization.css" rel="stylesheet" />
+    <link href="MagicBox.System/Authorization/Authorization.css" rel="stylesheet" />
+    <link href="TM/tm.css" rel="stylesheet" />
+    <link href="MagicBox.System/ReportManager/ReportManager.css" rel="stylesheet" />
+    <link href="MagicBox.System/ReportViewer/ReportViewer.css" rel="stylesheet" />
+
+    <!--======================================================================================-->
+    <script>
+        //检测浏览器的版本
+        var userAgent = navigator.userAgent.toLowerCase();
+
+        var rMsie = /(msie\s|trident.*rv:)([\w.]+)/;
+        var match = rMsie.exec(userAgent);
+        if (match != null) {
+            var version = match[2] || "0";
+            if (parseFloat(version) < 11) {
+                alert("您的浏览器版本过低，请升级……\r\n您可以升级到IE11，或是使用Chrome、FireFox、Safari浏览器。");
+            }
+        }
+    </script>
 </head>
-<body>
-    <div>
-        <div>
-            <label>用户名称</label>
-            <input />
-        </div>
-        <div></div>
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white">
+    <!-- ko if:loading -->
+    <div class="loading">
+        <img class="loading-img" src="./components/loading/img/loading.gif" />
+        <span class="loading-text">正在加载，请稍后……</span>
     </div>
-    
+    <!-- /ko -->
+
+    <script src="Scripts/jquery-2.2.4.min.js"></script>
+    <script src="Scripts/bootstrap.min.js"></script>
+    <script src="Scripts/moment-with-locales.min.js"></script>
+    <script src="Scripts/bootstrap-datetimepicker.js"></script>
+    <script src="Scripts/bootstrap-datetimepicker.zh-CN.js"></script>
+    <script src="Scripts/knockout-3.4.2.js"></script>
+    <script src="Scripts/knockout.mapping-latest.js"></script>
+    <script src="Scripts/shim.min.js"></script>
+    <script src="Scripts/xlsx.full.min.js"></script>
+    <script src="Scripts/require.js" data-main="main.js"></script>
 </body>
 </html>

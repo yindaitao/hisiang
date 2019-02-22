@@ -1,5 +1,4 @@
-﻿using MagicBox.Models;
-using NewMediaOperationalPlatform.Models;
+﻿using SmartOffice.Models;
 using MagicBox.Common.WebApi;
 using MagicBox;
 using MagicBox.Core;
@@ -8,6 +7,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using MagicBox.BusinessLogic;
+using MagicBox.Models;
 
 namespace MagicBox.BusinessLogic
 {
@@ -79,29 +80,29 @@ namespace MagicBox.BusinessLogic
                 throw new Exception(result.ResultMessage);
         }
 
-        public static Tuple<IUser,IEmployee> GetCurrentUserAll(int userId)
-        {
-            var cri = new Criteria();
-            cri.PageIndex = 1;
-            cri.RowsPerPage = 1;
-            var con = cri.Conditions.New();
-            con.FieldName = "UserId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = userId;
-            BusinessObjectParser parser = new BusinessObjectParser();
+        //public static Tuple<IUser,IEmployee> GetCurrentUserAll(int userId)
+        //{
+        //    var cri = new Criteria();
+        //    cri.PageIndex = 1;
+        //    cri.RowsPerPage = 1;
+        //    var con = cri.Conditions.New();
+        //    con.FieldName = "UserId";
+        //    con.Operation = emOperateSymbol.EQUAL;
+        //    con.ConditionValue = userId;
+        //    BusinessObjectParser parser = new BusinessObjectParser();
  
-            var result = parser.Search<IUser>(cri);
-            cri.Conditions[0].FieldName = "UserCode";
+        //    var result = parser.Search<IUser>(cri);
+        //    cri.Conditions[0].FieldName = "UserCode";
 
-            var result1 = parser.Search<IEmployee>(cri);
-            if (result.ResultFlag&& result1.ResultFlag)
-            {
-                return new Tuple<IUser, IEmployee>(result.BusinessObjects.FirstOrDefault(), result1.BusinessObjects.FirstOrDefault());
-                //return result.BusinessObjects.FirstOrDefault();
-            }
-            else
-                throw new Exception(result.ResultMessage);
-        }
+        //    var result1 = parser.Search<IEmployee>(cri);
+        //    if (result.ResultFlag&& result1.ResultFlag)
+        //    {
+        //        return new Tuple<IUser, IEmployee>(result.BusinessObjects.FirstOrDefault(), result1.BusinessObjects.FirstOrDefault());
+        //        //return result.BusinessObjects.FirstOrDefault();
+        //    }
+        //    else
+        //        throw new Exception(result.ResultMessage);
+        //}
 
 
         /// <summary>
@@ -164,7 +165,7 @@ namespace MagicBox.BusinessLogic
                 throw (ex);
             }
         }
-        
+
         /// <summary>
         /// 获取用户的分支
         /// </summary>

@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MagicBox.Common.WebApi;
-using MagicBox.Models;
+using SmartOffice.Models;
 
 namespace MagicBox.BusinessLogic
 {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using MagicBox.Common.Attribute;
 
-namespace MagicBox
+namespace SmartOffice
 {
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
@@ -63,6 +63,8 @@ namespace MagicBox
             Descending,
 
         }
+
+        
     }
 }
 

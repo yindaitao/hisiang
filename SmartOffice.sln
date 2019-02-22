@@ -25,13 +25,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\CompanyHistory.xml = DataStructures\CompanyHistory.xml
 		DataStructures\CompanyReview.xml = DataStructures\CompanyReview.xml
 		DataStructures\Employee.xml = DataStructures\Employee.xml
-		DataStructures\Menu.xml = DataStructures\Menu.xml
-		DataStructures\Organization.xml = DataStructures\Organization.xml
 		DataStructures\Recruit.xml = DataStructures\Recruit.xml
 		DataStructures\Role.xml = DataStructures\Role.xml
 		DataStructures\Salary.xml = DataStructures\Salary.xml
 		DataStructures\SalaryItem.xml = DataStructures\SalaryItem.xml
-		DataStructures\User.xml = DataStructures\User.xml
 		DataStructures\WorkRecord.xml = DataStructures\WorkRecord.xml
 	EndProjectSection
 EndProject
@@ -41,6 +38,20 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SqlScript", "SqlScript", "{
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.UnitTest", "SmartOffice.UnitTest\SmartOffice.UnitTest.csproj", "{4007074F-8534-4141-A308-614B74357484}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox.System", "{0865E06C-C300-4B9C-A3A7-F1D6CF8068B2}"
+	ProjectSection(SolutionItems) = preProject
+		DataStructures\MagicBox.System\AlertMessage.xml = DataStructures\MagicBox.System\AlertMessage.xml
+		DataStructures\MagicBox.System\ApprovalNote.xml = DataStructures\MagicBox.System\ApprovalNote.xml
+		DataStructures\MagicBox.System\ApprovalStage.xml = DataStructures\MagicBox.System\ApprovalStage.xml
+		DataStructures\MagicBox.System\ApprovalTemplate.xml = DataStructures\MagicBox.System\ApprovalTemplate.xml
+		DataStructures\MagicBox.System\Authorization.xml = DataStructures\MagicBox.System\Authorization.xml
+		DataStructures\MagicBox.System\Initialize.xml = DataStructures\MagicBox.System\Initialize.xml
+		DataStructures\MagicBox.System\Menu.xml = DataStructures\MagicBox.System\Menu.xml
+		DataStructures\MagicBox.System\Organization.xml = DataStructures\MagicBox.System\Organization.xml
+		DataStructures\MagicBox.System\Report.xml = DataStructures\MagicBox.System\Report.xml
+		DataStructures\MagicBox.System\User.xml = DataStructures\MagicBox.System\User.xml
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -67,5 +78,11 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{0865E06C-C300-4B9C-A3A7-F1D6CF8068B2} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {666CEBB7-804C-4C55-83FC-7CFACC6C4C2A}
 	EndGlobalSection
 EndGlobal

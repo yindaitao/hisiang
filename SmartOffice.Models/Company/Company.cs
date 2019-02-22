@@ -5,7 +5,7 @@ using System.Text;
 using MagicBox;
 using MagicBox.Core;
 
-namespace MagicBox.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 公司

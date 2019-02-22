@@ -2,7 +2,7 @@ using System;
 using MagicBox;
 using MagicBox.Core;
 
-namespace MagicBox.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 用户
@@ -39,7 +39,8 @@ namespace MagicBox.Models
         /// <summary>
         /// 组织机构
         /// </summary>
-        System.String Organization { get; set; }
+        System.String OrganizationCode { get; set; }
+        System.String OrganizationName { get; set; }
 
         /// <summary>
         /// 超级用户

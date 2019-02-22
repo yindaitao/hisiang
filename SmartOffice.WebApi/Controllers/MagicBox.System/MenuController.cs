@@ -1,14 +1,11 @@
 ﻿using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
-using MagicBox.Models;
 using MagicBox.WebApi;
+using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Web.Http;
-using System.Web.Http.Cors;
 using static MagicBox.BusinessLogic.MenuManager;
 
 namespace MagicBox.Controllers

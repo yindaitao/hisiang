@@ -6,6 +6,7 @@ using Newtonsoft.Json;
 using MagicBox.WebApi;
 using MagicBox.Common.WebApi;
 using MagicBox.Models;
+using SmartOffice.BusinessLogic;
 
 namespace MagicBox.Controllers
 {

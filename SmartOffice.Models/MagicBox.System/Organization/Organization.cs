@@ -37,22 +37,32 @@ namespace MagicBox.Models
         /// 可用
         /// </summary>
         [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "Y")]
-        public Enumerator.emYesOrNo Activated
+        public MagicBoxEnumerator.emYesOrNo Activated
         {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated", value); }
         }
-        
+
         /// <summary>
         /// 创建人
         /// </summary>
-        [PropertyMapping(FieldName = "Creator", DbType = typeof(Int32))]
-        public System.Int32 Creator
+        [PropertyMapping(FieldName = "CreatorId", DbType = typeof(Int32))]
+        public System.Int32 CreatorId
         {
-            get { return this.GetPropertyValue<System.Int32>("Creator"); }
-            set { this.SetPropertyValue<System.Int32>("Creator", value); }
+            get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
+            set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
+        /// <summary>
+        /// 创建人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "Creator", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "CreatorId", RightField = "UserId")]
+        public System.String Creator
+        {
+            get { return this.GetPropertyValue<System.String>("Creator"); }
+            set { this.SetPropertyValue<System.String>("Creator", value); }
+        }
+
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -62,17 +72,26 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人
         /// </summary>
-        [PropertyMapping(FieldName = "Updator", DbType = typeof(Int32))]
-        public System.Int32? Updator
+        [PropertyMapping(FieldName = "UpdatorId", DbType = typeof(Int32))]
+        public System.Int32? UpdatorId
         {
-            get { return this.GetPropertyValue<System.Int32?>("Updator"); }
-            set { this.SetPropertyValue<System.Int32?>("Updator", value); }
+            get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
+            set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+        /// <summary>
+        /// 更新人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "Updator", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "UpdatorId", RightField = "UserId")]
+        public System.String Updator
+        {
+            get { return this.GetPropertyValue<System.String>("Updator"); }
+            set { this.SetPropertyValue<System.String>("Updator", value); }
+        }
+
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -132,27 +151,35 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Name"); }
             set { this.SetPropertyValue<System.String>("Name", value); }
         }
-        
+
         /// <summary>
-        /// 上级部门编码
+        /// 类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "OrganizationType", DbType = typeof(String))]
+        public MagicBoxEnumerator.emOrganizationType OrganizationType
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emOrganizationType>("OrganizationType"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emOrganizationType>("OrganizationType", value); }
+        }
+
+        /// <summary>
+        /// 上级编码
         /// </summary>
         [PropertyMapping(FieldName = "ParentId", DbType = typeof(String))]
-        public System.String ParentId
+        public System.String ParentCode
         {
-            get { return this.GetPropertyValue<System.String>("ParentId"); }
-            set { this.SetPropertyValue<System.String>("ParentId", value); }
+            get { return this.GetPropertyValue<System.String>("ParentCode"); }
+            set { this.SetPropertyValue<System.String>("ParentCode", value); }
         }
-        
-        /// <summary>
-        /// 上级部门名称
-        /// </summary>
+
         [PropertyMapping(FieldName = "ParentName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "ParentId", RightField = "Code")]
         public System.String ParentName
         {
             get { return this.GetPropertyValue<System.String>("ParentName"); }
             set { this.SetPropertyValue<System.String>("ParentName", value); }
         }
-        
+
         /// <summary>
         /// 公司编码
         /// </summary>
@@ -166,7 +193,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 公司名称
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompnayName", LeftField = "CompanyId", RightField = "CompanyId")]
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
         public System.String CompanyName
         {
             get { return this.GetPropertyValue<System.String>("CompanyName"); }

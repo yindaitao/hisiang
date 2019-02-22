@@ -1,10 +1,8 @@
 ﻿using MagicBox.Core;
-using NewMediaOperationalPlatform.Models;
+using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using MagicBox.Models;
 
 namespace MagicBox.BusinessLogic
@@ -165,7 +163,7 @@ namespace MagicBox.BusinessLogic
             am.Subject = Subject;
             am.Content = message;
             am.isRead = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-            am.MessageType = MagicBox.MagicBoxEnumerator.emMessageType.System;
+            am.MessageType = MagicBoxEnumerator.emMessageType.System;
             am.MessageDate = DateTime.Now;
             am.CreatorId = -1;
             am.CreateDate = DateTime.Now;

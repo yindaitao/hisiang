@@ -1,6 +1,8 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.Core;
 using MagicBox.Models;
+using SmartOffice.BusinessLogic;
+using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -75,7 +77,7 @@ namespace MagicBox.BusinessLogic
             var oul = new List<OrganizationUser>();
             var cri = new Criteria();
             var con = cri.Conditions.New();
-            con.FieldName = "Parent";
+            con.FieldName = "ParentId";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = organizationCode;
             var parser = new BusinessObjectParser();

@@ -42,17 +42,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
         }
-        
+
         /// <summary>
         /// 创建人
         /// </summary>
-        [PropertyMapping(FieldName = "Creator", DbType = typeof(Int32))]
-        public System.Int32 Creator
+        [PropertyMapping(FieldName = "CreatorId", DbType = typeof(Int32))]
+        public System.Int32 CreatorId
         {
-            get { return this.GetPropertyValue<System.Int32>("Creator"); }
-            set { this.SetPropertyValue<System.Int32>("Creator", value); }
+            get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
+            set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
+        /// <summary>
+        /// 创建人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "Creator", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "CreatorId", RightField = "UserId")]
+        public System.String Creator
+        {
+            get { return this.GetPropertyValue<System.String>("Creator"); }
+            set { this.SetPropertyValue<System.String>("Creator", value); }
+        }
+
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -62,17 +72,26 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人
         /// </summary>
-        [PropertyMapping(FieldName = "Updator", DbType = typeof(Int32))]
-        public System.Int32? Updator
+        [PropertyMapping(FieldName = "UpdatorId", DbType = typeof(Int32))]
+        public System.Int32? UpdatorId
         {
-            get { return this.GetPropertyValue<System.Int32?>("Updator"); }
-            set { this.SetPropertyValue<System.Int32?>("Updator", value); }
+            get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
+            set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+        /// <summary>
+        /// 更新人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "Updator", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "UpdatorId", RightField = "UserId")]
+        public System.String Updator
+        {
+            get { return this.GetPropertyValue<System.String>("Updator"); }
+            set { this.SetPropertyValue<System.String>("Updator", value); }
+        }
+
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -152,25 +171,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Parent"); }
             set { this.SetPropertyValue<System.String>("Parent", value); }
         }
-        
+
         /// <summary>
         /// 菜单类型
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "MenuType", DbType = typeof(String), DefaultValue = "U")]
-        public Enumerator.emMenuType MenuType
+        public MagicBoxEnumerator.emMenuType MenuType
         {
-            get { return this.GetPropertyValue<Enumerator.emMenuType>("MenuType"); }
-            set { this.SetPropertyValue<Enumerator.emMenuType>("MenuType", value); }
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emMenuType>("MenuType"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emMenuType>("MenuType", value); }
         }
-        
+
         /// <summary>
         /// 菜单数据类型
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "MenuDataType", DbType = typeof(String), DefaultValue = "O")]
-        public Enumerator.emMenuDataType MenuDataType
+        public MagicBoxEnumerator.emMenuDataType MenuDataType
         {
-            get { return this.GetPropertyValue<Enumerator.emMenuDataType>("MenuDataType"); }
-            set { this.SetPropertyValue<Enumerator.emMenuDataType>("MenuDataType", value); }
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emMenuDataType>("MenuDataType"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emMenuDataType>("MenuDataType", value); }
         }
         
         /// <summary>

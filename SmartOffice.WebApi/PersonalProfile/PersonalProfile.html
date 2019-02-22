@@ -1,0 +1,84 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <button type="button" class="close" aria-hidden="true" data-bind="click: closing">&times;</button>
+                    <h4 class="viewform-title">个人中心</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="PersonalProfile-frame">
+                        <div class="row">
+                            <ul id="HtmlStringTemplate-PersonalProfile-tabs" class="nav nav-tabs">
+                                <li class="active">
+                                    <a href="#HtmlStringTemplate-PersonalProfile-baseinfo">待办事项</a>
+                                </li>
+                                <li>
+                                    <a href="#HtmlStringTemplate-PersonalProfile-approveinfo">已清事项</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div id="HtmlStringTemplate-PersonalProfile-baseinfo" class="tab-pane fade in active">
+                                    <div class="panel-tab">
+                                        <div class="row">
+                                            <!--<div id="HtmlStringTemplate-gridview" class="PersonalProfile-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="20">#</th>
+                                                            <th width="100">事项类型</th>
+                                                            <th width="100"></th>
+                                                            <th width="150">资金编码</th>
+                                                            <th width="150">金额</th>
+                                                            <th width="150">备注</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:IncomingPayment.IncomingPaymentStatements">
+                                                        <tr>
+                                                            <td data-bind="text:$index()+1" data-edit="false"></td>
+                                                            <td data-bind="text:BaseType"></td>
+                                                            <td data-bind="text:BaseEntry"></td>
+                                                            <td data-bind="text:FinanceCode"></td>
+                                                            <td data-bind="text:Balance"></td>
+                                                            <td data-bind="text:Remarks"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>-->
+                                        </div>
+                                        <div class="row">
+                                            <div class="row" data-bind="visible:webSocketConnnected()===false">
+                                                <div class="col-sm-12">
+                                                    <button type="button" class="btn btn-default btn-sm btn-group-justified" data-bind="click:connect">连接</button>
+                                                </div>
+                                            </div>
+                                            <div class="row" data-bind="visible:webSocketConnnected()">                                               
+                                                <div class="row">
+                                                    <div class="col-sm-10">
+                                                        <input id="HtmlStringTemplate-message" type="text" class="form-control input-sm" placeholder="编辑信息内容……" data-bind="value:message, valueUpdate: 'afterkeydown', event:{keypress:enterSend}" />
+                                                    </div>
+                                                    <div class="col-sm-2">
+                                                        <button type="button" class="btn btn-default btn-sm btn-group-justified" data-bind="click:send">发送</button>
+                                                    </div>
+                                                </div>
+                                                <div class="row chatDetails" data-bind="html:chatDetails">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="HtmlStringTemplate-PersonalProfile-approveinfo" class="tab-pane fade">
+                                    <div class="panel-tab">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

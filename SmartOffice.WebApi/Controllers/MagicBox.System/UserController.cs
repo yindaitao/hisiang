@@ -12,6 +12,7 @@ using System.Configuration;
 using System.IO;
 using static MagicBox.Common.WebApi.WebApiMethod;
 using Newtonsoft.Json;
+using SmartOffice.Models;
 
 namespace MagicBox.Controllers
 {

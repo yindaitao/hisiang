@@ -1,13 +1,15 @@
 ﻿using MagicBox.Common.JSONConverter;
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
-using MagicBox.Models;
+using SmartOffice.Models;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using SmartOffice.BusinessLogic;
+using MagicBox.Models;
 
 namespace MagicBox.BusinessLogic
 {
