@@ -1,0 +1,351 @@
+﻿using FreightForwarderResourcePlanning.BusinessLogic;
+using MagicBox.BusinessLogic;
+using MagicBox.Log;
+using MagicBox.WebApi;
+using MagicBox.WeChat;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web;
+using System.Web.Http;
+
+namespace SmartOffice.WebApi.Controllers
+{
+    /// <summary>
+    /// WeChat
+    /// </summary>
+    [Authorize]
+    public class WeChatController : ApiControllerManager
+    {
+        /// <summary>
+        /// 生成临时二维码
+        /// </summary>
+        /// <returns></returns>
+        [Zip]
+        [HttpGet]
+        [Route("api/WeChat/followQRCode")]
+        public string FollowQRCode()
+        {
+            try
+            {
+                var value = "follow:" + CurrentUserId.ToString();
+                var url = MagicBox.WeChat.SDK.CreateQRCode(600, value);
+                return url;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 接收微信发的信息
+        /// </summary>
+        [Zip]
+        [AcceptVerbs("GET", "POST")]
+        [AllowAnonymous]
+        [Route("api/WeChat/PushMsg_RedirectURL")]
+        public IHttpActionResult SendMessage(string type)
+        {
+            try
+            {
+                var url = "";
+                string code = System.Web.HttpContext.Current.Request.QueryString["code"];
+                var acessToken = SDK.GetWeChatAccessToken(code);
+                var openId = acessToken.openid;
+                var user = UserManager.GetUser(openId);
+                var MyCode = new Dictionary<string, string>()
+                    {
+                        //{"", userId}//键名必须为空
+                        { "UserID",user.UserId.ToString()},
+                        { "NowDate",DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")},
+                    };
+                //CryptoHelper helper = new CryptoHelper();
+                //string EncryptedCode = helper.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
+                DESEncrypt encrypt = new DESEncrypt();
+                string EncryptedCode = encrypt.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
+                Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(Request.RequestUri));
+                switch (type)
+                {
+                    case "BusinessPartner":
+                        string BPCode = System.Web.HttpContext.Current.Request.QueryString["BPCode"];
+                        url = System.Configuration.ConfigurationManager.AppSettings["url"] + "/WeChat/#/pages/BusinessPartner/BusinessPartner?code=" + EncryptedCode + "&detail=" + BPCode;
+                        break;
+                    case "PaymentRequest":
+                        string DocEntry = System.Web.HttpContext.Current.Request.QueryString["DocEntry"];
+                        url = System.Configuration.ConfigurationManager.AppSettings["url"] + "/WeChat/#/pages/PaymentRequest/PaymentRequest?code=" + EncryptedCode + "&detail=" + DocEntry;
+                        break;
+                }
+
+                return Redirect(url);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 采购点击事件
+        /// </summary>
+        /// <param name="menuId"></param>
+        [Zip]
+        [HttpGet]
+        [AllowAnonymous]
+        [Route("api/WeChat/MenuClick")]
+        public IHttpActionResult MenuClick(string menuId)
+        {
+            var url = System.Configuration.ConfigurationManager.AppSettings["url"];
+            try
+            {
+                string code = System.Web.HttpContext.Current.Request.QueryString["code"];
+                Logger.Writer("code:" + code);
+                if (string.IsNullOrEmpty(code) == false)
+                {
+                    var acessToken = SDK.GetWeChatAccessToken(code);
+                    var openId = acessToken.openid;
+                    var user = UserManager.GetUser(openId);
+                    var MyCode = new Dictionary<string, string>()
+                    {
+                        //{"", userId}//键名必须为空
+                        { "UserID",user.UserId.ToString()},
+                        { "NowDate",DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")},
+                    };
+                    //CryptoHelper helper = new CryptoHelper();
+                    //string EncryptedCode = helper.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
+                    DESEncrypt encrypt = new DESEncrypt();
+                    string EncryptedCode = encrypt.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
+                    EncryptedCode = HttpUtility.UrlEncode(EncryptedCode);
+                    if (user != null)
+                    {
+                        var userId = user.UserId;
+                        string state = System.Web.HttpContext.Current.Request.QueryString["state"];
+                        switch (state)
+                        {
+                            case "first":
+                                url = url + "/WeChat/#/pages/BusinessPartnerList/BusinessPartnerList?code=" + EncryptedCode;
+                                break;
+                            case "second":
+                                url = url + "/WeChat/#/pages/PaymentRequestList/PaymentRequestList?code=" + EncryptedCode;
+                                break;
+                            case "third":
+                                break;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+            Logger.Writer("重定向地址：" + url);
+            return Redirect(url);
+        }
+
+        /// <summary>
+        /// 处理微信返回的数据
+        /// </summary>
+        /// <param name="stream"></param>
+        private string ParserWeChatMessage(string content)
+        {
+            try
+            {
+                Logger.Writer(content);
+                var xml = new System.Xml.XmlDocument();
+                xml.LoadXml(content);
+                var entity = new WeChatMessage
+                {
+                    ToUserName = GetXmlNodeValue(xml, "xml/ToUserName"),
+                    FromUserName = GetXmlNodeValue(xml, "xml/FromUserName"),
+                    CreateTime = GetXmlNodeValue(xml, "xml/CreateTime"),
+                    MsgType = GetXmlNodeValue(xml, "xml/MsgType"),
+                    Content = GetXmlNodeValue(xml, "xml/Content"),
+                    MsgId = GetXmlNodeValue(xml, "xml/MsgId"),
+                    Event = GetXmlNodeValue(xml, "xml/Event"),
+                    EventKey = GetXmlNodeValue(xml, "xml/EventKey"),
+                    MenuId = GetXmlNodeValue(xml, "xml/MenuId"),
+                    Ticket = GetXmlNodeValue(xml, "xml/Ticket"),
+                };
+                return HandleWeChatMessage(entity);
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 获取XML结节的值
+        /// </summary>
+        /// <param name="xml"></param>
+        /// <param name="xPath"></param>
+        /// <returns></returns>
+        private string GetXmlNodeValue(System.Xml.XmlDocument xml, string xPath)
+        {
+            try
+            {
+                if (xml.SelectSingleNode(xPath) == null)
+                    return null;
+                else
+                {
+                    var value = xml.SelectSingleNode(xPath).InnerText;
+                    return value;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(xPath + " - " + ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// 微信消息
+        /// </summary>
+        private class WeChatMessage
+        {
+            public string ToUserName { get; set; }
+            public string FromUserName { get; set; }
+            public string CreateTime { get; set; }
+            public string MsgType { get; set; }
+            public string Content { get; set; }
+            public string Event { get; set; }
+            public string EventKey { get; set; }
+            public string MenuId { get; set; }
+            public string Ticket { get; set; }
+            public string MsgId { get; set; }
+        }
+
+        /// <summary>
+        /// 处理消息
+        /// </summary>
+        /// <param name="entity"></param>
+        private string HandleWeChatMessage(WeChatMessage entity)
+        {
+            var resultMessage = string.Empty;
+            //事件处理
+            switch (entity.MsgType)
+            {
+                case "text":
+                    resultMessage = PackagingMessage(entity, "很高兴收到您的信息！");
+                    break;
+                case "event":
+                    switch (entity.Event)
+                    {
+                        //订阅、关注
+                        case "subscribe":
+                            if (string.IsNullOrEmpty(entity.EventKey))
+                            {
+                                #region 不还参数的关注
+                                Follow(entity);
+                                #endregion
+                            }
+                            else
+                            {
+                                #region 带参数的关注
+                                Follow(entity.EventKey, entity);
+                                #endregion
+                            }
+                            break;
+                        //菜单点击事件
+                        case "VIEW":
+                            MenuClickEvent(entity.FromUserName, entity.MenuId);
+                            break;
+                    }
+                    break;
+            }
+            return resultMessage;
+        }
+
+        /// <summary>
+        /// 关注
+        /// </summary>
+        /// <param name="entity"></param>
+        private void Follow(WeChatMessage entity)
+        {
+
+        }
+
+        /// <summary>
+        /// 带参数的关注
+        /// </summary>
+        /// <param name="qrscene"></param>
+        /// <param name="entity"></param>
+        private void Follow(string qrscene, WeChatMessage entity)
+        {
+            if (qrscene.StartsWith("qrscene_follow:"))
+            {
+                var str = qrscene.Split(':')[1];
+                int userId;
+                if (int.TryParse(str, out userId) == false) return;
+                var openId = entity.FromUserName;
+                var manager = new UserManager();
+                manager.WeChatBinding(Convert.ToInt32(userId), openId);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="OpenId"></param>
+        /// <param name="MenuId"></param>
+        private void MenuClickEvent(string OpenId, string MenuId)
+        {
+
+        }
+
+        /// <summary>
+        /// 打开文件消息
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="message"></param>
+        /// <returns></returns>
+        private string PackagingMessage(WeChatMessage entity, string message)
+        {
+            var template = @"
+                     <xml>
+                     <ToUserName><![CDATA[{0}]]></ToUserName>
+                     <FromUserName><![CDATA[{1}]]></FromUserName> 
+                     <CreateTime>{2}</CreateTime>
+                     <MsgType><![CDATA[text]]></MsgType>
+                     <Content><![CDATA[{3}]]></Content>
+                     </xml>
+                     ";
+            return string.Format(template, entity.FromUserName, entity.ToUserName, GetNowDatetime(), message);
+        }
+
+        /// <summary>
+        /// 获取当前时间的整型类型
+        /// </summary>
+        /// <returns></returns>
+        private string GetNowDatetime()
+        {
+            //设置初始时间
+            DateTime start = new DateTime(1970, 1, 1);
+            //获取当前时间，距离开始时间的秒数
+            long cur = (long)(DateTime.Now - start).TotalSeconds;
+            return cur.ToString();
+        }
+
+        /// <summary>
+        /// 把整型类型转为时间
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        private DateTime ConvertDateTime(long value)
+        {
+            //设置初始时间
+            DateTime start = new DateTime(1970, 1, 1);
+
+            //根据记录开始时间的秒数，计算时间
+            DateTime datetime = start.AddSeconds(value);
+            return datetime;
+        }
+    }
+
+
+}

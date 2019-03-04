@@ -92,6 +92,18 @@ namespace MagicBox.BusinessLogic
             var treeList = GetUserMenuAuth(treeMenuList, null, UserId);
             return treeList;
         }
+
+        /// <summary>
+        /// 获取移动端菜单权限
+        /// </summary>
+        /// <returns></returns>
+        public IList<UserAuthorization> GetUserAuthorization_Mobile(int? UserId)
+        {
+            var manager = new MenuManager();
+            var treeMenuList = manager.GetTreeMenu(null,"-2");
+            var treeList = GetUserMenuAuth(treeMenuList, null, UserId);
+            return treeList;
+        }
         /// <summary>
         /// 获取用户菜单权限
         /// </summary>

@@ -266,8 +266,8 @@ define(function () {
                     var zindexs = new Array();
                     var zindex = 100;
                     var top = 60;
-                    //var left = $(".page-sidebar").width() + 20;//  40;
-                    var left = $(".page-sidebar").width() + 600;//  40;
+                    var left = $(".page-sidebar").width() + 20;//  40;
+                    //var left = $(".page-sidebar").width() + 600;//  40;
                     $("div.viewform.fade.in").each(function () {
                         zindexs.push({ "zindex": $(this).css("z-index"), "top": $(this).position().top, "left": $(this).position().left });
                     })

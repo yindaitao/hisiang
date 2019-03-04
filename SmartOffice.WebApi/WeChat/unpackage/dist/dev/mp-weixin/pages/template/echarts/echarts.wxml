@@ -1,0 +1,2 @@
+<import src="./echarts.vue.wxml" />
+    <template is="38e40500" data="{{ ...$root['0'], $root }}"/>

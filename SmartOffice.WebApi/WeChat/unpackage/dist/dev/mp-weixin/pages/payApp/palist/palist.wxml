@@ -1,0 +1,2 @@
+<import src="./palist.vue.wxml" />
+    <template is="8ec209ee" data="{{ ...$root['0'], $root }}"/>

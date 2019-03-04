@@ -161,14 +161,36 @@ namespace MagicBox.BusinessLogic
         {
             var cri = new Criteria();
             var con = cri.Conditions.New();
-            con.FieldName = "Parent";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = parent;
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "Activated";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "Y";
+            
+            if (parent == "-1")
+            {
+                con.BracketOpenNum = 1;
+                con.FieldName = "Parent";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = parent;
+                con.Relationship = Relationship.OR;
+                con = cri.Conditions.New();
+                con.FieldName = "Parent";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "-2";
+                con.BracketCloseNum = 1;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Activated";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "Y";
+            }
+            else
+            {
+                con.FieldName = "Parent";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = parent;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Activated";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "Y";
+            }
             if (cons != null)
             {
                 con.Relationship = Relationship.AND;

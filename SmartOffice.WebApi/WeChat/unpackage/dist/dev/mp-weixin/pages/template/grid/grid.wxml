@@ -1,0 +1,2 @@
+<import src="./grid.vue.wxml" />
+    <template is="4d790d4a" data="{{ ...$root['0'], $root }}"/>

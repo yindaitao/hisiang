@@ -37,10 +37,26 @@ namespace MagicBox.Controllers
             }
         }
 
-        [Zip]
+        
         [HttpPost]
         [Route("api/Menu/GetAllMenu")]
         public List<TreeMenu> GetAllMenu()
+        {
+            try
+            {
+                var manager = new MenuManager();
+                return manager.GetTreeMenu().ToList();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        [Zip]
+        [HttpPost]
+        [Route("api/Menu/GetAllMenu1111")]
+        public List<TreeMenu> GetAllMenu1111()
         {
             try
             {

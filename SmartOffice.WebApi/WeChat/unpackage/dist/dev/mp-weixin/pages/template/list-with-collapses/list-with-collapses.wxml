@@ -1,0 +1,2 @@
+<import src="./list-with-collapses.vue.wxml" />
+    <template is="d751e330" data="{{ ...$root['0'], $root }}"/>

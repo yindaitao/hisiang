@@ -1,0 +1,2 @@
+<import src="./paform.vue.wxml" />
+    <template is="ece7b76e" data="{{ ...$root['0'], $root }}"/>

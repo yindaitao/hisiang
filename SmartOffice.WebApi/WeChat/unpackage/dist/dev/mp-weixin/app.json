@@ -1,0 +1,101 @@
+{
+  "pages": [
+    "pages/index/menu",
+    "pages/tabBar/API/API",
+    "pages/tabBar/personpage/personpage",
+    "pages/login/login",
+    "pages/index/index",
+    "pages/workorder/wodetail/wodetail",
+    "pages/workorder/woform/woform",
+    "pages/index/test",
+    "pages/costReim/list/list",
+    "pages/costReim/form/form",
+    "pages/person/personpage",
+    "pages/costApp/caform/caform",
+    "pages/costApp/calist/calist",
+    "pages/users/uform/uform",
+    "pages/users/ulist/ulist",
+    "pages/department/depform/depform",
+    "pages/department/deplist/deplist",
+    "pages/payApp/paform/paform",
+    "pages/payApp/palist/palist",
+    "pages/ReseFund/rfform/rfform",
+    "pages/ReseFund/rflist/rflist"
+  ],
+  "subPackages": [
+    {
+      "root": "pages/template",
+      "pages": [
+        "number-box/number-box",
+        "product-list/product-list",
+        "uparse-md/uparse-md",
+        "uparse-html/uparse-html",
+        "md-editor/md-editor",
+        "qrcode/qrcode",
+        "crop/crop",
+        "echarts/echarts",
+        "gesture-lock/gesture-lock",
+        "nav-default/nav-default",
+        "mpvue-picker/mpvue-picker",
+        "drawer/drawer",
+        "load-more/load-more",
+        "left-category/left-category",
+        "segmented-control/segmented-control",
+        "list-with-collapses/list-with-collapses",
+        "list-triplex-row/list-triplex-row",
+        "list2detail-list/list2detail-list",
+        "list2detail-detail/list2detail-detail",
+        "popup/popup",
+        "tabbar/tabbar",
+        "tabbar/detail/detail",
+        "media-list/media-list",
+        "index-list/index-list",
+        "grid/grid",
+        "grid-pagination/grid-pagination",
+        "badge/badge",
+        "accordion/accordion",
+        "cardview/cardview",
+        "list-with-badges/list-with-badges",
+        "lazy-load/lazy-load",
+        "lazy-load-custom/lazy-load-custom",
+        "im-chat/im-chat",
+        "nav-bar/nav-bar",
+        "scrollmsg/scrollmsg",
+        "steps/steps",
+        "comments/comments",
+        "timeline/timeline",
+        "tag/tag",
+        "countdown/countdown",
+        "datachecker/datachecker",
+        "sbanner/sbanner"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Hello uniapp",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "usingComponents": {},
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#007AFF",
+    "borderStyle": "black",
+    "backgroundColor": "#F8F8F8",
+    "list": [
+      {
+        "pagePath": "pages/index/menu",
+        "iconPath": "static/template.png",
+        "selectedIconPath": "static/templateHL.png",
+        "text": "首页菜单"
+      },
+      {
+        "pagePath": "pages/tabBar/personpage/personpage",
+        "iconPath": "static/mime.png",
+        "selectedIconPath": "static/mimeHL.png",
+        "text": "我的"
+      }
+    ]
+  }
+}

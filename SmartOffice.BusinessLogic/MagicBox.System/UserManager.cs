@@ -79,7 +79,51 @@ namespace MagicBox.BusinessLogic
             else
                 throw new Exception(result.ResultMessage);
         }
-
+        /// <summary>
+        /// 获取微信号获取用户信息
+        /// </summary>
+        /// <param name="OpenId"></param>
+        /// <returns></returns>
+        public static IUser GetUser(string OpenId)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "WechatOpenID";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = OpenId;
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IUser>(cri);
+            if (result.ResultFlag)
+            {
+                return result.BusinessObjects.FirstOrDefault();
+            }
+            else
+                throw new Exception(result.ResultMessage);
+        }
+        /// <summary>
+        /// 绑定微信号
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="openId"></param>
+        public void WeChatBinding(int userId, string openId)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "UserId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = userId;
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IUser>(cri);
+            if (result.ResultFlag)
+            {
+                var user = result.BusinessObjects.FirstOrDefault();
+                if (user != null)
+                {
+                    user.WechatOpenID = openId;
+                    parser.Save<IUser>(user);
+                }
+            }
+        }
         //public static Tuple<IUser,IEmployee> GetCurrentUserAll(int userId)
         //{
         //    var cri = new Criteria();
@@ -90,7 +134,7 @@ namespace MagicBox.BusinessLogic
         //    con.Operation = emOperateSymbol.EQUAL;
         //    con.ConditionValue = userId;
         //    BusinessObjectParser parser = new BusinessObjectParser();
- 
+
         //    var result = parser.Search<IUser>(cri);
         //    cri.Conditions[0].FieldName = "UserCode";
 
