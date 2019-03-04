@@ -11,6 +11,9 @@
         Authorization: "/MagicBox.System/Authorization/AuthorizationViewModel",
         OrganizationListViewModel: "/MagicBox.System/Organization/OrganizationListViewModel",
         Debug: "/debug/Debug",
+        ApprovalStageListViewModel: "/MagicBox.System/ApprovalStage/ApprovalStageListViewModel",
+        ApprovalTemplateListViewModel: "/MagicBox.System/ApprovalTemplate/ApprovalTemplateListViewModel",
+        ApprovalNoteListViewModel: "/MagicBox.System/ApprovalNote/ApprovalNoteListViewModel",
         ChatViewModel: "/Chat/ChatViewModel",
         selfPageViewModel: "/Views/first/selfPage",
         /*=====================================================================================*/
@@ -20,12 +23,14 @@
 define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewModel', 'ChangedPassword'
     , 'Authorization', 'OrganizationListViewModel', 'Debug', "ChatViewModel", "selfPageViewModel"
     /*=====================================================================================*/
-    , "router"
+    , "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
+    "ChatViewModel", "selfPageViewModel"
 ],
     function (Layout, MagicBoxGridview, PersonalProfile, Menu, UserListViewModel, ChangedPassword
         , Authorization, OrganizationListViewModel, Debug, ChatViewModel, selfPageViewModel
         /*=====================================================================================*/
-        , router
+        , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,
+        ChatViewModel, selfPageViewModel
     ) {
         return function Platform(app) {
             var self = this;
@@ -307,6 +312,42 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                             modelType: "Debug",
                             htmlURL: "debug/Debug.html",
                             factory: Debug,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+                        });
+                        break;
+                    case "ApprovalStageList":
+                        //审批阶段 
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "MagicBox.System/ApprovalStage/ApprovalStageList.html",
+                            factory: ApprovalStageListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+                        });
+                        break;
+                    case "ApprovalTemplateList":
+                        //审批模板
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "MagicBox.System/ApprovalTemplate/ApprovalTemplateList.html",
+                            factory: ApprovalTemplateListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+                        });
+                        break;
+                    case "ApprovalNoteList":
+                        //审批记录
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "MagicBox.System/ApprovalNote/ApprovalNoteList.html",
+                            factory: ApprovalNoteListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             },
