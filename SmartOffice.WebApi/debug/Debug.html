@@ -1,0 +1,87 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <button type="button" class="close" aria-hidden="true" data-bind="click: closing">&times;</button>
+                    <h4 class="viewform-title" id="HtmlStringTemplateFormTitle">调试</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="Simple-frame">
+                        <div class="row">
+                            <div class="col-md-10 text-md-center">
+                                <h1>Debug
+                                <button class="btn btn-lg" data-bind="click: TestSAPConnect">SAP Connect</button>
+                                </h1>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <hr />
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2 text-md-right">
+                                <label class="form-control-label">地址：</label>
+                            </div>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control" placeholder="请输入调试地址" data-bind="value:URL " />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2 text-md-right">
+                                <label class="form-control-label">调用方法：</label>
+                            </div>
+                            <div class="col-md-8">
+                                <select class="form-control" data-bind="value:Method">
+                                    <option value="GET">GET</option>
+                                    <option value="POST">POST</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2 text-md-right">
+                                <label class="form-control-label">内容类型：</label>
+                            </div>
+                            <div class="col-md-8">
+                                <select class="form-control" data-bind="value:contentType">
+                                    <option value="application/json">application/json</option>
+                                    <option value="text/xml">text/xml</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2 text-md-right">
+                                <label class="col-form-label">JSON Data:</label>
+                            </div>
+                            <div class="col-md-8">
+                                <textarea rows="10" class="form-control" placeholder="请输入JSON字符串" data-bind="value:JSONDATA "></textarea>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <hr />
+                        </div>
+                        <div class="row">
+                            <div class="col-md-10">
+                                <div class="col-md-6 text-md-center">
+                                    <button type="button" class="btn btn-warning" data-bind="click:Save">提交</button>
+                                </div>
+                                <div class="col-md-6 text-md-center">
+                                    <button type="button" class="btn btn-primary" data-bind="click:reset">重置</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-10">
+                                <article style="height:200px;overflow:auto;width:700px" data-bind="text:response"></article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
