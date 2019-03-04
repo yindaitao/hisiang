@@ -48,8 +48,59 @@ namespace SmartOffice.WebApi.Controllers
         [Zip]
         [AcceptVerbs("GET", "POST")]
         [AllowAnonymous]
+        [Route("api/WeChat/WeChatMessage")]
+        public void SendMessage()
+        {
+            try
+            {
+                string echoString = System.Web.HttpContext.Current.Request.QueryString["echoStr"];
+                string signature = System.Web.HttpContext.Current.Request.QueryString["signature"];
+                string timestamp = System.Web.HttpContext.Current.Request.QueryString["timestamp"];
+                string nonce = System.Web.HttpContext.Current.Request.QueryString["nonce"];
+                string token = System.Configuration.ConfigurationManager.AppSettings["token"];
+                if (SDK.CheckSignature(token, signature, timestamp, nonce) == false)
+                {
+                    //此请求非微信发起，不予处理
+                    return;
+                }
+
+                var request = ControllerContext.Request;
+                if (request.Method == HttpMethod.Post)
+                {
+                    if (request.Content.Headers.ContentLength > 0)
+                    {
+                        var content = request.Content.ReadAsStringAsync();
+                        var resultMessage = ParserWeChatMessage(content.Result);
+                        if (string.IsNullOrEmpty(resultMessage) == false)
+                        {
+                            Logger.Writer(resultMessage);
+                            System.Web.HttpContext.Current.Response.Write(resultMessage);
+                            System.Web.HttpContext.Current.Response.End();
+                        }
+                    }
+                }
+                else
+                {
+                    if (string.IsNullOrEmpty(echoString) == false)
+                    {
+                        System.Web.HttpContext.Current.Response.Write(echoString);
+                        System.Web.HttpContext.Current.Response.End();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 微信推送时重定向
+        /// </summary>
+        [AllowAnonymous]
+        [HttpGet]
         [Route("api/WeChat/PushMsg_RedirectURL")]
-        public IHttpActionResult SendMessage(string type)
+        public IHttpActionResult Get(string type)
         {
             try
             {
