@@ -293,12 +293,34 @@ namespace SmartOffice.WebApi.Controllers
                             {
                                 #region 不还参数的关注
                                 Follow(entity);
+                                resultMessage = PackagingMessage(entity, "谢谢您的关注！");
                                 #endregion
                             }
                             else
                             {
                                 #region 带参数的关注
                                 Follow(entity.EventKey, entity);
+                                resultMessage = PackagingMessage(entity, "谢谢您的关注！");
+                                #endregion
+                            }
+                            break;
+                        case "unsubscribe":
+                            UnFollow(entity.FromUserName);
+                            break;
+                        //已关注后扫码
+                        case "SCAN":
+                            if (string.IsNullOrEmpty(entity.EventKey))
+                            {
+                                #region 不还参数的关注
+                                Follow(entity);
+                                resultMessage = PackagingMessage(entity, "谢谢您的关注！");
+                                #endregion
+                            }
+                            else
+                            {
+                                #region 带参数的关注
+                                Follow(entity.EventKey, entity);
+                                resultMessage = PackagingMessage(entity, "谢谢您的关注！");
                                 #endregion
                             }
                             break;
@@ -338,7 +360,17 @@ namespace SmartOffice.WebApi.Controllers
                 manager.WeChatBinding(Convert.ToInt32(userId), openId);
             }
         }
+        /// <summary>
+        /// 取消关注
+        /// </summary>
+        /// <param name="qrscene"></param>
+        /// <param name="entity"></param>
+        private void UnFollow(string WeChatID)
+        {
+            var manager = new UserManager();
+            manager.WeChatUnBinding(WeChatID);
 
+        }
         /// <summary>
         /// 
         /// </summary>

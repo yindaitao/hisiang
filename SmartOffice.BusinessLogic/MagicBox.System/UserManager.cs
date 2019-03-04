@@ -124,6 +124,30 @@ namespace MagicBox.BusinessLogic
                 }
             }
         }
+        /// <summary>
+        /// 取消关注时删除微信号
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="openId"></param>
+        public void WeChatUnBinding(string WeChatID)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "WechatOpenID";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = WeChatID;
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IUser>(cri);
+            if (result.ResultFlag)
+            {
+                var user = result.BusinessObjects.FirstOrDefault();
+                if (user != null)
+                {
+                    user.WechatOpenID = "";
+                    parser.Save<IUser>(user);
+                }
+            }
+        }
         //public static Tuple<IUser,IEmployee> GetCurrentUserAll(int userId)
         //{
         //    var cri = new Criteria();

@@ -16,14 +16,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dlls", "Dlls", "{0F3C4D88-A
 		Dlls\MagicBox.BusinessLogic.dll = Dlls\MagicBox.BusinessLogic.dll
 		Dlls\MagicBox.Common.dll = Dlls\MagicBox.Common.dll
 		Dlls\MagicBox.Core.dll = Dlls\MagicBox.Core.dll
-		Dlls\MagicBox.Core.dll.config = Dlls\MagicBox.Core.dll.config
 		Dlls\MagicBox.Database.dll = Dlls\MagicBox.Database.dll
 		Dlls\MagicBox.Log.dll = Dlls\MagicBox.Log.dll
 		Dlls\MagicBox.WebApi.dll = Dlls\MagicBox.WebApi.dll
 		Dlls\MagicBox.WebSocket.dll = Dlls\MagicBox.WebSocket.dll
 		Dlls\MagicBox.WeChat.dll = Dlls\MagicBox.WeChat.dll
 		Dlls\Newtonsoft.Json.dll = Dlls\Newtonsoft.Json.dll
-		Dlls\Newtonsoft.Json.xml = Dlls\Newtonsoft.Json.xml
 		Dlls\System.Web.Http.Cors.dll = Dlls\System.Web.Http.Cors.dll
 	EndProjectSection
 EndProject
