@@ -2279,6 +2279,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ApplicationOAuthProvider.cs" />
+    <Compile Include="Controllers\LeaveController.cs" />
     <Compile Include="Controllers\MagicBox.System\AccountController.cs" />
     <Compile Include="Controllers\MagicBox.System\ApprovalNoteController.cs" />
     <Compile Include="Controllers\MagicBox.System\ApprovalStageController.cs" />
