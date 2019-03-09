@@ -143,6 +143,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="app.js" />
+    <Content Include="Chat\Chat.css" />
+    <Content Include="Chat\Chat.html" />
+    <Content Include="Chat\ChatViewModel.js" />
     <Content Include="Common\Common.js" />
     <Content Include="Common\Enumerator.js" />
     <Content Include="Common\handleTools.js" />

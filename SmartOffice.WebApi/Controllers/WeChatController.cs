@@ -162,32 +162,37 @@ namespace SmartOffice.WebApi.Controllers
                     var acessToken = SDK.GetWeChatAccessToken(code);
                     var openId = acessToken.openid;
                     var user = UserManager.GetUser(openId);
-                    var MyCode = new Dictionary<string, string>()
-                    {
-                        //{"", userId}//键名必须为空
-                        { "UserID",user.UserId.ToString()},
-                        { "NowDate",DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")},
-                    };
-                    //CryptoHelper helper = new CryptoHelper();
-                    //string EncryptedCode = helper.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
-                    DESEncrypt encrypt = new DESEncrypt();
-                    string EncryptedCode = encrypt.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
-                    EncryptedCode = HttpUtility.UrlEncode(EncryptedCode);
+                    
                     if (user != null)
                     {
+                        var MyCode = new Dictionary<string, string>()
+                        {
+                            //{"", userId}//键名必须为空
+                            { "UserID",user.UserId.ToString()},
+                            { "NowDate",DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")},
+                        };
+                        //CryptoHelper helper = new CryptoHelper();
+                        //string EncryptedCode = helper.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
+                        DESEncrypt encrypt = new DESEncrypt();
+                        string EncryptedCode = encrypt.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
+                        EncryptedCode = HttpUtility.UrlEncode(EncryptedCode);
                         var userId = user.UserId;
                         string state = System.Web.HttpContext.Current.Request.QueryString["state"];
                         switch (state)
                         {
                             case "first":
-                                url = url + "/WeChat/#/pages/BusinessPartnerList/BusinessPartnerList?code=" + EncryptedCode;
+                                url = url + "/WeChat/#/pages/tabBar/component/component?code=" + EncryptedCode;
                                 break;
                             case "second":
-                                url = url + "/WeChat/#/pages/PaymentRequestList/PaymentRequestList?code=" + EncryptedCode;
+                                url = url + "/WeChat/#/pages/tabBar/component/component?code=" + EncryptedCode;
                                 break;
                             case "third":
                                 break;
                         }
+                    }
+                    else//无此用户
+                    {
+                        url = url + "/WeChat/#/pages/tabBar/component/component?code=" + code;
                     }
                 }
             }
