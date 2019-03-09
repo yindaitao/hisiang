@@ -1,2 +1,0 @@
-<import src="./lazy-load-custom.vue.wxml" />
-    <template is="0d4a4bea" data="{{ ...$root['0'], $root }}"/>

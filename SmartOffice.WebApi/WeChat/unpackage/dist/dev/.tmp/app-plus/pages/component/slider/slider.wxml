@@ -1,2 +1,0 @@
-<import src="./slider.vue.wxml" />
-    <template is="1bdd320d" data="{{ ...$root['0'], $root }}"/>

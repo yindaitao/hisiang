@@ -1,2 +1,0 @@
-<import src="./scroll-view.vue.wxml" />
-    <template is="422092f9" data="{{ ...$root['0'], $root }}"/>

@@ -1,5 +1,6 @@
 ﻿using FreightForwarderResourcePlanning.BusinessLogic;
 using MagicBox.BusinessLogic;
+using MagicBox.Common.WebApi;
 using MagicBox.Log;
 using MagicBox.WebApi;
 using MagicBox.WeChat;
@@ -372,6 +373,75 @@ namespace SmartOffice.WebApi.Controllers
 
         }
         /// <summary>
+        /// 微信自动登录
+        /// </summary>
+        /// <param name="menuId"></param>
+        [HttpPost]
+        [AllowAnonymous]
+        [Route("api/WeChat/Login")]
+        public WebApiResponse Login(string code)
+        {
+            //var url = System.Configuration.ConfigurationManager.AppSettings["url"];
+            try
+            {
+                Logger.Writer("code:" + code);
+                if (string.IsNullOrEmpty(code) == false)
+                {
+                    WeChatCode weChatCode = new WeChatCode();
+
+                    //开发者测试用
+                    string devCode = System.Configuration.ConfigurationManager.AppSettings["devCode"];
+                    if (code == devCode)
+                    {
+                        weChatCode.UserID = 1;
+                        weChatCode.NowDate = DateTime.Now;
+                    }
+                    else
+                    {
+                        DESEncrypt encrypt = new DESEncrypt();
+                        weChatCode = Newtonsoft.Json.JsonConvert.DeserializeObject<WeChatCode>(encrypt.Decrypt(code));
+                        Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(weChatCode));
+                        //code超时 30秒
+                        if (ExecDateDiff(weChatCode.NowDate, DateTime.Now) > 30)
+                        {
+                            return new WebApiResponse
+                            {
+                            };
+                        }
+                    }
+                    var user = UserManager.GetUser(weChatCode.UserID);
+                    //var user = UserManager.GetUser("oHjXG0-38kQJjtvMalKz30IFZtzU");
+                    var Token = GetToken(user);
+                    //WeChatLogin loginModel = new WeChatLogin();
+                    //loginModel.Token = cookie;
+                    //loginModel.User = user;
+                    return new WebAPIResponse
+                    {
+                        RecordCount = 1,
+                        data = Token
+                    };
+                }
+                else
+                {
+                    return new WebAPIResponse();
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+                return new WebAPIResponse();
+            }
+        }
+        /// <summary>
+        /// 微信解密自动登录
+        /// </summary>
+        private class WeChatCode
+        {
+            public int UserID { get; set; }
+            public DateTime NowDate { get; set; }
+
+        }
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="OpenId"></param>
@@ -427,6 +497,20 @@ namespace SmartOffice.WebApi.Controllers
             //根据记录开始时间的秒数，计算时间
             DateTime datetime = start.AddSeconds(value);
             return datetime;
+        }
+        /// <summary>
+        /// 程序执行时间测试
+        /// </summary>
+        /// <param name="dateBegin">开始时间</param>
+        /// <param name="dateEnd">结束时间</param>
+        /// <returns>返回(秒)单位，比如: 0.00239秒</returns>
+        private double ExecDateDiff(DateTime dateBegin, DateTime dateEnd)
+        {
+            TimeSpan ts1 = new TimeSpan(dateBegin.Ticks);
+            TimeSpan ts2 = new TimeSpan(dateEnd.Ticks);
+            TimeSpan ts3 = ts1.Subtract(ts2).Duration();
+            //你想转的格式
+            return ts3.TotalSeconds;
         }
     }
 

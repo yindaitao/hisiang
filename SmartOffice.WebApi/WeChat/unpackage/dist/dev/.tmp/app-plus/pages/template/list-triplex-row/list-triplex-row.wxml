@@ -1,2 +1,0 @@
-<import src="./list-triplex-row.vue.wxml" />
-    <template is="68d0edec" data="{{ ...$root['0'], $root }}"/>

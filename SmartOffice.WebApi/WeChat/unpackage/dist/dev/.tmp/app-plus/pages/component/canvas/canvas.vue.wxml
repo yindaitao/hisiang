@@ -1,1 +1,0 @@
-<import src="/components/page-head.vue.wxml" /><template name="20d4e3a6"><view class="_view 20d4e3a6"><template data="{{...$root['0'], ...$root[$kk+'20d4e3a6-0'],$root}}" is="4af9992a"></template><view class="_view 20d4e3a6 page-body"><view class="_view 20d4e3a6 page-body-wrapper"><canvas canvas-id="canvas" class="_canvas 20d4e3a6 canvas"></canvas></view></view></view></template>

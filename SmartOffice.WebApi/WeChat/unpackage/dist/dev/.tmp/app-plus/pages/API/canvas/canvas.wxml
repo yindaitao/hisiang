@@ -1,2 +1,0 @@
-<import src="./canvas.vue.wxml" />
-    <template is="39ae0c6a" data="{{ ...$root['0'], $root }}"/>

@@ -1,1 +1,0 @@
-<template name="13bc402d"><view class="_view 13bc402d"><web-view src="{{url}}" bindmessage="handleProxy" data-eventid="{{'13bc402d-0'}}" data-comkey="{{$k}}" class="_web-view 13bc402d"></web-view></view></template>

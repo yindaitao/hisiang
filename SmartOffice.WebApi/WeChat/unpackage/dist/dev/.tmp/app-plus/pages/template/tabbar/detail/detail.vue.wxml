@@ -1,1 +1,0 @@
-<template name="53730c23"><view class="_view 53730c23 root"><view class="_view 53730c23 uni-padding-wrap"><view class="_view 53730c23 uni-title">这是选项卡页面跳转详情页面的演示，下面是页面跳转时传递过来的标题：</view><view class="_view 53730c23 uni-title">{{data}}</view></view></view></template>

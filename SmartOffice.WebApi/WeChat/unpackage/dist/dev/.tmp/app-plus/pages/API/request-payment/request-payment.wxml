@@ -1,2 +1,0 @@
-<import src="./request-payment.vue.wxml" />
-    <template is="127e133c" data="{{ ...$root['0'], $root }}"/>

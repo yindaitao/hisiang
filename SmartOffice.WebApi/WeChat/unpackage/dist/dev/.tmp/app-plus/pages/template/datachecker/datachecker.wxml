@@ -1,2 +1,0 @@
-<import src="./datachecker.vue.wxml" />
-    <template is="95d0b9bc" data="{{ ...$root['0'], $root }}"/>

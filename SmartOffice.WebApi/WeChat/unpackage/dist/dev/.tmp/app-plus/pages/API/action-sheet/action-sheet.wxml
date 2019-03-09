@@ -1,2 +1,0 @@
-<import src="./action-sheet.vue.wxml" />
-    <template is="e86146ac" data="{{ ...$root['0'], $root }}"/>

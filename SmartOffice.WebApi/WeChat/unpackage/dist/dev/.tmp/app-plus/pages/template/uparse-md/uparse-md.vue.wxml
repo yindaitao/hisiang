@@ -1,1 +1,0 @@
-<import src="/components/uParse/src/wxParse.vue.wxml" /><template name="e85c15d0"><view class="_view e85c15d0 uni-padding-wrap"><template bindpreview="handleProxy" bindnavigate="handleProxy" data-eventid="{{'e85c15d0-0'}}" data-comkey="{{$k}}" data="{{...$root['0'], ...$root[$kk+'e85c15d0-0'],$root}}" is="95f766ec"></template></view></template>

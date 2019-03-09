@@ -1,2 +1,0 @@
-<import src="./proximity.vue.wxml" />
-    <template is="689249ba" data="{{ ...$root['0'], $root }}"/>

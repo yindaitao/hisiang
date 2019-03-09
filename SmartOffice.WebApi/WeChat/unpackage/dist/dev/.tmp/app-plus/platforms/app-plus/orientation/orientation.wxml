@@ -1,2 +1,0 @@
-<import src="./orientation.vue.wxml" />
-    <template is="02d92d48" data="{{ ...$root['0'], $root }}"/>

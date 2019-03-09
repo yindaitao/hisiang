@@ -1,2 +1,0 @@
-<import src="./on-compass-change.vue.wxml" />
-    <template is="212656c4" data="{{ ...$root['0'], $root }}"/>

@@ -1,2 +1,0 @@
-<import src="./mpvue-picker.vue.wxml" />
-    <template is="3289f38a" data="{{ ...$root['0'], $root }}"/>

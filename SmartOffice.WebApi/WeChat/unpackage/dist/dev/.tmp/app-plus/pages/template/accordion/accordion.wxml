@@ -1,2 +1,0 @@
-<import src="./accordion.vue.wxml" />
-    <template is="e0423f48" data="{{ ...$root['0'], $root }}"/>

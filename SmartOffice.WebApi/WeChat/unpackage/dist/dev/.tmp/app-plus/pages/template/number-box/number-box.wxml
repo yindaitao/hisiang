@@ -1,2 +1,0 @@
-<import src="./number-box.vue.wxml" />
-    <template is="c1c3812c" data="{{ ...$root['0'], $root }}"/>

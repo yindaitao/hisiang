@@ -101,6 +101,32 @@ namespace MagicBox.BusinessLogic
                 throw new Exception(result.ResultMessage);
         }
         /// <summary>
+        /// 获取当前用户
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="iParser"></param>
+        /// <returns></returns>
+        public static IUser GetUser(int userId, BusinessObjectParser iParser = null)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "UserId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = userId;
+            BusinessObjectParser parser = null;
+            if (iParser == null)
+                parser = new BusinessObjectParser();
+            else
+                parser = iParser;
+            var result = parser.Search<IUser>(cri);
+            if (result.ResultFlag)
+            {
+                return result.BusinessObjects.FirstOrDefault();
+            }
+            else
+                throw new Exception(result.ResultMessage);
+        }
+        /// <summary>
         /// 绑定微信号
         /// </summary>
         /// <param name="userId"></param>

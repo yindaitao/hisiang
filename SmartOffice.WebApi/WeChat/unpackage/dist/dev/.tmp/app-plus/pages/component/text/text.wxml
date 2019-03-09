@@ -1,2 +1,0 @@
-<import src="./text.vue.wxml" />
-    <template is="07b0340d" data="{{ ...$root['0'], $root }}"/>

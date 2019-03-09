@@ -1,2 +1,0 @@
-<import src="./im-chat.vue.wxml" />
-    <template is="8fb9cd64" data="{{ ...$root['0'], $root }}"/>

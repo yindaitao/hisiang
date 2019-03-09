@@ -1,2 +1,0 @@
-<import src="./video.vue.wxml" />
-    <template is="1b83b1bc" data="{{ ...$root['0'], $root }}"/>

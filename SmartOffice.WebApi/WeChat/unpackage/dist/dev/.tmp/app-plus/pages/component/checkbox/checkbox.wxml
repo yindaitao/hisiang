@@ -1,2 +1,0 @@
-<import src="./checkbox.vue.wxml" />
-    <template is="131f0466" data="{{ ...$root['0'], $root }}"/>

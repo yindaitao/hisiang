@@ -1,2 +1,0 @@
-<import src="./clipboard.vue.wxml" />
-    <template is="a7b95ad0" data="{{ ...$root['0'], $root }}"/>

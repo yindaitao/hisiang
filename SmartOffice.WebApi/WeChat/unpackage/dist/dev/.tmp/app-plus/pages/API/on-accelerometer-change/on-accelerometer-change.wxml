@@ -1,2 +1,0 @@
-<import src="./on-accelerometer-change.vue.wxml" />
-    <template is="438eea38" data="{{ ...$root['0'], $root }}"/>
