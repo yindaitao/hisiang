@@ -77,12 +77,8 @@
     
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="PreReceiptPayment" ObjectName="预收款" TableName="PreReceiptPayment" NameSpace="PreReceiptPayment" IsLog="Yes" IsApprove="Yes">
-      <ChildTables>
-        <ChildTable ParentTableName="PreReceiptPayment" ChildTableName="PreReceiptPaymentStatements">
-          <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
-        </ChildTable>
-      </ChildTables>
+    <Object ObjectType="Document" ObjectCode="Leave" ObjectName="请假" TableName="Leave" NameSpace="Leave" IsLog="Yes" IsApprove="Yes">
+      
     </Object>
   </ObjectStructure>
 </DataStructure>

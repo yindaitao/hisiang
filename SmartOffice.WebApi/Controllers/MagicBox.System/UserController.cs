@@ -191,7 +191,31 @@ namespace MagicBox.Controllers
             }
             return json;
         }
-        
+
+        /// <summary>
+        /// 保存当前用户的微信ID
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/User/BindWeChatID")]
+        public WebApiResponse SaveWeChatID(string WeChatID)
+        {
+            try
+            {                
+
+                var manager = new UserManager();
+                manager.WeChatBinding((int)CurrentUserId, WeChatID);
+                return new WebApiResponse {
+                    data = 1,
+                    RecordCount = 1
+                };
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
     public class WeChatLoginModel
     {
