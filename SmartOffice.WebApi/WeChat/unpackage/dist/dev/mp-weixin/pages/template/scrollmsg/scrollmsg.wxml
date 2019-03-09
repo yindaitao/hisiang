@@ -1,2 +1,2 @@
 <import src="./scrollmsg.vue.wxml" />
-    <template is="0025c9f4" data="{{ ...$root['0'], $root }}"/>
+    <template is="516e83d7" data="{{ ...$root['0'], $root }}"/>

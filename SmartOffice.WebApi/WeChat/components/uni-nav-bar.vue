@@ -2,19 +2,19 @@
 	<view class="uni-navbar" :class="{'uni-navbar-fixed':isFixed,'uni-navbar-shadow':hasShadow}" :style="{'background-color':backgroundColor}">
 		<uni-status-bar v-if="insertStatusBar"></uni-status-bar>
 		<view class="uni-navbar-header" :style="{color:color}">
-			<view class="uni-navbar-header-btns" @tap="onClickLeft">
+			<view v-if="isleftbtn!='false'&&isleftbtn!=false" class="uni-navbar-header-btns" @tap="onClickLeft">
 				<view v-if="leftIcon.length">
 					<uni-icon :type="leftIcon" :color="color" size="24"></uni-icon>
 				</view>
 				<view v-if="leftText.length" class="uni-navbar-btn-text" :class="{'uni-navbar-btn-icon-left':!leftIcon.length}">{{leftText}}</view>
 				<slot name="left"></slot>
 			</view>
-			<view class="uni-navbar-container">
+			<view v-if="istext!='false'&&istext!=false" class="uni-navbar-container">
 				<view v-if="title.length" class="uni-navbar-container-title">{{title}}</view>
 				<!-- 标题插槽 -->
 				<slot></slot>
 			</view>
-			<view class="uni-navbar-header-btns" @tap="onClickRight">
+			<view v-if="isrightbtn" class="uni-navbar-header-btns" @tap="onClickRight">
                 <view v-if="rightIcon.length">
                     <uni-icon :type="rightIcon" :color="color" size="24"></uni-icon>
                 </view>
@@ -22,6 +22,14 @@
                 <view v-if="rightText.length&&!rightIcon.length" class="uni-navbar-btn-text">{{rightText}}</view>
                 <slot name="right"></slot>
             </view>
+			<view v-if="isrightbtn1!='false'&&isrightbtn1!=false" class="uni-navbar-header-btns" @tap="onClickRight1">
+			    <view v-if="rightIcon1.length">
+			        <uni-icon :type="rightIcon1" :color="color" size="24"></uni-icon>
+			    </view>
+			    <!-- 优先显示图标 -->
+			    <view v-if="rightText1.length&&!rightIcon1.length" class="uni-navbar-btn-text">{{rightText1}}</view>
+			    <slot name="right1"></slot>
+			</view>
 		</view>
 	</view>
 </template>
@@ -36,6 +44,34 @@
             uniIcon
         },
         props: {
+			/**
+			 * 左侧按钮是否显示
+			 */ 
+			isleftbtn:{
+				type:[Boolean,String],
+				default:true
+			},
+			/** 
+			 * 文本框是否选中
+			 */
+			istext:{
+				type:[Boolean,String],
+				default:true
+			},
+			/**
+			 * 右侧按钮是否显示
+			 */
+			isrightbtn:{
+				type:[Boolean,String],
+				default:true
+			},
+			/**
+			 * 右侧按钮1是否显示
+			 */
+			isrightbtn1:{
+				type:[Boolean,String],
+				default:true
+			},
             /**
              * 标题文字
              */
@@ -57,6 +93,13 @@
                 type: String,
                 default: ''
             },
+			/**
+			 * 右侧按钮1文本
+			 */
+			rightText1: {
+			    type: String,
+			    default: ''
+			},
             /**
              * 左侧按钮图标
              */
@@ -71,6 +114,13 @@
                 type: String,
                 default: ''
             },
+			/**
+			 * 右侧按钮1图标
+			 */
+			rightIcon1: {
+			    type: String,
+			    default: ''
+			},
             /**
              * 是否固定在顶部
              */
@@ -147,7 +197,14 @@
             onClickRight() {
                 this.$emit('clickRight')
                 this.$emit('click-right')
-            }
+            },
+			/**
+			 * 右侧按钮1点击事件
+			 */
+			onClickRight1() {
+			    this.$emit('clickRight1')
+			    this.$emit('click-right')
+			}
         }
     }
 </script>

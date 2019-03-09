@@ -1,2 +1,2 @@
 <import src="./tabbar.vue.wxml" />
-    <template is="2c51d2ec" data="{{ ...$root['0'], $root }}"/>
+    <template is="b1c492a6" data="{{ ...$root['0'], $root }}"/>

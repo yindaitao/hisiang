@@ -991,6 +991,8 @@
     <Content Include="WeChat\unpackage\dist\dev\mp-weixin\static\templateIndex.png" />
     <Content Include="WeChat\unpackage\dist\dev\mp-weixin\static\trash.png" />
     <Content Include="WeChat\unpackage\dist\dev\mp-weixin\static\uni.png" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

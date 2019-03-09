@@ -1,2 +1,2 @@
 <import src="./deplist.vue.wxml" />
-    <template is="bf829484" data="{{ ...$root['0'], $root }}"/>
+    <template is="1b228c61" data="{{ ...$root['0'], $root }}"/>

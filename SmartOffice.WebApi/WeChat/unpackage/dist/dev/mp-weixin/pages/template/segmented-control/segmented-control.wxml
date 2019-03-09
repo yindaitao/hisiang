@@ -1,2 +1,2 @@
 <import src="./segmented-control.vue.wxml" />
-    <template is="5e38d0e0" data="{{ ...$root['0'], $root }}"/>
+    <template is="4b8ba91a" data="{{ ...$root['0'], $root }}"/>

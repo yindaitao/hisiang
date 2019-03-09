@@ -1,2 +1,2 @@
 <import src="./uform.vue.wxml" />
-    <template is="7565b7a8" data="{{ ...$root['0'], $root }}"/>
+    <template is="a2548bae" data="{{ ...$root['0'], $root }}"/>

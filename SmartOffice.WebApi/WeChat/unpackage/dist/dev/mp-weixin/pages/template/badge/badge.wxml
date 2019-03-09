@@ -1,2 +1,2 @@
 <import src="./badge.vue.wxml" />
-    <template is="6707675c" data="{{ ...$root['0'], $root }}"/>
+    <template is="5a229935" data="{{ ...$root['0'], $root }}"/>

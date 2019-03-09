@@ -1,2 +1,2 @@
 <import src="./left-category.vue.wxml" />
-    <template is="06095d54" data="{{ ...$root['0'], $root }}"/>
+    <template is="7c378437" data="{{ ...$root['0'], $root }}"/>

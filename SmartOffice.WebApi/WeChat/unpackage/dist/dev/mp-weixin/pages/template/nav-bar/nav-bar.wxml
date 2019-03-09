@@ -1,2 +1,2 @@
 <import src="./nav-bar.vue.wxml" />
-    <template is="ce129544" data="{{ ...$root['0'], $root }}"/>
+    <template is="1f15d8c1" data="{{ ...$root['0'], $root }}"/>

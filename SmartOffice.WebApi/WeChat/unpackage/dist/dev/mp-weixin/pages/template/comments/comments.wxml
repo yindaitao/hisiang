@@ -1,2 +1,2 @@
 <import src="./comments.vue.wxml" />
-    <template is="22572cec" data="{{ ...$root['0'], $root }}"/>
+    <template is="69b8402d" data="{{ ...$root['0'], $root }}"/>

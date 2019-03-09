@@ -1,2 +1,2 @@
 <import src="./index-list.vue.wxml" />
-    <template is="7443042a" data="{{ ...$root['0'], $root }}"/>
+    <template is="d3765d66" data="{{ ...$root['0'], $root }}"/>

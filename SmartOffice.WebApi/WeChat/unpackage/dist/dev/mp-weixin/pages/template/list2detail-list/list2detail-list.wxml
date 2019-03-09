@@ -1,2 +1,2 @@
 <import src="./list2detail-list.vue.wxml" />
-    <template is="b810b26c" data="{{ ...$root['0'], $root }}"/>
+    <template is="5497d76d" data="{{ ...$root['0'], $root }}"/>

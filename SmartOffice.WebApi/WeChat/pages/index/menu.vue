@@ -67,6 +67,13 @@
 						</div>
 						<span>部门管理</span>
 					</div>
+					<div id="test" class="appitem" data-value="bbbb" @tap="itemClick">
+						<div>
+							<!-- <view class="uni-icon uni-icon-search" style="color:#666666;font-size:20px"></view> -->
+							<i class="eosfont" style="color:#666666;">&#xe630;</i>
+						</div>
+						<span>全选测试</span>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -120,53 +127,59 @@
 			itemClick(e) {
 				switch (e.currentTarget.id) {
 					case "leaveApp":
-					uni.navigateTo({
-						url:"/pages/index/index",
-						title:"待处理列表"
-					})
-					break;
+						uni.navigateTo({
+							url: "/pages/index/index",
+							title: "待处理列表"
+						})
+						break;
 					case "costReim":
-					uni.navigateTo({
-						url:"/pages/costReim/form/form",
-						title:"费用报销"
-					})
-					break;
+						uni.navigateTo({
+							url: "/pages/costReim/form/form",
+							title: "费用报销"
+						})
+						break;
 					case "costApp":
-					uni.navigateTo({
-						url:"/pages/costApp/caform/caform",
-						title:"费用申请"
-					})
-					break;
+						uni.navigateTo({
+							url: "/pages/costApp/caform/caform",
+							title: "费用申请"
+						})
+						break;
 					case "payApp":
-					uni.navigateTo({
-						url:"/pages/payApp/paform/paform",
-						title:"付费申请"
-					})
-					break;
+						uni.navigateTo({
+							url: "/pages/payApp/paform/paform",
+							title: "付费申请"
+						})
+						break;
 					case "ReseFundApp":
-					uni.navigateTo({
-						url:"/pages/ReseFund/rfform/rfform",
-						title:"备用金申请"
-					})
-					break;
+						uni.navigateTo({
+							url: "/pages/ReseFund/rfform/rfform",
+							title: "备用金申请"
+						})
+						break;
 					case "userlist":
-					uni.navigateTo({
-						url:"/pages/users/ulist/ulist",
-						title:"用户管理"
-					})
-					break;
+						uni.navigateTo({
+							url: "/pages/users/ulist/ulist",
+							title: "用户管理"
+						})
+						break;
 					case "deplist":
-					uni.navigateTo({
-						url:"/pages/department/deplist/deplist",
-						title:"部门管理"
-					})
-					break;
+						uni.navigateTo({
+							url: "/pages/department/deplist/deplist",
+							title: "部门管理"
+						})
+						break;
 					case "login":
-					uni.navigateTo({
-						url:"/pages/login/login",
-						title:"登录"
-					})
-					break;
+						uni.navigateTo({
+							url: "/pages/login/login",
+							title: "登录"
+						})
+						break;
+					case "test":
+						uni.navigateTo({
+							url: "/pages/demo/index",
+							title: "全选测试"
+						})
+						break;
 				}
 			}
 		}

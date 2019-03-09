@@ -1,2 +1,2 @@
 <import src="./rfform.vue.wxml" />
-    <template is="1aaf6dcc" data="{{ ...$root['0'], $root }}"/>
+    <template is="a0222d86" data="{{ ...$root['0'], $root }}"/>

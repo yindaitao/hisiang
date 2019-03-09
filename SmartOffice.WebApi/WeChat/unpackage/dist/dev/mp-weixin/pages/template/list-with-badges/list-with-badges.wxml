@@ -1,2 +1,2 @@
 <import src="./list-with-badges.vue.wxml" />
-    <template is="7711bf0a" data="{{ ...$root['0'], $root }}"/>
+    <template is="27b1efad" data="{{ ...$root['0'], $root }}"/>

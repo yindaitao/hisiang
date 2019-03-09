@@ -1,2 +1,2 @@
 <import src="./personpage.vue.wxml" />
-    <template is="7fd8f00e" data="{{ ...$root['0'], $root }}"/>
+    <template is="5dbcac1e" data="{{ ...$root['0'], $root }}"/>

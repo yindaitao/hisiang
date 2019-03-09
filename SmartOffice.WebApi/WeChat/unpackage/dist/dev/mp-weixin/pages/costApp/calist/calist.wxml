@@ -1,2 +1,2 @@
 <import src="./calist.vue.wxml" />
-    <template is="1d989384" data="{{ ...$root['0'], $root }}"/>
+    <template is="44bbe301" data="{{ ...$root['0'], $root }}"/>

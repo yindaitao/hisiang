@@ -1,2 +1,2 @@
 <import src="./popup.vue.wxml" />
-    <template is="35384ba4" data="{{ ...$root['0'], $root }}"/>
+    <template is="7a42cef2" data="{{ ...$root['0'], $root }}"/>
