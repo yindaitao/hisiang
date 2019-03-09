@@ -1,0 +1,2 @@
+<import src="./make-phone-call.vue.wxml" />
+    <template is="1839ea38" data="{{ ...$root['0'], $root }}"/>

@@ -1,0 +1,1 @@
+<template name="517a190c"><view class="_view 517a190c"><web-view src="/hybrid/html/local.html" bindmessage="handleProxy" data-eventid="{{'517a190c-0'}}" data-comkey="{{$k}}" class="_web-view 517a190c"></web-view></view></template>

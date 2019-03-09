@@ -1,0 +1,82 @@
+@font-face {
+        font-family: 'iconfont';
+        src: url('https://at.alicdn.com/t/font_985780_km7mi63cihi.ttf') format('truetype');
+    }
+    .test {
+        font-family: iconfont;
+        margin-left: 20upx;
+    }
+
+
+.icon-shenpiliu:before {
+  content: "\e652";
+}
+
+.icon-shenpiliucheng:before {
+  content: "\e61e";
+}
+
+.icon-shenpi:before {
+  content: "\e679";
+}
+
+.icon-shenpiliucheng1:before {
+  content: "\e60e";
+}
+
+.icon-shenpiweituo:before {
+  content: "\e617";
+}
+
+.icon-shenpiguanli:before {
+  content: "\e62d";
+}
+
+.icon-shenpiliucheng2:before {
+  content: "\e601";
+}
+
+.icon-shenpi1:before {
+  content: "\e680";
+}
+
+.icon-shenpiwancheng:before {
+  content: "\e624";
+}
+
+.icon-shenpi2:before {
+  content: "\e81b";
+}
+
+.icon-shenpi3:before {
+  content: "\e653";
+}
+
+.icon-shenpi4:before {
+  content: "\e63a";
+}
+
+.icon-shenpitongguo:before {
+  content: "\e721";
+}
+
+.icon-shenpigongzhang:before {
+  content: "\e608";
+}
+
+.icon-shenpi5:before {
+  content: "\e646";
+}
+
+.icon-shenpiguanli-:before {
+  content: "\e634";
+}
+
+.icon-shenpi6:before {
+  content: "\e664";
+}
+
+.icon-shenpiliucheng3:before {
+  content: "\e665";
+}
+

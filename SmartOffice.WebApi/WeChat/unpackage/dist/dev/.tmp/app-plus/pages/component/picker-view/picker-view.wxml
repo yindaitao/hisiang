@@ -1,0 +1,2 @@
+<import src="./picker-view.vue.wxml" />
+    <template is="6e67da37" data="{{ ...$root['0'], $root }}"/>

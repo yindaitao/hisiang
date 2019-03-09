@@ -1,0 +1,2 @@
+<import src="./shake.vue.wxml" />
+    <template is="152a3888" data="{{ ...$root['0'], $root }}"/>

@@ -1,0 +1,2 @@
+<import src="./textarea.vue.wxml" />
+    <template is="271273ad" data="{{ ...$root['0'], $root }}"/>
