@@ -4,6 +4,7 @@ using MagicBox.Common.WebApi;
 using MagicBox.Log;
 using MagicBox.WebApi;
 using MagicBox.WeChat;
+using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -415,7 +416,7 @@ namespace SmartOffice.WebApi.Controllers
                     //WeChatLogin loginModel = new WeChatLogin();
                     //loginModel.Token = cookie;
                     //loginModel.User = user;
-                    return new WebAPIResponse
+                    return new WebApiResponse
                     {
                         RecordCount = 1,
                         data = Token
@@ -423,13 +424,13 @@ namespace SmartOffice.WebApi.Controllers
                 }
                 else
                 {
-                    return new WebAPIResponse();
+                    return new WebApiResponse();
                 }
             }
             catch (Exception ex)
             {
                 Logger.Writer(ex);
-                return new WebAPIResponse();
+                return new WebApiResponse();
             }
         }
         /// <summary>
@@ -483,7 +484,42 @@ namespace SmartOffice.WebApi.Controllers
             long cur = (long)(DateTime.Now - start).TotalSeconds;
             return cur.ToString();
         }
+        /// <summary>
+        /// HttpClient实现Post请求 返回Set-Cookie
+        /// </summary>
+        public string GetToken(IUser user)
+        {
 
+            string url = "http://" + this.Request.Headers.Host + "/Token";
+            //设置HttpClientHandler的AutomaticDecompression
+            var handler = new HttpClientHandler() { AutomaticDecompression = DecompressionMethods.GZip };
+            //创建HttpClient（注意传入HttpClientHandler）
+            using (var http = new HttpClient(handler))
+            {
+                //使用FormUrlEncodedContent做HttpContent
+                var content = new FormUrlEncodedContent(new Dictionary<string, string>()
+                {
+                    //{"", userId}//键名必须为空
+                    { "grant_type","password"},
+                    { "username",user.UserCode},
+                    { "password",user.Password},
+                });
+
+                //await异步等待回应
+                var response = http.PostAsync(url, content);
+                //var aaa = response.Result.Headers.GetValues("Set-Cookie").ToList()[0];
+                //确保HTTP成功状态值
+                //response.EnsureSuccessStatusCode();
+                //await异步读取最后的JSON（注意此时gzip已经被自动解压缩了，因为上面的AutomaticDecompression = DecompressionMethods.GZip）
+                //Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(response));
+
+                var resultstring = response.Result.Content.ReadAsStringAsync().Result;
+
+                return resultstring;
+                //return Task.FromResult<object>(response);// ((string[])response.Headers.GetValues("Set-Cookie"))[0];
+            }
+
+        }
         /// <summary>
         /// 把整型类型转为时间
         /// </summary>
