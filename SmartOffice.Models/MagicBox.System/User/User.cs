@@ -169,35 +169,15 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("WechatOpenID"); }
             set { this.SetPropertyValue<System.String>("WechatOpenID", value); }
         }
-        
+
         /// <summary>
-        /// 超级用户
+        /// 微信小程序ID
         /// </summary>
-        [PropertyMapping(FieldName = "SuperUser", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo SuperUser
+        [PropertyMapping(FieldName = "WechatOpenID_MP", DbType = typeof(String))]
+        public System.String WechatOpenID_MP
         {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("SuperUser"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("SuperUser", value); }
-        }
-        
-        /// <summary>
-        /// 公司编码
-        /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
-        public System.String CompanyId
-        {
-            get { return this.GetPropertyValue<System.String>("CompanyId"); }
-            set { this.SetPropertyValue<System.String>("CompanyId", value); }
-        }
-        
-        /// <summary>
-        /// 公司名称
-        /// </summary>
-        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
-        public System.String CompanyName
-        {
-            get { return this.GetPropertyValue<System.String>("CompanyName"); }
-            set { this.SetPropertyValue<System.String>("CompanyName", value); }
+            get { return this.GetPropertyValue<System.String>("WechatOpenID_MP"); }
+            set { this.SetPropertyValue<System.String>("WechatOpenID_MP", value); }
         }
 
         /// <summary>
@@ -215,6 +195,89 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("OrganizationName"); }
             set { this.SetPropertyValue<System.String>("OrganizationName", value); }
+        }
+
+        /// <summary>
+        /// 超级用户
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "SuperUser", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo SuperUser
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("SuperUser"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("SuperUser", value); }
+        }
+
+        /// <summary>
+        /// 公司编码
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        public System.String CompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+        }
+
+        /// <summary>
+        /// 公司名称
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
+        public System.String CompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyName"); }
+            set { this.SetPropertyValue<System.String>("CompanyName", value); }
+        }
+
+        /// <summary>
+        /// 性别
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Sex", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emManOrWoman Sex
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emManOrWoman>("Sex"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emManOrWoman>("Sex", value); }
+        }
+
+        /// <summary>
+        /// 电话
+        /// </summary>
+        [PropertyMapping(FieldName = "Tel1", DbType = typeof(Int32))]
+        public System.Int32? Tel1
+        {
+            get { return this.GetPropertyValue<System.Int32?>("Tel1"); }
+            set { this.SetPropertyValue<System.Int32?>("Tel1", value); }
+        }
+
+        /// <summary>
+        /// 电话
+        /// </summary>
+        [PropertyMapping(FieldName = "Tel2", DbType = typeof(Int32))]
+        public System.Int32? Tel2
+        {
+            get { return this.GetPropertyValue<System.Int32?>("Tel2"); }
+            set { this.SetPropertyValue<System.Int32?>("Tel2", value); }
+        }
+
+        /// <summary>
+        /// 生日
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "Birthday", DbType = typeof(DateTime))]
+        public System.DateTime? Birthday
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("Birthday"); }
+            set { this.SetPropertyValue<System.DateTime?>("Birthday", value); }
+        }
+
+        /// <summary>
+        /// 地址
+        /// </summary>
+        [PropertyMapping(FieldName = "Address", DbType = typeof(String))]
+        public System.String Address
+        {
+            get { return this.GetPropertyValue<System.String>("Address"); }
+            set { this.SetPropertyValue<System.String>("Address", value); }
         }
 
 

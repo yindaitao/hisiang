@@ -7,6 +7,7 @@ using MagicBox.WeChat;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -108,7 +109,9 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var url = "";
                 string code = System.Web.HttpContext.Current.Request.QueryString["code"];
-                var acessToken = SDK.GetWeChatAccessToken(code);
+                string appId = ConfigurationManager.AppSettings["appId_OfficialAccounts"];
+                string appSecret = ConfigurationManager.AppSettings["appSecret_OfficialAccounts"];
+                var acessToken = SDK.GetWeChatAccessToken(appId, appSecret,code);
                 var openId = acessToken.openid;
                 var user = UserManager.GetUser(openId);
                 var MyCode = new Dictionary<string, string>()
@@ -181,10 +184,10 @@ namespace SmartOffice.WebApi.Controllers
                         switch (state)
                         {
                             case "first":
-                                url = url + "/WeChat/#/pages/tabBar/component/component?code=" + EncryptedCode;
+                                url = url + "/WeChat/#/pages/index/menu1/menu1?code=" + EncryptedCode;
                                 break;
                             case "second":
-                                url = url + "/WeChat/#/pages/tabBar/component/component?code=" + EncryptedCode;
+                                url = url + "/WeChat/#/pages/index/menu1/menu1?code=" + EncryptedCode;
                                 break;
                             case "third":
                                 break;
@@ -192,7 +195,7 @@ namespace SmartOffice.WebApi.Controllers
                     }
                     else//无此用户
                     {
-                        url = url + "/WeChat/#/pages/tabBar/component/component?code=" + code;
+                        url = url + "/WeChat/#/pages/index/menu1/menu1?code=" + code;
                     }
                 }
             }
@@ -384,8 +387,8 @@ namespace SmartOffice.WebApi.Controllers
         /// <param name="menuId"></param>
         [HttpPost]
         [AllowAnonymous]
-        [Route("api/WeChat/Login")]
-        public WebApiResponse Login(string code)
+        [Route("api/WeChat/Login_OfficialAccounts")]
+        public WebApiResponse Login_OfficialAccounts(string code)
         {
             //var url = System.Configuration.ConfigurationManager.AppSettings["url"];
             try

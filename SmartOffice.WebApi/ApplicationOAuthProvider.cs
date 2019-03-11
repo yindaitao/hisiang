@@ -3,11 +3,15 @@ using MagicBox.Log;
 using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.Cookies;
 using Microsoft.Owin.Security.OAuth;
-using MagicBox.BusinessLogic;
 using System;
 using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using System.Configuration;
+using MagicBox.WebApi;
+using static MagicBox.Common.WebApi.WebApiMethod;
+using System.IO;
+using Newtonsoft.Json;
 
 namespace MagicBox.Providers
 {
@@ -40,7 +44,60 @@ namespace MagicBox.Providers
                     context.SetError("invalid_grant", "用户名或密码不正确。");
                     return Task.FromResult<object>(null);
                 }
+                #region 移动端登录
+                if (!string.IsNullOrEmpty(context.ClientId))
+                {
+                    WeChatCode weChatCode = Newtonsoft.Json.JsonConvert.DeserializeObject<WeChatCode>(context.ClientId);
+                    //微信重定向后的code值
+                    var code = weChatCode.Code;
+                    //权限code值获取token                
+                    var appId = "";
+                    var appSecret = "";
+                    switch (weChatCode.Flag)
+                    {
+                        //公众号
+                        case emWeChat.OfficialAccounts:
+                            appId = ConfigurationManager.AppSettings["appId_OfficialAccounts"];
+                            appSecret = ConfigurationManager.AppSettings["appSecret_OfficialAccounts"];
+                            var url = string.Format("https://api.weixin.qq.com/sns/jscode2session?appid={0}&secret={1}&js_code={2}&grant_type=authorization_code", appId, appSecret, code);
+                            var json = GetMethod(url);
+                            var obj = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+                            var openid = obj["openid"];
+                            user.WechatOpenID = openid;
+                            break;
+                        //小程序
+                        case emWeChat.MiniProgram:
+                            appId = ConfigurationManager.AppSettings["appId_MiniProgram"];
+                            appSecret = ConfigurationManager.AppSettings["appSecret_MiniProgram"];
+                            url = string.Format("https://api.weixin.qq.com/sns/jscode2session?appid={0}&secret={1}&js_code={2}&grant_type=authorization_code", appId, appSecret, code);
+                            json = GetMethod(url);
+                            obj = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+                            openid = obj["openid"];
+                            user.WechatOpenID_MP = openid;
+                            break;
+                        default:
+                            break;
+                    }
+                    //存储微信ID
+                    manager.Save(user,user.UserId);
 
+                    //添加查询条件中的值openid
+                    //request.Parameter = request.Parameter.ToString().Replace("\"ConditionValue\": \"\"", "\"ConditionValue\": \"" + openid + "\"").Replace("\r\n", "");
+                    //if (json != null)
+                    //{
+                    //    //返回的JSON字段值返序列成对象
+                    //    var token = JsonConvert.DeserializeObject<OpenIdToken>(json);
+                    //    //获取OpenId
+                    //    OpenId = token.openid;
+                    //}
+                    //else
+                    //{
+                    //    WeChatSDK.RedirectErrorHtml("无法获取应该信息");
+                    //    return;
+                    //}
+                }
+
+                #endregion
                 //声明
                 var claims = new List<Claim>();
                 claims.Add(new Claim(ClaimTypes.Name, user.UserId.ToString()));
@@ -126,6 +183,45 @@ namespace MagicBox.Providers
             }
 
             return Task.FromResult<object>(null);
+        }
+        //移动端登录
+        private class WeChatCode
+        {
+            //1 小程序 2 公众号
+            public emWeChat Flag { get; set; }
+            
+            public string Code { get; set; }
+
+        }
+        public enum emWeChat
+        {
+            /// <summary>
+            /// 公众号
+            /// </summary>
+            OfficialAccounts,
+            /// <summary>
+            /// 小程序
+            /// </summary>
+            MiniProgram,
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="uri"></param>
+        /// <returns></returns>
+        private string GetMethod(string uri, string ContentType = "application/json", bool isCookie = false)
+        {
+            var json = string.Empty;
+            var request = GetRequest(uri);
+            request.ContentType = ContentType;//"application/x-www-form-urlencoded; charset=UTF-8";
+            if (isCookie) request.Headers.Add("Cookie", Config.Cookie);
+            var response = request.GetResponse();
+            using (var stream = response.GetResponseStream())
+            {
+                var sr = new StreamReader(stream);
+                json = sr.ReadToEnd();
+            }
+            return json;
         }
     }
 }

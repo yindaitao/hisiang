@@ -37,6 +37,11 @@ namespace SmartOffice.Models
         System.String  WechatOpenID { get; set; }
 
         /// <summary>
+        /// 微信小程序ID
+        /// </summary>
+        System.String WechatOpenID_MP { get; set; }
+
+        /// <summary>
         /// 组织机构
         /// </summary>
         System.String OrganizationCode { get; set; }
@@ -45,21 +50,41 @@ namespace SmartOffice.Models
         /// <summary>
         /// 超级用户
         /// </summary>
-        Enumerator.emYesOrNo  SuperUser { get; set; }
-        
+        Enumerator.emYesOrNo SuperUser { get; set; }
+
         /// <summary>
         /// 公司编码
         /// </summary>
-        System.String  CompanyId { get; set; }
-        
+        System.String CompanyId { get; set; }
+
         /// <summary>
         /// 公司名称
         /// </summary>
-        System.String  CompanyName { get; set; }
-        
+        System.String CompanyName { get; set; }
+
+        /// <summary>
+        /// 性别
+        /// </summary>
+        MagicBoxEnumerator.emManOrWoman Sex { get; set; }
+
+        /// <summary>
+        /// 电话
+        /// </summary>
+        System.Int32? Tel1 { get; set; }
+
+        /// <summary>
+        /// 电话
+        /// </summary>
+        System.Int32? Tel2 { get; set; }
+
+        /// <summary>
+        /// 地址
+        /// </summary>
+        System.String Address { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }
