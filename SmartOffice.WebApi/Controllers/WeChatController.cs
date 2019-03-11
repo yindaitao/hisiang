@@ -4,6 +4,7 @@ using MagicBox.Common.WebApi;
 using MagicBox.Log;
 using MagicBox.WebApi;
 using MagicBox.WeChat;
+using Newtonsoft.Json;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
@@ -382,7 +383,7 @@ namespace SmartOffice.WebApi.Controllers
 
         }
         /// <summary>
-        /// 微信自动登录
+        /// 微信公众号自动登录
         /// </summary>
         /// <param name="menuId"></param>
         [HttpPost]
@@ -419,6 +420,53 @@ namespace SmartOffice.WebApi.Controllers
                         }
                     }
                     var user = UserManager.GetUser(weChatCode.UserID);
+                    //var user = UserManager.GetUser("oHjXG0-38kQJjtvMalKz30IFZtzU");
+                    var Token = GetToken(user);
+                    //WeChatLogin loginModel = new WeChatLogin();
+                    //loginModel.Token = cookie;
+                    //loginModel.User = user;
+                    return new WebApiResponse
+                    {
+                        RecordCount = 1,
+                        data = Token
+                    };
+                }
+                else
+                {
+                    return new WebApiResponse();
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+                return new WebApiResponse();
+            }
+        }
+
+        /// <summary>
+        /// 微信小程序自动登录
+        /// </summary>
+        /// <param name="code">小程序获取到的微信code</param>
+        /// <returns></returns>
+        [HttpPost]
+        [AllowAnonymous]
+        [Route("api/WeChat/Login_MiniProgram")]
+        public WebApiResponse Login_MiniProgram(string code)
+        {
+            //var url = System.Configuration.ConfigurationManager.AppSettings["url"];
+            try
+            {
+                Logger.Writer("MP_Code:" + code);
+                if (string.IsNullOrEmpty(code) == false)
+                {
+                    var appId = ConfigurationManager.AppSettings["appId_MiniProgram"];
+                    var appSecret = ConfigurationManager.AppSettings["appSecret_MiniProgram"];
+                    var url = string.Format("https://api.weixin.qq.com/sns/jscode2session?appid={0}&secret={1}&js_code={2}&grant_type=authorization_code", appId, appSecret, code);
+                    var json = MagicBox.Common.WebApi.WebApiMethod.GetMethod(url);
+                    var obj = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+                    var openid = obj["openid"];
+
+                    var user = UserManager.GetUser(openid,true);
                     //var user = UserManager.GetUser("oHjXG0-38kQJjtvMalKz30IFZtzU");
                     var Token = GetToken(user);
                     //WeChatLogin loginModel = new WeChatLogin();

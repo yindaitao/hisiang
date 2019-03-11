@@ -80,7 +80,7 @@ namespace MagicBox.BusinessLogic
                 throw new Exception(result.ResultMessage);
         }
         /// <summary>
-        /// 获取微信号获取用户信息
+        /// 根据微信公众号ID获取用户信息
         /// </summary>
         /// <param name="OpenId"></param>
         /// <returns></returns>
@@ -89,6 +89,27 @@ namespace MagicBox.BusinessLogic
             var cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "WechatOpenID";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = OpenId;
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IUser>(cri);
+            if (result.ResultFlag)
+            {
+                return result.BusinessObjects.FirstOrDefault();
+            }
+            else
+                throw new Exception(result.ResultMessage);
+        }
+        /// <summary>
+        /// 根据微信小程序OpenID获取用户信息
+        /// </summary>
+        /// <param name="OpenId"></param>
+        /// <returns></returns>
+        public static IUser GetUser(string OpenId,bool isMP)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "WechatOpenID_MP";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = OpenId;
             var parser = new BusinessObjectParser();
