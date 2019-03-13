@@ -63,7 +63,7 @@ namespace MagicBox.WebApp
             #endregion
             app.UseOAuthAuthorizationServer(OAuthOptions);
 
-            //app.UseOAuthBearerAuthentication(new OAuthBearerAuthenticationOptions());
+            app.UseOAuthBearerAuthentication(new OAuthBearerAuthenticationOptions());
             #endregion
         }
     }
