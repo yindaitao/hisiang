@@ -45,9 +45,9 @@ namespace MagicBox.Providers
                     return Task.FromResult<object>(null);
                 }
                 #region 移动端登录
-                if (!string.IsNullOrEmpty(context.ClientId))
+                if (!string.IsNullOrEmpty(context.Scope[0]))
                 {
-                    WeChatCode weChatCode = Newtonsoft.Json.JsonConvert.DeserializeObject<WeChatCode>(context.ClientId);
+                    WeChatCode weChatCode = Newtonsoft.Json.JsonConvert.DeserializeObject<WeChatCode>(context.Scope[0]);
                     //微信重定向后的code值
                     var code = weChatCode.Code;
                     //权限code值获取token                
