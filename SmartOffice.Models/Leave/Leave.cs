@@ -221,7 +221,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 更新时间
+        /// 开始时间
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "BeginDate", DbType = typeof(DateTime))]
@@ -232,7 +232,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 更新时间
+        /// 结束时间
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "EndDate", DbType = typeof(DateTime))]

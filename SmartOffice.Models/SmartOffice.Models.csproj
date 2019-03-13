@@ -53,7 +53,9 @@
     <Compile Include="Company\ICompany.cs" />
     <Compile Include="Data\Enumerator.cs" />
     <Compile Include="Leave\ILeave.cs" />
+    <Compile Include="Leave\ILeaveRequest.cs" />
     <Compile Include="Leave\Leave.cs" />
+    <Compile Include="Leave\LeaveRequest.cs" />
     <Compile Include="MagicBox.System\AlertMessage\AlertMessage.cs" />
     <Compile Include="MagicBox.System\AlertMessage\IAlertMessage.cs" />
     <Compile Include="MagicBox.System\ApprovalNote\ApprovalNote.cs" />

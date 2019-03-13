@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 分支机构
+    /// 请假
     /// </summary>
     public class LeaveManager : MasterData<ILeave>
     {

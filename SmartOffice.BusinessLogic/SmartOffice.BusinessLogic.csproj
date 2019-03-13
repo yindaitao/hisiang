@@ -92,6 +92,7 @@
     <Compile Include="Common\OpenXMl\XmlAttribute.cs" />
     <Compile Include="Common\OpenXMl\XMLRead.cs" />
     <Compile Include="LeaveManager.cs" />
+    <Compile Include="LeaveRequestManager.cs" />
     <Compile Include="MagicBox.System\AlertMessageManager.cs" />
     <Compile Include="MagicBox.System\ApprovalNoteManager.cs" />
     <Compile Include="MagicBox.System\ApprovalStageManager.cs" />
