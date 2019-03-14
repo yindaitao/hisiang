@@ -232,7 +232,7 @@ namespace SmartOffice.Models
         /// 性别
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Sex", DbType = typeof(String), DefaultValue = "N")]
+        [PropertyMapping(FieldName = "Sex", DbType = typeof(String), DefaultValue = "M")]
         public MagicBoxEnumerator.emManOrWoman Sex
         {
             get { return this.GetPropertyValue<MagicBoxEnumerator.emManOrWoman>("Sex"); }

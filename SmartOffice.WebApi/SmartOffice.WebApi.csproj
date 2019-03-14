@@ -2253,6 +2253,8 @@
     <Compile Include="Controllers\MagicBox.System\UploadController.cs" />
     <Compile Include="Controllers\MagicBox.System\UserController.cs" />
     <Compile Include="Controllers\MagicBox.System\WebSocketController.cs" />
+    <Compile Include="Controllers\ReimbursementController.cs" />
+    <Compile Include="Controllers\ReimbursementTypeController.cs" />
     <Compile Include="Controllers\WeChatController.cs" />
     <Compile Include="Download\DownloadResult.cs" />
     <Compile Include="Global.asax.cs">

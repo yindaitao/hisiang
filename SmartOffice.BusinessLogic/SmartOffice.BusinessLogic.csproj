@@ -110,6 +110,8 @@
     <Compile Include="MagicBox.System\ReportViewerManager.cs" />
     <Compile Include="MagicBox.System\UserManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReimbursementManager.cs" />
+    <Compile Include="ReimbursementTypeManager.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SmartOffice.Models\SmartOffice.Models.csproj">

@@ -94,6 +94,8 @@
     <Compile Include="MagicBox.System\User\IUser.cs" />
     <Compile Include="MagicBox.System\User\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reimbursement\IReimbursementType.cs" />
+    <Compile Include="Reimbursement\ReimbursementType.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
