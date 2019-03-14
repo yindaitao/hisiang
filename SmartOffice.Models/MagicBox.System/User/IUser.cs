@@ -2,7 +2,7 @@ using System;
 using MagicBox;
 using MagicBox.Core;
 
-namespace SmartOffice.Models
+namespace MagicBox.Models
 {
     /// <summary>
     /// 用户
@@ -50,7 +50,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 超级用户
         /// </summary>
-        Enumerator.emYesOrNo SuperUser { get; set; }
+        MagicBoxEnumerator.emYesOrNo SuperUser { get; set; }
 
         /// <summary>
         /// 公司编码
