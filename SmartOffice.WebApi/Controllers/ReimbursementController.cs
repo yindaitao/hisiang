@@ -57,6 +57,48 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/Reimbursement/GetReimbursements")]
+        public WebApiResponse GetRecords(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ReimbursementManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/Reimbursement/GetReimbursementDetail")]
+        public WebApiResponse GetDetail(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ReimbursementManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
 
     }
 }

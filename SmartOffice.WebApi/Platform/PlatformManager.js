@@ -194,7 +194,8 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
 
                 //菜单单击
                 var menuClick = function (menu) {
-                    try {                                                
+                    try {
+                        debugger
                         if (menu.MenuType === "System") {
                             //系统菜单
                             switch (menu.MenuDataType) {
@@ -233,6 +234,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
             //注册
             var BusinessModelRegister = function (ModelCode, ModelName) {
                 var modelId = app.newGuid(ModelCode);
+                debugger
                 switch (ModelCode) {
                     case "Menu":
                         //菜单信息
