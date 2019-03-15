@@ -95,5 +95,25 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="uiEntity"></param>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/Organization/Delete")]
+        public WebApiResponse Delete([FromBody] string Code)
+        {
+            try
+            {
+                var manager = new OrganizationManager();
+                return manager.Delete(Code, CurrentUserId.Value);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }

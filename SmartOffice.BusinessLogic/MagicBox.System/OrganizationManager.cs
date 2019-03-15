@@ -37,6 +37,49 @@ namespace MagicBox.BusinessLogic
             }
         }
         /// <summary>
+        /// 删除部门
+        /// </summary>
+        /// <param name="Code">部门编号</param>
+        /// <param name="currentUserId">当前用户</param>
+        /// <returns></returns>
+        public new WebApiResponse Delete(string Code, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "UserId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = currentUserId;
+                parser = new BusinessObjectParser();
+                var UserhResults = parser.Search<IUser>(cri);
+                if (UserhResults.ResultFlag == false) throw new Exception(UserhResults.ResultMessage);
+                if (UserhResults.BusinessObjects.FirstOrDefault().SuperUser == Core.Data.Enumerator.emYesOrNo.No)
+                {
+                    return new WebApiResponse {
+                        RecordCount = 0,
+                        data = "无权限！"
+                    };
+                }
+                var cri_O = new Criteria();
+                var con_O = cri.Conditions.New();
+                con.FieldName = "Code";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Code;
+                parser = new BusinessObjectParser();
+                var OrganizationResults = parser.Search<Organization>(cri);
+                var OrganizationObj = OrganizationResults.BusinessObjects.FirstOrDefault();
+                OrganizationObj.UIStatus = MagicBoxEnumerator.emUIStatus.Delete;
+                var result = Save(parser, OrganizationObj);
+                return result;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        /// <summary>
         /// 获取树形组织机构
         /// </summary>
         /// <param name="OUList"></param>
