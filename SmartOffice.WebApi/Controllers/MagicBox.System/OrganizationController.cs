@@ -56,6 +56,24 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+        /// <summary>
+        /// 获取树形组织结构App
+        /// </summary>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/Organization/GetOrganizationTreeApp")]
+        public IList<OrganizationUser> GetOrganizationTreeApp()
+        {
+            try
+            {
+                return OrganizationManager.GetTreeOrganizationApp();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
 
         /// <summary>
         /// 保存

@@ -3,8 +3,8 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        MenuModel: "MagicBox.System/Models/MenuModel",
-    },
+        MenuModel: "MagicBox.System/Models/MenuModel"
+    }
 });
 define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
     function (Enumerator, MenuModel) {
@@ -33,7 +33,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
             var dataLoading = function () {
                 app.loading(true);
                 $.ajax("/api/Menu/GetAllMenu", {
-                    type: "post",
+                    type: "post"
                 }).done(function (data) {
                     var newData = [{
                         visOrder: 0,
@@ -43,7 +43,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                         parent: "",
                         menuType: "System",
                         UIStatus: "Original",
-                        children: [],
+                        children: []
                     }];
                     newData[0].children = data;
                     //debugger;//, myDisplayMenuModel.Menu
@@ -71,7 +71,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                 else {
                     app.MenuClose(args);
                 }
-            }
+            };
 
             //初始化
             self.initialize = function () {
@@ -98,7 +98,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                 var random = Common.Utilities.random();
                 var sNum = beginstr + "-" + random;
                 return sNum;
-            }
+            };
 
             //保存
             self.SaveNode = function () {
@@ -127,7 +127,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //删除节点
             self.DeleteNode = function () {
@@ -162,7 +162,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //添加节点
             self.AddNode = function () {
@@ -204,7 +204,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                 catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //上移
             self.up = function () {
@@ -240,7 +240,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
 
             var changeName = null;
@@ -305,7 +305,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //对象转换成当前编辑项
             var getMenuObject = function (obj) {
@@ -319,7 +319,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                     ObjectName: obj.ObjectName,
                     parent: obj.parent,
                     UIStatus: obj.UIStatus,
-                    visOrder: obj.visOrder,
+                    visOrder: obj.visOrder
                 };
                 $.ajax({
                     url: "/api/Menu/GetMenus",
@@ -327,7 +327,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                     type: "POST",
                     dataType: "json",
                     contentType: "application/json",
-                    data: JSON.stringify(obj.Code),
+                    data: JSON.stringify(obj.Code)
                 }).done(function (response) {
                     if (response.RecordCount > 0) {
                         newObj = response.data[0];
@@ -335,13 +335,13 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                 }).fail(function (error) {
                     app.message(error);
                 });
-                newObject(newObj)
-            }
+                newObject(newObj);
+            };
 
             //对象转换成当前编辑项
             var newObject = function (obj) {
                 InitNewObject(myModel.Menu, obj, self.editor);
-            }
+            };
 
-        }
+        };
     });

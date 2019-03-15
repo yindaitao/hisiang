@@ -66,7 +66,36 @@ namespace MagicBox.BusinessLogic
 
             return oul;
         }
+        /// <summary>
+        /// 获取树形组织机构App
+        /// </summary>
+        /// <param name="OUList"></param>
+        /// <param name="organization"></param>
+        /// <returns></returns>
+        public static IList<OrganizationUser> GetTreeOrganizationApp(IList<OrganizationUser> OUList = null, string organization = "-1")
+        {
+            IList<OrganizationUser> oul = null;
+            if (OUList == null)
+                oul = new List<OrganizationUser>();
+            else
+                oul = OUList;
+            var organizationList = GetParentOrganization(organization);
+            foreach (var line in organizationList)
+            {
+                var ou = new OrganizationUser
+                {
+                    code = line.Code,
+                    name = line.Name,
+                    parent = line.ParentCode,
+                    type = line.OrganizationType.ToString()
+                };
+                //加载下级
+                GetTreeOrganization(ou.children, line.Code);
+                oul.Add(ou);
+            }
 
+            return oul;
+        }
         /// <summary>
         /// 根据父项代码获取组织
         /// </summary>
@@ -85,6 +114,6 @@ namespace MagicBox.BusinessLogic
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             return result.BusinessObjects;
         }
-        
+
     }
 }
