@@ -242,21 +242,21 @@ namespace MagicBox.Models
         /// <summary>
         /// 电话
         /// </summary>
-        [PropertyMapping(FieldName = "Tel1", DbType = typeof(Int32))]
-        public System.Int32? Tel1
+        [PropertyMapping(FieldName = "Tel1", DbType = typeof(String))]
+        public System.String Tel1
         {
-            get { return this.GetPropertyValue<System.Int32?>("Tel1"); }
-            set { this.SetPropertyValue<System.Int32?>("Tel1", value); }
+            get { return this.GetPropertyValue<System.String>("Tel1"); }
+            set { this.SetPropertyValue<System.String>("Tel1", value); }
         }
 
         /// <summary>
         /// 电话
         /// </summary>
-        [PropertyMapping(FieldName = "Tel2", DbType = typeof(Int32))]
-        public System.Int32? Tel2
+        [PropertyMapping(FieldName = "Tel2", DbType = typeof(String))]
+        public System.String Tel2
         {
-            get { return this.GetPropertyValue<System.Int32?>("Tel2"); }
-            set { this.SetPropertyValue<System.Int32?>("Tel2", value); }
+            get { return this.GetPropertyValue<System.String>("Tel2"); }
+            set { this.SetPropertyValue<System.String>("Tel2", value); }
         }
 
         /// <summary>
@@ -278,6 +278,26 @@ namespace MagicBox.Models
         {
             get { return this.GetPropertyValue<System.String>("Address"); }
             set { this.SetPropertyValue<System.String>("Address", value); }
+        }
+
+        /// <summary>
+        /// 邮箱
+        /// </summary>
+        [PropertyMapping(FieldName = "eMail", DbType = typeof(String))]
+        public System.String eMail
+        {
+            get { return this.GetPropertyValue<System.String>("eMail"); }
+            set { this.SetPropertyValue<System.String>("eMail", value); }
+        }
+
+        /// <summary>
+        /// 头像
+        /// </summary>
+        [PropertyMapping(FieldName = "ProfilePhoto", DbType = typeof(String))]
+        public System.String ProfilePhoto
+        {
+            get { return this.GetPropertyValue<System.String>("ProfilePhoto"); }
+            set { this.SetPropertyValue<System.String>("ProfilePhoto", value); }
         }
 
         /// <summary>

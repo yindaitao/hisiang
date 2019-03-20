@@ -132,6 +132,21 @@ namespace SmartOffice
             Breastfeeding,
 
         }
+        /// <summary>
+        /// 性别
+        /// </summary>
+        public enum emManOrWoman
+        {
+
+            [Value("M")]
+            [Description("男")]
+            Man,
+
+            [Value("W")]
+            [Description("女")]
+            Woman,
+
+        }
     }
 }
 

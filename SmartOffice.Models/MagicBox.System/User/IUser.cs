@@ -1,6 +1,7 @@
 using System;
 using MagicBox;
 using MagicBox.Core;
+using static MagicBox.MagicBoxEnumerator;
 
 namespace MagicBox.Models
 {
@@ -70,17 +71,35 @@ namespace MagicBox.Models
         /// <summary>
         /// 电话
         /// </summary>
-        System.Int32? Tel1 { get; set; }
+        System.String Tel1 { get; set; }
 
         /// <summary>
         /// 电话
         /// </summary>
-        System.Int32? Tel2 { get; set; }
+        System.String Tel2 { get; set; }
 
         /// <summary>
         /// 地址
         /// </summary>
         System.String Address { get; set; }
+
+
+
+        /// <summary>
+        /// 生日
+        /// </summary>
+        System.DateTime? Birthday { get; set; }
+
+
+        /// <summary>
+        /// 邮箱
+        /// </summary>
+        System.String eMail { get; set; }
+
+        /// <summary>
+        /// 头像
+        /// </summary>
+        System.String ProfilePhoto { get; set; }
 
         #endregion
         #region Collection
