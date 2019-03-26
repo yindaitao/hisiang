@@ -1,5 +1,5 @@
 <template>
-	<view class="page">
+	<view>
 		<swiper indicator-dots="true">
 			<swiper-item v-for="(img,key) in imgUrls" :key="key">
 				<image :src="img" />
@@ -176,7 +176,7 @@
 						break;
 					case "test":
 						uni.navigateTo({
-							url: "/pages/demo/index",
+							url: "/pages/demo/testlogin/testlogin",
 							title: "全选测试"
 						})
 						break;

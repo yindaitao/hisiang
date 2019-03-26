@@ -366,7 +366,7 @@
 		},
 		
 		onUnload() {
-			this.date = this.$refs.abc.selectDtime;
+			// this.date = this.$refs.abc.selectDtime;
 			
 			this.imageList = [],
 				this.sourceTypeIndex = 2;

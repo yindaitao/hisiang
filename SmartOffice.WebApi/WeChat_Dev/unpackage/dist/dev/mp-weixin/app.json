@@ -1,8 +1,10 @@
 {
   "pages": [
-    "pages/index/menu",
+    "pages/tabBar/menu1/menu1",
     "pages/tabBar/API/API",
     "pages/tabBar/personpage/personpage",
+    "pages/API/login/login",
+    "pages/API/get-user-info/get-user-info",
     "pages/login/login",
     "pages/demo/index",
     "pages/index/index",
@@ -21,7 +23,10 @@
     "pages/payApp/paform/paform",
     "pages/payApp/palist/palist",
     "pages/ReseFund/rfform/rfform",
-    "pages/ReseFund/rflist/rflist"
+    "pages/ReseFund/rflist/rflist",
+    "pages/demo/test1/test1",
+    "pages/users/udetail/udetail",
+    "pages/demo/testlogin/testlogin"
   ],
   "subPackages": [
     {
@@ -31,34 +36,6 @@
         "mpvue-picker/mpvue-picker",
         "drawer/drawer",
         "load-more/load-more",
-        "left-category/left-category",
-        "segmented-control/segmented-control",
-        "list-with-collapses/list-with-collapses",
-        "list-triplex-row/list-triplex-row",
-        "list2detail-list/list2detail-list",
-        "list2detail-detail/list2detail-detail",
-        "popup/popup",
-        "tabbar/tabbar",
-        "tabbar/detail/detail",
-        "media-list/media-list",
-        "index-list/index-list",
-        "grid/grid",
-        "grid-pagination/grid-pagination",
-        "badge/badge",
-        "accordion/accordion",
-        "cardview/cardview",
-        "list-with-badges/list-with-badges",
-        "lazy-load/lazy-load",
-        "lazy-load-custom/lazy-load-custom",
-        "im-chat/im-chat",
-        "nav-bar/nav-bar",
-        "scrollmsg/scrollmsg",
-        "steps/steps",
-        "comments/comments",
-        "timeline/timeline",
-        "tag/tag",
-        "countdown/countdown",
-        "datachecker/datachecker",
         "sbanner/sbanner"
       ]
     }
@@ -77,7 +54,7 @@
     "backgroundColor": "#F8F8F8",
     "list": [
       {
-        "pagePath": "pages/index/menu",
+        "pagePath": "pages/tabBar/menu1/menu1",
         "iconPath": "static/template.png",
         "selectedIconPath": "static/templateHL.png",
         "text": "首页菜单"

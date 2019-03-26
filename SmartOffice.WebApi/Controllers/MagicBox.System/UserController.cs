@@ -27,7 +27,7 @@ namespace MagicBox.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [Route("api/User/GetUsers")]
         [HttpPost]
         public WebApiResponse GetRecords(WebApiRequest request)
@@ -73,7 +73,7 @@ namespace MagicBox.Controllers
         /// </summary>
         /// <param name="user"></param>
         /// <returns></returns>
-        [Zip]
+        //[Zip]
         [Route("api/User/Save")]
         [HttpPost]
         public WebApiResponse Save(User user)

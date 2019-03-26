@@ -3,12 +3,6 @@
 		<scroll-view v-if="!checkModel">
 			<uni-nav-bar color="#333333" background-color="#FFFFFF" fixed="false" rightText="搜索" @click-left="showCity"
 			 @click-right="scan" isleftbtn="false" isrightbtn1="false">
-				<!-- <block slot="left">
-					<view class="city" @click="showSinglePicker">
-						<text>{{pickerText.label}}</text>
-						<uni-icon type="arrowdown" color="#333333" size="22"></uni-icon>
-					</view>
-				</block> -->
 				<view class="input-view">
 					<uni-icon type="search" size="22" color="#666666"></uni-icon>
 					<input confirm-type="search" @confirm="confirm" class="input" type="text" placeholder="输入搜索关键词" />
@@ -19,12 +13,9 @@
 			<uni-nav-bar color="#333333" background-color="#FFFFFF" fixed="false" rightText="取消" @click-left="showCity"
 			 @click-right="calcelCheck" isrightbtn1="true" rightText1="删除">
 				<block slot="left">
-					<view class="city" @click="tapAllCheck">
-						<!-- <uni-icon type="arrowdown" color="#333333" size="22"></uni-icon> -->
-						<view class="item-checkbox">
-							<checkbox :checked="allcheck" />
-						</view>
-						<text>全选</text>
+					<view class="city" @click="tapAllCheck" style="margin-left: 0upx;">
+						<text v-if="allcheck" style="margin-left: 0upx;">全不选</text>
+						<text v-else="" style="margin-left: 0upx;">全&nbsp;&nbsp;&nbsp;选</text>
 					</view>
 				</block>
 				<view class="input-view" v-if="false">
@@ -34,13 +25,13 @@
 			</uni-nav-bar>
 		</scroll-view>
 		<!-- 内容 -->
-		<view class="ul-swiper-box" style="height:500px;">
+		<view class="ul-swiper-box" style="height: 500px;">
 			<scroll-view class="ul-list" scroll-y>
 				<div class="infoAll" v-for="(item,index) in commitInfo" :key="index">
-					<ul v-if="!item.top">
-						<li @longpress="longpress" @touchstart="touchStart($event)" @touchend="touchEnd($event,index)" :data-type="item.type">
-							<!-- <checkBox v-if="item.isshowselect" class="itemcheck" :isselected="item.isshowselect"></checkBox> -->
-							<view class="item-checkbox">
+					<ul>
+						<li @longpress="longpress" @touchstart="touchStart($event)" @touchend="touchEnd($event,index)" :data-type="item.type"
+						 @tap="itemClick(item)">
+							<view class="item-checkbox" style="padding: 0 12upx;">
 								<checkbox v-if="item.isshowselect" :value="item.name" :checked="item.top" />
 							</view>
 							<div class="imgInfo" @click="recover(index)">
@@ -73,26 +64,26 @@
 				</div>
 			</scroll-view>
 		</view>
-		<uni-fab :pattern="pattern" :content="content" :horizontal="horizontal" :vertical="vertical" :direction="direction"
-		 @trigger="trigger"></uni-fab>
-		<mpvue-picker :themeColor="themeColor" ref="mpvuePicker" :mode="mode" :deepLength="deepLength" :pickerValueDefault="pickerValueDefault"
-		 @onConfirm="onConfirm" @onCancel="onCancel" :pickerValueArray="pickerValueArray"></mpvue-picker>
-
+		<uni-fab :hasontent="hascontpanel" :pattern="pattern" :content="content" :horizontal="horizontal" :vertical="vertical"
+		 :direction="direction" @trigger="trigger"></uni-fab>
+		<!-- <mpvue-picker :themeColor="themeColor" ref="mpvuePicker" :mode="mode" :deepLength="deepLength" :pickerValueDefault="pickerValueDefault"
+		 @onConfirm="onConfirm" @onCancel="onCancel" :pickerValueArray="pickerValueArray"></mpvue-picker> -->
 	</view>
 </template>
 
 <script>
-	import checkBox from '@/components/custom-checkbox.vue';
-	import mpvuePicker from '../../../components/mpvue-picker/mpvuePicker.vue';
 	import uniNavBar from '../../../components/uni-nav-bar.vue';
-	import card from '@/components/card.vue';
 	import uniIcon from '../../../components/uni-icon.vue';
 	import uniFab from '@/components/uni-fab/uni-fab.vue';
 	export default {
 		data() {
 			return {
-				allcheck:false,
-				checkModel:false,
+				hascontent: "",
+				pickerValueArray: "",
+				themeColor: "",
+				hascontpanel: false,
+				allcheck: false,
+				checkModel: false,
 				headerPosition: "fixed",
 				userInfo: {},
 				pattern: {
@@ -766,43 +757,62 @@
 		},
 
 		components: {
-			card,
 			uniIcon,
 			uniNavBar,
-			mpvuePicker,
-			uniFab,
-			checkBox
+			uniFab
 		},
 
 		methods: {
-			tapAllCheck(e){
-				if (this.allcheck) {
-					this.commitInfo.forEach((item)=>{
-						//item.isshowselect=true;
-						item.top=true;
-					})
-				} else{
-					this.commitInfo.forEach((item)=>{
-						//item.isshowselect=false;
-						item.top=false;
-					})
+			showCity(e) {},
+			itemClick(item) {
+				if (this.checkModel) {
+					return false;
 				}
-				
-				
-			},
-			calcelCheck(e){
-				this.checkModel=false;
-				this.commitInfo.forEach((item)=>{
-					item.isshowselect=false;
+				uni.navigateTo({
+					url: "/pages/users/udetail/udetail?name=" + item.name
 				})
 			},
-			longpress(e){
-				this.checkModel=true;
-				this.commitInfo.forEach((item)=>{
-					item.isshowselect=true;
+			onBackPress(e) {
+				if (this.checkModel) {
+					this.commitInfo.forEach((item) => {
+						item.isshowselect = false;
+					})
+				}
+			},
+			tapAllCheck(e) {
+				if (this.allcheck) {
+					this.commitInfo.forEach((item) => {
+						//item.isshowselect=true;
+						item.top = false;
+					})
+					this.allcheck = false;
+				} else {
+					this.commitInfo.forEach((item) => {
+						//item.isshowselect=false;
+						item.top = true;
+					})
+					this.allcheck = true;
+				}
+			},
+			calcelCheck(e) {
+				this.allcheck = false;
+				this.checkModel = false;
+				this.commitInfo.forEach((item) => {
+					item.isshowselect = false;
+					item.top = false;
+				})
+			},
+			longpress(e) {
+				this.checkModel = true;
+				this.commitInfo.forEach((item) => {
+					item.isshowselect = true;
 				})
 			},
 			trigger(e) {
+				uni.navigateTo({
+					url: "/pages/users/uform/uform"
+				});
+				return true;
 				console.log(e);
 				this.content[e.index].active = !e.item.active;
 				if (e.item.text === "添加") {
@@ -810,8 +820,8 @@
 						url: "/pages/users/uform/uform"
 					})
 				} else if (e.item.text === "选择") {
-					this.commitInfo.forEach((item)=>{
-						item.isshowselect=true;
+					this.commitInfo.forEach((item) => {
+						item.isshowselect = true;
 					})
 				} else {
 					uni.showModal({
@@ -845,14 +855,18 @@
 			// 滑动开始
 			touchStart(e) {
 				//选择状态不允许左滑
-				if(this.checkModel){return false;}
+				if (this.checkModel) {
+					return false;
+				}
 				// 获取移动距离，可以通过打印出e，然后分析e的值得出
 				this.startX = e.mp.changedTouches[0].clientX;
 			},
 			// 滑动结束
 			touchEnd(e, index) {
 				//选择状态不允许左滑
-				if(this.checkModel){return false;}
+				if (this.checkModel) {
+					return false;
+				}
 				// 获取移动距离
 				this.endX = e.mp.changedTouches[0].clientX;
 				if (this.startX - this.endX > 10) {
@@ -905,6 +919,24 @@
 
 	.infoAll ul li itemcheck {
 		margin-left: 1%;
+	}
+
+	.lr-list-addbtn {
+		position: absolute;
+		bottom: 10px;
+		right: 10px;
+		height: 40px;
+		width: 40px;
+		color: #fff;
+		border-radius: 50%;
+		background-color: #488aff;
+		text-align: center;
+		line-height: 40px;
+		z-index: 10;
+	}
+
+	.lr-list-addbtn>i {
+		font-size: 24px;
 	}
 </style>
 <style scoped>

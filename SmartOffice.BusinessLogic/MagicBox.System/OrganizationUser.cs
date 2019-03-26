@@ -19,6 +19,8 @@ namespace SmartOffice.BusinessLogic
         public string name { get; set; }
         public string type { get; set; }
         public string parent { get; set; }
+        public string remark { get; set; }
+        public Enumerator.emYesOrNo Activated { get; set; }
 
         private IList<OrganizationUser> _children;
         public IList<OrganizationUser> children { get { return _children; } }

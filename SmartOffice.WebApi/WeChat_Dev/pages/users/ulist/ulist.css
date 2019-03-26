@@ -35,6 +35,7 @@
 	height: calc(100% - 80upx);
 	height: -moz-calc(100% - 80upx);
 	height: -webkit-calc(100% - 80upx);
+	margin-bottom: var(--window-bottom);
 }
 
 .ul-uni-tab-bar-loading {

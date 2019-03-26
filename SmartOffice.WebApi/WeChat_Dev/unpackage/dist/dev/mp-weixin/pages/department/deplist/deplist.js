@@ -131,135 +131,146 @@ __webpack_require__.r(__webpack_exports__);
 /***/ (function(module, exports, __webpack_require__) {
 
 "use strict";
-Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;
+/* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;
 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-var _card = _interopRequireDefault(__webpack_require__(/*! @/components/card.vue */ "../../../../../../../../MagicWork/OAUniApp/hello uniapp1/components/card.vue"));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}var _default =
-
+var _uniTreeView = _interopRequireDefault(__webpack_require__(/*! @/components/uni-tree-view.vue */ "../../../../../../../../MagicWork/OAUniApp/hello uniapp1/components/uni-tree-view.vue"));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}var _default =
 {
   data: function data() {
     return {
-      userInfo: {},
-      commitInfo: [{
-        img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-        name: "旺财",
-        sonName: "北京XXXXX公司/财务部",
-        time: "19:08",
-        infoNum: "9",
-        top: false,
-        type: 0 },
+      hascontpanel: false,
+      pattern: {
+        color: '#7A7E83',
+        backgroundColor: '#fff',
+        selectedColor: '#007AFF',
+        buttonColor: "#007AFF" },
 
-
-      {
-        img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-        name: "前端学",
-        sonName: "上海XXXXXX集团有限公司/技术部",
-        time: "02:08",
-        infoNum: "99+",
-        top: false,
-        type: 0 },
+      horizontal: 'left',
+      vertical: 'bottom',
+      direction: 'horizontal',
+      content: [],
+      options: [{
+        text: '编辑',
+        style: {
+          backgroundColor: '#007aff' } },
 
       {
-        img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-        name: "小学同",
-        sonName: "天津XXXXXX集团有限公司/技术部",
-        time: "02:08",
-        infoNum: "9",
-        top: false,
-        type: 0 },
-
-      {
-        img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-        name: "李思思",
-        sonName: "上海XXXXXX集团有限公司/技术部",
-        time: "23:08",
-        infoNum: "1",
-        top: false,
-        type: 0 },
-
-      {
-        img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-        name: "马六甲",
-        sonName: "上海XXXXXX集团有限公司/技术部",
-        time: "02:08",
-        infoNum: "99+",
-        top: false,
-        type: 0 }] };
+        text: '删除',
+        style: {
+          backgroundColor: '#dd524d' } }],
 
 
+      orgTreeList: [],
+      userInfo: {} };
 
   },
-
   components: {
-    card: _card.default },
-
+    unitree: _uniTreeView.default },
 
   methods: {
-    // 滑动开始
-    touchStart: function touchStart(e) {
-      // 获取移动距离，可以通过打印出e，然后分析e的值得出
-      this.startX = e.mp.changedTouches[0].clientX;
-    },
-    // 滑动结束
-    touchEnd: function touchEnd(e, index) {
-      // 获取移动距离
-      this.endX = e.mp.changedTouches[0].clientX;
-      if (this.startX - this.endX > 10) {
-        for (var i = 0; i < this.commitInfo.length; i++) {
-          this.commitInfo[i].type = 0;
-        }
-        this.commitInfo[index].type = 1;
-      } else if (this.startX - this.endX < -10) {
-        for (var _i = 0; _i < this.commitInfo.length; _i++) {
-          this.commitInfo[_i].type = 0;
-        }
+    trigger1: function trigger1(e) {
+      var _this = this;
+      var param = JSON.stringify(e.item);
+      if (e.index === 0) {
+        uni.navigateTo({
+          url: "/pages/department/depform/depform?param=" + param + "&flag=add" });
+
       }
+      if (e.index === 1) {
+        //return false;
+        uni.navigateTo({
+          url: "/pages/department/depform/depform?param=" + param + "&flag=modify" });
 
-    },
-    // 点击回复原状
-    recover: function recover(index) {
-      this.commitInfo[index].type = 0;
-    },
-    getUserInfo: function getUserInfo() {var _this = this;
-      // 调用登录接口
-      wx.login({
-        success: function success() {
-          wx.getUserInfo({
-            success: function success(res) {
-              _this.userInfo = res.userInfo;
-            } });
+      }
+      if (e.index === 2) {
+        uni.showModal({
+          title: '操作提示',
+          content: '确定要删除选中对象?',
+          success: function success(_e) {
+            if (_e.confirm) {
+              var userinfo = JSON.parse(uni.getStorageSync('JSUserInfo').User);
+              var ajaxJson = {};
+              _this.$mbservices.Request(_this.$webapi.deleteOrg, "POST", e.item.code, function (ret) {
+                console.log(ret);
+              }, function (ret) {
+                console.log(ret);
+              });
+            }
+          } });
 
-        } });
+      }
+    },
+    trigger2: function trigger2(e) {
+      var _this = this;
+      var param = JSON.stringify(e.item);
+      /* if (e.index === 0) {
+                                          	uni.navigateTo({
+                                          		url: "/pages/department/depform/depform?param=" + param+"&flag=add"
+                                          	})
+                                          } */
+      if (e.index === 0) {
+        //return false;
+        uni.navigateTo({
+          url: "/pages/department/depform/depform?param=" + param + "&flag=modify" });
 
+      }
+      if (e.index === 1) {
+        uni.showModal({
+          title: '操作提示',
+          content: '确定要删除选中对象?',
+          success: function success(_e) {
+            if (_e.confirm) {
+              var userinfo = JSON.parse(uni.getStorageSync('JSUserInfo').User);
+              var ajaxJson = {};
+              _this.$mbservices.Request(_this.$webapi.deleteOrg, "POST", e.item.code, function (ret) {
+                console.log(ret);
+              }, function (ret) {
+                console.log(ret);
+              });
+            }
+          } });
+
+      }
     },
-    // 置顶
-    top: function top(index) {
-      this.commitInfo[index].top = !this.commitInfo[index].top;
-      this.recover(index);
-    },
-    // 删除
-    delect: function delect(index) {
-      this.commitInfo.splice(index, 1);
+    foreachList: function foreachList(list) {
+      var _this = this;
+      list.forEach(function (item) {
+        item.cellactive = "";
+        item.isCollsp = false;
+        item.leftIcon = "arrowright";
+        item.hasChild = item.children.length > 0 ? true : false;
+        item.ischecked = false;
+        if (item.children.length > 0) {
+          _this.foreachList(item.children);
+        }
+      });
     } },
 
+  onReady: function onReady(e) {
+    this.$refs.unitree.ShowView();
+  },
+  onLoad: function onLoad(e) {
+    var _this = this;
+    this.$basemodel.downLoadSaveOrgTreeList(function (result) {
+      console.log('deplist onload');
+      console.log(result);
+      if (!result) {
+        uni.showModal({
+          title: '操作提示',
+          content: '获取组织架构失败，请假查网络' });
 
-  created: function created() {
-    // 调用应用实例的方法获取全局数据
-    this.getUserInfo();
+        return false;
+      }
+      var list = result;
+      _this.foreachList(list);
+      _this.orgTreeList = list;
+    });
   } };exports.default = _default;
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ "./node_modules/@dcloudio/uni-mp-weixin/dist/index.js")["default"]))
 
 /***/ }),
 
@@ -300,63 +311,23 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("div", { staticClass: "container" }, [
-    _c(
-      "div",
-      { staticClass: "lr-list" },
-      _vm._l(_vm.commitInfo, function(item, index) {
-        return _c(
-          "div",
-          {
-            key: index,
-            staticClass: "lr-list-item lr-list-item-media",
-            attrs: { "data-type": item.type, eventid: "1b228c61-0-" + index },
-            on: {
-              touchstart: function($event) {
-                _vm.touchStart($event)
-              },
-              touchend: function($event) {
-                _vm.touchEnd($event, index)
-              }
-            }
-          },
-          [
-            _c("img", {
-              staticClass: "lr-media-head newclass",
-              staticStyle: { "border-radius": "50%", border: "#323232" },
-              attrs: { src: item.img }
-            }),
-            _c(
-              "div",
-              { staticClass: "lr-media-body" },
-              [
-                _vm._v(_vm._s(item.name)),
-                _c("p", { staticClass: "lr-ellipsis" }, [
-                  _vm._v(_vm._s(item.sonName))
-                ])
-              ],
-              1
-            ),
-            _vm._m(0, true)
-          ]
-        )
+  return _c(
+    "view",
+    [
+      _c("unitree", {
+        ref: "unitree",
+        attrs: {
+          TreeData: _vm.orgTreeList,
+          eventid: "1b228c61-0",
+          mpcomid: "1b228c61-0"
+        },
+        on: { trigger1: _vm.trigger1, trigger2: _vm.trigger2 }
       })
-    )
-  ])
+    ],
+    1
+  )
 }
-var staticRenderFns = [
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "f-swipebtn-right" }, [
-      _c("a", { staticClass: "lr-btn-primary f-swipebtn-btn" }, [
-        _vm._v("编辑")
-      ]),
-      _c("a", { staticClass: "lr-btn-danger f-swipebtn-btn" }, [_vm._v("删除")])
-    ])
-  }
-]
+var staticRenderFns = []
 render._withStripped = true
 
 

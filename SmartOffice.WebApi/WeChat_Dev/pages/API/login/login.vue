@@ -85,7 +85,7 @@
 			...mapMutations(['login']),
 			tologin(provider) {
 				uni.login({
-					provider: provider.id,
+					provider: this.providerList[0].id,
 					success: (res) => {
 						console.log('login success:', res);
 						// 更新保存在 store 中的登录状态

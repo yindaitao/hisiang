@@ -15,7 +15,7 @@
 			 :style="{ 'background-color': styles.buttonColor }" @click="open">
 				<text class="icon icon-jia" :class="{ active: showContent }"></text>
 			</view>
-			<view class="fab-content" :class="{
+			<view v-if="hasontent===true||hasontent==='true'" class="fab-content" :class="{
 					left: horizontal === 'left',
 					right: horizontal === 'right',
 					flexDirection: direction === 'vertical',
@@ -63,6 +63,10 @@
 				default: () => {
 					return [];
 				}
+			},
+			hasontent:{
+				type:[Boolean,String],
+				default:true
 			}
 		},
 		data() {
@@ -70,6 +74,7 @@
 				fabShow: false,
 				flug: true,
 				showContent: false,
+				//hascontent:true,
 				styles: {
 					color: '#3c3e49',
 					selectedColor: '#007AFF',
@@ -87,7 +92,12 @@
 		},
 		methods: {
 			open() {
-				this.showContent = !this.showContent;
+				console.log(this)
+				if(this.hasontent==true||this.hasontent=='true'){this.showContent = !this.showContent;return true;}
+				else{
+					this.$emit('trigger', {'aaadddfff':'dddddd'});return true;
+				}
+				this.$emit('trigger1', {'aaa':'bbb'});
 			},
 			/**
 			 * 按钮点击事件

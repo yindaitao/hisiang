@@ -1,46 +1,26 @@
 <import src="/components/uni-nav-bar.vue.wxml" />
 <import src="/components/uni-icon.vue.wxml" />
 <import src="/components/uni-fab/uni-fab.vue.wxml" />
-<import src="/components/mpvue-picker/mpvuePicker.vue.wxml" />
-<import src="/components/page-head.vue.wxml" />
-<import src="/components/uni-popup.vue.wxml" />
 <import src="/components/uni-drawer.vue.wxml" />
-<import src="/components/vue-tree-halower/loading.vue.wxml" />
-<import src="/components/vue-tree-halower/render.vue.wxml" />
-<import src="/components/vue-tree-halower/collapse-transition.vue.wxml" />
 <import src="/components/mx-datepicker/mx-datepicker.vue.wxml" />
-<import src="/components/uni-tag.vue.wxml" />
 <import src="/components/custom-checkbox.vue.wxml" />
+<import src="/components/uni-tag.vue.wxml" />
+<import src="/components/uni-tree-view.vue.wxml" />
 <import src="/components/uni-datetimepicker.vue.wxml" />
-<import src="/components/uni-countdown.vue.wxml" />
-<import src="/components/page-foot.vue.wxml" />
-<import src="/components/im-chat/messageshow.vue.wxml" />
-<import src="/components/im-chat/chatinput.vue.wxml" />
-<import src="/components/uni-badge.vue.wxml" />
-<import src="/components/tab-nvue/mediaList.vue.wxml" />
+<import src="/components/page-head.vue.wxml" />
+<import src="/components/uni-tree-view-select.vue.wxml" />
 <import src="/components/uni-load-more.vue.wxml" />
-<import src="/components/uni-segmented-control.vue.wxml" />
 <import src="/components/uni-number-box.vue.wxml" />
+<import src="/components/mpvue-picker/mpvuePicker.vue.wxml" />
 <import src="/components/mpvue-citypicker/mpvueCityPicker.vue.wxml" />
-<import src="/components/vue-tree-halower/treeUl.vue.wxml" />
 <import src="/common/slots.wxml" />
-<import src="/components/vue-tree-halower/tree.vue.wxml" />
 <import src="/components/uni-status-bar.vue.wxml" />
-<import src="/components/vue-tree-halower/treeLi.vue.wxml" />
 
 <template name="data-v-53256d3b-default-6db99346-1"><view class="_view data-v-53256d3b input-view"><template type="search" size="22" color="#666666" data="{{...$root['0'], ...$root[$kk+'6db99346-0'],$root}}" is="6cc8f767"></template><input confirm-type="search" bindconfirm="handleProxy" class="_input data-v-53256d3b input" type="text" placeholder="输入搜索关键词" data-eventid="{{'6db99346-0'}}" data-comkey="{{$k}}" /></view></template>
 
 <template name="data-v-53256d3b-default-6db99346-3"><view class="_view data-v-53256d3b input-view" wx:if="{{false}}"><template type="search" size="22" color="#666666" data="{{...$root['0'], ...$root[$kk+'6db99346-2'],$root}}" is="6cc8f767"></template><input confirm-type="search" bindconfirm="handleProxy" class="_input data-v-53256d3b input" type="text" placeholder="输入搜索关键词" data-eventid="{{'6db99346-3'}}" data-comkey="{{$k}}" /></view></template>
 
-<template name="data-v-53256d3b-left-6db99346-3"><view class="_view data-v-53256d3b city" bindtap="handleProxy" data-eventid="{{'6db99346-2'}}" data-comkey="{{$k}}"><view class="_view data-v-53256d3b item-checkbox"><checkbox checked="{{allcheck}}" class="_checkbox data-v-53256d3b"></checkbox></view><text class="_text data-v-53256d3b">全选</text></view></template>
-
-<template name="1f15d8c1-default-1f15d8c1-3"><view class="_view 1f15d8c1 input-view"><template type="search" size="22" color="#666666" data="{{...$root['0'], ...$root[$kk+'1f15d8c1-2'],$root}}" is="6cc8f767"></template><input confirm-type="search" bindconfirm="handleProxy" class="_input 1f15d8c1 input" type="text" placeholder="输入搜索关键词" data-eventid="{{'1f15d8c1-1'}}" data-comkey="{{$k}}" /></view></template>
-
-<template name="1f15d8c1-left-1f15d8c1-3"><view class="_view 1f15d8c1 city"><text class="_text 1f15d8c1">{{city}}</text><template type="arrowdown" color="#333333" size="22" data="{{...$root['0'], ...$root[$kk+'1f15d8c1-1'],$root}}" is="6cc8f767"></template></view></template>
-
-<template name="7a42cef2-default-7a42cef2-1"><view class="_view 7a42cef2 uni-center" style="font-size:0;"><image class="_image 7a42cef2 image" style="width:150rpx;height:150rpx;" mode="widthFix" src="../../../static/uni.png"></image></view><view class="_view 7a42cef2 uni-common-mt uni-helllo-text uni-center">消息内容使用 slot 形式定义</view></template>
+<template name="data-v-53256d3b-left-6db99346-3"><view class="_view data-v-53256d3b city" bindtap="handleProxy" style="margin-left: 0rpx;" data-eventid="{{'6db99346-2'}}" data-comkey="{{$k}}"><text wx:if="{{allcheck}}" style="margin-left: 0rpx;" class="_text data-v-53256d3b">全不选</text><text wx:else style="margin-left: 0rpx;" class="_text data-v-53256d3b">全   选</text></view></template>
 
 <template name="24e30966-default-24e30966-2"><view style="padding:30rpx;" class="_view 24e30966"><view class="_view 24e30966 uni-title">抽屉式导航</view><view class="_view 24e30966 uni-helllo-text">这是抽屉式导航组件使用示例，你可以在这里放置任何内容。关闭抽屉式导航有多种方式：<text class="_text 24e30966">\n1.点击本导航之外的任意位置；</text><text class="_text 24e30966">\n2.点击如下红色按钮；</text></view><view class="_view 24e30966 uni-common-mt"><button class="_button 24e30966 button" type="warn" size="mini" bindtap="handleProxy" data-eventid="{{'24e30966-2'}}" data-comkey="{{$k}}">关闭抽屉式导航</button></view><view class="_view 24e30966 uni-list uni-common-mt"><view class="_view 24e30966 uni-list-cell" hover-class="uni-list-cell-hover"><view class="_view 24e30966 uni-list-cell-navigate uni-navigate-right" bindtap="handleProxy" data-eventid="{{'24e30966-3'}}" data-comkey="{{$k}}">Item1</view></view><view class="_view 24e30966 uni-list-cell uni-list-cell-last" hover-class="uni-list-cell-hover"><view class="_view 24e30966 uni-list-cell-navigate uni-navigate-right" bindtap="handleProxy" data-eventid="{{'24e30966-4'}}" data-comkey="{{$k}}">Item2</view></view></view></view></template>
-
-<template name="fbe43a0e-default-fbe43a0e-3"><tree-ul hidden="{{!(item.expanded)}}" dragAfterExpanded="{{dragAfterExpanded}}" draggable="{{draggable}}" tpl="{{tpl}}" data="{{item.children}}" halfcheck="{{halfcheck}}" scoped="{{scoped}}" parent="{{item}}" canDeleteRoot="{{canDeleteRoot}}" multiple="{{multiple}}" level="{{level}}" maxLevel="{{maxLevel}}" topMustExpand="{{topMustExpand}}" allowGetParentNode="{{allowGetParentNode}}" class="_tree-ul fbe43a0e"></tree-ul></template>
 

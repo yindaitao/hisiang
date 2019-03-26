@@ -1,8 +1,8 @@
 <template>
 	<view class="s-page-wrapper is-100vh">
 		<view class="is-33vh has-mgt-10">
-			<view class="is-flex is-column is-justify-center  is-align-center is-height-100">
-				<image src="../../static/logo.jpg" mode="aspectFit" class="logoimg"></image>
+			<view class="is-flex is-column is-justify-center is-align-center is-height-100">
+				<image src="../../static/dulin-setting/head.jpg" mode="aspectFit" class="logoimg" />
 			</view>
 		</view>
 		<view class="content">
@@ -20,16 +20,58 @@
 				</view>
 			</view>
 		</view>
-		<!-- <view class="is-20vh has-mgt-80 content">
-			<navigator url="#" class=" has-radius is-right is-grey has-mgr-20" hover-class="">
-				<text>忘记密码？</text><text class="is-blue">点击找回</text>
-			</navigator>
-		</view> -->
 	</view>
 </template>
 
 <script>
+	import hex_md5 from '../../common/md5encrypt.js';
+	import {
+		mapState,
+		mapMutations
+	} from 'vuex';
 	export default {
+		computed: {
+			...mapState(['hasLogin'])
+		},
+		onLoad() {
+			uni.getProvider({
+				service: 'oauth',
+				success: (e) => {
+					console.log('oauth..........');
+					this.providerList = e.provider.map((value) => {
+						let providerName = '';
+						switch (value) {
+							case 'weixin':
+								providerName = '微信登录'
+								break;
+							case 'qq':
+								providerName = 'QQ登录'
+								break;
+							case 'sinaweibo':
+								providerName = '新浪微博登录'
+								break;
+							case 'xiaomi':
+								providerName = '小米登录'
+								break;
+							case 'baidu':
+								providerName = '百度登录'
+								break;
+							case 'alipay':
+								providerName = '支付宝登录'
+								break;
+						}
+						return {
+							name: providerName,
+							id: value
+						}
+					});
+					console.log(this.providerList);
+				},
+				fail: (e) => {
+					console.log("获取登录通道失败", e);
+				}
+			});
+		},
 		data() {
 			return {
 				login: {
@@ -37,16 +79,100 @@
 					phone: "",
 					password: ""
 				},
-
+				providerList: [],
+				acess_token: ""
 			};
 		},
 		methods: {
+			...mapMutations(['login']),
+			tologin(provider) {
+				uni.login({
+					provider: this.providerList[0].id,
+					success: (res) => {
+						console.log('login success:', res);
+						// 更新保存在 store 中的登录状态
+						uni.showModal({
+							title: '登录提示',
+							content: "data: '" + JSON.stringify(res) + "'",
+							showCancel: false
+						});
+						this.login(provider.id);
+					},
+					fail: (err) => {
+						uni.showModal({
+							title: '登录提示',
+							content: "data: '" + JSON.stringify(err) + "'",
+							showCancel: false
+						});
+						console.log('login fail:', err);
+					}
+				});
+			},
 			defaultHandlerLogin: function() {
 				this.login.loading = true;
 				setTimeout((e => {
 					this.login.loading = false;
 				}), 1500);
-				console.log(JSON.stringify(this.login));
+				uni.login({
+					provider: this.providerList[0].id,
+					success: (res) => {
+						uni.request({
+							url: this.$webapi.login,
+							method: "POST",
+							header: {
+								'content-type': 'application/x-www-form-urlencoded;charset=utf-8'
+							},
+							data: {
+								grant_type: 'password',
+								username: 'manager',
+								password: hex_md5.hxmd5('1q2w'),
+								remember_me: true,
+								Scope: [JSON.stringify({
+									Flag: 1,
+									Code: res.code,
+								})],
+								ClientId: 'abcdefg'
+							},
+							success: result => {
+								this.acess_token = result.data.access_token;
+								let _this = this;
+								this.$mbservices.setStorageInfo('JSUserInfo', result.data, function(result) {
+									//请求权限开始 
+									uni.request({
+										url: _this.$webapi.getAccessToken,
+										method: "POST",
+										header: {
+											"Authorization": "bearer " + _this.acess_token
+										},
+										data: {},
+										success: resultM => {
+											uni.reLaunch({
+												url: '/pages/tabBar/menu1/menu1'
+											})
+										},
+										fail: resultM => {
+											console.log("失败：" + resultM);
+										}
+									});
+									//请求权限结束 
+								})
+
+							},
+							fail: result => {
+								console.log("走失败");
+								console.log(result);
+							}
+						});
+					},
+					fail: (err) => {
+						uni.showModal({
+							title: '登录提示',
+							content: "data: '" + JSON.stringify(err) + "'",
+							showCancel: false
+						});
+						console.log('login fail:', err);
+					}
+				});
 			},
 			BindInput: function(e) {
 				var dataval = e.currentTarget.dataset.val;
@@ -3531,7 +3657,7 @@
 		display: block;
 		margin: 0;
 		font-family: inherit;
-		background: #f35;
+		background: #007aff;
 		opacity: 0.8;
 	}
 

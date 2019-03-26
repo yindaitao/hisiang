@@ -22,7 +22,7 @@ namespace MagicBox.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/Organization/GetOrganizations")]
         public WebApiResponse GetRecords(WebApiRequest request)
@@ -60,7 +60,7 @@ namespace MagicBox.Controllers
         /// 获取树形组织结构App
         /// </summary>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/Organization/GetOrganizationTreeApp")]
         public IList<OrganizationUser> GetOrganizationTreeApp()
@@ -80,7 +80,7 @@ namespace MagicBox.Controllers
         /// </summary>
         /// <param name="uiEntity"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/Organization/Save")]
         public WebApiResponse Save(Organization Entity)

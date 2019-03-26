@@ -63,12 +63,12 @@ namespace MagicBox.BusinessLogic
                     };
                 }
                 var cri_O = new Criteria();
-                var con_O = cri.Conditions.New();
-                con.FieldName = "Code";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = Code;
+                var con_O = cri_O.Conditions.New();
+                con_O.FieldName = "Code";
+                con_O.Operation = emOperateSymbol.EQUAL;
+                con_O.ConditionValue = Code;
                 parser = new BusinessObjectParser();
-                var OrganizationResults = parser.Search<Organization>(cri);
+                var OrganizationResults = parser.Search<Organization>(cri_O);
                 var OrganizationObj = OrganizationResults.BusinessObjects.FirstOrDefault();
                 OrganizationObj.UIStatus = MagicBoxEnumerator.emUIStatus.Delete;
                 var result = Save(parser, OrganizationObj);
@@ -101,6 +101,8 @@ namespace MagicBox.BusinessLogic
                     name = line.Name,
                     parent = line.ParentCode,
                     type = "Organization",
+                    remark=line.Remarks,
+                    Activated=line.Activated
                 };
                 //加载下级
                 GetTreeOrganization(ou.children, line.Code);
@@ -130,7 +132,9 @@ namespace MagicBox.BusinessLogic
                     code = line.Code,
                     name = line.Name,
                     parent = line.ParentCode,
-                    type = line.OrganizationType.ToString()
+                    type = line.OrganizationType.ToString(),
+                    remark=line.Remarks,
+                    Activated=line.Activated
                 };
                 //加载下级
                 GetTreeOrganization(ou.children, line.Code);

@@ -26,7 +26,7 @@
 		<!-- <view class="lr-list-addbtn" >
 			<i @click="addWorkOrder">增</i>
 		</view> -->
-		<uni-fab :pattern="pattern" :content="content" :horizontal="horizontal" :vertical="vertical" :direction="direction"
+		<uni-fab :hasontent="true" :pattern="pattern" :content="content" :horizontal="horizontal" :vertical="vertical" :direction="direction"
 		 @trigger="trigger"></uni-fab>
 	</view>
 

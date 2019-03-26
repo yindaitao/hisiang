@@ -1,3 +1,75 @@
+
+.uni-status-bar {
+    display: block;
+    width: 100%;
+    height: 20px;
+    height: 25px;
+}
+
+
+.uni-navbar {
+        display: block;
+        position: relative;
+        width: 100%;
+        background-color: #FFFFFF;
+        overflow: hidden;
+}
+.uni-navbar view{
+		line-height:44px;
+}
+.uni-navbar-shadow {
+        -webkit-box-shadow: 0 1px 6px #ccc;
+                box-shadow: 0 1px 6px #ccc;
+}
+.uni-navbar.uni-navbar-fixed {
+        position: fixed;
+        z-index: 998;
+}
+.uni-navbar-header {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: horizontal;
+        -webkit-box-direction: normal;
+        -webkit-flex-direction: row;
+            -ms-flex-direction: row;
+                flex-direction: row;
+        width: 100%;
+        height:44px;
+        line-height:44px;
+        font-size: 16px;
+}
+.uni-navbar-header .uni-navbar-header-btns{
+		display:-webkit-inline-box;
+		display:-webkit-inline-flex;
+		display:-ms-inline-flexbox;
+		display:inline-flex;
+		-webkit-flex-wrap:nowrap;
+		    -ms-flex-wrap:nowrap;
+		        flex-wrap:nowrap;
+		-webkit-flex-shrink:0;
+		    -ms-flex-negative:0;
+		        flex-shrink:0;
+		width: 120rpx;
+		padding:0 12rpx;
+}
+.uni-navbar-header .uni-navbar-header-btns:first-child{
+		padding-left:0;
+}
+.uni-navbar-header .uni-navbar-header-btns:last-child{
+		width: 60rpx;
+}
+.uni-navbar-container{
+		width:100%;
+		margin:0 10rpx;
+}
+.uni-navbar-container-title{
+		font-size:30rpx;
+		text-align:center;
+		padding-right: 60rpx;
+}
+
 /* tab bar */
 .ul-uni-tab-bar {
 	display: -webkit-box;
@@ -43,6 +115,7 @@
 	width: 100%;
 	height: calc(100% - 80rpx);
 	height: -webkit-calc(100% - 80rpx);
+	margin-bottom: 0px;
 }
 .ul-uni-tab-bar-loading {
 	padding: 20rpx 0;
@@ -105,6 +178,22 @@ page {
 }
 .infoAll ._ul ._li itemcheck {
 	margin-left: 1%;
+}
+.lr-list-addbtn {
+	position: absolute;
+	bottom: 10px;
+	right: 10px;
+	height: 40px;
+	width: 40px;
+	color: #fff;
+	border-radius: 50%;
+	background-color: #488aff;
+	text-align: center;
+	line-height: 40px;
+	z-index: 10;
+}
+.lr-list-addbtn>._i {
+	font-size: 24px;
 }
 
 .head.data-v-53256d3b {
@@ -252,6 +341,7 @@ page {
 	color: #fff;
 	font-size: 34rpx;
 	text-align: center;
+	line-height: 150rpx;
 }
 .infoAll ._ul ._li .delect.data-v-53256d3b {
 	width: 15%;
@@ -260,6 +350,7 @@ page {
 	color: #fff;
 	font-size: 34rpx;
 	text-align: center;
+	line-height: 150rpx;
 }
 ._li[data-type="0"].data-v-53256d3b {
 	-webkit-transform: translate3d(0, 0, 0);

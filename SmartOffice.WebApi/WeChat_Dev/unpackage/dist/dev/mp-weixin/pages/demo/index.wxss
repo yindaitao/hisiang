@@ -1,3 +1,25 @@
+
+.select{
+	width: 31rpx;
+	height: 31rpx;
+	border: 1rpx solid #CCC;
+	margin-right: 20rpx;
+	border-radius: 4rpx;
+}
+.select-active{
+	width: 31rpx;
+	height: 31rpx;
+	margin-right: 20rpx;
+	border-radius: 4rpx;
+	border: 1rpx solid transparent;
+}
+.select-active .img{
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 4rpx;
+}
+
 @charset "UTF-8";
 /**
  * 这里是uni-app内置的常用样式变量

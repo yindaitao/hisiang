@@ -1,12 +1,29 @@
 {
 	"pages": [
 		// pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		// #ifdef H5
 		{
-			"path": "pages/index/menu",
+			"path": "pages/tabBar/menu1/menu1",
+			"style": {
+				"navigationBarTitleText": "",
+				"app-plus": {
+					"titleView": false,
+					"titleNView": {
+						"type": "transparent"
+					}
+				}
+			}
+			
+		},
+		//#endif
+		// #ifdef APP-PLUS || MP-BAIDU || MP-WEIXIN
+		{
+			"path": "pages/tabBar/menu1/menu1",
 			"style": {
 				"navigationBarTitleText": "欢迎使用"
 			}
 		},
+		//#endif
 		{
 			"path": "pages/tabBar/API/API",
 			"style": {
@@ -209,18 +226,18 @@
 		//                 "navigationBarTitleText" : "web-view"
 		//             }
 		//         },
-		//         {
-		//             "path" : "pages/API/login/login",
-		//             "style" : {
-		//                 "navigationBarTitleText" : "授权登录"
-		//             }
-		//         },
-		//         {
-		//             "path" : "pages/API/get-user-info/get-user-info",
-		//             "style" : {
-		//                 "navigationBarTitleText" : "获取用户信息"
-		//             }
-		//         },
+		{
+			"path": "pages/API/login/login",
+			"style": {
+				"navigationBarTitleText": "授权登录"
+			}
+		},
+		{
+			"path": "pages/API/get-user-info/get-user-info",
+			"style": {
+				"navigationBarTitleText": "获取用户信息"
+			}
+		},
 		//         {
 		//             "path" : "pages/API/request-payment/request-payment",
 		//             "style" : {
@@ -608,8 +625,31 @@
 			"style": {
 				"navigationBarTitleText": "备用金申请历史"
 			}
+		},
+		{
+			"path": "pages/demo/test1/test1",
+			"style": {}
+		},
+		// 		{
+		// 			"path": "pages/demo/tstvt1/tstvt1",
+		// 			"style": {}
+		// 		},
+		{
+			"path": "pages/users/udetail/udetail",
+			"style": {
+				"navigationBarTitleText": "人员详情"
+			}
+		},
+		{
+			"path": "pages/demo/testlogin/testlogin",
+			"style": {}
 		}
 	],
+	// 		,
+	//         {
+	//             "path" : "pages/index/menu1/menu1",
+	//             "style" : {}
+	//         }
 	//         {
 	//             "path" : "pages/tabBar/personpage/personpage",
 	//             "style" : {}
@@ -801,213 +841,213 @@
 					"navigationBarTitleText": "加载更多"
 				}
 			},
-			{
-				"path": "left-category/left-category",
-				"style": {
-					"navigationBarTitleText": "侧边分类导航"
-				}
-			},
-			{
-				"path": "segmented-control/segmented-control",
-				"style": {
-					"navigationBarTitleText": "分段器segement",
-					"app-plus": {
-						"bounce": "none"
-					}
-				}
-			},
-			{
-				"path": "list-with-collapses/list-with-collapses",
-				"style": {
-					"navigationBarTitleText": "二级列表"
-				}
-			},
-			{
-				"path": "list-triplex-row/list-triplex-row",
-				"style": {
-					"navigationBarTitleText": "三行列表"
-				}
-			},
-			{
-				"path": "list2detail-list/list2detail-list",
-				"style": {
-					"navigationBarTitleText": "列表到详情示例",
-					"enablePullDownRefresh": true
-				}
-			},
-			{
-				"path": "list2detail-detail/list2detail-detail",
-				"style": {
-					"navigationBarTitleText": "详情",
-					"app-plus": {
-						"titleNView": {
-							"type": "transparent"
-						}
-					}
-				}
-			},
-			{
-				"path": "popup/popup",
-				"style": {
-					"navigationBarTitleText": "popup",
-					"app-plus": {
-						"bounce": "none"
-					}
-				}
-			},
-			{
-				"path": "tabbar/tabbar",
-				"style": {
-					"navigationBarTitleText": "可拖动顶部选项卡",
-					"app-plus": {
-						"titleNView": {
-							"titleText": "可拖动顶部选项卡（原生）"
-						}
-					},
-					"h5": {
-						"titleNView": {
-							"titleText": "可拖动顶部选项卡"
-						}
-					}
-				}
-			},
-			{
-				"path": "tabbar/detail/detail",
-				"style": {
-					"navigationBarTitleText": "详情页面"
-				}
-			},
-			{
-				"path": "media-list/media-list",
-				"style": {
-					"navigationBarTitleText": "图文列表"
-				}
-			},
-			{
-				"path": "index-list/index-list",
-				"style": {
-					"navigationBarTitleText": "索引列表index-list",
-					"mp-weixin": {
-						"disableScroll": true
-					},
-					"app-plus": {
-						"bounce": "none"
-					}
-				}
-			},
-			{
-				"path": "grid/grid",
-				"style": {
-					"navigationBarTitleText": "九宫格"
-				}
-			},
-			{
-				"path": "grid-pagination/grid-pagination",
-				"style": {
-					"navigationBarTitleText": "左右拖动分页9宫格"
-				}
-			},
-			{
-				"path": "badge/badge",
-				"style": {
-					"navigationBarTitleText": "数字角标"
-				}
-			},
-			{
-				"path": "accordion/accordion",
-				"style": {
-					"navigationBarTitleText": "折叠面板"
-				}
-			},
-			{
-				"path": "cardview/cardview",
-				"style": {
-					"navigationBarTitleText": "卡片视图"
-				}
-			},
-			{
-				"path": "list-with-badges/list-with-badges",
-				"style": {
-					"navigationBarTitleText": "右侧带角标"
-				}
-			},
-			{
-				"path": "lazy-load/lazy-load",
-				"style": {
-					"navigationBarTitleText": "懒加载"
-				}
-			},
-			{
-				"path": "lazy-load-custom/lazy-load-custom",
-				"style": {
-					"navigationBarTitleText": "懒加载"
-				}
-			},
-			{
-				"path": "im-chat/im-chat",
-				"style": {
-					"navigationBarTitleText": "聊天窗口chat"
-				}
-			},
-			{
-				"path": "nav-bar/nav-bar",
-				"style": {
-					"navigationBarTitleText": "导航栏组件",
-					"enablePullDownRefresh": true,
-					"app-plus": {
-						"titleNView": false,
-						"bounce": "none",
-						"scrollIndicator": "none",
-						"pullToRefresh": {
-							"style": "circle",
-							"offset": "70px",
-							"color": "#007AFF"
-						}
-					}
-				}
-			},
-			{
-				"path": "scrollmsg/scrollmsg",
-				"style": {
-					"navigationBarTitleText": "滚动公告"
-				}
-			},
-			{
-				"path": "steps/steps",
-				"style": {
-					"navigationBarTitleText": "步骤展示"
-				}
-			},
-			{
-				"path": "comments/comments",
-				"style": {
-					"navigationBarTitleText": "评论界面"
-				}
-			},
-			{
-				"path": "timeline/timeline",
-				"style": {
-					"navigationBarTitleText": "时间轴 timeline"
-				}
-			},
-			{
-				"path": "tag/tag",
-				"style": {
-					"navigationBarTitleText": "标签tag"
-				}
-			},
-			{
-				"path": "countdown/countdown",
-				"style": {
-					"navigationBarTitleText": "倒计时"
-				}
-			},
-			{
-				"path": "datachecker/datachecker",
-				"style": {
-					"navigationBarTitleText": "表单校验"
-				}
-			},
+			//                 {
+			//                     "path" : "left-category/left-category",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "侧边分类导航"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "segmented-control/segmented-control",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "分段器segement",
+			//                         "app-plus" : {
+			//                             "bounce" : "none"
+			//                         }
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "list-with-collapses/list-with-collapses",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "二级列表"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "list-triplex-row/list-triplex-row",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "三行列表"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "list2detail-list/list2detail-list",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "列表到详情示例",
+			//                         "enablePullDownRefresh" : true
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "list2detail-detail/list2detail-detail",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "详情",
+			//                         "app-plus" : {
+			//                             "titleNView" : {
+			//                                 "type" : "transparent"
+			//                             }
+			//                         }
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "popup/popup",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "popup",
+			//                         "app-plus" : {
+			//                             "bounce" : "none"
+			//                         }
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "tabbar/tabbar",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "可拖动顶部选项卡",
+			//                         "app-plus" : {
+			//                             "titleNView" : {
+			//                                 "titleText" : "可拖动顶部选项卡（原生）"
+			//                             }
+			//                         },
+			//                         "h5" : {
+			//                             "titleNView" : {
+			//                                 "titleText" : "可拖动顶部选项卡"
+			//                             }
+			//                         }
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "tabbar/detail/detail",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "详情页面"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "media-list/media-list",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "图文列表"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "index-list/index-list",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "索引列表index-list",
+			//                         "mp-weixin" : {
+			//                             "disableScroll" : true
+			//                         },
+			//                         "app-plus" : {
+			//                             "bounce" : "none"
+			//                         }
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "grid/grid",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "九宫格"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "grid-pagination/grid-pagination",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "左右拖动分页9宫格"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "badge/badge",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "数字角标"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "accordion/accordion",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "折叠面板"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "cardview/cardview",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "卡片视图"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "list-with-badges/list-with-badges",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "右侧带角标"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "lazy-load/lazy-load",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "懒加载"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "lazy-load-custom/lazy-load-custom",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "懒加载"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "im-chat/im-chat",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "聊天窗口chat"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "nav-bar/nav-bar",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "导航栏组件",
+			//                         "enablePullDownRefresh" : true,
+			//                         "app-plus" : {
+			//                             "titleNView" : false,
+			//                             "bounce" : "none",
+			//                             "scrollIndicator" : "none",
+			//                             "pullToRefresh" : {
+			//                                 "style" : "circle",
+			//                                 "offset" : "70px",
+			//                                 "color" : "#007AFF"
+			//                             }
+			//                         }
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "scrollmsg/scrollmsg",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "滚动公告"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "steps/steps",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "步骤展示"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "comments/comments",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "评论界面"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "timeline/timeline",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "时间轴 timeline"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "tag/tag",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "标签tag"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "countdown/countdown",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "倒计时"
+			//                     }
+			//                 },
+			//                 {
+			//                     "path" : "datachecker/datachecker",
+			//                     "style" : {
+			//                         "navigationBarTitleText" : "表单校验"
+			//                     }
+			//                 },
 			{
 				"path": "sbanner/sbanner",
 				"style": {
@@ -1034,7 +1074,7 @@
 		"borderStyle": "black",
 		"backgroundColor": "#F8F8F8",
 		"list": [{
-				"pagePath": "pages/index/menu",
+				"pagePath": "pages/tabBar/menu1/menu1",
 				"iconPath": "static/template.png",
 				"selectedIconPath": "static/templateHL.png",
 				"text": "首页菜单"
