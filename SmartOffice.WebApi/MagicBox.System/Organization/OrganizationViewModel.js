@@ -118,7 +118,7 @@ define(['Enumerator', 'OrganizationModel'],
                             app.loading(true);
                             Common.Utilities.ajax("/api/Organization/Save", ko.toJSON(self.Organization), function (response) {
                                 if (response.RecordCount >= 1) {
-                                    app.message("操作成功！");
+                                    app.message("操作功能！");
                                     options.Models.remove(options.baseObject);
                                     myModel.Status(false);
                                     self.closing();

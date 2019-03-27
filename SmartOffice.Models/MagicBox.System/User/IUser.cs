@@ -3,7 +3,7 @@ using MagicBox;
 using MagicBox.Core;
 using static MagicBox.MagicBoxEnumerator;
 
-namespace MagicBox.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 用户
@@ -51,7 +51,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 超级用户
         /// </summary>
-        MagicBoxEnumerator.emYesOrNo SuperUser { get; set; }
+        Enumerator.emYesOrNo SuperUser { get; set; }
 
         /// <summary>
         /// 公司编码

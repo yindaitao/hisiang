@@ -5,7 +5,7 @@ using System.Text;
 using MagicBox;
 using MagicBox.Core;
 
-namespace MagicBox.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 用户
@@ -47,10 +47,10 @@ namespace MagicBox.Models
         /// 可用
         /// </summary>
         [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "N")]
-        public MagicBoxEnumerator.emYesOrNo Activated
+        public Enumerator.emYesOrNo Activated
         {
-            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated"); }
-            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated", value); }
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
         }
         
         /// <summary>
@@ -202,10 +202,10 @@ namespace MagicBox.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "SuperUser", DbType = typeof(String), DefaultValue = "N")]
-        public MagicBoxEnumerator.emYesOrNo SuperUser
+        public Enumerator.emYesOrNo SuperUser
         {
-            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("SuperUser"); }
-            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("SuperUser", value); }
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("SuperUser"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("SuperUser", value); }
         }
 
         /// <summary>
@@ -242,21 +242,21 @@ namespace MagicBox.Models
         /// <summary>
         /// 电话
         /// </summary>
-        [PropertyMapping(FieldName = "Tel1", DbType = typeof(String))]
-        public System.String Tel1
+        [PropertyMapping(FieldName = "Tel1", DbType = typeof(Int32))]
+        public System.Int32? Tel1
         {
-            get { return this.GetPropertyValue<System.String>("Tel1"); }
-            set { this.SetPropertyValue<System.String>("Tel1", value); }
+            get { return this.GetPropertyValue<System.Int32?>("Tel1"); }
+            set { this.SetPropertyValue<System.Int32?>("Tel1", value); }
         }
 
         /// <summary>
         /// 电话
         /// </summary>
-        [PropertyMapping(FieldName = "Tel2", DbType = typeof(String))]
-        public System.String Tel2
+        [PropertyMapping(FieldName = "Tel2", DbType = typeof(Int32))]
+        public System.Int32? Tel2
         {
-            get { return this.GetPropertyValue<System.String>("Tel2"); }
-            set { this.SetPropertyValue<System.String>("Tel2", value); }
+            get { return this.GetPropertyValue<System.Int32?>("Tel2"); }
+            set { this.SetPropertyValue<System.Int32?>("Tel2", value); }
         }
 
         /// <summary>
@@ -280,71 +280,6 @@ namespace MagicBox.Models
             set { this.SetPropertyValue<System.String>("Address", value); }
         }
 
-        /// <summary>
-        /// 邮箱
-        /// </summary>
-        [PropertyMapping(FieldName = "eMail", DbType = typeof(String))]
-        public System.String eMail
-        {
-            get { return this.GetPropertyValue<System.String>("eMail"); }
-            set { this.SetPropertyValue<System.String>("eMail", value); }
-        }
-
-        /// <summary>
-        /// 头像
-        /// </summary>
-        [PropertyMapping(FieldName = "ProfilePhoto", DbType = typeof(String))]
-        public System.String ProfilePhoto
-        {
-            get { return this.GetPropertyValue<System.String>("ProfilePhoto"); }
-            set { this.SetPropertyValue<System.String>("ProfilePhoto", value); }
-        }
-
-        /// <summary>
-        /// UI状态
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        public MagicBoxEnumerator.emUIStatus UIStatus
-        {
-            get
-            {
-                var uistatus = MagicBoxEnumerator.emUIStatus.Original;
-                switch ((this as IBusinessObjectStatus).Status)
-                {
-                    case emBusinessObjectStatus.Original:
-                        uistatus = MagicBoxEnumerator.emUIStatus.Original;
-                        break;
-                    case emBusinessObjectStatus.New:
-                        uistatus = MagicBoxEnumerator.emUIStatus.New;
-                        break;
-                    case emBusinessObjectStatus.Update:
-                        uistatus = MagicBoxEnumerator.emUIStatus.Modify;
-                        break;
-                    case emBusinessObjectStatus.Delete:
-                        uistatus = MagicBoxEnumerator.emUIStatus.Delete;
-                        break;
-                }
-                return uistatus;
-            }
-            set
-            {
-                switch (value)
-                {
-                    case MagicBoxEnumerator.emUIStatus.New:
-                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.New;
-                        break;
-                    case MagicBoxEnumerator.emUIStatus.Delete:
-                        (this as IBusinessObjectBase).Delete();
-                        break;
-                    case MagicBoxEnumerator.emUIStatus.Modify:
-                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
-                        break;
-                    case MagicBoxEnumerator.emUIStatus.Original:
-                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Original;
-                        break;
-                }
-            }
-        }
 
         #endregion
         #region Collection
