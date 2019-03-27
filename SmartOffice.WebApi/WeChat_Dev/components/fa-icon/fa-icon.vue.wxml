@@ -1,0 +1,1 @@
+<template name="2f82a594"><view class="_view 2f82a594 fa {{['fa-' + type]}}" style=" {{('color:' + color + ';' + 'font-size:' + fontSize + ';')}}"></view></template>

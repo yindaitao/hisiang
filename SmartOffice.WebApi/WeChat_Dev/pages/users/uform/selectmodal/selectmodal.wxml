@@ -1,0 +1,2 @@
+<import src="./selectmodal.vue.wxml" />
+    <template is="303c14c3" data="{{ ...$root['0'], $root }}"/>

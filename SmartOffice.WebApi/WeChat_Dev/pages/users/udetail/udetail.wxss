@@ -1,0 +1,52 @@
+
+page {
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	-webkit-flex-direction: column;
+	    -ms-flex-direction: column;
+	        flex-direction: column;
+	-webkit-box-sizing: border-box;
+	        box-sizing: border-box;
+	background-color: #fff
+}
+view {
+	font-size: 28rpx;
+	line-height: inherit
+}
+.uni-card {
+	margin-top: 10rpx;
+}
+.text{
+	/* margin:15upx 10upx; */
+	/* padding: 0 20upx; */
+	/* background-color: #ebebeb; */
+	width: 80%;
+	margin-left: 0rpx;
+	margin-right: 10rpx;
+	height: 70rpx;
+	line-height: 70rpx;
+	text-align: center;
+	color: #777;
+	font-size: 26rpx;
+}
+._button {
+	/* margin-top: 30upx;
+	margin-bottom: 30upx; */
+	/* border: 0px rgba(0,0,0,0); */
+	margin-left: 0rpx;
+	border-color: rgba(0,0,0,0);
+	border-radius: 3px;
+	-webkit-appearance:none;
+}
+.button-sp-area {
+	margin: 0 auto;
+	width: 60%;
+}
+.mini-btn {
+	margin-right: 10rpx;
+}
+

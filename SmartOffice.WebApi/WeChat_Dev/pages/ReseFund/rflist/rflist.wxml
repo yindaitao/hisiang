@@ -1,0 +1,2 @@
+<import src="./rflist.vue.wxml" />
+    <template is="41fc8006" data="{{ ...$root['0'], $root }}"/>

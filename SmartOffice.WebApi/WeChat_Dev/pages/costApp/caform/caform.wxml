@@ -1,0 +1,2 @@
+<import src="./caform.vue.wxml" />
+    <template is="15a90c41" data="{{ ...$root['0'], $root }}"/>
