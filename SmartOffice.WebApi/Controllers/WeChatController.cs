@@ -2,6 +2,7 @@
 using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
 using MagicBox.Log;
+using MagicBox.Models;
 using MagicBox.WebApi;
 using MagicBox.WeChat;
 using Newtonsoft.Json;

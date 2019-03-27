@@ -3,7 +3,7 @@ using MagicBox;
 using MagicBox.Core;
 using static MagicBox.MagicBoxEnumerator;
 
-namespace SmartOffice.Models
+namespace MagicBox.Models
 {
     /// <summary>
     /// 用户
@@ -51,7 +51,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 超级用户
         /// </summary>
-        Enumerator.emYesOrNo SuperUser { get; set; }
+        MagicBoxEnumerator.emYesOrNo SuperUser { get; set; }
 
         /// <summary>
         /// 公司编码
@@ -69,6 +69,11 @@ namespace SmartOffice.Models
         MagicBoxEnumerator.emManOrWoman Sex { get; set; }
 
         /// <summary>
+        /// 角色
+        /// </summary>
+        RoleType RoleType { get; set; }
+
+        /// <summary>
         /// 电话
         /// </summary>
         System.String Tel1 { get; set; }
@@ -77,6 +82,41 @@ namespace SmartOffice.Models
         /// 电话
         /// </summary>
         System.String Tel2 { get; set; }
+
+        /// <summary>
+        /// 地区选择索引
+        /// </summary>
+        System.String AreaIndex { get; set; }
+
+        /// <summary>
+        /// 省代码
+        /// </summary>
+        System.String ProvinceCode { get; set; }
+
+        /// <summary>
+        /// 省名称
+        /// </summary>
+        System.String Province { get; set; }
+
+        /// <summary>
+        /// 地市代码
+        /// </summary>
+        System.String CityCode { get; set; }
+
+        /// <summary>
+        /// 地市名称
+        /// </summary>
+        System.String City { get; set; }
+
+        /// <summary>
+        /// 区县代码
+        /// </summary>
+        System.String DistrictCode { get; set; }
+
+        /// <summary>
+        /// 区县名称
+        /// </summary>
+        System.String District { get; set; }
 
         /// <summary>
         /// 地址

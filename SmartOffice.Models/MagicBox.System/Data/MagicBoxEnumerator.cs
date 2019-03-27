@@ -203,5 +203,25 @@ namespace MagicBox
             Woman,
 
         }
+
+        /// <summary>
+        /// 角色类型
+        /// </summary>
+        public enum RoleType
+        {
+
+            [Value("Ordinary")]
+            [Description("普通用户")]
+            普通用户,
+
+            [Value("Supper")]
+            [Description("超级用户")]
+            超级用户,
+
+            [Value("PerAdmin")]
+            [Description("人事行政")]
+            人事行政,
+
+        }
     }
 }
