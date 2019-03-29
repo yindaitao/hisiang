@@ -1,5 +1,7 @@
-var websiteUrl = 'http://oa.magicbox.net.cn';
+var websiteUrl = 'http://localhost:60201';
 /* 'http://localhost:57263';//oa.magicbox.net.cn */
+/* http://192.168.0.103:8080 */
+/* http://oa.magicbox.net.cn*/
 module.exports = {
 	/* 登录 */
 	login: websiteUrl + '/Token',
@@ -12,5 +14,19 @@ module.exports = {
 	/* 删除组织架构 */
 	deleteOrg: websiteUrl + '/api/Organization/Delete',
 	/* 获取组织架构列表 */
-	getOrgList: websiteUrl + '/api/Organization/GetOrganizations'
+	getOrgList: websiteUrl + '/api/Organization/GetOrganizations',
+	/* 获取人员记录 */
+	getUserList: websiteUrl + '/api/User/GetUsers',
+	/* 添加、删除、修改人员记录 */
+	deleteUser: websiteUrl + '/api/User/Save',
+	/* 批量删除人员 */
+	deleteUserArray: websiteUrl + '/api/User/DeleteArray',
+	/* 上传图片 */
+	uploadImages:websiteUrl+'/api/Upload/PostImage',
+	/* 删除选中的图片 */
+	deleteImage:websiteUrl+'/api/Upload/appDeleteImage',
+	/* 添加请假审批 */
+	addLeaveEntity:websiteUrl+'/api/Leave/Save',
+	/* 获取请假列表 */
+	getLeaveList:websiteUrl+'/api/Leave/GetRecords'
 }

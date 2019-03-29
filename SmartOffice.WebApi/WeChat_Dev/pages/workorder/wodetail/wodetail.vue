@@ -1,6 +1,10 @@
 <template>
-	<view class="page">
-		<view class="uni-steps">
+	<view class="example">
+
+		<uni-steps :data="list2" direction="column" :active="active"></uni-steps>
+		<button type="primary" @click="change">改变状态</button>
+
+		<!-- <view class="uni-steps">
 			<view class="step">
 				<view class="step-circle">1</view>
 				<view class="step-content">
@@ -19,35 +23,30 @@
 					<view class="step-title">审核完成</view>
 				</view>
 			</view>
-		</view>
-		<view class="uni-padding-wrap uni-common-mt">
+		</view> -->
+		<!-- <view class="uni-padding-wrap uni-common-mt">
 			<view class="uni-card">
 				<view class="uni-card-header uni-card-media">
-					<!-- <image class="uni-card-media-logo" src="https://img-cdn-qiniu.dcloud.net.cn/uniapp/images/uni@2x.png"></image> -->
 					<view class="uni-card-media-body">
-						<text class="uni-card-media-text-top">{{itemdata.author}}&nbsp;&nbsp;{{itemdata.typetext}}</text>
-						<text class="uni-card-media-text-bottom">状态&nbsp;{{itemdata.status}}</text>
+						<text class="uni-card-media-text-top">{{itemdata.Creator}}&nbsp;&nbsp;{{itemdata.LLeaveType}}</text>
+						<text class="uni-card-media-text-bottom">状态&nbsp;{{itemdata.AApproveStatus}}</text>
 					</view>
 				</view>
-				<view class="uni-card-content image-view">
-					<!-- <image src="https://img-cdn-qiniu.dcloud.net.cn/uniapp/images/shuijiao.jpg" class="image"></image> -->
+				<view class="uni-card-content image-view" style="flex-wrap: wrap;">
 					<view class="image">
-						<!-- <text class="uni-card-media-text-bottom">类型&nbsp;{{itemdata.title}}</text>
-					<text class="uni-card-media-text-bottom">时间&nbsp;{{itemdata.datetimes}}至{{itemdata.datetimee}}</text><br/>
-					<text class="uni-card-media-text-bottom">原因&nbsp;{{itemdata.reason}}</text> -->
-						<view class="uni-h3">类型&nbsp;{{itemdata.title}}</view>
-						<view class="uni-h5">时间&nbsp;{{itemdata.datetimes}}至{{itemdata.datetimee}}</view>
-						<view class="uni-h4">原因&nbsp;{{itemdata.reason}}</view>
+						<view class="uni-h3">类型&nbsp;{{itemdata.LLeaveType}}</view>
+						<view class="uni-h5">时间&nbsp;{{itemdata.BBeginDate}}至{{itemdata.EEndDate}}</view>
+						<view class="uni-h4" style="flex-wrap: wrap;margin-right: 10px;">事由&nbsp;{{itemdata.Cause}}</view>
 					</view>
 				</view>
 				<view class="uni-card-footer">
-					<view class="uni-card-link"></view>
-					<view class="uni-card-link"></view>
+					<view class="uni-card-link">删除</view>
+					<view class="uni-card-link">编辑</view>
 					<view class="uni-card-link" @tap="formshowhide">处理</view>
 				</view>
 			</view>
-		</view>
-		<view class="uni-padding-wrap" v-if="isshowform">
+		</view> -->
+		<!-- <view class="uni-padding-wrap" v-if="isshowform">
 			<form @submit="formSubmit">
 				<view>
 					<view class="uni-title">批示结果</view>
@@ -72,22 +71,58 @@
 					<button class="btn-submit" formType="submit" type="primary">提交</button>
 				</view>
 			</form>
-		</view>
+		</view> -->
 	</view>
 </template>
 
 <script>
+	import uniSteps from '@/components/uni-steps/uni-steps.vue'
 	export default {
+		components: {
+			uniSteps
+		},
 		data() {
 			return {
 				itemdata: {},
-				isshowform:false
+				isshowform:false,
+				active: 0,
+				list1: [{
+					title: '事件一'
+				}, {
+					title: '事件二'
+				}, {
+					title: '事件三'
+				}, {
+					title: '事件四'
+				}],
+				list2: [{
+					title: '买家下单',
+					desc: '2018-11-11',
+					itemdata:this.itemdata
+				}, {
+					title: '卖家发货',
+					desc: '2018-11-12',
+					itemdata:this.itemdata
+				}, {
+					title: '买家签收',
+					desc: '2018-11-13',
+					itemdata:this.itemdata
+				}, {
+					title: '交易完成',
+					desc: '2018-11-14',
+					itemdata:this.itemdata
+				}]
 			};
 		},
 		onLoad(e) {
+			console.log('ookk');
 			if (e.data) {
 				this.itemdata = JSON.parse(decodeURIComponent(e.data));
-				console.log(JSON.parse(decodeURIComponent(e.data)));
+				this.list2=[];
+				this.list2.push({title: '提交申请',desc: '2018-11-11',itemdata:this.itemdata});
+				this.list2.push({title: '经理审核',desc: '2018-11-12',itemdata:this.itemdata});
+				this.list2.push({title: '总经理审核',desc: '2018-11-13',itemdata:this.itemdata});
+				// this.list2.push({title: '交易完成',desc: '2018-11-14',itemdata:this.itemdata});
 			}
 		},
 		methods:{
@@ -96,6 +131,13 @@
 					this.isshowform=false;
 				}else{
 					this.isshowform=true;
+				}
+			},
+			change() {
+				if (this.active < this.list1.length - 1) {
+					this.active += 1
+				} else {
+					this.active = 0
 				}
 			}
 		}
@@ -120,5 +162,43 @@
 	.image {
 		width: 100%;
 		padding: 8px 12px;
+	}
+	
+	
+	/* 步骤 */
+	page {
+		display: flex;
+		flex-direction: column;
+		box-sizing: border-box;
+		background-color: #fff
+	}
+	
+	view {
+		font-size: 28upx;
+		line-height: inherit
+	}
+	
+	.example {
+		padding: 0 30upx 30upx
+	}
+	
+	.example-title {
+		font-size: 32upx;
+		line-height: 32upx;
+		color: #777;
+		margin: 40upx 25upx;
+		position: relative
+	}
+	
+	.example .example-title {
+		margin: 40upx 0
+	}
+	
+	.example-body {
+		padding: 0 40upx
+	}
+	
+	button {
+		margin: 30upx;
 	}
 </style>

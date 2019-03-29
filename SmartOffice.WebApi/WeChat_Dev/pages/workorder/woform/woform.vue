@@ -1,86 +1,56 @@
 <template>
 	<view>
-		<view class="uni-list">
-			<view class="uni-list-cell">
-				<view class="uni-list-cell-left">
-					请假类型
-				</view>
-				<view class="uni-list-cell-db">
-					<picker @change="bindPickerChange" :value="index" :range="array">
-						<view class="uni-input" style="text-align: center;">{{array[index]}}</view>
-					</picker>
-				</view>
-			</view>
-		</view>
-		<view class="uni-list">
-			<view class="uni-list-cell">
-				<view class="uni-list-cell-left">
-					开始时间
-				</view>
-				<view class="uni-list-cell-db">
-					<view id="start" class="uni-input" style="text-align: center;" @click="showSinglePicker">{{date}}</view>
-				</view>
-			</view>
-		</view>
-		<view class="uni-list">
-			<view class="uni-list-cell">
-				<view class="uni-list-cell-left">
-					结束时间
-				</view>
-				<view class="uni-list-cell-db">
-					<view id="end" class="uni-input" style="text-align: center;" @click="showSinglePicker">{{enddate}}</view>
-				</view>
-			</view>
-		</view>
-		<view class="uni-list">
-			<view class="uni-list-cell">
-				<view class="uni-list-cell-left">
-					请假时长
-				</view>
-				<view class="uni-list-cell-db">
-					<input class="uni-input" style="text-align: center;" placeholder="请假时长自动计算" />
-				</view>
-			</view>
-		</view>
-		<view class="uni-common-mt">
-			<view class="uni-form-item uni-column">
-				<view class="uni-list-cell-left title" style="text-align: left;">
-					<h3>请假事由</h3>
-				</view>
-			</view>
-		</view>
-		<view class="uni-list">
-			<view class="uni-list-cell">
-				<!-- <view class="uni-list-cell-left">
-					请假事由
-				</view> -->
-				<view class="uni-list-cell-db">
-					<textarea placeholder-style="color:#F76260" placeholder="在此输入请假原因" />
+		<form @submit="submitForm">
+			<view class="uni-input-group uni-common-mt" style="margin-bottom: 90px;">
+				<view class="uni-input-row new-height">
+					<label>
+						请假类型
+					</label>
+					<view class="input-view">
+						<picker @change="bindPickerChange" :value="index" :range="array">
+							<view class="uni-input" style="text-align: center;">{{array[index]}}</view>
+						</picker>
 					</view>
-			</view>
-		</view>
-		<view class="uni-common-mt">
-			<view class="uni-form-item uni-column">
-				<view class="uni-list-cell-left title" style="text-align: left;"><h3>图片</h3></view>
-			</view>
-		</view>
-		<view class="uni-list">
-			<view class="uni-list-cell">
-				<!-- <view class="uni-list-cell-left">
-					请假事由
-				</view> -->
-				<view class="uni-list list-pd">
-					<view class="uni-list-cell cell-pd">
+				</view>
+				<view class="uni-input-row">
+					<label>开始时间</label>
+					<view class="input-view">
+						<ruiDatePicker fields="minute" start="2010-00-00 00:00" end="2030-12-30 23:59" :value="value" @change="bindChange"
+						 @cancel="bindCancel"></ruiDatePicker>
+					</view>
+				</view>
+				<view class="uni-input-row">
+					<label>结束时间</label>
+					<view class="input-view">
+						<ruiDatePicker fields="minute" start="2010-00-00 00:00" end="2030-12-30 23:59" :value="value1" @change="bindChange1"
+						 @cancel="bindCancel"></ruiDatePicker>
+					</view>
+				</view>
+				<view class="uni-input-row">
+					<label>请假时长</label>
+					<view class="input-view">
+						<text>{{datelong}}</text>
+					</view>
+				</view>
+				<view class="uni-input-row">
+					<label class="title">事由</label>
+					<textarea @input="inputKeyDown" id="Remarks" name="Remarks" placeholder="在此输入请假事由" style="min-height: 200upx;width: 100%;border:0px rgba(0,0,0,0)"
+					 :value="Remarks" />
+					</view>
+				<view class="uni-input-row">
+					<label>图片</label>
+					<view class="input-view">
 						<view class="uni-uploader">
 							<view class="uni-uploader-head">
-								<view class="uni-uploader-title"></view>
+								<view class="uni-uploader-title" style="color:red;font-size: 10px;">长按删除图片</view>
 								<view class="uni-uploader-info">{{imageList.length}}/9</view>
 							</view>
 							<view class="uni-uploader-body">
 								<view class="uni-uploader__files">
 									<block v-for="(image,index) in imageList" :key="index">
 										<view class="uni-uploader__file">
-											<image class="uni-uploader__img" :src="image" :data-src="image" @tap="previewImage"></image>
+											<!-- <view class="uni-icon uni-icon-close" style="z-index: 99;position: relative;"></view> -->
+											<image class="uni-uploader__img" :src="image.url" :data-src="image.url" @tap="previewImage" @longpress="deleteImage(image)"></image>
 										</view>
 									</block>
 									<view class="uni-uploader__input-box">
@@ -92,22 +62,20 @@
 					</view>
 				</view>
 			</view>
-		</view>
-		<br/><br/>
-		<button type="primary">提交申请</button>
-		<br/><br/>
-		<abc ref="abc" @onCancel="onCancel"></abc>
-
-		<!-- <uni-datetimepicker v-model="showPicker" init="2018-12-24 18:00:59" type="datetime" @selected="onSelected"></uni-datetimepicker> -->
-		<!-- <uni-datetimepicker :themeColor="themeColor" ref="mpvuePicker" :mode="mode" :deepLength="deepLength" :pickerValueDefault="pickerValueDefault"
-		  @onConfirm="onConfirm" @onCancel="onCancel" :pickerValueArray="pickerValueArray"></uni-datetimepicker> -->
+			<view style="z-index: 888;background-color: rgb(240, 240, 240);">
+				<view class="fab-box fab leftBottom" style="z-index: 889;background-color: rgb(240, 240, 240);">
+					<button type="primary" style="width: 90%;margin-bottom: 0px;z-index: 891;" formType="submit">添&nbsp;&nbsp;&nbsp;&nbsp;加</button>
+				</view>
+			</view>
+		</form>
+		<!-- <abc ref="abc" @onCancel="onCancel"></abc> -->
 	</view>
 </template>
 
 <script>
-	// import MxDatepicker from "@/components/mx-datepicker/mx-datepicker.vue"
-	import abc from "../../../components/uni-datetimepicker.vue"
-var sourceType = [
+	// import abc from "@/components/uni-datetimepicker.vue"
+	import ruiDatePicker from '@/components/rattenking-dtpicker/rattenking-dtpicker.vue';
+	var sourceType = [
 		['camera'],
 		['album'],
 		['camera', 'album']
@@ -119,8 +87,8 @@ var sourceType = [
 	]
 	export default {
 		components: {
-			//MxDatepicker,
-			abc
+			// abc,
+			ruiDatePicker
 		},
 		data() {
 			const currentDate = this.getDate({
@@ -130,6 +98,7 @@ var sourceType = [
 			let datetime1 = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + " " + d.getHours() + ':' + d.getMinutes();
 			return {
 				array: ['年假', '事假', '病假', '调休', '产假', '陪产假', '婚嫁', '例假', '丧家', '哺乳假'],
+				arrayValue:[{label:'年假',value:'A'},{label:'事假',value:'C'},{label:'病假',value:'S'},{label:'调休',value:'L'},{label:'产假',value:'M'},{label:'陪产假',value:'P'},{label:'婚假',value:'R'},{label:'例假',value:'O'},{label:'丧假',value:'F'},{label:'哺乳假',value:'B'}],
 				index: 0,
 				date: "",//datetime1,
 				enddate:"",
@@ -144,7 +113,12 @@ var sourceType = [
 				sizeTypeIndex: 2,
 				sizeType: ['压缩', '原图', '压缩或原图'],
 				countIndex: 8,
-				count: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+				count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+				value:this.getDate(),
+				value1:this.getDate(),
+				datelong:"时间差",
+				datenum:0,
+				Remarks:""
 			};
 		},
 		computed: {
@@ -156,6 +130,123 @@ var sourceType = [
 			}
 		},
 		methods: {
+			inputKeyDown(e){
+				console.log(e);
+				this.Remarks=e.detail.value;
+			},
+			deleteImage(item){
+				console.log(item);
+				var _this=this;
+				uni.showModal({
+					title:'操作提示',
+					content:'确定删除长按的图片?',
+					success:function(ret){
+						if(ret.confirm){
+							var ajaxParam={path:item.retInfo[0].filePath};
+							_this.$mbservices.Request(_this.$webapi.deleteImage,"POST",ajaxParam,
+							function(res){
+								if(res.statusCode===200){
+									var cache=[];
+									_this.imageList.forEach((_item)=>{
+										if(_item!=item)
+										{
+											cache.push(_item);
+										}
+									});
+									_this.imageList=[];
+									cache.forEach((_item)=>{
+										_this.imageList.push(_item);
+									});
+								}
+								else{
+									uni.showToast({
+										title:'有异常',
+										icon:'none'
+									})
+								}
+							},function(err){console.log("删除失败");console.log(err);})
+						}
+					}
+				})
+			},
+			submitForm(e){
+				console.log(e);
+				var _this=this;
+				uni.showModal({
+					title:'操作提示',
+					content:'确定提交申请?',
+					success:function(ret){
+						if(ret.confirm){
+							uni.showLoading({
+								title:'申请正在提交...'
+							})
+							/* 提交开始 */
+							var imagePaths="";
+							_this.imageList.forEach((item)=>{
+								imagePaths+=item.retInfo[0].filePath+"|";
+							})
+							imagePaths=imagePaths.length>10? imagePaths.substr(0,imagePaths.length-1):imagePaths;
+							console.log(_this.$mbservices.getEntityNum());
+							var ajaxJson={
+								DocEntry:1,
+								DocNum:_this.$mbservices.getEntityNum(),
+								Approve:"Y",
+								ApproveStatus:"P",
+								ApproveComments:"",
+								CreatorId:parseInt(uni.getStorageSync('JSUserInfo').UserId),
+								Canceled:"N",
+								Closed:"N",
+								DocStatus:"O",
+								BeginDate:_this.value,
+								EndDate:_this.value1,
+								LeaveHours:_this.datenum,
+								LeaveHoursText:_this.datelong,
+								LeaveType:_this.arrayValue[_this.index].value,
+								Cause:_this.Remarks,
+								CauseImagePath:imagePaths
+							};
+							_this.$mbservices.Request(_this.$webapi.addLeaveEntity,"POST",ajaxJson,function(retsus){
+								setTimeout(function(){
+									uni.hideLoading(false);
+								},500);
+								if(retsus.statusCode===200){
+									uni.showToast({
+										title:'添加成功',
+										icon:'none'
+									})
+								}else{
+									uni.showToast({
+										title:'有异常',
+										icon:'none'
+									})
+								}
+							},function(err){
+								console.log('失败回调');
+								console.log(err);
+								setTimeout(function(){
+									uni.hideLoading(false);
+								},500);
+							})
+							/* 提交结束 */
+						}
+					}
+				})
+			},
+			bindChange(value){
+				this.value = value;
+			},
+			bindChange1(value){
+				var _this=this;
+				this.$mbservices.calcuDateLong(this.value,value,function(ret){
+					console.log(ret);
+					if(ret.status){
+						_this.value1 = value;
+						_this.datelong=ret.data;
+						//_this.datenum=ret.datenum;
+						_this.datenum=ret.allhour;
+					}
+				});
+			},
 			getdate(e) {
 				console.log(e);
 			},
@@ -187,16 +278,14 @@ var sourceType = [
 				let year = date.getFullYear();
 				let month = date.getMonth() + 1;
 				let day = date.getDate();
-
-				if (type === 'start') {
-					year = year - 60;
-				} else if (type === 'end') {
-					year = year + 2;
-				}
+				
+				let hour=date.getHours();
+				let minute=date.getMinutes();
 				month = month > 9 ? month : '0' + month;;
 				day = day > 9 ? day : '0' + day;
-
-				return `${year}-${month}-${day}`;
+				hour=hour>9?hour:'0'+hour;
+				minute=minute>9?minute:'0'+minute;
+				return `${year}-${month}-${day} ${hour}:${minute}`;
 			},
 			onShowDatePicker() { //显示
 				this.showPicker = true;
@@ -226,12 +315,46 @@ var sourceType = [
 							return;
 						}
 					}
+					var _this=this;
 					uni.chooseImage({
 						sourceType: sourceType[this.sourceTypeIndex],
 						sizeType: sizeType[this.sizeTypeIndex],
 						count: this.imageList.length + this.count[this.countIndex] > 9 ? 9 - this.imageList.length : this.count[this.countIndex],
 						success: (res) => {
-							this.imageList = this.imageList.concat(res.tempFilePaths);
+							//this.imageList = this.imageList.concat(res.tempFilePaths);
+							var imageSrc = res.tempFilePaths[0];
+							res.tempFilePaths.forEach((item)=>{
+								/* 上传图片开始 */
+								 uni.uploadFile({
+									url: _this.$webapi.uploadImages,
+									header:{
+										"Authorization": "bearer " + uni.getStorageSync('JSUserInfo').access_token
+									},
+									filePath: item,
+									fileType: 'image',
+									name: 'data',
+									success: (res1) => {
+										console.log('uploadImage success, res is:', res1)
+										uni.showToast({
+											title: '上传成功',
+											icon: 'none',
+											duration: 1000
+										})
+										this.imageSrc = imageSrc
+										
+										_this.imageList.push({retInfo:JSON.parse(res1.data),url:item});
+									},
+									fail: (err) => {
+										console.log('uploadImage fail', err);
+										uni.showModal({
+											content: err.errMsg,
+											showCancel: false
+										});
+									}
+								});
+								/* 上传图片结束 */
+							})
+							
 						}
 					})
 				},
@@ -255,9 +378,13 @@ var sourceType = [
 				},
 				previewImage: function(e) {
 					var current = e.target.dataset.src
+					var imagePath=[];
+					this.imageList.forEach((item)=>{
+						imagePath.push(item.url);
+					})
 					uni.previewImage({
 						current: current,
-						urls: this.imageList
+						urls: imagePath
 					})
 				}
 		},
@@ -270,6 +397,18 @@ var sourceType = [
 				this.sizeTypeIndex = 2;
 				this.sizeType = ['压缩', '原图', '压缩或原图'];
 				this.countIndex = 8;
+		},
+		onUnload() {
+		},
+		destroyed(e){
+			var _this=this;
+			this.imageList.forEach((_item)=>{
+				var ajaxParam={path:_item.retInfo[0].filePath};
+				_this.$mbservices.Request(_this.$webapi.deleteImage,"POST",ajaxParam,
+				function(res){
+					console.log('页面销毁，删除服务器选中图片成功');
+				},function(err){console.log("删除失败");console.log(err);})
+			})
 		}
 	}
 </script>
@@ -285,5 +424,69 @@ var sourceType = [
 	
 	.list-pd {
 		margin-top: 50upx;
+	}
+	
+	/* 重新定义列表高度 */
+	.new-height{
+		height: 30px !important;
+	}
+	/* 按钮 */
+	.fab-box {
+		position: fixed;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		z-index: 2;
+		width: 100%;
+		height: 110upx;
+	}
+	
+	.fab-box.top {
+		width: 60upx;
+		height: 60upx;
+		right: 30upx;
+		bottom: 60upx;
+		border: 1px #5989b9 solid;
+		background: #6699cc;
+		border-radius: 10upx;
+		color: #fff;
+		transition: all 0.3;
+		opacity: 0;
+	}
+	
+	.fab-box.active {
+		opacity: 1;
+	}
+	
+	.fab-box.fab {
+		z-index: 10;
+		height: 110upx;
+	}
+	
+	.fab-box.fab.leftBottom {
+		/* left: 30upx;*/
+		bottom: 5upx;
+		height: 110upx;
+	}
+	
+	.fab-box.fab.leftTop {
+		left: 30upx;
+		top: 80upx;
+		/* #ifdef H5 */
+		top: calc(80upx + var(--window-top));
+		/* #endif */
+	}
+	
+	.fab-box.fab.rightBottom {
+		right: 30upx;
+		bottom: 60upx;
+	}
+	
+	.fab-box.fab.rightTop {
+		right: 30upx;
+		top: 80upx;
+		/* #ifdef H5 */
+		top: calc(80upx + var(--window-top));
+		/* #endif */
 	}
 </style>

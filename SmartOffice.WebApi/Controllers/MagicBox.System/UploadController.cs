@@ -1,5 +1,6 @@
 ﻿using MagicBox.Log;
 using MagicBox.WebApi;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -70,7 +71,7 @@ namespace MagicBox.Controllers
             }
         }
 
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/Upload/PostImage")]
         public async Task<HttpResponseMessage> PostImage()
@@ -84,7 +85,7 @@ namespace MagicBox.Controllers
             #endregion
             //文件存放的地址
             string filePath = ConfigurationManager.AppSettings["ItemImages"].ToString();
-            filePath = HttpContext.Current.Request.PhysicalApplicationPath + "//" + filePath;
+            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
             var provider = new MyStreamProvider(filePath);
             try
             {
@@ -136,6 +137,11 @@ namespace MagicBox.Controllers
             string imagesurl2 = tmpRootDir + imagesurl1.Replace(@"/", @"\"); //转换成绝对路径
             return imagesurl2;
         }
+
+        private string getimagefullpath(string recpath)
+        {
+            return HttpContext.Current.Request.PhysicalApplicationPath + recpath.Replace(@"/", @"\");
+        }
         public class uploadFile
         {
             public string filePath { get; set; }
@@ -177,6 +183,28 @@ namespace MagicBox.Controllers
                 //var file = filePath + "/" + filePath;
                 //System.Threading.Thread.Sleep(2000);                
                 var file = urlconvertorlocal(filePath);
+                if (File.Exists(file)) File.Delete(file);
+
+                return new HttpResponseMessage(HttpStatusCode.OK);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex);
+            }
+        }
+
+        [HttpPost]
+        [Route("api/Upload/appDeleteImage")]
+        public HttpResponseMessage appDeleteImage(object filePath)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(filePath.ToString()))
+                {
+                    throw new Exception("file path is null");
+                }
+                var RequestParam = JsonConvert.DeserializeObject<deletefilepath>("{" + filePath.ToString().Replace("{", "").Replace("}", "").ToString() + "}");
+                var file = getimagefullpath(RequestParam.path);
                 if (File.Exists(file)) File.Delete(file);
 
                 return new HttpResponseMessage(HttpStatusCode.OK);
@@ -232,5 +260,10 @@ namespace MagicBox.Controllers
                 return fileFullName;
             }
         }
+    }
+
+    public class deletefilepath
+    {
+        public string path { get; set; }
     }
 }

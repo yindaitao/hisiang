@@ -1,31 +1,51 @@
 <template>
-	<view class="uni-padding-wrap uni-common-pb">
-		<view class="uni-header-logo">
-			<image src="../../../static/apiIndex.png"></image>
-		</view>
-		<view class="uni-hello-text uni-common-pb">
-			以下将演示uni-app接口能力，具体属性参数详见uni-app开发文档。
-		</view>
-		<view class="uni-card" v-for="(list,index) in lists" :key="index">
-			<view class="uni-list">
-				<view class="uni-list-cell uni-collapse">
-					<view class="uni-list-cell-navigate uni-navigate-bottom" hover-class="uni-list-cell-hover" :class="list.open ? 'uni-active' : ''"
-					 @click="triggerCollapse(index)">
-						{{list.name}}
-					</view>
-					<view class="uni-list uni-collapse" :class="list.open ? 'uni-active' : ''">
-						<view class="uni-list-cell" hover-class="uni-list-cell-hover" v-for="(item,key) in list.pages" :key="key" :url="item.url"
-						 @click="goDetailPage(item.url)">
-							<view class="uni-list-cell-navigate uni-navigate-right"> {{item.name}} </view>
+	<!-- #ifndef MP-ALIPAY || MP-TOUTIAO -->
+	<view>
+		<template v-if="showSetTabBarPage">
+			<set-tab-bar @unmount="leaveSetTabBarPage"></set-tab-bar>
+		</template>
+		<template v-else>
+			<!-- #endif -->
+			<view class="uni-padding-wrap uni-common-pb">
+				<view class="uni-header-logo">
+					<image src="../../../static/apiIndex.png"></image>
+				</view>
+				<view class="uni-hello-text uni-common-pb">
+					以下将演示uni-app接口能力，具体属性参数详见uni-app开发文档。
+				</view>
+				<view class="uni-card" v-for="(list,index) in lists" :key="index">
+					<view class="uni-list">
+						<view class="uni-list-cell uni-collapse">
+							<view class="uni-list-cell-navigate uni-navigate-bottom" hover-class="uni-list-cell-hover" :class="list.open ? 'uni-active' : ''"
+							 @click="triggerCollapse(index)">
+								{{list.name}}
+							</view>
+							<view class="uni-list uni-collapse" :class="list.open ? 'uni-active' : ''">
+								<view class="uni-list-cell" hover-class="uni-list-cell-hover" v-for="(item,key) in list.pages" :key="key" :url="item.url"
+								 @click="goDetailPage(item.url)">
+									<view class="uni-list-cell-navigate uni-navigate-right"> {{item.name}} </view>
+								</view>
+							</view>
 						</view>
 					</view>
 				</view>
 			</view>
-		</view>
+			<!-- #ifndef MP-ALIPAY || MP-TOUTIAO -->
+		</template>
 	</view>
+	<!-- #endif -->
 </template>
 <script>
+	// #ifndef MP-ALIPAY || MP-TOUTIAO
+	import setTabBar from '@/components/api-set-tababr.vue';
+	// #endif
+
 	export default {
+		// #ifndef MP-ALIPAY || MP-TOUTIAO
+		components: {
+			setTabBar
+		},
+		// #endif
 		data() {
 			// 暂时这么写，后面看怎么优化。
 			let mediaPages = [{
@@ -53,6 +73,12 @@
 					url: 'file'
 				},
 				// #endif
+				// #ifndef H5 || MP-ALIPAY
+				{
+					name: '保存媒体到本地',
+					url: 'save-media'
+				},
+				// #endif
 			];
 
 			const list = [{
@@ -65,7 +91,14 @@
 						}, {
 							name: '页面跳转',
 							url: 'navigator'
-						}, {
+						},
+						//#ifndef MP-ALIPAY || MP-TOUTIAO
+						{
+							name: '设置TabBar',
+							url: 'set-tabbar'
+						},
+						//#endif
+						{
 							name: '下拉刷新',
 							url: 'pull-down-refresh'
 						},
@@ -79,6 +112,16 @@
 							name: '创建绘画',
 							url: 'canvas'
 						},
+						{
+							name: '节点信息',
+							url: 'get-node-info'
+						},
+						//#ifdef APP-PLUS || MP-WEIXIN || MP-BAIDU
+						{
+							name: '节点布局交互状态',
+							url: 'intersection-observer'
+						},
+						//#endif
 						{
 							name: '显示操作菜单',
 							url: 'action-sheet'
@@ -109,6 +152,13 @@
 						},
 						//#ifndef H5
 						{
+							name: '震动',
+							url: 'vibrate'
+						},
+						{
+							name: '添加手机联系人',
+							url: 'add-phone-contact'
+						}, {
 							name: '扫码',
 							url: 'scan-code'
 						}, {
@@ -116,6 +166,12 @@
 							url: 'clipboard'
 						},
 						//#endif
+						// #ifndef H5 || MP-ALIPAY
+							{
+							name: '屏幕亮度',
+							url: 'brightness'
+						},
+						// #endif
 						{
 							name: '监听加速度传感器',
 							url: 'on-accelerometer-change'
@@ -157,15 +213,19 @@
 					name: '位置',
 					open: false,
 					pages: [{
-						name: '获取当前位置',
-						url: 'get-location'
-					}, {
-						name: '使用地图查看位置',
-						url: 'open-location'
-					}, {
-						name: '使用地图选择位置',
-						url: 'choose-location'
-					}]
+							name: '获取当前位置',
+							url: 'get-location'
+						}, {
+							name: '使用地图查看位置',
+							url: 'open-location'
+						},
+						// #ifndef MP-TOUTIAO
+						{
+							name: '使用地图选择位置',
+							url: 'choose-location'
+						},
+						// #endif
+					]
 				}, {
 					id: 'storage',
 					name: '数据',
@@ -230,6 +290,7 @@
 				//#endif
 			];
 			return {
+				showSetTabBarPage: false,
 				lists: list
 			}
 		},
@@ -243,6 +304,12 @@
 			uni.navigateTo({
 				url: '/pages/about/about'
 			});
+		},
+		onShow() {
+			this.leaveSetTabBarPage()
+		},
+		onHide() {
+			this.leaveSetTabBarPage()
 		},
 		methods: {
 			triggerCollapse(e) {
@@ -259,12 +326,18 @@
 				}
 			},
 			goDetailPage(e) {
+				if (e === 'set-tabbar') {
+					this.showSetTabBarPage = true
+					return;
+				}
 				let url = ~e.indexOf('platform') ? e : '/pages/API/' + e + '/' + e;
 				uni.navigateTo({
 					url: url
 				})
+			},
+			leaveSetTabBarPage() {
+				this.showSetTabBarPage = false
 			}
-
 		}
 	}
 </script>

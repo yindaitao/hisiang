@@ -51,9 +51,11 @@
 	margin-left: 42%;
 	text-align: center;
 }
-.contentlist{
+
+.contentlist {
 	top: 86px;
 }
+
 .infoAll {
 	width: 100%;
 }
@@ -78,7 +80,7 @@
 	width: 100rpx;
 	height: 100rpx;
 	border-radius: 50%;
-	background-color: #38A7FA;
+	/* background-color: #38A7FA; */
 	margin-left: 2%;
 }
 
@@ -92,30 +94,46 @@
 .infoAll ul li .centerInfo {
 	width: 40%;
 	height: 150rpx;
-	margin-left: 2%;
+	margin-left: 1%;
 }
 
 .infoAll ul li .centerInfo .name {
 	/* margin-top: -20rpx; */
+	/* margin:15upx 10upx; */
+	/* padding: 0upx; */
 }
 
 .infoAll ul li .centerInfo .name span {
-	font-size: 35rpx;
+	font-size: 30rpx;
 }
 
 .infoAll ul li .centerInfo .sonName {
 	/* margin-top: -110rpx; */
+	/* margin:15upx 10upx; */
+	/* padding: 0upx; */
 }
 
 .infoAll ul li .centerInfo .sonName span {
 	font-size: 24rpx;
 	color: #7C8489;
 }
+.infoAll ul li .centerInfo .sonName1 {
+	/* margin-top: -110rpx; */
+	/* margin:15upx 10upx; */
+	/* padding: 5upx; */
+}
+
+.infoAll ul li .centerInfo .sonName1 span {
+	font-size: 18rpx;
+	color: #7C8489;
+}
 
 .infoAll ul li .timeInfo {
-	width: 15%;
+	width: 25%;
 	height: 150rpx;
-	margin-left: 6%;
+	/* //margin-left: 1%; */
+	align-items: center;
+	justify-content: center;
 }
 
 .infoAll ul li .timeInfo .time {
@@ -126,15 +144,22 @@
 }
 
 .infoAll ul li .timeInfo .infoNum {
-	width: 50rpx;
+	/* width: 50rpx; */
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	height: 30rpx;
-	border-radius: 10rpx;
-	background-color: #93D5ED;
-	margin-left: 10rpx;
-	margin-top: 70rpx;
+	/* border-radius: 10rpx; */
+	/* background-color: #93D5ED; */
+	/* margin-left: 10rpx; */
+	/* margin-top: 70rpx; */
+	flex: 1;
+	justify-content: center;
+	align-items: flex-start;
+	
+	/*  */
+	margin:15upx 10upx;
+	padding: 0 20upx;
 }
 
 .infoAll ul li .top {

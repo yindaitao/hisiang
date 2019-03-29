@@ -2,7 +2,7 @@
 	font-family: 'eosfont';
 	font-weight: normal;
 	font-style: normal;
-  src: url('https://at.alicdn.com/t/font_1050709_6pr28vr302j.ttf') format('truetype'); 
+  src: url('https://at.alicdn.com/t/font_1050709_fvfain4axe5.ttf') format('truetype'); 
 }
 
 .eosfont {
@@ -147,6 +147,10 @@
   content: "\e7f2";
 }
 
+.icon-duomeitiicon-:before {
+  content: "\e62a";
+}
+
 .icon-shenqing:before {
   content: "\e633";
 }
@@ -177,6 +181,10 @@
 
 .icon-bumenguanli1:before {
   content: "\e606";
+}
+
+.icon-sousuo1:before {
+  content: "\e608";
 }
 
 .icon-shenqing3:before {

@@ -40,12 +40,17 @@ namespace SmartOffice.Models
         /// 更新时间
         /// </summary>
         System.DateTime?  EndDate { get; set; }
-        
+
         /// <summary>
-        /// 
+        /// 请假时长
         /// </summary>
-        System.Decimal  LeaveHours { get; set; }
-        
+        System.Decimal LeaveHours { get; set; }
+
+        /// <summary>
+        /// 请假时长文字
+        /// </summary>
+        System.String LeaveHoursText { get; set; }
+
         /// <summary>
         /// 请假类型
         /// </summary>
@@ -55,10 +60,15 @@ namespace SmartOffice.Models
         /// 请假事由
         /// </summary>
         System.String  Cause { get; set; }
-        
+
+        /// <summary>
+        /// 请假事由图片路径
+        /// </summary>
+        System.String CauseImagePath { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

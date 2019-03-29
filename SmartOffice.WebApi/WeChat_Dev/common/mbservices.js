@@ -129,5 +129,150 @@ module.exports = {
 			}
 
 		})
+	},
+	/**
+	 * 小写数字转大写汉字
+	 */
+	"smalltoBIG": function(value) {
+		var _cache = parseFloat(value).toFixed(2);
+		/*小写转大写*/
+		var fraction = ['角', '分'];
+		var digit = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'];
+		var unit = [
+			['元', '万', '亿'],
+			['', '拾', '佰', '仟']
+		];
+		var head = _cache < 0 ? '欠' : '';
+		_cache = Math.abs(_cache);
+		var s = '';
+		for (var i = 0; i < fraction.length; i++) {
+			s += (digit[Math.floor(_cache * 10 * Math.pow(10, i)) % 10] + fraction[i]).replace(/零./, '');
+		}
+		s = s || '整';
+		_cache = Math.floor(_cache);
+		for (var i = 0; i < unit[0].length && _cache > 0; i++) {
+			var p = '';
+			for (var j = 0; j < unit[1].length && _cache > 0; j++) {
+				p = digit[_cache % 10] + unit[1][j] + p;
+				_cache = Math.floor(_cache / 10);
+			}
+			s = p.replace(/(零.)*零$/, '').replace(/^$/, '零') + unit[0][i] + s;
+		}
+		return head + s.replace(/(零.)*零元/, '元').replace(/(零.)+/g, '零').replace(/^整$/, '零元整');
+	},
+	/**
+	 * 计算两个时间的时间差
+	 */
+	"calcuDateLong": function(sdate, edate, callback) {
+		if (!sdate) {
+			uni.showToast({
+				title: '开始时间为空',
+				icon: 'none'
+			});
+			if (callback) {
+				callback({
+					status: false,
+					data: ""
+				});
+				return false;
+			}
+		}
+		if (!edate) {
+			uni.showToast({
+				title: '结束时间为空',
+				icon: 'none'
+			});
+			if (callback) {
+				callback({
+					status: false,
+					data: ""
+				});
+				return false;
+			}
+		}
+		var stime = Date.parse(new Date(sdate));
+		var etime = Date.parse(new Date(edate));
+		if (etime < stime) {
+			uni.showToast({
+				title: '结束时间小于开始时间',
+				icon: 'none'
+			})
+			if (callback) {
+				console.log('能进来');
+				callback({
+					status: false,
+					data: ""
+				});
+				return false;
+			}
+		}
+		var usedTime = etime - stime; //两个时间戳相差的毫秒数
+		var days = Math.floor(usedTime / (24 * 3600 * 1000));
+
+		//计算出小时数
+		var leave1 = usedTime % (24 * 3600 * 1000); //计算天数后剩余的毫秒数
+		var hours = Math.floor(leave1 / (3600 * 1000));
+
+		//计算相差分钟数
+		var leave2 = leave1 % (3600 * 1000); //计算小时数后剩余的毫秒数
+		var minutes = Math.floor(leave2 / (60 * 1000));
+
+		var _hour = parseFloat(usedTime / (3600 * 1000)).toFixed(1); //    Math.floor(usedTime / (3600 * 1000));
+
+		var time = ""; //days + "天" + hours + "时" + minutes + "分";
+		if (days > 0) {
+			time += days + "天"
+		}
+		if (hours > 0) {
+			time += hours + "小时"
+		}
+		if (minutes > 0) {
+			time += minutes + "分钟"
+		}
+		if (callback) {
+			callback({
+				status: true,
+				data: time,
+				datenum: usedTime,
+				allhour: _hour
+			});
+		}
+	},
+	/**
+	 * 日期、时间格式化
+	 */
+	"formatDateTime": function(date, fmt) { //author: meizz   
+		var d = new Date(date);
+		var o = {
+			"M+": d.getMonth() + 1, //月份   
+			"d+": d.getDate(), //日   
+			"h+": d.getHours(), //小时   
+			"m+": d.getMinutes(), //分   
+			"s+": d.getSeconds(), //秒   
+			"q+": Math.floor((d.getMonth() + 3) / 3), //季度
+			"S": d.getMilliseconds() //毫秒   
+		};
+		if (/(y+)/.test(fmt))
+			fmt = fmt.replace(RegExp.$1, (d.getFullYear() + "").substr(4 - RegExp.$1.length));
+		for (var k in o)
+			if (new RegExp("(" + k + ")").test(fmt))
+				fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+		return fmt;
+	},
+	/**
+	 * 生成单据编码
+	 */
+	"getEntityNum": function() {
+		var d = new Date();
+		var month = d.getMonth() + 1;
+		var day = d.getDate();
+		var hour = d.getHours();
+		var minutes = d.getMinutes();
+		var Seconds = d.getSeconds();
+		var num = d.getFullYear() + (month > 9 ? month : '0' + month) + (day > 9 ? day : '0' + day) + (hour > 9 ? hour :
+			'0' + hour) + (minutes > 9 ? minutes : '0' + minutes) + (Seconds > 9 ? Seconds : '0' + Seconds) + (Math.ceil(Math
+			.random() * 10)) + (Math.ceil(Math.random() * 10)) + (Math.ceil(Math.random() * 10)) + (Math.ceil(Math.random() *
+			10));
+		return num;
 	}
 }

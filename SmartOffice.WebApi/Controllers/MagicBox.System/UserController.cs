@@ -73,7 +73,7 @@ namespace MagicBox.Controllers
         /// </summary>
         /// <param name="user"></param>
         /// <returns></returns>
-        //[Zip]
+
         [Route("api/User/Save")]
         [HttpPost]
         public WebApiResponse Save(User user)
@@ -94,6 +94,30 @@ namespace MagicBox.Controllers
         /// </summary>
         /// <param name="user"></param>
         /// <returns></returns>
+        ///[Zip]
+        [Route("api/User/DeleteArray")]
+        [HttpPost]
+        public WebApiResponse DeleteArray(object userCodes)
+        {
+            try
+            {
+                var RequestParam = JsonConvert.DeserializeObject<DeleteArray>("{" + userCodes.ToString().Replace("{", "").Replace("}", "").ToString() + "}");
+                /***************************/
+                UserManager manager = new UserManager();
+                return manager.DeleteUserArray(RequestParam.strArr.ToString(), CurrentUserId.Value);
+                //return manager.BusinessObjectSave(user, CurrentUserId.Value);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 保存数据
+        /// </summary>
+        /// <param name="user"></param>
+        /// <returns></returns>
         [Route("api/User/WeChatSave")]
         [HttpPost]
         public WebApiResponse Save(object para)
@@ -101,7 +125,7 @@ namespace MagicBox.Controllers
             try
             {
                 WeChatLoginModel model = JsonConvert.DeserializeObject<WeChatLoginModel>(para.ToString());
-                User user = JsonConvert.DeserializeObject <User> (model.request.Parameter.ToString());
+                User user = JsonConvert.DeserializeObject<User>(model.request.Parameter.ToString());
                 //UIUser user = JsonConvert.DeserializeObject<UIUser>(request.Parameter);
                 //UIUser user = new UIUser();
                 //微信重定向后的code值
@@ -202,11 +226,12 @@ namespace MagicBox.Controllers
         public WebApiResponse SaveWeChatID(string WeChatID)
         {
             try
-            {                
+            {
 
                 var manager = new UserManager();
                 manager.WeChatBinding((int)CurrentUserId, WeChatID);
-                return new WebApiResponse {
+                return new WebApiResponse
+                {
                     data = 1,
                     RecordCount = 1
                 };
@@ -241,5 +266,9 @@ namespace MagicBox.Controllers
         public string Parameter { get; set; }
 
         private string parameter;
+    }
+    public class DeleteArray
+    {
+        public string strArr { get; set; }
     }
 }

@@ -86,6 +86,15 @@
 					<image class="right-arrow" src="../../../static/dulin-setting/right-arrow.png"></image>
 				</view>
 			</view>
+			<view class="cell" @click="test">
+				<view class="cell-left">
+					<image class="cell_icon" src="../../../static/dulin-setting/account.png"></image>
+					<text class="cell-text">测试</text>
+				</view>
+				<view class="cell-right">
+					<image class="right-arrow" src="../../../static/dulin-setting/right-arrow.png"></image>
+				</view>
+			</view>
 
 		</view>
 
@@ -99,6 +108,11 @@
 <script>
 	export default {
 		methods: {
+			test(){
+				uni.navigateTo({
+					url:'/pages/demo/testColorUI/testColorUI'
+				})
+			},
 			logout() {
 
 				uni.showModal({

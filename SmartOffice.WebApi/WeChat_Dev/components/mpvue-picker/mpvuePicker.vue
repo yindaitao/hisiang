@@ -25,26 +25,6 @@
                     </picker-view-column>
                 </block>
             </picker-view>
-			<!-- 日期时间选择器-->
-			<picker-view indicator-style="height: 40px;" class="mpvue-picker-view" :value="pickerValue" @change="pickerChange" v-if="mode==='datetime'">
-			    <block>
-					<picker-view-column>
-					    <view class="picker-item" v-for="(item,index) in pickerValueYear" :key="index">{{item}}</view>
-					</picker-view-column>
-					<picker-view-column>
-					    <view class="picker-item" v-for="(item,index) in pickerValueMonth" :key="index">{{item}}</view>
-					</picker-view-column>
-					<picker-view-column>
-					    <view class="picker-item" v-for="(item,index) in pickerValueDay" :key="index">{{item}}</view>
-					</picker-view-column>
-			        <picker-view-column>
-			            <view class="picker-item" v-for="(item,index) in pickerValueHour1" :key="index">{{item}}</view>
-			        </picker-view-column>
-			        <picker-view-column>
-			            <view class="picker-item" v-for="(item,index) in pickerValueMinute1" :key="index">{{item}}</view>
-			        </picker-view-column>
-			    </block>
-			</picker-view>
             <!-- 多列选择 -->
             <picker-view indicator-style="height: 40px;" class="mpvue-picker-view" :value="pickerValue" @change="pickerChange" v-if="mode==='multiSelector'">
                 <block v-for="(n,index) in pickerValueMulArray.length" :key="index">
@@ -91,19 +71,14 @@
                 pickerValueArrayChange: true,
                 modeChange: false,
                 pickerValueSingleArray: [],
-				pickerValueHour:[],
-				pickerValueMinute:[],
-                pickerValueHour1: ['01','02','03','04','05','06','07','08','09','10','11'],
-                pickerValueMinute1: ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30'],
+                pickerValueHour: [],
+                pickerValueMinute: [],
                 pickerValueMulArray: [],
                 pickerValueMulTwoOne: [],
                 pickerValueMulTwoTwo: [],
                 pickerValueMulThreeOne: [],
                 pickerValueMulThreeTwo: [],
                 pickerValueMulThreeThree: [],
-				pickerValueYear:['2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022'],
-				pickerValueMonth:['01','02','03','04','05','06','07','08','09','10','11','12'],
-				pickerValueDay:['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31'],
 				/* 是否显示控件 */
 				showPicker: false,
             };

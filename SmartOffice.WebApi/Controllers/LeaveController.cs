@@ -21,7 +21,7 @@ namespace SmartOffice.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/Leave/GetRecords")]
         public WebApiResponse GetCustomerList(WebApiRequest request)
@@ -42,7 +42,7 @@ namespace SmartOffice.Controllers
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/Leave/Save")]
         public WebApiResponse Save(Leave Entity)

@@ -135,12 +135,15 @@
 	-webkit-justify-content: flex-start;
 	-ms-flex-pack: start;
 	justify-content: flex-start;
+
+	/* self add */
+	margin: auto;
 }
 .lr-workspace-page .appitem {
 	-webkit-box-flex: 0;
-	-webkit-flex: 0 0 25%;
-	-ms-flex: 0 0 25%;
-	flex: 0 0 25%;
+	-webkit-flex: 0 0 33.3%;
+	-ms-flex: 0 0 33.3%;
+	flex: 0 0 33.3%;
 	padding-bottom: 10px;
 }
 .lr-workspace-page .appitem>._div {
@@ -174,11 +177,11 @@
 	background-color: #acc8fe;
 }
 .lr-workspace-page .appitem ._i {
-	color: #fff;
-	font-size: 26px;
+	color: #ffffff;
+	font-size: 25px;
 }
 .lr-workspace-page .appitem>._span {
-	font-size: 12px;
+	font-size: 11px;
 	color: #333;
 }
 .lr-desktop-msg {

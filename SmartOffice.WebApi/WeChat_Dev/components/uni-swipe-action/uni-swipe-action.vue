@@ -182,7 +182,6 @@
 		display: inline-flex;
 		text-align: center;
 		flex-direction: row;
-		align-items: center;
-		height: 100%;
+		align-items: center
 	}
 </style>

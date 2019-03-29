@@ -1,0 +1,70 @@
+.flex {
+	display: flex;
+}
+
+.flex .flex_wrap {
+	flex-wrap: wrap;
+}
+
+.relative {
+	position: relative;
+}
+
+.absolute {
+	position: absolute;
+}
+
+.uploadImage .border_left {
+	border-left: 2upx solid #ccc;
+}
+
+.uploadImage .border_right {
+	border-right: 2upx solid #ccc;
+}
+
+.uploadImage .border_top {
+	border-top: 2upx solid #ccc;
+}
+
+.uploadImage .border_bottom {
+	border-bottom: 2upx solid #ccc;
+}
+
+.uploadImage .showImage .image_view {
+	padding: 20upx 0 0 20upx;
+	max-width: 33%;
+	height: 200upx;
+}
+
+.uploadImage .showImage .image_view view.relative {
+	width: 200upx;
+}
+
+.uploadImage .showImage .image_view view.relative image {
+	width: 200upx;
+	height: 200upx;
+}
+
+.uploadImage .showImage .image_view view.relative .icon {
+	z-index: 99;
+	top: -12upx;
+	right: -12upx;
+}
+
+.uploadImage .showImage .image_view view.relative .icon {
+	top: -20upx;
+	right: -20upx;
+	z-index: 99;
+}
+
+.uploadImage .chooseImage {
+	border: 2upx solid #ccc;
+	width: 120upx;
+	height: 120upx;
+	padding: 40upx;
+}
+
+.uploadImage .chooseImage .flex view {
+	width: 60upx;
+	height: 60upx;
+}

@@ -1,4 +1,24 @@
 
+.rui-picker{
+  /* height: 10vw; */
+  font-size: 4vw;
+  color: #000;
+  display: -webkit-flex;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+      -ms-flex-align: center;
+          align-items: center;
+  padding: 0 10px;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  /* border: 1px solid #aaa; */
+  /* border-radius: 3px; */
+}
+
+
 .title {
 	text-align: center;
 	padding: 10px 0;
@@ -8,5 +28,68 @@
 }
 .list-pd {
 	margin-top: 50rpx;
+}
+/* 重新定义列表高度 */
+.new-height{
+	height: 30px !important;
+}
+/* 按钮 */
+.fab-box {
+	position: fixed;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-pack: center;
+	-webkit-justify-content: center;
+	    -ms-flex-pack: center;
+	        justify-content: center;
+	-webkit-box-align: center;
+	-webkit-align-items: center;
+	    -ms-flex-align: center;
+	        align-items: center;
+	z-index: 2;
+	width: 100%;
+	height: 110rpx;
+}
+.fab-box.top {
+	width: 60rpx;
+	height: 60rpx;
+	right: 30rpx;
+	bottom: 60rpx;
+	border: 1px #5989b9 solid;
+	background: #6699cc;
+	border-radius: 10rpx;
+	color: #fff;
+	-webkit-transition: all 0.3;
+	-o-transition: all 0.3;
+	transition: all 0.3;
+	opacity: 0;
+}
+.fab-box.active {
+	opacity: 1;
+}
+.fab-box.fab {
+	z-index: 10;
+	height: 110rpx;
+}
+.fab-box.fab.leftBottom {
+	/* left: 30upx;*/
+	bottom: 5rpx;
+	height: 110rpx;
+}
+.fab-box.fab.leftTop {
+	left: 30rpx;
+	top: 80rpx;
+	
+}
+.fab-box.fab.rightBottom {
+	right: 30rpx;
+	bottom: 60rpx;
+}
+.fab-box.fab.rightTop {
+	right: 30rpx;
+	top: 80rpx;
+	
 }
 

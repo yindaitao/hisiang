@@ -1,50 +1,77 @@
 {
   "pages": [
     "pages/tabBar/menu1/menu1",
-    "pages/tabBar/API/API",
     "pages/tabBar/personpage/personpage",
-    "pages/API/login/login",
-    "pages/API/get-user-info/get-user-info",
     "pages/login/login",
-    "pages/demo/index",
-    "pages/index/index",
-    "pages/workorder/wodetail/wodetail",
-    "pages/workorder/woform/woform",
-    "pages/index/test",
-    "pages/costReim/list/list",
-    "pages/costReim/form/form",
     "pages/person/personpage",
-    "pages/costApp/caform/caform",
-    "pages/costApp/calist/calist",
-    "pages/users/uform/uform",
-    "pages/users/ulist/ulist",
-    "pages/department/depform/depform",
-    "pages/department/deplist/deplist",
-    "pages/payApp/paform/paform",
-    "pages/payApp/palist/palist",
-    "pages/ReseFund/rfform/rfform",
-    "pages/ReseFund/rflist/rflist",
-    "pages/demo/test1/test1",
-    "pages/users/udetail/udetail",
-    "pages/demo/testlogin/testlogin"
+    "pages/task/tasklist/tasklist"
   ],
   "subPackages": [
     {
-      "root": "pages/template",
+      "root": "pages/users",
       "pages": [
-        "number-box/number-box",
-        "mpvue-picker/mpvue-picker",
-        "drawer/drawer",
-        "load-more/load-more",
-        "sbanner/sbanner"
+        "uform/uform",
+        "ulist/ulist",
+        "udetail/udetail",
+        "uform/selectmodal/selectmodal"
+      ]
+    },
+    {
+      "root": "pages/demo",
+      "pages": [
+        "steps/steps",
+        "testColorUI/testColorUI"
+      ]
+    },
+    {
+      "root": "pages/department",
+      "pages": [
+        "depform/depform",
+        "deplist/deplist"
+      ]
+    },
+    {
+      "root": "pages/payApp",
+      "pages": [
+        "paform/paform",
+        "palist/palist"
+      ]
+    },
+    {
+      "root": "pages/ReseFund",
+      "pages": [
+        "rfform/rfform",
+        "rflist/rflist"
+      ]
+    },
+    {
+      "root": "pages/workorder",
+      "pages": [
+        "wodetail/wodetail",
+        "woform/woform",
+        "wolist/wolist"
+      ]
+    },
+    {
+      "root": "pages/costReim",
+      "pages": [
+        "list/list",
+        "form/form"
+      ]
+    },
+    {
+      "root": "pages/costApp",
+      "pages": [
+        "caform/caform",
+        "calist/calist"
       ]
     }
   ],
   "window": {
-    "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "Hello uniapp",
-    "navigationBarBackgroundColor": "#F8F8F8",
-    "backgroundColor": "#F8F8F8"
+    "navigationBarBackgroundColor": "#39b54a",
+    "navigationBarTitleText": "ColorUi for UniApp",
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "white"
   },
   "usingComponents": {},
   "tabBar": {

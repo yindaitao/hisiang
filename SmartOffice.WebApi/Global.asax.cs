@@ -12,7 +12,8 @@ namespace MagicBox.WebApp
         protected void Application_Start()
         {
             GlobalConfiguration.Configure(WebApiConfig.Register);
-            
+
+            MagicBox.WebSocket.WebSocketServer.Start();
         }
     }
 }

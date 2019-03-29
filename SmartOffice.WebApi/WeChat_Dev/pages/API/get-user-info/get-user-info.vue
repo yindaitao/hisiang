@@ -16,7 +16,7 @@
 				</block>
 			</view>
 			<view class="uni-btn-v">
-				<!-- #ifdef APP-PLUS || MP-ALIPAY -->
+				<!-- #ifdef APP-PLUS || MP-ALIPAY || MP-TOUTIAO -->
 				<button type="primary" @click="getUserInfo">获取用户信息</button>
 				<!-- #endif -->
 				<!-- #ifdef MP-WEIXIN || MP-BAIDU -->
@@ -53,21 +53,11 @@
 					provider: this.loginProvider,
 					success: (result) => {
 						console.log('getUserInfo success', result);
-						uni.showModal({
-							title: '登录提示',
-							content: "data: '" + JSON.stringify(result) + "'",
-							showCancel:false
-						});
 						this.hasUserInfo = true;
 						this.userInfo = result.userInfo;
 					},
 					fail: (error) => {
 						console.log('getUserInfo fail', error);
-						uni.showModal({
-							title: '登录提示',
-							content: "data: '" + JSON.stringify(error) + "'",
-							showCancel:false
-						});
 						let content = error.errMsg;
 						if (~content.indexOf('uni.login')) {
 							content = '请在登录页面完成登录操作';
@@ -92,11 +82,6 @@
 				}
 				this.hasUserInfo = true;
 				this.userInfo = result.detail.userInfo;
-				uni.showModal({
-					title: '登录提示',
-					content: "data: '" + JSON.stringify(result) + "'",
-					showCancel:false
-				});
 			},
 			clear() {
 				this.hasUserInfo = false;

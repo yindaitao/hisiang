@@ -72,7 +72,6 @@ namespace MagicBox.BusinessLogic
         {
             var parser = new BusinessObjectParser();
             //var diEntity = Adapter.UIModeltoDIModel<UI, DI>(parser, uiEntity, currentUserId, UIToDI);
-
             SaveApprove(parser, diEntity, currentUserId);
 
             //DI model 转 UI model

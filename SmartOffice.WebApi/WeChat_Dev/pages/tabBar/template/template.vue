@@ -32,15 +32,6 @@
 		data() {
 			return {
 				lists: [{
-						name: '数字角标 badge',
-						url: 'badge'
-					}, {
-						name: '数字选择框 number-box',
-						url: 'number-box'
-					}, {
-						name: '弹出层 popup',
-						url: 'popup'
-					}, {
 						name: '多列选择 picker',
 						url: 'mpvue-picker'
 					}, {
@@ -65,6 +56,8 @@
 								name: '导航栏带图片',
 								url: 'nav-image'
 							},
+							// #endif
+							// #ifdef APP-PLUS || H5
 							{
 								name: '导航栏带红点和角标',
 								url:'nav-dot'
@@ -73,7 +66,12 @@
 								name: '导航栏带城市选择',
 								url:'nav-city-dropdown'
 							},
+							{
+								name: '导航栏带搜索框',
+								url:'nav-search-input'
+							},
 							// #endif
+
 							{
 								name: '自定义导航栏组件(非原生)',
 								url: 'nav-bar'
@@ -98,56 +96,21 @@
 					},
 					// #endif
 					{
-						name: '顶部分段器 segment',
-						url: 'segmented-control'
-					}, {
-						name: '抽屉侧滑菜单 drawer',
-						url: 'drawer'
-					}, {
-						name: '折叠面板',
-						url: 'accordion'
-					}, {
-						id: 'grid',
-						name: '九宫格',
-						open: false,
-						pages: [{
-							name: '默认样式',
-							url: 'grid'
-						}, {
-							name: '可左右滑动的九宫导航',
-							url: 'grid-pagination'
-						}]
-					}, {
-						name: '卡片视图',
-						url: 'cardview'
-					}, {
-						id: 'lists',
-						name: '列表',
-						open: false,
-						pages: [{
-							name: '右侧带角标',
-							url: 'list-with-badges'
-						}, {
-							name: '二级列表',
-							url: 'list-with-collapses'
-						}, {
-							name: '三行列表',
-							url: 'list-triplex-row'
-						}]
+						name: '三行列表',
+						url: 'list-triplex-row'
 					},
+					// #ifndef MP-BAIDU
 					{
 						name: '右侧索引列表 indexList',
 						url: 'index-list'
 					},
+					// #endif
 					{
 						name: '图文列表',
 						url: 'media-list'
 					}, {
 						name: '商品列表',
 						url: 'product-list'
-					}, {
-						name: '加载更多 load-more',
-						url: 'load-more'
 					}, {
 						name: '懒加载 lazy-load',
 						open: false,
@@ -167,10 +130,10 @@
 						name: '时间轴 timeline',
 						url: 'timeline'
 					}, {
-						name: '标签 tag',
-						url: 'tag'
+						name: '悬浮按钮 fab',
+						url: 'fab'
 					},
-					// #ifndef MP-ALIPAY
+					// #ifndef MP-ALIPAY || MP-TOUTIAO
 					{
 						name: 'ECharts 图表',
 						url: 'echarts'
@@ -196,11 +159,13 @@
 						name: '二维码生成',
 						url: 'qrcode'
 					},
-					// #ifdef APP-PLUS || MP-WEIXIN || H5
+					// #ifdef APP-PLUS || MP-WEIXIN || H5 || MP-BAIDU
 					{
 						name: '图片裁剪',
 						url: 'crop'
 					},
+					// #endif
+					// #ifdef APP-PLUS || MP-WEIXIN || H5
                     {
 						id: 'uparse',
 						name: '富文本渲染',
@@ -222,9 +187,6 @@
 						name: '侧边分类导航',
 						url: 'left-category'
 					}, {
-						name: '步骤提示',
-						url: 'steps'
-					}, {
 						name: '评论列表',
 						url: 'comments'
 					}, {
@@ -236,11 +198,12 @@
 					}, {
 						name: '插屏弹窗',
 						url: 'sbanner'
-					}, {
-						name: '倒计时',
-						url: 'countdown'
 					},
 					// #ifdef APP-PLUS 
+					{
+						name:'打开外部应用',
+						url: 'scheme'
+					},
 					{
 						name: '聊天窗口 chat',
 						url: 'im-chat'

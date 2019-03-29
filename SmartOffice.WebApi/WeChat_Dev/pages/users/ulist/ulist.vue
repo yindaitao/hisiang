@@ -1,17 +1,18 @@
 <template>
 	<view class="ul-uni-tab-bar">
 		<scroll-view v-if="!checkModel">
-			<uni-nav-bar color="#333333" background-color="#FFFFFF" fixed="false" rightText="搜索" @click-left="showCity"
-			 @click-right="scan" isleftbtn="false" isrightbtn1="false">
+			<uni-nav-bar color="#4169E1" background-color="#FFFFFF" fixed="false" rightIcon="uni-icon uni-icon-search"
+			 rightIcon1="uni-icon uni-icon-plus" rightText1="添加" @click-left="showCity" @clickRight="doSearch" @clickRight1="addForm"
+			 isleftbtn="false" isrightbtn1="true">
 				<view class="input-view">
 					<uni-icon type="search" size="22" color="#666666"></uni-icon>
-					<input confirm-type="search" @confirm="confirm" class="input" type="text" placeholder="输入搜索关键词" />
+					<input confirm-type="search" :value="searchValue" @input="searchInput" class="input" type="text" placeholder="输入搜索关键词" />
 				</view>
 			</uni-nav-bar>
 		</scroll-view>
-		<scroll-view v-if="checkModel">
-			<uni-nav-bar color="#333333" background-color="#FFFFFF" fixed="false" rightText="取消" @click-left="showCity"
-			 @click-right="calcelCheck" isrightbtn1="true" rightText1="删除">
+		<scroll-view v-if="checkModel" class="eosfont uni-sousou">
+			<uni-nav-bar color="#333333" background-color="#FFFFFF" fixed="false" rightText="取消" @clickRight="doSearch"
+			 @click-right="calcelCheck" isrightbtn1="true" rightText1="删除" @clickRight1="deleteArray">
 				<block slot="left">
 					<view class="city" @click="tapAllCheck" style="margin-left: 0upx;">
 						<text v-if="allcheck" style="margin-left: 0upx;">全不选</text>
@@ -25,38 +26,38 @@
 			</uni-nav-bar>
 		</scroll-view>
 		<!-- 内容 -->
-		<view class="ul-swiper-box" style="height: 500px;">
-			<scroll-view class="ul-list" scroll-y>
-				<div class="infoAll" v-for="(item,index) in commitInfo" :key="index">
+		<view class="ul-swiper-box " style="margin-top: 2upx;">
+			<scroll-view class="ul-list" scroll-y @scrolltolower="loadMore()">
+				<div class="infoAll">
 					<ul>
 						<li @longpress="longpress" @touchstart="touchStart($event)" @touchend="touchEnd($event,index)" :data-type="item.type"
-						 @tap="itemClick(item)">
+						 @tap="itemClick(item)" v-for="(item,index) in userList" :key="index">
 							<view class="item-checkbox" style="padding: 0 12upx;">
-								<checkbox v-if="item.isshowselect" :value="item.name" :checked="item.top" />
+								<checkbox v-if="item.isshowselect" :value="item.UserCode" :checked="item.ischecked" @click.stop="CheckBoxClick(item)" />
 							</view>
 							<div class="imgInfo" @click="recover(index)">
-								<img :src="item.img">
+								<img :src="item.ProfilePhoto">
 							</div>
 							<div class="centerInfo">
-								<div class="name">
-									<span>{{item.name}}</span>
-								</div>
-								<div class="sonName">
-									<span>{{item.sonName}}</span>
-								</div>
+								<view class="uni-flex uni-row">
+									<view style="font-size: 30rpx;">姓名:{{item.UUserName}}</view>
+								</view>
+								<view class="uni-flex uni-row">
+									<view style="font-size: 24rpx;color: #7C8489;">电话:{{item.Tel1}}</view>
+								</view>
+								<view class="uni-flex uni-row">
+									<view style="font-size: 24rpx;color: #7C8489;">{{item.CCompanyName}}/{{item.OOrganizationName}}</view>
+								</view>
 							</div>
-							<div class="timeInfo" @click="recover(index)">
-								<div class="time">
-									<text>{{item.time}}</text>
-								</div>
-								<div class="infoNum" style="">
-									<text style="font-size:12px;">{{item.infoNum}}</text>
-								</div>
+							<div class="timeInfo">
+								<view class="tag-view infoNum">
+									<uni-tag style="min-width: 160upx;" :text="item.RoleType" :type="item.SuperUser=='No'?'primary':'error'" size="small"></uni-tag>
+								</view>
 							</div>
-							<div class="top" @click="top(index)">
+							<div class="top" @click.stop="top(index,$event)">
 								编辑
 							</div>
-							<div class="delect" @click="delect(index)">
+							<div class="delect" @click.stop="delect(index,$event)">
 								删除
 							</div>
 						</li>
@@ -64,10 +65,7 @@
 				</div>
 			</scroll-view>
 		</view>
-		<uni-fab :hasontent="hascontpanel" :pattern="pattern" :content="content" :horizontal="horizontal" :vertical="vertical"
-		 :direction="direction" @trigger="trigger"></uni-fab>
-		<!-- <mpvue-picker :themeColor="themeColor" ref="mpvuePicker" :mode="mode" :deepLength="deepLength" :pickerValueDefault="pickerValueDefault"
-		 @onConfirm="onConfirm" @onCancel="onCancel" :pickerValueArray="pickerValueArray"></mpvue-picker> -->
+		<!-- 内容结束 -->
 	</view>
 </template>
 
@@ -75,6 +73,7 @@
 	import uniNavBar from '../../../components/uni-nav-bar.vue';
 	import uniIcon from '../../../components/uni-icon.vue';
 	import uniFab from '@/components/uni-fab/uni-fab.vue';
+	import uniTag from '@/components/uni-tag/uni-tag.vue';
 	export default {
 		data() {
 			return {
@@ -86,725 +85,257 @@
 				checkModel: false,
 				headerPosition: "fixed",
 				userInfo: {},
-				pattern: {
-					color: '#7A7E83',
-					backgroundColor: '#fff',
-					selectedColor: '#007AFF',
-					buttonColor: "#007AFF"
-				},
-				horizontal: 'left',
-				vertical: 'bottom',
-				direction: 'horizontal',
-				content: [{
-						iconPath: '/static/addoffline.png',
-						selectedIconPath: '/static/addonline.png',
-						text: '添加',
-						active: false
-					},
-					{
-						iconPath: '/static/selectoff.png',
-						selectedIconPath: '/static/selecton.png',
-						text: '选择',
-						active: false
-					},
-					{
-						iconPath: '/static/deleteoff.png',
-						selectedIconPath: '/static/deleteon.png',
-						text: '批量删除',
-						active: false
-					}
-				],
-				mode: '',
-				pickerText: {
-					label: "类别"
-				},
 				contentStyleObj: {
 					height: ''
 				},
-				deepLength: 1,
-				pickerValueDefault: [0],
-				pickerSingleArray: [{
-						label: '姓名',
-						value: 1
-					},
-					{
-						label: '部门',
-						value: 2
-					},
-					{
-						label: '职务',
-						value: 3
-					},
-					{
-						label: '手机',
-						value: 4
-					}
-				],
-				commitInfo: [{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img3.imgtn.bdimg.com/it/u=3067730600,935028889&fm=27&gp=0.jpg",
-						name: "旺财",
-						sonName: "今晚去吃饭吗?",
-						time: "19:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-
-					{
-						img: "http://img1.imgtn.bdimg.com/it/u=1257196754,3171363795&fm=27&gp=0.jpg",
-						name: "前端学习群",
-						sonName: "hanber：异步与同步的问题",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss3.bdstatic.com/70cFv8Sh_Q1YnxGkpoWK1HF6hhy/it/u=1672209094,624238697&fm=27&gp=0.jpg",
-						name: "小学同学",
-						sonName: "好久不见，最近好吗？",
-						time: "02:08",
-						infoNum: "9",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "https://ss0.bdstatic.com/70cFuHSh_Q1YnxGkpoWK1HF6hhy/it/u=1312347818,1612941824&fm=200&gp=0.jpg",
-						name: "老妈",
-						sonName: "啥时候回家一趟呀？",
-						time: "23:08",
-						infoNum: "1",
-						top: false,
-						type: 0,
-						isshowselect: false
-					},
-					{
-						img: "http://img2.imgtn.bdimg.com/it/u=1093392508,3329264726&fm=27&gp=0.jpg",
-						name: "AD动漫群",
-						sonName: "ghost:《你的名字》求资源",
-						time: "02:08",
-						infoNum: "99+",
-						top: false,
-						type: 0,
-						isshowselect: false
-					}
-				]
+				searchValue: "",
+				searchParams: [],
+				pageIndex: 0,
+				userList: []
 			}
 		},
-
 		components: {
 			uniIcon,
 			uniNavBar,
-			uniFab
+			uniFab,
+			uniTag
 		},
-
+		onReachBottom() {
+			console.log("onReachBottom");
+		},
+		onPullDownRefresh() {
+			this.searchParams = [];
+			this.searchValue = "";
+			this.checkModel = false;
+			this.userList.forEach((item) => {
+				item.isshowselect = false;
+			});
+			this.pageIndex = 0;
+			this.userList = [];
+			this.getUserList();
+			setTimeout(() => {
+				uni.stopPullDownRefresh();
+			}, 1000)
+		},
+		onLoad: function(e) {
+			this.getUserList();
+		},
 		methods: {
+			CheckBoxClick(item) {
+				item.ischecked = !item.ischecked;
+			},
+			searchInput(e) {
+				this.searchValue = e.detail.value;
+			},
+			getUserList(params) {
+				uni.showLoading({
+					title: '拼命加载中...'
+				});
+				this.pageIndex = parseInt(this.pageIndex) + 1;
+				var ajaxJSON = {
+					pageIndex: this.pageIndex,
+					rowsPerPage: '10',
+					type: "Initialize",
+					Parameter: {
+						LoadChildren: 'NoLoad',
+						Conditions: [{
+							FieldName: "UserId",
+							Operation: "GRATER_THAN",
+							ConditionValue: parseInt(uni.getStorageSync('JSUserInfo').UserId),
+							Relationship: "AND"
+						}]
+					}
+				};
+				if (params != undefined && params.length > 0) {
+					params.forEach((item) => {
+						ajaxJSON.Parameter.Conditions.push(item);
+					});
+				}
+				var _this = this;
+				this.$mbservices.Request(this.$webapi.getUserList, 'POST', ajaxJSON, function(ret) {
+					if (!ret.data.data) {
+						_this.userList = [];
+						uni.showToast({
+							title: '查无数据'
+						});
+						return false;
+					}
+					setTimeout(() => {
+						ret.data.data.forEach((item) => {
+							if (item.ProfilePhoto == '' || item.ProfilePhoto == undefined || item.ProfilePhoto == null || item.ProfilePhoto ==
+								'null' || item.ProfilePhoto == 'NULL') {
+								if (item.Sex === 'Man') {
+									item.ProfilePhoto = '../../../static/man.png';
+									item.SSex = '男'
+								}
+								if (item.Sex === 'Woman') {
+									item.ProfilePhoto = '../../../static/felame.png';
+									item.SSex = '女'
+								}
+							}
+							item.ischecked = false;
+							item.type = 0;
+							item.isshowselect = false;
+							if (item.CompanyName != null && item.CompanyName != undefined && item.CompanyName != "") {
+								item.CCompanyName = (item.CompanyName.length > 5) ? item.CompanyName.substr(0, 5) : item.CompanyName;
+							}
+							if (item.OrganizationName != null && item.OrganizationName != undefined && item.OrganizationName != "") {
+								item.OOrganizationName = (item.OrganizationName.length > 5) ? item.OrganizationName.substr(0, 5) : item.OrganizationName;
+							}
+							if (item.UserName != null && item.UserName != undefined && item.UserName != "") {
+								item.UUserName = (item.UserName.length > 5) ? item.UserName.substr(0, 5) : item.UserName;
+							}
+							item.UserType = (item.SuperUser == 'No') ? '普通' : '管理员';
+							_this.userList.push(item);
+						});
+						uni.hideLoading();
+					}, 1000);
+				}, function(ret) {
+					uni.showToast({
+						title: ret.errMsg,
+						icon: 'none',
+						success: function() {
+							setTimeout(function() {
+								uni.navigateBack();
+							}, 1000);
+						}
+					});
+				})
+			},
+			loadMore() {
+				if (this.checkModel) {
+					return false;
+				}
+				if (this.searchValue != undefined && this.searchValue.length > 0) {
+					this.makeParams()
+				}
+				this.getUserList(this.searchParams);
+			},
+			addForm(e) {
+				uni.navigateTo({
+					url: "/pages/users/uform/uform"
+				});
+			},
+			makeParams() {
+				this.searchParams = [{
+						FieldName: 'UserName',
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					},
+					{
+						FieldName: 'Tel1',
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					},
+					{
+						FieldName: 'Tel2',
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					},
+					{
+						FieldName: 'UserCode',
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					},
+					{
+						FieldName: 'OrganizationName',
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					}
+				];
+			},
+			doSearch(e) {
+				switch (e.type) {
+					case 'search':
+						this.userList = [];
+						this.makeParams();
+						this.pageIndex = 0;
+						this.getUserList(this.searchParams);
+						break;
+					case 'cancel':
+						console.log('取消');
+						this.calcelCheck();
+						break;
+					default:
+						break;
+				}
+			},
+			deleteArray(e) {
+				var selectCodeList = "";
+				this.userList.forEach((item) => {
+					if (item.ischecked) {
+						selectCodeList += item.UserCode + ',';
+					}
+				});
+				if (selectCodeList.length <= 0) {
+					uni.showToast({
+						title: '没有选择'
+					});
+					return false;
+				}
+				selectCodeList = selectCodeList.substr(0, selectCodeList.length - 1);
+				var paramJsonData = {strArr: selectCodeList};
+				var _this = this;
+				uni.showModal({
+					title: '操作提示',
+					content: '确定要批量删除选中项？',
+					success: function(ret) {
+						if (ret.confirm) {
+							console.log(selectCodeList.toString());
+							_this.$mbservices.Request(_this.$webapi.deleteUserArray,"POST", paramJsonData, function(ret) {
+								console.log(ret);
+							}, function(err) {
+								console.log(err);
+							})
+						}
+					}
+				})
+			},
 			showCity(e) {},
 			itemClick(item) {
 				if (this.checkModel) {
 					return false;
 				}
 				uni.navigateTo({
-					url: "/pages/users/udetail/udetail?name=" + item.name
+					url: "/pages/users/udetail/udetail?param=" + JSON.stringify(item)
 				})
 			},
 			onBackPress(e) {
 				if (this.checkModel) {
-					this.commitInfo.forEach((item) => {
+					this.userList.forEach((item) => {
 						item.isshowselect = false;
 					})
 				}
 			},
 			tapAllCheck(e) {
 				if (this.allcheck) {
-					this.commitInfo.forEach((item) => {
-						//item.isshowselect=true;
-						item.top = false;
+					this.userList.forEach((item) => {
+						item.ischecked = false;
 					})
 					this.allcheck = false;
 				} else {
-					this.commitInfo.forEach((item) => {
-						//item.isshowselect=false;
-						item.top = true;
+					this.userList.forEach((item) => {
+						item.ischecked = true;
 					})
 					this.allcheck = true;
 				}
 			},
-			calcelCheck(e) {
+			calcelCheck() {
 				this.allcheck = false;
 				this.checkModel = false;
-				this.commitInfo.forEach((item) => {
+				this.userList.forEach((item) => {
 					item.isshowselect = false;
-					item.top = false;
+					item.ischecked = false;
 				})
 			},
 			longpress(e) {
 				this.checkModel = true;
-				this.commitInfo.forEach((item) => {
+				this.userList.forEach((item) => {
 					item.isshowselect = true;
 				})
 			},
@@ -813,44 +344,6 @@
 					url: "/pages/users/uform/uform"
 				});
 				return true;
-				console.log(e);
-				this.content[e.index].active = !e.item.active;
-				if (e.item.text === "添加") {
-					uni.navigateTo({
-						url: "/pages/users/uform/uform"
-					})
-				} else if (e.item.text === "选择") {
-					this.commitInfo.forEach((item) => {
-						item.isshowselect = true;
-					})
-				} else {
-					uni.showModal({
-						title: '提示',
-						content: `您${this.content[e.index].active?'选中了':'取消了'}${e.item.text}`,
-						success: function(res) {
-							if (res.confirm) {
-								console.log('用户点击确定');
-							} else if (res.cancel) {
-								console.log('用户点击取消');
-							}
-						}
-					});
-				}
-			},
-			getHeight() {
-				this.contentStyleObj.height = window.innerHeight - 80 + 'upx';
-			},
-
-			onConfirm(e) {
-				this.pickerText = e; // JSON.stringify(e)
-			},
-			//单项选择
-			showSinglePicker() {
-				this.pickerValueArray = this.pickerSingleArray
-				this.mode = 'selector'
-				this.deepLength = 1
-				this.pickerValueDefault = [0]
-				this.$refs.mpvuePicker.show()
 			},
 			// 滑动开始
 			touchStart(e) {
@@ -869,21 +362,21 @@
 				}
 				// 获取移动距离
 				this.endX = e.mp.changedTouches[0].clientX;
-				if (this.startX - this.endX > 10) {
-					for (let i = 0; i < this.commitInfo.length; i++) {
-						this.commitInfo[i].type = 0
+				if (this.startX - this.endX > 40) {
+					for (let i = 0; i < this.userList.length; i++) {
+						this.userList[i].type = 0
 					}
-					this.commitInfo[index].type = 1
-				} else if (this.startX - this.endX < -10) {
-					for (let i = 0; i < this.commitInfo.length; i++) {
-						this.commitInfo[i].type = 0
+					this.userList[index].type = 1
+				} else if (this.startX - this.endX < -40) {
+					for (let i = 0; i < this.userList.length; i++) {
+						this.userList[i].type = 0
 					}
 				}
 
 			},
 			// 点击回复原状
 			recover(index) {
-				this.commitInfo[index].type = 0
+				this.userList[index].type = 0
 			},
 			getUserInfo() {
 				// 调用登录接口
@@ -898,13 +391,34 @@
 				})
 			},
 			// 置顶
-			top(index) {
-				this.commitInfo[index].top = !this.commitInfo[index].top;
-				this.recover(index);
+			top(index, e) {
+				uni.navigateTo({
+					url: '/pages/users/uform/uform?flag=modify&entity=' + JSON.stringify(this.userList[index])
+				})
 			},
 			// 删除
-			delect(index) {
-				this.commitInfo.splice(index, 1);
+			delect(index, e) {
+				var _this = this;
+				uni.showModal({
+					title: '操作提示',
+					content: '确定要删除该人员信息?',
+					success: function(e) {
+						if (e.confirm) {
+							_this.userList.splice(index, 1);
+							_this.userList[index].UIStatus = "Delete";
+							_this.$mbservices.Request(_this.$webapi.deleteUser,
+								"POST", _this.userList[index],
+								function(ret) {
+									console.log("删除成功");
+									console.log(ret);
+								},
+								function(ret) {
+									console.log("删除失败");
+									console.log(ret);
+								})
+						}
+					}
+				})
 			}
 		}
 	}

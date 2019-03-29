@@ -123,8 +123,6 @@
 		onLoad: function(e) {
 			var _this = this;
 			this.$basemodel.downLoadSaveOrgTreeList(function(result) {
-				console.log('deplist onload');
-				console.log(result);
 				if (!result) {
 					uni.showModal({
 						title: '操作提示',

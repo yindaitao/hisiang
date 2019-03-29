@@ -35,13 +35,15 @@
 							'view',
 							'scroll-view',
 							'swiper',
-							'movable-view'
+							// #ifndef MP-TOUTIAO
+							'movable-view',
+							// #endif
 						]
 					}, {
 						id: 'content',
 						name: '基础内容',
 						open: false,
-						pages: ['text', 'rich-text', 'icon', 'progress']
+						pages: ['text', 'rich-text', 'progress']
 					}, {
 						id: 'form',
 						name: '表单组件',
@@ -59,22 +61,25 @@
 						id: 'media',
 						name: '媒体组件',
 						open: false,
-						// #ifdef MP-ALIPAY
-						pages: ['image'],
-						// #endif
-                        // #ifdef MP-ALIPAY || MP-TOUTIAO
-                        pages: ['image', 'video'],
-                        // #endif
-                        // #ifdef MP-BAIDU || APP-PLUS || H5
-                        pages: ['image', 'audio' ,'video'],
-                        // #endif
-					}, {
+						pages: [
+							'image',
+							// #ifndef MP-ALIPAY
+							'video',
+							// #endif
+							// #ifndef MP-ALIPAY || MP-TOUTIAO
+							'audio',
+							// #endif
+						],
+					}, 
+					// #ifndef MP-TOUTIAO
+					{
 						id: 'map',
 						name: '地图',
 						open: false,
 						pages: ['map']
-
+					
 					},
+					// #endif
 					{
 						id: 'web-view',
 						name: '网页',
@@ -128,14 +133,11 @@
 				}
 			},
 			goDetailPage(e) {
-				console.log(""+e);
 				if (typeof e === 'string') {
-					console.log("1");
 					uni.navigateTo({
 						url: '/pages/component/' + e + '/' + e
 					})
 				} else {
-					console.log("2");
 					uni.navigateTo({
 						url: e.url
 					})

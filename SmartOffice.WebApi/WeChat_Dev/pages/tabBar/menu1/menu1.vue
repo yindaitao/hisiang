@@ -10,32 +10,35 @@
 			</div>
 			<div class="appbox">
 				<div id="leaveApp" class="appitem appitem2" data-value="c6b9f5f1-4b7a-4ebf-9e85-eea45a96dc6b" @tap="itemClick">
-					<div><i class="eosfont" style="color:#666666;">&#xe6a3;</i></div> <span>请假审批</span>
+					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe6a3;</i></div> <span>请假申请</span>
 				</div>
 				<div id="costReim" class="appitem appitem2" data-value="df966d1d-39e9-43e3-9c49-2e9a1790ff75" @tap="itemClick">
-					<div><i class="eosfont" style="color:#666666;">&#xe623;</i></div> <span>费用报销</span>
+					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe623;</i></div> <span>费用报销</span>
 				</div>
 				<div id="costApp" class="appitem appitem2" data-value="eb0e089c-d168-4a0b-962d-87bbc77415ab" @tap="itemClick">
-					<div><i class="eosfont" style="color:#666666;">&#xe623;</i></div> <span>费用申请</span>
+					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe623;</i></div> <span>费用申请</span>
 				</div>
 				<div id="payApp" class="appitem appitem2" data-value="49b3860f-a2ec-4677-b863-fb611604c477" @tap="itemClick">
-					<div><i class="eosfont" style="color:#666666;">&#xe602;</i></div> <span>付费申请</span>
+					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe602;</i></div> <span>付费申请</span>
 				</div>
 				<div id="ReseFundApp" class="appitem appitem2" data-value="a4687e41-7129-46fb-ad63-74ed364cde8e" @tap="itemClick">
-					<div><i class="eosfont" style="color:#666666;">&#xe621;</i></div> <span>备用金申请</span>
+					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe621;</i></div> <span>备用金申请</span>
 				</div>
-				<div id="login" class="appitem appitem2" data-value="7c8a4d22-dbae-4f74-b644-e3ff25dc0890" @tap="itemClick">
-					<div><i class="eosfont" style="color:#666666;">&#xe630;</i></div> <span>登录页</span>
-				</div>
+				<!-- <div id="login" class="appitem appitem2" data-value="7c8a4d22-dbae-4f74-b644-e3ff25dc0890" @tap="itemClick">
+					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe630;</i></div> <span>登录页</span>
+				</div> -->
 				<div id="userlist" class="appitem appitem2" data-value="36c5e09a-8068-461e-97be-fc6c62599ec6" @tap="itemClick">
-					<div><i class="eosfont" style="color:#666666;">&#xe630;</i></div> <span>用户管理</span>
+					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe630;</i></div> <span>用户管理</span>
 				</div>
 				<div id="deplist" class="appitem appitem2" @tap="itemClick">
-					<div><i class="eosfont" style="color:#666666;">&#xe630;</i></div><span>部门管理</span>
+					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe630;</i></div><span>部门管理</span>
 				</div>
-				<div id="test" class="appitem appitem2" @tap="itemClick">
+				<div id="tasklist" class="appitem appitem2" @tap="itemClick">
+					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe630;</i></div><span>待办任务</span>
+				</div>
+				<!-- <div id="test" class="appitem appitem2" @tap="itemClick">
 					<div><i class="eosfont" style="color:#666666;">&#xe630;</i></div><span>全选测试</span>
-				</div>
+				</div> -->
 			</div>
 		</div>
 	</view>
@@ -93,7 +96,7 @@
 				switch (e.currentTarget.id) {
 					case "leaveApp":
 						uni.navigateTo({
-							url: "/pages/index/index",
+							url: "/pages/workorder/wolist/wolist",
 							title: "待处理列表"
 						})
 						break;
@@ -140,13 +143,18 @@
 						})
 						break;
 					case "test":
-						uni.clearStorageSync("JSUserInfo");
-						console.log("ok   数据已清除");
-						console.log(uni.getStorageInfoSync('JSUserInfo'));
-						return false;
+						// 						uni.clearStorageSync("JSUserInfo");
+						// 						console.log("ok   数据已清除");
+						// 						console.log(uni.getStorageInfoSync('JSUserInfo'));
+						// 						return false;
 						uni.navigateTo({
-							url: "/pages/demo/testlogin/testlogin",
+							url: "/pages/department/depform/multiModal",
 							title: "全选测试"
+						})
+						break;
+					case "tasklist":
+						uni.navigateTo({
+							url: '/pages/task/tasklist/tasklist'
 						})
 						break;
 				}
@@ -154,15 +162,13 @@
 		},
 		onLoad: function(e) {
 			this.$mbservices.validateAccessToken("JSUserInfo", function(result) {
-				console.log('Menu1 OnLoad');
-				console.log(result);
 				if (!result.retStatus) {
 					uni.reLaunch({
 						url: '/pages/login/login'
 					});
 				}
 			});
-			
+
 		}
 	}
 </script>
@@ -302,9 +308,6 @@
 		border-radius: 3px;
 	}
 
-
-
-
 	.lr-workspace-page .appbox {
 		position: absolute;
 		top: 150px;
@@ -325,13 +328,16 @@
 		-webkit-justify-content: flex-start;
 		-ms-flex-pack: start;
 		justify-content: flex-start;
+
+		/* self add */
+		margin: auto;
 	}
 
 	.lr-workspace-page .appitem {
 		-webkit-box-flex: 0;
-		-webkit-flex: 0 0 25%;
-		-ms-flex: 0 0 25%;
-		flex: 0 0 25%;
+		-webkit-flex: 0 0 33.3%;
+		-ms-flex: 0 0 33.3%;
+		flex: 0 0 33.3%;
 		padding-bottom: 10px;
 	}
 
@@ -376,12 +382,12 @@
 
 
 	.lr-workspace-page .appitem i {
-		color: #fff;
-		font-size: 26px;
+		color: #ffffff;
+		font-size: 25px;
 	}
 
 	.lr-workspace-page .appitem>span {
-		font-size: 12px;
+		font-size: 11px;
 		color: #333;
 	}
 

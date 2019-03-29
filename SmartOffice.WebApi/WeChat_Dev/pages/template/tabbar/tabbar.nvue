@@ -1,6 +1,5 @@
 <template>
 	<div>
-		
 		<uni-tabs @change="changeTab" :index="tabIndex">
 			<uni-tab-bar :drag="true" :tab-bars="tabBars" :tab-index="tabIndex"></uni-tab-bar>
 			<uni-tab-content>
@@ -252,6 +251,4 @@
 		font-size: 28px;
 		color: #999999;
 	}
-	
-	
 </style>

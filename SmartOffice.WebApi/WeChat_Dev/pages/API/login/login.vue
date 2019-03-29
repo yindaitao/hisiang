@@ -27,17 +27,12 @@
 		mapState,
 		mapMutations
 	} from 'vuex'
-    import uniPopup from '../../../components/uni-popup.vue';
+
 	export default {
 		data() {
 			return {
 				title: 'login',
-				providerList: [],
-				popType: 'middle',
-				showPopupMiddle: false,
-				showPopupTop: false,
-				showPopupBottom: false,
-				msg: ''
+				providerList: []
 			}
 		},
 		computed: {
@@ -46,9 +41,8 @@
 		onLoad() {
 			uni.getProvider({
 				service: 'oauth',
-				success: (e) => {
-					console.log('oauth..........');
-					this.providerList = e.provider.map((value) => {
+				success: (result) => {
+					this.providerList = result.provider.map((value) => {
 						let providerName = '';
 						switch (value) {
 							case 'weixin':
@@ -63,21 +57,25 @@
 							case 'xiaomi':
 								providerName = '小米登录'
 								break;
+							case 'alipay':
+								providerName = '支付宝登录'
+								break;
 							case 'baidu':
 								providerName = '百度登录'
 								break;
-							case 'alipay':
-								providerName = '支付宝登录'
+							case 'toutiao':
+								providerName = '头条登录'
 								break;
 						}
 						return {
 							name: providerName,
 							id: value
 						}
-					})
+					});
+
 				},
-				fail: (e) => {
-					console.log("获取登录通道失败", e);
+				fail: (error) => {
+					console.log('获取登录通道失败', error);
 				}
 			});
 		},
@@ -85,56 +83,17 @@
 			...mapMutations(['login']),
 			tologin(provider) {
 				uni.login({
-					provider: this.providerList[0].id,
+					provider: provider.id,
 					success: (res) => {
 						console.log('login success:', res);
 						// 更新保存在 store 中的登录状态
-						uni.showModal({
-							title: '登录提示',
-							content: "data: '" + JSON.stringify(res) + "'",
-							showCancel:false
-						});
 						this.login(provider.id);
 					},
 					fail: (err) => {
-						uni.showModal({
-							title: '登录提示',
-							content: "data: '" + JSON.stringify(err) + "'",
-							showCancel:false
-						});
 						console.log('login fail:', err);
 					}
 				});
-			},
-			//统一的关闭popup方法
-			hidePopup: function() {
-				this.showPopupMiddle = false;
-				this.showPopupTop = false;
-				this.showPopupBottom = false;
-			},
-			//展示居中 popup
-			showMiddlePopup: function(strMsg) {
-				this.hidePopup();
-				this.popType = 'middle';
-				this.showPopupMiddle = true;
-			},
-			//展示顶部 popup
-			showTopPopup: function(strMsg) {
-				this.hidePopup();
-				this.popType = 'top';
-				this.msg = strMsg;
-				this.showPopupTop = true;
-			},
-			//展示底部 popup
-			showBottomPopup: function(strMsg) {
-				this.hidePopup();
-				this.popType = 'bottom';
-				this.msg = strMsg;
-				this.showPopupBottom = true;
 			}
-		},
-		components: {
-			uniPopup
 		}
 	}
 </script>

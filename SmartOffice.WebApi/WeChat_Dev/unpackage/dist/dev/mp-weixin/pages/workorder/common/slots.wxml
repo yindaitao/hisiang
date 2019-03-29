@@ -1,0 +1,6 @@
+<import src="/components/uni-nav-bar.vue.wxml" />
+<import src="/components/uni-icon.vue.wxml" />
+<import src="/components/uni-tag.vue.wxml" />
+
+<template name="data-v-5be47f4a-default-18bbdaec-1"><view class="_view data-v-5be47f4a input-view"><template type="search" size="22" color="#666666" data="{{...$root['0'], ...$root[$kk+'18bbdaec-0'],$root}}" is="6cc8f767"></template><input confirm-type="search" value="{{searchValue}}" bindinput="handleProxy" class="_input data-v-5be47f4a input" type="text" placeholder="输入搜索关键词" data-eventid="{{'18bbdaec-0'}}" data-comkey="{{$k}}" /></view></template>
+

@@ -10,7 +10,6 @@
 				<button type="default" @click="showSinglePicker">单列选择</button>
 				<button type="default" @click="showMulLinkageTwoPicker">二级联动</button>
 				<button type="default" @click="showMulLinkageThreePicker">三级城市联动</button>
-				<button type="default" @click="datetimeSelector">日期时间</button>
 			</view>
 		</view>
 		<mpvue-picker :themeColor="themeColor" ref="mpvuePicker" :mode="mode" :deepLength="deepLength" :pickerValueDefault="pickerValueDefault"
@@ -34,7 +33,7 @@
 		},
 		data() {
 			return {
-				title: "mpvue-picker 使用示例",
+				title : "mpvue-picker 使用示例",
 				pickerSingleArray: [{
 						label: '中国',
 						value: 1
@@ -59,7 +58,7 @@
 				mode: '',
 				deepLength: 1,
 				pickerValueDefault: [0],
-				pickerValueArray: []
+				pickerValueArray:[]
 			};
 		},
 		methods: {
@@ -86,27 +85,20 @@
 			showMulLinkageThreePicker() {
 				this.$refs.mpvueCityPicker.show()
 			},
-			datetimeSelector() {
-				this.pickerValueArray = this.pickerSingleArray
-				this.mode = 'datetime'
-				this.deepLength = 1
-				this.pickerValueDefault = [0]
-				this.$refs.mpvuePicker.show()
-			},
 			onConfirm(e) {
 				this.pickerText = JSON.stringify(e)
 			}
 		},
-		onBackPress() {
-			if (this.$refs.mpvuePicker.showPicker) {
-				this.$refs.mpvuePicker.pickerCancel();
-				return true;
-			}
-			if (this.$refs.mpvueCityPicker.showPicker) {
-				this.$refs.mpvueCityPicker.pickerCancel();
-				return true;
-			}
-		},
+    onBackPress() {
+      if (this.$refs.mpvuePicker.showPicker) {
+      	this.$refs.mpvuePicker.pickerCancel();
+        return true;
+      }
+      if (this.$refs.mpvueCityPicker.showPicker) {
+      	this.$refs.mpvueCityPicker.pickerCancel();
+        return true;
+      }
+    },
 		onUnload() {
 			if (this.$refs.mpvuePicker.showPicker) {
 				this.$refs.mpvuePicker.pickerCancel()
@@ -119,5 +111,5 @@
 </script>
 
 <style>
-
+	
 </style>

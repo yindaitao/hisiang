@@ -241,9 +241,9 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("EndDate"); }
             set { this.SetPropertyValue<System.DateTime?>("EndDate", value); }
         }
-        
+
         /// <summary>
-        /// 
+        /// 请假时长
         /// </summary>
         [PropertyMapping(FieldName = "LeaveHours", DbType = typeof(Decimal))]
         public System.Decimal LeaveHours
@@ -251,7 +251,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("LeaveHours"); }
             set { this.SetPropertyValue<System.Decimal>("LeaveHours", value); }
         }
-        
+
+        /// <summary>
+        /// 请假时长文字
+        /// </summary>
+        [PropertyMapping(FieldName = "LeaveHoursText", DbType = typeof(String))]
+        public System.String LeaveHoursText
+        {
+            get { return this.GetPropertyValue<System.String>("LeaveHoursText"); }
+            set { this.SetPropertyValue<System.String>("LeaveHoursText", value); }
+        }
+
         /// <summary>
         /// 请假类型
         /// </summary>
@@ -272,7 +282,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Cause"); }
             set { this.SetPropertyValue<System.String>("Cause", value); }
         }
-        
+
+        /// <summary>
+        /// 请假事由图片路径
+        /// </summary>
+        [PropertyMapping(FieldName = "CauseImagePath", DbType = typeof(String))]
+        public System.String CauseImagePath
+        {
+            get { return this.GetPropertyValue<System.String>("CauseImagePath"); }
+            set { this.SetPropertyValue<System.String>("CauseImagePath", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

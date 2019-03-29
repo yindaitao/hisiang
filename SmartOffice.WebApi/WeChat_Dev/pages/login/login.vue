@@ -38,6 +38,7 @@
 				service: 'oauth',
 				success: (e) => {
 					console.log('oauth..........');
+					console.log(e);
 					this.providerList = e.provider.map((value) => {
 						let providerName = '';
 						switch (value) {
@@ -110,14 +111,18 @@
 			},
 			defaultHandlerLogin: function() {
 				this.login.loading = true;
+				var __this = this;
 				setTimeout((e => {
-					this.login.loading = false;
+					__this.login.loading = false;
 				}), 1500);
 				uni.login({
-					provider: this.providerList[0].id,
+					provider: __this.providerList[0].id,
 					success: (res) => {
+						uni.showModal({
+							title: '地址：' + __this.$webapi.login
+						})
 						uni.request({
-							url: this.$webapi.login,
+							url: __this.$webapi.login,
 							method: "POST",
 							header: {
 								'content-type': 'application/x-www-form-urlencoded;charset=utf-8'
@@ -133,9 +138,12 @@
 								})],
 								ClientId: 'abcdefg'
 							},
-							success: result => {
-								this.acess_token = result.data.access_token;
-								let _this = this;
+							success: (result) => {
+								uni.showModal({
+									title: '成功了:' + JSON.stringify(result.data)
+								})
+								__this.acess_token = result.data.access_token;
+								let _this = __this;
 								this.$mbservices.setStorageInfo('JSUserInfo', result.data, function(result) {
 									//请求权限开始 
 									uni.request({
@@ -146,22 +154,34 @@
 										},
 										data: {},
 										success: resultM => {
+
 											uni.reLaunch({
 												url: '/pages/tabBar/menu1/menu1'
 											})
 										},
 										fail: resultM => {
 											console.log("失败：" + resultM);
+											uni.showModal({
+												title: '失败了:' + JSON.stringify(resultM.data)
+											})
 										}
 									});
 									//请求权限结束 
 								})
 
 							},
-							fail: result => {
-								console.log("走失败");
-								console.log(result);
+							fail: function(error) {
+								uni.showModal({
+									title: '走失败:' + JSON.stringify(error)
+								})
 							}
+							/* (result) => {
+															uni.showModal({
+																title: '走失败:' + JSON.stringify(result.data)
+															})
+															console.log("走失败");
+															console.log(result);
+														} */
 						});
 					},
 					fail: (err) => {

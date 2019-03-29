@@ -1,23 +1,19 @@
 <template>
 	<view>
-		<!-- <div id="app">
-			<input v-model="newAddText" placeholder="请输入要添加的内容" />
-			<button @click='addNewList'>添加</button>
-			<ul>
-				<li v-for='(list,index) in lists' v-bind:key='list.id' v-bind:title='list.title' v-on:remove='lists.splice(index,1)'>
-					{{list.title}}
-				</li>
-			</ul>
-		</div> -->
-		<thispont></thispont>
+		<orgMultiSelect :isShow="true"></orgMultiSelect>
 	</view>
 </template>
 
 <script>
 	import thispont from '@/components/uni-tree-view.vue'
+	import orgcheckgroup from '@/components/mutil-checkbox-org.vue'
+	import orgMultiSelect from '@/components/uni-org-multiselect.vue'
+	// import cmdToolBar from "@/components/cmd-tool-bar/cmd-tool-bar.vue"
+	// import xdNavBar from "@/components/glance-SlideNavTabBar/glance-SlideNavTabBar.vue"
 	export default {
 		data() {
 			return {
+				bardata:[{textcontent:'爆款爆款'},{textcontent:'包邮'},{textcontent:'3折'},{textcontent:'2人团'}],
 				newAddText: '',
 				lists: [{
 						id: 1,
@@ -36,7 +32,9 @@
 			};
 		},
 		components: {
-			thispont
+			thispont,
+			orgcheckgroup,
+			orgMultiSelect
 		},
 		methods: {
 			addNewList: function() {
