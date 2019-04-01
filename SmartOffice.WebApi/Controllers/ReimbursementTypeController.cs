@@ -21,7 +21,7 @@ namespace SmartOffice.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/ReimbursementType/GetRecords")]
         public WebApiResponse GetCustomerList(WebApiRequest request)
