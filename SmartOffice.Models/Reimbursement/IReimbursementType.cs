@@ -19,7 +19,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 更新人
         /// </summary>
-        System.String  Updator { get; set; }
+        System.String Updator { get; set; }
         
         /// <summary>
         /// 代码

@@ -42,10 +42,10 @@ namespace SmartOffice.Controllers
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/ReimbursementType/Save")]
-        public WebApiResponse Save(Leave Entity)
+        public WebApiResponse Save(ReimbursementType Entity)
         {
             try
             {

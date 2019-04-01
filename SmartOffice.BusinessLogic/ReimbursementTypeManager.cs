@@ -13,7 +13,7 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 报销类型
     /// </summary>
-    public class ReimbursementTypeManager : MasterData<ILeave>
+    public class ReimbursementTypeManager : MasterData<IReimbursementType>
     {
         
     }
