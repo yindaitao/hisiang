@@ -25,13 +25,13 @@ namespace SmartOffice.BusinessLogic
         {
             var parser = new BusinessObjectParser();
             //var diEntity = Adapter.UIModeltoDIModel<UI, DI>(parser, uiEntity, currentUserId, UIToDI);
-            var cri = new Criteria();
-            var result = new BusinessObjectParser().Search<IReimbursementLine>(cri);
-            var startNum = result.BusinessObjects.Count;
-            foreach (var item in diEntity.ReimbursementLines)
-            {
-                item.LineNum = ++startNum;
-            }
+            //var cri = new Criteria();
+            //var result = new BusinessObjectParser().Search<IReimbursementLine>(cri);
+            //var startNum = result.BusinessObjects.Count;
+            //foreach (var item in diEntity.ReimbursementLines)
+            //{
+            //    item.LineNum = ++startNum;
+            //}
 
             SaveApprove(parser, diEntity, currentUserId);
 
