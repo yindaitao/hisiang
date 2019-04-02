@@ -63,7 +63,12 @@
 			"path": "pages/task/tasklist/tasklist",
 			"style": {}
 		}
-	],
+
+	    ,{
+            "path" : "pages/histasklist/histasklist",
+            "style" : {}
+        }
+    ],
 	"subPackages": [{
 			"root": "pages/users",
 			"pages": [{
@@ -182,6 +187,11 @@
 					"path": "form/form",
 					"style": {
 						"navigationBarTitleText": "费用报销"
+					}
+				}, {
+					"path": "detail/detail",
+					"style": {
+						"navigationBarTitleText": "费用报销详情"
 					}
 				}
 			]

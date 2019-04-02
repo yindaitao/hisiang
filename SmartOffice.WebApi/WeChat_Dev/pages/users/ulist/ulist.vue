@@ -1,6 +1,34 @@
 <template>
 	<view class="ul-uni-tab-bar">
-		<scroll-view v-if="!checkModel">
+		<custom bgColor="bg-gradual-pink">人员列表</custom>
+		<view v-if="!checkModel" class="cu-bar search bg-white">
+			<view class="search-form round">
+				<text class="icon-search"></text>
+				<input @focus="InputFocus" @blur="InputBlur" @input="searchInput" :adjust-position="false" type="text" placeholder="输入搜索关键词"
+				 confirm-type="search"></input>
+			</view>
+			<view class="action">
+				<button class="cu-btn bg-green shadow-blur round" @click="doSearch">搜索</button>
+			</view>
+			<view class="action">
+				<button class="cu-btn bg-green shadow-blur round" @click="addForm">添加</button>
+			</view>
+		</view>
+		<view v-if="checkModel" class="cu-bar search bg-white">
+			<view class="action">
+				<button class="cu-btn bg-green shadow-blur round" @click="deleteArray">删除</button>
+			</view>
+			<view class="action">
+				<button class="cu-btn bg-green shadow-blur round" @click="calcelCheck">取消</button>
+			</view>
+			<view class="action">
+				<!-- <button class="cu-btn bg-green shadow-blur round" @click="selectOther">反选</button> -->
+			</view>
+			<view class="action">
+				<button class="cu-btn bg-green shadow-blur round" @click="tapAllCheck">{{!allcheck?'全选':'全不选'}}</button>
+			</view>
+		</view>
+		<!-- <scroll-view v-if="!checkModel">
 			<uni-nav-bar color="#4169E1" background-color="#FFFFFF" fixed="false" rightIcon="uni-icon uni-icon-search"
 			 rightIcon1="uni-icon uni-icon-plus" rightText1="添加" @click-left="showCity" @clickRight="doSearch" @clickRight1="addForm"
 			 isleftbtn="false" isrightbtn1="true">
@@ -9,8 +37,8 @@
 					<input confirm-type="search" :value="searchValue" @input="searchInput" class="input" type="text" placeholder="输入搜索关键词" />
 				</view>
 			</uni-nav-bar>
-		</scroll-view>
-		<scroll-view v-if="checkModel" class="eosfont uni-sousou">
+		</scroll-view> -->
+		<!-- <scroll-view v-if="checkModel" class="eosfont uni-sousou">
 			<uni-nav-bar color="#333333" background-color="#FFFFFF" fixed="false" rightText="取消" @clickRight="doSearch"
 			 @click-right="calcelCheck" isrightbtn1="true" rightText1="删除" @clickRight1="deleteArray">
 				<block slot="left">
@@ -24,11 +52,39 @@
 					<input confirm-type="search" @confirm="confirm" class="input" type="text" placeholder="输入搜索关键词" />
 				</view>
 			</uni-nav-bar>
-		</scroll-view>
+		</scroll-view> -->
 		<!-- 内容 -->
-		<view class="ul-swiper-box " style="margin-top: 2upx;">
+		<view class="ul-swiper-box " style="margin-bottom: 10upx;">
 			<scroll-view class="ul-list" scroll-y @scrolltolower="loadMore()">
-				<div class="infoAll">
+
+				<view class="cu-list menu menu-avatar">
+					<view class="cu-item" @longpress="longpress" @tap="itemClick(item)" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(item,index) in userList" :key="index"
+					 @touchstart="ListTouchStart" @touchmove="ListTouchMove" @touchend="ListTouchEnd" :data-target="'move-box-' + index">
+						
+						<view class="cu-avatar round lg" :style="[{backgroundImage:'url('+item.ProfilePhoto+')'}]"></view>
+						<view class="content">
+							<view class="text-grey">姓名:{{item.UUserName}}</view>
+							<view class="text-gray text-sm">
+								<!-- <text class="icon-infofill text-red  margin-right-xs"></text> -->
+								{{item.CCompanyName}}/{{item.OOrganizationName}}
+							</view>
+						</view>
+						<view class="action">
+							<view class="text-grey text-xs">{{item.Tel1}}</view>
+							<view class="cu-tag round bg-grey sm">{{item.RoleType}}</view>
+						</view>
+						<view class="action">
+							<checkbox v-if="item.isshowselect" :value="item.UserCode" :checked="item.ischecked" @click.stop="CheckBoxClick(item)" />
+						</view>
+						<view class="move">
+							<view class="bg-grey" @click.stop="top(index,$event)">编辑</view>
+							<view class="bg-red" @click.stop="delect(index,$event)">删除</view>
+						</view>
+					</view>
+				</view>
+
+
+				<!-- <div class="infoAll">
 					<ul>
 						<li @longpress="longpress" @touchstart="touchStart($event)" @touchend="touchEnd($event,index)" :data-type="item.type"
 						 @tap="itemClick(item)" v-for="(item,index) in userList" :key="index">
@@ -62,7 +118,7 @@
 							</div>
 						</li>
 					</ul>
-				</div>
+				</div> -->
 			</scroll-view>
 		</view>
 		<!-- 内容结束 -->
@@ -91,7 +147,10 @@
 				searchValue: "",
 				searchParams: [],
 				pageIndex: 0,
-				userList: []
+				userList: [],
+				modalName: null,
+				listTouchStart: 0,
+				listTouchDirection: null,
 			}
 		},
 		components: {
@@ -102,6 +161,18 @@
 		},
 		onReachBottom() {
 			console.log("onReachBottom");
+			this.searchParams = [];
+			this.searchValue = "";
+			this.checkModel = false;
+			this.userList.forEach((item) => {
+				item.isshowselect = false;
+			});
+			this.pageIndex = 0;
+			this.userList = [];
+			this.getUserList();
+			setTimeout(() => {
+				uni.stopPullDownRefresh();
+			}, 1000)
 		},
 		onPullDownRefresh() {
 			this.searchParams = [];
@@ -279,7 +350,9 @@
 					return false;
 				}
 				selectCodeList = selectCodeList.substr(0, selectCodeList.length - 1);
-				var paramJsonData = {strArr: selectCodeList};
+				var paramJsonData = {
+					strArr: selectCodeList
+				};
 				var _this = this;
 				uni.showModal({
 					title: '操作提示',
@@ -287,7 +360,7 @@
 					success: function(ret) {
 						if (ret.confirm) {
 							console.log(selectCodeList.toString());
-							_this.$mbservices.Request(_this.$webapi.deleteUserArray,"POST", paramJsonData, function(ret) {
+							_this.$mbservices.Request(_this.$webapi.deleteUserArray, "POST", paramJsonData, function(ret) {
 								console.log(ret);
 							}, function(err) {
 								console.log(err);
@@ -374,6 +447,29 @@
 				}
 
 			},
+
+			//ColorUI
+			// ListTouch触摸开始
+			ListTouchStart(e) {
+				this.listTouchStart = e.touches[0].pageX
+			},
+
+			// ListTouch计算方向
+			ListTouchMove(e) {
+				this.listTouchDirection = e.touches[0].pageX - this.listTouchStart > 30 ? 'right' : 'left'
+			},
+
+			// ListTouch计算滚动
+			ListTouchEnd(e) {
+				if (this.listTouchDirection == 'left') {
+					this.modalName = e.currentTarget.dataset.target
+				} else {
+					this.modalName = null
+				}
+				this.listTouchDirection = null
+			},
+
+
 			// 点击回复原状
 			recover(index) {
 				this.userList[index].type = 0
@@ -453,7 +549,7 @@
 		font-size: 24px;
 	}
 </style>
-<style scoped>
+<!-- <style scoped>
 	@import './index';
 	@import './header';
-</style>
+</style> -->

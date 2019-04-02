@@ -50,7 +50,7 @@ view {
 .example-body {
 	padding: 0 40rpx
 }
-._button {
+button {
 	margin: 30rpx;
 }
 

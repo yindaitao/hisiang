@@ -1,1 +1,8 @@
+<import src="/components/custom/custom.vue.wxml" />
+<import src="/components/uni-tree-view.vue.wxml" />
+<import src="/components/uni-tree-view-select.vue.wxml" />
+
+<template name="data-v-6aacbfa0-default-1b228c61-0">部门列表</template>
+
+<template name="6829bead-default-6829bead-0">部门添加</template>
 

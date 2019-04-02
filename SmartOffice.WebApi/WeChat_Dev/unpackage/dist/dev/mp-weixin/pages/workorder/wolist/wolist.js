@@ -1,95 +1,5 @@
 (global["webpackJsonp"] = global["webpackJsonp"] || []).push([["pages/workorder/wolist/wolist"],{
 
-/***/ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue":
-/*!****************************************************************!*\
-  !*** C:/MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue ***!
-  \****************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _uni_tag_vue_vue_type_template_id_5a97e4eb___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./uni-tag.vue?vue&type=template&id=5a97e4eb& */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=template&id=5a97e4eb&");
-/* harmony import */ var _uni_tag_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./uni-tag.vue?vue&type=script&lang=js& */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=script&lang=js&");
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _uni_tag_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _uni_tag_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-/* harmony import */ var _uni_tag_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./uni-tag.vue?vue&type=style&index=0&lang=css& */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=style&index=0&lang=css&");
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
-  _uni_tag_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _uni_tag_vue_vue_type_template_id_5a97e4eb___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _uni_tag_vue_vue_type_template_id_5a97e4eb___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=script&lang=js&":
-/*!*****************************************************************************************!*\
-  !*** C:/MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=script&lang=js& ***!
-  \*****************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_18_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/babel-loader/lib!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--12-1!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--18-0!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib??vue-loader-options!./uni-tag.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=script&lang=js&");
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_18_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_18_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_18_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_18_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
- /* harmony default export */ __webpack_exports__["default"] = (_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_babel_loader_lib_index_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_12_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_18_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_script_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0___default.a); 
-
-/***/ }),
-
-/***/ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=style&index=0&lang=css&":
-/*!*************************************************************************************************!*\
-  !*** C:/MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=style&index=0&lang=css& ***!
-  \*************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-1!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/css-loader??ref--6-oneOf-1-2!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/postcss-loader/src??ref--6-oneOf-1-3!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib??vue-loader-options!./uni-tag.vue?vue&type=style&index=0&lang=css& */ "./node_modules/mini-css-extract-plugin/dist/loader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=style&index=0&lang=css&");
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
- /* harmony default export */ __webpack_exports__["default"] = (_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
-
-/***/ }),
-
-/***/ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=template&id=5a97e4eb&":
-/*!***********************************************************************************************!*\
-  !*** C:/MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=template&id=5a97e4eb& ***!
-  \***********************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_template_id_5a97e4eb___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib??vue-loader-options!./uni-tag.vue?vue&type=template&id=5a97e4eb& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=template&id=5a97e4eb&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_template_id_5a97e4eb___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_uni_tag_vue_vue_type_template_id_5a97e4eb___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
 /***/ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/main.js?{\"page\":\"pages%2Fworkorder%2Fwolist%2Fwolist\"}":
 /*!************************************************************************************************!*\
   !*** C:/MagicWork/OAUniApp/SmartOffice/main.js?{"page":"pages%2Fworkorder%2Fwolist%2Fwolist"} ***!
@@ -114,15 +24,11 @@ Page((0, _mpvuePageFactory.default)(_wolist.default));
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _wolist_vue_vue_type_template_id_5be47f4a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./wolist.vue?vue&type=template&id=5be47f4a&scoped=true& */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a&scoped=true&");
+/* harmony import */ var _wolist_vue_vue_type_template_id_5be47f4a___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./wolist.vue?vue&type=template&id=5be47f4a& */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a&");
 /* harmony import */ var _wolist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./wolist.vue?vue&type=script&lang=js& */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=script&lang=js&");
 /* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _wolist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _wolist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__[key]; }) }(__WEBPACK_IMPORT_KEY__));
 /* harmony import */ var _wolist_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./wolist.vue?vue&type=style&index=0&lang=css& */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=0&lang=css&");
-/* harmony import */ var _wolist_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./wolist.vue?vue&type=style&index=1&lang=css& */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=1&lang=css&");
-/* harmony import */ var _wolist_vue_vue_type_style_index_2_id_5be47f4a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./wolist.vue?vue&type=style&index=2&id=5be47f4a&scoped=true&lang=css& */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=2&id=5be47f4a&scoped=true&lang=css&");
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
+/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -131,13 +37,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_5__["default"])(
+var component = Object(_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _wolist_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _wolist_vue_vue_type_template_id_5be47f4a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _wolist_vue_vue_type_template_id_5be47f4a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _wolist_vue_vue_type_template_id_5be47f4a___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _wolist_vue_vue_type_template_id_5be47f4a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  "5be47f4a",
+  null,
   null
   
 )
@@ -181,100 +87,21 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=1&lang=css&":
-/*!************************************************************************************************************!*\
-  !*** C:/MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=1&lang=css& ***!
-  \************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-1!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/css-loader??ref--6-oneOf-1-2!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/postcss-loader/src??ref--6-oneOf-1-3!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib??vue-loader-options!./wolist.vue?vue&type=style&index=1&lang=css& */ "./node_modules/mini-css-extract-plugin/dist/loader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=1&lang=css&");
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
- /* harmony default export */ __webpack_exports__["default"] = (_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_1_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
-
-/***/ }),
-
-/***/ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=2&id=5be47f4a&scoped=true&lang=css&":
-/*!************************************************************************************************************************************!*\
-  !*** C:/MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=2&id=5be47f4a&scoped=true&lang=css& ***!
-  \************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_2_id_5be47f4a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-1!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/css-loader??ref--6-oneOf-1-2!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/postcss-loader/src??ref--6-oneOf-1-3!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib??vue-loader-options!./wolist.vue?vue&type=style&index=2&id=5be47f4a&scoped=true&lang=css& */ "./node_modules/mini-css-extract-plugin/dist/loader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=2&id=5be47f4a&scoped=true&lang=css&");
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_2_id_5be47f4a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_2_id_5be47f4a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_2_id_5be47f4a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_2_id_5be47f4a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
- /* harmony default export */ __webpack_exports__["default"] = (_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_mini_css_extract_plugin_dist_loader_js_ref_6_oneOf_1_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_6_oneOf_1_1_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_css_loader_index_js_ref_6_oneOf_1_2_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_stylePostLoader_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_postcss_loader_src_index_js_ref_6_oneOf_1_3_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_style_index_2_id_5be47f4a_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
-
-/***/ }),
-
-/***/ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a&scoped=true&":
-/*!**********************************************************************************************************************!*\
-  !*** C:/MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a&scoped=true& ***!
-  \**********************************************************************************************************************/
+/***/ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a&":
+/*!**********************************************************************************************************!*\
+  !*** C:/MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a& ***!
+  \**********************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_template_id_5be47f4a_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib??vue-loader-options!./wolist.vue?vue&type=template&id=5be47f4a&scoped=true& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_template_id_5be47f4a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_template_id_5be47f4a___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!../../../../../../Users/Administrator/Documents/Dev Tools/HBuilderX.1.6.2.20190220.full/HBuilderX/plugins/uniapp-cli/node_modules/vue-loader/lib??vue-loader-options!./wolist.vue?vue&type=template&id=5be47f4a& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_template_id_5be47f4a___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_template_id_5be47f4a_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=script&lang=js&":
-/*!****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--12-1!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--18-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/script.js!./node_modules/vue-loader/lib??vue-loader-options!C:/MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=script&lang=js& ***!
-  \****************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;var _default =
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_vue_cli_plugin_uni_packages_webpack_preprocess_loader_index_js_ref_17_0_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_dcloudio_webpack_uni_mp_loader_lib_template_js_Users_Administrator_Documents_Dev_Tools_HBuilderX_1_6_2_20190220_full_HBuilderX_plugins_uniapp_cli_node_modules_vue_loader_lib_index_js_vue_loader_options_wolist_vue_vue_type_template_id_5be47f4a___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
-
-
-{
-  props: {
-    type: { //标签类型default、primary、success、warning、danger、royal
-      type: String,
-      default: 'default' },
-
-    size: { //标签大小 normal, small
-      type: String,
-      default: 'normal' },
-
-    text: String, //标签内容
-    disabled: { //是否为禁用状态
-      type: [String, Boolean],
-      defalut: false },
-
-    inverted: { //是否为空心
-      type: [String, Boolean],
-      defalut: false },
-
-    circle: { //是否为圆角
-      type: [String, Boolean],
-      defalut: false } },
-
-
-  methods: {
-    onClick: function onClick() {
-      if (this.disabled === true || this.disabled === 'true') {
-        return;
-      }
-      this.$emit('click');
-    } } };exports.default = _default;
 
 /***/ }),
 
@@ -347,15 +174,68 @@ Object.defineProperty(exports, "__esModule", { value: true });exports.default = 
 
 
 
-var _uniNavBar = _interopRequireDefault(__webpack_require__(/*! @/components/uni-nav-bar.vue */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-nav-bar.vue"));
-var _uniTag = _interopRequireDefault(__webpack_require__(/*! @/components/uni-tag.vue */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue"));
-var _uniIcon = _interopRequireDefault(__webpack_require__(/*! @/components/uni-icon.vue */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-icon.vue"));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}var _default =
-{
-  components: {
-    uniNavBar: _uniNavBar.default,
-    uniTag: _uniTag.default,
-    uniIcon: _uniIcon.default },
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import uniNavBar from '@/components/uni-nav-bar.vue';
+// import uniTag from '@/components/uni-tag.vue';
+// import uniIcon from '@/components/uni-icon.vue';
+var _default = {
+  components: {
+    // uniNavBar,
+    // uniTag,
+    // uniIcon
+  },
   data: function data() {
     return {
       isMultiSelect: false,
@@ -389,7 +269,11 @@ var _uniIcon = _interopRequireDefault(__webpack_require__(/*! @/components/uni-i
       type: 'default',
       inverted: false,
       dataList: [],
-      pageIndex: 0 };
+      pageIndex: 0,
+      scrollBarHeight: 0,
+      modalName: null,
+      listTouchStart: 0,
+      listTouchDirection: null };
 
   },
   onNavigationBarButtonTap: function onNavigationBarButtonTap(e) {
@@ -403,10 +287,35 @@ var _uniIcon = _interopRequireDefault(__webpack_require__(/*! @/components/uni-i
     // 			})
   },
   onLoad: function onLoad() {
+
+    var query = wx.createSelectorQuery();
+    query.select('#_tabBar').boundingClientRect();
+    query.selectViewport().scrollOffset();
+    var _this = this;
+    query.exec(function (res) {
+      res[0].top; // #the-id节点的上边界坐标
+      res[1].scrollTop; // 显示区域的竖直滚动位置
+      _this.scrollBarHeight = uni.getSystemInfoSync().screenHeight - uni.getSystemInfoSync().statusBarHeight - res[0].height -
+      uni.getSystemInfoSync().statusBarHeight;
+    });
+
     this.dataList = [];
     this.getLeaveList();
   },
   methods: {
+    editItem: function editItem(item) {},
+    deleteItem: function deleteItem(item) {
+      this.modalName = null;
+      uni.showModal({
+        title: '操作提示',
+        content: '确定删除选中项?',
+        success: function success(res) {
+          if (res.confirm) {
+            console.log('开始删除');
+          }
+        } });
+
+    },
     getLeaveList: function getLeaveList(params) {
       uni.showLoading({
         title: '拼命加载中...' });
@@ -508,8 +417,7 @@ var _uniIcon = _interopRequireDefault(__webpack_require__(/*! @/components/uni-i
         this.dataList.forEach(function (item) {
           item.radchecked = true;
         });
-      } else
-      {
+      } else {
         this.dataList.forEach(function (item) {
           item.radchecked = false;
         });
@@ -572,19 +480,27 @@ var _uniIcon = _interopRequireDefault(__webpack_require__(/*! @/components/uni-i
           } });
 
       }
+    },
+    // ListTouch触摸开始
+    ListTouchStart: function ListTouchStart(e) {
+      this.listTouchStart = e.touches[0].pageX;
+    },
+
+    // ListTouch计算方向
+    ListTouchMove: function ListTouchMove(e) {
+      this.listTouchDirection = e.touches[0].pageX - this.listTouchStart > 0 ? 'right' : 'left';
+    },
+
+    // ListTouch计算滚动
+    ListTouchEnd: function ListTouchEnd(e) {
+      if (this.listTouchDirection == 'left') {
+        this.modalName = e.currentTarget.dataset.target;
+      } else {
+        this.modalName = null;
+      }
+      this.listTouchDirection = null;
     } } };exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ "./node_modules/@dcloudio/uni-mp-weixin/dist/index.js")["default"]))
-
-/***/ }),
-
-/***/ "./node_modules/mini-css-extract-plugin/dist/loader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=style&index=0&lang=css&":
-/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-1!./node_modules/css-loader??ref--6-oneOf-1-2!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-oneOf-1-3!./node_modules/vue-loader/lib??vue-loader-options!C:/MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=style&index=0&lang=css& ***!
-  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-// extracted by mini-css-extract-plugin
 
 /***/ }),
 
@@ -599,83 +515,10 @@ var _uniIcon = _interopRequireDefault(__webpack_require__(/*! @/components/uni-i
 
 /***/ }),
 
-/***/ "./node_modules/mini-css-extract-plugin/dist/loader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=1&lang=css&":
-/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-1!./node_modules/css-loader??ref--6-oneOf-1-2!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-oneOf-1-3!./node_modules/vue-loader/lib??vue-loader-options!C:/MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=1&lang=css& ***!
-  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-// extracted by mini-css-extract-plugin
-
-/***/ }),
-
-/***/ "./node_modules/mini-css-extract-plugin/dist/loader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=2&id=5be47f4a&scoped=true&lang=css&":
-/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/mini-css-extract-plugin/dist/loader.js??ref--6-oneOf-1-0!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--6-oneOf-1-1!./node_modules/css-loader??ref--6-oneOf-1-2!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-oneOf-1-3!./node_modules/vue-loader/lib??vue-loader-options!C:/MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=style&index=2&id=5be47f4a&scoped=true&lang=css& ***!
-  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-// extracted by mini-css-extract-plugin
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=template&id=5a97e4eb&":
-/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/vue-loader/lib??vue-loader-options!C:/MagicWork/OAUniApp/SmartOffice/components/uni-tag.vue?vue&type=template&id=5a97e4eb& ***!
-  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function() {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _vm.text
-    ? _c(
-        "view",
-        {
-          staticClass: "uni-tag",
-          class: [
-            _vm.disabled === true || _vm.disabled === "true"
-              ? "uni-tag-disabled"
-              : "",
-            _vm.inverted === true || _vm.inverted === "true"
-              ? "uni-tag-inverted"
-              : "",
-            _vm.circle === true || _vm.circle === "true"
-              ? "uni-tag-circle"
-              : "",
-            "uni-tag-" + _vm.size,
-            "uni-tag-" + _vm.type
-          ],
-          attrs: { eventid: "8da02228-0" },
-          on: {
-            click: function($event) {
-              _vm.onClick()
-            }
-          }
-        },
-        [_vm._v(_vm._s(_vm.text))]
-      )
-    : _vm._e()
-}
-var staticRenderFns = []
-render._withStripped = true
-
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a&scoped=true&":
-/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/vue-loader/lib??vue-loader-options!C:/MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a&scoped=true& ***!
-  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader/index.js?!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/vue-loader/lib/index.js?!../../../../../../../../MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/@dcloudio/vue-cli-plugin-uni/packages/webpack-preprocess-loader??ref--17-0!./node_modules/@dcloudio/webpack-uni-mp-loader/lib/template.js!./node_modules/vue-loader/lib??vue-loader-options!C:/MagicWork/OAUniApp/SmartOffice/pages/workorder/wolist/wolist.vue?vue&type=template&id=5be47f4a& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -691,119 +534,131 @@ var render = function() {
     "view",
     { staticClass: "ul-uni-tab-bar" },
     [
+      _c(
+        "custom",
+        { attrs: { bgColor: "bg-gradual-pink", mpcomid: "18bbdaec-0" } },
+        [_vm._v("请假申请列表")]
+      ),
       !_vm.isMultiSelect
         ? _c(
-            "scroll-view",
-            [
-              _c(
-                "uni-nav-bar",
-                {
-                  attrs: {
-                    color: "#4169E1",
-                    "background-color": "#FFFFFF",
-                    fixed: "false",
-                    rightIcon: "uni-icon uni-icon-search",
-                    rightIcon1: "uni-icon uni-icon-plus",
-                    rightText1: "添加",
-                    isleftbtn: "false",
-                    isrightbtn1: "true",
-                    eventid: "18bbdaec-1",
-                    mpcomid: "18bbdaec-1"
-                  },
-                  on: {
-                    "click-left": _vm.showCity,
-                    clickRight: _vm.doSearch,
-                    clickRight1: _vm.addWorkOrder
-                  }
-                },
-                [
-                  _c(
-                    "view",
-                    { staticClass: "input-view" },
-                    [
-                      _c("uni-icon", {
-                        attrs: {
-                          type: "search",
-                          size: "22",
-                          color: "#666666",
-                          mpcomid: "18bbdaec-0"
-                        }
-                      }),
-                      _c("input", {
-                        staticClass: "input",
-                        attrs: {
-                          "confirm-type": "search",
-                          value: _vm.searchValue,
-                          type: "text",
-                          placeholder: "输入搜索关键词",
-                          eventid: "18bbdaec-0"
-                        },
-                        on: { input: _vm.searchInput }
-                      })
-                    ],
-                    1
-                  )
-                ]
-              )
-            ],
-            1
-          )
-        : _vm._e(),
-      _vm.isMultiSelect
-        ? _c(
-            "scroll-view",
+            "view",
             {
-              staticClass: "uni-swiper-tab",
-              staticStyle: { "text-align": "center", width: "100%" },
-              attrs: {
-                id: "tab-bar",
-                "scroll-x": "",
-                "scroll-left": _vm.scrollLeft
-              }
+              ref: "_tabBar",
+              staticClass: "cu-bar search bg-white",
+              attrs: { id: "_tabBar" }
             },
             [
+              _c("view", { staticClass: "search-form round" }, [
+                _c("text", { staticClass: "icon-search" }),
+                _c("input", {
+                  attrs: {
+                    "adjust-position": false,
+                    type: "text",
+                    placeholder: "输入搜索关键词",
+                    "confirm-type": "search",
+                    eventid: "18bbdaec-0"
+                  },
+                  on: { focus: _vm.InputFocus, blur: _vm.InputBlur }
+                })
+              ]),
               _c(
                 "view",
-                {
-                  staticClass: "swiper-tab-list active",
-                  staticStyle: { width: "25%" },
-                  attrs: { eventid: "18bbdaec-2" },
-                  on: { click: _vm.allSelectOrNo }
-                },
-                [_vm._v(_vm._s(_vm.allSeleStatus ? "全选" : "全不选"))]
+                { staticClass: "action" },
+                [
+                  _c(
+                    "button",
+                    { staticClass: "cu-btn bg-green shadow-blur round" },
+                    [_vm._v("搜索")]
+                  )
+                ],
+                1
               ),
               _c(
                 "view",
-                {
-                  staticClass: "swiper-tab-list active",
-                  staticStyle: { width: "25%" },
-                  attrs: { eventid: "18bbdaec-3" },
-                  on: { click: _vm.selectOther }
-                },
-                [_vm._v("反选")]
-              ),
-              _c(
-                "view",
-                {
-                  staticClass: "swiper-tab-list active",
-                  staticStyle: { width: "25%" },
-                  attrs: { eventid: "18bbdaec-4" },
-                  on: { click: _vm.deleteSelect }
-                },
-                [_vm._v("删除")]
-              ),
-              _c(
-                "view",
-                {
-                  staticClass: " swiper-tab-list active",
-                  staticStyle: { width: "25%" },
-                  attrs: { eventid: "18bbdaec-5" },
-                  on: { click: _vm.cancelSelModel }
-                },
-                [_vm._v("取消")]
+                { staticClass: "action" },
+                [
+                  _c(
+                    "button",
+                    {
+                      staticClass: "cu-btn bg-green shadow-blur round",
+                      attrs: { eventid: "18bbdaec-1" },
+                      on: { click: _vm.addWorkOrder }
+                    },
+                    [_vm._v("添加")]
+                  )
+                ],
+                1
               )
             ]
           )
+        : _vm._e(),
+      _vm.isMultiSelect
+        ? _c("view", { staticClass: "cu-bar search bg-white" }, [
+            _c(
+              "view",
+              { staticClass: "action" },
+              [
+                _c(
+                  "button",
+                  {
+                    staticClass: "cu-btn bg-green shadow-blur round",
+                    attrs: { eventid: "18bbdaec-2" },
+                    on: { click: _vm.allSelectOrNo }
+                  },
+                  [_vm._v(_vm._s(_vm.allSeleStatus ? "全选" : "全不选"))]
+                )
+              ],
+              1
+            ),
+            _c(
+              "view",
+              { staticClass: "action" },
+              [
+                _c(
+                  "button",
+                  {
+                    staticClass: "cu-btn bg-green shadow-blur round",
+                    attrs: { eventid: "18bbdaec-3" },
+                    on: { click: _vm.selectOther }
+                  },
+                  [_vm._v("反选")]
+                )
+              ],
+              1
+            ),
+            _c(
+              "view",
+              { staticClass: "action" },
+              [
+                _c(
+                  "button",
+                  {
+                    staticClass: "cu-btn bg-green shadow-blur round",
+                    attrs: { eventid: "18bbdaec-4" },
+                    on: { click: _vm.deleteSelect }
+                  },
+                  [_vm._v("删除")]
+                )
+              ],
+              1
+            ),
+            _c(
+              "view",
+              { staticClass: "action" },
+              [
+                _c(
+                  "button",
+                  {
+                    staticClass: "cu-btn bg-green shadow-blur round",
+                    attrs: { eventid: "18bbdaec-5" },
+                    on: { click: _vm.cancelSelModel }
+                  },
+                  [_vm._v("取消")]
+                )
+              ],
+              1
+            )
+          ])
         : _vm._e(),
       _c(
         "view",
@@ -815,8 +670,9 @@ var render = function() {
           _c(
             "scroll-view",
             {
-              staticClass: "ul-list",
-              attrs: { "scroll-y": "", eventid: "18bbdaec-8" },
+              staticStyle: { width: "100%", "margin-bottom": "10px" },
+              style: { height: _vm.scrollBarHeight + "px" },
+              attrs: { "scroll-y": "", eventid: "18bbdaec-9" },
               on: {
                 scrolltolower: function($event) {
                   _vm.loadMore()
@@ -826,110 +682,114 @@ var render = function() {
             [
               _c(
                 "view",
-                { staticClass: "uni-list" },
+                { staticClass: "cu-list menu" },
                 _vm._l(_vm.dataList, function(list, index) {
-                  return _c("block", { key: index }, [
-                    _c(
-                      "view",
-                      {
-                        staticClass: "uni-list-cell",
-                        attrs: { "hover-class": "uni-list-cell-hover" }
+                  return _c(
+                    "view",
+                    {
+                      key: index,
+                      staticClass: "cu-item",
+                      class:
+                        _vm.modalName == "move-box-" + index ? "move-cur" : "",
+                      attrs: {
+                        "data-target": "move-box-" + index,
+                        eventid: "18bbdaec-8-" + index
                       },
-                      [
+                      on: {
+                        longpress: function($event) {
+                          _vm.actionView(list)
+                        },
+                        touchstart: _vm.ListTouchStart,
+                        touchmove: _vm.ListTouchMove,
+                        touchend: _vm.ListTouchEnd
+                      }
+                    },
+                    [
+                      _vm.isMultiSelect
+                        ? _c(
+                            "view",
+                            {
+                              staticStyle: {
+                                height: "100%",
+                                "text-align": "center",
+                                "vertical-align": "middle",
+                                "margin-top": "30px"
+                              }
+                            },
+                            [
+                              _c("radio", {
+                                attrs: {
+                                  checked: list.radchecked,
+                                  eventid: "18bbdaec-6-" + index
+                                },
+                                on: {
+                                  click: function($event) {
+                                    $event.stopPropagation()
+                                    _vm.radioClick(list)
+                                  }
+                                }
+                              })
+                            ],
+                            1
+                          )
+                        : _vm._e(),
+                      _c("view", { staticClass: "content padding-tb-sm" }, [
+                        _c("view", [
+                          _c("text", {
+                            staticClass:
+                              "icon-peoplefill text-blue margin-right-xs"
+                          }),
+                          _vm._v(
+                            _vm._s(list.Creator) +
+                              "  " +
+                              _vm._s(list.LLeaveType)
+                          )
+                        ]),
+                        _c("view", { staticClass: "text-gray text-sm" }, [
+                          _c("text", {
+                            staticClass: "icon-timefill margin-right-xs"
+                          }),
+                          _vm._v(
+                            _vm._s(list.BBeginDate) +
+                              "至" +
+                              _vm._s(list.EEndDate)
+                          )
+                        ]),
+                        _c("view", { staticClass: "text-gray text-sm" }, [
+                          _c("text", {
+                            staticClass: "icon-commentfill margin-right-xs"
+                          }),
+                          _vm._v(_vm._s(list.Cause))
+                        ])
+                      ]),
+                      _c("view", { staticClass: "action" }, [
+                        _c(
+                          "view",
+                          { staticClass: "cu-tag round bg-olive light" },
+                          [_vm._v(_vm._s(list.AApproveStatus))]
+                        )
+                      ]),
+                      _c("view", { staticClass: "move" }, [
+                        _c("view", { staticClass: "bg-grey" }, [
+                          _vm._v("编辑")
+                        ]),
                         _c(
                           "view",
                           {
-                            staticClass: "uni-triplex-row",
+                            staticClass: "bg-red",
                             attrs: { eventid: "18bbdaec-7-" + index },
                             on: {
                               click: function($event) {
                                 $event.stopPropagation()
-                                _vm.itemClick(list)
-                              },
-                              longpress: function($event) {
-                                _vm.actionView(list)
+                                _vm.deleteItem(list)
                               }
                             }
                           },
-                          [
-                            _vm.isMultiSelect
-                              ? _c(
-                                  "view",
-                                  {
-                                    staticStyle: {
-                                      height: "100%",
-                                      "text-align": "center",
-                                      "vertical-align": "middle",
-                                      "margin-top": "30px"
-                                    }
-                                  },
-                                  [
-                                    _c("radio", {
-                                      attrs: {
-                                        checked: list.radchecked,
-                                        eventid: "18bbdaec-6-" + index
-                                      },
-                                      on: {
-                                        click: function($event) {
-                                          $event.stopPropagation()
-                                          _vm.radioClick(list)
-                                        }
-                                      }
-                                    })
-                                  ],
-                                  1
-                                )
-                              : _vm._e(),
-                            _c("view", { staticClass: "uni-triplex-left" }, [
-                              _c(
-                                "text",
-                                { staticClass: "uni-title uni-ellipsis" },
-                                [
-                                  _vm._v(
-                                    _vm._s(list.Creator) +
-                                      "  " +
-                                      _vm._s(list.LLeaveType)
-                                  )
-                                ]
-                              ),
-                              _c("text", { staticClass: "uni-h5" }, [
-                                _vm._v(
-                                  _vm._s(list.BBeginDate) +
-                                    "至" +
-                                    _vm._s(list.EEndDate)
-                                )
-                              ]),
-                              _c("text", { staticClass: "uni-text" }, [
-                                _vm._v(_vm._s(list.LeaveHoursText))
-                              ]),
-                              _c(
-                                "text",
-                                { staticClass: "uni-text-small uni-ellipsis" },
-                                [_vm._v("事由:" + _vm._s(list.Cause))]
-                              )
-                            ]),
-                            _c("view", { staticClass: "uni-triplex-right" }, [
-                              _c(
-                                "view",
-                                { staticClass: "tag-view" },
-                                [
-                                  _c("uni-tag", {
-                                    attrs: {
-                                      text: list.AApproveStatus,
-                                      type: "success",
-                                      size: "small",
-                                      mpcomid: "18bbdaec-2-" + index
-                                    }
-                                  })
-                                ],
-                                1
-                              )
-                            ])
-                          ]
+                          [_vm._v("删除")]
                         )
-                      ]
-                    )
-                  ])
+                      ])
+                    ]
+                  )
                 })
               )
             ]

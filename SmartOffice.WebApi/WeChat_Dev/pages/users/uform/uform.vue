@@ -1,6 +1,6 @@
 <template>
 	<view class="page">
-
+		<custom bgColor="bg-gradual-pink">人员添加</custom>
 		<form @submit="setNaivgationBarTitle">
 			<view class="uni-input-group uni-common-mt" style="margin-bottom: 90px;">
 				<view class="uni-input-row" :class="{'disable-bgcolor':flag}">

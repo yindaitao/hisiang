@@ -1,5 +1,6 @@
 <template>
 	<view class="page">
+		<custom bgColor="bg-gradual-pink">部门添加</custom>
 		<form @submit="formSubmit">
 			<view class="uni-input-group uni-common-mt" style="margin-bottom: 90px;">
 				<view class="uni-input-row">

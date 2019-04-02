@@ -1,6 +1,51 @@
-<import src="/components/uni-nav-bar.vue.wxml" />
-<import src="/components/uni-icon.vue.wxml" />
-<import src="/components/uni-tag.vue.wxml" />
+<import src="/components/custom/custom.vue.wxml" />
+<import src="/components/uni-org-multiselect.vue.wxml" />
+<import src="/components/mpvue-picker/mpvuePicker.vue.wxml" />
+<import src="/components/mpvue-citypicker/mpvueCityPicker.vue.wxml" />
+<import src="/components/uni-tree-view.vue.wxml" />
+<import src="/components/uni-steps/uni-steps.vue.wxml" />
+<import src="/components/uni-tree-view-select.vue.wxml" />
+<import src="/components/rattenking-dtpicker/rattenking-dtpicker.vue.wxml" />
 
-<template name="data-v-5be47f4a-default-18bbdaec-1"><view class="_view data-v-5be47f4a input-view"><template type="search" size="22" color="#666666" data="{{...$root['0'], ...$root[$kk+'18bbdaec-0'],$root}}" is="6cc8f767"></template><input confirm-type="search" value="{{searchValue}}" bindinput="handleProxy" class="_input data-v-5be47f4a input" type="text" placeholder="输入搜索关键词" data-eventid="{{'18bbdaec-0'}}" data-comkey="{{$k}}" /></view></template>
+<template name="bb455d30-default-bb455d30-0">已办任务列表</template>
+
+<template name="a2548bae-default-a2548bae-0">人员添加</template>
+
+<template name="719dac43-default-719dac43-0">人员详情</template>
+
+<template name="2838f2d8-default-2838f2d8-0">待办任务列表</template>
+
+<template name="464547ec-default-464547ec-0">费用报销明细</template>
+
+<template name="6db99346-default-6db99346-0">人员列表</template>
+
+<template name="921b293c-default-921b293c-0">列表</template>
+
+<template name="data-v-6aacbfa0-default-1b228c61-0">部门列表</template>
+
+<template name="234c5c2a-default-234c5c2a-0">请假申请详情</template>
+
+<template name="41fc8006-default-41fc8006-0">请假申请列表</template>
+
+<template name="6829bead-default-6829bead-0">部门添加</template>
+
+<template name="18bbdaec-default-18bbdaec-0">请假申请列表</template>
+
+<template name="cb39d692-default-cb39d692-0">费用报销</template>
+
+<template name="a0222d86-default-a0222d86-0">备用金申请</template>
+
+<template name="76e1886c-default-76e1886c-0">添加请假申请</template>
+
+<template name="1732712c-default-1732712c-0">付费申请</template>
+
+<template name="16487957-default-16487957-0">费用报销明细</template>
+
+<template name="44bbe301-default-44bbe301-0">费用申请列表</template>
+
+<template name="34dd2612-default-34dd2612-0">费用报销历史记录</template>
+
+<template name="15a90c41-default-15a90c41-0">费用申请</template>
+
+<template name="a0f0413a-default-a0f0413a-0">请选择部门</template>
 

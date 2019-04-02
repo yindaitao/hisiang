@@ -1,1 +1,4 @@
+<import src="/components/custom/custom.vue.wxml" />
+
+<template name="921b293c-default-921b293c-0">列表</template>
 

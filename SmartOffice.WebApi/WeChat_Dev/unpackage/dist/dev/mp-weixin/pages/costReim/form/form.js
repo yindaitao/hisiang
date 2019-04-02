@@ -202,8 +202,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-var _uniDatetimepicker = _interopRequireDefault(__webpack_require__(/*! ../../../components/uni-datetimepicker.vue */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-datetimepicker.vue"));
-var _uniIcon = _interopRequireDefault(__webpack_require__(/*! @/components/uni-icon.vue */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-icon.vue"));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}
+
+
+var _uniDatetimepicker = _interopRequireDefault(__webpack_require__(/*! ../../../components/uni-datetimepicker.vue */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-datetimepicker.vue"));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}
 var sourceType = [
 ['camera'],
 ['album'],
@@ -216,9 +217,7 @@ var sizeType = [
 
 {
   components: {
-    //MxDatepicker,
-    abc: _uniDatetimepicker.default,
-    uniIcon: _uniIcon.default },
+    abc: _uniDatetimepicker.default },
 
   watch: {
     showValue: function showValue(val) {
@@ -226,18 +225,11 @@ var sizeType = [
     } },
 
   data: function data() {
-    var currentDate = this.getDate({
-      format: true });
-
-    var d = new Date();
-    var datetime1 = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + " " + d.getHours() + ':' + d.getMinutes();
     return {
+      resourceArray: ['选项一', '选项二', '选项三'],
       arrayType: ['选项一', '选项二', '选项三'],
       indexType: 0,
-      date: "请选择", //datetime1,
       enddate: "",
-      time: '12:01',
-      showPicker: false,
       themeColor: "",
 
       /*图片*/
@@ -248,7 +240,7 @@ var sizeType = [
       sizeType: ['压缩', '原图', '压缩或原图'],
       countIndex: 8,
       count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
-      formList: [{ id: 1, name: "张三", jine: "", itemDate: "请选择", itemOptionIndex: 0, itemOptionText: "", itemReason: "" }],
+      formList: [{ id: 1, name: "张三", jine: "", itemDate: "请选择", itemOptionIndex: 0, itemOptionText: "", itemReason: "", imageList: [], bigjine: "" }],
       totalJine: "0.00" };
 
 
@@ -262,10 +254,86 @@ var sizeType = [
     } },
 
   methods: {
-    setNaivgationBarTitle: function setNaivgationBarTitle(e) {
-      var title = e.detail.value.title;
-      console.log(this.formList);
-      //this.formList.forEach(item=>{console.log(item.jine)})
+    submitForm: function submitForm(e) {
+      var _this = this;
+
+      uni.showModal({
+        title: '操作提示',
+        content: '确定提交申请?',
+        success: function success(ret) {
+          if (ret.confirm) {
+            uni.showLoading({
+              title: '正在提交...' });
+
+            var _lines = new Array();
+            _this.formList.forEach(function (_item) {
+              var path = "";
+              _item.imageList.forEach(function (_item_) {
+                console.log(_item_);
+                path += _item_.retInfo[0].filePath + "|";
+              });
+              if (path.length > 0 && path.lastIndexOf('|') > 0)
+              {
+                path = path.substr(0, path.length - 1);
+              }
+              _lines.push({
+                //LineNum:_this.$mbservices.getEntityNum(),
+                ObjType: "Reimbursement",
+                Remarks: _item.itemReason,
+                Amount: parseFloat(_item.jine).toFixed(2),
+                Imgs: path,
+                DocDate: _this.getDate(),
+                ReimbursementTypeCode: _this.resourceArray[_item.itemOptionIndex].ReimbursementTypeCode,
+                ReimbursementTypeName: _this.arrayType[_item.itemOptionIndex],
+                Canceled: "N",
+                Closed: "N",
+                LineStatus: "O",
+                UIStatus: "New" });
+
+            });
+            var ajaxJSON = {
+              DocNum: _this.$mbservices.getEntityNum(),
+              ObjType: "Reimbursement",
+              CreatorId: parseInt(uni.getStorageSync('JSUserInfo').UserId),
+              Remarks: "",
+              Approve: "Y",
+              ApproveStatus: "P",
+              Canceled: "N",
+              Closed: "N",
+              Amount: parseFloat(_this.totalJine).toFixed(2),
+              Attachment: "",
+              Imgs: "",
+              DocDate: _this.getDate(),
+              ReimbursementTypeID: "",
+              ReimbursementLines: _lines,
+              UIStatus: "New" };
+
+            _this.$mbservices.Request(_this.$webapi.submitCostForm, 'POST', ajaxJSON, function (succ) {
+              console.log(succ);
+              setTimeout(function () {
+                uni.hideLoading();
+              }, 1000);
+            }, function (err) {
+              console.log(err);
+            });
+          }
+        } });
+
+    },
+    inputNum: function inputNum(item, event) {
+      item.jine = event.detail.value;
+      if (parseFloat(item.jine).toFixed(2) > 0)
+      {
+        item.bigjine = this.$mbservices.smalltoBIG(item.jine);
+        this.totalJine = "0.00"; //parseFloat(parseFloat(this.totalJine) +parseFloat(item.jine)).toFixed(2);
+        var cacheJIne = "0.00";
+        this.formList.forEach(function (_item) {
+          cacheJIne = parseFloat(parseFloat(cacheJIne) + parseFloat(_item.jine)).toFixed(2);
+        });
+        this.totalJine = cacheJIne;
+      } else {
+        item.bigjine = "";
+      }
     },
     onKeyInput: function onKeyInput(event) {
       this.formList[parseInt(event.target.id) - 1].jine = event.detail.value;
@@ -278,12 +346,10 @@ var sizeType = [
     textareaInput: function textareaInput(e) {
       this.formList[parseInt(e.target.id) - 1].itemReason = e.detail.value;
     },
-    imputBlur: function imputBlur(e) {
-    },
     addOption: function addOption(e) {
-      this.formList.push({ id: this.formList.length + 1, name: "", jine: "", itemDate: "请选择", itemOptionIndex: 0, itemOptionText: this.arrayType[0], itemReason: "" });
+      this.formList.push({ id: this.formList.length + 1, name: "", jine: "", itemDate: "请选择", itemOptionIndex: 0, itemOptionText: this.arrayType[0], itemReason: "", imageList: [], bigjine: "" });
     },
-    deleteOption: function deleteOption(e) {var _this = this;
+    deleteOption: function deleteOption(e) {var _this2 = this;
       if (this.formList.length === 1) {return false;}
       var cache = new Array();
       this.formList.forEach(function (item) {
@@ -293,38 +359,21 @@ var sizeType = [
       cache.forEach(function (item) {
         item.id = index;
         _cache = (parseFloat(item.jine === "" ? "0.00" : item.jine) + parseFloat(_cache)).toFixed(2);
-        _this.formList.push(item);
+        _this2.formList.push(item);
         index++;
       });
       this.totalJine = _cache;
-    },
-    getdate: function getdate(e) {
-      console.log(e);
-    },
-    onCancel: function onCancel(e) {
-      console.log(e);
-      switch (e.type) {
-        case "start":
-          this.date = e.data;
-          break;
-        case "end":
-          this.enddate = e.data;
-          break;}
-
-      //this.date =e.data;//JSON.parse(e).data;
     },
     bindPickerChange: function bindPickerChange(e) {
       this.indexType = e.target.value;
       this.formList[parseInt(e.target.id) - 1].itemOptionIndex = parseInt(e.target.value);
       this.formList[parseInt(e.target.id) - 1].itemOptionText = this.arrayType[parseInt(e.target.value)];
     },
-    bindDateChange: function bindDateChange(e) {
+    bindDateChange: function bindDateChange(item, e) {
       //console.log(e);
-      this.formList[parseInt(e.target.id) - 1].itemDate = e.target.value;
-      this.date = e.target.value;
-    },
-    bindTimeChange: function bindTimeChange(e) {
-      this.time = e.target.value;
+      //this.formList[parseInt(e.target.id) -1].itemDate=e.target.value;
+      //this.date = e.target.value
+      item.itemDate = e.target.value;
     },
     getDate: function getDate(type) {
       var date = new Date();
@@ -343,16 +392,8 @@ var sizeType = [
 
       return "".concat(year, "-").concat(month, "-").concat(day);
     },
-    onShowDatePicker: function onShowDatePicker() {//显示
-      this.showPicker = true;
-    },
     onSelected: function onSelected(data) {//选择
       console.log(data.value);
-    },
-    showSinglePicker: function showSinglePicker(e) {
-      console.log(this.$refs.picker);
-      //this.$refs.abc.type=e.target.id;
-      //this.$refs.abc.show();
     },
     sourceTypeChange: function sourceTypeChange(e) {
       this.sourceTypeIndex = e.target.value;
@@ -363,21 +404,58 @@ var sizeType = [
     countChange: function countChange(e) {
       this.countIndex = e.target.value;
     },
-    chooseImage: function () {var _chooseImage = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee() {var _this2 = this;var isContinue;return _regenerator.default.wrap(function _callee$(_context) {while (1) {switch (_context.prev = _context.next) {case 0:if (!(
-                this.imageList.length === 9)) {_context.next = 7;break;}_context.next = 3;return (
-                  this.isFullImg());case 3:isContinue = _context.sent;
+    chooseImage: function () {var _chooseImage = _asyncToGenerator( /*#__PURE__*/_regenerator.default.mark(function _callee(_item_) {var isContinue, _this;return _regenerator.default.wrap(function _callee$(_context) {while (1) {switch (_context.prev = _context.next) {case 0:
+                console.log(_item_);if (!(
+                this.imageList.length === 9)) {_context.next = 8;break;}_context.next = 4;return (
+                  this.isFullImg());case 4:isContinue = _context.sent;
                 console.log("是否继续?", isContinue);if (
-                isContinue) {_context.next = 7;break;}return _context.abrupt("return");case 7:
+                isContinue) {_context.next = 8;break;}return _context.abrupt("return");case 8:
 
 
 
+                _this = this;
                 uni.chooseImage({
                   sourceType: sourceType[this.sourceTypeIndex],
                   sizeType: sizeType[this.sizeTypeIndex],
                   count: this.imageList.length + this.count[this.countIndex] > 9 ? 9 - this.imageList.length : this.count[this.countIndex],
                   success: function success(res) {
-                    _this2.imageList = _this2.imageList.concat(res.tempFilePaths);
-                  } });case 8:case "end":return _context.stop();}}}, _callee, this);}));function chooseImage() {return _chooseImage.apply(this, arguments);}return chooseImage;}(),
+                    var imageSrc = res.tempFilePaths[0];
+                    res.tempFilePaths.forEach(function (item) {
+                      /* 上传图片开始 */
+                      uni.uploadFile({
+                        url: _this.$webapi.uploadImages,
+                        header: {
+                          "Authorization": "bearer " + uni.getStorageSync('JSUserInfo').access_token },
+
+                        filePath: item,
+                        fileType: 'image',
+                        name: 'data',
+                        success: function success(res1) {
+                          console.log('uploadImage success, res is:', res1);
+                          uni.showToast({
+                            title: '上传成功',
+                            icon: 'none',
+                            duration: 1000 });
+
+                          _item_.imageList.push({
+                            retInfo: JSON.parse(res1.data),
+                            url: item });
+
+
+                          console.log(_item_);
+                        },
+                        fail: function fail(err) {
+                          console.log('uploadImage fail', err);
+                          uni.showModal({
+                            content: err.errMsg,
+                            showCancel: false });
+
+                        } });
+
+                      /* 上传图片结束 */
+                    });
+
+                  } });case 10:case "end":return _context.stop();}}}, _callee, this);}));function chooseImage(_x) {return _chooseImage.apply(this, arguments);}return chooseImage;}(),
 
 
     isFullImg: function isFullImg() {var _this3 = this;
@@ -398,17 +476,92 @@ var sizeType = [
 
       });
     },
-    previewImage: function previewImage(e) {
+    previewImage: function previewImage(_item_, e) {
       var current = e.target.dataset.src;
+      var imagePath = [];
+      _item_.imageList.forEach(function (item) {
+        imagePath.push(item.url);
+      });
       uni.previewImage({
         current: current,
-        urls: this.imageList });
+        urls: imagePath });
+
+    },
+    deleteImage: function deleteImage(imlist, item) {
+      var _this = this;
+      uni.showModal({
+        title: '操作提示',
+        content: '确定删除图片?',
+        success: function success(ret) {
+          if (ret.confirm) {
+            var ajaxParam = {
+              path: item.retInfo[0].filePath };
+
+            _this.$mbservices.Request(_this.$webapi.deleteImage, "POST", ajaxParam,
+            function (res) {
+              if (res.statusCode === 200) {
+                var cache = [];
+                imlist.imageList.forEach(function (_item) {
+                  console.log(_item);
+                  console.log(item);
+                  if (_item != item) {
+                    cache.push(_item);
+                  }
+                });
+                imlist.imageList = [];
+                cache.forEach(function (_item) {
+                  imlist.imageList.push(_item);
+                });
+              } else {
+                uni.showToast({
+                  title: '有异常',
+                  icon: 'none' });
+
+              }
+            },
+            function (err) {
+              console.log("删除失败");
+              console.log(err);
+            });
+          }
+        } });
 
     } },
 
-  onUnload: function onUnload() {
-    this.date = this.$refs.abc.selectDtime;
+  onLoad: function onLoad() {
+    /* 初始化报销类型 */
+    console.log('初始化类型');
+    var ajaxJSON = {
+      pageIndex: 0,
+      rowsPerPage: '10000',
+      type: "Initialize",
+      Parameter: {
+        LoadChildren: 'NoLoad',
+        Conditions: [] } };
 
+
+    var _this = this;
+    this.$mbservices.Request(this.$webapi.getRemTypeList, 'POST', ajaxJSON, function (success) {
+      if (success.statusCode === 200) {
+        console.log(success);
+        _this.arrayType = [];
+        _this.resourceArray = [];
+        success.data.data.forEach(function (_item) {
+          _this.arrayType.push(_item.ReimbursementTypeName);
+          _this.resourceArray.push(_item);
+        });
+        console.log(_this.resourceArray);
+      }
+    }, function (err) {
+      uni.showToast({
+        title: '获取报销类型失败',
+        icon: 'none' });
+
+      console.log(err);
+    });
+  },
+  onUnload: function onUnload() {
+    this.totalJine = "0.00";
     this.imageList = [],
     this.sourceTypeIndex = 2;
     this.sourceType = ['拍照', '相册', '拍照或相册'];
@@ -448,313 +601,319 @@ var render = function() {
   var _c = _vm._self._c || _h
   return _c(
     "view",
-    { staticClass: "page" },
     [
       _c(
-        "form",
+        "custom",
+        { attrs: { bgColor: "bg-gradual-pink", mpcomid: "cb39d692-0" } },
+        [_vm._v("费用报销")]
+      ),
+      _c(
+        "view",
         {
-          attrs: { eventid: "cb39d692-8" },
-          on: { submit: _vm.setNaivgationBarTitle }
+          staticClass: "cu-bar bg-white solid-bottom",
+          staticStyle: {
+            position: "fixed",
+            display: "flex",
+            "z-index": "999",
+            width: "100%"
+          }
         },
         [
-          _c(
-            "view",
-            { staticClass: "uni-common-mt" },
-            _vm._l(_vm.formList, function(item, index) {
-              return _c("block", { key: index }, [
-                _c("view", { staticClass: "uni-form-item uni-column" }, [
-                  _c(
-                    "view",
-                    { staticClass: "title" },
-                    [
-                      _vm._v("报销明细(" + _vm._s(item.id) + ")"),
-                      _vm.formList.length != 1
-                        ? _c(
-                            "i",
-                            {
-                              staticClass: "eosfont1",
-                              staticStyle: { float: "right", color: "red" },
-                              attrs: { eventid: "cb39d692-0-" + index },
-                              on: {
-                                tap: function($event) {
-                                  _vm.deleteOption(item)
-                                }
-                              }
-                            },
-                            [_vm._v("删除")]
-                          )
-                        : _vm._e()
-                    ],
-                    1
-                  ),
-                  _c("view", { staticClass: "uni-list" }, [
-                    _c(
-                      "view",
-                      {
-                        staticClass: "uni-list-cell",
-                        staticStyle: { "min-height": "51px" }
-                      },
-                      [
-                        _c("view", { staticClass: "uni-list-cell-left" }, [
-                          _vm._v("报销金额(元)")
-                        ]),
-                        _c("view", { staticClass: "uni-list-cell-db" }, [
-                          _c("input", {
-                            staticClass: "uni-input",
-                            staticStyle: { "text-align": "right" },
-                            attrs: {
-                              id: item.id,
-                              name: item.id,
-                              type: "digit",
-                              placeholder: "请输入金额",
-                              value: item.jine,
-                              eventid: "cb39d692-1-" + index
-                            },
-                            on: { blur: _vm.imputBlur, input: _vm.onKeyInput }
-                          })
-                        ])
-                      ]
-                    ),
-                    _c(
-                      "view",
-                      {
-                        staticClass: "uni-list-cell",
-                        attrs: {
-                          id: "start",
-                          "hover-class": "uni-list-cell-hover"
-                        }
-                      },
-                      [
-                        _c(
-                          "view",
-                          {
-                            staticClass:
-                              "uni-list-cell-navigate uni-navigate-right uni-navigate-badge"
-                          },
-                          [
-                            _vm._v("日期"),
-                            _c(
-                              "picker",
-                              {
-                                attrs: {
-                                  id: item.id,
-                                  name: item.id,
-                                  mode: "date",
-                                  value: item.itemDate,
-                                  start: _vm.startDate,
-                                  end: _vm.endDate,
-                                  eventid: "cb39d692-2-" + index
-                                },
-                                on: { change: _vm.bindDateChange }
-                              },
-                              [
-                                _c("view", { staticClass: "uni-input" }, [
-                                  _vm._v(_vm._s(item.itemDate))
-                                ])
-                              ]
-                            )
-                          ],
-                          1
-                        )
-                      ]
-                    ),
-                    _c(
-                      "view",
-                      {
-                        staticClass: "uni-list-cell",
-                        attrs: {
-                          id: "start",
-                          "hover-class": "uni-list-cell-hover"
-                        }
-                      },
-                      [
-                        _c(
-                          "view",
-                          {
-                            staticClass:
-                              "uni-list-cell-navigate uni-navigate-right uni-navigate-badge"
-                          },
-                          [
-                            _vm._v("报销类别"),
-                            _c(
-                              "picker",
-                              {
-                                attrs: {
-                                  id: item.id,
-                                  name: item.id,
-                                  value: item.itemOptionIndex,
-                                  range: _vm.arrayType,
-                                  eventid: "cb39d692-3-" + index
-                                },
-                                on: { change: _vm.bindPickerChange }
-                              },
-                              [
-                                _c("view", { staticClass: "uni-input" }, [
-                                  _vm._v(
-                                    _vm._s(_vm.arrayType[item.itemOptionIndex])
-                                  )
-                                ])
-                              ]
-                            )
-                          ],
-                          1
-                        )
-                      ]
-                    ),
-                    _c("view", { staticClass: "uni-form-item uni-column" }, [
-                      _c("view", { staticClass: "title" }, [
-                        _vm._v("请假事由")
-                      ]),
-                      _c("textarea", {
-                        staticClass: "uni-input",
-                        staticStyle: { "min-height": "200rpx" },
-                        attrs: {
-                          id: item.id,
-                          name: item.id,
-                          placeholder: "在此输入请假原因",
-                          value: item.itemReason,
-                          eventid: "cb39d692-4-" + index
-                        },
-                        on: { input: _vm.textareaInput }
-                      })
-                    ])
-                  ])
-                ])
-              ])
-            })
-          ),
-          _c(
-            "uni-view",
-            {
-              staticClass: "uni-card-link",
-              staticStyle: { "text-align": "center", "min-height": "50rpx" },
-              attrs: { mpcomid: "cb39d692-0" }
-            },
-            [
-              _c(
-                "i",
-                {
-                  staticClass: "icon icon-jia",
-                  attrs: { eventid: "cb39d692-5" },
-                  on: { tap: _vm.addOption }
-                },
-                [_vm._v("增加  报销明细")]
-              )
-            ],
-            1
-          ),
-          _c("view", { staticClass: "uni-common-mt" }, [
-            _c("view", { staticClass: "uni-form-item uni-column" }, [
-              _c("view", { staticClass: "title" }, [
-                _vm._v("报销总金额:" + _vm._s(_vm.totalJine) + "(元)")
-              ])
-            ])
+          _c("view", { staticClass: "action" }, [
+            _c("text", { staticClass: "icon-redpacket text-orange" }),
+            _vm._v("总金额:" + _vm._s(_vm.totalJine) + "(元)")
           ]),
           _c(
             "view",
-            {
-              staticClass: "uni-list",
-              staticStyle: { "margin-bottom": "130rpx", position: "absolute" }
-            },
+            { staticClass: "action" },
             [
-              _c("view", { staticClass: "uni-common-mt" }, [
-                _c("view", { staticClass: "uni-form-item uni-column" }, [
+              _c(
+                "button",
+                {
+                  staticClass: "cu-btn round bg-green shadow",
+                  attrs: { eventid: "cb39d692-0" },
+                  on: { tap: _vm.submitForm }
+                },
+                [_c("text", { staticClass: "icon-upload" }), _vm._v("提交报销")]
+              )
+            ],
+            1
+          )
+        ]
+      ),
+      _c(
+        "view",
+        {
+          staticClass: "ul-swiper-box margin-top",
+          staticStyle: { "margin-top": "50px" }
+        },
+        [
+          _c(
+            "form",
+            [
+              _vm._l(_vm.formList, function(item, index) {
+                return _c("block", { key: index }, [
                   _c(
                     "view",
-                    {
-                      staticClass: "uni-list-cell-left title",
-                      staticStyle: { "text-align": "left" }
-                    },
-                    [_c("h3", [_vm._v("图片")])],
+                    { staticClass: "cu-bar bg-gray solid-bottom margin-top" },
+                    [
+                      _c("view", { staticClass: "action" }, [
+                        _c("text", { staticClass: "icon-title text-orange" }),
+                        _vm._v("报销明细(" + _vm._s(item.id) + ")")
+                      ]),
+                      _vm.formList.length != 1
+                        ? _c(
+                            "view",
+                            { staticClass: "action" },
+                            [
+                              _c(
+                                "button",
+                                {
+                                  staticClass: "cu-btn icon",
+                                  attrs: {
+                                    "data-target": "menuModal",
+                                    eventid: "cb39d692-1-" + index
+                                  },
+                                  on: {
+                                    tap: function($event) {
+                                      _vm.deleteOption(item)
+                                    }
+                                  }
+                                },
+                                [
+                                  _c("text", {
+                                    staticClass: "icon-roundclosefill",
+                                    staticStyle: {
+                                      "font-size": "2em",
+                                      color: "red"
+                                    }
+                                  })
+                                ]
+                              )
+                            ],
+                            1
+                          )
+                        : _vm._e()
+                    ]
+                  ),
+                  _c("view", { staticClass: "cu-form-group" }, [
+                    _c("view", { staticClass: "title" }, [_vm._v("报销金额")]),
+                    _c("input", {
+                      staticStyle: { "text-align": "right" },
+                      attrs: {
+                        placeholder: "请输入报销金额",
+                        name: "input",
+                        type: "digit",
+                        eventid: "cb39d692-2-" + index
+                      },
+                      on: {
+                        input: function($event) {
+                          _vm.inputNum(item, $event)
+                        }
+                      }
+                    }),
+                    false
+                      ? undefined
+                      : _vm._e()
+                  ]),
+                  _c("view", { staticClass: "cu-form-group" }, [
+                    _c("view", { staticClass: "title" }, [_vm._v("大写金额")]),
+                    _c("view", { staticClass: "action" }, [
+                      _c(
+                        "view",
+                        { staticClass: "cu-tag round bg-blue light" },
+                        [_vm._v(_vm._s(item.bigjine))]
+                      )
+                    ])
+                  ]),
+                  _c(
+                    "view",
+                    { staticClass: "cu-form-group" },
+                    [
+                      _c("view", { staticClass: "title" }, [
+                        _vm._v("报销日期")
+                      ]),
+                      _c(
+                        "picker",
+                        {
+                          attrs: {
+                            id: item.id,
+                            name: item.id,
+                            mode: "date",
+                            value: item.itemDate,
+                            start: _vm.startDate,
+                            end: _vm.endDate,
+                            eventid: "cb39d692-3-" + index
+                          },
+                          on: {
+                            change: function($event) {
+                              _vm.bindDateChange(item, $event)
+                            }
+                          }
+                        },
+                        [
+                          _c("view", { staticClass: "picker" }, [
+                            _vm._v(_vm._s(item.itemDate))
+                          ])
+                        ]
+                      )
+                    ],
                     1
-                  )
-                ])
-              ]),
-              _c("view", { staticClass: "uni-list-cell" }, [
-                _c("view", { staticClass: "uni-list list-pd" }, [
-                  _c("view", { staticClass: "uni-list-cell cell-pd" }, [
-                    _c("view", { staticClass: "uni-uploader" }, [
-                      _c("view", { staticClass: "uni-uploader-body" }, [
-                        _c(
-                          "view",
-                          { staticClass: "uni-uploader__files" },
-                          [
-                            _vm._l(_vm.imageList, function(image, index) {
-                              return _c("block", { key: index }, [
-                                _c(
-                                  "view",
-                                  { staticClass: "uni-uploader__file" },
-                                  [
-                                    _c("image", {
-                                      staticClass: "uni-uploader__img",
-                                      attrs: {
-                                        src: image,
-                                        "data-src": image,
-                                        eventid: "cb39d692-6-" + index
-                                      },
-                                      on: { tap: _vm.previewImage }
-                                    })
-                                  ]
-                                )
-                              ])
-                            }),
-                            _c(
-                              "view",
-                              { staticClass: "uni-uploader__input-box" },
-                              [
-                                _c("view", {
-                                  staticClass: "uni-uploader__input",
-                                  attrs: { eventid: "cb39d692-7" },
-                                  on: { tap: _vm.chooseImage }
-                                })
-                              ]
-                            )
-                          ],
-                          2
+                  ),
+                  _c(
+                    "view",
+                    { staticClass: "cu-form-group" },
+                    [
+                      _c("view", { staticClass: "title" }, [
+                        _vm._v("报销类型")
+                      ]),
+                      _c(
+                        "picker",
+                        {
+                          attrs: {
+                            id: item.id,
+                            name: item.id,
+                            value: item.itemOptionIndex,
+                            range: _vm.arrayType,
+                            eventid: "cb39d692-4-" + index
+                          },
+                          on: { change: _vm.bindPickerChange }
+                        },
+                        [
+                          _c("view", { staticClass: "picker" }, [
+                            _vm._v(_vm._s(_vm.arrayType[item.itemOptionIndex]))
+                          ])
+                        ]
+                      )
+                    ],
+                    1
+                  ),
+                  _c("view", { staticClass: "cu-form-group" }, [
+                    _c("view", { staticClass: "title" }, [_vm._v("明细备注")]),
+                    _c("view", { staticClass: "action" }, [
+                      _c("view", [
+                        _vm._v(
+                          "已输入(" + _vm._s(item.itemReason.length) + ")个字符"
                         )
                       ])
                     ])
+                  ]),
+                  _c("view", { staticClass: "cu-form-group" }, [
+                    _c("textarea", {
+                      class: item.itemReason ? "value" : "",
+                      attrs: {
+                        id: item.id,
+                        name: item.id,
+                        maxlength: "-1",
+                        disabled: _vm.modalName != null,
+                        "placeholder-class": "placeholder",
+                        "data-placeholder": "在此输入明细备注",
+                        value: item.itemReason,
+                        eventid: "cb39d692-5-" + index
+                      },
+                      on: { input: _vm.textareaInput }
+                    })
+                  ]),
+                  _c("view", { staticClass: "cu-bar bg-white" }, [
+                    _c("view", { staticClass: "action" }, [_vm._v("选择图片")]),
+                    _c("view", { staticClass: "action" }, [
+                      _vm._v(_vm._s(item.imageList.length) + "/9")
+                    ])
+                  ]),
+                  _c("view", { staticClass: "cu-form-group" }, [
+                    _c(
+                      "view",
+                      { staticClass: "grid col-4 grid-square flex-sub" },
+                      [
+                        _vm._l(item.imageList, function(_item, index1) {
+                          return _c(
+                            "view",
+                            {
+                              key: index1,
+                              staticClass: "padding-xs bg-img",
+                              style:
+                                "background-image:url(" +
+                                item.imageList[index1].url +
+                                ")",
+                              attrs: {
+                                "data-url": item.imageList[index1].url,
+                                eventid: "cb39d692-7-" + index + "-" + index1
+                              },
+                              on: {
+                                tap: function($event) {
+                                  _vm.previewImage(item, $event)
+                                }
+                              }
+                            },
+                            [
+                              _c(
+                                "view",
+                                {
+                                  staticClass: "cu-tag bg-red",
+                                  attrs: {
+                                    "data-index": index1,
+                                    eventid:
+                                      "cb39d692-6-" + index + "-" + index1
+                                  },
+                                  on: {
+                                    tap: function($event) {
+                                      $event.stopPropagation()
+                                      _vm.deleteImage(item, _item)
+                                    }
+                                  }
+                                },
+                                [_c("text", { staticClass: "icon-delete" })]
+                              )
+                            ]
+                          )
+                        }),
+                        item.imageList.length < 9
+                          ? _c(
+                              "view",
+                              {
+                                staticClass: "padding-xs solids",
+                                attrs: { eventid: "cb39d692-8-" + index },
+                                on: {
+                                  tap: function($event) {
+                                    _vm.chooseImage(item)
+                                  }
+                                }
+                              },
+                              [_c("text", { staticClass: "icon-cameraadd" })]
+                            )
+                          : _vm._e()
+                      ],
+                      2
+                    )
                   ])
                 ])
-              ])
-            ]
-          ),
-          _c(
-            "view",
-            [
+              }),
               _c(
                 "uni-view",
                 {
-                  staticClass: "fab-box fab leftBottom",
-                  attrs: { "data-v-92102e30": "", mpcomid: "cb39d692-2" }
+                  staticClass: "uni-card-link margin-top",
+                  staticStyle: {
+                    "text-align": "center",
+                    "min-height": "100rpx",
+                    top: "10px"
+                  },
+                  attrs: { mpcomid: "cb39d692-1" }
                 },
                 [
                   _c(
-                    "uni-view",
+                    "i",
                     {
-                      staticClass: "fab-circle left",
-                      staticStyle: { "background-color": "rgb(240, 240, 240)" },
-                      attrs: { "data-v-92102e30": "", mpcomid: "cb39d692-1" }
+                      staticClass: "icon-add",
+                      attrs: { eventid: "cb39d692-9" },
+                      on: { tap: _vm.addOption }
                     },
-                    [
-                      _vm._v(""),
-                      _c(
-                        "button",
-                        {
-                          staticStyle: { width: "90%", "margin-bottom": "0px" },
-                          attrs: { type: "primary", formType: "submit" }
-                        },
-                        [_vm._v("提交申请")]
-                      ),
-                      _vm._v("")
-                    ],
-                    1
+                    [_vm._v("增加  报销明细")]
                   )
                 ],
                 1
               )
             ],
-            1
+            2
           )
         ],
         1

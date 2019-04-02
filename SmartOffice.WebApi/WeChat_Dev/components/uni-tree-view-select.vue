@@ -1,5 +1,6 @@
 <template>
 	<view v-if="isShow">
+		<custom bgColor="bg-gradual-pink">请选择部门</custom>
 		<!-- 弹出层 -->
 		<view class="uni-banner" style="background:#FFFFFF;">
 			<view style="justify-content:flex-end;">

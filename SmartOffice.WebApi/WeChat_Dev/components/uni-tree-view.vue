@@ -6,9 +6,9 @@
 					<block v-for="(item1,index1) in TreeData" :key="index1">
 						<view class="uni-list-cell uni-collapse">
 							<view class="uni-list-cell-navigate" :class="item1.cellactive" @longpress="actionSheetTap(item1)">
-								<radio name="rad" :checked="item1.ischecked" @click="radioClick(item1)"><i class="eosfont" :class="item1.type==='Branch'?'icon-gongsi4':'icon-bumen'"
+								<radio name="rad" :checked="item1.ischecked" @click="radioClick(item1)"><i :class="item1.type==='Branch'?'icon-home':'icon-ellipse'"
 									 style="font-size: 18px;">{{item1.name}}</i></radio>
-								<view @tap="collspClick(item1)" class="uni-navigate-right"><i class="eosfont" :class="item1.isCollsp==false?'icon-jia':'icon-jianhao'"></i></view>
+								<view @tap="collspClick(item1)" class="uni-navigate-right"><i class="icon" :class="item1.isCollsp==false?'icon-right':'icon-unfold'"></i></view>
 							</view>
 							<view v-if="item1.isCollsp" class="uni-collapse-content" :style="{height:item1.isCollsp?'auto':'0px'}">
 								<view>
@@ -16,9 +16,9 @@
 										<block v-for="(item2,index2) in item1.children" :key="index2">
 											<view class="uni-list-cell uni-collapse">
 												<view class="uni-list-cell-navigate" :class="item2.cellactive" @longpress="actionSheetTap(item2)">
-													<radio name="rad" @click="radioClick(item2)" :checked="item2.ischecked"><i class="eosfont" :class="item2.type==='Branch'?'icon-gongsi4':'icon-bumen'"
+													<radio name="rad" @click="radioClick(item2)" :checked="item2.ischecked"><i class="icon" :class="item2.type==='Branch'?'icon-home':'icon-ellipse'"
 														 style="font-size: 18px;">{{item2.name}}</i></radio>
-													<view @tap="collspClick(item2)" class="uni-navigate-right"><i class="eosfont" :class="item2.isCollsp==false?'icon-jia':'icon-jianhao'"></i></view>
+													<view @tap="collspClick(item2)" class="uni-navigate-right"><i class="icon" :class="item2.isCollsp==false?'icon-right':'icon-unfold'"></i></view>
 												</view>
 												<view v-if="item2.isCollsp" class="uni-collapse-content" :style="{height:item2.isCollsp?'auto':'0px'}">
 													<view>
@@ -26,9 +26,9 @@
 															<block v-for="(item3,index3) in item2.children" :key="index3">
 																<view class="uni-list-cell uni-collapse">
 																	<view class="uni-list-cell-navigate" :class="item3.cellactive" @longpress="actionSheetTap(item3)">
-																		<radio name="rad" @click="radioClick(item3)" :checked="item3.ischecked"><i class="eosfont" :class="item3.type==='Branch'?'icon-gongsi4':'icon-bumen'"
+																		<radio name="rad" @click="radioClick(item3)" :checked="item3.ischecked"><i class="icon" :class="item3.type==='Branch'?'icon-home':'icon-ellipse'"
 																			 style="font-size: 18px;">{{item3.name}}</i></radio>
-																		<view @tap="collspClick(item3)" class="uni-navigate-right"><i class="eosfont" :class="item3.isCollsp==false?'icon-jia':'icon-jianhao'"></i></view>
+																		<view @tap="collspClick(item3)" class="uni-navigate-right"><i class="icon" :class="item3.isCollsp==false?'icon-jia':'icon-jianhao'"></i></view>
 																	</view>
 																	<view v-if="item3.isCollsp" class="uni-collapse-content" :style="{height:item3.isCollsp?'auto':'0px'}">
 																		<view>
@@ -36,9 +36,9 @@
 																				<block v-for="(item4,index4) in item3.children" :key="index4">
 																					<view class="uni-list-cell uni-collapse">
 																						<view class="uni-list-cell-navigate" :class="item4.cellactive" @longpress="actionSheetTap(item4)">
-																							<radio name="rad" @click="radioClick(item4)" :checked="item4.ischecked"><i class="eosfont"
-																								 :class="item4.type==='Branch'?'icon-gongsi4':'icon-bumen'" style="font-size: 18px;">{{item4.name}}</i></radio>
-																							<view @tap="collspClick(item4)" class="uni-navigate-right"><i class="eosfont" :class="item4.isCollsp==false?'icon-jia':'icon-jianhao'"></i></view>
+																							<radio name="rad" @click="radioClick(item4)" :checked="item4.ischecked"><i class="icon"
+																								 :class="item4.type==='Branch'?'icon-home':'icon-ellipse'" style="font-size: 18px;">{{item4.name}}</i></radio>
+																							<view @tap="collspClick(item4)" class="uni-navigate-right"><i class="icon" :class="item4.isCollsp==false?'icon-jia':'icon-jianhao'"></i></view>
 																						</view>
 																						<view v-if="item4.isCollsp" class="uni-collapse-content" :style="{height:item4.isCollsp?'auto':'0px'}">
 																							<view>
@@ -46,9 +46,9 @@
 																									<block v-for="(item5,index5) in item4.children" :key="index5">
 																										<view class="uni-list-cell uni-collapse">
 																											<view class="uni-list-cell-navigate" :class="item5.cellactive" @longpress="actionSheetTap1(item5)">
-																												<radio name="rad" @click="radioClick(item5)" :checked="item5.ischecked"><i class="eosfont"
-																													 :class="item5.type==='Branch'?'icon-gongsi4':'icon-bumen'" style="font-size: 18px;">{{item5.name}}</i></radio>
-																												<view @tap="collspClick(item5)" class="uni-navigate-right"><i class="eosfont" :class="item5.isCollsp==false?'icon-jia':'icon-jianhao'"></i></view>
+																												<radio name="rad" @click="radioClick(item5)" :checked="item5.ischecked"><i class="icon"
+																													 :class="item5.type==='Branch'?'icon-home':'icon-ellipse'" style="font-size: 18px;">{{item5.name}}</i></radio>
+																												<view @tap="collspClick(item5)" class="uni-navigate-right"><i class="icon" :class="item5.isCollsp==false?'icon-jia':'icon-jianhao'"></i></view>
 																											</view>
 																										</view>
 																									</block>
@@ -150,7 +150,7 @@ Organization:部门
 
 <style>
 	@import '../common/lrmui.min.css';
-	@import '../common/eosfont.css';
+	/* @import '../common/eosfont.css'; */
 
 
 	.mx-mask {

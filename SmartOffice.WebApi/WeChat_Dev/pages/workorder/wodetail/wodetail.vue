@@ -1,9 +1,10 @@
 <template>
-	<view class="example">
-
-		<uni-steps :data="list2" direction="column" :active="active"></uni-steps>
-		<button type="primary" @click="change">改变状态</button>
-
+	<view>
+		<custom bgColor="bg-gradual-pink">请假申请详情</custom>
+		<view class="example">
+			<uni-steps :data="list2" direction="column" :active="active"></uni-steps>
+			<button type="primary" @click="change">改变状态</button>
+		</view>
 		<!-- <view class="uni-steps">
 			<view class="step">
 				<view class="step-circle">1</view>
@@ -84,7 +85,7 @@
 		data() {
 			return {
 				itemdata: {},
-				isshowform:false,
+				isshowform: false,
 				active: 0,
 				list1: [{
 					title: '事件一'
@@ -98,19 +99,19 @@
 				list2: [{
 					title: '买家下单',
 					desc: '2018-11-11',
-					itemdata:this.itemdata
+					itemdata: this.itemdata
 				}, {
 					title: '卖家发货',
 					desc: '2018-11-12',
-					itemdata:this.itemdata
+					itemdata: this.itemdata
 				}, {
 					title: '买家签收',
 					desc: '2018-11-13',
-					itemdata:this.itemdata
+					itemdata: this.itemdata
 				}, {
 					title: '交易完成',
 					desc: '2018-11-14',
-					itemdata:this.itemdata
+					itemdata: this.itemdata
 				}]
 			};
 		},
@@ -118,19 +119,31 @@
 			console.log('ookk');
 			if (e.data) {
 				this.itemdata = JSON.parse(decodeURIComponent(e.data));
-				this.list2=[];
-				this.list2.push({title: '提交申请',desc: '2018-11-11',itemdata:this.itemdata});
-				this.list2.push({title: '经理审核',desc: '2018-11-12',itemdata:this.itemdata});
-				this.list2.push({title: '总经理审核',desc: '2018-11-13',itemdata:this.itemdata});
+				this.list2 = [];
+				this.list2.push({
+					title: '提交申请',
+					desc: '2018-11-11',
+					itemdata: this.itemdata
+				});
+				this.list2.push({
+					title: '经理审核',
+					desc: '2018-11-12',
+					itemdata: this.itemdata
+				});
+				this.list2.push({
+					title: '总经理审核',
+					desc: '2018-11-13',
+					itemdata: this.itemdata
+				});
 				// this.list2.push({title: '交易完成',desc: '2018-11-14',itemdata:this.itemdata});
 			}
 		},
-		methods:{
-			formshowhide(e){
-				if(this.isshowform){
-					this.isshowform=false;
-				}else{
-					this.isshowform=true;
+		methods: {
+			formshowhide(e) {
+				if (this.isshowform) {
+					this.isshowform = false;
+				} else {
+					this.isshowform = true;
 				}
 			},
 			change() {
@@ -163,8 +176,8 @@
 		width: 100%;
 		padding: 8px 12px;
 	}
-	
-	
+
+
 	/* 步骤 */
 	page {
 		display: flex;
@@ -172,16 +185,16 @@
 		box-sizing: border-box;
 		background-color: #fff
 	}
-	
+
 	view {
 		font-size: 28upx;
 		line-height: inherit
 	}
-	
+
 	.example {
 		padding: 0 30upx 30upx
 	}
-	
+
 	.example-title {
 		font-size: 32upx;
 		line-height: 32upx;
@@ -189,15 +202,15 @@
 		margin: 40upx 25upx;
 		position: relative
 	}
-	
+
 	.example .example-title {
 		margin: 40upx 0
 	}
-	
+
 	.example-body {
 		padding: 0 40upx
 	}
-	
+
 	button {
 		margin: 30upx;
 	}

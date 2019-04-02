@@ -1,1 +1,8 @@
+<import src="/components/custom/custom.vue.wxml" />
+
+<template name="cb39d692-default-cb39d692-0">费用报销</template>
+
+<template name="16487957-default-16487957-0">费用报销明细</template>
+
+<template name="34dd2612-default-34dd2612-0">费用报销历史记录</template>
 

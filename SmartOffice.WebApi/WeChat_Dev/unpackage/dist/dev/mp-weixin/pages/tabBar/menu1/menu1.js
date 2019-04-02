@@ -160,6 +160,25 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var _uniIcon = _interopRequireDefault(__webpack_require__(/*! ../../../components/uni-icon.vue */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-icon.vue"));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}var _default =
 {
   comments: {
@@ -167,15 +186,85 @@ var _uniIcon = _interopRequireDefault(__webpack_require__(/*! ../../../component
 
   data: function data() {
     return {
+      iconList: [{
+        id: 'leaveApp',
+        icon: 'messagefill',
+        color: 'red',
+        badge: 120,
+        name: '请假申请' },
+      {
+        id: 'costReim',
+        icon: 'moneybagfill',
+        color: 'orange',
+        badge: 1,
+        name: '费用报销' },
+      {
+        id: 'costApp',
+        icon: 'rechargefill',
+        color: 'yellow',
+        badge: 0,
+        name: '费用申请' },
+      {
+        id: 'payApp',
+        icon: 'brandfill',
+        color: 'olive',
+        badge: 22,
+        name: '付费申请' },
+      {
+        id: 'ReseFundApp',
+        icon: 'goodsfill',
+        color: 'cyan',
+        badge: 0,
+        name: '备金申请' },
+      {
+        id: 'userlist',
+        icon: 'group_fill',
+        color: 'blue',
+        badge: 0,
+        name: '用户管理' },
+      {
+        id: 'deplist',
+        icon: 'taoxiaopu',
+        color: 'purple',
+        badge: 0,
+        name: '部门管理' },
+      {
+        id: 'tasklist',
+        icon: 'noticefill',
+        color: 'mauve',
+        badge: 88,
+        name: '待办任务' },
+
+      {
+        id: 'histasklist',
+        icon: 'circlefill',
+        color: 'green',
+        badge: 0,
+        name: '已办任务'
+
+        /* , {
+                     	icon: 'commandfill',
+                     	color: 'purple',
+                     	badge: 0,
+                     	name: '问答'
+                     }, {
+                     	icon: 'brandfill',
+                     	color: 'mauve',
+                     	badge: 0,
+                     	name: '版权'
+                     }, */ }],
+
+      gridCol: 3,
+      gridBorder: false,
       title: '这是段描述性的文字',
       grids: ["../../../static/sp.png", "../../../static/c2.png", "../../../static/c3.png",
       "../../../static/c4.png", "../../../static/c5.png", "../../../static/c6.png",
       "../../../static/c7.png", "../../../static/c8.png", "../../../static/c9.png"],
 
       imgUrls: [
-      "../../../static/shuijiao.jpg",
-      "https://img-cdn-qiniu.dcloud.net.cn/uniapp/images/muwu.jpg",
-      "https://img-cdn-qiniu.dcloud.net.cn/uniapp/images/cbd.jpg"],
+      "../../../static/componentBg.png",
+      "../../../static/BasicsBg.png",
+      "../../../static/shuijiao.jpg"],
 
       grids1: [{
         id: 1,
@@ -217,7 +306,7 @@ var _uniIcon = _interopRequireDefault(__webpack_require__(/*! ../../../component
           break;
         case "costReim":
           uni.navigateTo({
-            url: "/pages/costReim/form/form",
+            url: "/pages/costReim/list/list",
             title: "费用报销" });
 
           break;
@@ -271,6 +360,11 @@ var _uniIcon = _interopRequireDefault(__webpack_require__(/*! ../../../component
           uni.navigateTo({
             url: '/pages/task/tasklist/tasklist' });
 
+          break;
+        case "histasklist":
+          uni.navigateTo({
+            url: '/pages/histasklist/histasklist' });
+
           break;}
 
     } },
@@ -315,259 +409,79 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("view", { staticStyle: { "word-spacing": "inherit" } }, [
-    _c("div", { staticClass: "lr-workspace-page" }, [
+  return _c(
+    "view",
+    [
       _c(
-        "div",
-        { staticClass: "head" },
-        [
-          _c(
-            "swiper",
-            { attrs: { "indicator-dots": "true" } },
-            _vm._l(_vm.imgUrls, function(img, key) {
-              return _c(
-                "swiper-item",
-                { key: key, attrs: { mpcomid: "15b53e97-0-" + key } },
-                [
-                  _c("image", {
-                    staticStyle: { height: "150px", width: "100%" },
-                    attrs: { src: img }
-                  })
-                ]
-              )
-            })
+        "swiper",
+        {
+          staticClass: "flex-wrap response",
+          staticStyle: { "min-height": "243px" },
+          attrs: { "indicator-dots": "true" }
+        },
+        _vm._l(_vm.imgUrls, function(img, key) {
+          return _c(
+            "swiper-item",
+            {
+              key: key,
+              staticClass: "flex-wrap response",
+              attrs: { mpcomid: "15b53e97-0-" + key }
+            },
+            [
+              _c("image", {
+                staticClass: "response",
+                attrs: { src: img, mode: "widthFix" }
+              })
+            ]
           )
-        ],
-        1
+        })
       ),
-      _c("div", { staticClass: "appbox" }, [
-        _c(
-          "div",
-          {
-            staticClass: "appitem appitem2",
-            attrs: {
-              id: "leaveApp",
-              "data-value": "c6b9f5f1-4b7a-4ebf-9e85-eea45a96dc6b",
-              eventid: "15b53e97-0"
+      _c(
+        "view",
+        {
+          staticClass: "cu-list grid",
+          class: ["col-" + _vm.gridCol, _vm.gridBorder ? "" : "no-border"]
+        },
+        _vm._l(_vm.iconList, function(item, index) {
+          return _c(
+            "view",
+            {
+              key: index,
+              staticClass: "cu-item",
+              attrs: { id: item.id, eventid: "15b53e97-0-" + index },
+              on: { click: _vm.itemClick }
             },
-            on: { tap: _vm.itemClick }
-          },
-          [
-            _c(
-              "div",
-              [
-                _c(
-                  "i",
-                  {
-                    staticClass: "eosfont",
-                    staticStyle: { color: "#FFFFFF", "font-weight": "lighter" }
-                  },
-                  [_vm._v("")]
-                )
-              ],
-              1
-            ),
-            _c("span", [_vm._v("请假申请")])
-          ]
-        ),
-        _c(
-          "div",
-          {
-            staticClass: "appitem appitem2",
-            attrs: {
-              id: "costReim",
-              "data-value": "df966d1d-39e9-43e3-9c49-2e9a1790ff75",
-              eventid: "15b53e97-1"
-            },
-            on: { tap: _vm.itemClick }
-          },
-          [
-            _c(
-              "div",
-              [
-                _c(
-                  "i",
-                  {
-                    staticClass: "eosfont",
-                    staticStyle: { color: "#FFFFFF", "font-weight": "lighter" }
-                  },
-                  [_vm._v("")]
-                )
-              ],
-              1
-            ),
-            _c("span", [_vm._v("费用报销")])
-          ]
-        ),
-        _c(
-          "div",
-          {
-            staticClass: "appitem appitem2",
-            attrs: {
-              id: "costApp",
-              "data-value": "eb0e089c-d168-4a0b-962d-87bbc77415ab",
-              eventid: "15b53e97-2"
-            },
-            on: { tap: _vm.itemClick }
-          },
-          [
-            _c(
-              "div",
-              [
-                _c(
-                  "i",
-                  {
-                    staticClass: "eosfont",
-                    staticStyle: { color: "#FFFFFF", "font-weight": "lighter" }
-                  },
-                  [_vm._v("")]
-                )
-              ],
-              1
-            ),
-            _c("span", [_vm._v("费用申请")])
-          ]
-        ),
-        _c(
-          "div",
-          {
-            staticClass: "appitem appitem2",
-            attrs: {
-              id: "payApp",
-              "data-value": "49b3860f-a2ec-4677-b863-fb611604c477",
-              eventid: "15b53e97-3"
-            },
-            on: { tap: _vm.itemClick }
-          },
-          [
-            _c(
-              "div",
-              [
-                _c(
-                  "i",
-                  {
-                    staticClass: "eosfont",
-                    staticStyle: { color: "#FFFFFF", "font-weight": "lighter" }
-                  },
-                  [_vm._v("")]
-                )
-              ],
-              1
-            ),
-            _c("span", [_vm._v("付费申请")])
-          ]
-        ),
-        _c(
-          "div",
-          {
-            staticClass: "appitem appitem2",
-            attrs: {
-              id: "ReseFundApp",
-              "data-value": "a4687e41-7129-46fb-ad63-74ed364cde8e",
-              eventid: "15b53e97-4"
-            },
-            on: { tap: _vm.itemClick }
-          },
-          [
-            _c(
-              "div",
-              [
-                _c(
-                  "i",
-                  {
-                    staticClass: "eosfont",
-                    staticStyle: { color: "#FFFFFF", "font-weight": "lighter" }
-                  },
-                  [_vm._v("")]
-                )
-              ],
-              1
-            ),
-            _c("span", [_vm._v("备用金申请")])
-          ]
-        ),
-        _c(
-          "div",
-          {
-            staticClass: "appitem appitem2",
-            attrs: {
-              id: "userlist",
-              "data-value": "36c5e09a-8068-461e-97be-fc6c62599ec6",
-              eventid: "15b53e97-5"
-            },
-            on: { tap: _vm.itemClick }
-          },
-          [
-            _c(
-              "div",
-              [
-                _c(
-                  "i",
-                  {
-                    staticClass: "eosfont",
-                    staticStyle: { color: "#FFFFFF", "font-weight": "lighter" }
-                  },
-                  [_vm._v("")]
-                )
-              ],
-              1
-            ),
-            _c("span", [_vm._v("用户管理")])
-          ]
-        ),
-        _c(
-          "div",
-          {
-            staticClass: "appitem appitem2",
-            attrs: { id: "deplist", eventid: "15b53e97-6" },
-            on: { tap: _vm.itemClick }
-          },
-          [
-            _c(
-              "div",
-              [
-                _c(
-                  "i",
-                  {
-                    staticClass: "eosfont",
-                    staticStyle: { color: "#FFFFFF", "font-weight": "lighter" }
-                  },
-                  [_vm._v("")]
-                )
-              ],
-              1
-            ),
-            _c("span", [_vm._v("部门管理")])
-          ]
-        ),
-        _c(
-          "div",
-          {
-            staticClass: "appitem appitem2",
-            attrs: { id: "tasklist", eventid: "15b53e97-7" },
-            on: { tap: _vm.itemClick }
-          },
-          [
-            _c(
-              "div",
-              [
-                _c(
-                  "i",
-                  {
-                    staticClass: "eosfont",
-                    staticStyle: { color: "#FFFFFF", "font-weight": "lighter" }
-                  },
-                  [_vm._v("")]
-                )
-              ],
-              1
-            ),
-            _c("span", [_vm._v("待办任务")])
-          ]
-        )
-      ])
-    ])
-  ])
+            [
+              _c(
+                "view",
+                { class: ["icon-" + item.icon, "text-" + item.color] },
+                [
+                  item.badge != 0
+                    ? _c(
+                        "view",
+                        { staticClass: "cu-tag badge" },
+                        [
+                          item.badge != 1
+                            ? _c("block", [
+                                _vm._v(
+                                  _vm._s(item.badge > 99 ? "99+" : item.badge)
+                                )
+                              ])
+                            : _vm._e()
+                        ],
+                        1
+                      )
+                    : _vm._e()
+                ]
+              ),
+              _c("text", [_vm._v(_vm._s(item.name))])
+            ]
+          )
+        })
+      )
+    ],
+    1
+  )
 }
 var staticRenderFns = []
 render._withStripped = true

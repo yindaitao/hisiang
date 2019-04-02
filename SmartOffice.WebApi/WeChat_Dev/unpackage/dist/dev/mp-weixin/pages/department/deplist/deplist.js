@@ -138,6 +138,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 var _uniTreeView = _interopRequireDefault(__webpack_require__(/*! @/components/uni-tree-view.vue */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-tree-view.vue"));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}var _default =
 {
   data: function data() {
@@ -312,12 +313,17 @@ var render = function() {
   return _c(
     "view",
     [
+      _c(
+        "custom",
+        { attrs: { bgColor: "bg-gradual-pink", mpcomid: "1b228c61-0" } },
+        [_vm._v("部门列表")]
+      ),
       _c("unitree", {
         ref: "unitree",
         attrs: {
           TreeData: _vm.orgTreeList,
           eventid: "1b228c61-0",
-          mpcomid: "1b228c61-0"
+          mpcomid: "1b228c61-1"
         },
         on: { trigger1: _vm.trigger1, trigger2: _vm.trigger2 }
       })

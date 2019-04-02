@@ -1,1 +1,1 @@
-<template name="464547ec"><view class="_view 464547ec"></view></template>
+<import src="/components/custom/custom.vue.wxml" /><template name="464547ec"><view class="_view 464547ec"><template bgColor="bg-gradual-pink" data="{{...$root['0'], ...$root[$kk+'464547ec-0'],$root, $slotdefault:'464547ec-default-464547ec-0'}}" is="7cb00384"></template></view></template>

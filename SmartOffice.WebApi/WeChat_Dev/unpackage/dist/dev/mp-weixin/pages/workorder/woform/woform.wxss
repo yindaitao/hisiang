@@ -1,38 +1,241 @@
 
-.rui-picker{
-  /* height: 10vw; */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* .rui-picker{
   font-size: 4vw;
   color: #000;
   display: -webkit-flex;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
-      -ms-flex-align: center;
-          align-items: center;
+  align-items: center;
   padding: 0 10px;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
-  /* border: 1px solid #aaa; */
-  /* border-radius: 3px; */
+  box-sizing: border-box;
+} */
+
+
+.cu-form-group .title {
+	min-width: calc(4em + 15px);
 }
 
 
-.title {
+/* .title {
 	text-align: center;
 	padding: 10px 0;
-}
+} */
 .cell-pd {
 	padding: 22rpx 30rpx;
 }
 .list-pd {
 	margin-top: 50rpx;
 }
+
+
 /* 重新定义列表高度 */
-.new-height{
+.new-height {
 	height: 30px !important;
 }
+
+
 /* 按钮 */
 .fab-box {
 	position: fixed;

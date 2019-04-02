@@ -33,7 +33,7 @@ view {
 	color: #777;
 	font-size: 26rpx;
 }
-._button {
+button {
 	/* margin-top: 30upx;
 	margin-bottom: 30upx; */
 	/* border: 0px rgba(0,0,0,0); */

@@ -191,6 +191,7 @@ Object.defineProperty(exports, "__esModule", { value: true });exports.default = 
 
 
 
+
 var _uniSteps = _interopRequireDefault(__webpack_require__(/*! @/components/uni-steps/uni-steps.vue */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/uni-steps/uni-steps.vue"));function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}var _default =
 {
   components: {
@@ -234,9 +235,21 @@ var _uniSteps = _interopRequireDefault(__webpack_require__(/*! @/components/uni-
     if (e.data) {
       this.itemdata = JSON.parse(decodeURIComponent(e.data));
       this.list2 = [];
-      this.list2.push({ title: '提交申请', desc: '2018-11-11', itemdata: this.itemdata });
-      this.list2.push({ title: '经理审核', desc: '2018-11-12', itemdata: this.itemdata });
-      this.list2.push({ title: '总经理审核', desc: '2018-11-13', itemdata: this.itemdata });
+      this.list2.push({
+        title: '提交申请',
+        desc: '2018-11-11',
+        itemdata: this.itemdata });
+
+      this.list2.push({
+        title: '经理审核',
+        desc: '2018-11-12',
+        itemdata: this.itemdata });
+
+      this.list2.push({
+        title: '总经理审核',
+        desc: '2018-11-13',
+        itemdata: this.itemdata });
+
       // this.list2.push({title: '交易完成',desc: '2018-11-14',itemdata:this.itemdata});
     }
   },
@@ -286,23 +299,34 @@ var render = function() {
   var _c = _vm._self._c || _h
   return _c(
     "view",
-    { staticClass: "example" },
     [
-      _c("uni-steps", {
-        attrs: {
-          data: _vm.list2,
-          direction: "column",
-          active: _vm.active,
-          mpcomid: "234c5c2a-0"
-        }
-      }),
       _c(
-        "button",
-        {
-          attrs: { type: "primary", eventid: "234c5c2a-0" },
-          on: { click: _vm.change }
-        },
-        [_vm._v("改变状态")]
+        "custom",
+        { attrs: { bgColor: "bg-gradual-pink", mpcomid: "234c5c2a-0" } },
+        [_vm._v("请假申请详情")]
+      ),
+      _c(
+        "view",
+        { staticClass: "example" },
+        [
+          _c("uni-steps", {
+            attrs: {
+              data: _vm.list2,
+              direction: "column",
+              active: _vm.active,
+              mpcomid: "234c5c2a-1"
+            }
+          }),
+          _c(
+            "button",
+            {
+              attrs: { type: "primary", eventid: "234c5c2a-0" },
+              on: { click: _vm.change }
+            },
+            [_vm._v("改变状态")]
+          )
+        ],
+        1
       )
     ],
     1

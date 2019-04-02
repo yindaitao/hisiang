@@ -160,6 +160,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 {
   data: function data() {
     return {
@@ -230,144 +231,153 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("view", [
-    _c("view", { staticClass: "uni-padding-wrap uni-common-mt" }, [
+  return _c(
+    "view",
+    [
       _c(
-        "view",
-        {
-          staticClass: "uni-card",
-          staticStyle: {
-            "border-top-left-radius": "10px",
-            "border-top-right-radius": "10px"
-          }
-        },
-        [
-          _c(
-            "view",
-            {
-              staticClass: "uni-card-header uni-card-media",
-              staticStyle: {
-                "border-top": "5px solid #B2B2B2",
-                "border-top-left-radius": "10px",
-                "border-top-right-radius": "10px"
-              }
-            },
-            [
-              _c("image", {
-                staticClass: "uni-card-media-logo",
-                staticStyle: {
-                  "border-radius": "50%",
-                  border: "1px #B3B3B3 solid"
-                },
-                attrs: { src: _vm.itemInfo.ProfilePhoto }
-              }),
-              _c("view", { staticClass: "uni-card-media-body" }, [
-                _c("text", { staticClass: "uni-card-media-text-top" }, [
-                  _vm._v(_vm._s(_vm.itemInfo.UserName))
-                ]),
-                _c("text", { staticClass: "uni-card-media-text-bottom" }, [
-                  _vm._v(
-                    _vm._s(_vm.itemInfo.CompanyName) +
-                      "/" +
-                      _vm._s(_vm.itemInfo.OrganizationName)
-                  )
-                ])
-              ])
-            ]
-          ),
-          _c("view", { staticClass: "uni-card-content" }, [
-            _c("view", { staticClass: "uni-padding-wrap uni-common-mt" }, [
-              _c(
-                "view",
-                { staticClass: "title" },
-                [_c("h4", [_vm._v("人员基本信息")])],
-                1
-              ),
-              _c("view", { staticClass: "uni-form-item uni-column" }, [
-                _c("view", { staticClass: "title" }, [
-                  _vm._v(
-                    "手机:" +
-                      _vm._s(_vm.itemInfo.Tel1) +
-                      "    编码:" +
-                      _vm._s(_vm.itemInfo.UserCode)
-                  )
-                ])
-              ]),
-              _c("view", { staticClass: "uni-form-item uni-column" }, [
-                _c("view", { staticClass: "title" }, [
-                  _vm._v(
-                    "性别:" +
-                      _vm._s(_vm.itemInfo.SSex) +
-                      "    民族:汉    类型:" +
-                      _vm._s(_vm.itemInfo.UserType)
-                  )
-                ])
-              ]),
-              _c("view", { staticClass: "uni-form-item uni-column" }, [
-                _c("view", { staticClass: "title" }, [
-                  _vm._v("住址:" + _vm._s(_vm.itemInfo.Address))
-                ])
-              ])
-            ]),
+        "custom",
+        { attrs: { bgColor: "bg-gradual-pink", mpcomid: "719dac43-0" } },
+        [_vm._v("人员详情")]
+      ),
+      _c("view", { staticClass: "uni-padding-wrap uni-common-mt" }, [
+        _c(
+          "view",
+          {
+            staticClass: "uni-card",
+            staticStyle: {
+              "border-top-left-radius": "10px",
+              "border-top-right-radius": "10px"
+            }
+          },
+          [
             _c(
               "view",
               {
-                staticClass: "uni-padding-wrap uni-common-mt",
-                staticStyle: { "min-height": "200px" }
+                staticClass: "uni-card-header uni-card-media",
+                staticStyle: {
+                  "border-top": "5px solid #B2B2B2",
+                  "border-top-left-radius": "10px",
+                  "border-top-right-radius": "10px"
+                }
               },
               [
+                _c("image", {
+                  staticClass: "uni-card-media-logo",
+                  staticStyle: {
+                    "border-radius": "50%",
+                    border: "1px #B3B3B3 solid"
+                  },
+                  attrs: { src: _vm.itemInfo.ProfilePhoto }
+                }),
+                _c("view", { staticClass: "uni-card-media-body" }, [
+                  _c("text", { staticClass: "uni-card-media-text-top" }, [
+                    _vm._v(_vm._s(_vm.itemInfo.UserName))
+                  ]),
+                  _c("text", { staticClass: "uni-card-media-text-bottom" }, [
+                    _vm._v(
+                      _vm._s(_vm.itemInfo.CompanyName) +
+                        "/" +
+                        _vm._s(_vm.itemInfo.OrganizationName)
+                    )
+                  ])
+                ])
+              ]
+            ),
+            _c("view", { staticClass: "uni-card-content" }, [
+              _c("view", { staticClass: "uni-padding-wrap uni-common-mt" }, [
                 _c(
                   "view",
                   { staticClass: "title" },
-                  [_c("h5", [_vm._v("人员备注信息")])],
+                  [_c("h4", [_vm._v("人员基本信息")])],
                   1
                 ),
                 _c("view", { staticClass: "uni-form-item uni-column" }, [
                   _c("view", { staticClass: "title" }, [
-                    _vm._v(_vm._s(_vm.itemInfo.Remarks))
+                    _vm._v(
+                      "手机:" +
+                        _vm._s(_vm.itemInfo.Tel1) +
+                        "    编码:" +
+                        _vm._s(_vm.itemInfo.UserCode)
+                    )
+                  ])
+                ]),
+                _c("view", { staticClass: "uni-form-item uni-column" }, [
+                  _c("view", { staticClass: "title" }, [
+                    _vm._v(
+                      "性别:" +
+                        _vm._s(_vm.itemInfo.SSex) +
+                        "    民族:汉    类型:" +
+                        _vm._s(_vm.itemInfo.UserType)
+                    )
+                  ])
+                ]),
+                _c("view", { staticClass: "uni-form-item uni-column" }, [
+                  _c("view", { staticClass: "title" }, [
+                    _vm._v("住址:" + _vm._s(_vm.itemInfo.Address))
                   ])
                 ])
-              ]
-            )
-          ])
-        ]
-      ),
-      _c("view", { staticClass: "uni-flex uni-row" }, [
-        _c(
-          "view",
-          { staticClass: "text", staticStyle: { flex: "1" } },
-          [
-            _c(
-              "button",
-              {
-                staticStyle: { width: "100%" },
-                attrs: { type: "warn", eventid: "719dac43-0" },
-                on: { click: _vm.delClick }
-              },
-              [_vm._v("删除")]
-            )
-          ],
-          1
+              ]),
+              _c(
+                "view",
+                {
+                  staticClass: "uni-padding-wrap uni-common-mt",
+                  staticStyle: { "min-height": "200px" }
+                },
+                [
+                  _c(
+                    "view",
+                    { staticClass: "title" },
+                    [_c("h5", [_vm._v("人员备注信息")])],
+                    1
+                  ),
+                  _c("view", { staticClass: "uni-form-item uni-column" }, [
+                    _c("view", { staticClass: "title" }, [
+                      _vm._v(_vm._s(_vm.itemInfo.Remarks))
+                    ])
+                  ])
+                ]
+              )
+            ])
+          ]
         ),
-        _c(
-          "view",
-          { staticClass: "text", staticStyle: { flex: "1" } },
-          [
-            _c(
-              "button",
-              {
-                staticStyle: { width: "100%" },
-                attrs: { type: "primary", eventid: "719dac43-1" },
-                on: { click: _vm.editClick }
-              },
-              [_vm._v("编辑")]
-            )
-          ],
-          1
-        )
+        _c("view", { staticClass: "uni-flex uni-row" }, [
+          _c(
+            "view",
+            { staticClass: "text", staticStyle: { flex: "1" } },
+            [
+              _c(
+                "button",
+                {
+                  staticStyle: { width: "100%" },
+                  attrs: { type: "warn", eventid: "719dac43-0" },
+                  on: { click: _vm.delClick }
+                },
+                [_vm._v("删除")]
+              )
+            ],
+            1
+          ),
+          _c(
+            "view",
+            { staticClass: "text", staticStyle: { flex: "1" } },
+            [
+              _c(
+                "button",
+                {
+                  staticStyle: { width: "100%" },
+                  attrs: { type: "primary", eventid: "719dac43-1" },
+                  on: { click: _vm.editClick }
+                },
+                [_vm._v("编辑")]
+              )
+            ],
+            1
+          )
+        ])
       ])
-    ])
-  ])
+    ],
+    1
+  )
 }
 var staticRenderFns = []
 render._withStripped = true

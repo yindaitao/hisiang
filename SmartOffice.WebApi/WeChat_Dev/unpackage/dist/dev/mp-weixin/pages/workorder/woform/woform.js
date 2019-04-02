@@ -616,6 +616,65 @@ var _GetDate = _interopRequireDefault(__webpack_require__(/*! ./GetDate.js */ ".
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var _rattenkingDtpicker = _interopRequireDefault(__webpack_require__(/*! @/components/rattenking-dtpicker/rattenking-dtpicker.vue */ "../../../../../../../../MagicWork/OAUniApp/SmartOffice/components/rattenking-dtpicker/rattenking-dtpicker.vue"));var _components$data$comp;function _interopRequireDefault(obj) {return obj && obj.__esModule ? obj : { default: obj };}function _defineProperty(obj, key, value) {if (key in obj) {Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true });} else {obj[key] = value;}return obj;}function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {try {var info = gen[key](arg);var value = info.value;} catch (error) {reject(error);return;}if (info.done) {resolve(value);} else {Promise.resolve(value).then(_next, _throw);}}function _asyncToGenerator(fn) {return function () {var self = this,args = arguments;return new Promise(function (resolve, reject) {var gen = fn.apply(self, args);function _next(value) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);}function _throw(err) {asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);}_next(undefined);});};}
 var sourceType = [
 ['camera'],
@@ -640,7 +699,37 @@ var sizeType = [
     var datetime1 = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + " " + d.getHours() + ':' + d.getMinutes();
     return {
       array: ['年假', '事假', '病假', '调休', '产假', '陪产假', '婚嫁', '例假', '丧家', '哺乳假'],
-      arrayValue: [{ label: '年假', value: 'A' }, { label: '事假', value: 'C' }, { label: '病假', value: 'S' }, { label: '调休', value: 'L' }, { label: '产假', value: 'M' }, { label: '陪产假', value: 'P' }, { label: '婚假', value: 'R' }, { label: '例假', value: 'O' }, { label: '丧假', value: 'F' }, { label: '哺乳假', value: 'B' }],
+      arrayValue: [{
+        label: '年假',
+        value: 'A' },
+      {
+        label: '事假',
+        value: 'C' },
+      {
+        label: '病假',
+        value: 'S' },
+      {
+        label: '调休',
+        value: 'L' },
+      {
+        label: '产假',
+        value: 'M' },
+      {
+        label: '陪产假',
+        value: 'P' },
+      {
+        label: '婚假',
+        value: 'R' },
+      {
+        label: '例假',
+        value: 'O' },
+      {
+        label: '丧假',
+        value: 'F' },
+      {
+        label: '哺乳假',
+        value: 'B' }],
+
       index: 0,
       date: "", //datetime1,
       enddate: "",
@@ -658,9 +747,10 @@ var sizeType = [
       count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
       value: this.getDate(),
       value1: this.getDate(),
-      datelong: "时间差",
+      datelong: "自动计算时间差",
       datenum: 0,
-      Remarks: "" };
+      Remarks: "",
+      modalName: null };
 
   },
   computed: {
@@ -673,7 +763,6 @@ var sizeType = [
 
   methods: {
     inputKeyDown: function inputKeyDown(e) {
-      console.log(e);
       this.Remarks = e.detail.value;
     },
     deleteImage: function deleteImage(item) {
@@ -681,17 +770,18 @@ var sizeType = [
       var _this = this;
       uni.showModal({
         title: '操作提示',
-        content: '确定删除长按的图片?',
+        content: '确定删除图片?',
         success: function success(ret) {
           if (ret.confirm) {
-            var ajaxParam = { path: item.retInfo[0].filePath };
+            var ajaxParam = {
+              path: item.retInfo[0].filePath };
+
             _this.$mbservices.Request(_this.$webapi.deleteImage, "POST", ajaxParam,
             function (res) {
               if (res.statusCode === 200) {
                 var cache = [];
                 _this.imageList.forEach(function (_item) {
-                  if (_item != item)
-                  {
+                  if (_item != item) {
                     cache.push(_item);
                   }
                 });
@@ -699,14 +789,17 @@ var sizeType = [
                 cache.forEach(function (_item) {
                   _this.imageList.push(_item);
                 });
-              } else
-              {
+              } else {
                 uni.showToast({
                   title: '有异常',
                   icon: 'none' });
 
               }
-            }, function (err) {console.log("删除失败");console.log(err);});
+            },
+            function (err) {
+              console.log("删除失败");
+              console.log(err);
+            });
           }
         } });
 
@@ -884,7 +977,10 @@ var sizeType = [
 
                           _this2.imageSrc = imageSrc;
 
-                          _this.imageList.push({ retInfo: JSON.parse(res1.data), url: item });
+                          _this.imageList.push({
+                            retInfo: JSON.parse(res1.data),
+                            url: item });
+
                         },
                         fail: function fail(err) {
                           console.log('uploadImage fail', err);
@@ -940,16 +1036,21 @@ var sizeType = [
     this.sizeType = ['压缩', '原图', '压缩或原图'];
     this.countIndex = 8;
   } }, _defineProperty(_components$data$comp, "onUnload", function onUnload()
-{
-}), _defineProperty(_components$data$comp, "destroyed", function destroyed(
+{}), _defineProperty(_components$data$comp, "destroyed", function destroyed(
 e) {
   var _this = this;
   this.imageList.forEach(function (_item) {
-    var ajaxParam = { path: _item.retInfo[0].filePath };
+    var ajaxParam = {
+      path: _item.retInfo[0].filePath };
+
     _this.$mbservices.Request(_this.$webapi.deleteImage, "POST", ajaxParam,
     function (res) {
       console.log('页面销毁，删除服务器选中图片成功');
-    }, function (err) {console.log("删除失败");console.log(err);});
+    },
+    function (err) {
+      console.log("删除失败");
+      console.log(err);
+    });
   });
 }), _components$data$comp);exports.default = _default;
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./node_modules/@dcloudio/uni-mp-weixin/dist/index.js */ "./node_modules/@dcloudio/uni-mp-weixin/dist/index.js")["default"]))
@@ -1010,7 +1111,7 @@ var render = function() {
         columnchange: _vm.columnchangeDate
       }
     },
-    [_vm._v(_vm._s(_vm.value))]
+    [_c("view", { staticClass: "picker" }, [_vm._v(_vm._s(_vm.value))])]
   )
 }
 var staticRenderFns = []
@@ -1039,209 +1140,171 @@ var render = function() {
     "view",
     [
       _c(
+        "custom",
+        { attrs: { bgColor: "bg-gradual-pink", mpcomid: "76e1886c-0" } },
+        [_vm._v("添加请假申请")]
+      ),
+      _c(
         "form",
-        { attrs: { eventid: "76e1886c-6" }, on: { submit: _vm.submitForm } },
+        { attrs: { eventid: "76e1886c-7" }, on: { submit: _vm.submitForm } },
         [
           _c(
             "view",
-            {
-              staticClass: "uni-input-group uni-common-mt",
-              staticStyle: { "margin-bottom": "90px" }
-            },
+            { staticClass: "cu-form-group margin-top" },
             [
+              _c("view", { staticClass: "title" }, [_vm._v("请假类型")]),
               _c(
-                "view",
-                { staticClass: "uni-input-row new-height" },
+                "picker",
+                {
+                  attrs: {
+                    value: _vm.index,
+                    range: _vm.array,
+                    eventid: "76e1886c-0"
+                  },
+                  on: { change: _vm.bindPickerChange }
+                },
                 [
-                  _c("label", [_vm._v("请假类型")]),
-                  _c(
+                  _c("view", { staticClass: "picker" }, [
+                    _vm._v(_vm._s(_vm.array[_vm.index]))
+                  ])
+                ]
+              )
+            ],
+            1
+          ),
+          _c(
+            "view",
+            { staticClass: "cu-form-group" },
+            [
+              _c("view", { staticClass: "title" }, [_vm._v("时开始间")]),
+              _c("ruiDatePicker", {
+                attrs: {
+                  fields: "minute",
+                  start: "2010-00-00 00:00",
+                  end: "2030-12-30 23:59",
+                  value: _vm.value,
+                  eventid: "76e1886c-1",
+                  mpcomid: "76e1886c-1"
+                },
+                on: { change: _vm.bindChange, cancel: _vm.bindCancel }
+              })
+            ],
+            1
+          ),
+          _c(
+            "view",
+            { staticClass: "cu-form-group" },
+            [
+              _c("view", { staticClass: "title" }, [_vm._v("结束始间")]),
+              _c("ruiDatePicker", {
+                attrs: {
+                  fields: "minute",
+                  start: "2010-00-00 00:00",
+                  end: "2030-12-30 23:59",
+                  value: _vm.value1,
+                  eventid: "76e1886c-2",
+                  mpcomid: "76e1886c-2"
+                },
+                on: { change: _vm.bindChange1, cancel: _vm.bindCancel }
+              })
+            ],
+            1
+          ),
+          _c("view", { staticClass: "cu-form-group" }, [
+            _c("view", { staticClass: "title" }, [_vm._v("请假时长")]),
+            _c("view", { staticClass: "action" }, [
+              _c("view", { staticClass: "cu-tag round bg-orange light" }, [
+                _vm._v(_vm._s(_vm.datelong))
+              ])
+            ])
+          ]),
+          _c("view", { staticClass: "cu-form-group" }, [
+            _c("view", { staticClass: "title" }, [_vm._v("请假事由")]),
+            _c("view", { staticClass: "action" }, [
+              _c("view", [
+                _vm._v("已输入(" + _vm._s(_vm.Remarks.length) + ")个字符")
+              ])
+            ])
+          ]),
+          _c("view", { staticClass: "cu-form-group" }, [
+            _c("textarea", {
+              class: _vm.Remarks ? "value" : "",
+              attrs: {
+                id: "Remarks",
+                name: "Remarks",
+                maxlength: "-1",
+                disabled: _vm.modalName != null,
+                "placeholder-class": "placeholder",
+                "data-placeholder": "在此输入请假事由",
+                value: _vm.Remarks,
+                eventid: "76e1886c-3"
+              },
+              on: { input: _vm.inputKeyDown }
+            })
+          ]),
+          _c("view", { staticClass: "cu-bar bg-white margin-top" }, [
+            _c("view", { staticClass: "action" }, [_vm._v("选择图片")]),
+            _c("view", { staticClass: "action" }, [
+              _vm._v(_vm._s(_vm.imageList.length) + "/9")
+            ])
+          ]),
+          _c("view", { staticClass: "cu-form-group" }, [
+            _c(
+              "view",
+              { staticClass: "grid col-4 grid-square flex-sub" },
+              [
+                _vm._l(_vm.imageList, function(item, index) {
+                  return _c(
                     "view",
-                    { staticClass: "input-view" },
+                    {
+                      key: index,
+                      staticClass: "padding-xs bg-img",
+                      style:
+                        "background-image:url(" +
+                        _vm.imageList[index].url +
+                        ")",
+                      attrs: {
+                        "data-url": _vm.imageList[index].url,
+                        eventid: "76e1886c-5-" + index
+                      },
+                      on: { tap: _vm.previewImage }
+                    },
                     [
                       _c(
-                        "picker",
+                        "view",
                         {
+                          staticClass: "cu-tag bg-red",
                           attrs: {
-                            value: _vm.index,
-                            range: _vm.array,
-                            eventid: "76e1886c-0"
+                            "data-index": index,
+                            eventid: "76e1886c-4-" + index
                           },
-                          on: { change: _vm.bindPickerChange }
+                          on: {
+                            tap: function($event) {
+                              $event.stopPropagation()
+                              _vm.deleteImage(item)
+                            }
+                          }
                         },
-                        [
-                          _c(
-                            "view",
-                            {
-                              staticClass: "uni-input",
-                              staticStyle: { "text-align": "center" }
-                            },
-                            [_vm._v(_vm._s(_vm.array[_vm.index]))]
-                          )
-                        ]
+                        [_c("text", { staticClass: "icon-delete" })]
                       )
-                    ],
-                    1
+                    ]
                   )
-                ],
-                1
-              ),
-              _c(
-                "view",
-                { staticClass: "uni-input-row" },
-                [
-                  _c("label", [_vm._v("开始时间")]),
-                  _c(
-                    "view",
-                    { staticClass: "input-view" },
-                    [
-                      _c("ruiDatePicker", {
-                        attrs: {
-                          fields: "minute",
-                          start: "2010-00-00 00:00",
-                          end: "2030-12-30 23:59",
-                          value: _vm.value,
-                          eventid: "76e1886c-1",
-                          mpcomid: "76e1886c-0"
-                        },
-                        on: { change: _vm.bindChange, cancel: _vm.bindCancel }
-                      })
-                    ],
-                    1
-                  )
-                ],
-                1
-              ),
-              _c(
-                "view",
-                { staticClass: "uni-input-row" },
-                [
-                  _c("label", [_vm._v("结束时间")]),
-                  _c(
-                    "view",
-                    { staticClass: "input-view" },
-                    [
-                      _c("ruiDatePicker", {
-                        attrs: {
-                          fields: "minute",
-                          start: "2010-00-00 00:00",
-                          end: "2030-12-30 23:59",
-                          value: _vm.value1,
-                          eventid: "76e1886c-2",
-                          mpcomid: "76e1886c-1"
-                        },
-                        on: { change: _vm.bindChange1, cancel: _vm.bindCancel }
-                      })
-                    ],
-                    1
-                  )
-                ],
-                1
-              ),
-              _c(
-                "view",
-                { staticClass: "uni-input-row" },
-                [
-                  _c("label", [_vm._v("请假时长")]),
-                  _c("view", { staticClass: "input-view" }, [
-                    _c("text", [_vm._v(_vm._s(_vm.datelong))])
-                  ])
-                ],
-                1
-              ),
-              _c(
-                "view",
-                { staticClass: "uni-input-row" },
-                [
-                  _c("label", { staticClass: "title" }, [_vm._v("事由")]),
-                  _c("textarea", {
-                    staticStyle: {
-                      "min-height": "200rpx",
-                      width: "100%",
-                      border: "0px rgba(0,0,0,0)"
-                    },
-                    attrs: {
-                      id: "Remarks",
-                      name: "Remarks",
-                      placeholder: "在此输入请假事由",
-                      value: _vm.Remarks,
-                      eventid: "76e1886c-3"
-                    },
-                    on: { input: _vm.inputKeyDown }
-                  })
-                ],
-                1
-              ),
-              _c(
-                "view",
-                { staticClass: "uni-input-row" },
-                [
-                  _c("label", [_vm._v("图片")]),
-                  _c("view", { staticClass: "input-view" }, [
-                    _c("view", { staticClass: "uni-uploader" }, [
-                      _c("view", { staticClass: "uni-uploader-head" }, [
-                        _c(
-                          "view",
-                          {
-                            staticClass: "uni-uploader-title",
-                            staticStyle: { color: "red", "font-size": "10px" }
-                          },
-                          [_vm._v("长按删除图片")]
-                        ),
-                        _c("view", { staticClass: "uni-uploader-info" }, [
-                          _vm._v(_vm._s(_vm.imageList.length) + "/9")
-                        ])
-                      ]),
-                      _c("view", { staticClass: "uni-uploader-body" }, [
-                        _c(
-                          "view",
-                          { staticClass: "uni-uploader__files" },
-                          [
-                            _vm._l(_vm.imageList, function(image, index) {
-                              return _c("block", { key: index }, [
-                                _c(
-                                  "view",
-                                  { staticClass: "uni-uploader__file" },
-                                  [
-                                    _c("image", {
-                                      staticClass: "uni-uploader__img",
-                                      attrs: {
-                                        src: image.url,
-                                        "data-src": image.url,
-                                        eventid: "76e1886c-4-" + index
-                                      },
-                                      on: {
-                                        tap: _vm.previewImage,
-                                        longpress: function($event) {
-                                          _vm.deleteImage(image)
-                                        }
-                                      }
-                                    })
-                                  ]
-                                )
-                              ])
-                            }),
-                            _c(
-                              "view",
-                              { staticClass: "uni-uploader__input-box" },
-                              [
-                                _c("view", {
-                                  staticClass: "uni-uploader__input",
-                                  attrs: { eventid: "76e1886c-5" },
-                                  on: { tap: _vm.chooseImage }
-                                })
-                              ]
-                            )
-                          ],
-                          2
-                        )
-                      ])
-                    ])
-                  ])
-                ],
-                1
-              )
-            ]
-          ),
+                }),
+                _vm.imageList.length < 9
+                  ? _c(
+                      "view",
+                      {
+                        staticClass: "padding-xs solids",
+                        attrs: { eventid: "76e1886c-6" },
+                        on: { tap: _vm.chooseImage }
+                      },
+                      [_c("text", { staticClass: "icon-cameraadd" })]
+                    )
+                  : _vm._e()
+              ],
+              2
+            )
+          ]),
           _c(
             "view",
             {

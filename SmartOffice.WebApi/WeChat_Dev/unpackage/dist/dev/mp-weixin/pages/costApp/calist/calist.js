@@ -126,7 +126,17 @@ var render = function() {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  return _c("view")
+  return _c(
+    "view",
+    [
+      _c(
+        "custom",
+        { attrs: { bgColor: "bg-gradual-pink", mpcomid: "44bbe301-0" } },
+        [_vm._v("费用申请列表")]
+      )
+    ],
+    1
+  )
 }
 var staticRenderFns = []
 render._withStripped = true

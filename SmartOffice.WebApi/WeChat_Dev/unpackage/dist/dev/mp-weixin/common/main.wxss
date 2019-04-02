@@ -154,10 +154,10 @@ view{
 	font-size:28rpx; 
 	line-height:1.8;
 }
-._progress, checkbox-group{
+progress, checkbox-group{
 	width: 100%;
 }
-._form {
+form {
 	width: 100%;
 }
 .uni-flex {
@@ -312,7 +312,7 @@ view{
 .uni-btn-v{
 	padding:10rpx 0;
 }
-.uni-btn-v ._button{margin:20rpx 0;}
+.uni-btn-v button{margin:20rpx 0;}
 
 /* 表单 */
 .uni-form-item{
@@ -346,7 +346,7 @@ view{
 radio-group, checkbox-group{
 	width:100%;
 }
-radio-group ._label, checkbox-group ._label{
+radio-group label, checkbox-group label{
 	padding-right:20rpx;
 }
 .uni-form-item .with-fun{
@@ -1213,7 +1213,7 @@ radio-group ._label, checkbox-group ._label{
 	        transform: scaleY(.5);
 	background-color: #c8c7cc;
 }
-.uni-input-row ._label {
+.uni-input-row label {
 	line-height: 70rpx;
 }
 
@@ -1222,7 +1222,7 @@ radio-group ._label, checkbox-group ._label{
 	width:100%;
 	background:#FFF;
 }
-.uni-textarea ._textarea{
+.uni-textarea textarea{
 	width:96%;
 	padding:18rpx 2%;
 	line-height:1.6;
@@ -1812,7 +1812,7 @@ radio-group ._label, checkbox-group ._label{
 }
 text[class*="icon-"],
 view[class*="icon-"],
-._button[class*="icon-"] {
+button[class*="icon-"] {
 	font-family: "cuIcon";
 	font-size: inherit;
 	font-style: normal;
@@ -2761,10 +2761,10 @@ page {
 view,
 scroll-view,
 swiper,
-._button,
-._input,
-._textarea,
-._label,
+button,
+input,
+textarea,
+label,
 navigator,
 image {
 	-webkit-box-sizing: border-box;
@@ -3521,7 +3521,7 @@ radio.white.checked .uni-radio-input {
 	border-radius: 500rpx;
 	padding: 0;
 }
-._button.icon.lg {
+button.icon.lg {
 	width: 80rpx;
 	height: 80rpx;
 }
@@ -4083,7 +4083,7 @@ to {
 	    -ms-flex-align: center;
 	        align-items: center;
 }
-.cu-list.menu>.cu-item ._button.content {
+.cu-list.menu>.cu-item button.content {
 	padding: 0;
 	-webkit-box-pack: start;
 	-webkit-justify-content: flex-start;
@@ -4091,7 +4091,7 @@ to {
 	        justify-content: flex-start;
 	background-color: transparent;
 }
-.cu-list.menu>.cu-item ._button.content::after {
+.cu-list.menu>.cu-item button.content::after {
 	display: none;
 }
 .cu-list.menu>.cu-item .content>text[class*="icon"] {
@@ -4440,10 +4440,10 @@ to {
 	    -ms-flex-pack: distribute;
 	        justify-content: space-around;
 }
-.cu-bar.btn-group ._button {
+.cu-bar.btn-group button {
 	padding: 20rpx 32rpx;
 }
-.cu-bar.btn-group ._button {
+.cu-bar.btn-group button {
 	-webkit-box-flex: 1;
 	-webkit-flex: 1;
 	    -ms-flex: 1;
@@ -4474,7 +4474,7 @@ to {
 .cu-bar .search-form+.action {
 	margin-right: 20rpx;
 }
-.cu-bar .search-form ._input {
+.cu-bar .search-form input {
 	-webkit-box-flex: 1;
 	-webkit-flex: 1;
 	    -ms-flex: 1;
@@ -4607,7 +4607,7 @@ to {
 	        align-items: center;
 	padding: 0 10rpx;
 }
-.cu-bar.tabbar ._button.action::after {
+.cu-bar.tabbar button.action::after {
 	border: 0;
 }
 .cu-bar.tabbar .action [class*="icon"] {
@@ -4685,7 +4685,7 @@ to {
 	padding-right: 20rpx;
 	background-color: #fff;
 }
-.cu-bar.input ._input {
+.cu-bar.input input {
 	overflow: initial;
 	line-height: 64rpx;
 	height: 64rpx;
@@ -4703,7 +4703,7 @@ to {
 .cu-bar.input .action [class*="icon"] {
 	font-size: 48rpx;
 }
-.cu-bar.input ._input+.action {
+.cu-bar.input input+.action {
 	margin-right: 20rpx;
 	margin-left: 0rpx;
 }
@@ -5189,7 +5189,7 @@ to {
 	height: 60rpx;
 	line-height: 60rpx;
 }
-.cu-form-group ._input {
+.cu-form-group input {
 	-webkit-box-flex: 1;
 	-webkit-flex: 1;
 	    -ms-flex: 1;
@@ -5212,7 +5212,7 @@ to {
 	        align-self: flex-start;
 	margin-top: 16px;
 }
-.cu-form-group ._textarea {
+.cu-form-group textarea {
 	margin: 32rpx 0 30rpx;
 	height: 4.6em;
 	width: 100%;
@@ -5228,10 +5228,10 @@ to {
 	display: inline-block;
 	vertical-align: top;
 }
-.cu-form-group ._textarea .placeholder {
+.cu-form-group textarea .placeholder {
 	color: transparent;
 }
-.cu-form-group ._textarea::after {
+.cu-form-group textarea::after {
 	content: attr(data-placeholder);
 	color: gray;
 	position: absolute;
@@ -5243,7 +5243,7 @@ to {
 	transition: 0.2s;
 	opacity: 1;
 }
-.cu-form-group ._textarea.value::after {
+.cu-form-group textarea.value::after {
 	opacity: 0;
 }
 .cu-form-group picker {
@@ -5280,8 +5280,8 @@ to {
 	right: -20rpx;
 	margin: auto;
 }
-.cu-form-group ._textarea[disabled],
-.cu-form-group ._textarea[disabled] .placeholder {
+.cu-form-group textarea[disabled],
+.cu-form-group textarea[disabled] .placeholder {
 	color: transparent;
 }
 
@@ -5441,9 +5441,9 @@ swiper.round-dot .uni-swiper-dot.uni-swiper-dot-active {
 	min-height: 375rpx;
 }
 .screen-swiper image,
-.screen-swiper ._video,
+.screen-swiper video,
 .swiper-item image,
-.swiper-item ._video {
+.swiper-item video {
 	width: 100%;
 	display: block;
 	height: 100%;
@@ -6455,7 +6455,7 @@ scroll-view.cu-steps .cu-item {
 .bg-video {
 	position: relative;
 }
-.bg-video ._video {
+.bg-video video {
 	display: block;
 	height: 100%;
 	width: 100%;

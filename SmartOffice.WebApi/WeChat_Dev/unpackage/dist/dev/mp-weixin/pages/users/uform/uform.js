@@ -15946,6 +15946,11 @@ var render = function() {
     { staticClass: "page" },
     [
       _c(
+        "custom",
+        { attrs: { bgColor: "bg-gradual-pink", mpcomid: "a2548bae-0" } },
+        [_vm._v("人员添加")]
+      ),
+      _c(
         "form",
         {
           attrs: { eventid: "a2548bae-9" },
@@ -16089,7 +16094,7 @@ var render = function() {
                     [
                       _c(
                         "radio-group",
-                        { attrs: { name: "Sex", mpcomid: "a2548bae-0" } },
+                        { attrs: { name: "Sex", mpcomid: "a2548bae-1" } },
                         [
                           _c(
                             "label",
@@ -16176,7 +16181,7 @@ var render = function() {
                         attrs: {
                           ThisArray: _vm.thisArrayOrg,
                           eventid: "a2548bae-2",
-                          mpcomid: "a2548bae-1"
+                          mpcomid: "a2548bae-2"
                         },
                         on: {
                           goBack: _vm.goBack,
@@ -16381,7 +16386,7 @@ var render = function() {
           pickerValueDefault: _vm.pickerValueDefault,
           pickerValueArray: _vm.arrayType,
           eventid: "a2548bae-10",
-          mpcomid: "a2548bae-2"
+          mpcomid: "a2548bae-3"
         },
         on: { onConfirm: _vm.onConfirm1, onCancel: _vm.onCancel1 }
       }),
@@ -16391,7 +16396,7 @@ var render = function() {
           themeColor: _vm.themeColor,
           pickerValueDefault: _vm.cityPickerValueDefault,
           eventid: "a2548bae-11",
-          mpcomid: "a2548bae-3"
+          mpcomid: "a2548bae-4"
         },
         on: { onCancel: _vm.onCancel, onConfirm: _vm.onConfirm }
       })

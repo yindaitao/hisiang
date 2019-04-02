@@ -1,6 +1,6 @@
 <template>
 	<picker class='rui-picker rui-class' mode="multiSelector" :range="times" :value="timesIndex" :disabled="curDisabled" @change='changeDate' @cancel="cancelDate" @columnchange="columnchangeDate">
-	  {{value}}
+	  <view class="picker">{{value}}</view>
 	</picker>
 </template>
 
@@ -202,8 +202,7 @@
 </script>
 
 <style>
-	.rui-picker{
-	  /* height: 10vw; */
+	/* .rui-picker{
 	  font-size: 4vw;
 	  color: #000;
 	  display: -webkit-flex;
@@ -211,7 +210,5 @@
 	  align-items: center;
 	  padding: 0 10px;
 	  box-sizing: border-box;
-	  /* border: 1px solid #aaa; */
-	  /* border-radius: 3px; */
-	}
+	} */
 </style>

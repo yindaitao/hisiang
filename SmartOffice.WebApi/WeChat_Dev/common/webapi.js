@@ -1,6 +1,6 @@
 var websiteUrl = 'http://localhost:60201';
 /* 'http://localhost:57263';//oa.magicbox.net.cn */
-/* http://192.168.0.103:8080 */
+/* http://192.168.0.109:8080 */
 /* http://oa.magicbox.net.cn*/
 module.exports = {
 	/* 登录 */
@@ -28,5 +28,11 @@ module.exports = {
 	/* 添加请假审批 */
 	addLeaveEntity:websiteUrl+'/api/Leave/Save',
 	/* 获取请假列表 */
-	getLeaveList:websiteUrl+'/api/Leave/GetRecords'
+	getLeaveList:websiteUrl+'/api/Leave/GetRecords',
+	/* 得到费用报销类型 */
+	getRemTypeList:websiteUrl+'/api/ReimbursementType/GetRecords',
+	/* 提交报销申请 */
+	submitCostForm:websiteUrl+'/api/Reimbursement/Save',
+	/* 获取报销列表 */
+	getReimList:websiteUrl+'/api/Reimbursement/GetRecords'
 }

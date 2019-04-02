@@ -1,5 +1,6 @@
 <template>
 	<view class="page">
+		<custom bgColor="bg-gradual-pink">费用申请</custom>
 		<form @submit="setNaivgationBarTitle">
 			<view class="uni-common-mt">
 				<view class="uni-form-item uni-column">

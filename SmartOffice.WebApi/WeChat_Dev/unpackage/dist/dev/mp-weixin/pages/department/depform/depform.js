@@ -305,6 +305,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 {
   data: function data() {
     return {
@@ -378,6 +379,7 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 /* WEBPACK VAR INJECTION */(function(uni) {Object.defineProperty(exports, "__esModule", { value: true });exports.default = void 0;
+
 
 
 
@@ -635,711 +637,731 @@ var render = function() {
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
   return _vm.isShow
-    ? _c("view", [
-        _c(
-          "view",
-          { staticClass: "uni-banner", staticStyle: { background: "#FFFFFF" } },
-          [
-            _vm._m(0),
-            _c("view", [
-              _c("view", { staticClass: "lr-select-user-page" }, [
-                _c("view", { staticClass: "uni-card" }, [
-                  _c(
-                    "view",
-                    { staticClass: "uni-list" },
-                    _vm._l(_vm.TreeData, function(item1, index1) {
-                      return _c("block", { key: index1 }, [
-                        _c(
-                          "view",
-                          { staticClass: "uni-list-cell uni-collapse" },
-                          [
-                            _c(
-                              "view",
-                              {
-                                staticClass: "uni-list-cell-navigate",
-                                class: item1.cellactive
-                              },
-                              [
-                                _c(
-                                  "radio",
-                                  {
-                                    attrs: {
-                                      name: "rad",
-                                      checked: item1.ischecked,
-                                      eventid: "a0f0413a-0-" + index1
-                                    },
-                                    on: {
-                                      click: function($event) {
-                                        _vm.radioClick(item1)
+    ? _c(
+        "view",
+        [
+          _c(
+            "custom",
+            { attrs: { bgColor: "bg-gradual-pink", mpcomid: "a0f0413a-0" } },
+            [_vm._v("请选择部门")]
+          ),
+          _c(
+            "view",
+            {
+              staticClass: "uni-banner",
+              staticStyle: { background: "#FFFFFF" }
+            },
+            [
+              _vm._m(0),
+              _c("view", [
+                _c("view", { staticClass: "lr-select-user-page" }, [
+                  _c("view", { staticClass: "uni-card" }, [
+                    _c(
+                      "view",
+                      { staticClass: "uni-list" },
+                      _vm._l(_vm.TreeData, function(item1, index1) {
+                        return _c("block", { key: index1 }, [
+                          _c(
+                            "view",
+                            { staticClass: "uni-list-cell uni-collapse" },
+                            [
+                              _c(
+                                "view",
+                                {
+                                  staticClass: "uni-list-cell-navigate",
+                                  class: item1.cellactive
+                                },
+                                [
+                                  _c(
+                                    "radio",
+                                    {
+                                      attrs: {
+                                        name: "rad",
+                                        checked: item1.ischecked,
+                                        eventid: "a0f0413a-0-" + index1
+                                      },
+                                      on: {
+                                        click: function($event) {
+                                          _vm.radioClick(item1)
+                                        }
                                       }
-                                    }
-                                  },
-                                  [
-                                    _c(
-                                      "i",
-                                      {
+                                    },
+                                    [
+                                      _c(
+                                        "i",
+                                        {
+                                          staticClass: "eosfont",
+                                          class:
+                                            item1.type === "Branch"
+                                              ? "icon-gongsi4"
+                                              : "icon-bumen",
+                                          staticStyle: { "font-size": "18px" }
+                                        },
+                                        [_vm._v(_vm._s(item1.name))]
+                                      )
+                                    ],
+                                    1
+                                  ),
+                                  _c(
+                                    "view",
+                                    {
+                                      staticClass: "uni-navigate-right",
+                                      attrs: {
+                                        eventid: "a0f0413a-1-" + index1
+                                      },
+                                      on: {
+                                        tap: function($event) {
+                                          _vm.collspClick(item1)
+                                        }
+                                      }
+                                    },
+                                    [
+                                      _c("i", {
                                         staticClass: "eosfont",
                                         class:
-                                          item1.type === "Branch"
-                                            ? "icon-gongsi4"
-                                            : "icon-bumen",
-                                        staticStyle: { "font-size": "18px" }
-                                      },
-                                      [_vm._v(_vm._s(item1.name))]
-                                    )
-                                  ],
-                                  1
-                                ),
-                                _c(
-                                  "view",
-                                  {
-                                    staticClass: "uni-navigate-right",
-                                    attrs: { eventid: "a0f0413a-1-" + index1 },
-                                    on: {
-                                      tap: function($event) {
-                                        _vm.collspClick(item1)
+                                          item1.isCollsp == false
+                                            ? "icon-jia"
+                                            : "icon-jianhao"
+                                      })
+                                    ],
+                                    1
+                                  )
+                                ],
+                                1
+                              ),
+                              item1.isCollsp
+                                ? _c(
+                                    "view",
+                                    {
+                                      staticClass: "uni-collapse-content",
+                                      style: {
+                                        height: item1.isCollsp ? "auto" : "0px"
                                       }
-                                    }
-                                  },
-                                  [
-                                    _c("i", {
-                                      staticClass: "eosfont",
-                                      class:
-                                        item1.isCollsp == false
-                                          ? "icon-jia"
-                                          : "icon-jianhao"
-                                    })
-                                  ],
-                                  1
-                                )
-                              ],
-                              1
-                            ),
-                            item1.isCollsp
-                              ? _c(
-                                  "view",
-                                  {
-                                    staticClass: "uni-collapse-content",
-                                    style: {
-                                      height: item1.isCollsp ? "auto" : "0px"
-                                    }
-                                  },
-                                  [
-                                    _c("view", [
-                                      _c(
-                                        "view",
-                                        { staticClass: "uni-list" },
-                                        _vm._l(item1.children, function(
-                                          item2,
-                                          index2
-                                        ) {
-                                          return _c("block", { key: index2 }, [
-                                            _c(
-                                              "view",
-                                              {
-                                                staticClass:
-                                                  "uni-list-cell uni-collapse"
-                                              },
+                                    },
+                                    [
+                                      _c("view", [
+                                        _c(
+                                          "view",
+                                          { staticClass: "uni-list" },
+                                          _vm._l(item1.children, function(
+                                            item2,
+                                            index2
+                                          ) {
+                                            return _c(
+                                              "block",
+                                              { key: index2 },
                                               [
                                                 _c(
                                                   "view",
                                                   {
                                                     staticClass:
-                                                      "uni-list-cell-navigate",
-                                                    class: item2.cellactive
+                                                      "uni-list-cell uni-collapse"
                                                   },
                                                   [
                                                     _c(
-                                                      "radio",
+                                                      "view",
                                                       {
-                                                        attrs: {
-                                                          name: "rad",
-                                                          checked:
-                                                            item2.ischecked,
-                                                          eventid:
-                                                            "a0f0413a-2-" +
-                                                            index1 +
-                                                            "-" +
-                                                            index2
-                                                        },
-                                                        on: {
-                                                          click: function(
-                                                            $event
-                                                          ) {
-                                                            _vm.radioClick(
-                                                              item2
-                                                            )
-                                                          }
-                                                        }
+                                                        staticClass:
+                                                          "uni-list-cell-navigate",
+                                                        class: item2.cellactive
                                                       },
                                                       [
                                                         _c(
-                                                          "i",
+                                                          "radio",
                                                           {
-                                                            staticClass:
-                                                              "eosfont",
-                                                            class:
-                                                              item2.type ===
-                                                              "Branch"
-                                                                ? "icon-gongsi4"
-                                                                : "icon-bumen",
-                                                            staticStyle: {
-                                                              "font-size":
-                                                                "18px"
+                                                            attrs: {
+                                                              name: "rad",
+                                                              checked:
+                                                                item2.ischecked,
+                                                              eventid:
+                                                                "a0f0413a-2-" +
+                                                                index1 +
+                                                                "-" +
+                                                                index2
+                                                            },
+                                                            on: {
+                                                              click: function(
+                                                                $event
+                                                              ) {
+                                                                _vm.radioClick(
+                                                                  item2
+                                                                )
+                                                              }
                                                             }
                                                           },
                                                           [
-                                                            _vm._v(
-                                                              _vm._s(item2.name)
+                                                            _c(
+                                                              "i",
+                                                              {
+                                                                staticClass:
+                                                                  "eosfont",
+                                                                class:
+                                                                  item2.type ===
+                                                                  "Branch"
+                                                                    ? "icon-gongsi4"
+                                                                    : "icon-bumen",
+                                                                staticStyle: {
+                                                                  "font-size":
+                                                                    "18px"
+                                                                }
+                                                              },
+                                                              [
+                                                                _vm._v(
+                                                                  _vm._s(
+                                                                    item2.name
+                                                                  )
+                                                                )
+                                                              ]
                                                             )
-                                                          ]
+                                                          ],
+                                                          1
+                                                        ),
+                                                        _c(
+                                                          "view",
+                                                          {
+                                                            staticClass:
+                                                              "uni-navigate-right",
+                                                            attrs: {
+                                                              eventid:
+                                                                "a0f0413a-3-" +
+                                                                index1 +
+                                                                "-" +
+                                                                index2
+                                                            },
+                                                            on: {
+                                                              tap: function(
+                                                                $event
+                                                              ) {
+                                                                _vm.collspClick(
+                                                                  item2
+                                                                )
+                                                              }
+                                                            }
+                                                          },
+                                                          [
+                                                            _c("i", {
+                                                              staticClass:
+                                                                "eosfont",
+                                                              class:
+                                                                item2.isCollsp ==
+                                                                false
+                                                                  ? "icon-jia"
+                                                                  : "icon-jianhao"
+                                                            })
+                                                          ],
+                                                          1
                                                         )
                                                       ],
                                                       1
                                                     ),
-                                                    _c(
-                                                      "view",
-                                                      {
-                                                        staticClass:
-                                                          "uni-navigate-right",
-                                                        attrs: {
-                                                          eventid:
-                                                            "a0f0413a-3-" +
-                                                            index1 +
-                                                            "-" +
-                                                            index2
-                                                        },
-                                                        on: {
-                                                          tap: function(
-                                                            $event
-                                                          ) {
-                                                            _vm.collspClick(
-                                                              item2
-                                                            )
-                                                          }
-                                                        }
-                                                      },
-                                                      [
-                                                        _c("i", {
-                                                          staticClass:
-                                                            "eosfont",
-                                                          class:
-                                                            item2.isCollsp ==
-                                                            false
-                                                              ? "icon-jia"
-                                                              : "icon-jianhao"
-                                                        })
-                                                      ],
-                                                      1
-                                                    )
-                                                  ],
-                                                  1
-                                                ),
-                                                item2.isCollsp
-                                                  ? _c(
-                                                      "view",
-                                                      {
-                                                        staticClass:
-                                                          "uni-collapse-content",
-                                                        style: {
-                                                          height: item2.isCollsp
-                                                            ? "auto"
-                                                            : "0px"
-                                                        }
-                                                      },
-                                                      [
-                                                        _c("view", [
-                                                          _c(
-                                                            "view",
-                                                            {
-                                                              staticClass:
-                                                                "uni-list"
-                                                            },
-                                                            _vm._l(
-                                                              item2.children,
-                                                              function(
-                                                                item3,
-                                                                index3
-                                                              ) {
-                                                                return _c(
-                                                                  "block",
-                                                                  {
-                                                                    key: index3
-                                                                  },
-                                                                  [
-                                                                    _c(
-                                                                      "view",
+                                                    item2.isCollsp
+                                                      ? _c(
+                                                          "view",
+                                                          {
+                                                            staticClass:
+                                                              "uni-collapse-content",
+                                                            style: {
+                                                              height: item2.isCollsp
+                                                                ? "auto"
+                                                                : "0px"
+                                                            }
+                                                          },
+                                                          [
+                                                            _c("view", [
+                                                              _c(
+                                                                "view",
+                                                                {
+                                                                  staticClass:
+                                                                    "uni-list"
+                                                                },
+                                                                _vm._l(
+                                                                  item2.children,
+                                                                  function(
+                                                                    item3,
+                                                                    index3
+                                                                  ) {
+                                                                    return _c(
+                                                                      "block",
                                                                       {
-                                                                        staticClass:
-                                                                          "uni-list-cell uni-collapse"
+                                                                        key: index3
                                                                       },
                                                                       [
                                                                         _c(
                                                                           "view",
                                                                           {
                                                                             staticClass:
-                                                                              "uni-list-cell-navigate",
-                                                                            class:
-                                                                              item3.cellactive
+                                                                              "uni-list-cell uni-collapse"
                                                                           },
                                                                           [
                                                                             _c(
-                                                                              "radio",
+                                                                              "view",
                                                                               {
-                                                                                attrs: {
-                                                                                  name:
-                                                                                    "rad",
-                                                                                  checked:
-                                                                                    item3.ischecked,
-                                                                                  eventid:
-                                                                                    "a0f0413a-4-" +
-                                                                                    index1 +
-                                                                                    "-" +
-                                                                                    index2 +
-                                                                                    "-" +
-                                                                                    index3
-                                                                                },
-                                                                                on: {
-                                                                                  click: function(
-                                                                                    $event
-                                                                                  ) {
-                                                                                    _vm.radioClick(
-                                                                                      item3
-                                                                                    )
-                                                                                  }
-                                                                                }
+                                                                                staticClass:
+                                                                                  "uni-list-cell-navigate",
+                                                                                class:
+                                                                                  item3.cellactive
                                                                               },
                                                                               [
                                                                                 _c(
-                                                                                  "i",
+                                                                                  "radio",
                                                                                   {
-                                                                                    staticClass:
-                                                                                      "eosfont",
-                                                                                    class:
-                                                                                      item3.type ===
-                                                                                      "Branch"
-                                                                                        ? "icon-gongsi4"
-                                                                                        : "icon-bumen",
-                                                                                    staticStyle: {
-                                                                                      "font-size":
-                                                                                        "18px"
+                                                                                    attrs: {
+                                                                                      name:
+                                                                                        "rad",
+                                                                                      checked:
+                                                                                        item3.ischecked,
+                                                                                      eventid:
+                                                                                        "a0f0413a-4-" +
+                                                                                        index1 +
+                                                                                        "-" +
+                                                                                        index2 +
+                                                                                        "-" +
+                                                                                        index3
+                                                                                    },
+                                                                                    on: {
+                                                                                      click: function(
+                                                                                        $event
+                                                                                      ) {
+                                                                                        _vm.radioClick(
+                                                                                          item3
+                                                                                        )
+                                                                                      }
                                                                                     }
                                                                                   },
                                                                                   [
-                                                                                    _vm._v(
-                                                                                      _vm._s(
-                                                                                        item3.name
-                                                                                      )
+                                                                                    _c(
+                                                                                      "i",
+                                                                                      {
+                                                                                        staticClass:
+                                                                                          "eosfont",
+                                                                                        class:
+                                                                                          item3.type ===
+                                                                                          "Branch"
+                                                                                            ? "icon-gongsi4"
+                                                                                            : "icon-bumen",
+                                                                                        staticStyle: {
+                                                                                          "font-size":
+                                                                                            "18px"
+                                                                                        }
+                                                                                      },
+                                                                                      [
+                                                                                        _vm._v(
+                                                                                          _vm._s(
+                                                                                            item3.name
+                                                                                          )
+                                                                                        )
+                                                                                      ]
                                                                                     )
-                                                                                  ]
+                                                                                  ],
+                                                                                  1
+                                                                                ),
+                                                                                _c(
+                                                                                  "view",
+                                                                                  {
+                                                                                    staticClass:
+                                                                                      "uni-navigate-right",
+                                                                                    attrs: {
+                                                                                      eventid:
+                                                                                        "a0f0413a-5-" +
+                                                                                        index1 +
+                                                                                        "-" +
+                                                                                        index2 +
+                                                                                        "-" +
+                                                                                        index3
+                                                                                    },
+                                                                                    on: {
+                                                                                      tap: function(
+                                                                                        $event
+                                                                                      ) {
+                                                                                        _vm.collspClick(
+                                                                                          item3
+                                                                                        )
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  [
+                                                                                    _c(
+                                                                                      "i",
+                                                                                      {
+                                                                                        staticClass:
+                                                                                          "eosfont",
+                                                                                        class:
+                                                                                          item3.isCollsp ==
+                                                                                          false
+                                                                                            ? "icon-jia"
+                                                                                            : "icon-jianhao"
+                                                                                      }
+                                                                                    )
+                                                                                  ],
+                                                                                  1
                                                                                 )
                                                                               ],
                                                                               1
                                                                             ),
-                                                                            _c(
-                                                                              "view",
-                                                                              {
-                                                                                staticClass:
-                                                                                  "uni-navigate-right",
-                                                                                attrs: {
-                                                                                  eventid:
-                                                                                    "a0f0413a-5-" +
-                                                                                    index1 +
-                                                                                    "-" +
-                                                                                    index2 +
-                                                                                    "-" +
-                                                                                    index3
-                                                                                },
-                                                                                on: {
-                                                                                  tap: function(
-                                                                                    $event
-                                                                                  ) {
-                                                                                    _vm.collspClick(
-                                                                                      item3
-                                                                                    )
-                                                                                  }
-                                                                                }
-                                                                              },
-                                                                              [
-                                                                                _c(
-                                                                                  "i",
+                                                                            item3.isCollsp
+                                                                              ? _c(
+                                                                                  "view",
                                                                                   {
                                                                                     staticClass:
-                                                                                      "eosfont",
-                                                                                    class:
-                                                                                      item3.isCollsp ==
-                                                                                      false
-                                                                                        ? "icon-jia"
-                                                                                        : "icon-jianhao"
-                                                                                  }
-                                                                                )
-                                                                              ],
-                                                                              1
-                                                                            )
-                                                                          ],
-                                                                          1
-                                                                        ),
-                                                                        item3.isCollsp
-                                                                          ? _c(
-                                                                              "view",
-                                                                              {
-                                                                                staticClass:
-                                                                                  "uni-collapse-content",
-                                                                                style: {
-                                                                                  height: item3.isCollsp
-                                                                                    ? "auto"
-                                                                                    : "0px"
-                                                                                }
-                                                                              },
-                                                                              [
-                                                                                _c(
-                                                                                  "view",
+                                                                                      "uni-collapse-content",
+                                                                                    style: {
+                                                                                      height: item3.isCollsp
+                                                                                        ? "auto"
+                                                                                        : "0px"
+                                                                                    }
+                                                                                  },
                                                                                   [
                                                                                     _c(
                                                                                       "view",
-                                                                                      {
-                                                                                        staticClass:
-                                                                                          "uni-list"
-                                                                                      },
-                                                                                      _vm._l(
-                                                                                        item3.children,
-                                                                                        function(
-                                                                                          item4,
-                                                                                          index4
-                                                                                        ) {
-                                                                                          return _c(
-                                                                                            "block",
-                                                                                            {
-                                                                                              key: index4
-                                                                                            },
-                                                                                            [
-                                                                                              _c(
-                                                                                                "view",
+                                                                                      [
+                                                                                        _c(
+                                                                                          "view",
+                                                                                          {
+                                                                                            staticClass:
+                                                                                              "uni-list"
+                                                                                          },
+                                                                                          _vm._l(
+                                                                                            item3.children,
+                                                                                            function(
+                                                                                              item4,
+                                                                                              index4
+                                                                                            ) {
+                                                                                              return _c(
+                                                                                                "block",
                                                                                                 {
-                                                                                                  staticClass:
-                                                                                                    "uni-list-cell uni-collapse"
+                                                                                                  key: index4
                                                                                                 },
                                                                                                 [
                                                                                                   _c(
                                                                                                     "view",
                                                                                                     {
                                                                                                       staticClass:
-                                                                                                        "uni-list-cell-navigate",
-                                                                                                      class:
-                                                                                                        item4.cellactive
+                                                                                                        "uni-list-cell uni-collapse"
                                                                                                     },
                                                                                                     [
                                                                                                       _c(
-                                                                                                        "radio",
+                                                                                                        "view",
                                                                                                         {
-                                                                                                          attrs: {
-                                                                                                            name:
-                                                                                                              "rad",
-                                                                                                            checked:
-                                                                                                              item4.ischecked,
-                                                                                                            eventid:
-                                                                                                              "a0f0413a-6-" +
-                                                                                                              index1 +
-                                                                                                              "-" +
-                                                                                                              index2 +
-                                                                                                              "-" +
-                                                                                                              index3 +
-                                                                                                              "-" +
-                                                                                                              index4
-                                                                                                          },
-                                                                                                          on: {
-                                                                                                            click: function(
-                                                                                                              $event
-                                                                                                            ) {
-                                                                                                              _vm.radioClick(
-                                                                                                                item4
-                                                                                                              )
-                                                                                                            }
-                                                                                                          }
+                                                                                                          staticClass:
+                                                                                                            "uni-list-cell-navigate",
+                                                                                                          class:
+                                                                                                            item4.cellactive
                                                                                                         },
                                                                                                         [
                                                                                                           _c(
-                                                                                                            "i",
+                                                                                                            "radio",
                                                                                                             {
-                                                                                                              staticClass:
-                                                                                                                "eosfont",
-                                                                                                              class:
-                                                                                                                item4.type ===
-                                                                                                                "Branch"
-                                                                                                                  ? "icon-gongsi4"
-                                                                                                                  : "icon-bumen",
-                                                                                                              staticStyle: {
-                                                                                                                "font-size":
-                                                                                                                  "18px"
+                                                                                                              attrs: {
+                                                                                                                name:
+                                                                                                                  "rad",
+                                                                                                                checked:
+                                                                                                                  item4.ischecked,
+                                                                                                                eventid:
+                                                                                                                  "a0f0413a-6-" +
+                                                                                                                  index1 +
+                                                                                                                  "-" +
+                                                                                                                  index2 +
+                                                                                                                  "-" +
+                                                                                                                  index3 +
+                                                                                                                  "-" +
+                                                                                                                  index4
+                                                                                                              },
+                                                                                                              on: {
+                                                                                                                click: function(
+                                                                                                                  $event
+                                                                                                                ) {
+                                                                                                                  _vm.radioClick(
+                                                                                                                    item4
+                                                                                                                  )
+                                                                                                                }
                                                                                                               }
                                                                                                             },
                                                                                                             [
-                                                                                                              _vm._v(
-                                                                                                                _vm._s(
-                                                                                                                  item4.name
-                                                                                                                )
+                                                                                                              _c(
+                                                                                                                "i",
+                                                                                                                {
+                                                                                                                  staticClass:
+                                                                                                                    "eosfont",
+                                                                                                                  class:
+                                                                                                                    item4.type ===
+                                                                                                                    "Branch"
+                                                                                                                      ? "icon-gongsi4"
+                                                                                                                      : "icon-bumen",
+                                                                                                                  staticStyle: {
+                                                                                                                    "font-size":
+                                                                                                                      "18px"
+                                                                                                                  }
+                                                                                                                },
+                                                                                                                [
+                                                                                                                  _vm._v(
+                                                                                                                    _vm._s(
+                                                                                                                      item4.name
+                                                                                                                    )
+                                                                                                                  )
+                                                                                                                ]
                                                                                                               )
-                                                                                                            ]
+                                                                                                            ],
+                                                                                                            1
+                                                                                                          ),
+                                                                                                          _c(
+                                                                                                            "view",
+                                                                                                            {
+                                                                                                              staticClass:
+                                                                                                                "uni-navigate-right",
+                                                                                                              attrs: {
+                                                                                                                eventid:
+                                                                                                                  "a0f0413a-7-" +
+                                                                                                                  index1 +
+                                                                                                                  "-" +
+                                                                                                                  index2 +
+                                                                                                                  "-" +
+                                                                                                                  index3 +
+                                                                                                                  "-" +
+                                                                                                                  index4
+                                                                                                              },
+                                                                                                              on: {
+                                                                                                                tap: function(
+                                                                                                                  $event
+                                                                                                                ) {
+                                                                                                                  _vm.collspClick(
+                                                                                                                    item4
+                                                                                                                  )
+                                                                                                                }
+                                                                                                              }
+                                                                                                            },
+                                                                                                            [
+                                                                                                              _c(
+                                                                                                                "i",
+                                                                                                                {
+                                                                                                                  staticClass:
+                                                                                                                    "eosfont",
+                                                                                                                  class:
+                                                                                                                    item4.isCollsp ==
+                                                                                                                    false
+                                                                                                                      ? "icon-jia"
+                                                                                                                      : "icon-jianhao"
+                                                                                                                }
+                                                                                                              )
+                                                                                                            ],
+                                                                                                            1
                                                                                                           )
                                                                                                         ],
                                                                                                         1
                                                                                                       ),
-                                                                                                      _c(
-                                                                                                        "view",
-                                                                                                        {
-                                                                                                          staticClass:
-                                                                                                            "uni-navigate-right",
-                                                                                                          attrs: {
-                                                                                                            eventid:
-                                                                                                              "a0f0413a-7-" +
-                                                                                                              index1 +
-                                                                                                              "-" +
-                                                                                                              index2 +
-                                                                                                              "-" +
-                                                                                                              index3 +
-                                                                                                              "-" +
-                                                                                                              index4
-                                                                                                          },
-                                                                                                          on: {
-                                                                                                            tap: function(
-                                                                                                              $event
-                                                                                                            ) {
-                                                                                                              _vm.collspClick(
-                                                                                                                item4
-                                                                                                              )
-                                                                                                            }
-                                                                                                          }
-                                                                                                        },
-                                                                                                        [
-                                                                                                          _c(
-                                                                                                            "i",
+                                                                                                      item4.isCollsp
+                                                                                                        ? _c(
+                                                                                                            "view",
                                                                                                             {
                                                                                                               staticClass:
-                                                                                                                "eosfont",
-                                                                                                              class:
-                                                                                                                item4.isCollsp ==
-                                                                                                                false
-                                                                                                                  ? "icon-jia"
-                                                                                                                  : "icon-jianhao"
-                                                                                                            }
-                                                                                                          )
-                                                                                                        ],
-                                                                                                        1
-                                                                                                      )
-                                                                                                    ],
-                                                                                                    1
-                                                                                                  ),
-                                                                                                  item4.isCollsp
-                                                                                                    ? _c(
-                                                                                                        "view",
-                                                                                                        {
-                                                                                                          staticClass:
-                                                                                                            "uni-collapse-content",
-                                                                                                          style: {
-                                                                                                            height: item4.isCollsp
-                                                                                                              ? "auto"
-                                                                                                              : "0px"
-                                                                                                          }
-                                                                                                        },
-                                                                                                        [
-                                                                                                          _c(
-                                                                                                            "view",
+                                                                                                                "uni-collapse-content",
+                                                                                                              style: {
+                                                                                                                height: item4.isCollsp
+                                                                                                                  ? "auto"
+                                                                                                                  : "0px"
+                                                                                                              }
+                                                                                                            },
                                                                                                             [
                                                                                                               _c(
                                                                                                                 "view",
-                                                                                                                {
-                                                                                                                  staticClass:
-                                                                                                                    "uni-list"
-                                                                                                                },
-                                                                                                                _vm._l(
-                                                                                                                  item4.children,
-                                                                                                                  function(
-                                                                                                                    item5,
-                                                                                                                    index5
-                                                                                                                  ) {
-                                                                                                                    return _c(
-                                                                                                                      "block",
-                                                                                                                      {
-                                                                                                                        key: index5
-                                                                                                                      },
-                                                                                                                      [
-                                                                                                                        _c(
-                                                                                                                          "view",
+                                                                                                                [
+                                                                                                                  _c(
+                                                                                                                    "view",
+                                                                                                                    {
+                                                                                                                      staticClass:
+                                                                                                                        "uni-list"
+                                                                                                                    },
+                                                                                                                    _vm._l(
+                                                                                                                      item4.children,
+                                                                                                                      function(
+                                                                                                                        item5,
+                                                                                                                        index5
+                                                                                                                      ) {
+                                                                                                                        return _c(
+                                                                                                                          "block",
                                                                                                                           {
-                                                                                                                            staticClass:
-                                                                                                                              "uni-list-cell uni-collapse"
+                                                                                                                            key: index5
                                                                                                                           },
                                                                                                                           [
                                                                                                                             _c(
                                                                                                                               "view",
                                                                                                                               {
                                                                                                                                 staticClass:
-                                                                                                                                  "uni-list-cell-navigate",
-                                                                                                                                class:
-                                                                                                                                  item5.cellactive
+                                                                                                                                  "uni-list-cell uni-collapse"
                                                                                                                               },
                                                                                                                               [
-                                                                                                                                _c(
-                                                                                                                                  "label",
-                                                                                                                                  {
-                                                                                                                                    attrs: {
-                                                                                                                                      name:
-                                                                                                                                        "rad",
-                                                                                                                                      eventid:
-                                                                                                                                        "a0f0413a-8-" +
-                                                                                                                                        index1 +
-                                                                                                                                        "-" +
-                                                                                                                                        index2 +
-                                                                                                                                        "-" +
-                                                                                                                                        index3 +
-                                                                                                                                        "-" +
-                                                                                                                                        index4 +
-                                                                                                                                        "-" +
-                                                                                                                                        index5
-                                                                                                                                    },
-                                                                                                                                    on: {
-                                                                                                                                      click: function(
-                                                                                                                                        $event
-                                                                                                                                      ) {
-                                                                                                                                        _vm.msgShow(
-                                                                                                                                          item5
-                                                                                                                                        )
-                                                                                                                                      }
-                                                                                                                                    }
-                                                                                                                                  },
-                                                                                                                                  [
-                                                                                                                                    _vm._v(
-                                                                                                                                      ""
-                                                                                                                                    ),
-                                                                                                                                    _c(
-                                                                                                                                      "i",
-                                                                                                                                      {
-                                                                                                                                        staticClass:
-                                                                                                                                          "eosfont",
-                                                                                                                                        class:
-                                                                                                                                          item5.type ===
-                                                                                                                                          "Branch"
-                                                                                                                                            ? "icon-gongsi4"
-                                                                                                                                            : "icon-bumen",
-                                                                                                                                        staticStyle: {
-                                                                                                                                          "font-size":
-                                                                                                                                            "18px"
-                                                                                                                                        }
-                                                                                                                                      },
-                                                                                                                                      [
-                                                                                                                                        _vm._v(
-                                                                                                                                          _vm._s(
-                                                                                                                                            item5.name
-                                                                                                                                          )
-                                                                                                                                        )
-                                                                                                                                      ]
-                                                                                                                                    )
-                                                                                                                                  ],
-                                                                                                                                  1
-                                                                                                                                ),
                                                                                                                                 _c(
                                                                                                                                   "view",
                                                                                                                                   {
                                                                                                                                     staticClass:
-                                                                                                                                      "uni-navigate-right",
-                                                                                                                                    attrs: {
-                                                                                                                                      eventid:
-                                                                                                                                        "a0f0413a-9-" +
-                                                                                                                                        index1 +
-                                                                                                                                        "-" +
-                                                                                                                                        index2 +
-                                                                                                                                        "-" +
-                                                                                                                                        index3 +
-                                                                                                                                        "-" +
-                                                                                                                                        index4 +
-                                                                                                                                        "-" +
-                                                                                                                                        index5
-                                                                                                                                    },
-                                                                                                                                    on: {
-                                                                                                                                      tap: function(
-                                                                                                                                        $event
-                                                                                                                                      ) {
-                                                                                                                                        _vm.collspClick(
-                                                                                                                                          item5
-                                                                                                                                        )
-                                                                                                                                      }
-                                                                                                                                    }
+                                                                                                                                      "uni-list-cell-navigate",
+                                                                                                                                    class:
+                                                                                                                                      item5.cellactive
                                                                                                                                   },
                                                                                                                                   [
                                                                                                                                     _c(
-                                                                                                                                      "i",
+                                                                                                                                      "label",
+                                                                                                                                      {
+                                                                                                                                        attrs: {
+                                                                                                                                          name:
+                                                                                                                                            "rad",
+                                                                                                                                          eventid:
+                                                                                                                                            "a0f0413a-8-" +
+                                                                                                                                            index1 +
+                                                                                                                                            "-" +
+                                                                                                                                            index2 +
+                                                                                                                                            "-" +
+                                                                                                                                            index3 +
+                                                                                                                                            "-" +
+                                                                                                                                            index4 +
+                                                                                                                                            "-" +
+                                                                                                                                            index5
+                                                                                                                                        },
+                                                                                                                                        on: {
+                                                                                                                                          click: function(
+                                                                                                                                            $event
+                                                                                                                                          ) {
+                                                                                                                                            _vm.msgShow(
+                                                                                                                                              item5
+                                                                                                                                            )
+                                                                                                                                          }
+                                                                                                                                        }
+                                                                                                                                      },
+                                                                                                                                      [
+                                                                                                                                        _vm._v(
+                                                                                                                                          ""
+                                                                                                                                        ),
+                                                                                                                                        _c(
+                                                                                                                                          "i",
+                                                                                                                                          {
+                                                                                                                                            staticClass:
+                                                                                                                                              "eosfont",
+                                                                                                                                            class:
+                                                                                                                                              item5.type ===
+                                                                                                                                              "Branch"
+                                                                                                                                                ? "icon-gongsi4"
+                                                                                                                                                : "icon-bumen",
+                                                                                                                                            staticStyle: {
+                                                                                                                                              "font-size":
+                                                                                                                                                "18px"
+                                                                                                                                            }
+                                                                                                                                          },
+                                                                                                                                          [
+                                                                                                                                            _vm._v(
+                                                                                                                                              _vm._s(
+                                                                                                                                                item5.name
+                                                                                                                                              )
+                                                                                                                                            )
+                                                                                                                                          ]
+                                                                                                                                        )
+                                                                                                                                      ],
+                                                                                                                                      1
+                                                                                                                                    ),
+                                                                                                                                    _c(
+                                                                                                                                      "view",
                                                                                                                                       {
                                                                                                                                         staticClass:
-                                                                                                                                          "eosfont",
-                                                                                                                                        class:
-                                                                                                                                          item5.isCollsp ==
-                                                                                                                                          false
-                                                                                                                                            ? "icon-jia"
-                                                                                                                                            : "icon-jianhao"
-                                                                                                                                      }
+                                                                                                                                          "uni-navigate-right",
+                                                                                                                                        attrs: {
+                                                                                                                                          eventid:
+                                                                                                                                            "a0f0413a-9-" +
+                                                                                                                                            index1 +
+                                                                                                                                            "-" +
+                                                                                                                                            index2 +
+                                                                                                                                            "-" +
+                                                                                                                                            index3 +
+                                                                                                                                            "-" +
+                                                                                                                                            index4 +
+                                                                                                                                            "-" +
+                                                                                                                                            index5
+                                                                                                                                        },
+                                                                                                                                        on: {
+                                                                                                                                          tap: function(
+                                                                                                                                            $event
+                                                                                                                                          ) {
+                                                                                                                                            _vm.collspClick(
+                                                                                                                                              item5
+                                                                                                                                            )
+                                                                                                                                          }
+                                                                                                                                        }
+                                                                                                                                      },
+                                                                                                                                      [
+                                                                                                                                        _c(
+                                                                                                                                          "i",
+                                                                                                                                          {
+                                                                                                                                            staticClass:
+                                                                                                                                              "eosfont",
+                                                                                                                                            class:
+                                                                                                                                              item5.isCollsp ==
+                                                                                                                                              false
+                                                                                                                                                ? "icon-jia"
+                                                                                                                                                : "icon-jianhao"
+                                                                                                                                          }
+                                                                                                                                        )
+                                                                                                                                      ],
+                                                                                                                                      1
                                                                                                                                     )
                                                                                                                                   ],
                                                                                                                                   1
                                                                                                                                 )
-                                                                                                                              ],
-                                                                                                                              1
+                                                                                                                              ]
                                                                                                                             )
                                                                                                                           ]
                                                                                                                         )
-                                                                                                                      ]
+                                                                                                                      }
                                                                                                                     )
-                                                                                                                  }
-                                                                                                                )
+                                                                                                                  )
+                                                                                                                ]
                                                                                                               )
                                                                                                             ]
                                                                                                           )
-                                                                                                        ]
-                                                                                                      )
-                                                                                                    : _vm._e()
+                                                                                                        : _vm._e()
+                                                                                                    ]
+                                                                                                  )
                                                                                                 ]
                                                                                               )
-                                                                                            ]
+                                                                                            }
                                                                                           )
-                                                                                        }
-                                                                                      )
+                                                                                        )
+                                                                                      ]
                                                                                     )
                                                                                   ]
                                                                                 )
-                                                                              ]
-                                                                            )
-                                                                          : _vm._e()
+                                                                              : _vm._e()
+                                                                          ]
+                                                                        )
                                                                       ]
                                                                     )
-                                                                  ]
+                                                                  }
                                                                 )
-                                                              }
-                                                            )
-                                                          )
-                                                        ])
-                                                      ]
-                                                    )
-                                                  : _vm._e()
+                                                              )
+                                                            ])
+                                                          ]
+                                                        )
+                                                      : _vm._e()
+                                                  ]
+                                                )
                                               ]
                                             )
-                                          ])
-                                        })
-                                      )
-                                    ])
-                                  ]
-                                )
-                              : _vm._e()
-                          ]
-                        )
-                      ])
-                    })
-                  )
+                                          })
+                                        )
+                                      ])
+                                    ]
+                                  )
+                                : _vm._e()
+                            ]
+                          )
+                        ])
+                      })
+                    )
+                  ])
                 ])
               ])
-            ])
-          ]
-        ),
-        _c("view", { staticClass: "uni-mask" })
-      ])
+            ]
+          ),
+          _c("view", { staticClass: "uni-mask" })
+        ],
+        1
+      )
     : _vm._e()
 }
 var staticRenderFns = [
@@ -1387,6 +1409,11 @@ var render = function() {
     "view",
     { staticClass: "page" },
     [
+      _c(
+        "custom",
+        { attrs: { bgColor: "bg-gradual-pink", mpcomid: "6829bead-0" } },
+        [_vm._v("部门添加")]
+      ),
       _c(
         "form",
         { attrs: { eventid: "6829bead-3" }, on: { submit: _vm.formSubmit } },
@@ -1505,7 +1532,7 @@ var render = function() {
                     [
                       _c(
                         "radio-group",
-                        { attrs: { name: "radio", mpcomid: "6829bead-0" } },
+                        { attrs: { name: "radio", mpcomid: "6829bead-1" } },
                         [
                           _c(
                             "label",
@@ -1594,7 +1621,7 @@ var render = function() {
         attrs: {
           TreeData: _vm.orgTreeList,
           eventid: "6829bead-4",
-          mpcomid: "6829bead-1"
+          mpcomid: "6829bead-2"
         },
         on: { trigger1: _vm.trigger1 }
       })

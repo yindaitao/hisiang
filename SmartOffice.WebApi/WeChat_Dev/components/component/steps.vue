@@ -34,7 +34,7 @@
 		</view>
 		<view class="cu-bar bg-white solid-bottom margin-top">
 			<view class="action">
-				<text class="icon-title text-orange"></text> 数字完成
+				<text class="icon-title text-orange"></text> 流程步骤
 			</view>
 			<view class="action">
 				<button class="cu-btn bg-green shadow" @tap="NumSteps">下一步</button>
@@ -97,13 +97,13 @@
 		},
 		methods: {
 			BasicsSteps() {
-				this.basics= this.basics == this.basicsList.length - 1 ? 0 : this.basics + 1				
+				this.basics = this.basics == this.basicsList.length - 1 ? 0 : this.basics + 1
 			},
 			NumSteps() {
-				this.num= this.num == this.numList.length - 1 ? 0 : this.num + 1				
+				this.num = this.num == this.numList.length - 1 ? 0 : this.num + 1
 			},
 			ScrollSteps() {
-				this.scroll= this.scroll == 9 ? 0 : this.scroll + 1				
+				this.scroll = this.scroll == 9 ? 0 : this.scroll + 1
 			}
 		}
 	}

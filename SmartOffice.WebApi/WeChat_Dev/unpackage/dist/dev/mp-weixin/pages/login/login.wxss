@@ -3083,7 +3083,7 @@ page {
 		width: 85%;
 		margin: 0 auto;
 }
-.loginbtn ._button {
+.loginbtn button {
 		margin-top: 20rpx;
 		height: 88rpx;
 		width: 100%;
@@ -3098,7 +3098,7 @@ page {
 		background: #007aff;
 		opacity: 0.8;
 }
-._button:after {
+button:after {
 		border: 2rpx solid #f2f2f2;
 }
 .logoimg {

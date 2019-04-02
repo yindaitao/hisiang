@@ -1,94 +1,95 @@
 <template>
-	<view class="page">
-		<form @submit="setNaivgationBarTitle">
-		<view class="uni-common-mt" >
-			<block v-for="(item,index) in formList" :key="index">
-				<view class="uni-form-item uni-column">
-					<view class="title">
-						报销明细({{item.id}})
-						<i v-if="formList.length!=1" class="eosfont1" style="float: right;color:red;" @tap="deleteOption(item)">删除</i>
+	<view>
+		<custom bgColor="bg-gradual-pink">费用报销</custom>
+		<view class="cu-bar bg-white solid-bottom" style="position: fixed;display: flex;z-index: 2;z-index: 999;width: 100%;">
+			<view class="action">
+				<text class="icon-redpacket text-orange"></text> 总金额:{{totalJine}}(元)
+			</view>
+			<view class="action">
+				<button class="cu-btn round bg-green shadow" @tap="submitForm">
+					<text class="icon-upload"></text> 提交报销
+				</button>
+			</view>
+		</view>
+		<view class="ul-swiper-box margin-top" style="margin-top: 50px;">
+			<form>
+				<block v-for="(item,index) in formList" :key="index">
+					<view class="cu-bar bg-gray solid-bottom margin-top">
+						<view class="action">
+							<text class="icon-title text-orange"></text> 报销明细({{item.id}})
+						</view>
+						<view class="action" v-if="formList.length!=1">
+							<button class="cu-btn icon" @tap="deleteOption(item)" data-target="menuModal">
+								<text class="icon-roundclosefill" style="font-size: 2em;color:red;"></text>
+							</button>
+						</view>
 					</view>
-					<view class="uni-list">
-						<view class="uni-list-cell" style="min-height: 51px;">
-							<view class="uni-list-cell-left">
-								报销金额(元)
-							</view>
-							<view class="uni-list-cell-db">
-								<input @blur="imputBlur" @input="onKeyInput" v-bind:id="item.id" v-bind:name="item.id" type="digit" class="uni-input" style="text-align: right;" placeholder="请输入金额" :value="item.jine"/>
-							</view>
+					<view class="cu-form-group">
+						<view class="title">报销金额</view>
+						<input placeholder="请输入报销金额" name="input" type="digit" style="text-align: right;" @input="inputNum(item,$event)"></input>
+						<text v-if="false" class='icon-roundclosefill text-orange'></text>
+					</view>
+					<view class="cu-form-group">
+						<view class="title">大写金额</view>
+						<view class="action">
+							<view class="cu-tag round bg-blue light">{{item.bigjine}}</view>
 						</view>
-						<view id="start" class="uni-list-cell" hover-class="uni-list-cell-hover">
-							<view class="uni-list-cell-navigate uni-navigate-right uni-navigate-badge">
-								日期
-								<picker v-bind:id="item.id" v-bind:name="item.id" mode="date" :value="item.itemDate" :start="startDate" :end="endDate" @change="bindDateChange">
-									<view class="uni-input">{{item.itemDate}}</view>
-								</picker>
-							</view>
+					</view>
+					<view class="cu-form-group">
+						<view class="title">报销日期</view>
+						<picker v-bind:id="item.id" v-bind:name="item.id" mode="date" :value="item.itemDate" :start="startDate" :end="endDate"
+						 @change="bindDateChange(item,$event)">
+							<view class="picker">{{item.itemDate}}</view>
+						</picker>
+					</view>
+					<view class="cu-form-group">
+						<view class="title">报销类型</view>
+						<picker v-bind:id="item.id" v-bind:name="item.id" @change="bindPickerChange" :value="item.itemOptionIndex" :range="arrayType">
+							<view class="picker">{{arrayType[item.itemOptionIndex]}}</view>
+						</picker>
+					</view>
+					<view class="cu-form-group">
+						<view class="title">明细备注</view>
+						<view class="action">
+							<view>已输入({{item.itemReason.length}})个字符</view>
 						</view>
-						<view id="start" class="uni-list-cell" hover-class="uni-list-cell-hover">
-							<view class="uni-list-cell-navigate uni-navigate-right uni-navigate-badge">
-								报销类别
-								<picker v-bind:id="item.id" v-bind:name="item.id" @change="bindPickerChange" :value="item.itemOptionIndex" :range="arrayType">
-									<view class="uni-input">{{arrayType[item.itemOptionIndex]}}</view>
-								</picker>
-							</view>
+					</view>
+					<view class="cu-form-group">
+						<textarea @input="textareaInput" :class="item.itemReason?'value':''" v-bind:id="item.id" v-bind:name="item.id"
+						 maxlength="-1" :disabled="modalName!=null" placeholder-class='placeholder' data-placeholder="在此输入明细备注" :value="item.itemReason" />
 						</view>
-						<view class="uni-form-item uni-column">
-							<view class="title">请假事由</view>
-							<textarea @input="textareaInput" v-bind:id="item.id" v-bind:name="item.id" class="uni-input" placeholder="在此输入请假原因" style="min-height: 200upx;" :value="item.itemReason"/>
-						</view>
-					</view>		
+				<!-- 图片开始 -->
+				<view class="cu-bar bg-white">
+					<view class="action">
+						选择图片
+					</view>
+					<view class="action">
+						{{item.imageList.length}}/9
+					</view>
 				</view>
+				<view class="cu-form-group">
+					<view class="grid col-4 grid-square flex-sub">
+						<view class="padding-xs bg-img" :style="'background-image:url(' + item.imageList[index1].url +')'" v-for="(_item,index1) in item.imageList"
+						 :key="index1" @tap="previewImage(item,$event)" :data-url="item.imageList[index1].url">
+							<view class="cu-tag bg-red" @tap.stop="deleteImage(item,_item)" :data-index="index1">
+								<text class='icon-delete'></text>
+							</view>
+						</view>
+						<view class="padding-xs solids" @tap="chooseImage(item)" v-if="item.imageList.length<9">
+							<text class='icon-cameraadd'></text>
+						</view>
+					</view>
+				</view>
+				<!-- 图片结束 -->
 			</block>
-			
-		</view>
-		<uni-view class="uni-card-link" style="text-align: center;min-height: 50upx;"><i class="icon icon-jia" @tap="addOption">增加&nbsp;&nbsp;报销明细</i></uni-view>
-		<view class="uni-common-mt">
-			<view class="uni-form-item uni-column">
-				<view class="title">报销总金额:{{totalJine}}(元)</view>
-			</view>
-		</view>
-		<view class="uni-list" style="margin-bottom: 130upx;position: absolute;">
-			<view class="uni-common-mt">
-				<view class="uni-form-item uni-column">
-					<view class="uni-list-cell-left title" style="text-align: left;"><h3>图片</h3></view>
-				</view>
-			</view>
-			<view class="uni-list-cell">
-				<view class="uni-list list-pd">
-					<view class="uni-list-cell cell-pd">
-						<view class="uni-uploader">
-							<view class="uni-uploader-body">
-								<view class="uni-uploader__files">
-									<block v-for="(image,index) in imageList" :key="index">
-										<view class="uni-uploader__file">
-											<image class="uni-uploader__img" :src="image" :data-src="image" @tap="previewImage"></image>
-										</view>
-									</block>
-									<view class="uni-uploader__input-box">
-										<view class="uni-uploader__input" @tap="chooseImage"></view>
-									</view>
-								</view>
-							</view>
-						</view>
-					</view>
-				</view>
-			</view>
-		</view>
-		<view>
-			<uni-view data-v-92102e30="" class="fab-box fab leftBottom">
-				<uni-view data-v-92102e30="" class="fab-circle left" style="background-color: rgb(240, 240, 240);">
-					&nbsp;<button type="primary" style="width: 90%;margin-bottom: 0px;" formType="submit">提交申请</button>&nbsp;
-				</uni-view>
-			</uni-view>
-		</view>
+			<uni-view class="uni-card-link margin-top" style="text-align: center;min-height: 100upx;top: 10px;"><i class="icon-add" @tap="addOption">增加&nbsp;&nbsp;报销明细</i></uni-view>
 	</form>
+	</view>
 	</view>
 </template>
 
 <script>
 	import abc from "../../../components/uni-datetimepicker.vue"
-	import uniIcon from '@/components/uni-icon.vue'
 	var sourceType = [
 			['camera'],
 			['album'],
@@ -101,9 +102,7 @@
 		]
 	export default {
 		components: {
-			//MxDatepicker,
-			abc,
-			uniIcon
+			abc
 		},
 		watch:{
 			showValue(val){
@@ -111,18 +110,11 @@
 			}
 		},
 		data() {
-			const currentDate = this.getDate({
-				format: true
-			});
-			let d = new Date();
-			let datetime1 = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + " " + d.getHours() + ':' + d.getMinutes();
 			return {
+				resourceArray:['选项一', '选项二', '选项三'],
 				arrayType: ['选项一', '选项二', '选项三'],
 				indexType: 0,
-				date: "请选择",//datetime1,
 				enddate:"",
-				time: '12:01',
-				showPicker: false,
 				themeColor: "",
 				
 				/*图片*/
@@ -133,7 +125,7 @@
 				sizeType: ['压缩', '原图', '压缩或原图'],
 				countIndex: 8,
 				count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
-				formList:[{id:1,name:"张三",jine:"",itemDate:"请选择",itemOptionIndex:0,itemOptionText:"",itemReason:""}],
+				formList:[{id:1,name:"张三",jine:"",itemDate:"请选择",itemOptionIndex:0,itemOptionText:"",itemReason:"",imageList:[],bigjine:""}],
 				totalJine:"0.00"
 				
 			};
@@ -147,10 +139,86 @@
 			}
 		},
 		methods: {
-			setNaivgationBarTitle: function (e) {
-				let title = e.detail.value.title
-				console.log(this.formList);
-				//this.formList.forEach(item=>{console.log(item.jine)})
+			submitForm(e){
+				var _this=this;
+				
+				uni.showModal({
+					title:'操作提示',
+					content:'确定提交申请?',
+					success(ret) {
+						if(ret.confirm){
+							uni.showLoading({
+								title:'正在提交...'
+							});
+							var _lines=new Array();
+							_this.formList.forEach((_item)=>{
+								var path="";
+								_item.imageList.forEach((_item_)=>{
+									console.log(_item_);
+									path+=_item_.retInfo[0].filePath+"|";
+								});
+								if(path.length>0&&path.lastIndexOf('|')>0)
+								{
+									path=path.substr(0,path.length-1);
+								}
+								_lines.push({
+									//LineNum:_this.$mbservices.getEntityNum(),
+									ObjType:"Reimbursement",
+									Remarks:_item.itemReason,
+									Amount:parseFloat(_item.jine).toFixed(2),
+									Imgs:path,
+									DocDate:_this.getDate(),
+									ReimbursementTypeCode:_this.resourceArray[_item.itemOptionIndex].ReimbursementTypeCode,
+									ReimbursementTypeName:_this.arrayType[_item.itemOptionIndex],
+									Canceled:"N",
+									Closed:"N",
+									LineStatus:"O",
+									UIStatus:"New"
+								})
+							})
+							var ajaxJSON={
+								DocNum:_this.$mbservices.getEntityNum(),
+								ObjType:"Reimbursement",
+								CreatorId:parseInt(uni.getStorageSync('JSUserInfo').UserId),
+								Remarks:"",
+								Approve:"Y",
+								ApproveStatus:"P",
+								Canceled:"N",
+								Closed:"N",
+								Amount:parseFloat(_this.totalJine).toFixed(2),
+								Attachment:"",
+								Imgs:"",
+								DocDate:_this.getDate(),
+								ReimbursementTypeID:"",
+								ReimbursementLines:_lines,
+								UIStatus:"New"
+							};
+							_this.$mbservices.Request(_this.$webapi.submitCostForm,'POST',ajaxJSON,function(succ){
+								console.log(succ);
+								setTimeout(function(){
+									uni.hideLoading();
+								},1000);
+							},function(err){
+								console.log(err)
+							})
+						}
+					}
+				})
+			},
+			inputNum(item,event){
+				item.jine=event.detail.value;
+				if(parseFloat(item.jine).toFixed(2)>0)
+				{
+					item.bigjine=this.$mbservices.smalltoBIG(item.jine);
+					this.totalJine="0.00";//parseFloat(parseFloat(this.totalJine) +parseFloat(item.jine)).toFixed(2);
+					var cacheJIne="0.00";
+					this.formList.forEach((_item)=>{
+						cacheJIne=parseFloat(parseFloat(cacheJIne) +parseFloat(_item.jine)).toFixed(2);
+					});
+					this.totalJine=cacheJIne;
+				}else{
+					item.bigjine="";
+				}
 			},
 			onKeyInput: function(event) {
 				this.formList[parseInt(event.target.id)-1].jine=event.detail.value;
@@ -163,10 +231,8 @@
 			textareaInput(e){
 				this.formList[parseInt(e.target.id)-1].itemReason=e.detail.value;
 			},
-			imputBlur(e){
-			},
 			addOption(e){
-				this.formList.push({id:this.formList.length+1,name:"",jine:"",itemDate:"请选择",itemOptionIndex:0,itemOptionText:this.arrayType[0],itemReason:""});
+				this.formList.push({id:this.formList.length+1,name:"",jine:"",itemDate:"请选择",itemOptionIndex:0,itemOptionText:this.arrayType[0],itemReason:"",imageList:[],bigjine:""});
 			},
 			deleteOption(e){
 				if(this.formList.length===1){return false;}
@@ -183,33 +249,16 @@
 				});
 				this.totalJine=_cache;
 			},
-			getdate(e) {
-				console.log(e);
-			},
-			onCancel(e) {
-				console.log(e);
-				switch(e.type){
-					case "start": 
-					this.date=e.data;
-					break;
-					case "end":
-					this.enddate=e.data;
-					break;
-				}
-				//this.date =e.data;//JSON.parse(e).data;
-			},
 			bindPickerChange: function(e) {
 				this.indexType = e.target.value;
 				this.formList[parseInt(e.target.id)-1].itemOptionIndex=parseInt(e.target.value);
 				this.formList[parseInt(e.target.id)-1].itemOptionText=this.arrayType[parseInt(e.target.value)];
 			},
-			bindDateChange: function(e) {
+			bindDateChange: function(item,e) {
 				//console.log(e);
-				this.formList[parseInt(e.target.id) -1].itemDate=e.target.value;
-				this.date = e.target.value
-			},
-			bindTimeChange: function(e) {
-				this.time = e.target.value
+				//this.formList[parseInt(e.target.id) -1].itemDate=e.target.value;
+				//this.date = e.target.value
+				item.itemDate=e.target.value;
 			},
 			getDate(type) {
 				const date = new Date();
@@ -228,16 +277,8 @@
 		
 				return `${year}-${month}-${day}`;
 			},
-			onShowDatePicker() { //显示
-				this.showPicker = true;
-			},
 			onSelected(data) { //选择
 				console.log(data.value);
-			},
-			showSinglePicker(e) {
-				console.log(this.$refs.picker);
-				//this.$refs.abc.type=e.target.id;
-				//this.$refs.abc.show();
 			},
 			sourceTypeChange: function(e) {
 				this.sourceTypeIndex = e.target.value
@@ -248,258 +289,213 @@
 			countChange: function(e) {
 				this.countIndex = e.target.value;
 			},
-			chooseImage: async function() {
-					if (this.imageList.length === 9) {
-						let isContinue = await this.isFullImg();
-						console.log("是否继续?", isContinue);
-						if (!isContinue) {
-							return;
-						}
+			chooseImage: async function(_item_) {
+				console.log(_item_)
+				if (this.imageList.length === 9) {
+					let isContinue = await this.isFullImg();
+					console.log("是否继续?", isContinue);
+					if (!isContinue) {
+						return;
 					}
-					uni.chooseImage({
-						sourceType: sourceType[this.sourceTypeIndex],
-						sizeType: sizeType[this.sizeTypeIndex],
-						count: this.imageList.length + this.count[this.countIndex] > 9 ? 9 - this.imageList.length : this.count[this.countIndex],
-						success: (res) => {
-							this.imageList = this.imageList.concat(res.tempFilePaths);
-						}
-					})
-				},
-				isFullImg: function() {
-					return new Promise((res) => {
-						uni.showModal({
-							content: "已经有9张图片了,是否清空现有图片？",
-							success: (e) => {
-								if (e.confirm) {
-									this.imageList = [];
-									res(true);
-								} else {
-									res(false)
+				}
+				var _this = this;
+				uni.chooseImage({
+					sourceType: sourceType[this.sourceTypeIndex],
+					sizeType: sizeType[this.sizeTypeIndex],
+					count: this.imageList.length + this.count[this.countIndex] > 9 ? 9 - this.imageList.length : this.count[this.countIndex],
+					success: (res) => {
+						var imageSrc = res.tempFilePaths[0];
+						res.tempFilePaths.forEach((item) => {
+							/* 上传图片开始 */
+							uni.uploadFile({
+								url: _this.$webapi.uploadImages,
+								header: {
+									"Authorization": "bearer " + uni.getStorageSync('JSUserInfo').access_token
+								},
+								filePath: item,
+								fileType: 'image',
+								name: 'data',
+								success: (res1) => {
+									console.log('uploadImage success, res is:', res1)
+									uni.showToast({
+										title: '上传成功',
+										icon: 'none',
+										duration: 1000
+									});
+									_item_.imageList.push({
+										retInfo: JSON.parse(res1.data),
+										url: item
+									});
+									
+									console.log(_item_)
+								},
+								fail: (err) => {
+									console.log('uploadImage fail', err);
+									uni.showModal({
+										content: err.errMsg,
+										showCancel: false
+									});
 								}
-							},
-							fail: () => {
+							});
+							/* 上传图片结束 */
+						})
+			
+					}
+				})
+			},
+			isFullImg: function() {
+				return new Promise((res) => {
+					uni.showModal({
+						content: "已经有9张图片了,是否清空现有图片？",
+						success: (e) => {
+							if (e.confirm) {
+								this.imageList = [];
+								res(true);
+							} else {
 								res(false)
 							}
-						})
+						},
+						fail: () => {
+							res(false)
+						}
 					})
-				},
-				previewImage: function(e) {
-					var current = e.target.dataset.src
-					uni.previewImage({
-						current: current,
-						urls: this.imageList
-					})
+				})
+			},
+			previewImage: function(_item_,e) {
+				var current = e.target.dataset.src
+				var imagePath = [];
+				_item_.imageList.forEach((item) => {
+					imagePath.push(item.url);
+				})
+				uni.previewImage({
+					current: current,
+					urls: imagePath
+				})
+			},
+			deleteImage(imlist,item) {
+				var _this = this;
+				uni.showModal({
+					title: '操作提示',
+					content: '确定删除图片?',
+					success: function(ret) {
+						if (ret.confirm) {
+							var ajaxParam = {
+								path: item.retInfo[0].filePath
+							};
+							_this.$mbservices.Request(_this.$webapi.deleteImage, "POST", ajaxParam,
+								function(res) {
+									if (res.statusCode === 200) {
+										var cache = [];
+										imlist.imageList.forEach((_item) => {
+											console.log(_item)
+											console.log(item)
+											if (_item != item) {
+												cache.push(_item);
+											}
+										});
+										imlist.imageList = [];
+										cache.forEach((_item) => {
+											imlist.imageList.push(_item);
+										});
+									} else {
+										uni.showToast({
+											title: '有异常',
+											icon: 'none'
+										})
+									}
+								},
+								function(err) {
+									console.log("删除失败");
+									console.log(err);
+								})
+						}
+					}
+				})
+			}
+		},
+		onLoad() {
+			/* 初始化报销类型 */
+			console.log('初始化类型')
+			var ajaxJSON = {
+				pageIndex: 0,
+				rowsPerPage: '10000',
+				type: "Initialize",
+				Parameter: {
+					LoadChildren: 'NoLoad',
+					Conditions: []
 				}
+			};
+			var _this=this;
+			this.$mbservices.Request(this.$webapi.getRemTypeList, 'POST', ajaxJSON, function(success) {
+				if (success.statusCode === 200) {
+					console.log(success)
+					_this.arrayType=[];
+					_this.resourceArray=[];
+					success.data.data.forEach((_item)=>{
+						_this.arrayType.push(_item.ReimbursementTypeName);
+						_this.resourceArray.push(_item);
+					});
+					console.log(_this.resourceArray);
+				}
+			}, function(err) {
+				uni.showToast({
+					title: '获取报销类型失败',
+					icon: 'none'
+				});
+				console.log(err)
+			})
 		},
 		onUnload() {
-			this.date = this.$refs.abc.selectDtime;
-			
+			this.totalJine="0.00";
 			this.imageList = [],
-				this.sourceTypeIndex = 2;
-				this.sourceType = ['拍照', '相册', '拍照或相册'];
-				this.sizeTypeIndex = 2;
-				this.sizeType = ['压缩', '原图', '压缩或原图'];
-				this.countIndex = 8;
+			this.sourceTypeIndex = 2;
+			this.sourceType = ['拍照', '相册', '拍照或相册'];
+			this.sizeTypeIndex = 2;
+			this.sizeType = ['压缩', '原图', '压缩或原图'];
+			this.countIndex = 8;
 		}
 	}
 </script>
 
 <style>
-	.fab-box {
-		position: fixed;
+	/* tab bar */
+	.ul-uni-tab-bar {
 		display: flex;
-		justify-content: center;
-		align-items: center;
-		z-index: 2;
-		width: 100%;
-		height: 110upx;
-	}
-
-	.fab-box.top {
-		width: 60upx;
-		height: 60upx;
-		right: 30upx;
-		bottom: 60upx;
-		border: 1px #5989b9 solid;
-		background: #6699cc;
-		border-radius: 10upx;
-		color: #fff;
-		transition: all 0.3;
-		opacity: 0;
-	}
-
-	.fab-box.active {
-		opacity: 1;
-	}
-
-	.fab-box.fab {
-		z-index: 10;
-		height: 110upx;
-	}
-
-	.fab-box.fab.leftBottom {
-		/* left: 30upx;*/
-		bottom: 5upx;
-		height: 110upx;
-	}
-
-	.fab-box.fab.leftTop {
-		left: 30upx;
-		top: 80upx;
-		/* #ifdef H5 */
-		top: calc(80upx + var(--window-top));
-		/* #endif */
-	}
-
-	.fab-box.fab.rightBottom {
-		right: 30upx;
-		bottom: 60upx;
-	}
-
-	.fab-box.fab.rightTop {
-		right: 30upx;
-		top: 80upx;
-		/* #ifdef H5 */
-		top: calc(80upx + var(--window-top));
-		/* #endif */
-	}
-
-	.fab-circle {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		position: absolute;
-		width: 100%;
-		height: 110upx;
-		background: #3c3e49;
-		padding: 3upx;
-		/* background: #5989b9; */
-		/* border-radius: 50%; */
-		box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.2);
-		z-index: 11;
-	}
-
-	.fab-circle.left {
-		left: 0;
-	}
-
-	.fab-circle.right {
-		right: 0;
-	}
-
-	.fab-circle.top {
-		top: 0;
-	}
-
-	.fab-circle.bottom {
-		bottom: 0;
-	}
-
-	.fab-circle .icon-jia {
-		color: #ffffff;
-		font-size: 50upx;
-		transition: all 0.3s;
-	}
-
-	.fab-circle .icon-jia.active {
-		transform: rotate(135deg);
-	}
-
-	.fab-content {
-		background: #6699cc;
-		box-sizing: border-box;
-		display: flex;
-		border-radius: 100upx;
+		flex: 1;
+		flex-direction: column;
 		overflow: hidden;
-		box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.1);
-		transition: all 0.2s;
-		width: 110upx;
-	}
-
-	.fab-content.left {
-		justify-content: flex-start;
-	}
-
-	.fab-content.right {
-		justify-content: flex-end;
-	}
-
-	.fab-content.flexDirection {
-		flex-direction: column;
-		justify-content: flex-end;
-	}
-
-	.fab-content.flexDirectionStart {
-		flex-direction: column;
-		justify-content: flex-start;
-	}
-
-	.fab-content.flexDirectionEnd {
-		flex-direction: column;
-		justify-content: flex-end;
-	}
-
-	.fab-content .fab-item {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		width: 110upx;
-		height: 110upx;
-		font-size: 24upx;
-		color: #fff;
-		opacity: 0;
-		transition: opacity 0.2s;
-	}
-
-	.fab-content .fab-item.active {
-		opacity: 1;
-	}
-
-	.fab-content .fab-item .content-image {
-		width: 50upx;
-		height: 50upx;
-		margin-bottom: 5upx;
-	}
-
-	.fab-content .fab-item.first {
-		width: 110upx;
-	}
-
-	@font-face {
-		font-family: 'iconfont';
-		src: url('https://at.alicdn.com/t/font_1028200_xhbo4rn58rp.ttf?t=1548214263520') format('truetype');
-	}
-
-	.icon {
-		font-family: 'iconfont' !important;
-		font-size: 16px;
-		font-style: normal;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-	}
-
-	.icon-jia:before {
-		content: '\e630';
-	}
-
-	.icon-arrow-up:before {
-		content: '\e603';
+		height: 100%;
 	}
 	
-	/* 右侧图标 */
-	.eosfontright {
-		font-family: 'eosfont' !important;
-		font-size: 21px;
-		font-style: normal;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
+	.ul-uni-tab-bar .ul-list {
+		width: 750upx;
+		height: 100%;
 	}
-	.eosfontright-date:before{
-		content: '\e6d0';
+	
+	.ul-uni-swiper-tab {
+		width: 100%;
+		white-space: nowrap;
+		line-height: 80upx;
+		height: 80upx;
+		border-bottom: .1px solid #EAFFEA;
+		text-align: -webkit-center;
 	}
-	.eosfontright-type:before{
-		content: '\e748';
+	
+	.ul-swiper-tab-list {
+		font-size: 30upx;
+		width: 150upx;
+		display: inline-block;
+		text-align: center;
+		color: #555;
+	}
+	
+	.ul-uni-tab-bar .ul-swiper-box {
+		-webkit-box-flex: 1;
+		-webkit-flex: 1;
+		-ms-flex: 1;
+		flex: 1;
+		width: 100%;
+		height: calc(100% - 100rpx);
 	}
 	
 </style>

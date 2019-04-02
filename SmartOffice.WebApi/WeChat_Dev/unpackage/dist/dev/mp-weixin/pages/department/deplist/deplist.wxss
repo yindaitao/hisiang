@@ -37,7 +37,7 @@ page {
 	margin-top: 20rpx;
 	margin-bottom: 20rpx;
 }
-.search ._input.data-v-6aacbfa0 {
+.search input.data-v-6aacbfa0 {
 	width: 100%;
 	height: 20rpx;
 	background-color: #F3F3F3;

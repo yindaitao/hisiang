@@ -1,6 +1,25 @@
 <template>
-	<view style="word-spacing: inherit;">
-		<div class="lr-workspace-page">
+	<view>
+		<!-- style="word-spacing: inherit;" src="/static/componentBg.png"-->
+		<swiper indicator-dots="true" class="flex-wrap response" style="min-height: 243px;">
+			<swiper-item v-for="(img,key) in imgUrls" :key="key" class="flex-wrap response">
+				<image :src="img" mode="widthFix" class="response" />
+			</swiper-item>
+		</swiper>
+
+
+		<!-- <image src="/static/componentBg.png" mode="widthFix" class="response" /> -->
+		<view class="cu-list grid" :class="['col-' + gridCol,gridBorder?'':'no-border']">
+			<view :id="item.id" class="cu-item" v-for="(item,index) in iconList" :key="index" @click="itemClick">
+				<view :class="['icon-' + item.icon,'text-' + item.color]">
+					<view class="cu-tag badge" v-if="item.badge!=0">
+						<block v-if="item.badge!=1">{{item.badge>99?'99+':item.badge}}</block>
+					</view>
+				</view>
+				<text>{{item.name}}</text>
+			</view>
+		</view>
+		<!-- <div class="lr-workspace-page">
 			<div class="head">
 				<swiper indicator-dots="true">
 					<swiper-item v-for="(img,key) in imgUrls" :key="key">
@@ -24,9 +43,9 @@
 				<div id="ReseFundApp" class="appitem appitem2" data-value="a4687e41-7129-46fb-ad63-74ed364cde8e" @tap="itemClick">
 					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe621;</i></div> <span>备用金申请</span>
 				</div>
-				<!-- <div id="login" class="appitem appitem2" data-value="7c8a4d22-dbae-4f74-b644-e3ff25dc0890" @tap="itemClick">
+				<div id="login" class="appitem appitem2" data-value="7c8a4d22-dbae-4f74-b644-e3ff25dc0890" @tap="itemClick">
 					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe630;</i></div> <span>登录页</span>
-				</div> -->
+				</div>
 				<div id="userlist" class="appitem appitem2" data-value="36c5e09a-8068-461e-97be-fc6c62599ec6" @tap="itemClick">
 					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe630;</i></div> <span>用户管理</span>
 				</div>
@@ -36,11 +55,11 @@
 				<div id="tasklist" class="appitem appitem2" @tap="itemClick">
 					<div><i class="eosfont" style="color:#FFFFFF;font-weight: lighter;">&#xe630;</i></div><span>待办任务</span>
 				</div>
-				<!-- <div id="test" class="appitem appitem2" @tap="itemClick">
+				<div id="test" class="appitem appitem2" @tap="itemClick">
 					<div><i class="eosfont" style="color:#666666;">&#xe630;</i></div><span>全选测试</span>
-				</div> -->
+				</div>
 			</div>
-		</div>
+		</div> -->
 	</view>
 </template>
 
@@ -52,15 +71,85 @@
 		},
 		data() {
 			return {
+				iconList: [{
+						id: 'leaveApp',
+						icon: 'messagefill',
+						color: 'red',
+						badge: 120,
+						name: '请假申请'
+					}, {
+						id: 'costReim',
+						icon: 'moneybagfill',
+						color: 'orange',
+						badge: 1,
+						name: '费用报销'
+					}, {
+						id: 'costApp',
+						icon: 'rechargefill',
+						color: 'yellow',
+						badge: 0,
+						name: '费用申请'
+					}, {
+						id: 'payApp',
+						icon: 'brandfill',
+						color: 'olive',
+						badge: 22,
+						name: '付费申请'
+					}, {
+						id: 'ReseFundApp',
+						icon: 'goodsfill',
+						color: 'cyan',
+						badge: 0,
+						name: '备金申请'
+					}, {
+						id: 'userlist',
+						icon: 'group_fill',
+						color: 'blue',
+						badge: 0,
+						name: '用户管理'
+					}, {
+						id: 'deplist',
+						icon: 'taoxiaopu',
+						color: 'purple',
+						badge: 0,
+						name: '部门管理'
+					}, {
+						id: 'tasklist',
+						icon: 'noticefill',
+						color: 'mauve',
+						badge: 88,
+						name: '待办任务'
+					},
+					{
+						id: 'histasklist',
+						icon: 'circlefill',
+						color: 'green',
+						badge: 0,
+						name: '已办任务'
+					}
+					/* , {
+						icon: 'commandfill',
+						color: 'purple',
+						badge: 0,
+						name: '问答'
+					}, {
+						icon: 'brandfill',
+						color: 'mauve',
+						badge: 0,
+						name: '版权'
+					}, */
+				],
+				gridCol: 3,
+				gridBorder: false,
 				title: '这是段描述性的文字',
 				grids: ["../../../static/sp.png", "../../../static/c2.png", "../../../static/c3.png",
 					"../../../static/c4.png", "../../../static/c5.png", "../../../static/c6.png",
 					"../../../static/c7.png", "../../../static/c8.png", "../../../static/c9.png"
 				],
 				imgUrls: [
-					"../../../static/shuijiao.jpg",
-					"https://img-cdn-qiniu.dcloud.net.cn/uniapp/images/muwu.jpg",
-					"https://img-cdn-qiniu.dcloud.net.cn/uniapp/images/cbd.jpg"
+					"../../../static/componentBg.png",
+					"../../../static/BasicsBg.png",
+					"../../../static/shuijiao.jpg"
 				],
 				grids1: [{
 						id: 1,
@@ -102,7 +191,7 @@
 						break;
 					case "costReim":
 						uni.navigateTo({
-							url: "/pages/costReim/form/form",
+							url: "/pages/costReim/list/list",
 							title: "费用报销"
 						})
 						break;
@@ -155,6 +244,11 @@
 					case "tasklist":
 						uni.navigateTo({
 							url: '/pages/task/tasklist/tasklist'
+						})
+						break;
+					case "histasklist":
+						uni.navigateTo({
+							url: '/pages/histasklist/histasklist'
 						})
 						break;
 				}
