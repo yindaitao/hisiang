@@ -17,9 +17,14 @@ namespace SmartOffice.Models
         System.String  Creator { get; set; }
         
         /// <summary>
-        /// 部门代码
+        /// 更新人名称
         /// </summary>
-        System.String  OrganizationCode { get; set; }
+        System.String  Updator { get; set; }
+        
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        System.String  Organization { get; set; }
         
         /// <summary>
         /// 部门名称
@@ -27,19 +32,9 @@ namespace SmartOffice.Models
         System.String  OrganizationName { get; set; }
         
         /// <summary>
-        /// 更新人名称
-        /// </summary>
-        System.String  Updator { get; set; }
-        
-        /// <summary>
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
-        
-        /// <summary>
-        /// 附件路径
-        /// </summary>
-        System.String  Attachment { get; set; }
         
         /// <summary>
         /// 图片路径
@@ -54,7 +49,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        System.String  ReimbursementTypeID { get; set; }
+        System.String  ReimbursementTypeCode { get; set; }
         
         /// <summary>
         /// 报销类型名称

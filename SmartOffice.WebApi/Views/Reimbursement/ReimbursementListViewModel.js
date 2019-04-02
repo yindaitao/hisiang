@@ -4,7 +4,6 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ReimbursementModel: "Views/Models/ReimbursementModel",
-        //ReimbursementViewModel: "Views/Reimbursement/ReimbursementViewModel",
         ReimbursementViewModel: "Views/Reimbursement/ReimbursementViewModel",
     },
 });
@@ -18,11 +17,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
 
             //模块Id
             self.modelId = options.modelId;
-
-            //通用查询条件
-            self.Conditions = [
-                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }              
-            ];
+            
             //Model
             var myReimbursementModel = new ReimbursementModel();
 
@@ -31,14 +26,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
 
             //绑定对象到UI
             self.ReimbursementList = ko.observableArray();
-
-            //定义我需要查询的
-            self.ReimbursementLists = {
-                //selectedDocEntry: ko.observable(),
-                selectedBPCode: ko.observable(),
-                BeginCreateDate: ko.observable(),
-                EndCreateDate: ko.observable(),
-            }
+            
 
             //ViewModel初始化
             self.initialize = function () {
@@ -196,6 +184,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     app.message(e);
                 }
             }
+
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
@@ -267,6 +256,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     app.message(e);
                 }
             }   
+
             //根据指定的对象类型和对象内容，打开指定的单据
             var openDocument = function (app, BusinessOrderType, baseObject) {
                 var registerModelId = app.newGuid(BusinessOrderType);
@@ -320,96 +310,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     app.message(e);
                 }
             }
-
-            ////////////客户//////////////////////////////////////////////////////////
-            {
-                //获取客户
-                self.selectedBPCodeEvent = function (conditions) {
-                    try {
-                        var conds = [
-                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            { FieldName: "IsCustomer", Operation: "EQUAL", ConditionValue: "Y" }
-                        ];
-                        if (conditions) {
-                            conds = conditions;
-                        }
-                        var args = {
-                            url: "api/Customer/GetCustomers",
-                            isSingle: true,
-                            title: "请选择客户",
-                            searchField: "名称",
-                            primaryKey: "BPCode",
-                            init: {
-                                fields: [
-                                    { name: "CustomerId", description: "编码", width: 80 },
-                                    { name: "CustomerName", description: "名称", width: 250 },
-                                ]
-                            },
-                            model: function (Customer) {
-                                var myself = this;
-                                myself.Choosed = ko.observable(false);
-                                myself.CustomerId = ko.observable(Customer.CustomerId);
-                                myself.CustomerName = ko.observable(Customer.CustomerName);
-                            },
-                            searchCriteria: {
-                                LoadChildren: "NoLoad",
-                                Conditions: conds
-                            },
-                            selectedCallBack: function (selectedData) {
-                                self.ReimbursementLists.selectedBPCode(selectedData.CustomerId);
-                                //self.PreReceiptPaymentRequest.BPName(selectedData.CustomerName);
-                            },
-                            noSelectedValueCallBack: function () {
-                                if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    self.ReimbursementLists.selectedBPCode(null);
-                                    //self.PreReceiptPaymentRequest.BPName(null);
-                                }
-                            }
-                        }
-                        Common.ChooseFormList.show(app, args);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                }
-
-                //客户值发生改变时触发
-                self.changeBPCodeEvent = function (value) {
-                    try {
-                        app.loading(true);
-                        var conditions = [
-                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            { FieldName: "CustomerId", Operation: "CONTAIN", ConditionValue: value },
-                        ];
-                        //获取客户
-                        var criteria = {
-                            type: "Search",
-                            Parameter: {
-                                LoadChildren: "NoLoad",
-                                Conditions: conditions,
-                            },
-                        };
-                        var response = Common.Utilities.ajaxAsync("api/Customer/GetCustomers", criteria);
-                        if (response.RecordCount >= 1) {
-                            if (response.RecordCount === 1) {
-                                self.ReimbursementLists.selectedBPCode(response.data[0].CustomerId);
-                                //self.PreReceiptPaymentRequest.BPName(response.data[0].CustomerName);
-                            } else {
-                                self.selectedBPCodeEvent(conditions)
-                            }
-                        } else {
-                            self.ReimbursementLists.selectedBPCode(null);
-                            //self.PreReceiptPaymentRequest.BPName(null);
-                            app.message("您输入的值不存在，请重新输入");
-                        }
-                    }
-                    catch (e) {
-                        app.message(e);
-                    } finally {
-                        app.loading(false);
-                    }
-                }
-            }
-
+        
 
         }
         return ReimbursementListViewModel;

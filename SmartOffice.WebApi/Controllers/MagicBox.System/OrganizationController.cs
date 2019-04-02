@@ -88,7 +88,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new OrganizationManager();
-                return manager.Save(Entity, CurrentUserId.Value);
+                return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -108,7 +108,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new OrganizationManager();
-                return manager.Delete(Code, CurrentUserId.Value);
+                return manager.Delete(Code, CurrentUserId);
             }
             catch (Exception ex)
             {

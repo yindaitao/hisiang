@@ -16,30 +16,25 @@
                         <div class="row">
                             
                             <div class="col-sm-9">
-                                <!-- ko if:ReceiptPaymentRequest.Approve()!=="Yes" -->
+                                <!-- ko if:Reimbursement.Approve()!=="Yes" -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                
                                 <!-- /ko -->
-
-                                <!--<button type="button" class="btn btn-default  btn-sm"
-                                        data-bind="click:CopytoReceiptPaymentEvent,enable:isSave()===false && ReceiptPaymentRequest.Canceled()==='No' ">
-                                    复制到收款
-                                </button>-->
                             </div>
                             
                             <div class="col-sm-1">
-                                <!-- ko if:ReceiptPaymentRequest.Canceled()==='Yes'-->
+                                <!-- ko if:Reimbursement.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:ReceiptPaymentRequest.Approve()==="Yes" -->
-                                <!-- ko if:ReceiptPaymentRequest.ApproveStatus()==="Pending" -->
+                                <!-- ko if:Reimbursement.Approve()==="Yes" -->
+                                <!-- ko if:Reimbursement.ApproveStatus()==="Pending" -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
-                                <!-- ko if: ReceiptPaymentRequest.Approve()==='Yes' && ReceiptPaymentRequest.ApproveStatus()==='Rejected' -->
+                                <!-- ko if: Reimbursement.Approve()==='Yes' && Reimbursement.ApproveStatus()==='Rejected' -->
                                 <span class="label label-danger label-tag-lg">已拒绝</span>
                                 <!-- /ko -->
-                                <!-- ko if: (ReceiptPaymentRequest.Closed()==='Yes' && ReceiptPaymentRequest.DocStatus()==='Close')-->
+                                <!-- ko if: (Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close')-->
                                 <span class="label label-success label-tag-lg">已结单</span>
                                 <!-- /ko -->
                                 <!-- /ko -->
@@ -150,7 +145,7 @@
                                 <div class="col-sm-2 col-sm-offset-1">
                                     <div class="ReimbursementImage">
                                         <img id="HtmlStringTemplate-Attachment" class="ReimbursementImage"
-                                             data-bind="attr:{src:Reimbursement.Attachment},click:showAttaEvent.bind($element,$element)" />
+                                             data-bind="attr:{src:Reimbursement.Imgs},click:showAttaEvent.bind($element,$element)" />
                                     </div>
                                 </div>
                                 <div class="col-sm-1">
@@ -162,9 +157,9 @@
                                                             ,successCallback:uploadComplated
                                                             ,allwaysShow:true" style="display:inline-block">上传</my-upload>
                                     </div>
-                                    <!-- ko if:Common.Utilities.isEmpty(ReceiptPaymentRequest.Attachment())===false-->
+                                    <!-- ko if:Common.Utilities.isEmpty(Reimbursement.Imgs())===false-->
                                     <div class="row">
-                                        <div class="col-sm-6" data-bind="visible:Reimbursement.Attachment()">
+                                        <div class="col-sm-6" data-bind="visible:Reimbursement.Imgs()">
                                             <button type="button" class="btn btn-default btn-xs btn-block NoAuthorziation"
                                                     data-bind="click:downloadAttachmentEvent">
                                                 下载
@@ -212,7 +207,7 @@
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <!-- ko if:ReceiptPaymentRequest.Approve()!=="Yes"||(ReceiptPaymentRequest.Approve()==="Yes"&&ReceiptPaymentRequest.ApproveStatus()==='Rejected') -->
+                    <!-- ko if:Reimbursement.Approve()!=="Yes"||(Reimbursement.Approve()==="Yes"&&Reimbursement.ApproveStatus()==='Rejected') -->
                     <button type="button" class="btn btn-default" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
                     <!-- /ko -->
                     <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>

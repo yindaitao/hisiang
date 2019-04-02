@@ -77,7 +77,6 @@
     <Compile Include="Common\Common.cs" />
     <Compile Include="Common\DESEncrypt.cs" />
     <Compile Include="Common\DocumentData.cs" />
-    <Compile Include="Common\FieldMapping.cs" />
     <Compile Include="Common\JsonHelper.cs" />
     <Compile Include="Common\LinkTableCondition\LinkConditionHelper.cs" />
     <Compile Include="Common\MasterData.cs" />

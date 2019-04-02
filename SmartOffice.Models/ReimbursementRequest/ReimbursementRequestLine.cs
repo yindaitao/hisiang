@@ -8,18 +8,18 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 费用报销明细
+    /// 费用报销申请明细
     /// </summary>
-    public class ReimbursementLine : BusinessObjectBase, IReimbursementLine
+    public class ReimbursementRequestLine : BusinessObjectBase, IReimbursementRequestLine
     {
         /// <summary>
-        /// 费用报销明细
+        /// 费用报销申请明细
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "ReimbursementLine")]
+		[PropertyMapping(PropertyType = true, TableName = "ReimbursementRequestLine")]
         public override string TableName
         {
-            get { return "ReimbursementLine"; }
+            get { return "ReimbursementRequestLine"; }
         }
         #region properties
         
@@ -32,37 +32,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-
-        /// <summary>
-        /// 取消
-        /// </summary>
-        [PropertyMapping(FieldName = "Canceled", DbType = typeof(String), IsPrimary = true)]
-        public Enumerator.emYesOrNo Canceled
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Canceled"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Canceled", value); }
-        }
-
-        /// <summary>
-        /// 关闭
-        /// </summary>
-        [PropertyMapping(FieldName = "Closed", DbType = typeof(String), IsPrimary = true)]
-        public Enumerator.emYesOrNo Closed
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Closed"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Closed", value); }
-        }
-
-        /// <summary>
-        /// 关闭
-        /// </summary>
-        [PropertyMapping(FieldName = "DocStatus", DbType = typeof(String), IsPrimary = true)]
-        public Enumerator.emLineStatus LineStatus
-        {
-            get { return this.GetPropertyValue<Enumerator.emLineStatus>("DocStatus"); }
-            set { this.SetPropertyValue<Enumerator.emLineStatus>("DocStatus", value); }
-        }
-
+        
         /// <summary>
         /// 行号
         /// </summary>
@@ -114,6 +84,39 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 行状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "LineStatus", DbType = typeof(String), DefaultValue = "O")]
+        public Enumerator.emLineStatus LineStatus
+        {
+            get { return this.GetPropertyValue<Enumerator.emLineStatus>("LineStatus"); }
+            set { this.SetPropertyValue<Enumerator.emLineStatus>("LineStatus", value); }
+        }
+        
+        /// <summary>
+        /// 关闭
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Closed", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo Closed
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Closed"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Closed", value); }
+        }
+        
+        /// <summary>
+        /// 取消
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Canceled", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo Canceled
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Canceled"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Canceled", value); }
+        }
+        
+        /// <summary>
         /// 金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
@@ -147,17 +150,17 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(Int32))]
-        public System.Int32 ReimbursementTypeCode
+        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]
+        public System.String ReimbursementTypeCode
         {
-            get { return this.GetPropertyValue<System.Int32>("ReimbursementTypeCode"); }
-            set { this.SetPropertyValue<System.Int32>("ReimbursementTypeCode", value); }
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
         }
         
         /// <summary>
         /// 报销类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeCode", RightField = "ReimbursementTypeCode")]
         public System.String ReimbursementTypeName
         {
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
@@ -214,12 +217,12 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 费用报销明细构造函数
+        /// 费用报销申请明细构造函数
         /// </summary>
-        public ReimbursementLine()
+        public ReimbursementRequestLine()
         {
             
-            this.ObjectType = "Reimbursement";
+            this.ObjectType = "ReimbursementRequest";
         }
     }
 }

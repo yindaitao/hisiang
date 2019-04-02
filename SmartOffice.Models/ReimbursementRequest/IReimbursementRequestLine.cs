@@ -5,9 +5,9 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 费用报销明细
+    /// 费用报销申请明细
     /// </summary>
-    public interface IReimbursementLine : IBusinessObjectBase , IDocumentLine
+    public interface IReimbursementRequestLine : IBusinessObjectBase , IDocumentLine
     {
         #region properties
         
@@ -29,7 +29,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        System.Int32  ReimbursementTypeCode { get; set; }
+        System.String  ReimbursementTypeCode { get; set; }
         
         /// <summary>
         /// 报销类型名称

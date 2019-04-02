@@ -84,7 +84,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new AuthorizationManager();
-                return manager.Save(request, CurrentUserId.Value);
+                return manager.Save(request, CurrentUserId);
             }
             catch (Exception ex)
             {

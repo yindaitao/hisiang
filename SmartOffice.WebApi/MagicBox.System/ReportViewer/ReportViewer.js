@@ -53,7 +53,7 @@ define(['Enumerator', 'ReportModel'],
                     if (response.RecordCount >= 1) {
                         //self.Report = ko.mapping.toJS(self.Report, {}, response.data[0]);
                         Common.Utilities.InitNewObject(myModel.Report, response.data[0], self.Report);
-                        let reportParameters = self.Report.ReportParameters;                        
+                        let reportParameters = self.Report.ReportParameters;
                         if (typeof reportParameters() === "string") {
                             app.message("报表无法执行，请联系管理员【" + reportParameters() + "】");
                             return;
@@ -82,21 +82,30 @@ define(['Enumerator', 'ReportModel'],
                                 bindEventHandle: {
                                     ReportRunning: function () {
                                         var thisSelf = this;
-                                        //debugger
                                         self.Parameters(thisSelf.reportParameters());
                                         //执行报表
                                         reportRunning(thisSelf.reportParameters);
 
                                         thisSelf.closing();
                                     },
-                                    Resetting: function () { },
+                                    Download: function () {
+                                        var thisSelf = this;
+                                        self.Parameters(thisSelf.reportParameters());
+                                        reportDownload(thisSelf.reportParameters);
+                                    },
+                                    Resetting: function () {
+                                        var thisSelf = this;
+                                        for (var item in thisSelf.reportParameters()) {
+                                            (thisSelf.reportParameters()[item]).ParameterValue(null);
+                                        }
+                                    },
                                     cancel: function () {
                                         var thisSelf = this;
                                         self.closing();
                                         thisSelf.closing();
                                     },
                                     //获取报表参数需要的值
-                                    selectedParaValueEvent: function (conditions) {                                        
+                                    selectedParaValueEvent: function (conditions) {
                                         try {
                                             app.loading(true);
                                             //conditions  当前对象
@@ -105,10 +114,10 @@ define(['Enumerator', 'ReportModel'],
                                             var reg = new RegExp("HtmlStringTemplate", "g");
                                             var newString = self.modelId + "ddddddddddddddddd";
                                             htmlContent = htmlContent.replace(reg, newString);
-                                            
+
                                             var args_SelectValue = {
                                                 init: {
-                                                    title: "选择参数",
+                                                    title: "选择参数 ~ " + conditions.PlainData().substr(1, conditions.PlainData().length - 2),
                                                     data: {
                                                         results: ko.observableArray(),
                                                         fields: ko.observableArray(),
@@ -119,7 +128,10 @@ define(['Enumerator', 'ReportModel'],
 
                                                         selectedAll: ko.observable(false),
                                                         selectedCounter: ko.observable(0),
-                                                        isSingle: ko.observable(false),
+                                                        dataList: ko.observableArray(),
+                                                        selectedList: ko.observableArray(),
+
+                                                        isSingle: conditions.ChooseType() === "Multiple" ? false : true,
                                                         modelid: newString,
                                                         messagegridview: new MagicBox.GridView(),
                                                         sqlPara: '',
@@ -145,105 +157,8 @@ define(['Enumerator', 'ReportModel'],
                                                             dataType: "json",
                                                             contentType: "application/json",
                                                             data: {
-                                                                Conditions: [
-                                                                    {
-                                                                        FieldName: "DocEntry"
-                                                                        , Operation: "EQUAL"
-                                                                        , ConditionValue: self.ReportId()
-                                                                    }
-                                                                ],
-                                                                ChildCriterias: [{
-                                                                    BusinessObjectSearchType: "Filter"
-                                                                    , BusinessObjectTypeName: "IReportParameter"
-                                                                    ,
-                                                                    Conditions: [
-
-                                                                        {
-                                                                            FieldName: "DocEntry"
-                                                                            , Operation: "EQUAL"
-                                                                            , ConditionValue: conditions.DocEntry()
-                                                                            , Relationship: "AND"
-                                                                        },
-                                                                        {
-                                                                            FieldName: "LineNum"
-                                                                            , Operation: "EQUAL"
-                                                                            , ConditionValue: conditions.LineNum()
-                                                                            , Relationship: "AND"
-                                                                        },
-                                                                        "《"+sss.data.sqlPara+"》"
-                                                                    ],
-                                                                }]
-                                                            },
-                                                        };
-                                                        sss.data.messagegridview.dataLoading(args);
-                                                        
-                                                        ko.computed(function () {
-                                                            var State = sss.data.messagegridview.loading();
-                                                            
-                                                            if (State === false && sss.data.searchFields().length <= 0) {
-                                                                sss.data.searchFields([]);
-                                                                for (var i in sss.data.fields()) {
-                                                                    var line = sss.data.fields()[i];
-                                                                    sss.data.searchFields.push({ Code: line.Name, Name: line.Name });
-                                                                    if (line.Name === sss.data.searchFields() || line.description === sss.data.searchFields()) {
-                                                                        sss.data.currentSearchFieldName(line.Name);
-                                                                    }
-                                                                }
-                                                                app.loading(State);
-                                                            }
-                                                            
-                                                        });
-                                                    }
-                                                },
-                                                bindEventHandle: {
-                                                    cancel: function (parent) {                                                        
-                                                        if (parent != undefined) {
-                                                            parent.closing();
-                                                        }
-                                                        else {
-                                                            var thisSelf = this;
-                                                            //self.closing();
-                                                            thisSelf.closing();
-                                                        }
-                                                        
-                                                    },
-                                                    searchEvent: function () {
-                                                        try {
-                                                            //debugger
-                                                            //var childObject = options.loadChildObject;
-                                                            //var chooseListCriteria = {
-                                                            //    noChlidLoad: options.noChlidLoad,
-                                                            //    Conditions: options.searchCriteria.Conditions || options.searchCriteria.conditions || [],
-                                                            //    ChildCriterias: [{ BusinessObjectTypeName: options.loadChildName, Conditions: [] }]
-                                                            //};
-                                                            //var baseConditions = InitConditions(chooseListCriteria.Conditions);
-                                                            //var filterConditions = [];
-                                                            //var fieldName = "";
-                                                            //if (Common.Utilities.isEmpty(childObject) === false) {
-                                                            //    baseConditions = InitConditions(chooseListCriteria.ChildCriterias[0].Conditions);
-                                                            //    if (!Common.Utilities.isEmpty(self.currentFieldValue()) === false) {
-                                                            //        var ChildCondition = { FieldName: self.currentSearchFieldName(), Operation: "CONTAIN", ConditionValue: self.currentFieldValue() };
-                                                            //        filterConditions.push(ChildCondition);
-                                                            //    }
-                                                            //    chooseListCriteria.ChildCriterias[0].Conditions = ConcatConditions(baseConditions, filterConditions);
-                                                            //}
-                                                            //else {
-                                                            //    if (Common.Utilities.isEmpty(self.currentFieldValue()) === false) {
-                                                            //        var searchCondition = { FieldName: self.currentSearchFieldName(), Operation: "CONTAIN", ConditionValue: self.currentFieldValue() }
-                                                            //        filterConditions.push(searchCondition);
-                                                            //    }
-                                                            //    chooseListCriteria.Conditions = ConcatConditions(baseConditions, filterConditions);
-                                                            //}
-                                                            var ddd = this;                                                            
-                                                            //查询条件
-                                                            ddd.sqlPara = ddd.currentSearchFieldName() + "|" + ddd.currentFieldValue();
-
-                                                            var args = {
-                                                                url: "api/ReportViewer/GetReportParameterSelectTable",
-                                                                type: "POST",
-                                                                dataType: "json",
-                                                                contentType: "application/json",
-                                                                data: {
+                                                                isSingle: sss.data.isSingle,
+                                                                ParameterRequest: {
                                                                     Conditions: [
                                                                         {
                                                                             FieldName: "DocEntry"
@@ -253,29 +168,125 @@ define(['Enumerator', 'ReportModel'],
                                                                     ],
                                                                     ChildCriterias: [{
                                                                         BusinessObjectSearchType: "Filter"
-                                                                        , BusinessObjectTypeName: "IReportParameter"
+                                                                        , BusinessObjectTypeName: "ReportParameter"
                                                                         ,
                                                                         Conditions: [
 
                                                                             {
                                                                                 FieldName: "DocEntry"
                                                                                 , Operation: "EQUAL"
-                                                                                , ConditionValue: ddd.Dialog.DocEntry()
+                                                                                , ConditionValue: conditions.DocEntry()
                                                                                 , Relationship: "AND"
                                                                             },
                                                                             {
                                                                                 FieldName: "LineNum"
                                                                                 , Operation: "EQUAL"
-                                                                                , ConditionValue: ddd.Dialog.LineNum()
-                                                                                , Relationship: "AND"
+                                                                                , ConditionValue: conditions.LineNum()
+                                                                                //, Relationship: "AND"
                                                                             },
-                                                                            "《" + ddd.sqlPara + "》"
+                                                                            "《" + sss.data.sqlPara + "》"
                                                                         ],
                                                                     }]
+                                                                }
+                                                            },
+                                                        };
+                                                        sss.data.messagegridview.dataLoading(args);
+
+                                                        ko.computed(function () {
+                                                            var State = sss.data.messagegridview.loading();
+
+                                                            if (State === false && sss.data.searchFields().length <= 0) {
+                                                                sss.data.searchFields([]);
+                                                                for (var i in sss.data.fields()) {
+                                                                    var line = sss.data.fields()[i];
+                                                                    if (sss.data.isSingle === false) {
+                                                                        if (line.Name !== "Choosed") {
+                                                                            sss.data.searchFields.push({ Code: line.Name, Name: line.Name });
+                                                                        }
+                                                                    } else {
+                                                                        sss.data.searchFields.push({ Code: line.Name, Name: line.Name });
+                                                                    }
+                                                                    if (line.Name === sss.data.searchFields() || line.description === sss.data.searchFields()) {
+                                                                        sss.data.currentSearchFieldName(line.Name);
+                                                                    }
+                                                                }
+                                                                app.loading(State);
+                                                            }
+
+                                                        });
+
+
+                                                        //已择选的记录数
+                                                        ko.computed(function () {
+                                                            var counter = sss.data.selectedList().length;
+                                                            if (counter <= 0) {
+                                                                sss.data.selectedAll(false);
+                                                            }
+                                                            sss.data.selectedCounter(counter);
+                                                        });
+
+                                                    }
+                                                },
+                                                bindEventHandle: {
+                                                    cancel: function (parent) {
+                                                        if (parent != undefined) {
+                                                            parent.closing();
+                                                        }
+                                                        else {
+                                                            var thisSelf = this;
+                                                            //self.closing();
+                                                            thisSelf.closing();
+                                                        }
+
+                                                    },
+                                                    searchEvent: function () {
+                                                        try {
+                                                            //报表查询参数对象
+                                                            var reportParameterSalectObject = this;
+                                                            //查询条件
+                                                            reportParameterSalectObject.sqlPara = reportParameterSalectObject.currentSearchFieldName() + "|" + reportParameterSalectObject.currentFieldValue();
+
+                                                            var args = {
+                                                                url: "api/ReportViewer/GetReportParameterSelectTable",
+                                                                type: "POST",
+                                                                dataType: "json",
+                                                                contentType: "application/json",
+                                                                data: {
+                                                                    isSingle: reportParameterSalectObject.isSingle(),
+                                                                    ParameterRequest: {
+                                                                        Conditions: [
+                                                                            {
+                                                                                FieldName: "DocEntry"
+                                                                                , Operation: "EQUAL"
+                                                                                , ConditionValue: self.ReportId()
+                                                                            }
+                                                                        ],
+                                                                        ChildCriterias: [{
+                                                                            BusinessObjectSearchType: "Filter"
+                                                                            , BusinessObjectTypeName: "ReportParameter"
+                                                                            ,
+                                                                            Conditions: [
+
+                                                                                {
+                                                                                    FieldName: "DocEntry"
+                                                                                    , Operation: "EQUAL"
+                                                                                    , ConditionValue: reportParameterSalectObject.Dialog.DocEntry()
+                                                                                    , Relationship: "AND"
+                                                                                },
+                                                                                {
+                                                                                    FieldName: "LineNum"
+                                                                                    , Operation: "EQUAL"
+                                                                                    , ConditionValue: reportParameterSalectObject.Dialog.LineNum()
+                                                                                    , Relationship: "AND"
+                                                                                },
+                                                                                "《" + reportParameterSalectObject.sqlPara + "》"
+                                                                            ],
+                                                                        }]
+                                                                    }
                                                                 },
                                                             };
                                                             //加载数据
-                                                            ddd.messagegridview.dataLoading(args);
+                                                            reportParameterSalectObject.messagegridview.dataLoading(args);
 
                                                         } catch (e) {
                                                             app.message(e);
@@ -284,13 +295,89 @@ define(['Enumerator', 'ReportModel'],
                                                     enterKey: function () {
 
                                                     },
-                                                    selectedAllEvent: function () {
-
+                                                    selectedAllEvent: function (item, parent, element) {
+                                                        try {
+                                                            var value = $(element).prop("checked");
+                                                            if (value) {
+                                                                var i = 0;
+                                                                for (var i1 in parent.results()) {
+                                                                    var line1 = parent.results()[i1];
+                                                                    if (line1.Choosed === "N") {
+                                                                        $($(element).parent().parent().parent().parent().parent().parent().next().find("input[type='checkbox']")[i]).prop("checked", true);
+                                                                        line1.Choosed = "Y";
+                                                                        parent.selectedList.push(line1);
+                                                                    }
+                                                                    i++;
+                                                                }
+                                                            }
+                                                            else {
+                                                                var i = 0;
+                                                                for (var i2 in parent.results()) {
+                                                                    var line2 = parent.results()[i2];
+                                                                    if (line2.Choosed === "Y") {
+                                                                        $($(element).parent().parent().parent().parent().parent().parent().next().find("input[type='checkbox']")[i]).prop("checked", false);
+                                                                        line2.Choosed = "N";
+                                                                        parent.eventHandle.removeSelectedLine(line2, parent);
+                                                                    }
+                                                                    i++;
+                                                                }
+                                                            }
+                                                            return true;
+                                                        } catch (e) {
+                                                            app.message(e);
+                                                        }
                                                     },
-                                                    Selected: function () {
-
+                                                    Selected: function (parent, event) {
+                                                        try {
+                                                            var Dialog = parent.Dialog;
+                                                            //根据para表里的参数名称赋值
+                                                            var paraValue = "";
+                                                            for (var i in parent.selectedList()) {
+                                                                paraValue += parent.selectedList()[i][Dialog.SelectFieldName()] + ",";
+                                                            }
+                                                            Dialog.ParameterValue(paraValue);
+                                                            parent.eventHandle.cancel(parent);
+                                                        } catch (e) {
+                                                            app.message(e);
+                                                        }
                                                     },
-                                                    selectedLineEvent: function (parent,line) {                                                            
+                                                    //移除已选择的行
+                                                    removeSelectedLine: function (line, parent) {
+                                                        for (var i = 0 in parent.selectedList()) {
+                                                            var deleteline = parent.selectedList()[i];
+                                                            if (deleteline === line) {
+                                                                parent.selectedList.remove(deleteline);
+                                                                break;
+                                                            }
+                                                        }
+                                                    },
+                                                    //选择行事件
+                                                    selectedLineCheckboxChangedEvent: function (line, parent, element) {
+                                                        try {
+                                                            var value = $(element).prop("checked");
+                                                            if (value) {
+                                                                var flag = false;
+                                                                for (var i in parent.dataList()) {
+                                                                    var myline = parent.dataList()[i];
+                                                                    if (myline === line) {
+                                                                        flag = true;
+                                                                    }
+                                                                }
+                                                                if (flag === false) {
+                                                                    line.Choosed = "Y";
+                                                                    parent.selectedList.push(line);
+                                                                }
+                                                            }
+                                                            else {
+                                                                line.Choosed = "N";
+                                                                parent.eventHandle.removeSelectedLine(line, parent);
+                                                            }
+                                                            return true;
+                                                        } catch (e) {
+                                                            app.message(e);
+                                                        }
+                                                    },
+                                                    selectedLineEvent: function (parent, line) {
                                                         var Dialog = parent.Dialog;
                                                         //根据para表里的参数名称赋值
                                                         Dialog.ParameterValue(line[Dialog.SelectFieldName()]);
@@ -306,39 +393,6 @@ define(['Enumerator', 'ReportModel'],
                                             Common.message.ShowCustomer(app, args_SelectValue);
 
                                             app.loading(false);
-                                            //var args = {
-                                            //    url: "api/ReportViewer/GetReportParameterSelectTable",
-                                            //    isSingle: true,
-                                            //    title: "请选择业务伙伴联系人",
-                                            //    searchField: "联系人",
-                                            //    primaryKey: "BPCode",
-                                            //    init: {
-                                            //        //fields: [
-                                            //        //    { name: "Name", description: "联系人", width: 250 },
-                                            //        //    { name: "Phone1", description: "电话", width: 250 },
-                                            //        //]
-                                            //    },
-                                            //    model: function (branch) {
-                                            //        var myself = this;
-                                            //        myself.Choosed = ko.observable(false);
-                                            //        myself.BPCode = ko.observable(branch.BPCode);
-                                            //        myself.LineNum = ko.observable(branch.LineNum);
-                                            //        myself.Name = ko.observable(branch.Name);
-                                            //        myself.Phone1 = ko.observable(branch.Phone1);
-                                            //    },
-                                            //    searchCriteria: conds,
-                                            //    selectedCallBack: function (selectedData) {
-                                            //        self.ReceiveRequest.CntctName(selectedData.Name);
-                                            //        self.ReceiveRequest.CntctPhone(selectedData.Phone1);
-                                            //    },
-                                            //    noSelectedValueCallBack: function () {
-                                            //        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            //            self.ReceiveRequest.CntctName(null);
-                                            //            self.ReceiveRequest.CntctPhone(null);
-                                            //        }
-                                            //    }
-                                            //}
-                                            //Common.ChooseFormList.show(app, args);
                                         } catch (e) {
                                             app.message(e);
                                         }
@@ -358,63 +412,6 @@ define(['Enumerator', 'ReportModel'],
                 }, function (error) {
                     app.message(error);
                 });
-                {
-                    ////获取报表的参数
-                    //Common.Utilities.ajax("api/ReportViewer/GetReportParameters", JSON.stringify(self.ReportId()), function (reportParameters) {
-
-                    //    if (typeof reportParameters === "string") {
-                    //        app.message("报表无法执行，请联系管理员【" + reportParameters + "】");
-                    //        return;
-                    //    }
-                    //    if (typeof reportParameters !== "string" && reportParameters.length > 0) {
-                    //        //有参数，弹出参数选择列表
-
-                    //        //隐藏报表窗体，显示查询参数窗体
-                    //        self.showViewer(false);
-
-                    //        var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/ReportViewer/ReportParameterDialog.html");
-                    //        //使用正则全部匹配
-                    //        var reg = new RegExp("HtmlStringTemplate", "g");
-                    //        var newString = self.modelId;
-                    //        htmlContent = htmlContent.replace(reg, newString);
-
-                    //        var args = {
-                    //            init: {
-                    //                title: self.ReportName() + " - 参数",
-                    //                data: {
-                    //                    reportParameters: reportParameters,
-                    //                },
-                    //                htmlContent: htmlContent,
-                    //            },
-                    //            bindEventHandle: {
-                    //                ReportRunning: function () {
-                    //                    var thisSelf = this;
-                    //                    self.Parameters(thisSelf.reportParameters);
-                    //                    //执行报表
-                    //                    reportRunning(thisSelf.reportParameters);
-
-                    //                    thisSelf.closing();
-                    //                },
-                    //                Resetting: function () { },
-                    //                cancel: function () {
-                    //                    var thisSelf = this;
-                    //                    self.closing();
-                    //                    thisSelf.closing();
-                    //                }
-                    //            }
-                    //        };
-
-                    //        Common.message.ShowCustomer(app, args);
-
-
-                    //    } else {
-                    //        //执行报表
-                    //        reportRunning(null);
-                    //    }
-                    //}, function (error) {
-                    //    app.message(error);
-                    //});
-                }
             }
 
 
@@ -478,7 +475,6 @@ define(['Enumerator', 'ReportModel'],
             //报表执行
             self.ReportRunning = function () {
                 try {
-                    //debugger
                     getReport();
                 }
                 catch (e) {
@@ -493,8 +489,9 @@ define(['Enumerator', 'ReportModel'],
                     return;
                 }
                 var xhr = new XMLHttpRequest();
-                if (options.async === undefined)
+                if (options.async === undefined) {
                     options.async = true;
+                }
                 xhr.open(options.type, options.url, options.async);
                 xhr.responseType = "blob";// "ms-stream";
                 xhr.setRequestHeader("Accept", options.dataType);
@@ -519,11 +516,9 @@ define(['Enumerator', 'ReportModel'],
             };
 
             //报表下载
-            self.ReportDownload = function () {
+            var reportDownload = function (parameters) {
                 try {
-                    //debugger
                     app.loading(true);
-
 
                     //下载参数
                     var options = {
@@ -537,7 +532,7 @@ define(['Enumerator', 'ReportModel'],
                         Parameter: {
                             ReportId: self.ReportId(),
                             ReportName: self.ReportName(),
-                            ReportParameters: ko.toJS(self.Parameters),
+                            ReportParameters: ko.toJS(parameters),
                         },
                     };
 
@@ -590,7 +585,12 @@ define(['Enumerator', 'ReportModel'],
                     app.loading(false);
                     app.message(e);
                 }
-            };
+            }
+
+            //报表下载
+            self.ReportDownload = function () {
+                reportDownload(self.Parameters);
+            }
             /*=================================================================================================*/
         }
     });

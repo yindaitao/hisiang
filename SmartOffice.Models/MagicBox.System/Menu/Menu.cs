@@ -4,8 +4,9 @@ using System.Linq;
 using System.Text;
 using MagicBox;
 using MagicBox.Core;
+using MagicBox.Core.Data;
 
-namespace SmartOffice.Models
+namespace MagicBox.Models
 {
     /// <summary>
     /// 菜单

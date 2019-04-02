@@ -9,8 +9,7 @@
             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                        bindField:$data.ParameterValue,
                                                        bindTitle:$data.PlainData().replace('{','').replace('}',''),
-                                                       selectEvent:$parent.eventHandle.selectedParaValueEvent.bind(null,$data),
-                                                       changedEvent:console.log(1)">
+                                                       selectEvent:$parent.eventHandle.selectedParaValueEvent.bind(null,$data)">
             </my-inputselectbox>
             <!--<input class="form-control input-sm" data-bind="value:$data.ParameterValue" />-->
             <!-- /ko -->
@@ -27,6 +26,7 @@
 <div class="row">
     <hr />
     <button class="btn btn-default" data-bind="click:eventHandle.ReportRunning">提交</button>
+    <button class="btn btn-default" data-bind="click:eventHandle.Download">下载</button>
     <button class="btn btn-default" data-bind="click:eventHandle.Resetting">重置</button>
     <button class="btn btn-default btn-right" data-bind="click:eventHandle.cancel">取消</button>
 </div>

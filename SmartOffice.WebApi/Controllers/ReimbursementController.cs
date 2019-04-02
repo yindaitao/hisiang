@@ -24,7 +24,7 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/Reimbursement/GetRecords")]
-        public WebApiResponse GetCustomerList(WebApiRequest request)
+        public WebApiResponse GetReimbursementList(WebApiRequest request)
         {
             try
             {
@@ -50,7 +50,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ReimbursementManager();
-                return manager.SaveEntity(Entity, CurrentUserId.Value);
+                return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -86,7 +86,7 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/Reimbursement/GetReimbursementDetail")]
-        public WebApiResponse GetDetail(WebApiRequest request)
+        public WebApiResponse GetReimbursementDetail(WebApiRequest request)
         {
             try
             {

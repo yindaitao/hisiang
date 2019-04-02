@@ -77,7 +77,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ReportViewerManager();
-                return manager.Save(reportObject.MenuId, reportObject.Report, CurrentUserId.Value ,Organization);
+                return manager.Save(reportObject.MenuId, reportObject.Report, CurrentUserId, Organization);
             }
             catch (Exception ex)
             {
@@ -106,6 +106,14 @@ namespace MagicBox.Controllers
             }
         }
         /// <summary>
+        /// 报表查询参数对象
+        /// </summary>
+        public class ParameterSelectObject
+        {
+            public object ParameterRequest;
+            public bool isSingle;
+        }
+        /// <summary>
         /// 根据报表参数 展示可选择表
         /// </summary>
         /// <param name="request"></param>
@@ -115,8 +123,16 @@ namespace MagicBox.Controllers
         [Route("api/ReportViewer/GetReportParameterSelectTable")]
         public ReportResult GetReportParameterSelectTable(WebApiRequest request)
         {
+            var obj = Newtonsoft.Json.JsonConvert.DeserializeObject<ParameterSelectObject>(request.Parameter.ToString());
+            var war = new WebApiRequest
+            {
+                pageIndex = request.pageIndex,
+                rowsPerPage = request.rowsPerPage,
+                type = request.type,
+                Parameter = obj.ParameterRequest
+            };
             var manager = new ReportViewerManager();
-            return manager.GetReportParameterSelectTable(request,CurrentUserId,BranchId,Organization);
+            return manager.GetReportParameterSelectTable(war, CurrentUserId, BranchId, Organization, obj.isSingle);
         }
         /// <summary>
         /// 执行报表
@@ -132,7 +148,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ReportViewerManager();
-                var result = manager.ReportRunning(request, CurrentUserId.Value , Organization);
+                var result = manager.ReportRunning(request, CurrentUserId, Organization);
                 return result;
             }
             catch (Exception ex)
@@ -155,7 +171,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ReportViewerManager();
-                var stream = manager.DownLoad(request, CurrentUserId.Value);
+                var stream = manager.DownLoad(request, CurrentUserId);
                 var result = new DownloadResult(stream);
                 return result;
             }

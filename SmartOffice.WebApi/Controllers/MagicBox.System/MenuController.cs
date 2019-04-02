@@ -1,7 +1,7 @@
 ﻿using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
+using MagicBox.Models;
 using MagicBox.WebApi;
-using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -29,7 +29,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new MenuManager();
-                return manager.GetMenu(CurrentUserId.Value, ParentMenuId);
+                return manager.GetMenu(CurrentUserId, ParentMenuId);
             }
             catch (Exception ex)
             {
@@ -79,7 +79,7 @@ namespace MagicBox.Controllers
                
                 var manager = new MenuManager();
 
-                return manager.UpdateMenu(menu,CurrentUserId.Value);
+                return manager.UpdateMenu(menu,CurrentUserId);
             }
             catch (Exception ex)
             {

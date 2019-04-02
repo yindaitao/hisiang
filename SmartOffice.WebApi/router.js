@@ -8,30 +8,31 @@
 define([
     'ReimbursementListViewModel'
 ], function (
-   ReimbursementListViewModel
+    ReimbursementListViewModel
 ) {
-    return new function () {
-        var self = this;
-        debugger
-        self.register = function (app, modelId, ModelCode) {
-            switch (ModelCode) {
-                case "ReimbursementList":
-                    //应收核销申请
-                    app.register({
-                        modelId: modelId,
-                        modelType: ModelCode,
-                        htmlURL: "Views/Reimbursement/ReimbursementList.html",
-                        factory: ReimbursementListViewModel,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        },
-                    });
-                    break;
+        return new function () {
+            var self = this;
 
-                default:
-                    app.message("正在建设中……");
-                    return;
+            self.register = function (app, modelId, ModelCode) {
+                switch (ModelCode) {
+                    case "ReimbursementList":
+                        //应收核销申请
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Reimbursement/ReimbursementList.html",
+                            factory: ReimbursementListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+                        });
+                        break;
+
+                    default:
+                        app.message("正在建设中……");
+                        return;
+                };
             };
-        };
+        }
     }
-});
+);

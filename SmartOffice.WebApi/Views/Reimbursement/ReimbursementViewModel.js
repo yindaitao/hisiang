@@ -3,7 +3,6 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        //SalesOrder: "Views/SalesOrder/SalesOrderViewModel",
         ReimbursementModel: "Views/Models/ReimbursementModel",
     },
 });
@@ -150,8 +149,8 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList'],
 
                             for (var i in self.Reimbursement.ReimbursementLines()) {
                                 var line = self.Reimbursement.ReimbursementLines()[i];
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Total())).toFixed(2));
-                                self.sum.openAmount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Total())).toFixed(2));
+                                //self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Total())).toFixed(2));
+                                //self.sum.openAmount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Total())).toFixed(2));
                             }
 
                             //记录状态
@@ -159,7 +158,7 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList'],
                             var status = self.Reimbursement.Status();
 
                             self.Reimbursement.Amount(self.sum.amount());
-                            self.Reimbursement.OpenAmount(self.sum.amount());
+                            //self.Reimbursement.OpenAmount(self.sum.amount());
 
                             //回写状态
                             self.Reimbursement.UIStatus(uiStatus);

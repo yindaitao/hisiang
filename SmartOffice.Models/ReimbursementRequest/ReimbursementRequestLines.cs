@@ -7,14 +7,14 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 费用报销明细集合
+    /// 费用报销申请明细集合
     /// </summary>
-    public class ReimbursementLines : BusinessObjectListBase<IReimbursement, ReimbursementLine>, IReimbursementLines
+    public class ReimbursementRequestLines : BusinessObjectListBase<IReimbursementRequest, ReimbursementRequestLine>, IReimbursementRequestLines
     {
         /// <summary>
-        /// 费用报销明细集合构造函数
+        /// 费用报销申请明细集合构造函数
         /// </summary>
-        public ReimbursementLines(IReimbursement parent)
+        public ReimbursementRequestLines(IReimbursementRequest parent)
             : base(parent)
         {
 
@@ -22,9 +22,9 @@ namespace SmartOffice.Models
         /// <summary>
         /// 创建对象
         /// </summary>
-        public override ReimbursementLine New()
+        public override ReimbursementRequestLine New()
         {
-            var line = new ReimbursementLine();
+            var line = new ReimbursementRequestLine();
             this.Add(line);
             return line;
         }
