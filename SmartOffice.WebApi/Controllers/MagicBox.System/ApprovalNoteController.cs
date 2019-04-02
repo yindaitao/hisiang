@@ -24,7 +24,7 @@ namespace MagicBox.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/ApprovalNote/GetApprovalNotes")]
         public WebApiResponse GetRecords(WebApiRequest request)
@@ -40,7 +40,7 @@ namespace MagicBox.Controllers
             }
         }
 
-        [Zip]
+        ///[Zip]
         [HttpGet]
         [Route("api/ApprovalNote/GetApprovalNotesone")]
         public string GetRecordsT()
@@ -64,7 +64,7 @@ namespace MagicBox.Controllers
         /// </summary>
         /// <param name="uiEntity"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/ApprovalNote/Save")]
         public WebApiResponse Save(ApprovalNote Entity)

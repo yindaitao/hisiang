@@ -65,7 +65,7 @@ namespace MagicBox.Controllers
         /// </summary>
         /// <param name="requst"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/ApprovalTemplate/GetApprovalStage")]
         public object GetApprovalStage(approvalRequest requst)

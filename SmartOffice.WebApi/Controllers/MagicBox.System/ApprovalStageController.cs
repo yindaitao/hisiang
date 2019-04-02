@@ -23,7 +23,7 @@ namespace MagicBox.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/ApprovalStage/GetApprovalStages")]
         public WebApiResponse GetRecords(WebApiRequest request)
@@ -44,7 +44,7 @@ namespace MagicBox.Controllers
         /// </summary>
         /// <param name="uiEntity"></param>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/ApprovalStage/Save")]
         public WebApiResponse Save(ApprovalStage Entity)
