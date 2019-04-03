@@ -44,8 +44,8 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/ReimbursementRequest/Save")]
-        public WebApiResponse Save(ReimbursementRequest Entity)
+        [Route("api/ReimbursementRequest/Add")]
+        public WebApiResponse Add(ReimbursementRequest Entity)
         {
             try
             {
@@ -57,6 +57,50 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/ReimbursementRequest/Update")]
+        public WebApiResponse Update(ReimbursementRequest Entity)
+        {
+            try
+            {
+                var manager = new ReimbursementRequestManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/ReimbursementRequest/Delete")]
+        public WebApiResponse Delete(ReimbursementRequest Entity)
+        {
+            try
+            {
+                var manager = new ReimbursementRequestManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
         /// <summary>
         /// 获取数据
         /// </summary>
