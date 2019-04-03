@@ -264,11 +264,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeID", DbType = typeof(String))]
-        public System.String ReimbursementTypeID
+        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]
+        public System.String ReimbursementTypeCode
         {
-            get { return this.GetPropertyValue<System.String>("ReimbursementTypeID"); }
-            set { this.SetPropertyValue<System.String>("ReimbursementTypeID", value); }
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
         }
         
         /// <summary>

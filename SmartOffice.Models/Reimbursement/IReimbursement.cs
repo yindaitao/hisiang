@@ -54,7 +54,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        System.String  ReimbursementTypeID { get; set; }
+        System.String ReimbursementTypeCode { get; set; }
         
         /// <summary>
         /// 报销类型名称
