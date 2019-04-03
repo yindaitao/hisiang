@@ -204,10 +204,10 @@ namespace SmartOffice.Models
         /// 部门编码
         /// </summary>
         [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String))]
-        public System.String Organization
+        public System.String OrganizationCode
         {
-            get { return this.GetPropertyValue<System.String>("Organization"); }
-            set { this.SetPropertyValue<System.String>("Organization", value); }
+            get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
+            set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
         }
         
         /// <summary>
@@ -269,6 +269,26 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
             set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
+        }
+        
+        /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
+        public System.String BaseType
+        {
+            get { return this.GetPropertyValue<System.String>("BaseType"); }
+            set { this.SetPropertyValue<System.String>("BaseType", value); }
+        }
+        
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(Int32))]
+        public System.Int32? BaseEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("BaseEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("BaseEntry", value); }
         }
         
         /// <summary>

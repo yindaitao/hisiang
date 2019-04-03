@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using MagicBox.Log;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -15,6 +16,24 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class ReimbursementRequestManager : DocumentData<ReimbursementRequest>
     {
+        public ReimbursementRequestManager(){
+            ApproveObjectEvent += ReimbursementRequestManager_ApproveObjectEvent;
+}
+
+        private void ReimbursementRequestManager_ApproveObjectEvent(ReimbursementRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
+        {
+            try
+            {
+                approveNote.BusinessObjectName = "ReimbursementRequest";
+                approveNote.BusinessObjectType = "ReimbursementRequestViewModel";
+                approveNote.BusienssObjectHtml = "Views/ReimbursementRequest/ReimbursementRequest.html";
+
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
 
         /// <summary>
         /// 更新申请单

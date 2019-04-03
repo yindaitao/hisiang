@@ -534,11 +534,11 @@ define([], function () {
 			}, self.DocStatus);
 			
 			//部门编码
-			self.Organization = ko.observable(entity.Organization);
-			self.Organization.subscribe(function (oldValue) {
+			self.OrganizationCode = ko.observable(entity.OrganizationCode);
+			self.OrganizationCode.subscribe(function (oldValue) {
 				//todo
-			}, self.Organization, "beforeChange");
-			self.Organization.subscribe(function (newValue) {
+			}, self.OrganizationCode, "beforeChange");
+			self.OrganizationCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -546,7 +546,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Organization);
+			}, self.OrganizationCode);
 			
 			//部门名称
 			self.OrganizationName = ko.observable(entity.OrganizationName);

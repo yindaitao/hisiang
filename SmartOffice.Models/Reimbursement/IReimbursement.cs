@@ -24,7 +24,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 部门编码
         /// </summary>
-        System.String  Organization { get; set; }
+        System.String  OrganizationCode { get; set; }
         
         /// <summary>
         /// 部门名称
@@ -55,6 +55,16 @@ namespace SmartOffice.Models
         /// 报销类型名称
         /// </summary>
         System.String  ReimbursementTypeName { get; set; }
+        
+        /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        System.String  BaseType { get; set; }
+        
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        System.Int32?  BaseEntry { get; set; }
         
         #endregion
         #region Collection

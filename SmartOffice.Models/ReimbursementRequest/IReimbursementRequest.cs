@@ -24,7 +24,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 部门编码
         /// </summary>
-        System.String  Organization { get; set; }
+        System.String  OrganizationCode { get; set; }
         
         /// <summary>
         /// 部门名称

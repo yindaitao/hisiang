@@ -534,11 +534,11 @@ define([], function () {
 			}, self.DocStatus);
 			
 			//部门编码
-			self.Organization = ko.observable(entity.Organization);
-			self.Organization.subscribe(function (oldValue) {
+			self.OrganizationCode = ko.observable(entity.OrganizationCode);
+			self.OrganizationCode.subscribe(function (oldValue) {
 				//todo
-			}, self.Organization, "beforeChange");
-			self.Organization.subscribe(function (newValue) {
+			}, self.OrganizationCode, "beforeChange");
+			self.OrganizationCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -546,7 +546,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Organization);
+			}, self.OrganizationCode);
 			
 			//部门名称
 			self.OrganizationName = ko.observable(entity.OrganizationName);
@@ -637,6 +637,36 @@ define([], function () {
 					}
 				}
 			}, self.ReimbursementTypeName);
+			
+			//基础单据类型
+			self.BaseType = ko.observable(entity.BaseType);
+			self.BaseType.subscribe(function (oldValue) {
+				//todo
+			}, self.BaseType, "beforeChange");
+			self.BaseType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BaseType);
+			
+			//基础单据
+			self.BaseEntry = ko.observable(entity.BaseEntry);
+			self.BaseEntry.subscribe(function (oldValue) {
+				//todo
+			}, self.BaseEntry, "beforeChange");
+			self.BaseEntry.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BaseEntry);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

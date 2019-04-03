@@ -62,37 +62,51 @@ namespace MagicBox.BusinessLogic
                         }
                         #endregion
                         break;
-
+                    case "ReimbursementRequest"://报销
+                        #region 报销
+                        switch ((bo as IApprove).ApproveStatus)
+                        {
+                            //审批通过后
+                            case Core.Data.Enumerator.emApproveStatus.Approved:
+                                var request = (bo as IReimbursementRequest);
+                                var newObj = new Reimbursement();
+                                newObj.DocNum = request.DocNum;
+                                newObj.CreatorId = request.CreatorId;
+                                newObj.CreateDate = request.CreateDate;
+                                newObj.Remarks = request.Remarks;
+                                newObj.OrganizationCode = request.OrganizationCode;
+                                newObj.Amount = request.Amount;
+                                newObj.Imgs = request.Imgs;
+                                newObj.DocDate = request.DocDate;
+                                newObj.ReimbursementTypeCode = request.ReimbursementTypeCode;
+                                newObj.BaseType = request.ObjectType;
+                                newObj.BaseEntry = request.DocEntry;
+                                foreach (var oldLine in request.ReimbursementRequestLines)
+                                {
+                                    var newLine = newObj.ReimbursementLines.New();
+                                    newLine.LineNum = oldLine.LineNum;
+                                    newLine.Remarks = oldLine.Remarks;
+                                    newLine.Amount = oldLine.Amount;
+                                    newLine.Imgs = oldLine.Imgs;
+                                    newLine.DocDate = oldLine.DocDate;
+                                    newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
+                                }
+                                var result = parser.Save<IReimbursement>(newObj);
+                                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                                break;
+                            case Core.Data.Enumerator.emApproveStatus.Pending:
+                                break;
+                            //拒绝
+                            case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                break;
+                            default:
+                                break;
+                        }
+                        #endregion
+                        break;
                     default:
                         break;
                 }
-                //#region 预收款申请审批后处理
-                //if ((bo as IField).ObjectType == "PreReceiptPaymentRequest")
-                //{
-                //    //审批通过
-                //    if ((bo as IApprove).ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved)
-                //    {
-                //        var prereceiptPayment = new PreReceiptPayment();
-                //        prereceiptPayment.BPCode = (bo as IPreReceiptPaymentRequest).BPCode;
-                //        prereceiptPayment.Amount = (bo as IPreReceiptPaymentRequest).Amount;
-                //        prereceiptPayment.OpenAmount = prereceiptPayment.Amount;
-                //        prereceiptPayment.Remarks = (bo as IPreReceiptPaymentRequest).Remarks;
-
-                //        prereceiptPayment.CreatorId = -1;
-                //        prereceiptPayment.CreateDate = DateTime.Now;
-
-                //        var result = parser.Save<IPreReceiptPayment>(prereceiptPayment);
-                //        if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-
-                //        (bo as IPreReceiptPaymentRequest).OpenAmount = 0;
-                //        (bo as IPreReceiptPaymentRequest).DocStatus = Core.Data.Enumerator.emDocStatus.Close;
-                //        (bo as IPreReceiptPaymentRequest).Closed = Core.Data.Enumerator.emYesOrNo.Yes;
-
-                //        var resultRequest = parser.Save<IPreReceiptPaymentRequest>((bo as IPreReceiptPaymentRequest));
-                //        if (resultRequest.ResultFlag == false) throw new Exception(resultRequest.ResultMessage);
-                //    }
-                //}
-                //#endregion
             }
             catch (Exception ex)
             {

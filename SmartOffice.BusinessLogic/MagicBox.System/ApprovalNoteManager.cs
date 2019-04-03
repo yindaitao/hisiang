@@ -44,13 +44,15 @@ namespace MagicBox.BusinessLogic
                         criteria.Conditions.LastOrDefault().BracketCloseNum += 1;
                 }
                 #endregion
-                var lastCon = criteria.Conditions.LastOrDefault();
-                if (lastCon != null) lastCon.Relationship = Relationship.AND;
-                var con = criteria.Conditions.New();
-                con.FieldName = "CreatorId";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = CurrentUserId;
-
+                if (CurrentUserId != 1)
+                {
+                    var lastCon = criteria.Conditions.LastOrDefault();
+                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                    var con = criteria.Conditions.New();
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = CurrentUserId;
+                }
                 #region 响应结果
                 var response = Search(criteria);                
                 #endregion

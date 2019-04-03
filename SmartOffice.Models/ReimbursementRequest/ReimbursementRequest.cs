@@ -204,10 +204,10 @@ namespace SmartOffice.Models
         /// 部门编码
         /// </summary>
         [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String))]
-        public System.String Organization
+        public System.String OrganizationCode
         {
-            get { return this.GetPropertyValue<System.String>("Organization"); }
-            set { this.SetPropertyValue<System.String>("Organization", value); }
+            get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
+            set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
         }
         
         /// <summary>
