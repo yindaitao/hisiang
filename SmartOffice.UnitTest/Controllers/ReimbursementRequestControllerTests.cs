@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using MagicBox.Core;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using SmartOffice.BusinessLogic;
 using SmartOffice.Models;
 using System;
@@ -38,7 +39,46 @@ namespace SmartOffice.Controllers.Tests
 
         }
 
+        [TestMethod()]
+        public void approve()
+        {
+            var parser = new BusinessObjectParser();
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "8";
+            var resultSearch = parser.Search<IReimbursementRequest>(cri);
+            var request = resultSearch.BusinessObjects.FirstOrDefault();
+            request.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
 
+            var manager = new ReimbursementRequestManager();
+            var result = manager.Save(request as ReimbursementRequest, 1);
+
+            Assert.IsTrue(result.RecordCount == 1);
+
+        }
+
+        [TestMethod()]
+        public void update()
+        {
+            var parser = new BusinessObjectParser();
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "10";
+            var resultSearch = parser.Search<IReimbursementRequest>(cri);
+            var request = resultSearch.BusinessObjects.FirstOrDefault();
+            request.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+            request.Remarks = "ddddddd";
+
+            var manager = new ReimbursementRequestManager();
+            var result = manager.Update(request as ReimbursementRequest);
+
+            Assert.IsTrue(result.RecordCount == 1);
+
+        }
 
     }
 }

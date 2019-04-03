@@ -43,6 +43,8 @@ namespace SmartOffice.BusinessLogic
                     var resultSave = parser.Save<IReimbursementRequest>(oldEntity);
                     if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
                     entity.UIStatus = Enumerator.emUIStatus.New;
+                    foreach (var item in entity.ReimbursementRequestLines)
+                        item.UIStatus = Enumerator.emUIStatus.New;
 
                     resultSave = parser.Save<IReimbursementRequest>(entity);
                     if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
