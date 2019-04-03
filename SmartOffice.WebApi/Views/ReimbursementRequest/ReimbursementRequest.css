@@ -1,0 +1,25 @@
+﻿
+.ReimbursementRequestList {
+    width: 700px;
+}
+
+.ReimbursementRequestList-gridview {
+    height: 400px;
+}
+
+.ReimbursementRequest-frame {
+    width: 800px;
+}
+
+.ReimbursementRequestLines-gridview {
+    height: 150px;
+}
+
+.ReimbursementRequestStatements-gridview {
+    height: 150px;
+}
+
+.ReimbursementRequestImage {
+    height: 92px !important;
+    width: 92px !important;
+}
