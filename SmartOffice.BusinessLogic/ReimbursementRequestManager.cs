@@ -16,9 +16,10 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class ReimbursementRequestManager : DocumentData<ReimbursementRequest>
     {
-        public ReimbursementRequestManager(){
+        public ReimbursementRequestManager()
+        {
             ApproveObjectEvent += ReimbursementRequestManager_ApproveObjectEvent;
-}
+        }
 
         private void ReimbursementRequestManager_ApproveObjectEvent(ReimbursementRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
         {
@@ -35,6 +36,30 @@ namespace SmartOffice.BusinessLogic
             }
         }
 
+
+        /// <summary>
+        /// 添加单据
+        /// </summary>
+        /// <param name="diEntity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public new WebApiResponse Save(ReimbursementRequest entity, int currentUserId)
+        {
+            var result = base.Save(entity, currentUserId);
+            if (result.RecordCount == 1 && entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+            {
+                var template = Common.GetTemplate("ReimbursementRequest.json");
+                var json = template.Replace("{WeChatOpenId}", UserManager.GetCurrentUser(currentUserId).WechatOpenID_MP)
+                    .Replace("{Creator}", entity.Creator)
+                    .Replace("{Organization}", entity.OrganizationName)
+                    .Replace("{Content}", entity.Remarks)
+                    .Replace("{Amount}", entity.Amount.ToString());
+
+                var wechatResult = MagicBox.WeChat.SDK.sendMessage_MP(json);
+            }
+            return result;
+        }
+
         /// <summary>
         /// 更新申请单
         ///     1、先把源单据删除
@@ -42,7 +67,7 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public WebApiResponse Update(ReimbursementRequest entity)
+        public WebApiResponse Update(ReimbursementRequest entity, int currentUserId)
         {
             try
             {
@@ -65,8 +90,7 @@ namespace SmartOffice.BusinessLogic
                     foreach (var item in entity.ReimbursementRequestLines)
                         item.UIStatus = Enumerator.emUIStatus.New;
 
-                    resultSave = parser.Save<IReimbursementRequest>(entity);
-                    if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
+                    var result = Save(entity, currentUserId);
 
                     parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 }
@@ -86,6 +110,31 @@ namespace SmartOffice.BusinessLogic
             {
                 throw ex;
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        public WebApiResponse Delete(ReimbursementRequest entity)
+        {
+            if (entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+            {
+                throw new Exception("申请单已进入审批流程，不允许删除！");
+            }
+            entity.Delete();
+            var parser = new BusinessObjectParser();
+            var result = parser.Save<IReimbursementRequest>(entity);
+            if (result.ResultFlag == false)
+            {
+                throw new Exception(result.ResultMessage);
+            }
+            return new WebApiResponse
+            {
+                RecordCount = 1,
+                data = "successfully"
+            };
         }
     }
 }

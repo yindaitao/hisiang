@@ -37,11 +37,16 @@ namespace MagicBox.BusinessLogic
             var result = parser.Search<IAlertMessage>(cri);
             foreach (var am in result.BusinessObjects)
             {
+                #region 推送站内消息
                 var ws = MagicBox.WebSocket.WebSocketServer.workWebSockets.Where(key => key.UserId == am.To).FirstOrDefault();
                 if (ws != null)
                 {
                     ws.Send(am.Content);
                 }
+                #endregion
+                #region 推送小程序消息
+
+                #endregion
             }
         }
 

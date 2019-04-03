@@ -19,7 +19,7 @@ namespace SmartOffice.Controllers.Tests
         {
             var entity = new ReimbursementRequest();
             entity.DocDate = DateTime.Now;
-            entity.CreatorId = 1;
+            entity.CreatorId = 20;
             entity.CreateDate = DateTime.Now;
             var line = entity.ReimbursementRequestLines.New();
             line.DocDate = DateTime.Now;
@@ -47,7 +47,7 @@ namespace SmartOffice.Controllers.Tests
             var con = cri.Conditions.New();
             con.FieldName = "DocEntry";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "14";
+            con.ConditionValue = "22";
             var resultSearch = parser.Search<IReimbursementRequest>(cri);
             var request = resultSearch.BusinessObjects.FirstOrDefault();
             request.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
@@ -74,7 +74,7 @@ namespace SmartOffice.Controllers.Tests
             request.Remarks = "ddddddd";
 
             var manager = new ReimbursementRequestManager();
-            var result = manager.Update(request as ReimbursementRequest);
+            var result = manager.Update(request as ReimbursementRequest, 20);
 
             Assert.IsTrue(result.RecordCount == 1);
 

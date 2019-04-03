@@ -71,7 +71,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ReimbursementRequestManager();
-                return manager.Save(Entity, CurrentUserId);
+                return manager.Update(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -93,7 +93,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ReimbursementRequestManager();
-                return manager.Save(Entity, CurrentUserId);
+                return manager.Delete(Entity);
             }
             catch (Exception ex)
             {

@@ -1,0 +1,23 @@
+{
+  "touser": "{WeChatOpenId}",
+  "weapp_template_msg": {
+    "template_id": "90PMvZe5VULFWSjkleJzIb8RRHhylTBZuJ2xbdkM1tI",
+    "page": "pages/task/taskdetail/taskdetail",
+    "form_id": "FORMID",
+    "data": {
+      "keyword1": {
+        "value": "{Creator}"
+      },
+      "keyword2": {
+        "value": "{Organization}"
+      },
+      "keyword3": {
+        "value": "{Content}"
+      },
+      "keyword4": {
+        "value": "{Amount}"
+      }
+    },
+    "emphasis_keyword": "keyword1.DATA"
+  }
+}

@@ -145,11 +145,34 @@ group by BusinessType; ";
                         #endregion
                         #region 审批消息写入消息记录数据
 
-                        //给下一个需要审批的用户发消息
-                        AlertMessageManager.SendApproveMessage(parser, Entity.Originator.Value, approveNote.DocEntry, stage.UserId, Entity.BusinessType);
+                        #region 给下一个需要审批的用户发消息
+                        string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", Entity.Originator.Value).UserName;
+                        string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", Entity.BusinessType).ObjectName;
+                        string approveContent = "【" + Originator
+                            + "】新建一条【"
+                            + BusinessObject + "】；单据编码：<a class=\"businessObjectEvent\" data-bo=\""
+                            + "ApprovalNote:DocEntry:"
+                            + approveNote.DocEntry.ToString() + "\" href=\"#\">"
+                            + approveNote.DocEntry.ToString() + "</a>";
+                        string message = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
+                            + approveContent + "</h5>";
 
-                        //给发起人推送消息
+                        AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批", message);
+                        #endregion
 
+                        #region 给发起人推送消息
+                        var content = "您提交的申请单" + Entity.Approver.ToString();
+                        switch (Entity.ApproveStatus)
+                        {
+                            case Core.Data.Enumerator.emApproveStatus.Approved:
+                                content += "已同意您的请求！";
+                                break;
+                            case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                content += "拒绝了您的申请！";
+                                break;
+                        }
+                        AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批提醒", content);
+                        #endregion
 
                         #endregion
                     }
@@ -230,17 +253,12 @@ group by BusinessType; ";
 
                     ApproveNoticeEvent?.Invoke(parser, bo);
 
-                    #region 通知信息
+                    #region 推送自己一条消息，表示数据已处理
                     string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", (bo as IField).ObjectType).ObjectName;
                     var message = "【" + BusinessObject + "】【" + Entity.BusinessOrderNo.ToString() + "】已审批完成";
                     AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批完成消息", message);
                     #endregion
-
-                    #region 推送自己一条消息，表示数据已处理
-
-                    AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批完成消息", message);
-
-                    #endregion
+                    
                 }
                 #endregion
 
