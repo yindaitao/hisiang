@@ -3,43 +3,43 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ReimbursementModel: "Views/Models/ReimbursementModel",
-        ReimbursementViewModel: "Views/Reimbursement/ReimbursementViewModel",
+        ReimbursementRequestModel: "Views/Models/ReimbursementRequestModel",
+        ReimbursementRequestViewModel: "Views/ReimbursementRequest/ReimbursementRequestViewModel",
     },
 });
-define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
-    function (Enumerator, ReimbursementModel, ReimbursementViewModel) {
-        var ReimbursementListViewModel = function (app, options) {
+define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewModel'],
+    function (Enumerator, ReimbursementRequestModel, ReimbursementRequestViewModel) {
+        var ReimbursementRequestListViewModel = function (app, options) {
             var self = this;
 
             //模块信息
-            self.myName = "ReimbursementListInfo";
+            self.myName = "ReimbursementRequestListInfo";
 
             //模块Id
             self.modelId = options.modelId;
             
             //Model
-            var myReimbursementModel = new ReimbursementModel();
+            var myReimbursementRequestModel = new ReimbursementRequestModel();
 
             //列表
-            self.ReimbursementListGridView = new MagicBox.GridView();
+            self.ReimbursementRequestListGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.ReimbursementList = ko.observableArray();
+            self.ReimbursementRequestList = ko.observableArray();
             
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     //gridView 初始化
-                    self.ReimbursementListGridView.initializer({
-                        objectName: "ReimbursementListGridView",
+                    self.ReimbursementRequestListGridView.initializer({
+                        objectName: "ReimbursementRequestListGridView",
                         tableId: self.modelId + "-gridview",
                     });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.ReimbursementListGridView.loading();
+                        var State = self.ReimbursementRequestListGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -47,10 +47,10 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     });
 
                     //gridView 加载数据
-                    self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetReimbursements",
-                        model: myReimbursementModel.Reimbursement,
-                        models: self.ReimbursementList,
+                    self.ReimbursementRequestListGridView.dataLoading({
+                        url: "api/ReimbursementRequest/GetReimbursementRequests",
+                        model: myReimbursementRequestModel.ReimbursementRequest,
+                        models: self.ReimbursementRequestList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
@@ -73,7 +73,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                app.ReimbursementListClose(args);
+                app.ReimbursementRequestListClose(args);
             };
 
 
@@ -84,10 +84,10 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     var args = {
                         app: app,
                         Method: "Search",
-                        BusinessObjectName: "Reimbursement",
-                        BusinessObjectType: ReimbursementViewModel,
-                        html: "Views/Reimbursement/Reimbursement.html",
-                        Models: self.ReimbursementList,
+                        BusinessObjectName: "ReimbursementRequest",
+                        BusinessObjectType: ReimbursementRequestViewModel,
+                        html: "Views/ReimbursementRequest/ReimbursementRequest.html",
+                        Models: self.ReimbursementRequestList,
                         baseObject: value,
                     };
                     Common.Utilities.show(args);
@@ -101,14 +101,14 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    var sy = self.ReimbursementListGridView.selectedRow;
+                    var sy = self.ReimbursementRequestListGridView.selectedRow;
                     if (sy.Approve() == "Yes" && sy.ApproveStatus() !== "Rejected") {
                         app.message("单据已提交 不允许作废！");
                         return;
                     }
                     app.loading(true);
                     //获取选中行的 DocEntry
-                    var docEntry = self.ReimbursementListGridView.selectedRow.DocEntry();
+                    var docEntry = self.ReimbursementRequestListGridView.selectedRow.DocEntry();
                     //根据选中行的 DocEntry 获取数据
                     var criteria = {
                         type: "Search",
@@ -122,22 +122,22 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                         },
                     };
 
-                    Common.Utilities.ajax("/api/Reimbursement/GetReimbursements", JSON.stringify(criteria), function (response) {
+                    Common.Utilities.ajax("/api/ReimbursementRequest/GetReimbursementRequests", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
 
-                            var Reimbursement = response.data[0];
+                            var ReimbursementRequest = response.data[0];
 
-                            Reimbursement.Closed = "Yes";
-                            Reimbursement.Canceled = "Yes"
+                            ReimbursementRequest.Closed = "Yes";
+                            ReimbursementRequest.Canceled = "Yes"
 
-                            Common.Utilities.ajax("/api/Reimbursement/Save", ko.toJSON(Reimbursement), function (response) {
+                            Common.Utilities.ajax("/api/ReimbursementRequest/Save", ko.toJSON(ReimbursementRequest), function (response) {
                                 if (response.RecordCount >= 1) {
 
                                     //gridView 加载数据
-                                    self.ReimbursementListGridView.dataLoading({
-                                        url: "api/Reimbursement/GetReimbursements",
-                                        model: myReimbursementModel.Reimbursement,
-                                        models: self.ReimbursementList,
+                                    self.ReimbursementRequestListGridView.dataLoading({
+                                        url: "api/ReimbursementRequest/GetReimbursementRequests",
+                                        model: myReimbursementRequestModel.ReimbursementRequest,
+                                        models: self.ReimbursementRequestList,
                                         data: {
                                             LoadChildren: "NoLoad",
                                             Conditions: self.Conditions,
@@ -172,11 +172,11 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     app.loading(true);
                     var args = {
                         app: app,
-                        BusinessObjectName: "Reimbursement",
-                        BusinessObjectType: ReimbursementViewModel,
-                        html: "Views/Reimbursement/Reimbursement.html",
+                        BusinessObjectName: "ReimbursementRequest",
+                        BusinessObjectType: ReimbursementRequestViewModel,
+                        html: "Views/ReimbursementRequest/ReimbursementRequest.html",
                         Method: "New",//New And Search
-                        Models: self.ReimbursementList,
+                        Models: self.ReimbursementRequestList,
                         baseObject: null,
                     };
                     Common.Utilities.show(args);
@@ -191,9 +191,9 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     //var fieldName = columnName.Code;
                     console.log(1)
                     var Conditions = self.Conditions;
-                    var selectedBPCode = self.ReimbursementLists.selectedBPCode();
-                    var BeginCreateDate = self.ReimbursementLists.BeginCreateDate();
-                    var EndCreateDate = self.ReimbursementLists.EndCreateDate();
+                    var selectedBPCode = self.ReimbursementRequestLists.selectedBPCode();
+                    var BeginCreateDate = self.ReimbursementRequestLists.BeginCreateDate();
+                    var EndCreateDate = self.ReimbursementRequestLists.EndCreateDate();
 
                     if (Common.Utilities.isEmpty(selectedBPCode) === false) {
                         var thisCond = {
@@ -216,10 +216,10 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     }
 
                     //gridView 加载数据
-                    self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetReimbursements",
-                        model: myReimbursementModel.Reimbursement,
-                        models: self.ReimbursementList,
+                    self.ReimbursementRequestListGridView.dataLoading({
+                        url: "api/ReimbursementRequest/GetReimbursementRequests",
+                        model: myReimbursementRequestModel.ReimbursementRequest,
+                        models: self.ReimbursementRequestList,
                         data: {
                             IsReverse: true,
                             LoadChildren: "NoLoad",
@@ -239,10 +239,10 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
-                    self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetReimbursements",
-                        model: myReimbursementModel.Reimbursement,
-                        models: self.ReimbursementList,
+                    self.ReimbursementRequestListGridView.dataLoading({
+                        url: "api/ReimbursementRequest/GetReimbursementRequests",
+                        model: myReimbursementRequestModel.ReimbursementRequest,
+                        models: self.ReimbursementRequestList,
                         data: {
                             
                             LoadChildren: "NoLoad",
@@ -292,7 +292,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
             self.openOrder = function (line) {
                 var BusinessOrderType = line.BaseType();
                 var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "Reimbursement") {
+                if (BusinessOrderType === "ReimbursementRequest") {
                     args = { DocEntry: line.BaseEntry }
                 }
                 self.openDocument(app, BusinessOrderType, args);
@@ -302,7 +302,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
             self.exportEvent = function () {
                 try {
                     /* get array of arrays */
-                    var data = ko.toJS(self.ReimbursementList());
+                    var data = ko.toJS(self.ReimbursementRequestList());
 
                     Common.Utilities.downloadForJS(data);
 
@@ -313,5 +313,5 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
         
 
         }
-        return ReimbursementListViewModel;
+        return ReimbursementRequestListViewModel;
     });

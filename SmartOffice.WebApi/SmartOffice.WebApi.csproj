@@ -411,12 +411,11 @@
     <Content Include="Views\Models\ReimbursementModel.js" />
     <Content Include="Views\Models\ReimbursementRequestModel.js" />
     <Content Include="Views\Models\ReimbursementTypeModel.js" />
-    <Content Include="Views\Reimbursement\ChooseButton.html" />
-    <Content Include="Views\Reimbursement\Reimbursement.css" />
-    <Content Include="Views\Reimbursement\Reimbursement.html" />
-    <Content Include="Views\Reimbursement\ReimbursementList.html" />
-    <Content Include="Views\Reimbursement\ReimbursementListViewModel.js" />
-    <Content Include="Views\Reimbursement\ReimbursementViewModel.js" />
+    <Content Include="Views\ReimbursementRequest\ReimbursementRequest.css" />
+    <Content Include="Views\ReimbursementRequest\ReimbursementRequest.html" />
+    <Content Include="Views\ReimbursementRequest\ReimbursementRequestList.html" />
+    <Content Include="Views\ReimbursementRequest\ReimbursementRequestListViewModel.js" />
+    <Content Include="Views\ReimbursementRequest\ReimbursementRequestViewModel.js" />
     <Content Include="WeChat_Dev\common\airport.js" />
     <Content Include="WeChat_Dev\common\city.data.js" />
     <Content Include="WeChat_Dev\common\eosfont.css" />
@@ -883,6 +882,7 @@
     <Compile Include="Controllers\MagicBox.System\UploadController.cs" />
     <Compile Include="Controllers\MagicBox.System\UserController.cs" />
     <Compile Include="Controllers\MagicBox.System\WebSocketController.cs" />
+    <Compile Include="Controllers\ReimbursementRequestController.cs" />
     <Compile Include="Controllers\ReimbursementController.cs" />
     <Compile Include="Controllers\ReimbursementTypeController.cs" />
     <Compile Include="Controllers\WeChatController.cs" />

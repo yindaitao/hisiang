@@ -12,11 +12,11 @@
                     <h4 class="viewform-title" id="HtmlStringTemplate">费用报销</h4>
                 </div>
                 <div class="viewform-body small">
-                    <div class="Reimbursement-frame">
+                    <div class="ReimbursementRequest-frame">
                         <div class="row">
                             
                             <div class="col-sm-9">
-                                <!-- ko if:Reimbursement.Approve()!=="Yes" -->
+                                <!-- ko if:ReimbursementRequest.Approve()!=="Yes" -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                
@@ -24,17 +24,17 @@
                             </div>
                             
                             <div class="col-sm-1">
-                                <!-- ko if:Reimbursement.Canceled()==='Yes'-->
+                                <!-- ko if:ReimbursementRequest.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:Reimbursement.Approve()==="Yes" -->
-                                <!-- ko if:Reimbursement.ApproveStatus()==="Pending" -->
+                                <!-- ko if:ReimbursementRequest.Approve()==="Yes" -->
+                                <!-- ko if:ReimbursementRequest.ApproveStatus()==="Pending" -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
-                                <!-- ko if: Reimbursement.Approve()==='Yes' && Reimbursement.ApproveStatus()==='Rejected' -->
+                                <!-- ko if: ReimbursementRequest.Approve()==='Yes' && ReimbursementRequest.ApproveStatus()==='Rejected' -->
                                 <span class="label label-danger label-tag-lg">已拒绝</span>
                                 <!-- /ko -->
-                                <!-- ko if: (Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close')-->
+                                <!-- ko if: (ReimbursementRequest.Closed()==='Yes' && ReimbursementRequest.DocStatus()==='Close')-->
                                 <span class="label label-success label-tag-lg">已结单</span>
                                 <!-- /ko -->
                                 <!-- /ko -->
@@ -52,7 +52,7 @@
                                             </div>
                                             <div class="col-sm-6">
                                                 <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="金额" data-bind="value:Reimbursement.Amount,valueUpdate:'afterkeydown'" />
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="金额" data-bind="value:ReimbursementRequest.Amount,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
                                           
@@ -64,7 +64,7 @@
                                             </div>
                                             <div class="col-sm-6">
                                                 <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="金额" data-bind="value:Reimbursement.Amount,valueUpdate:'afterkeydown'" />
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="金额" data-bind="value:ReimbursementRequest.Amount,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
                                         </div>
@@ -77,7 +77,7 @@
                                             </div>
                                             <!--ID-->
                                             <div class="col-sm-8">
-                                                <input class="form-control input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Reimbursement.DocEntry,valueUpdate:'afterkeydown',disable:true" />
+                                                <input class="form-control input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:ReimbursementRequest.DocEntry,valueUpdate:'afterkeydown',disable:true" />
                                             </div>
                                         </div>
                                         <div class="row">
@@ -86,7 +86,7 @@
                                             </div>
                                             <!--ID-->
                                             <div class="col-sm-8">
-                                                <select class="form-control input-xs" disabled="disabled" data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code', value:Reimbursement.DocStatus,valueUpdate:'afterkeydown'"></select>
+                                                <select class="form-control input-xs" disabled="disabled" data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code', value:ReimbursementRequest.DocStatus,valueUpdate:'afterkeydown'"></select>
                                             </div>
                                         </div>
                                        
@@ -94,21 +94,21 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <ul id="HtmlStringTemplate-Reimbursement-tabs" class="nav nav-tabs">
+                                <ul id="HtmlStringTemplate-ReimbursementRequest-tabs" class="nav nav-tabs">
                                     <li class="active">
-                                        <a href="#HtmlStringTemplate-Reimbursement-Lineinfo">业务单据</a>
+                                        <a href="#HtmlStringTemplate-ReimbursementRequest-Lineinfo">业务单据</a>
                                     </li>
                                 </ul>
                                 <div class="tab-content">
                                     <!-- 业务单据 -->
-                                    <div id="HtmlStringTemplate-Reimbursement-Lineinfo" class="tab-pane fade in active">
+                                    <div id="HtmlStringTemplate-ReimbursementRequest-Lineinfo" class="tab-pane fade in active">
                                         <div class="panel-tab">
                                             <div class="row">
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent, enable:Reimbursement.UIStatus()==='New'">添加行</button>
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent, enable:Reimbursement.UIStatus()==='New'">删除行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent, enable:ReimbursementRequest.UIStatus()==='New'">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent, enable:ReimbursementRequest.UIStatus()==='New'">删除行</button>
                                             </div>
                                             <hr />
-                                            <div id="HtmlStringTemplate-line-gridview" class="ReimbursementLines-gridview">
+                                            <div id="HtmlStringTemplate-line-gridview" class="ReimbursementRequestLines-gridview">
                                                 <table>
                                                     <thead>
                                                         <tr>
@@ -120,7 +120,7 @@
                                                             
                                                         </tr>
                                                     </thead>
-                                                    <tbody data-bind="foreach:Reimbursement.ReimbursementLines">
+                                                    <tbody data-bind="foreach:ReimbursementRequest.ReimbursementRequestLines">
                                                         <tr>
                                                             <th width="30" data-bind="text:$index()+1"></th>
                                                             <td width="100" data-bind="text:BaseType" data-edit="false"></td>
@@ -140,12 +140,12 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-8">
-                                    <textarea class="form-control input-xs" rows="5" data-bind="value:Reimbursement.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    <textarea class="form-control input-xs" rows="5" data-bind="value:ReimbursementRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                 </div>
                                 <div class="col-sm-2 col-sm-offset-1">
-                                    <div class="ReimbursementImage">
-                                        <img id="HtmlStringTemplate-Attachment" class="ReimbursementImage"
-                                             data-bind="attr:{src:Reimbursement.Imgs},click:showAttaEvent.bind($element,$element)" />
+                                    <div class="ReimbursementRequestImage">
+                                        <img id="HtmlStringTemplate-Attachment" class="ReimbursementRequestImage"
+                                             data-bind="attr:{src:ReimbursementRequest.Imgs},click:showAttaEvent.bind($element,$element)" />
                                     </div>
                                 </div>
                                 <div class="col-sm-1">
@@ -157,9 +157,9 @@
                                                             ,successCallback:uploadComplated
                                                             ,allwaysShow:true" style="display:inline-block">上传</my-upload>
                                     </div>
-                                    <!-- ko if:Common.Utilities.isEmpty(Reimbursement.Imgs())===false-->
+                                    <!-- ko if:Common.Utilities.isEmpty(ReimbursementRequest.Imgs())===false-->
                                     <div class="row">
-                                        <div class="col-sm-6" data-bind="visible:Reimbursement.Imgs()">
+                                        <div class="col-sm-6" data-bind="visible:ReimbursementRequest.Imgs()">
                                             <button type="button" class="btn btn-default btn-xs btn-block NoAuthorziation"
                                                     data-bind="click:downloadAttachmentEvent">
                                                 下载
@@ -176,7 +176,7 @@
                                     <label class="control-label">创建人</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Reimbursement.Creator,disable:true">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:ReimbursementRequest.Creator,disable:true">
                                 </div>
                             </div>
                             <div class="col-sm-4">
@@ -184,7 +184,7 @@
                                     <label class="control-label">创建时间</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Reimbursement.CreateDate,disable:true">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:ReimbursementRequest.CreateDate,disable:true">
                                 </div>
                             </div>
                             <div class="col-sm-2">
@@ -192,7 +192,7 @@
                                     <label class="control-label">修改人</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Reimbursement.Updator,disable:true">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:ReimbursementRequest.Updator,disable:true">
                                 </div>
                             </div>
                             <div class="col-sm-4">
@@ -200,14 +200,14 @@
                                     <label class="control-label">修改时间</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Reimbursement.UpdateDate,disable:true">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:ReimbursementRequest.UpdateDate,disable:true">
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <!-- ko if:Reimbursement.Approve()!=="Yes"||(Reimbursement.Approve()==="Yes"&&Reimbursement.ApproveStatus()==='Rejected') -->
+                    <!-- ko if:ReimbursementRequest.Approve()!=="Yes"||(ReimbursementRequest.Approve()==="Yes"&&ReimbursementRequest.ApproveStatus()==='Rejected') -->
                     <button type="button" class="btn btn-default" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
                     <!-- /ko -->
                     <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>

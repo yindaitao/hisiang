@@ -2,26 +2,26 @@
     //版本号 => 日期
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
-        ReimbursementListViewModel: "Views/Reimbursement/ReimbursementListViewModel",
+        ReimbursementRequestListViewModel: "Views/ReimbursementRequest/ReimbursementRequestListViewModel",
     }
 });
 define([
-    'ReimbursementListViewModel'
+    'ReimbursementRequestListViewModel'
 ], function (
-    ReimbursementListViewModel
+    ReimbursementRequestListViewModel
 ) {
         return new function () {
             var self = this;
 
             self.register = function (app, modelId, ModelCode) {
                 switch (ModelCode) {
-                    case "ReimbursementList":
+                    case "ReimbursementRequestList":
                         //应收核销申请
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
-                            htmlURL: "Views/Reimbursement/ReimbursementList.html",
-                            factory: ReimbursementListViewModel,
+                            htmlURL: "Views/ReimbursementRequest/ReimbursementRequestList.html",
+                            factory: ReimbursementRequestListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             },
