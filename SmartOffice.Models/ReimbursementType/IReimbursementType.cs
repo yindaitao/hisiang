@@ -12,14 +12,14 @@ namespace SmartOffice.Models
         #region properties
         
         /// <summary>
-        /// 创建人
+        /// 创建人名称
         /// </summary>
         System.String  Creator { get; set; }
         
         /// <summary>
-        /// 更新人
+        /// 更新人名称
         /// </summary>
-        System.String Updator { get; set; }
+        System.String  Updator { get; set; }
         
         /// <summary>
         /// 代码

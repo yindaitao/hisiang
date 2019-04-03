@@ -12,7 +12,6 @@ using System.Configuration;
 using System.IO;
 using static MagicBox.Common.WebApi.WebApiMethod;
 using Newtonsoft.Json;
-using SmartOffice.Models;
 
 namespace MagicBox.Controllers
 {
@@ -81,7 +80,7 @@ namespace MagicBox.Controllers
             try
             {
                 UserManager manager = new UserManager();
-                return manager.BusinessObjectSave(user, CurrentUserId.Value);
+                return manager.BusinessObjectSave(user, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -104,7 +103,7 @@ namespace MagicBox.Controllers
                 var RequestParam = JsonConvert.DeserializeObject<DeleteArray>("{" + userCodes.ToString().Replace("{", "").Replace("}", "").ToString() + "}");
                 /***************************/
                 UserManager manager = new UserManager();
-                return manager.DeleteUserArray(RequestParam.strArr.ToString(), CurrentUserId.Value);
+                return manager.DeleteUserArray(RequestParam.strArr.ToString(), CurrentUserId);
                 //return manager.BusinessObjectSave(user, CurrentUserId.Value);
             }
             catch (Exception ex)
@@ -142,7 +141,7 @@ namespace MagicBox.Controllers
                 user.WechatOpenID = openid;
 
                 UserManager manager = new UserManager();
-                return manager.BusinessObjectSave(user, CurrentUserId.Value);
+                return manager.BusinessObjectSave(user, CurrentUserId);
             }
             catch (Exception ex)
             {

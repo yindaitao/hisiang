@@ -59,7 +59,13 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         [JsonConverter(typeof(CustomEnumConverter))]
         public Relationship? Relationship { get; set; }
-
+        
+        /// <summary>
+        /// 是否多选
+        /// </summary>
+        [JsonConverter(typeof(CustomEnumConverter))]
+        public MagicBox.MagicBoxEnumerator.emChooseType? ChooseType { get; set; }
+        
         /// <summary>
         /// 操作符
         /// </summary>

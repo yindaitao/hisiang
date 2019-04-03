@@ -13,77 +13,10 @@
                 </div>
                 <div class="viewform-body">
                     <div class="ReimbursementList">
-                        <div class="row">
-                            <div class="col-sm-4">
-                                <div class="col-sm-3">
-                                    <label class="control-label">客户编码</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <div class="input-class">
-                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
-                                                       bindField:ReimbursementLists.selectedBPCode,
-                                                       bindTitle:'客户编码',
-                                                       selectEvent:selectedBPCodeEvent.bind(null,null),
-                                                       changedEvent:changeBPCodeEvent">
-                                        </my-inputselectbox>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label" data-field="CreateDate">创建时间</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-CreateDate', bindField:ReimbursementLists.BeginCreateDate">
-                                        <div class="input-group date">
-                                            <input type="text" class="form-control input-xs" data-bind="dateTimePicker:myBindField
-                                                                               ,dateTimePickerOptions: {
-                                                                                        format: 'YYYY-MM-DD',
-                                                                                        locale: moment.locale('zh-cn'),
-                                                                                        showClose: true
-                                                                                    }
-                                                                               ,valueUpdate:'afterkeydown'
-                                                                               ,event:{focus:myFocusIn,focusout:myFocusOut}">
-                                            <span class="input-group-btn">
-                                                <button type="button" class="btn btn-xs btn-default btn-glyphicon" data-bind="click:mySelectEvent.bind($element,$element)">
-                                                    <i class="glyphicon glyphicon-calendar"></i>
-                                                </button>
-                                            </span>
-                                        </div>
-                                    </my-inputdatebox>
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-2">
-                                    <label class="control-label">—</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-CreateDate1', bindField:ReimbursementLists.EndCreateDate">
-                                        <div class="input-group date">
-                                            <input type="text" class="form-control input-xs" data-bind="dateTimePicker:myBindField
-                                                                               ,dateTimePickerOptions: {
-                                                                                        format: 'YYYY-MM-DD',
-                                                                                        locale: moment.locale('zh-cn'),
-                                                                                        showClose: true
-                                                                                    }
-                                                                               ,valueUpdate:'afterkeydown'
-                                                                               ,event:{focus:myFocusIn,focusout:myFocusOut}">
-                                            <span class="input-group-btn">
-                                                <button type="button" class="btn btn-xs btn-default btn-glyphicon" data-bind="click:mySelectEvent.bind($element,$element)">
-                                                    <i class="glyphicon glyphicon-calendar"></i>
-                                                </button>
-                                            </span>
-                                        </div>
-                                    </my-inputdatebox>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <button type="button" class="btn btn-default  btn-sm btn-block" data-bind="click:searchEvent">查找</button>
-                        </div>
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,newEvent:newEvent
                                             ,deleteEvent:deleteEvent
+                                            ,searchEvent:searchEvent
                                             ,advancedSearchEvent:advancedSearchEvent
                                             ,exportEvent:exportEvent"></my-listfromtoolbar>
                         <hr>
@@ -97,22 +30,21 @@
                                                 <input type="checkbox">
                                             </th>
 
-                                            <th width="80" data-field="DocEntry">单据编号</th>
-                                            <th width="80" data-field="ObjType">对象</th>
-                                            <th width="100" data-field="OrganizationCode">部门代码</th>
-                                            <th width="100" data-field="OrganizationName">部门名称</th>
-                                           
+                                            <th width="80">单据编号</th>
+                                            <th width="100">部门名称</th>
+                                            <th width="100">报销日期</th>
+                                            <th width="80">报销金额</th>
 
-                                            <th width="60" data-field="ApproveStatus">审批状态</th>
-                                            <th width="60" data-field="Approve">审批</th>
-                                            <th width="80" data-field="Canceled">取消</th>
-                                            <th width="80" data-field="Closed">关闭</th>
-                                            <th width="80" data-field="DocStatus">单据状态</th>
-                                            <th width="120" data-field="Remarks">备注</th>
-                                            <th width="60" data-field="Creator">创建人</th>
-                                            <th width="80" data-field="CreateDate">创建时间</th>
-                                            <th width="60" data-field="Updator">更新人</th>
-                                            <th width="80" data-field="UpdateDate">更新时间</th>
+                                            <th width="60">审批状态</th>
+                                            <th width="60">审批</th>
+                                            <th width="80">取消</th>
+                                            <th width="80">关闭</th>
+                                            <th width="80">单据状态</th>
+                                            <th width="120">备注</th>
+                                            <th width="60">创建人</th>
+                                            <th width="80">创建时间</th>
+                                            <th width="60">更新人</th>
+                                            <th width="80">更新时间</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:ReimbursementList">
@@ -125,11 +57,9 @@
                                             <td width="80">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>
-                                            <td width="80">
-                                                <a href="#" data-bind="text:BPCode,click:$parent.showDetail"></a>
-                                            </td>
-                                            <td width="100" data-bind="text:BPName"></td>
-                                            <td width="100" data-bind="text:Amount"></td>       
+                                            <td width="100" data-bind="text:OrganizationName"></td>
+                                            <td width="100" data-bind="text:DocDate"></td>
+                                            <td width="80" data-bind="text:Amount"></td>       
 
 
                                             <td width="60">

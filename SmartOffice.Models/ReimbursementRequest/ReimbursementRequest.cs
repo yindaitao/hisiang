@@ -8,18 +8,18 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 费用报销
+    /// 费用报销申请
     /// </summary>
-    public class Reimbursement : BusinessObjectBase, IReimbursement
+    public class ReimbursementRequest : BusinessObjectBase, IReimbursementRequest
     {
         /// <summary>
-        /// 费用报销
+        /// 费用报销申请
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "Reimbursement")]
+		[PropertyMapping(PropertyType = true, TableName = "ReimbursementRequest")]
         public override string TableName
         {
-            get { return "Reimbursement"; }
+            get { return "ReimbursementRequest"; }
         }
         #region properties
         
@@ -82,26 +82,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
-        }
-        
-        /// <summary>
-        /// 部门代码
-        /// </summary>
-        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "Organization", LeftField = "CreatorId", RightField = "UserId")]
-        public System.String OrganizationCode
-        {
-            get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
-            set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
-        }
-        
-        /// <summary>
-        /// 部门名称
-        /// </summary>
-        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "Organization", RightField = "Code")]
-        public System.String OrganizationName
-        {
-            get { return this.GetPropertyValue<System.String>("OrganizationName"); }
-            set { this.SetPropertyValue<System.String>("OrganizationName", value); }
         }
         
         /// <summary>
@@ -212,17 +192,6 @@ namespace SmartOffice.Models
         /// <summary>
         /// 单据状态
         /// </summary>
-        //[Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        //[PropertyMapping(FieldName = "LineStatus", DbType = typeof(String), DefaultValue = "O")]
-        //public Enumerator.emDocStatus LineStatus
-        //{
-        //    get { return this.GetPropertyValue<Enumerator.emDocStatus>("LineStatus"); }
-        //    set { this.SetPropertyValue<Enumerator.emDocStatus>("LineStatus", value); }
-        //}
-
-        /// <summary>
-        /// 单据状态
-        /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "DocStatus", DbType = typeof(String), DefaultValue = "O")]
         public Enumerator.emDocStatus DocStatus
@@ -230,8 +199,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emDocStatus>("DocStatus"); }
             set { this.SetPropertyValue<Enumerator.emDocStatus>("DocStatus", value); }
         }
-
-
+        
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String))]
+        public System.String Organization
+        {
+            get { return this.GetPropertyValue<System.String>("Organization"); }
+            set { this.SetPropertyValue<System.String>("Organization", value); }
+        }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "OrganizationCode", RightField = "Code")]
+        public System.String OrganizationName
+        {
+            get { return this.GetPropertyValue<System.String>("OrganizationName"); }
+            set { this.SetPropertyValue<System.String>("OrganizationName", value); }
+        }
+        
         /// <summary>
         /// 金额
         /// </summary>
@@ -240,16 +228,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
-        }
-        
-        /// <summary>
-        /// 附件路径
-        /// </summary>
-        [PropertyMapping(FieldName = "Attachment", DbType = typeof(String))]
-        public System.String Attachment
-        {
-            get { return this.GetPropertyValue<System.String>("Attachment"); }
-            set { this.SetPropertyValue<System.String>("Attachment", value); }
         }
         
         /// <summary>
@@ -276,17 +254,17 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeID", DbType = typeof(String))]
-        public System.String ReimbursementTypeID
+        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]
+        public System.String ReimbursementTypeCode
         {
-            get { return this.GetPropertyValue<System.String>("ReimbursementTypeID"); }
-            set { this.SetPropertyValue<System.String>("ReimbursementTypeID", value); }
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
         }
         
         /// <summary>
         /// 报销类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "Name", LeftField = "ReimbursementTypeID", RightField = "DocEntry")]
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeCode", RightField = "ReimbursementTypeCode")]
         public System.String ReimbursementTypeName
         {
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
@@ -342,25 +320,25 @@ namespace SmartOffice.Models
         #region Collection
         
         /// <summary>
-        /// 费用报销明细集合
+        /// 费用报销申请明细集合
         /// </summary>
-        private IReimbursementLines _ReimbursementLines;
+        private IReimbursementRequestLines _ReimbursementRequestLines;
         /// <summary>
-        /// 费用报销明细集合
+        /// 费用报销申请明细集合
         /// </summary>
-        public IReimbursementLines ReimbursementLines { get { return _ReimbursementLines; } }
+        public IReimbursementRequestLines ReimbursementRequestLines { get { return _ReimbursementRequestLines; } }
         
         #endregion
         /// <summary>
-        /// 费用报销构造函数
+        /// 费用报销申请构造函数
         /// </summary>
-        public Reimbursement()
+        public ReimbursementRequest()
         {
             
-            _ReimbursementLines = new ReimbursementLines(this);            
-            base.SetPropertyValue<IReimbursementLines>("ReimbursementLines", _ReimbursementLines);
+            _ReimbursementRequestLines = new ReimbursementRequestLines(this);            
+            base.SetPropertyValue<IReimbursementRequestLines>("ReimbursementRequestLines", _ReimbursementRequestLines);
             
-            this.ObjectType = "Reimbursement";
+            this.ObjectType = "ReimbursementRequest";
         }
     }
 }

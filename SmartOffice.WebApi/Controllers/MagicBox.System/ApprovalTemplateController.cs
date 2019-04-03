@@ -52,7 +52,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ApprovalTemplateManager();
-                return manager.Save(Entity, CurrentUserId.Value);
+                return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {

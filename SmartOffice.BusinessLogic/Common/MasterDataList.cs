@@ -1,8 +1,5 @@
-﻿using MagicBox.BusinessLogic;
-using MagicBox;
-using MagicBox.Common.WebApi;
+﻿using MagicBox.Common.WebApi;
 using MagicBox.Core;
-using MagicBox.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;

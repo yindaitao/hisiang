@@ -32,7 +32,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ApprovalNoteManager();
-                return manager.GetRecords(request, CurrentUserId.Value);
+                return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -48,7 +48,7 @@ namespace MagicBox.Controllers
             try
             {                
                 var manager = new ApprovalNoteManager();
-                System.Data.DataTable dt= manager.GetRecordsone(CurrentUserId.Value);
+                System.Data.DataTable dt= manager.GetRecordsone(CurrentUserId);
                 
               string vv=  Newtonsoft.Json.JsonConvert.SerializeObject(dt);
                 return vv;

@@ -7,9 +7,9 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 费用报销明细集合
+    /// 费用报销申请明细集合
     /// </summary>
-    public interface IReimbursementLines : IBusinessObjectListBaseT<ReimbursementLine>
+    public interface IReimbursementRequestLines : IBusinessObjectListBaseT<ReimbursementRequestLine>
     {
     }
 }

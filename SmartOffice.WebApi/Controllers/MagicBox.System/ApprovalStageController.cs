@@ -2,7 +2,6 @@
 using MagicBox.Common.WebApi;
 using MagicBox.Models;
 using MagicBox.WebApi;
-using Microsoft.Owin.Security.Cookies;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -52,7 +51,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ApprovalStageManager();
-                return manager.Save(Entity, CurrentUserId.Value);
+                return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {

@@ -1,6 +1,6 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.Core;
-using SmartOffice.Models;
+using MagicBox.Models;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -10,9 +10,6 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using MagicBox.BusinessLogic;
-using MagicBox.Models;
-using SmartOffice.BusinessLogic;
 
 namespace MagicBox.BusinessLogic
 {
@@ -179,8 +176,8 @@ namespace MagicBox.BusinessLogic
 
                 }
                 #endregion
-                
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+
+                parser.EndTransaction(Database.TransactionOptions.Commit);
                 //var uiEntity = Adapter.DIModeltoUIModel<UIReport, Report>(diEntity, DIToUI);
                 return new WebApiResponse
                 {
@@ -190,7 +187,7 @@ namespace MagicBox.BusinessLogic
             }
             catch (Exception ex)
             {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                parser.EndTransaction(Database.TransactionOptions.Rollback);
                 throw ex;
             }
         }
@@ -358,7 +355,43 @@ namespace MagicBox.BusinessLogic
             {
                 foreach (var parameter in ParameterList)
                 {
-                    SQL = SQL.Replace(parameter.PlainData, NullHandling(parameter.ParameterValue));
+                    var value = string.Empty;
+                    if (parameter.ChooseType == MagicBoxEnumerator.emChooseType.Multiple)
+                    {
+                        if (parameter.ParameterValue != null)
+                        {
+                            foreach (var pv in parameter.ParameterValue.ToString().Split(','))
+                            {
+                                if (string.IsNullOrEmpty(pv)) continue;
+                                value += "'" + pv + "',";
+                            }
+                        }
+                        if (string.IsNullOrEmpty(value) == false)
+                        {
+                            value = value.Substring(0, value.Length - 1);
+                        }
+                        value = NullHandling(value);
+                        //获取最后一个参数
+                        var lastIndex = SQL.LastIndexOf(parameter.PlainData);
+                        //获取最后一个参数前的所有字符串
+                        var startStr = SQL.Substring(0, lastIndex);
+                        //获取最后一个参数后的所有字符串
+                        var endStr = SQL.Substring(lastIndex + parameter.PlainData.Length);
+                        if (string.IsNullOrEmpty(value) == false)
+                        {
+                            SQL = startStr + "'no'" + endStr;
+                        }
+                        else
+                        {
+                            value = "''";
+                        }
+                        SQL = SQL.Replace(parameter.PlainData, value);
+                    }
+                    else
+                    {
+                        value = NullHandling(parameter.ParameterValue);
+                        SQL = SQL.Replace(parameter.PlainData, value);
+                    }
                 }
             }
             //替换当前用户的查询参数
@@ -445,7 +478,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        public ReportResult GetReportParameterSelectTable(WebApiRequest request, int? CurrentUserId, string BranchId, string Organization)
+        public ReportResult GetReportParameterSelectTable(WebApiRequest request, int? CurrentUserId, string BranchId, string Organization, bool isSingle)
         {
             try
             {
@@ -455,7 +488,7 @@ namespace MagicBox.BusinessLogic
                 int inx2 = para.LastIndexOf('》');
                 string sqlPara = para.Substring(inx1 + 1, inx2 - inx1 - 1);
                 request.Parameter = para.Remove(inx1 - 1, inx2 - inx1 + 3);
-                IReport report = ((List<IReport>)GetRecords(request).data).FirstOrDefault();
+                IReport report = ((List<Report>)GetRecords(request).data).FirstOrDefault();
                 if (report.ReportParameters.Count() <= 0)
                 {
                     throw new Exception("报表参数有误");
@@ -479,7 +512,17 @@ namespace MagicBox.BusinessLogic
                     report.ReportParameters.FirstOrDefault().SelectValue = report.ReportParameters.FirstOrDefault().SelectValue.Replace("{Organization}", "%%");
                 }
                 StringBuilder strSql = new StringBuilder();
-                strSql.Append("SELECT * FROM (" + report.ReportParameters.FirstOrDefault().SelectValue + ") AS aaa");
+
+                strSql.Append("SELECT ");
+                if (isSingle == false)
+                {
+                    strSql.Append(" 'N' as Choosed,*");
+                }
+                else
+                {
+                    strSql.Append("*");
+                }
+                strSql.Append(" FROM (" + report.ReportParameters.FirstOrDefault().SelectValue + ") AS aaa");
                 strSql.Append(" WHERE 1 = 1 ");
                 strSql.Append(" AND " + arrPara[0] + " LIKE  @val ");
                 System.Data.SqlClient.SqlParameter[] parameters = { new System.Data.SqlClient.SqlParameter("@val", SqlDbType.NVarChar) };
