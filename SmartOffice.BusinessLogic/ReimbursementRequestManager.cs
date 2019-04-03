@@ -55,7 +55,18 @@ namespace SmartOffice.BusinessLogic
                     .Replace("{Content}", entity.Remarks)
                     .Replace("{Amount}", entity.Amount.ToString());
 
-                var wechatResult = MagicBox.WeChat.SDK.sendMessage_MP(json);
+
+                /// <summary>
+                /// 公众号Id
+                /// </summary>
+                var appId = System.Configuration.ConfigurationManager.AppSettings["appId_MiniProgram"];
+                /// <summary>
+                /// 公众号
+                /// </summary>
+                var appSecret = System.Configuration.ConfigurationManager.AppSettings["appSecret_MiniProgram"];
+
+                var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(appId, appSecret);
+                var wechatResult = MagicBox.WeChat.SDK.sendMessage_MP(json, ac.access_token);
             }
             return result;
         }
