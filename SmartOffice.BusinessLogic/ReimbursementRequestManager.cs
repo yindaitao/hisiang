@@ -16,5 +16,55 @@ namespace SmartOffice.BusinessLogic
     public class ReimbursementRequestManager : DocumentData<ReimbursementRequest>
     {
 
+        /// <summary>
+        /// 更新申请单
+        ///     1、先把源单据删除
+        ///     2、再进行保存
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <returns></returns>
+        public WebApiResponse Update(ReimbursementRequest entity)
+        {
+            try
+            {
+                var parser = new BusinessObjectParser();
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.DocEntry;
+                var resultSearch = parser.Search<IReimbursementRequest>(cri);
+                if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
+                try
+                {
+                    parser.BeginTransaction();
+                    var oldEntity = resultSearch.BusinessObjects.FirstOrDefault();
+                    oldEntity.Delete();
+                    var resultSave = parser.Save<IReimbursementRequest>(oldEntity);
+                    if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
+                    entity.UIStatus = Enumerator.emUIStatus.New;
+
+                    resultSave = parser.Save<IReimbursementRequest>(entity);
+                    if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
+
+                    parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                }
+                catch (Exception ex)
+                {
+                    parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                    throw ex;
+                }
+
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = entity
+                };
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
     }
 }
