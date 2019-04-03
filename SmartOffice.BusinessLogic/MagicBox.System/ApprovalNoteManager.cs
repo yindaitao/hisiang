@@ -54,7 +54,7 @@ namespace MagicBox.BusinessLogic
                     con.ConditionValue = CurrentUserId;
                 }
                 #region 响应结果
-                var response = Search(criteria);                
+                var response = Search(criteria);
                 #endregion
                 return response;
             }
@@ -73,7 +73,7 @@ namespace MagicBox.BusinessLogic
                 cri.QueryString = @"select BusinessType, count(BusinessType) as SL from ApprovalNote where Canceled='N' and Closed='N' and DocStatus='O' and ApproveStatus='P' and CreatorId='{0}'
 group by BusinessType; ";
                 cri.QueryString = string.Format(cri.QueryString, CurrentUserId);
-                 DataTable dt= parser.Search(cri);
+                DataTable dt = parser.Search(cri);
                 return dt;
             }
             catch (Exception ex)
@@ -144,7 +144,13 @@ group by BusinessType; ";
                         if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
                         #endregion
                         #region 审批消息写入消息记录数据
+
+                        //给下一个需要审批的用户发消息
                         AlertMessageManager.SendApproveMessage(parser, Entity.Originator.Value, approveNote.DocEntry, stage.UserId, Entity.BusinessType);
+
+                        //给发起人推送消息
+
+
                         #endregion
                     }
 
@@ -232,7 +238,7 @@ group by BusinessType; ";
 
                     #region 推送自己一条消息，表示数据已处理
 
-                    //AlertMessageManager.SendMessage(parser, null, uiEntity.Approver, uiEntity.Originator.Value, "审批完成消息", message);
+                    AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批完成消息", message);
 
                     #endregion
                 }

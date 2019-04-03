@@ -45,6 +45,9 @@
     <Reference Include="MagicBox.Core">
       <HintPath>..\Dlls\MagicBox.Core.dll</HintPath>
     </Reference>
+    <Reference Include="MagicBox.Log">
+      <HintPath>..\Dlls\MagicBox.Log.dll</HintPath>
+    </Reference>
     <Reference Include="MagicBox.WebApi">
       <HintPath>..\Dlls\MagicBox.WebApi.dll</HintPath>
     </Reference>

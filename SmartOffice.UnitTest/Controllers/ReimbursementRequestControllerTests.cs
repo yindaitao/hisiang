@@ -32,7 +32,7 @@ namespace SmartOffice.Controllers.Tests
             entity.Amount = entity.ReimbursementRequestLines.Sum(key => key.Amount);
 
             var manager = new ReimbursementRequestManager();
-            var result = manager.Save(entity, 1);
+            var result = manager.Save(entity, 20);
 
 
             Assert.IsTrue(result.RecordCount == 1);
@@ -47,13 +47,13 @@ namespace SmartOffice.Controllers.Tests
             var con = cri.Conditions.New();
             con.FieldName = "DocEntry";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "8";
+            con.ConditionValue = "14";
             var resultSearch = parser.Search<IReimbursementRequest>(cri);
             var request = resultSearch.BusinessObjects.FirstOrDefault();
             request.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
 
             var manager = new ReimbursementRequestManager();
-            var result = manager.Save(request as ReimbursementRequest, 1);
+            var result = manager.Save(request as ReimbursementRequest, 20);
 
             Assert.IsTrue(result.RecordCount == 1);
 
