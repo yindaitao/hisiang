@@ -31,11 +31,14 @@ namespace SmartOffice.Controllers.Tests
             entity.Amount = entity.ReimbursementRequestLines.Sum(key => key.Amount);
 
             var manager = new ReimbursementRequestManager();
-            manager.Save(entity, 1);
+            var result = manager.Save(entity, 1);
 
 
-            Assert.IsTrue(false);
+            Assert.IsTrue(result.RecordCount == 1);
 
         }
+
+
+
     }
 }
