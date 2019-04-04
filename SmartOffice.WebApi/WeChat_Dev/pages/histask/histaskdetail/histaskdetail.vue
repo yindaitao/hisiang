@@ -23,7 +23,7 @@
 		</view>
 		<view class="bg-white padding">
 			<view class="cu-steps">
-				<view class="cu-item" :class="(item.Code==='First'||item.Code==='Finish')?'text-blue':stepColor[item.ApproveStatus]" v-for="(item,index) in numList"
+				<view class="cu-item" :class="(item.Code==='First'||(item.Code==='Finish'&&entitys[0].Closed==='Yes'&&entitys[0].DocStatus==='Close'))?'text-blue':stepColor[item.ApproveStatus]" v-for="(item,index) in numList"
 				 :key="index">
 				 <!-- v-bind:class="item.Code==='First'||item.ApproveStatus===1?'text-blue':''" -->
 					<text class="num" :class="index==2?'err':''" :data-index="index + 1"></text> {{item.Name}}

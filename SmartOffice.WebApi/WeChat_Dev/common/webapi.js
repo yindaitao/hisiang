@@ -1,4 +1,4 @@
-var websiteUrl = 'http://localhost:60201';
+var websiteUrl = 'http://oa.magicbox.net.cn';
 /* 'http://localhost:60201';//oa.magicbox.net.cn */
 /* http://192.168.0.109:8080 */
 /* http://oa.magicbox.net.cn*/
