@@ -1,26 +1,34 @@
 <template>
-	<div class="vbox">
-		<image class="top_back_img" src="../../../static/dulin-setting/set-top-bg.png" mode="aspectFit"></image>
-		<view class="top">
-			<view class="circle">
-				<image class="head" src="../../../static/dulin-setting/head.jpg" mode="widthFix"></image>
-			</view>
-			<view class="top-texts">
-				<text class="name">白娘子</text>
-				<image class="set-top-hr" src="../../../static/dulin-setting/set-top-hr.png" mode=""></image>
-				<text class="depart">企业发展部</text>
-				<view>
-					<text>绑定手机：</text>
-					<text>18888888888</text>
+	<view>
+		<div class="vbox">
+			<image class="top_back_img" src="http://oa.magicbox.net.cn/Images/userbg.png" mode="aspectFit" style="margin-top: -10px;"></image>
+			<view class="top">
+				<view class="circle" v-if="userInfo.ProfilePhoto===null||userInfo.ProfilePhoto===''">
+					<image v-if="userInfo.Sex==='Man'" class="head" src="http://oa.magicbox.net.cn/Images/man.png" mode="widthFix"></image>
+					<image v-if="userInfo.Sex==='Woman'" class="head" src="http://oa.magicbox.net.cn/Images/felame.png" mode="widthFix"></image>
 				</view>
-			</view>
-			<view class="top-changeInfo">
+				<view class="circle" v-else>
+					<image v-if="userInfo.Sex==='Man'" class="head" :src="userInfo.ProfilePhoto" mode="widthFix"></image>
+				</view>
+				<view class="top-texts">
+					<text class="name" style="color: var(--black);">{{userInfo.UserName}}</text>
+					<text class="depart" style="color: var(--black);">{{userInfo.OrganizationName}}</text>
+					<view>
+						<text style="color: var(--black);">Tel1：</text>
+						<text style="color: var(--black);">{{userInfo.Tel1}}</text>
+					</view>
+					<!-- <view>
+					<text style="color: var(--red);">Tel2：</text>
+					<text style="color: var(--red);">{{userInfo.Tel2}}</text>
+				</view> -->
+				</view>
+				<!-- <view class="top-changeInfo">
 				<text>完善资料</text>
+			</view> -->
 			</view>
-		</view>
 
-		<!-- 中间部分 -->
-		<view class="middle">
+			<!-- 中间部分 -->
+			<!-- <view class="middle">
 			<view class="middle-left">
 				<image class="middle-icon" src="../../../static/dulin-setting/cust.png"></image>
 				<text>客户数：</text>
@@ -32,21 +40,22 @@
 				<text>贷款：</text>
 				<text class="middle-num">¥5966万</text>
 			</view>
-		</view>
+		</view> -->
 
-		<!-- 下半部分 -->
-		<view class="index">
-			<view class="cell" @click="changeGray">
-				<view class="cell-left">
-					<image class="cell_icon" src="../../../static/dulin-setting/account.png"></image>
-					<text class="cell-text">修改密码</text>
-				</view>
-				<view class="cell-right">
-					<image class="right-arrow" src="../../../static/dulin-setting/right-arrow.png"></image>
-				</view>
-			</view>
+			<!-- 下半部分 -->
 
-			<view class="cell" @click="changeGray">
+			<!-- <view class="index"> -->
+			<!-- <view class="cell" @click="changeGray">
+					<view class="cell-left">
+						<image class="cell_icon" src="../../../static/dulin-setting/account.png"></image>
+						<text class="cell-text">修改密码</text>
+					</view>
+					<view class="cell-right">
+						<image class="right-arrow" src="../../../static/dulin-setting/right-arrow.png"></image>
+					</view>
+				</view> -->
+
+			<!-- <view class="cell" @click="changeGray">
 				<view class="cell-left">
 					<image class="cell_icon" src="../../../static/dulin-setting/account.png"></image>
 					<text class="cell-text">当前版本</text>
@@ -64,29 +73,29 @@
 				<view class="cell-right">
 					<image class="right-arrow" src="../../../static/dulin-setting/right-arrow.png"></image>
 				</view>
-			</view>
+			</view> -->
 
-			<view class="cell" @click="changeGray">
-				<view class="cell-left">
-					<image class="cell_icon" src="../../../static/dulin-setting/account.png"></image>
-					<text class="cell-text">清除缓存</text>
-				</view>
-				<view class="cell-right">
-					<image class="right-arrow" src="../../../static/dulin-setting/right-arrow.png"></image>
-				</view>
-			</view>
+			<!-- <view class="cell" @click="changeGray">
+					<view class="cell-left">
+						<image class="cell_icon" src="../../../static/dulin-setting/account.png"></image>
+						<text class="cell-text">清除缓存</text>
+					</view>
+					<view class="cell-right">
+						<image class="right-arrow" src="../../../static/dulin-setting/right-arrow.png"></image>
+					</view>
+				</view> -->
 
 
-			<view class="cell" @click="changeGray">
-				<view class="cell-left">
-					<image class="cell_icon" src="../../../static/dulin-setting/account.png"></image>
-					<text class="cell-text">关于</text>
-				</view>
-				<view class="cell-right">
-					<image class="right-arrow" src="../../../static/dulin-setting/right-arrow.png"></image>
-				</view>
-			</view>
-			<view class="cell" @click="test">
+			<!-- <view class="cell" @click="changeGray">
+					<view class="cell-left">
+						<image class="cell_icon" src="../../../static/dulin-setting/account.png"></image>
+						<text class="cell-text">关于</text>
+					</view>
+					<view class="cell-right">
+						<image class="right-arrow" src="../../../static/dulin-setting/right-arrow.png"></image>
+					</view>
+				</view> -->
+			<!-- <view class="cell" @click="test">
 				<view class="cell-left">
 					<image class="cell_icon" src="../../../static/dulin-setting/account.png"></image>
 					<text class="cell-text">测试</text>
@@ -94,23 +103,78 @@
 				<view class="cell-right">
 					<image class="right-arrow" src="../../../static/dulin-setting/right-arrow.png"></image>
 				</view>
+			</view> -->
+
+			<!-- </view> -->
+
+			<!-- 退出登录 -->
+
+
+		</div>
+		<view class="cu-bar bg-white solid-bottom margin-top">
+			<view class="action">
+				<text class="icon-title text-orange"></text> 我的列表
 			</view>
-
+			<view class="action">
+				<button class="cu-btn bg-green shadow" @click="logout" data-target="menuModal">退出登录</button>
+			</view>
 		</view>
-
-		<!-- 退出登录 -->
-		<view class="logout" style="width:80%;margin-top: 50upx;">
+		<view class="cu-list menu" :class="[menuBorder?'sm-border':'',menuCard?'card-menu margin-top':'']">
+			<view class="cu-item" :class="menuArrow?'arrow':''">
+				<view class="content">
+					<text class="icon-circlefill text-grey"></text>
+					<text class="text-grey">编辑资料</text>
+				</view>
+			</view>
+			<view class="cu-item" :class="menuArrow?'arrow':''">
+				<view class="content">
+					<text class="icon-circlefill text-grey"></text>
+					<text class="text-grey">修改密码</text>
+				</view>
+			</view>
+			<view class="cu-item" :class="menuArrow?'arrow':''">
+				<view class="content">
+					<text class="icon-circlefill text-grey"></text>
+					<text class="text-grey">清楚缓存</text>
+				</view>
+			</view>
+			<view class="cu-item" :class="menuArrow?'arrow':''">
+				<view class="content">
+					<text class="icon-circlefill text-grey"></text>
+					<text class="text-grey">关于</text>
+				</view>
+			</view>
+		</view>
+		<!-- <view class="logout" style="width:80%;margin-top: 50upx;">
 			<button type="warn" @click="logout">退出登录</button>
-		</view>
-	</div>
+		</view> -->
+	</view>
 </template>
 
 <script>
 	export default {
+		data() {
+			return {
+				userInfo: {}
+			}
+		},
+		onLoad() {
+			var uinfo = uni.getStorageSync('JSUserInfo');
+			console.log(uinfo);
+			this.userInfo = JSON.parse(uinfo.User);
+			var _this = this;
+			uni.getUserInfo({
+				provider: 'weixin',
+				success: function(infoRes) {
+					console.log(infoRes);
+					_this.userInfo.ProfilePhoto = infoRes.userInfo.avatarUrl
+				}
+			});
+		},
 		methods: {
-			test(){
+			test() {
 				uni.navigateTo({
-					url:'/pages/demo/testColorUI/testColorUI'
+					url: '/pages/demo/testColorUI/testColorUI'
 				})
 			},
 			logout() {
@@ -121,7 +185,7 @@
 					success: function(res) {
 						if (res.confirm) {
 							uni.removeStorage({
-								key: 'token',
+								key: 'JSUserInfo',
 								success(res) {
 									uni.redirectTo({
 										url: '/pages/login/login'
@@ -175,7 +239,7 @@
 		margin-left: 100upx;
 		width: 120upx;
 		height: 120upx;
-		border: 10upx solid #a4f4f6;
+		border: 5upx solid #F0F0F0;
 		border-radius: 150upx;
 		overflow: hidden;
 		z-index: 2;

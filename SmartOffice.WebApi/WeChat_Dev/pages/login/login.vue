@@ -1,8 +1,8 @@
 <template>
 	<view class="s-page-wrapper is-100vh">
-		<view class="is-33vh has-mgt-10">
+		<view class="is-33vh">
 			<view class="is-flex is-column is-justify-center is-align-center is-height-100">
-				<image src="../../static/dulin-setting/head.jpg" mode="aspectFit" class="logoimg" />
+				<image src="http://oa.magicbox.net.cn/Images/head.png" mode="aspectFit" class="logoimg" style="top: 100px;" />
 			</view>
 		</view>
 		<view class="content">
@@ -12,11 +12,14 @@
 					 data-val="phone" />
 				</view>
 				<view class=" has-radius has-mgtb-10">
-					<input v-model="login.password" placeholder="请输入登录密码" class="is-input1" @input="BindInput" data-val="password" />
+					<input v-model="login.password" placeholder="请输入登录密码" password class="is-input1" @input="BindInput" data-val="password" />
 				</view>
 
 				<view class=" loginbtn has-radius has-mgtb-20">
-					<button :loading="login.loading" @tap="defaultHandlerLogin"> {{ login.loading ? "登录中...":"登 录"}} </button>
+					<button open-type="getUserInfo" :loading="login.loading" @getuserinfo="defaultHandlerLogin"> {{ login.loading ? "登录中...":"登 录"}}
+					</button>
+					<!-- <br/>
+					<button type="primary" open-type="getUserInfo" @getuserinfo="mpGetUserInfo">获取用户信息</button> -->
 				</view>
 			</view>
 		</view>
@@ -81,7 +84,8 @@
 					password: ""
 				},
 				providerList: [],
-				acess_token: ""
+				acess_token: "",
+				hasUserInfo: false
 			};
 		},
 		methods: {
@@ -110,6 +114,18 @@
 				});
 			},
 			defaultHandlerLogin: function() {
+				/* 授权 */
+
+				console.log('获取用户信息');
+				uni.getUserInfo({
+					provider: 'weixin',
+					success: function(infoRes) {
+						console.log(infoRes);
+					}
+				});
+
+
+
 				this.login.loading = true;
 				var __this = this;
 				console.log(this.login);
@@ -122,6 +138,7 @@
 						/* uni.showModal({
 							title: '地址：' + __this.$webapi.login
 						}) */
+						console.log(res);
 						uni.request({
 							url: __this.$webapi.login,
 							method: "POST",
@@ -143,11 +160,13 @@
 								/* uni.showModal({
 									title: '成功了:' + JSON.stringify(result.data)
 								}) */
+								console.log('结果');
+								console.log(result);
 								__this.acess_token = result.data.access_token;
 								let _this = __this;
 								this.$mbservices.setStorageInfo('JSUserInfo', result.data, function(result) {
 									//请求权限开始 
-									uni.request({
+									/* uni.request({
 										url: _this.$webapi.getAccessToken,
 										method: "POST",
 										header: {
@@ -162,18 +181,18 @@
 										},
 										fail: resultM => {
 											console.log("失败：" + resultM);
-											/* uni.showModal({
-												title: '失败了:' + JSON.stringify(resultM.data)
-											}) */
 										}
-									});
+									}); */
 									//请求权限结束 
+									uni.reLaunch({
+										url: '/pages/tabBar/menu1/menu1'
+									})
 								})
 
 							},
 							fail: function(error) {
 								uni.showModal({
-									title: '走失败:' + JSON.stringify(error)
+									title: '失败:' + JSON.stringify(error)
 								})
 							}
 							/* (result) => {
@@ -198,6 +217,22 @@
 			BindInput: function(e) {
 				var dataval = e.currentTarget.dataset.val;
 				this.login[dataval] = e.detail.value;
+			},
+			mpGetUserInfo(result) {
+				console.log('mpGetUserInfo', result);
+				if (result.detail.errMsg !== 'getUserInfo:ok') {
+					uni.showModal({
+						title: '获取用户信息失败',
+						content: '错误原因' + result.detail.errMsg,
+						showCancel: false
+					});
+					return;
+				}
+				this.hasUserInfo = true;
+				console.log(result.detail.userInfo);
+			},
+			getAuthor(e) {
+
 			}
 		}
 	}

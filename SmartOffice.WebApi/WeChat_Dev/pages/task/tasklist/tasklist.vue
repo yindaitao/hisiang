@@ -49,6 +49,7 @@
 		},
 		data() {
 			return {
+				isFirstLoad: true,
 				CustomBar: this.CustomBar,
 				TabCur: 0,
 				searchTypeIndex: 0,
@@ -162,8 +163,6 @@
 				}
 				var _this = this;
 				this.$mbservices.Request(this.$webapi.getTaskList, 'POST', ajaxJSON, function(ret) {
-					console.log('返回的任务数据');
-					console.log(ret);
 					if (!ret.data.data) {
 						_this.dataList = [];
 						uni.showToast({
@@ -171,7 +170,7 @@
 						});
 						return false;
 					}
-					console.log(ret);
+					_this.dataList = [];
 					ret.data.data.forEach((item) => {
 						item.radchecked = false;
 						if (item.ApproveStatus === 'Pending') {
@@ -204,6 +203,14 @@
 					});
 				});
 			}
+		},
+		onShow() {
+			if (!this.isFirstLoad) {
+				this.pageIndex = parseInt(this.pageIndex) - 1;
+				this.getTaskList();
+			}
+			this.isFirstLoad = false;
+
 		},
 		onLoad() {
 			this.getTaskList();
