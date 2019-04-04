@@ -37,7 +37,7 @@ namespace MagicBox.BusinessLogic
                 }
                 #endregion
                 //审批字段为否，则不进行审批
-                if ((diEntity as IApprove).Approve == Core.Data.Enumerator.emYesOrNo.Yes)
+                if ((diEntity is IApprove) && ((diEntity as IApprove).Approve == Core.Data.Enumerator.emYesOrNo.Yes))
                 {
                     #region approve
                     var cri = new Criteria();

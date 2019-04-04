@@ -98,6 +98,10 @@ namespace MagicBox.BusinessLogic
                                 break;
                             //拒绝
                             case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                var request1 = (bo as IReimbursementRequest);
+                                request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
+                                var result1 = parser.Save<IReimbursementRequest>(request1);
+                                if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
                                 break;
                             default:
                                 break;
