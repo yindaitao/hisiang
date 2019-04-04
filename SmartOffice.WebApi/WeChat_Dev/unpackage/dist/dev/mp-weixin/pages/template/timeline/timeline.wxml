@@ -1,2 +1,0 @@
-<import src="./timeline.vue.wxml" />
-    <template is="caf7f266" data="{{ ...$root['0'], $root }}"/>

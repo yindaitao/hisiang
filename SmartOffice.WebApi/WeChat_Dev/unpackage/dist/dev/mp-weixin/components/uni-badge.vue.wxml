@@ -1,1 +1,0 @@
-<template name="2bf23e75"><text class="_text 2bf23e75 uni-badge {{setClass}}" wx:if="{{text}}" bindtap="handleProxy" data-eventid="{{'2bf23e75-0'}}" data-comkey="{{$k}}">{{text}}</text></template>

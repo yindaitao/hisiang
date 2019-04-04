@@ -1,2 +1,0 @@
-<import src="./depform.vue.wxml" />
-    <template is="6829bead" data="{{ ...$root['0'], $root }}"/>

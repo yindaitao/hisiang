@@ -1,2 +1,0 @@
-<import src="./testColorUI.vue.wxml" />
-    <template is="921b293c" data="{{ ...$root['0'], $root }}"/>

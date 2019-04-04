@@ -1,2 +1,0 @@
-<import src="./countdown.vue.wxml" />
-    <template is="7891265e" data="{{ ...$root['0'], $root }}"/>

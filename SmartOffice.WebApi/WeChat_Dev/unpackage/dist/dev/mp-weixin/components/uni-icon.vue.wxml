@@ -1,1 +1,0 @@
-<template name="6cc8f767"><view class="_view 6cc8f767 uni-icon {{['uni-icon-' + type]}}" bindtap="handleProxy" data-eventid="{{'6cc8f767-0'}}" data-comkey="{{$k}}" style=" {{('color:' + color + ';' + 'font-size:' + fontSize + ';')}}"></view></template>

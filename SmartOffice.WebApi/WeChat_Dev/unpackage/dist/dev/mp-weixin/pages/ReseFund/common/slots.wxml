@@ -1,6 +1,0 @@
-<import src="/components/custom/custom.vue.wxml" />
-
-<template name="41fc8006-default-41fc8006-0">请假申请列表</template>
-
-<template name="a0222d86-default-a0222d86-0">备用金申请</template>
-

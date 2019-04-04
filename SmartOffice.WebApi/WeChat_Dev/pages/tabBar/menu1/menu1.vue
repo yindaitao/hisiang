@@ -248,7 +248,7 @@
 						break;
 					case "histasklist":
 						uni.navigateTo({
-							url: '/pages/histasklist/histasklist'
+							url: '/pages/histask/histasklist/histasklist'
 						})
 						break;
 				}

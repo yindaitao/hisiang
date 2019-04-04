@@ -1,2 +1,0 @@
-<import src="./uparse-html.vue.wxml" />
-    <template is="45618c80" data="{{ ...$root['0'], $root }}"/>

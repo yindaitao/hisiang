@@ -112,15 +112,16 @@
 			defaultHandlerLogin: function() {
 				this.login.loading = true;
 				var __this = this;
+				console.log(this.login);
 				setTimeout((e => {
 					__this.login.loading = false;
 				}), 1500);
 				uni.login({
 					provider: __this.providerList[0].id,
 					success: (res) => {
-						uni.showModal({
+						/* uni.showModal({
 							title: '地址：' + __this.$webapi.login
-						})
+						}) */
 						uni.request({
 							url: __this.$webapi.login,
 							method: "POST",
@@ -129,8 +130,8 @@
 							},
 							data: {
 								grant_type: 'password',
-								username: 'manager',
-								password: hex_md5.hxmd5('1q2w'),
+								username: __this.login.phone,
+								password: hex_md5.hxmd5(__this.login.password),
 								remember_me: true,
 								Scope: [JSON.stringify({
 									Flag: 1,
@@ -139,9 +140,9 @@
 								ClientId: 'abcdefg'
 							},
 							success: (result) => {
-								uni.showModal({
+								/* uni.showModal({
 									title: '成功了:' + JSON.stringify(result.data)
-								})
+								}) */
 								__this.acess_token = result.data.access_token;
 								let _this = __this;
 								this.$mbservices.setStorageInfo('JSUserInfo', result.data, function(result) {
@@ -154,16 +155,16 @@
 										},
 										data: {},
 										success: resultM => {
-
+											console.log(resultM);
 											uni.reLaunch({
 												url: '/pages/tabBar/menu1/menu1'
 											})
 										},
 										fail: resultM => {
 											console.log("失败：" + resultM);
-											uni.showModal({
+											/* uni.showModal({
 												title: '失败了:' + JSON.stringify(resultM.data)
-											})
+											}) */
 										}
 									});
 									//请求权限结束 
