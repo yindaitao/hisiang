@@ -50,7 +50,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ReimbursementTypeManager();
-                return manager.Save(Entity, CurrentUserId.Value);
+                return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {

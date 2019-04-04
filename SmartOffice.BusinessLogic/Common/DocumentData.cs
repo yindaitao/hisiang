@@ -2,13 +2,13 @@
 using System;
 using System.Linq;
 using MagicBox.Models;
+using MagicBox.Common.WebApi;
 
 namespace MagicBox.BusinessLogic
 {
     public abstract class DocumentData<IDI> : ObjectData<IDI>
-        where IDI : IBusinessObjectBase,new()
+        where IDI : IBusinessObjectBase, new()
     {
-        //public event ApproveObject<IDI> ApproveObjectEvent;
         /// <summary>
         /// 获取对象的最大单据号
         /// </summary>
@@ -44,6 +44,22 @@ namespace MagicBox.BusinessLogic
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="diEntity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(IDI diEntity, int currentUserId)
+        {
+            Save(null, diEntity, currentUserId);
+            return new WebApiResponse
+            {
+                RecordCount = 1,
+                data = diEntity
+            };
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
         /// <param name="parser"></param>
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
@@ -71,31 +87,6 @@ namespace MagicBox.BusinessLogic
             SaveApprove(parser, diEntity, currentUserId);
 
         }
-
-        ///// <summary>
-        ///// 
-        ///// </summary>
-        ///// <param name="CurrentUserId"></param>
-        ///// <param name="uiObject"></param>
-        ///// <param name="PropertyName"></param>
-        ///// <param name="parser"></param>
-        ///// <returns></returns>
-        //public override object UIToDI(int CurrentUserId, object uiObject, string PropertyName, BusinessObjectParser parser)
-        //{
-        //    return Common.UIToDI(CurrentUserId, uiObject, PropertyName, parser);
-        //}
-
-        ///// <summary>
-        ///// 
-        ///// </summary>
-        ///// <param name="diObject"></param>
-        ///// <param name="PropertyName"></param>
-        ///// <param name="parser"></param>
-        ///// <returns></returns>
-        //public override object DIToUI(object diObject, string PropertyName, BusinessObjectParser parser)
-        //{
-        //    return Common.DIToUI(diObject, PropertyName, parser);
-        //}
 
     }
 }

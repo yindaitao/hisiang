@@ -32,9 +32,10 @@
 
 			<scroll-view scroll-y @scrolltolower="loadMore()" style="width: 100%;margin-bottom: 10px;" :style="{'height':scrollBarHeight+'px'}">
 				<view class="cu-list menu">
-					<view class="cu-item" @longpress="actionView(list)" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in dataList"
-					 :key="index" @touchstart="ListTouchStart" @touchmove="ListTouchMove" @touchend="ListTouchEnd" :data-target="'move-box-' + index"
-					 @tap="goDetail(list)">
+					<view class="cu-item" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in dataList"
+					 :key="index" @touchstart="ListTouchStart(index,$event)" @touchmove="ListTouchMove" @touchend="ListTouchEnd" :data-target="'move-box-' + index"
+					 @tap="goDetail(list)" style="position: relative;">
+						<view class="cu-tag bg-blue" style="position:absolute;top: 10px;right: 10px;" v-if="list.Approve==='No'">草稿</view>
 						<view v-if="isMultiSelect" style="height: 100%;text-align:center;vertical-align: middle;margin-top: 30px;">
 							<radio @click.stop="radioClick(list)" :checked="list.radchecked"></radio>
 						</view>
@@ -48,11 +49,11 @@
 							<view class="text-gray text-sm">
 								<text class="icon-coin margin-right-xs"></text>RMB:{{list.Amount}}</view>
 						</view>
-						<view class="action">
+						<view class="action" v-if="list.Approve!=='No'">
 							<view class="cu-tag round bg-olive light">{{list.AApproveStatus}}</view>
 						</view>
-						<view class="move">
-							<view class="bg-grey">编辑</view>
+						<view class="move" v-if="list.Approve==='No'">
+							<view class="bg-grey" @click.stop="editItem(list)">编辑</view>
 							<view class="bg-red" @click.stop="deleteItem(list)">删除</view>
 						</view>
 					</view>
@@ -128,12 +129,17 @@
 			this.getReimList();
 		},
 		methods: {
+
 			goDetail(item) {
 				uni.navigateTo({
 					url: '/pages/costReim/detail/detail?data=' + JSON.stringify(item)
 				})
 			},
-			editItem(item) {},
+			editItem(item) {
+				uni.navigateTo({
+					url: '/pages/costReim/form/form?flag=modify&data=' + JSON.stringify(item)
+				})
+			},
 			deleteItem(item) {
 				this.modalName = null;
 				var _this = this;
@@ -145,7 +151,7 @@
 							console.log(item);
 							console.log('开始删除');
 							item.UIStatus = "Modify";
-							_this.$mbservices.Request(_this.$webapi.submitCostForm, 'POST', item, function(succ) {
+							_this.$mbservices.Request(_this.$webapi.deleteCostItem, 'POST', item, function(succ) {
 								console.log(succ);
 								if (succ.statusCode === 200) {
 									var cache = [];
@@ -177,6 +183,7 @@
 					rowsPerPage: '10',
 					type: "Initialize",
 					Parameter: {
+						Sorts: [{FieldName: "DocEntry", type: "Descending"}],
 						LoadChildren: 'NoLoad',
 						Conditions: [{
 							FieldName: "CreatorId",
@@ -295,7 +302,12 @@
 				}
 			},
 			// ListTouch触摸开始
-			ListTouchStart(e) {
+			ListTouchStart(indx,e) {
+				console.log(e);
+				if(this.dataList[indx].Approve!=="No")
+				{
+					return false;
+				}
 				this.listTouchStart = e.touches[0].pageX
 			},
 

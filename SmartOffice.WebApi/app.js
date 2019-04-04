@@ -25,7 +25,8 @@ define(['Login', "MessageBox", "ApproveMessage",
                 userId: ko.observable(),
                 userCode: ko.observable(),
                 userName: ko.observable(),
-                branch: ko.observable(),//存储用户分支信息
+                company: ko.observable(),//存储用户分支信息
+                organization: ko.observable(),//存储用户部门
             };
 
             //系统设置
@@ -402,23 +403,23 @@ define(['Login', "MessageBox", "ApproveMessage",
                 //连接服务器
                 self.ConnectWebSocketServer = function () {
                     if (self.socketStatus() === false) {
-                        //$.ajax("api/WebSocket/WebSocketURL", {
-                        //    type: "GET"
-                        //}).done(function (response) {
-                        //    var address;
-                        //    if (response.address === "localhost")
-                        //        address = window.location.hostname;
-                        //    else
-                        //        address = response.address;
-                        //    //连接服务器
-                        //    self.socket = new WebSocket("ws://" + address + ":" + response.port);
-                        //    self.socket.onopen = self.SocketOpenFunction;
-                        //    self.socket.onmessage = self.SocketMessageFunction;
-                        //    self.socket.onerror = self.socketErrorFunction;
-                        //    self.socket.onclose = self.socketCloseFunction;
-                        //}).fail(function (error) {
-                        //    self.message(error);
-                        //});
+                        $.ajax("api/WebSocket/WebSocketURL", {
+                            type: "GET"
+                        }).done(function (response) {
+                            var address;
+                            if (response.address === "localhost")
+                                address = window.location.hostname;
+                            else
+                                address = response.address;
+                            //连接服务器
+                            self.socket = new WebSocket("ws://" + address + ":" + response.port);
+                            self.socket.onopen = self.SocketOpenFunction;
+                            self.socket.onmessage = self.SocketMessageFunction;
+                            self.socket.onerror = self.socketErrorFunction;
+                            self.socket.onclose = self.socketCloseFunction;
+                        }).fail(function (error) {
+                            self.message(error);
+                        });
                     }
                 }
 

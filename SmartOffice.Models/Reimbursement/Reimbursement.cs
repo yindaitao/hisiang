@@ -85,26 +85,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 部门代码
-        /// </summary>
-        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "Organization", LeftField = "CreatorId", RightField = "UserId")]
-        public System.String OrganizationCode
-        {
-            get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
-            set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
-        }
-        
-        /// <summary>
-        /// 部门名称
-        /// </summary>
-        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "Organization", RightField = "Code")]
-        public System.String OrganizationName
-        {
-            get { return this.GetPropertyValue<System.String>("OrganizationName"); }
-            set { this.SetPropertyValue<System.String>("OrganizationName", value); }
-        }
-        
-        /// <summary>
         /// 更新人Id
         /// </summary>
         [PropertyMapping(FieldName = "UpdatorId", DbType = typeof(Int32))]
@@ -221,6 +201,26 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 部门编码
+        /// </summary>
+        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String))]
+        public System.String OrganizationCode
+        {
+            get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
+            set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
+        }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "OrganizationCode", RightField = "Code")]
+        public System.String OrganizationName
+        {
+            get { return this.GetPropertyValue<System.String>("OrganizationName"); }
+            set { this.SetPropertyValue<System.String>("OrganizationName", value); }
+        }
+        
+        /// <summary>
         /// 金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
@@ -228,16 +228,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
-        }
-        
-        /// <summary>
-        /// 附件路径
-        /// </summary>
-        [PropertyMapping(FieldName = "Attachment", DbType = typeof(String))]
-        public System.String Attachment
-        {
-            get { return this.GetPropertyValue<System.String>("Attachment"); }
-            set { this.SetPropertyValue<System.String>("Attachment", value); }
         }
         
         /// <summary>
@@ -264,21 +254,41 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeID", DbType = typeof(String))]
-        public System.String ReimbursementTypeID
+        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]
+        public System.String ReimbursementTypeCode
         {
-            get { return this.GetPropertyValue<System.String>("ReimbursementTypeID"); }
-            set { this.SetPropertyValue<System.String>("ReimbursementTypeID", value); }
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
         }
         
         /// <summary>
         /// 报销类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeID", RightField = "ReimbursementTypeCode")]
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeCode", RightField = "ReimbursementTypeCode")]
         public System.String ReimbursementTypeName
         {
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
             set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
+        }
+        
+        /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
+        public System.String BaseType
+        {
+            get { return this.GetPropertyValue<System.String>("BaseType"); }
+            set { this.SetPropertyValue<System.String>("BaseType", value); }
+        }
+        
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(Int32))]
+        public System.Int32? BaseEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("BaseEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("BaseEntry", value); }
         }
         
         /// <summary>

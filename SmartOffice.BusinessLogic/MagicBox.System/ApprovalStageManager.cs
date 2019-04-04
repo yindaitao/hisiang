@@ -1,6 +1,5 @@
 ﻿using MagicBox.Core;
 using MagicBox.Models;
-using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -79,15 +78,19 @@ namespace MagicBox.BusinessLogic
                     con.ConditionValue = line.StageCode;
 
                     con.Relationship = Relationship.AND;
-                    con = cri.Conditions.New();
-                    con.FieldName = "DocStatus";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = "O";
-                    con.Relationship = Relationship.AND;
-                    con = cri.Conditions.New();
-                    con.FieldName = "Closed";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = "N";
+
+                    /**
+                     *cfz 审核节点人员查看流程时  First节点 出现Null  值
+                     */
+                    //con = cri.Conditions.New();
+                    //con.FieldName = "DocStatus";
+                    //con.Operation = emOperateSymbol.EQUAL;
+                    //con.ConditionValue = "O";
+                    //con.Relationship = Relationship.AND;
+                    //con = cri.Conditions.New();
+                    //con.FieldName = "Closed";
+                    //con.Operation = emOperateSymbol.EQUAL;
+                    //con.ConditionValue = "N";
 
                     var approvalNoteSearchResult = parser.Search<IApprovalNote>(cri);
                     if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);

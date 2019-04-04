@@ -1,8 +1,10 @@
-var websiteUrl = 'http://localhost:60201';
-/* 'http://localhost:57263';//oa.magicbox.net.cn */
+var websiteUrl = 'http://oa.magicbox.net.cn';
+/* 'http://localhost:60201';//oa.magicbox.net.cn */
 /* http://192.168.0.109:8080 */
 /* http://oa.magicbox.net.cn*/
 module.exports = {
+	/* 接口根目录 */
+	webroot: websiteUrl,
 	/* 登录 */
 	login: websiteUrl + '/Token',
 	/* 获取AccessToken */
@@ -22,17 +24,27 @@ module.exports = {
 	/* 批量删除人员 */
 	deleteUserArray: websiteUrl + '/api/User/DeleteArray',
 	/* 上传图片 */
-	uploadImages:websiteUrl+'/api/Upload/PostImage',
+	uploadImages: websiteUrl + '/api/Upload/PostImage',
 	/* 删除选中的图片 */
-	deleteImage:websiteUrl+'/api/Upload/appDeleteImage',
+	deleteImage: websiteUrl + '/api/Upload/appDeleteImage',
 	/* 添加请假审批 */
-	addLeaveEntity:websiteUrl+'/api/Leave/Save',
+	addLeaveEntity: websiteUrl + '/api/Leave/Save',
 	/* 获取请假列表 */
-	getLeaveList:websiteUrl+'/api/Leave/GetRecords',
+	getLeaveList: websiteUrl + '/api/Leave/GetRecords',
 	/* 得到费用报销类型 */
-	getRemTypeList:websiteUrl+'/api/ReimbursementType/GetRecords',
+	getRemTypeList: websiteUrl + '/api/ReimbursementType/GetRecords',
 	/* 提交报销申请 */
-	submitCostForm:websiteUrl+'/api/Reimbursement/Save',
+	submitCostForm: websiteUrl + '/api/ReimbursementRequest/Add',
+	/* 删除报销申请 */
+	deleteCostItem: websiteUrl + '/api/ReimbursementRequest/Delete',
+	/* 修改报销申请 */
+	updateCostItem: websiteUrl + '/api/ReimbursementRequest/Update',
 	/* 获取报销列表 */
-	getReimList:websiteUrl+'/api/Reimbursement/GetRecords'
+	getReimList: websiteUrl + '/api/ReimbursementRequest/GetRecords',
+	/* 获取审核步骤 */
+	getStages: websiteUrl + '/api/ApprovalTemplate/GetApprovalStage',
+	/* 获取待办任务列表 */
+	getTaskList:websiteUrl+'/api/ApprovalNote/GetApprovalNotes',
+	/* 提交审批结果 */
+	submitApproveNote:websiteUrl+'/api/ApprovalNote/Save'
 }

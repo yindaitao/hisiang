@@ -99,7 +99,7 @@
 			</view>
 			<radio-group class="block" @change="RadioChange">
 				<view class="cu-form-group margin-top">
-					<view class="title">单选操作(radio)</view>
+					<view class="title">单选操作(radio)</viaew>
 					<radio :class="radio=='A'?'checked':''" :checked="radio=='A'?true:false" value="A"></radio>
 				</view>
 				<view class="cu-form-group">

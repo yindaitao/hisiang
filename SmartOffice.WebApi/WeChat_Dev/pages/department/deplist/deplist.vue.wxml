@@ -1,1 +1,0 @@
-<import src="/components/uni-tree-view.vue.wxml" /><template name="1b228c61"><view class="_view data-v-5a38ea73"><template ref="unitree" bindtrigger1="handleProxy" bindtrigger2="handleProxy" data-eventid="{{'1b228c61-0'}}" data-comkey="{{$k}}" data="{{...$root['0'], ...$root[$kk+'1b228c61-0'],$root}}" is="57133574"></template></view></template>

@@ -1,5 +1,4 @@
 ﻿
-<button type="button" class="viewform-header-btn-close" aria-hidden="true" data-bind="click: eventHandle.cancel"><i class="glyphicon glyphicon-remove"></i></button>
 <div class="row">
     <div class="col-sm-10">
         <div class="input-group">
@@ -8,7 +7,7 @@
                         data-bind="options:searchFields,optionsText:'Name',optionsValue:'Code',value:currentSearchFieldName"></select>
             </div>
             <!--<input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
-           data-bind="value:currentFieldValue,event:{keypress:eventHandle.enterKey}, valueUpdate: 'afterkeydown'">-->
+            data-bind="value:currentFieldValue,event:{keypress:eventHandle.enterKey}, valueUpdate: 'afterkeydown'">-->
             <input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
                    data-bind="value:currentFieldValue">
             <span class="input-group-btn">
@@ -23,9 +22,18 @@
         <table>
             <thead>
                 <tr>
-                    <th width="20"></th>
+                    <th width="30"></th>
+
                     <!-- ko foreach:fields-->
+                    <!-- ko if : $parentContext.$data.isSingle === false && Name === 'Choosed' -->
+
+                    <th width="30">
+                        <input type="checkbox" data-bind="click:$parentContext.$data.eventHandle.selectedAllEvent.bind($data,$parent,$parentContext.$data,$element)"/>
+                    </th>
+                    <!-- /ko -->
+                    <!-- ko if : Name !== 'Choosed' -->
                     <th width="80" data-bind="text:Name"></th>
+                    <!-- /ko -->
                     <!-- /ko -->
 
                 </tr>
@@ -34,7 +42,18 @@
                 <tr data-bind="event: {dblclick: $parent.eventHandle.selectedLineEvent.bind($data,$parent) }">
                     <td data-bind="text:$index()+1"></td>
                     <!-- ko foreach:$parent.fields-->
+                    <!-- ko if : $parentContext.$parent.isSingle === false && $data.Name === 'Choosed' -->
+
+                    <td>
+                        <input type="checkbox" 
+                               data-bind="checked: false,
+                               click: $parentContext.$parent.eventHandle.selectedLineCheckboxChangedEvent.bind($parent,$parent,$parentContext.$parent,$element)" />
+                    </td>
+
+                    <!-- /ko -->
+                    <!-- ko if : $data.Name !== 'Choosed' -->
                     <td data-bind="text:$parent[$data.Name]"></td>
+                    <!-- /ko -->
                     <!-- /ko -->
                 </tr>
             </tbody>
@@ -42,6 +61,7 @@
     </div>
 </div>
 <div class="viewform-footer">
-    <!--<button type="button" class="btn btn-default" data-bind="click: eventHandle.Selected,text:'已选中(' + selectedCounter() + ')行', enable: selectedCounter() > 0,css:{'btn-success': selectedCounter() > 0}">选择</button>-->
+    <button type="button" class="btn btn-default" 
+            data-bind="click:eventHandle.Selected,text:'已选中(' + selectedCounter() + ')行', enable: selectedCounter() > 0,css:{'btn-success': selectedCounter() > 0}">选择</button>
     <button type="button" class="btn btn-default" data-dismiss="modal" data-bind="click: eventHandle.cancel">Close</button>
 </div>

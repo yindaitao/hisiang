@@ -1,1 +1,0 @@
-<template name="6166744c"><view class="_view 6166744c {{node.classStr}}" style=" {{node.styleStr}}"><video class="_video 6166744c video-video {{node.classStr}}" src="{{node.attr.src}}"></video></view></template>

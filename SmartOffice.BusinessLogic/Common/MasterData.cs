@@ -16,33 +16,6 @@ namespace MagicBox.BusinessLogic
         where IDI : IBusinessObjectBase
     {
 
-        //public event ApproveObject<IDI> ApproveObjectEvent;
-
-        ///// <summary>
-        ///// 
-        ///// </summary>
-        ///// <param name="CurrentUserId"></param>
-        ///// <param name="uiObject"></param>
-        ///// <param name="PropertyName"></param>
-        ///// <param name="parser"></param>
-        ///// <returns></returns>
-        //public override object UIToDI(int CurrentUserId, object uiObject, string PropertyName, BusinessObjectParser parser)
-        //{
-        //    return Common.UIToDI(CurrentUserId, uiObject, PropertyName, parser);
-        //}
-
-        ///// <summary>
-        ///// 
-        ///// </summary>
-        ///// <param name="diObject"></param>
-        ///// <param name="PropertyName"></param>
-        ///// <param name="parser"></param>
-        ///// <returns></returns>
-        //public override object DIToUI(object diObject, string PropertyName, BusinessObjectParser parser)
-        //{
-        //    return Common.DIToUI(diObject, PropertyName, parser);
-        //}
-
         /// <summary>
         /// 
         /// </summary>
@@ -55,7 +28,7 @@ namespace MagicBox.BusinessLogic
             {
                 return base.GetRecords(request);
             }
-            catch ( Exception ex)
+            catch (Exception ex)
             {
 
                 throw ex;
@@ -71,11 +44,9 @@ namespace MagicBox.BusinessLogic
         public WebApiResponse Save(IDI diEntity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
-            //var diEntity = Adapter.UIModeltoDIModel<UI, DI>(parser, uiEntity, currentUserId, UIToDI);
+
             SaveApprove(parser, diEntity, currentUserId);
 
-            //DI model 转 UI model
-            //uiEntity = Adapter.DIModeltoUIModel<UI, DI>(diEntity, DIToUI, parser);
             return new WebApiResponse
             {
                 RecordCount = 1,

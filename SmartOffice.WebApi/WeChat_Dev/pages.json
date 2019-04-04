@@ -59,17 +59,27 @@
 			"style": {}
 		}
 
-		, {
-			"path": "pages/task/tasklist/tasklist",
-			"style": {}
-		}
 
-	    ,{
-            "path" : "pages/histasklist/histasklist",
-            "style" : {}
-        }
-    ],
+	],
 	"subPackages": [{
+			"root": "pages/histask",
+			"pages": [{
+				"path": "histasklist/histasklist",
+				"style": {}
+			}, {
+				"path": "histaskdetail/histaskdetail",
+				"style": {}
+			}]
+		}, {
+			"root": "pages/task",
+			"pages": [{
+				"path": "tasklist/tasklist",
+				"style": {}
+			}, {
+				"path": "taskdetail/taskdetail",
+				"style": {}
+			}]
+		}, {
 			"root": "pages/users",
 			"pages": [{
 					"path": "uform/uform",

@@ -1,2 +1,0 @@
-<import src="./media-list.vue.wxml" />
-    <template is="83d7eee6" data="{{ ...$root['0'], $root }}"/>

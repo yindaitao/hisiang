@@ -11,7 +11,7 @@ namespace MagicBox.BusinessLogic
 
     public delegate void ApproveObject<IDI>(IDI diEntity, IApprovalNote approveNote) where IDI : IBusinessObjectBase;
 
-    public class ObjectData<IDI> :BusinessObject<IDI>
+    public class ObjectData<IDI> : BusinessObject<IDI>
         where IDI : IBusinessObjectBase
     {
 
@@ -19,8 +19,8 @@ namespace MagicBox.BusinessLogic
 
         //ToDo 增加委托事件，处理流程结束后续操作
         public delegate void ApproveDelegate(string tableName);
-       
-        
+
+
 
         public void SaveApprove(BusinessObjectParser parser, IDI diEntity, int currentUserId)
         {
@@ -36,99 +36,101 @@ namespace MagicBox.BusinessLogic
                     throw new Exception("提交业务对象时错误：" + result.ResultMessage);
                 }
                 #endregion
-
-                #region approve
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "Activated";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = "Y";
-                con.Relationship = Relationship.AND;
-                con = cri.Conditions.New();
-                con.FieldName = "BusinessType";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = (diEntity as IField).ObjectType;
-                var approveTempResult = parser.Search<IApprovalTemplate>(cri);
-                if (approveTempResult.ResultFlag == false) throw new Exception(approveTempResult.ResultMessage);
-                //var approvalTemp = approveTempResult.BusinessObjects.FirstOrDefault();
-                foreach (var approvalTemp in approveTempResult.BusinessObjects.ToList())
+                //审批字段为否，则不进行审批
+                if ((diEntity is IApprove) && ((diEntity as IApprove).Approve == Core.Data.Enumerator.emYesOrNo.Yes))
                 {
-                    if (approvalTemp != null)
+                    #region approve
+                    var cri = new Criteria();
+                    var con = cri.Conditions.New();
+                    con.FieldName = "Activated";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = "Y";
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "BusinessType";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = (diEntity as IField).ObjectType;
+                    var approveTempResult = parser.Search<IApprovalTemplate>(cri);
+                    if (approveTempResult.ResultFlag == false) throw new Exception(approveTempResult.ResultMessage);
+                    //var approvalTemp = approveTempResult.BusinessObjects.FirstOrDefault();
+                    foreach (var approvalTemp in approveTempResult.BusinessObjects.ToList())
                     {
-                        //审核模板的查询条件
-                        var approveQuery = approvalTemp.QueryString;
-                        //进入审核流程
-                        //1、没有设置审批条件，默认全部需要审批
-                        //2、审核条件值大于0时进行审批流程
-                        //3、例外人员不进入审核
-                        var primaryValue = diEntity.PropertiesManager.GetPrimaryPropertyInfo().PropertyValue.ToString();
-                        if (string.IsNullOrEmpty(approveQuery) || (string.IsNullOrEmpty(approveQuery) == false && Convert.ToInt32(parser.ExecuteScalar(approveQuery.Replace("{key}", primaryValue))) > 0))
+                        if (approvalTemp != null)
                         {
-                            //在审核模板中，配置例外人员不进入审核
-                            if (approvalTemp.ApprovalTemplateOriginators.Where(key => key.UserId == (diEntity as IFields).CreatorId).Count() <= 0)
+                            //审核模板的查询条件
+                            var approveQuery = approvalTemp.QueryString;
+                            //进入审核流程
+                            //1、没有设置审批条件，默认全部需要审批
+                            //2、审核条件值大于0时进行审批流程
+                            //3、例外人员不进入审核
+                            var primaryValue = diEntity.PropertiesManager.GetPrimaryPropertyInfo().PropertyValue.ToString();
+                            if (string.IsNullOrEmpty(approveQuery) || (string.IsNullOrEmpty(approveQuery) == false && Convert.ToInt32(parser.ExecuteScalar(approveQuery.Replace("{key}", primaryValue))) > 0))
                             {
-                                (diEntity as IApprove).Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                (diEntity as IApprove).ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
-
-                                //同步阶段
-                                var approveStageCode = approvalTemp.ApprovalTemplateStages.OrderBy(a => a.LineNum).FirstOrDefault().StageCode;
-
-                                #region approve stage
-                                var criStage = new Criteria();
-                                var conStage = criStage.Conditions.New();
-                                conStage.FieldName = "Code";
-                                conStage.Operation = emOperateSymbol.EQUAL;
-                                conStage.ConditionValue = approveStageCode;
-                                var approveStageResult = parser.Search<IApprovalStage>(criStage);
-                                if (approveStageResult.ResultFlag == false) throw new Exception(approveStageResult.ResultMessage);
-                                var approveStage = approveStageResult.BusinessObjects.FirstOrDefault();
-
-                                foreach (var stage in approveStage.ApprovalStageLines)
+                                //在审核模板中，配置例外人员不进入审核
+                                if (approvalTemp.ApprovalTemplateOriginators.Where(key => key.UserId == (diEntity as IFields).CreatorId).Count() <= 0)
                                 {
-                                    #region approve note
-                                    var approveNote = new ApprovalNote();
-                                    approveNote.CreatorId = stage.UserId;
-                                    approveNote.CreateDate = DateTime.Now;
-                                    approveNote.Template = approvalTemp.Code;//审批模板
-                                    approveNote.BusinessType = (diEntity as IField).ObjectType;
-                                    approveNote.AssemblyName = diEntity.GetType().FullName;
-                                    var UniqueKey = (diEntity as IMappingManager).PropertiesManager.GetPrimaryPropertyInfo();
-                                    approveNote.BusinessOrderKey = UniqueKey.FieldName;
-                                    approveNote.BusinessOrderNo = UniqueKey.PropertyValue.ToString();
-                                    approveNote.ApprovalStage = approveStageCode;//审批阶段
-                                    approveNote.ApproveStatus = MagicBox.MagicBoxEnumerator.emApproveStatus.Pending;
-                                    approveNote.Originator = currentUserId;
+                                    (diEntity as IApprove).Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                    (diEntity as IApprove).ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
 
-                                    ApproveObjectEvent?.Invoke(diEntity, approveNote);
+                                    //同步阶段
+                                    var approveStageCode = approvalTemp.ApprovalTemplateStages.OrderBy(a => a.LineNum).FirstOrDefault().StageCode;
 
-                                    var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
-                                    if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
+                                    #region approve stage
+                                    var criStage = new Criteria();
+                                    var conStage = criStage.Conditions.New();
+                                    conStage.FieldName = "Code";
+                                    conStage.Operation = emOperateSymbol.EQUAL;
+                                    conStage.ConditionValue = approveStageCode;
+                                    var approveStageResult = parser.Search<IApprovalStage>(criStage);
+                                    if (approveStageResult.ResultFlag == false) throw new Exception(approveStageResult.ResultMessage);
+                                    var approveStage = approveStageResult.BusinessObjects.FirstOrDefault();
+
+                                    foreach (var stage in approveStage.ApprovalStageLines)
+                                    {
+                                        #region approve note
+                                        var approveNote = new ApprovalNote();
+                                        approveNote.CreatorId = stage.UserId;
+                                        approveNote.CreateDate = DateTime.Now;
+                                        approveNote.Template = approvalTemp.Code;//审批模板
+                                        approveNote.BusinessType = (diEntity as IField).ObjectType;
+                                        approveNote.AssemblyName = diEntity.GetType().FullName;
+                                        var UniqueKey = (diEntity as IMappingManager).PropertiesManager.GetPrimaryPropertyInfo();
+                                        approveNote.BusinessOrderKey = UniqueKey.FieldName;
+                                        approveNote.BusinessOrderNo = UniqueKey.PropertyValue.ToString();
+                                        approveNote.ApprovalStage = approveStageCode;//审批阶段
+                                        approveNote.ApproveStatus = MagicBox.MagicBoxEnumerator.emApproveStatus.Pending;
+                                        approveNote.Originator = currentUserId;
+
+                                        ApproveObjectEvent?.Invoke(diEntity, approveNote);
+
+                                        var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
+                                        if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
+                                        #endregion
+
+                                        #region write alert message quanue
+                                        AlertMessageManager.SendApproveMessage(parser, currentUserId, approveNote.DocEntry, stage.UserId, (diEntity as IField).ObjectType);
+                                        #endregion
+                                    }
                                     #endregion
 
-                                    #region write alert message quanue
-                                    AlertMessageManager.SendApproveMessage(parser, currentUserId, approveNote.DocEntry, stage.UserId, (diEntity as IField).ObjectType);
-                                    #endregion
+
                                 }
-                                #endregion
-
-
                             }
                         }
                     }
-                }
-                
-                #endregion
 
-                #region seconed save 审批之后保存
-                //需要审批添加审核条件后，再进行保存 不需要审批空保存一边 监听时操作方便
-                diEntity.Status = emBusinessObjectStatus.Update;
-                var businessObjectResult = parser.Save<IDI>(diEntity);
-                if (businessObjectResult.ResultFlag == false)
-                {
-                    throw new Exception("提交业务对象时错误：" + businessObjectResult.ResultMessage);
-                }
-                #endregion
+                    #endregion
 
+                    #region seconed save 审批之后保存
+                    //需要审批添加审核条件后，再进行保存 不需要审批空保存一边 监听时操作方便
+                    diEntity.Status = emBusinessObjectStatus.Update;
+                    var businessObjectResult = parser.Save<IDI>(diEntity);
+                    if (businessObjectResult.ResultFlag == false)
+                    {
+                        throw new Exception("提交业务对象时错误：" + businessObjectResult.ResultMessage);
+                    }
+                    #endregion
+                }
                 //事务提交
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }

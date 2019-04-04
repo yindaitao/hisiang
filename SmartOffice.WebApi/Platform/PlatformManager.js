@@ -8,26 +8,30 @@
         Menu: "/MagicBox.System/Menu/js/MenuViewModel",
         UserListViewModel: "/MagicBox.System/User/UserListViewModel",
         ChangedPassword: "/MagicBox.System/User/ChangedPassword",
-        Authorization: "/MagicBox.System/Authorization/AuthorizationViewModel",
         OrganizationListViewModel: "/MagicBox.System/Organization/OrganizationListViewModel",
+        Authorization: "/MagicBox.System/Authorization/AuthorizationViewModel",
+        ReportManager: "/MagicBox.System/ReportManager/ReportManager",
+        ReportEditor: "/MagicBox.System/ReportManager/ReportEditor",
+        ReportViewer: "/MagicBox.System/ReportViewer/ReportViewer",
+        InitializeViewModel: "/MagicBox.System/Initialize/InitializeViewModel",
         Debug: "/debug/Debug",
         ApprovalStageListViewModel: "/MagicBox.System/ApprovalStage/ApprovalStageListViewModel",
         ApprovalTemplateListViewModel: "/MagicBox.System/ApprovalTemplate/ApprovalTemplateListViewModel",
         ApprovalNoteListViewModel: "/MagicBox.System/ApprovalNote/ApprovalNoteListViewModel",
-        ChatViewModel: "/Chat/ChatViewModel",
-        selfPageViewModel: "/Views/first/selfPage",
+        ChatViewModel: "/Chat/chatViewModel",
+        selfPageViewModel: "/Platform/selfPage",
         /*=====================================================================================*/
         router: "router"
     }
 });
-define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewModel', 'ChangedPassword'
-    , 'Authorization', 'OrganizationListViewModel', 'Debug', "ChatViewModel", "selfPageViewModel"
+define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewModel', 'ChangedPassword', 'OrganizationListViewModel', 'Authorization'
+    , 'ReportManager', 'ReportEditor', 'ReportViewer', 'InitializeViewModel', 'Debug',
     /*=====================================================================================*/
-    , "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
+    "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
     "ChatViewModel", "selfPageViewModel"
 ],
-    function (Layout, MagicBoxGridview, PersonalProfile, Menu, UserListViewModel, ChangedPassword
-        , Authorization, OrganizationListViewModel, Debug, ChatViewModel, selfPageViewModel
+    function (Layout, MagicBoxGridview, PersonalProfile, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
+        , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,
         ChatViewModel, selfPageViewModel
@@ -38,10 +42,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
             self.myName = "PlatformInfo";
 
             self.CompanyName = ko.observable("麦哲克");
-
-            //未读的限时通讯消息数
-            self.unreadRecordChatCounter = ko.observable(0);
-
+            
             //存储当前窗体
             var CurrentFormId = undefined;
 
@@ -114,7 +115,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                 //加载采购数据
                 var getMenuList = function (parentMenuId) {
                     var menuList = null;
-                    $.ajax("api/Menu/Get", {
+                    $.ajax("/api/Menu/Get", {
                         type: "POST",
                         dataType: "json",
                         contentType: "application/json",
@@ -141,6 +142,16 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                                 menu.menuClickEvent = self.menuClickEvent;
                                 currentMenu.ChildItems.push(menu);
                             });
+                            //窗口最大化
+                            //var maxWidth = $("#page-container").width();
+                            //var maxHeight = $("#page-container").height();
+                            //var windowBody = $("#" + currentMenu.Code + " .viewform-body").children().first();
+                            ////修改窗体位置及大小
+                            //$("#" + currentMenu.Code + " .viewform").css("top", 60);
+                            //$("#" + currentMenu.Code + " .viewform").css("left", 240);
+                            //windowBody.css("width", maxWidth - 280);
+                            //windowBody.css("height", maxHeight - 120);
+
                             app.loading(false);
                         }, function (error) {
                             app.message(error);
@@ -153,7 +164,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                 }
 
                 //初始化菜单
-                var MenuDataLoading = function (parentMenuId) {                    
+                var MenuDataLoading = function (parentMenuId) {
                     app.loading(true);
                     Common.Utilities.ajax("api/Menu/Get", parentMenuId, function (response) {
                         var menuList = response.data;
@@ -195,7 +206,6 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                 //菜单单击
                 var menuClick = function (menu) {
                     try {
-                        debugger
                         if (menu.MenuType === "System") {
                             //系统菜单
                             switch (menu.MenuDataType) {
@@ -234,7 +244,6 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
             //注册
             var BusinessModelRegister = function (ModelCode, ModelName) {
                 var modelId = app.newGuid(ModelCode);
-                debugger
                 switch (ModelCode) {
                     case "Menu":
                         //菜单信息
@@ -303,6 +312,18 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                             modelType: "ReportEditor",
                             htmlURL: "MagicBox.System/ReportManager/ReportEditor.html",
                             factory: ReportEditor,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+                        });
+                        break;
+                    case "Initialize":
+                        //系统初始化
+                        app.register({
+                            modelId: modelId,
+                            modelType: "Initialize",
+                            htmlURL: "MagicBox.System/Initialize/Initialize.html",
+                            factory: InitializeViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             },
@@ -387,7 +408,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
             }
 
 
-            //加载TM模块
+            //加载Chat模块
             self.showChatEvent = function () {
                 try {
                     var modelId = app.newGuid("Chat");
@@ -411,6 +432,9 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
 
             //加载警报消息
             self.showAlertMessageEvent = function () { }
+
+            //未读的限时通讯消息数
+            self.unreadRecordChatCounter = ko.observable(0);
 
             self.selfPage = new selfPageViewModel(app);
         }

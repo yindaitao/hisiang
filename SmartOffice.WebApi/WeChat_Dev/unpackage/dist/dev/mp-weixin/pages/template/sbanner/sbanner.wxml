@@ -1,2 +1,0 @@
-<import src="./sbanner.vue.wxml" />
-    <template is="0abfc6a6" data="{{ ...$root['0'], $root }}"/>

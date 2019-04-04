@@ -1,1 +1,0 @@
-<import src="/components/uni-org-multiselect.vue.wxml" /><template name="303c14c3"><view class="_view 303c14c3"><template bindokSelect="handleProxy" data-eventid="{{'303c14c3-0'}}" data-comkey="{{$k}}" data="{{...$root['0'], ...$root[$kk+'303c14c3-0'],$root}}" is="4b146b44"></template></view></template>

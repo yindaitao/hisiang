@@ -29,7 +29,7 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
                     MagicBox.Tree.initializer("#" + self.modelId + "-MenuBusinesstree");
                     //加载菜单
                     Common.Utilities.ajax("api/ReportView/GetMenuTree", null, function (result) {
-                        debugger
+                        //debugger
                         ko.mapping.fromJS(result, {}, self.treeMenu);
                         flagMenu(true);
                     }, function (error) {
@@ -66,7 +66,7 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
 
             self.newReportEvent = function () {
                 try {
-                    debugger
+                    //debugger
                     if (selectedMenu.MenuDataType() === "Collection") {
                         var args = {
                             app: app,
@@ -86,7 +86,7 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
             }
             //刪除
             self.deleteReportEvent = function () {
-                
+                //debugger;
                 var treeId = "#" + self.modelId + "-MenuBusinesstree";
 
                 var thisSelf = this;
@@ -100,7 +100,7 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
                 line.Activated("No");
                 line.UIStatus("Modify");
 
-                Common.Utilities.ajax("/api/Menu/Save", ko.toJSON(line), function (response) {
+                Common.Utilities.ajax("api/Menu/Save", ko.toJSON(line), function (response) {
                     if (response.RecordCount >= 1) {
 
                         var ReportManager = response.data[0];

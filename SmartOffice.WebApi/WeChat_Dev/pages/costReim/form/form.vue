@@ -6,9 +6,27 @@
 				<text class="icon-redpacket text-orange"></text> 总金额:{{totalJine}}(元)
 			</view>
 			<view class="action">
-				<button class="cu-btn round bg-green shadow" @tap="submitForm">
-					<text class="icon-upload"></text> 提交报销
+				<button class="cu-btn round bg-green shadow" data-target="DialogModal2" @tap="showModal">
+					<text class="icon-upload"></text> 提交
 				</button>
+			</view>
+		</view>
+		<view class="cu-modal" :class="modalName=='DialogModal2'?'show':''">
+			<view class="cu-dialog">
+				<view class="cu-bar bg-white justify-end">
+					<view class="content">操作提示</view>
+					<view class="action" @tap="hideModal">
+						<text class="icon-roundclose text-red"></text>
+					</view>
+				</view>
+				<view class="padding-xl">
+					<text class='text-black text-bold'>确定提交申请?</text>
+				</view>
+				<view class="cu-bar bg-white">
+					<view class="action margin-0 flex-sub text-red" @tap="hideModal">取消</view>
+					<view class="action margin-0 flex-sub text-yellow solid-left" @tap="onlySave">存草稿</view>
+					<view class="action margin-0 flex-sub text-green  solid-left" @tap="saveAndDoSteps">确定提交</view>
+				</view>
 			</view>
 		</view>
 		<view class="ul-swiper-box margin-top" style="margin-top: 50px;">
@@ -26,7 +44,8 @@
 					</view>
 					<view class="cu-form-group">
 						<view class="title">报销金额</view>
-						<input placeholder="请输入报销金额" name="input" type="digit" style="text-align: right;" @input="inputNum(item,$event)"></input>
+						<input placeholder="请输入报销金额" name="input" type="digit" style="text-align: right;" @input="inputNum(item,$event)"
+						 :value="item.jine"></input>
 						<text v-if="false" class='icon-roundclosefill text-orange'></text>
 					</view>
 					<view class="cu-form-group">
@@ -85,6 +104,7 @@
 			<uni-view class="uni-card-link margin-top" style="text-align: center;min-height: 100upx;top: 10px;"><i class="icon-add" @tap="addOption">增加&nbsp;&nbsp;报销明细</i></uni-view>
 	</form>
 	</view>
+	
 	</view>
 </template>
 
@@ -111,6 +131,7 @@
 		},
 		data() {
 			return {
+				modalName: null,
 				resourceArray:['选项一', '选项二', '选项三'],
 				arrayType: ['选项一', '选项二', '选项三'],
 				indexType: 0,
@@ -126,8 +147,10 @@
 				countIndex: 8,
 				count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
 				formList:[{id:1,name:"张三",jine:"",itemDate:"请选择",itemOptionIndex:0,itemOptionText:"",itemReason:"",imageList:[],bigjine:""}],
-				totalJine:"0.00"
-				
+				totalJine:"0.00",
+				editflag:false,
+				editItem:{},
+				isDoSteps:false
 			};
 		},
 		computed: {
@@ -139,70 +162,85 @@
 			}
 		},
 		methods: {
-			submitForm(e){
+			showModal(e) {
+				console.log(e);
+				this.modalName = e.currentTarget.dataset.target
+			},
+			hideModal(e) {
+				this.modalName = null
+			},
+			onlySave(){
+				this.modalName = null
+				this.isDoSteps=false;
+				this.submitForm();
+			},
+			saveAndDoSteps(){
+				this.modalName = null
+				this.isDoSteps=true;
+				this.submitForm();
+			},
+			submitForm(){
 				var _this=this;
-				
-				uni.showModal({
-					title:'操作提示',
-					content:'确定提交申请?',
-					success(ret) {
-						if(ret.confirm){
-							uni.showLoading({
-								title:'正在提交...'
-							});
-							var _lines=new Array();
-							_this.formList.forEach((_item)=>{
-								var path="";
-								_item.imageList.forEach((_item_)=>{
-									console.log(_item_);
-									path+=_item_.retInfo[0].filePath+"|";
-								});
-								if(path.length>0&&path.lastIndexOf('|')>0)
-								{
-									path=path.substr(0,path.length-1);
-								}
-								_lines.push({
-									//LineNum:_this.$mbservices.getEntityNum(),
-									ObjType:"Reimbursement",
-									Remarks:_item.itemReason,
-									Amount:parseFloat(_item.jine).toFixed(2),
-									Imgs:path,
-									DocDate:_this.getDate(),
-									ReimbursementTypeCode:_this.resourceArray[_item.itemOptionIndex].ReimbursementTypeCode,
-									ReimbursementTypeName:_this.arrayType[_item.itemOptionIndex],
-									Canceled:"N",
-									Closed:"N",
-									LineStatus:"O",
-									UIStatus:"New"
-								})
-							})
-							var ajaxJSON={
-								DocNum:_this.$mbservices.getEntityNum(),
-								ObjType:"Reimbursement",
-								CreatorId:parseInt(uni.getStorageSync('JSUserInfo').UserId),
-								Remarks:"",
-								Approve:"Y",
-								ApproveStatus:"P",
-								Canceled:"N",
-								Closed:"N",
-								Amount:parseFloat(_this.totalJine).toFixed(2),
-								Attachment:"",
-								Imgs:"",
-								DocDate:_this.getDate(),
-								ReimbursementTypeID:"",
-								ReimbursementLines:_lines,
-								UIStatus:"New"
-							};
-							_this.$mbservices.Request(_this.$webapi.submitCostForm,'POST',ajaxJSON,function(succ){
-								console.log(succ);
-								setTimeout(function(){
-									uni.hideLoading();
-								},1000);
-							},function(err){
-								console.log(err)
-							})
+				uni.showLoading({
+					title:'正在提交...'
+				});
+				var _lines=new Array();var _indx=0;
+				_this.formList.forEach((_item)=>{
+					var path="";
+					_item.imageList.forEach((_item_)=>{
+						console.log(_item_);
+						if(_this.editflag)
+						{
+							path+=_item_.deleteurl+"|";
 						}
+						else{
+							path+=_item_.retInfo[0].filePath+"|";
+						}
+					});
+					if(path.length>0&&path.lastIndexOf('|')>0)
+					{
+						path=path.substr(0,path.length-1);
 					}
+					_indx=parseInt(_indx)+1;
+					_lines.push({
+						LineNum:_indx,
+						ObjType:"Reimbursement",
+						Remarks:_item.itemReason,
+						Amount:parseFloat(_item.jine).toFixed(2),
+						Imgs:path,
+						DocDate:_this.getDate(),
+						ReimbursementTypeCode:_this.resourceArray[_item.itemOptionIndex].ReimbursementTypeCode,
+						ReimbursementTypeName:_this.arrayType[_item.itemOptionIndex],
+						Canceled:"N",
+						Closed:"N",
+						LineStatus:"O",
+						UIStatus:"New"
+					})
+				})
+				var ajaxJSON={
+					DocNum:_this.$mbservices.getEntityNum(),
+					ObjType:"Reimbursement",
+					CreatorId:parseInt(uni.getStorageSync('JSUserInfo').UserId),
+					Remarks:"",
+					Approve:_this.isDoSteps?"Y":"N",
+					ApproveStatus:"P",
+					Canceled:"N",
+					Closed:"N",
+					Amount:parseFloat(_this.totalJine).toFixed(2),
+					Attachment:"",
+					Imgs:"",
+					DocDate:_this.getDate(),
+					OrganizationCode:JSON.parse(uni.getStorageSync('JSUserInfo').User).OrganizationCode,
+					ReimbursementTypeID:"",
+					ReimbursementRequestLines:_lines,
+					UIStatus:"New"
+				};
+				_this.$mbservices.Request(_this.$webapi.submitCostForm,'POST',ajaxJSON,function(succ){
+					setTimeout(function(){
+						uni.hideLoading();
+					},1000);
+				},function(err){
+					console.log(err)
 				})
 			},
 			inputNum(item,event){
@@ -411,9 +449,116 @@
 						}
 					}
 				})
+			},
+			getArrayIndex(keyValue){
+				var index=0;
+				this.resourceArray.forEach((item,_indx)=>{
+					if(item.ReimbursementTypeName===keyValue)
+					{
+						index=_indx;
+					}
+				});
+				return index;
+			},
+			getDetailData: function() {
+				this.pageIndex = parseInt(this.pageIndex) + 1;
+				var ajaxJSON = {
+					pageIndex: this.pageIndex,
+					rowsPerPage: '10',
+					type: "Initialize",
+					Parameter: {
+						LoadChildren: 'Load',
+						Conditions: [{
+							FieldName: "DocEntry",
+							Operation: "EQUAL",
+							ConditionValue: this.editItem.DocEntry,
+							Relationship: "AND"
+						}]
+					}
+				};
+				uni.showLoading({
+					title: '拼命加载中...'
+				});
+				var _this = this;
+				this.$mbservices.Request(this.$webapi.getReimList, 'POST', ajaxJSON, function(ret) {
+					if (!ret.data.data) {
+						uni.showToast({
+							title: '查无数据'
+						});
+						return false;
+					}
+					//_this.formList = [];
+					ret.data.data.forEach((item) => {
+						if (item.ApproveStatus === 'Pending') {
+							item.AApproveStatus = "待审核";
+						}
+						if (item.ApproveStatus === 'Approved') {
+							item.AApproveStatus = "已批准";
+						}
+						if (item.ApproveStatus === 'Rejected') {
+							item.AApproveStatus = "已拒绝";
+						}
+						item.Amount = parseFloat(item.Amount).toFixed(2);
+						_this.formList=[];
+						_this.totalJine=parseFloat(item.Amount).toFixed(2);
+						item.ReimbursementRequestLines.forEach((_item,_indx) => {
+							console.log(_indx);
+							console.log(_item);
+							
+							var _pathArr =(_item.Imgs!='undefined'&&_item.Imgs!=null&&_item.Imgs!='')? _item.Imgs.split("|"):[];
+							_item.pathArr = new Array();
+							_pathArr.forEach((_item_) => {
+								_item.pathArr.push({
+									retInfo:{},
+									url:_this.$webapi.webroot + '/' + _item_,
+									deleteurl:_item_
+								});
+							});
+							/* _item.Amount = parseFloat(item.Amount).toFixed(2); */
+							_this.formList.push({
+								id:parseInt(_indx)+1,
+								name:"",
+								jine:parseFloat(_item.Amount).toFixed(2).toString(),
+								itemDate:_item.DocDate,
+								itemOptionIndex:_this.getArrayIndex(_item.ReimbursementTypeName),
+								itemOptionText:_item.ReimbursementTypeName,
+								itemReason:_item.Remarks,
+								imageList:_item.pathArr,
+								bigjine:_this.$mbservices.smalltoBIG(parseFloat(_item.Amount).toFixed(2))
+							})
+						});
+						//_this.formList.push(item);
+					});
+					setTimeout(() => {
+						uni.hideLoading();
+					}, 1000);
+				}, function(ret) {
+					uni.showToast({
+						title: ret.errMsg,
+						icon: 'none',
+						success: function() {
+							setTimeout(function() {
+								uni.navigateBack();
+							}, 1000);
+						}
+					});
+				})
 			}
 		},
-		onLoad() {
+		onLoad(e) {
+			/* 修改传递参数 */
+			console.log('传递参数');
+			console.log(JSON.parse(uni.getStorageSync('JSUserInfo').User).OrganizationCode );
+			if(e.flag==='modify')
+			{
+				this.editflag=true;
+			}
+			if(this.editflag)
+			{
+				this.editItem=JSON.parse(e.data);
+				this.getDetailData();
+			}
+			//this.formList=JSON
 			/* 初始化报销类型 */
 			console.log('初始化类型')
 			var ajaxJSON = {

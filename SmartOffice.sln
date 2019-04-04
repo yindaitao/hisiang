@@ -22,7 +22,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dlls", "Dlls", "{0F3C4D88-A
 		Dlls\MagicBox.WebSocket.dll = Dlls\MagicBox.WebSocket.dll
 		Dlls\MagicBox.WeChat.dll = Dlls\MagicBox.WeChat.dll
 		Dlls\Newtonsoft.Json.dll = Dlls\Newtonsoft.Json.dll
-		Dlls\System.Web.Http.Cors.dll = Dlls\System.Web.Http.Cors.dll
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStructures", "{11E37FE2-FA62-4165-BBDA-071C890B8390}"

@@ -197,6 +197,7 @@
     <Content Include="debug\Debug.html" />
     <Content Include="debug\Debug.js" />
     <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
     <Content Include="Images\avatar.jpg" />
     <Content Include="Images\logo-big-white.png" />
@@ -274,9 +275,6 @@
     <Content Include="MagicBox.System\User\UserListViewModel.js" />
     <Content Include="MagicBox.System\User\UserViewModel.js" />
     <Content Include="main.js" />
-    <Content Include="obj\Debug\SmartOffice.WebApi.csproj.FileListAbsolute.txt" />
-    <Content Include="obj\Debug\SmartOffice.WebApi.dll" />
-    <Content Include="obj\Debug\SmartOffice.WebApi.pdb" />
     <Content Include="packages.config">
       <SubType>Designer</SubType>
     </Content>
@@ -361,10 +359,6 @@
     <Content Include="Content\fonts\glyphicons-halflings-regular.woff" />
     <Content Include="Content\fonts\glyphicons-halflings-regular.woff2" />
     <Content Include="Content\_bootstrap-datetimepicker.less" />
-    <Content Include="obj\Debug\DesignTimeResolveAssemblyReferencesInput.cache" />
-    <Content Include="obj\Debug\SmartOffice.WebApi.csproj.CopyComplete" />
-    <Content Include="obj\Debug\SmartOffice.WebApi.csproj.CoreCompileInputs.cache" />
-    <Content Include="obj\Debug\SmartOffice.WebApi.csprojAssemblyReference.cache" />
     <Content Include="PersonalProfile\PersonalProfile.css" />
     <Content Include="PersonalProfile\PersonalProfile.html" />
     <Content Include="PersonalProfile\PersonalProfile.js" />
@@ -411,12 +405,13 @@
     <Content Include="router.js" />
     <Content Include="Scripts\jquery-2.2.4.min.map" />
     <Content Include="Views\Models\ReimbursementModel.js" />
-    <Content Include="Views\Reimbursement\ChooseButton.html" />
-    <Content Include="Views\Reimbursement\Reimbursement.css" />
-    <Content Include="Views\Reimbursement\Reimbursement.html" />
-    <Content Include="Views\Reimbursement\ReimbursementList.html" />
-    <Content Include="Views\Reimbursement\ReimbursementListViewModel.js" />
-    <Content Include="Views\Reimbursement\ReimbursementViewModel.js" />
+    <Content Include="Views\Models\ReimbursementRequestModel.js" />
+    <Content Include="Views\Models\ReimbursementTypeModel.js" />
+    <Content Include="Views\ReimbursementRequest\ReimbursementRequest.css" />
+    <Content Include="Views\ReimbursementRequest\ReimbursementRequest.html" />
+    <Content Include="Views\ReimbursementRequest\ReimbursementRequestList.html" />
+    <Content Include="Views\ReimbursementRequest\ReimbursementRequestListViewModel.js" />
+    <Content Include="Views\ReimbursementRequest\ReimbursementRequestViewModel.js" />
     <Content Include="WeChat_Dev\common\airport.js" />
     <Content Include="WeChat_Dev\common\city.data.js" />
     <Content Include="WeChat_Dev\common\eosfont.css" />
@@ -504,8 +499,15 @@
     <Content Include="WeChat_Dev\static\uni.png" />
     <Content Include="WeChat_Dev\store\index.js" />
     <Content Include="WeChat_Dev\template.h5.html" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
+    <Content Include="template\ReimbursementRequest.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -847,27 +849,6 @@
     <Content Include="Scripts\xlsx.full.min.js" />
     <Content Include="Views\first\QRCode.html" />
     <Content Include="Views\first\selfPage.js" />
-    <Content Include="Views\Models\ProjectModel.js" />
-    <Content Include="Views\Models\QuestionModel.js" />
-    <Content Include="Views\Project\Project.css" />
-    <Content Include="Views\Project\Project.html" />
-    <Content Include="Views\Project\ProjectList.html" />
-    <Content Include="Views\Project\ProjectListViewModel.js" />
-    <Content Include="Views\Project\ProjectViewModel.js" />
-    <Content Include="Views\Question\ask.css" />
-    <Content Include="Views\Question\ask.html" />
-    <Content Include="Views\Question\ask.js" />
-    <Content Include="Views\Question\list.css" />
-    <Content Include="Views\Question\list.html" />
-    <Content Include="Views\Question\list.js" />
-    <Content Include="Views\Question\Question.css" />
-    <Content Include="Views\Question\Question.html" />
-    <Content Include="Views\Question\QuestionList.html" />
-    <Content Include="Views\Question\QuestionListViewModel.js" />
-    <Content Include="Views\Question\QuestionViewModel.js" />
-    <Content Include="Views\Question\review.css" />
-    <Content Include="Views\Question\review.html" />
-    <Content Include="Views\Question\review.js" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -891,6 +872,7 @@
     <Compile Include="Controllers\MagicBox.System\UploadController.cs" />
     <Compile Include="Controllers\MagicBox.System\UserController.cs" />
     <Compile Include="Controllers\MagicBox.System\WebSocketController.cs" />
+    <Compile Include="Controllers\ReimbursementRequestController.cs" />
     <Compile Include="Controllers\ReimbursementController.cs" />
     <Compile Include="Controllers\ReimbursementTypeController.cs" />
     <Compile Include="Controllers\WeChatController.cs" />
@@ -898,9 +880,6 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="obj\Debug\TemporaryGeneratedFile_036C0B5B-1481-4323-8D20-8F5ADCB23D92.cs" />
-    <Compile Include="obj\Debug\TemporaryGeneratedFile_5937a670-0e60-4077-877b-f7221da3dda1.cs" />
-    <Compile Include="obj\Debug\TemporaryGeneratedFile_E7A71F73-0F8D-4B9B-B56E-8E70B10BC5D3.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
     <Compile Include="WebApiConfig.cs" />
@@ -917,7 +896,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="components\MagicBox\gridView\img\" />
-    <Folder Include="obj\Debug\TempPE\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
