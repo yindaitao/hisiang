@@ -48,25 +48,41 @@ namespace SmartOffice.BusinessLogic
             var result = base.Save(entity, currentUserId);
             if (result.RecordCount == 1 && entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
             {
-                var template = Common.GetTemplate("ReimbursementRequest.json");
-                var json = template.Replace("{WeChatOpenId}", UserManager.GetCurrentUser(currentUserId).WechatOpenID_MP)
-                    .Replace("{Creator}", entity.Creator)
-                    .Replace("{Organization}", entity.OrganizationName)
-                    .Replace("{Content}", entity.Remarks)
-                    .Replace("{Amount}", entity.Amount.ToString());
-
-
+                #region
                 /// <summary>
                 /// 公众号Id
                 /// </summary>
-                var appId = System.Configuration.ConfigurationManager.AppSettings["appId_MiniProgram"];
+                var appId = System.Configuration.ConfigurationManager.AppSettings["appId_OfficialAccounts"];
                 /// <summary>
                 /// 公众号
                 /// </summary>
-                var appSecret = System.Configuration.ConfigurationManager.AppSettings["appSecret_MiniProgram"];
+                var appSecret = System.Configuration.ConfigurationManager.AppSettings["appSecret_OfficialAccounts"];
+
+                /// <summary>
+                /// 小程序
+                /// </summary>
+                var appId_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appId_MiniProgram"];
+                /// <summary>
+                /// 小程序
+                /// </summary>
+                var appSecret_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appSecret_MiniProgram"];
+                #endregion
+
+                var template = Common.GetTemplate("ReimbursementRequest.json");
+                var json = template.Replace("{WeChatOpenId}", UserManager.GetCurrentUser(currentUserId).WechatOpenID)
+                    .Replace("{url}", "http://oa.magicdata.net.cn")
+                    .Replace("{miniprogramAppId}", appId_miniProgram)
+                    .Replace("{DocEntry}", entity.DocEntry.ToString())
+                    .Replace("{first}", "您收到一张单据，请求审批")
+                    .Replace("{keyword1}", "报销单")
+                    .Replace("{keyword2}", entity.DocEntry.ToString())
+                    .Replace("{keyword3}", entity.Creator)
+                    .Replace("{keyword4}", entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff"))
+                    .Replace("{remark}", entity.Remarks);
+
 
                 var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(appId, appSecret);
-                var wechatResult = MagicBox.WeChat.SDK.sendMessage_MP(json, ac.access_token);
+                var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
             }
             return result;
         }

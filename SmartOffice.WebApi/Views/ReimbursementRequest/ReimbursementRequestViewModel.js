@@ -39,15 +39,48 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
+                        debugger
+                        switch (options.Method) {
+                            case "New"://创建新订单
+                                {
+                                    CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
+
+                                    flagData(true);
+                                }
+                                break;
+                            case "Search"://根据单据号加载
+                                {
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() },
+                                            ],
+                                        },
+                                    };
+                                    Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+
+                                            Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
+
+                                        }
+                                        flagData(true);
+                                    }, function (error) {
+                                        throw error;
+                                    });
+                                }
+                                break;
+                        }
 
                     }
 
                     //gridView 初始化
                     {
+
                         //gridView 初始化
                         self.ReimbursementRequestLineGridView.initializer({
                             objectName: "ReimbursementRequestLineGridView",
-                            tableId: self.modelId + "-line-gridview",
+                            tableId: self.modelId + "-gridview",
                             isNavigator: false,
                             model: myModel.ReimbursementRequestLine,
                             models: self.ReimbursementRequest.ReimbursementRequestLines,
@@ -60,8 +93,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                             if (flagData() === true && State === false) {
                                 if (self.ReimbursementRequest.Canceled() === "Yes"//单据已取消
                                     || self.ReimbursementRequest.DocStatus() === "Close"//单据已关闭
-                                    || Common.Utilities.isEmpty(self.ReimbursementRequest.Attachment()) === false
-                                    //已上传附件
                                     || (self.ReimbursementRequest.DocStatus() === "Open"
                                         && self.ReimbursementRequest.Approve() === "Yes"
                                         && self.ReimbursementRequest.ApproveStatus() !== "Rejected")
@@ -74,8 +105,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                                 }
                                 app.loading(false);
                             }
-                            else
+                            else {
                                 app.loading(true);
+                            }
                         });
                     }
 
@@ -90,8 +122,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
 
                             for (var i in self.ReimbursementRequest.ReimbursementRequestLines()) {
                                 var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Total())).toFixed(2));
-                                //self.sum.openAmount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Total())).toFixed(2));
+                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
                             }
 
                             //记录状态
@@ -99,7 +130,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                             var status = self.ReimbursementRequest.Status();
 
                             self.ReimbursementRequest.Amount(self.sum.amount());
-                            //self.ReimbursementRequest.OpenAmount(self.sum.amount());
 
                             //回写状态
                             self.ReimbursementRequest.UIStatus(uiStatus);
@@ -150,6 +180,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                 bindUIModel.DocStatus("Open");
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
             }
 
             //事件处理
@@ -173,11 +204,11 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                 //被删除行的集合
                 var DeleteDataList = [];
 
-                //单据保存
-                {
-                    var save = function () {
+                //保存事件
+                self.saveEvent = function (myself, event, callback) {
+                    try {
                         app.loading(true);
-                        Common.Utilities.ajax("/api/ReimbursementRequest/Save", ko.toJSON(self.ReimbursementRequest),
+                        Common.Utilities.ajax("api/ReimbursementRequest/Add", ko.toJSON(self.ReimbursementRequest),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
@@ -200,46 +231,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                                 app.message(e);
                             }
                         );
-                    }
-
-                    //保存事件
-                    self.saveEvent = function (myself, event, callback) {
-                        try {
-                            var sd = self.ReimbursementRequest;
-                            //判断客户
-                            if (Common.Utilities.isEmpty(sd.BPCode())) {
-                                app.message("客户不能为空！！");
-                                return;
-
-                            }
-                            var lines = sd.ReimbursementRequestLines();
-                            if (lines.length === 0) {
-                                app.message("请添加业务单据！！");
-                                return;
-                            }
-                            for (var item in lines) {
-                                //判断填写金额  与单据未清金额
-                                var temp1 = parseFloat(lines[item].TempBalance());
-                                var temp2 = parseFloat(lines[item].Total());
-                                if (temp2 > temp1) {
-                                    app.message("业务单据填写的金额大于订单的未清金额，请重新填写！！");
-                                    return;
-                                }
-                            }
-
-                            //判断附件是否存在
-                            if (Common.Utilities.isEmpty(sd.Attachment())) {
-                                app.message("没有上传打款截图，是否继续", "YesNo", function (result) {
-                                    if (result) {
-                                        save();
-                                    }
-                                });
-                            } else {
-                                save();
-                            }
-                        } catch (e) {
-                            app.message(e);
-                        }
+                    } catch (e) {
+                        app.message(e);
                     }
                 }
 
@@ -252,31 +245,23 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                     }
                 }
 
-                //添加未清数据
-                {
-
-                    //添加行
-                    self.newLineEvent = function () {
-                        try {
-                            self.ReimbursementRequestLineGridView.addRow({
-                                DocEntry: line.DocEntry,
-                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                                BaseType: "SalesOrder",
-                                BaseEntry: line.DocEntry,
-                                Total: line.OpenDocTotal,
-                                TempBalance: line.OpenDocTotal,
-                                Remarks: null,
-                                UIStatus: "New",
-                                LineStatus: "Open"
-                            });
-                        } catch (e) {
-                            app.message(e);
-                        }
+                //添加行
+                self.newLineEvent = function () {
+                    try {
+                        self.ReimbursementRequestLineGridView.addRow({
+                            DocEntry: self.ReimbursementRequest.DocEntry(),
+                            LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                            VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                            DocDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                            UIStatus: "New",
+                            LineStatus: "Open"
+                        });
+                    } catch (e) {
+                        app.message(e);
                     }
                 }
 
-                //删除行-业务单据
+                //删除行
                 self.deleteLineEvent = function () {
                     try {
                         self.ReimbursementRequestLineGridView.deleteRow();
@@ -288,7 +273,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
 
                 //上传附件操作
                 {
-                   
+
                     //上传图片
                     self.uploadComplated = function (fileObject) {
                         try {
@@ -308,7 +293,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                             app.message(e);
                         }
                     }
-                    
+
 
                     //删除附件
                     self.deleteAttachmentEvent = function () {
@@ -384,6 +369,98 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                             app.message(e);
                         }
                     }
+
+
+
+
+                    //下载文件
+                    self.downloadFileEvent = function (line) {
+                        try {
+                            Common.Utilities.myXhr({
+                                url: "api/download/file",
+                                type: 'POST',
+                                data: JSON.stringify(line.Attachment()),
+                                dataType: "json",
+                                contentType: "application/json",
+                                async: true,
+                                done: function (result) {
+                                    app.loading(false);
+                                    var fileName = line.Name() + "-template." + line.Attachment().split('.')[1];
+                                    Common.Utilities.saveFile(result, fileName);
+                                },
+                                fail: function (error) {
+                                    app.loading(false);
+                                    app.message(error);
+                                }
+                            });
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                    //下载文件
+                    self.downloadFileEvent = function (line) {
+                        try {
+                            let href = line.Attachment();
+                            var a = document.createElement('a');
+                            var event = new MouseEvent('click');
+
+                            a.download = '附件名称';
+                            a.href = href
+
+                            a.dispatchEvent(event)
+
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                    //下载图片
+                    self.downloadImgsEvent = function (line) {
+                        try {
+                            var attachment = self.DisbursePaymentRequest.Attachment();
+                            attachment = attachment.split('/')[1];
+                            var path = "";
+                            $.ajax({
+                                url: "api/DisbursePaymentRequest/physicalPath",
+                                async: false,
+                                type: "GET",
+                            }).done(function (response) {
+                                path = response;
+                            }).fail(function (e) {
+                                throw e;
+                            });
+
+                            Common.Utilities.myXhr({
+                                url: "api/download/file",
+                                type: 'POST',
+                                data: JSON.stringify(path + "\\" + attachment),
+                                dataType: "json",
+                                contentType: "application/json",
+                                async: true,
+                                done: function (result) {
+                                    app.loading(false);
+                                    var fileName = "NewMediaAttachment." + attachment.split('.')[1];
+                                    Common.Utilities.saveFile(result, fileName);
+                                },
+                                fail: function (error) {
+                                    app.loading(false);
+                                    app.message(error);
+                                }
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                    //上传文件
+                    self.uploadComplatedEvent = function (line, fileObject) {
+                        try {
+                            line.Attachment(fileObject[0].VirtualDirectory);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
                 }
 
 
@@ -404,6 +481,94 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
 
             //-------------- 漏斗选择框 -----------------------------------------------------------------------------------------------------------\\
             {
+
+                /////////////报销类型/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectedReimbursementTypeNameEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/ReimbursementType/GetRecords",
+                                isSingle: true,
+                                title: "报销类型",
+                                searchField: "名称",
+                                primaryKey: "ReimbursementTypeName",
+                                init: {
+                                    fields: [
+                                        { name: "ReimbursementTypeCode", description: "代码", width: 80 },
+                                        { name: "ReimbursementTypeName", description: "名称", width: 250 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
+                                    myself.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.ReimbursementTypeCode(selectedData.ReimbursementTypeCode);
+                                    line.ReimbursementTypeName(selectedData.ReimbursementTypeName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        line.ReimbursementTypeCode(null);
+                                        line.ReimbursementTypeName(null);
+                                    }
+                                }
+                            }
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //执行人的值改变时触发
+                    self.changeReimbursementTypeNameEvent = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "ReimbursementTypeName", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
+                                    line.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
+                                } else {
+                                    self.selectedReimbursementTypeNameEvent(line, conditions)
+                                }
+                            } else {
+                                line.ReimbursementTypeCode(null);
+                                line.ReimbursementTypeName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
 
 
             }

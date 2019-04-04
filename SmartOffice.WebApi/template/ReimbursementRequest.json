@@ -1,23 +1,35 @@
 {
   "touser": "{WeChatOpenId}",
-  "weapp_template_msg": {
-    "template_id": "90PMvZe5VULFWSjkleJzIb8RRHhylTBZuJ2xbdkM1tI",
-    "page": "pages/task/taskdetail/taskdetail",
-    "form_id": "FORMID",
-    "data": {
-      "keyword1": {
-        "value": "{Creator}"
-      },
-      "keyword2": {
-        "value": "{Organization}"
-      },
-      "keyword3": {
-        "value": "{Content}"
-      },
-      "keyword4": {
-        "value": "{Amount}"
-      }
+  "template_id": "F8NI2Bg4LycrAmTklkN0BhEk6WWc3CJ2XHnPCvymZV8",
+  "url": "{url}",
+  "miniprogram": {
+    "appid": "{miniprogramAppId}",
+    "pagepath": "pages/task/taskdetail/taskdetail?data={DocEntry}"
+  },
+  "data": {
+    "first": {
+      "value": "{first}",
+      "color": "#173177"
     },
-    "emphasis_keyword": "keyword1.DATA"
+    "keyword1": {
+      "value": "{keyword1}",
+      "color": "#173177"
+    },
+    "keyword2": {
+      "value": "{keyword2}",
+      "color": "#173177"
+    },
+    "keyword3": {
+      "value": "{keyword3}",
+      "color": "#173177"
+    },
+    "keyword4": {
+      "value": "{keyword4}",
+      "color": "#173177"
+    },
+    "remark": {
+      "value": "{remark}",
+      "color": "#173177"
+    }
   }
 }
