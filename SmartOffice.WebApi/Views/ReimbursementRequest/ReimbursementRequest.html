@@ -19,9 +19,10 @@
                                 <!-- ko if:ReimbursementRequest.Approve()!=="Yes" -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
                                 <!-- /ko -->
                                 <!-- ko if:ReimbursementRequest.Approve()!=="Yes"||(ReimbursementRequest.Approve()==="Yes"&&ReimbursementRequest.ApproveStatus()==='Rejected') -->
-                                <button type="button" class="btn btn-default" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
                                 <!-- /ko -->
                             </div>
 

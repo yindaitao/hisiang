@@ -39,7 +39,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
-                        debugger
+
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -181,6 +181,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.OrganizationCode(app.user.organization());
             }
 
             //事件处理
@@ -231,6 +232,17 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                                 app.message(e);
                             }
                         );
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //提交审批
+                self.submitApproveEvent = function () {
+                    try {
+                        app.loading(true);
+                        self.ReimbursementRequest.Approve("Yes");
+                        self.saveEvent(null, null, null);
                     } catch (e) {
                         app.message(e);
                     }
