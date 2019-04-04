@@ -43,9 +43,13 @@ namespace MagicBox.Models
         System.String WechatOpenID_MP { get; set; }
 
         /// <summary>
-        /// 组织机构
+        /// 部门编码
         /// </summary>
         System.String OrganizationCode { get; set; }
+
+        /// <summary>
+        /// 部门名称
+        /// </summary>
         System.String OrganizationName { get; set; }
 
         /// <summary>

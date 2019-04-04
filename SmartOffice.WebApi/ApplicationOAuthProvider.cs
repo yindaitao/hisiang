@@ -121,6 +121,8 @@ namespace MagicBox.Providers
                         { "UserId", user.UserId.ToString() },
                         { "UserCode", user.UserCode.ToString() },
                         { "UserName", user.UserName.ToString() },
+                        { "CompanyId", user.CompanyId.ToString() },
+                        { "OrganizationCode", user.OrganizationCode.ToString() },
                     });
 
                 //添加授权状态

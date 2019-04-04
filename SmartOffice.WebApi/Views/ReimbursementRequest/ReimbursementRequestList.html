@@ -35,8 +35,8 @@
                                             <th width="100">报销日期</th>
                                             <th width="80">报销金额</th>
 
-                                            <th width="60">审批状态</th>
                                             <th width="60">审批</th>
+                                            <th width="60">审批状态</th>
                                             <th width="80">取消</th>
                                             <th width="80">关闭</th>
                                             <th width="80">单据状态</th>
@@ -64,11 +64,11 @@
 
                                             <td width="60">
                                                 <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emApproveStatus,optionsText:'Name',optionsValue:'Code',value:ApproveStatus" />
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Approve" />
                                             </td>
                                             <td width="60">
                                                 <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Approve" />
+                                                        data-bind="options:Enumerator.emApproveStatus,optionsText:'Name',optionsValue:'Code',value:ApproveStatus" />
                                             </td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"

@@ -63,16 +63,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-
-        ///// <summary>
-        ///// 创建人名称
-        ///// </summary>
-        //[PropertyMapping(FieldName = "Creator", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "CreatorId", RightField = "UserId")]
-        //public System.String Creator
-        //{
-        //    get { return this.GetPropertyValue<System.String>("Creator"); }
-        //    set { this.SetPropertyValue<System.String>("Creator", value); }
-        //}
+        
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -182,7 +173,7 @@ namespace MagicBox.Models
         }
 
         /// <summary>
-        /// 组织机构
+        /// 部门编码
         /// </summary>
         [PropertyMapping(FieldName = "Organization", DbType = typeof(String))]
         public System.String OrganizationCode
@@ -191,6 +182,9 @@ namespace MagicBox.Models
             set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
         }
 
+        /// <summary>
+        /// 部门名称
+        /// </summary>
         [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "Organization", RightField = "Code")]
         public System.String OrganizationName
         {

@@ -1,1 +1,0 @@
-<template name="19f16a4a"><view class="_view 19f16a4a page-share-title"><text class="_text 19f16a4a">感谢{{name}}提供本示例，</text><text class="_text 19f16a4a submit" bindtap="handleProxy" data-eventid="{{'19f16a4a-0'}}" data-comkey="{{$k}}">我也提交</text></view></template>
