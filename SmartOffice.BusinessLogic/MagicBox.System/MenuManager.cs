@@ -144,6 +144,8 @@ namespace MagicBox.BusinessLogic
                     MenuType = menu.MenuType,
                     MenuDataType = menu.MenuDataType,
                     MenuDataCode = menu.MenuDataCode,
+                    Icon=menu.Icon,
+                    Remarks=menu.Remarks
                 };
                 GetTreeMenu(treeMenu.children, menu.Code, cons);
                 treeList.Add(treeMenu);
