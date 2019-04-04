@@ -69,6 +69,10 @@ namespace MagicBox.BusinessLogic
                             //审批通过后
                             case Core.Data.Enumerator.emApproveStatus.Approved:
                                 var request = (bo as IReimbursementRequest);
+                                request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                var ret = parser.Save<IReimbursementRequest>(request);
+                                if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
                                 var newObj = new Reimbursement();
                                 newObj.DocNum = request.DocNum;
                                 newObj.CreatorId = request.CreatorId;
