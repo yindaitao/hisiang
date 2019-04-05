@@ -81,7 +81,6 @@
     <Compile Include="Common\DESEncrypt.cs" />
     <Compile Include="Common\DocumentData.cs" />
     <Compile Include="Common\JsonHelper.cs" />
-    <Compile Include="Common\LinkTableCondition\LinkConditionHelper.cs" />
     <Compile Include="Common\MasterData.cs" />
     <Compile Include="Common\MasterDataList.cs" />
     <Compile Include="Common\ObjectData.cs" />
@@ -114,6 +113,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ReimbursementRequestManager.cs" />
     <Compile Include="ReimbursementManager.cs" />
+    <Compile Include="CompanyManager.cs" />
     <Compile Include="ReimbursementTypeManager.cs" />
   </ItemGroup>
   <ItemGroup>

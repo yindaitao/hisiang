@@ -42,7 +42,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="Code">部门编号</param>
         /// <param name="currentUserId">当前用户</param>
         /// <returns></returns>
-        public new WebApiResponse Delete(string Code, int currentUserId)
+        public WebApiResponse Delete(string Code, int currentUserId)
         {
             var parser = new BusinessObjectParser();
             try
@@ -55,9 +55,10 @@ namespace MagicBox.BusinessLogic
                 parser = new BusinessObjectParser();
                 var UserhResults = parser.Search<IUser>(cri);
                 if (UserhResults.ResultFlag == false) throw new Exception(UserhResults.ResultMessage);
-                if (UserhResults.BusinessObjects.FirstOrDefault().SuperUser == Core.Data.Enumerator.emYesOrNo.No)
+                if (UserhResults.BusinessObjects.FirstOrDefault().UserType == MagicBoxEnumerator.emUserType.User)
                 {
-                    return new WebApiResponse {
+                    return new WebApiResponse
+                    {
                         RecordCount = 0,
                         data = "无权限！"
                     };
@@ -101,8 +102,8 @@ namespace MagicBox.BusinessLogic
                     name = line.Name,
                     parent = line.ParentCode,
                     type = "Organization",
-                    remark=line.Remarks,
-                    Activated=line.Activated
+                    remark = line.Remarks,
+                    Activated = line.Activated
                 };
                 //加载下级
                 GetTreeOrganization(ou.children, line.Code);
@@ -133,8 +134,8 @@ namespace MagicBox.BusinessLogic
                     name = line.Name,
                     parent = line.ParentCode,
                     type = line.OrganizationType.ToString(),
-                    remark=line.Remarks,
-                    Activated=line.Activated
+                    remark = line.Remarks,
+                    Activated = line.Activated
                 };
                 //加载下级
                 GetTreeOrganization(ou.children, line.Code);

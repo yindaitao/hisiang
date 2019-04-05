@@ -36,13 +36,14 @@ namespace SmartOffice.Models
         /// <summary>
         /// 可用
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "N")]
         public Enumerator.emYesOrNo Activated
         {
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
         }
-
+        
         /// <summary>
         /// 创建人
         /// </summary>
@@ -52,7 +53,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-
+        
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -62,17 +63,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-
+        
         /// <summary>
         /// 创建时间
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "CreateDate", DbType = typeof(DateTime))]
         public System.DateTime CreateDate
         {
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-
+        
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -82,7 +84,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-
+        
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -92,10 +94,11 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-
+        
         /// <summary>
         /// 更新时间
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "UpdateDate", DbType = typeof(DateTime))]
         public System.DateTime? UpdateDate
         {
@@ -183,6 +186,51 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<System.String>("Summary", value); }
         }
         
+        /// <summary>
+        /// UI状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        public Enumerator.emUIStatus UIStatus
+        {
+            get
+            {
+                var uistatus = Enumerator.emUIStatus.Original;
+                switch ((this as IBusinessObjectStatus).Status)
+                {
+                    case emBusinessObjectStatus.Original:
+                        uistatus = Enumerator.emUIStatus.Original;
+                        break;
+                    case emBusinessObjectStatus.New:
+                        uistatus = Enumerator.emUIStatus.New;
+                        break;
+                    case emBusinessObjectStatus.Update:
+                        uistatus = Enumerator.emUIStatus.Modify;
+                        break;
+                    case emBusinessObjectStatus.Delete:
+                        uistatus = Enumerator.emUIStatus.Delete;
+                        break;
+                }
+                return uistatus;
+            }
+            set
+            {
+                switch (value)
+                {
+                    case Enumerator.emUIStatus.New:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.New;
+                        break;
+                    case Enumerator.emUIStatus.Delete:
+                        (this as IBusinessObjectBase).Delete();
+                        break;
+                    case Enumerator.emUIStatus.Modify:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
+                        break;
+                    case Enumerator.emUIStatus.Original:
+                        (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Original;
+                        break;
+                }
+            }
+        }
         #endregion
         #region Collection
         

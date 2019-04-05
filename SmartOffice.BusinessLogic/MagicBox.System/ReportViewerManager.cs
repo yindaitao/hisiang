@@ -432,7 +432,7 @@ namespace MagicBox.BusinessLogic
                 var SQL = GetReportContent(reportParameter.ReportId);
                 if (SQL == null) return null;
                 //分支
-                var branchId = UserManager.GetCurrentUser(CurrentUserId).OrganizationCode;
+                var branchId = UserManager.GetUser(CurrentUserId).OrganizationCode;
                 //获取报表数据
                 var table = ReportData(SQL, reportParameter.ReportParameters, CurrentUserId, branchId, Organization);
 
@@ -461,7 +461,7 @@ namespace MagicBox.BusinessLogic
                 var SQL = GetReportContent(reportParameter.ReportId);
                 if (SQL == null) return null;
                 //分支
-                var branchId = UserManager.GetCurrentUser(CurrentUserId).OrganizationCode;
+                var branchId = UserManager.GetUser(CurrentUserId).OrganizationCode;
                 //数据
                 var table = ReportData(SQL, reportParameter.ReportParameters, CurrentUserId, branchId);
                 //生成Excel

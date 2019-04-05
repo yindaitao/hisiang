@@ -32,6 +32,33 @@ namespace MagicBox
             Delete,
         }
 
+        /// <summary>
+        /// 用户类型
+        /// </summary>
+        public enum emUserType
+        {
+
+            [Value("MA")]
+            [Description("超级账号")]
+            Manager,
+
+            [Value("OM")]
+            [Description("运营商管理员")]
+            OPManager,
+
+            [Value("OU")]
+            [Description("运营商账号")]
+            OPUser,
+
+            [Value("UM")]
+            [Description("用户管理员")]
+            UserManager,
+
+            [Value("UR")]
+            [Description("用户账号")]
+            User,
+
+        }
 
         /// <summary>
         /// 菜单类型
@@ -203,25 +230,6 @@ namespace MagicBox
             Woman,
 
         }
-
-        /// <summary>
-        /// 角色类型
-        /// </summary>
-        public enum RoleType
-        {
-
-            [Value("Ordinary")]
-            [Description("普通用户")]
-            普通用户,
-
-            [Value("Supper")]
-            [Description("超级用户")]
-            超级用户,
-
-            [Value("PerAdmin")]
-            [Description("人事行政")]
-            人事行政,
-
-        }
+        
     }
 }

@@ -69,7 +69,7 @@ namespace SmartOffice.BusinessLogic
                 #endregion
 
                 var template = Common.GetTemplate("ReimbursementRequest.json");
-                var json = template.Replace("{WeChatOpenId}", UserManager.GetCurrentUser(currentUserId).WechatOpenID)
+                var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(currentUserId).WechatOpenID)
                     .Replace("{url}", "http://oa.magicdata.net.cn")
                     .Replace("{miniprogramAppId}", appId_miniProgram)
                     .Replace("{DocEntry}", entity.DocEntry.ToString())

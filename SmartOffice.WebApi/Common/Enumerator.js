@@ -11,6 +11,15 @@ var Enumerator = {
         { Code: "No", Name: "否", },
     ]),
 
+    //用户类型
+    emUserType: ko.observableArray([
+        { Code: "Manager", Name: "超级账号", },
+        { Code: "OPManager", Name: "运营商管理员", },
+        { Code: "OPUser", Name: "运营商账号", },
+        { Code: "UserManager", Name: "用户管理员", },
+        { Code: "User", Name: "用户账号", },
+    ]),
+
     //权限类型
     emAuthType: ko.observableArray([
         { Code: "Menu", Name: "菜单", },

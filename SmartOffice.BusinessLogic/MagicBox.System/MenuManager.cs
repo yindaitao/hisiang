@@ -54,8 +54,8 @@ namespace MagicBox.BusinessLogic
                 };
             }
             #endregion
-            var oUser = UserManager.GetCurrentUser(CurrentUserId);
-            if (oUser.SuperUser != MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+            var oUser = UserManager.GetUser(CurrentUserId);
+            if (oUser.UserType != MagicBoxEnumerator.emUserType.Manager)
             {
                 #region 不是超级用户
                 #region 获取用户的菜单权限

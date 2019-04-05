@@ -30,8 +30,9 @@
                                             <th width="50">用户Id</th>
                                             <th width="100">用户代码</th>
                                             <th width="100">用户名称</th>
+                                            <th width="100">用户类型</th>
+                                            <th width="200">公司</th>
                                             <th width="100">组织机构</th>
-                                            <th width="50">超级用户</th>
                                             <th width="50">可用</th>
                                             <th width="120">备注</th>
                                             <th width="60">创建人</th>
@@ -55,11 +56,12 @@
                                             <td width="100">
                                                 <a href="#" data-bind="text:UserName,click:$parent.openDetail"></a>
                                             </td>
-                                            <td width="100" data-bind="text:OrganizationName"></td>
-                                            <td width="50">
+                                            <td width="100">
                                                 <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:SuperUser" />
+                                                        data-bind="options:Enumerator.emUserType,optionsText:'Name',optionsValue:'Code',value:UserType" />
                                             </td>
+                                            <td width="100" data-bind="text:CompanyName"></td>
+                                            <td width="100" data-bind="text:OrganizationName"></td>
                                             <td width="50">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />

@@ -12,6 +12,16 @@ namespace SmartOffice.Models
         #region properties
         
         /// <summary>
+        /// 创建人名称
+        /// </summary>
+        System.String  Creator { get; set; }
+        
+        /// <summary>
+        /// 更新人名称
+        /// </summary>
+        System.String  Updator { get; set; }
+        
+        /// <summary>
         /// 编码
         /// </summary>
         System.String  CompanyId { get; set; }
@@ -30,15 +40,7 @@ namespace SmartOffice.Models
         /// 公司注册日期
         /// </summary>
         System.String  RegiesterDate { get; set; }
-
-        /// <summary>
-        /// 创建人名称
-        /// </summary>
-        System.String Creator { get; set; }
-        /// <summary>
-        /// 更新人名称
-        /// </summary>
-        System.String Updator { get; set; }
+        
         /// <summary>
         /// 公司法人
         /// </summary>
