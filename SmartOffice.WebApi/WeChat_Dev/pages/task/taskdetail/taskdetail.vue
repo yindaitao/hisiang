@@ -28,10 +28,10 @@
 		</view>
 		<view class="bg-white padding">
 			<view class="cu-steps">
-				<view class="cu-item" :class="item.Code==='First'?'text-blue':stepColor[item.ApproveStatus]" v-for="(item,index) in numList"
-				 :key="index">
-				 <!-- v-bind:class="item.Code==='First'||item.ApproveStatus===1?'text-blue':''" -->
-					<text class="num" :class="index==2?'err':''" :data-index="index + 1"></text> {{item.Name}}
+				<view class="cu-item" :class="(item.Code==='First'||(item.Code==='Finish'&&entitys[0].Closed==='Yes'&&entitys[0].DocStatus==='Close'))?'text-blue':stepColor[item.ApproveStatus]"
+				 v-for="(item,index) in numList" :key="index">
+					<!-- v-bind:class="item.Code==='First'||item.ApproveStatus===1?'text-blue':''" -->
+					<text class="num" :class="item.ApproveStatus===2?'err':''" :data-index="index + 1"></text> {{item.Name}}
 				</view>
 			</view>
 		</view>
@@ -87,7 +87,7 @@
 				NumArray: ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九',
 					'二十'
 				],
-				stepColor:['','text-blue','text-red'],
+				stepColor: ['', 'text-blue', 'text-red'],
 				numList: [],
 				num: 1,
 				itemData: {},
@@ -105,24 +105,39 @@
 		methods: {
 			actionClick(type, e) {
 				var _content = type === 'A' ? '确定同意申请?' : "确定拒绝申请?";
-				var _this=this;
+				var _this = this;
 				uni.showModal({
 					title: '操作提示',
 					content: _content,
 					success: function(succ) {
 						if (succ.confirm) {
-							_this.entitys[0].ApproveStatus = type;
-							_this.entitys[0].ApproveComments = _this.textareaAValue;
-							_this.entitys[0].UIStatus = "Modify";
-							
-							_this.itemData.UIStatus="Modify";
-							_this.itemData.ApproveStatus=type;
-							_this.itemData.ApprovalComments=_this.textareaAValue;
-							_this.itemData.Approver=parseInt(uni.getStorageSync('JSUserInfo').UserId);
+							uni.showLoading({
+								title: '正在提交请稍后...'
+							})
+							_this.itemData.UIStatus = "Modify";
+							_this.itemData.ApproveStatus = type;
+							_this.itemData.ApprovalComments = _this.textareaAValue;
+							_this.itemData.Approver = parseInt(uni.getStorageSync('JSUserInfo').UserId);
 							_this.$mbservices.Request(_this.$webapi.submitApproveNote, 'POST', _this.itemData, function(retsucc) {
-								console.log(retsucc);
+								setTimeout(function() {
+									uni.hideLoading();
+								}, 300);
+								if (retsucc.data.RecordCount == undefined || retsucc.data.RecordCount <= 0) {
+									uni.showToast({
+										title: '' + retsucc.data
+									})
+									return false;
+								}
+								uni.showToast({
+									title: '成功'
+								})
+								uni.navigateBack({
+									animationDuration: 500
+								})
 							}, function(reterr) {
-								console.log(reterr);
+								uni.showToast({
+									title: '失败:' + reterr.data
+								})
 							})
 						}
 					}
@@ -138,8 +153,8 @@
 							_this.entitys[0].ApproveStatus = _this.radio;
 							_this.entitys[0].ApproveComments = _this.textareaAValue;
 							_this.entitys[0].UIStatus = "Modify";
-							
-							
+
+
 							_this.$mbservices.Request(_this.$webapi.submitCostForm, 'POST', _this.entitys[0], function(retsucc) {
 								console.log(retsucc);
 							}, function(reterr) {
@@ -197,18 +212,15 @@
 					FieldValue: this.itemData.BusinessOrderNo
 				};
 				var _this = this;
-				console.log('虎丘步骤开始');
-				console.log(ajaxJSON);
+				_this.numList = [];
 				this.$mbservices.Request(this.$webapi.getStages, 'POST', ajaxJSON, function(succ) {
-					console.log('获取步骤');
-					console.log(succ);
 					_this.numList = succ.data;
 					console.log(_this.numList);
 				}, function(err) {
 					console.log('获取步骤错误');
 				})
 			},
-			getDetailData:async function() {
+			getDetailData: async function() {
 				this.pageIndex = parseInt(this.pageIndex) + 1;
 				var ajaxJSON = {
 					pageIndex: this.pageIndex,
@@ -229,8 +241,6 @@
 				});
 				var _this = this;
 				this.$mbservices.Request(this.$webapi.getReimList, 'POST', ajaxJSON, function(ret) {
-					console.log('kkkkkkkkkkk');
-					console.log(ret);
 					if (!ret.data.data) {
 						uni.showToast({
 							title: '查无数据'

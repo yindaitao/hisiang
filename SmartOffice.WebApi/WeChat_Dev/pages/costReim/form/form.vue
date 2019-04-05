@@ -19,7 +19,7 @@
 						<text class="icon-roundclose text-red"></text>
 					</view>
 				</view>
-				<view class="padding-xl">
+				<view class="padding-xl bg-white">
 					<text class='text-black text-bold'>确定提交申请?</text>
 				</view>
 				<view class="cu-bar bg-white">
@@ -239,8 +239,22 @@
 					setTimeout(function(){
 						uni.hideLoading();
 					},1000);
+					if (succ.data.RecordCount == undefined || succ.data.RecordCount <= 0) {
+						uni.showToast({
+							title: '' + succ.data
+						})
+						return false;
+					}
+					uni.showToast({
+						title: '成功'
+					})
+					uni.navigateBack({
+						animationDuration: 500
+					})
 				},function(err){
-					console.log(err)
+					uni.showToast({
+						title:"失败:"+err.data
+					})
 				})
 			},
 			inputNum(item,event){

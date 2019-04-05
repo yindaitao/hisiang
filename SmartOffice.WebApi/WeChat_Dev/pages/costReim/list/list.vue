@@ -4,11 +4,11 @@
 		<view id="_tabBar" ref="_tabBar" v-if="!isMultiSelect" class="cu-bar search bg-white">
 			<view class="search-form round">
 				<text class="icon-search"></text>
-				<input @focus="InputFocus" @blur="InputBlur" :adjust-position="false" type="text" placeholder="输入搜索关键词"
-				 confirm-type="search"></input>
+				<input @focus="InputFocus" @blur="InputBlur" @input="searchInput" :adjust-position="false" type="text" placeholder="输入搜索关键词"
+				 confirm-type="search" :value="searchValue"></input>
 			</view>
 			<view class="action">
-				<button class="cu-btn bg-green shadow-blur round">搜索</button>
+				<button class="cu-btn bg-green shadow-blur round" @click="doSearch">搜索</button>
 			</view>
 			<view class="action">
 				<button class="cu-btn bg-green shadow-blur round" @click="addWorkOrder">添加</button>
@@ -32,8 +32,8 @@
 
 			<scroll-view scroll-y @scrolltolower="loadMore()" style="width: 100%;margin-bottom: 10px;" :style="{'height':scrollBarHeight+'px'}">
 				<view class="cu-list menu">
-					<view class="cu-item" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in dataList"
-					 :key="index" @touchstart="ListTouchStart(index,$event)" @touchmove="ListTouchMove" @touchend="ListTouchEnd" :data-target="'move-box-' + index"
+					<view class="cu-item" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in dataList" :key="index"
+					 @touchstart="ListTouchStart(index,$event)" @touchmove="ListTouchMove" @touchend="ListTouchEnd" :data-target="'move-box-' + index"
 					 @tap="goDetail(list)" style="position: relative;">
 						<view class="cu-tag bg-blue" style="position:absolute;top: 10px;right: 10px;" v-if="list.Approve==='No'">草稿</view>
 						<view v-if="isMultiSelect" style="height: 100%;text-align:center;vertical-align: middle;margin-top: 30px;">
@@ -103,13 +103,24 @@
 				scrollBarHeight: 0,
 				modalName: null,
 				listTouchStart: 0,
-				listTouchDirection: null
+				listTouchDirection: null,
+				isFirstLoad: true,
+				searchParams:[],
+				searchValue:""
 			};
 		},
 		onNavigationBarButtonTap(e) {
 			uni.navigateTo({
 				url: "/pages/workorder/woform/woform"
 			})
+		},
+		onShow() {
+			if (!this.isFirstLoad) {
+				this.pageIndex = parseInt(this.pageIndex) - 1;
+				this.dataList=[];
+				this.getReimList();
+			}
+			this.isFirstLoad = false;
 		},
 		onLoad() {
 			//#ifdef MP-WEIXIN
@@ -128,8 +139,25 @@
 			/*加载数据*/
 			this.getReimList();
 		},
+		onReachBottom() {
+			this.searchParams = [];
+			this.searchValue = "";
+			this.pageIndex = 0;
+			this.dataList = [];
+			this.getReimList();
+			/* setTimeout(() => {
+				uni.stopPullDownRefresh();
+			}, 1000) */
+			uni.stopPullDownRefresh();
+		},
+		onPullDownRefresh() {
+			this.searchParams = [];
+			this.searchValue = "";
+			this.pageIndex = 0;
+			this.dataList = [];
+			this.getReimList();
+		},
 		methods: {
-
 			goDetail(item) {
 				uni.navigateTo({
 					url: '/pages/costReim/detail/detail?data=' + JSON.stringify(item)
@@ -148,8 +176,6 @@
 					content: '确定删除选中项?',
 					success(res) {
 						if (res.confirm) {
-							console.log(item);
-							console.log('开始删除');
 							item.UIStatus = "Modify";
 							_this.$mbservices.Request(_this.$webapi.deleteCostItem, 'POST', item, function(succ) {
 								console.log(succ);
@@ -172,6 +198,48 @@
 					}
 				})
 			},
+			searchInput(e) {
+				this.searchValue = e.detail.value;
+			},
+			doSearch(e) {
+				this.dataList = [];
+				this.makeParams();
+				this.pageIndex = 0;
+				this.getReimList(this.searchParams);
+			},
+			loadMore() {
+				if (this.searchValue != undefined && this.searchValue.length > 0) {
+					this.makeParams()
+				}
+				this.getReimList(this.searchParams);
+			},
+			makeParams() {
+				this.searchParams = [{
+						FieldName: 'DocEntry',
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					},
+					{
+						FieldName: 'DocNum',
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					},
+					{
+						FieldName: 'Remarks',
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					},
+					{
+						FieldName: 'Amount',
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					}
+				];
+			},
 			getReimList(params) {
 				uni.showLoading({
 					title: '拼命加载中...'
@@ -183,7 +251,10 @@
 					rowsPerPage: '10',
 					type: "Initialize",
 					Parameter: {
-						Sorts: [{FieldName: "DocEntry", type: "Descending"}],
+						Sorts: [{
+							FieldName: "DocEntry",
+							type: "Descending"
+						}],
 						LoadChildren: 'NoLoad',
 						Conditions: [{
 							FieldName: "CreatorId",
@@ -302,10 +373,9 @@
 				}
 			},
 			// ListTouch触摸开始
-			ListTouchStart(indx,e) {
+			ListTouchStart(indx, e) {
 				console.log(e);
-				if(this.dataList[indx].Approve!=="No")
-				{
+				if (this.dataList[indx].Approve !== "No") {
 					return false;
 				}
 				this.listTouchStart = e.touches[0].pageX

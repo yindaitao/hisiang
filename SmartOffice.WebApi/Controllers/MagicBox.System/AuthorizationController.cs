@@ -54,7 +54,7 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
-        [Zip]
+        ///[Zip]
         [HttpPost]
         [Route("api/Authorization/GetUserAuthorization_Mobile")]
         public IList<AuthorizationManager.UserAuthorization> GetUserAuthorization_Mobile()

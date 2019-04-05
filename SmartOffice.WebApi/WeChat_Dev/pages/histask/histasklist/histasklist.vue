@@ -120,7 +120,11 @@
 						FieldName: "DocEntry",
 						type: "Descending"
 					}],
-					Parameter: { //
+					Parameter: {
+						Sorts: [{
+							FieldName: "DocEntry",
+							type: "Descending"
+						}],
 						LoadChildren: 'NoLoad',
 						Conditions: [{
 								FieldName: "ApproveStatus",

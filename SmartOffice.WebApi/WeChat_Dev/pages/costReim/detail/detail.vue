@@ -11,9 +11,9 @@
 		</view>
 		<view class="bg-white padding" v-if="numList.length>0">
 			<view class="cu-steps">
-				<view class="cu-item" :class="(item.Code==='First'||item.Code==='Finish')?'text-blue':stepColor[item.ApproveStatus]" v-for="(item,index) in numList"
+				<view class="cu-item" :class="(item.Code==='First'||(item.Code==='Finish'&&entitys[0].Closed==='Yes'&&entitys[0].DocStatus==='Close'))?'text-blue':stepColor[item.ApproveStatus]" v-for="(item,index) in numList"
 				 :key="index">
-					<text class="num" :class="index==2?'err':''" :data-index="index + 1"></text> {{item.Name}}
+					<text class="num" :class="item.ApproveStatus===2?'err':''" :data-index="index + 1"></text> {{item.Name}}
 				</view>
 			</view>
 		</view>
@@ -155,7 +155,6 @@
 						});
 						return false;
 					}
-					console.log(ret);
 					_this.entitys = [];
 					ret.data.data.forEach((item) => {
 						if (item.ApproveStatus === 'Pending') {

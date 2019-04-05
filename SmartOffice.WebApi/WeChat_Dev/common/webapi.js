@@ -1,7 +1,8 @@
-var websiteUrl = 'http://oa.magicbox.net.cn';
+var websiteUrl = 'https://so.magicdata.co';
 /* 'http://localhost:60201';//oa.magicbox.net.cn */
 /* http://192.168.0.109:8080 */
 /* http://oa.magicbox.net.cn*/
+/* https://so.magicdata.co */
 module.exports = {
 	/* 接口根目录 */
 	webroot: websiteUrl,

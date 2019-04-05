@@ -156,6 +156,8 @@ namespace MagicBox.BusinessLogic
                         isPrint = Core.Data.Enumerator.emYesOrNo.No,
                         isExport = Core.Data.Enumerator.emYesOrNo.No,
                         isImport = Core.Data.Enumerator.emYesOrNo.No,
+                        Icon=treeMenu.Icon,
+                        Remarks=treeMenu.Remarks
                     };
 
                     GetUserMenuAuth(treeMenu.children, userAuth, UserId);
@@ -182,6 +184,8 @@ namespace MagicBox.BusinessLogic
                         isPrint = auth.isPrint,
                         isExport = auth.isExport,
                         isImport = auth.isImport,
+                        Icon = treeMenu.Icon,
+                        Remarks = treeMenu.Remarks
                     };
                     GetUserMenuAuth(treeMenu.children, userAuth, UserId);
                     list.Add(userAuth);

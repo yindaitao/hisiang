@@ -65,7 +65,9 @@
 			"root": "pages/histask",
 			"pages": [{
 				"path": "histasklist/histasklist",
-				"style": {}
+				"style": {
+					/* "enablePullDownRefresh": true */
+				}
 			}, {
 				"path": "histaskdetail/histaskdetail",
 				"style": {}
@@ -74,7 +76,9 @@
 			"root": "pages/task",
 			"pages": [{
 				"path": "tasklist/tasklist",
-				"style": {}
+				"style": {
+					/* "enablePullDownRefresh": true */
+				}
 			}, {
 				"path": "taskdetail/taskdetail",
 				"style": {}
@@ -191,6 +195,7 @@
 					"path": "list/list",
 					"style": {
 						"navigationBarTitleText": "历史申请"
+						/* "enablePullDownRefresh": true */
 					}
 				},
 				{

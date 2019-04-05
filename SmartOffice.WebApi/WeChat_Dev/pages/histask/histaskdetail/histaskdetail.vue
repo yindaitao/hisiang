@@ -26,7 +26,7 @@
 				<view class="cu-item" :class="(item.Code==='First'||(item.Code==='Finish'&&entitys[0].Closed==='Yes'&&entitys[0].DocStatus==='Close'))?'text-blue':stepColor[item.ApproveStatus]" v-for="(item,index) in numList"
 				 :key="index">
 				 <!-- v-bind:class="item.Code==='First'||item.ApproveStatus===1?'text-blue':''" -->
-					<text class="num" :class="index==2?'err':''" :data-index="index + 1"></text> {{item.Name}}
+					<text class="num" :class="item.ApproveStatus===2?'err':''" :data-index="index + 1"></text> {{item.Name}}
 				</view>
 			</view>
 		</view>
@@ -192,13 +192,8 @@
 					FieldValue: this.itemData.BusinessOrderNo
 				};
 				var _this = this;
-				console.log('虎丘步骤开始');
-				console.log(ajaxJSON);
 				this.$mbservices.Request(this.$webapi.getStages, 'POST', ajaxJSON, function(succ) {
-					console.log('获取步骤');
-					console.log(succ);
 					_this.numList = succ.data;
-					console.log(_this.numList);
 				}, function(err) {
 					console.log('获取步骤错误');
 				})
@@ -224,8 +219,6 @@
 				});
 				var _this = this;
 				this.$mbservices.Request(this.$webapi.getReimList, 'POST', ajaxJSON, function(ret) {
-					console.log('kkkkkkkkkkk');
-					console.log(ret);
 					if (!ret.data.data) {
 						uni.showToast({
 							title: '查无数据'
