@@ -155,15 +155,16 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ShortName"); }
             set { this.SetPropertyValue<System.String>("ShortName", value); }
         }
-        
+
         /// <summary>
         /// 公司注册日期
         /// </summary>
-        [PropertyMapping(FieldName = "RegiesterDate", DbType = typeof(String))]
-        public System.String RegiesterDate
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "RegiesterDate", DbType = typeof(DateTime))]
+        public System.DateTime? RegiesterDate
         {
-            get { return this.GetPropertyValue<System.String>("RegiesterDate"); }
-            set { this.SetPropertyValue<System.String>("RegiesterDate", value); }
+            get { return this.GetPropertyValue<System.DateTime?>("RegiesterDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("RegiesterDate", value); }
         }
         
         /// <summary>

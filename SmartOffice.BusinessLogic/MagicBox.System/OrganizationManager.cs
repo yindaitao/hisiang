@@ -71,7 +71,7 @@ namespace MagicBox.BusinessLogic
                 parser = new BusinessObjectParser();
                 var OrganizationResults = parser.Search<Organization>(cri_O);
                 var OrganizationObj = OrganizationResults.BusinessObjects.FirstOrDefault();
-                OrganizationObj.UIStatus = MagicBoxEnumerator.emUIStatus.Delete;
+                OrganizationObj.UIStatus = SmartOffice.Enumerator.emUIStatus.Delete;
                 var result = Save(parser, OrganizationObj);
                 return result;
             }
@@ -86,27 +86,27 @@ namespace MagicBox.BusinessLogic
         /// <param name="OUList"></param>
         /// <param name="organization"></param>
         /// <returns></returns>
-        public static IList<OrganizationUser> GetTreeOrganization(IList<OrganizationUser> OUList = null, string organization = "-1")
+        public static IList<OrganizationUser> GetTreeOrganization(WebApiRequest request, IList<OrganizationUser> OUList = null, string organization = "-1")
         {
             IList<OrganizationUser> oul = null;
             if (OUList == null)
                 oul = new List<OrganizationUser>();
             else
                 oul = OUList;
-            var organizationList = GetParentOrganization(organization);
+            var organizationList = GetParentOrganization(request, organization);
             foreach (var line in organizationList)
             {
                 var ou = new OrganizationUser
                 {
                     code = line.Code,
                     name = line.Name,
-                    parent = line.ParentCode,
+                    parent = line.ParentId,
                     type = "Organization",
                     remark = line.Remarks,
                     Activated = line.Activated
                 };
                 //加载下级
-                GetTreeOrganization(ou.children, line.Code);
+                GetTreeOrganization(request, ou.children, line.Code);
                 oul.Add(ou);
             }
 
@@ -125,20 +125,20 @@ namespace MagicBox.BusinessLogic
                 oul = new List<OrganizationUser>();
             else
                 oul = OUList;
-            var organizationList = GetParentOrganization(organization);
+            var organizationList = GetParentOrganization(null, organization);
             foreach (var line in organizationList)
             {
                 var ou = new OrganizationUser
                 {
                     code = line.Code,
                     name = line.Name,
-                    parent = line.ParentCode,
+                    parent = line.ParentId,
                     type = line.OrganizationType.ToString(),
                     remark = line.Remarks,
                     Activated = line.Activated
                 };
                 //加载下级
-                GetTreeOrganization(ou.children, line.Code);
+                GetTreeOrganization(null, ou.children, line.Code);
                 oul.Add(ou);
             }
 
@@ -149,7 +149,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="organizationCode"></param>
         /// <returns></returns>
-        public static IList<IOrganization> GetParentOrganization(string organizationCode = "-1")
+        public static IList<IOrganization> GetParentOrganization(WebApiRequest request, string organizationCode = "-1")
         {
             var oul = new List<OrganizationUser>();
             var cri = new Criteria();
@@ -157,6 +157,12 @@ namespace MagicBox.BusinessLogic
             con.FieldName = "ParentId";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = organizationCode;
+            con.Relationship = Relationship.AND;
+            //检索条件
+            var SearchCriteria = Newtonsoft.Json.JsonConvert.DeserializeObject<UICriteria>(request.Parameter.ToString());
+            //UI的检索条件转换成DI检索条件
+            MagicBoxSystemUtilities.CreateCriteria(cri, SearchCriteria);
+
             var parser = new BusinessObjectParser();
             var result = parser.Search<IOrganization>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);

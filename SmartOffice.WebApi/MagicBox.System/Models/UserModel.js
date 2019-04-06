@@ -86,11 +86,11 @@ define([], function () {
 			}, self.Activated);
 			
 			//创建人
-			self.Creator = ko.observable(entity.Creator);
-			self.Creator.subscribe(function (oldValue) {
+            self.CreatorId = ko.observable(entity.CreatorId);
+            self.CreatorId.subscribe(function (oldValue) {
 				//todo
-			}, self.Creator, "beforeChange");
-			self.Creator.subscribe(function (newValue) {
+            }, self.CreatorId, "beforeChange");
+            self.CreatorId.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -98,7 +98,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Creator);
+            }, self.CreatorId);
 			
 			//创建时间
 			self.CreateDate = ko.observable(entity.CreateDate);
@@ -116,11 +116,11 @@ define([], function () {
 			}, self.CreateDate);
 			
 			//更新人
-			self.Updator = ko.observable(entity.Updator);
-			self.Updator.subscribe(function (oldValue) {
+            self.UpdatorId = ko.observable(entity.UpdatorId);
+            self.UpdatorId.subscribe(function (oldValue) {
 				//todo
-			}, self.Updator, "beforeChange");
-			self.Updator.subscribe(function (newValue) {
+            }, self.UpdatorId, "beforeChange");
+            self.UpdatorId.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -128,7 +128,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Updator);
+            }, self.UpdatorId);
 			
 			//更新时间
 			self.UpdateDate = ko.observable(entity.UpdateDate);

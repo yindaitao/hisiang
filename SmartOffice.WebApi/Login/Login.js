@@ -94,6 +94,7 @@ define(["Platform", "ChooseFormList", "/components/ChooseFormList/ChooseFormList
                     app.user.userName(persistentData.UserName);
                     app.user.company(persistentData.CompanyId);
                     app.user.organization(persistentData.OrganizationCode);
+                    app.user.userType(persistentData.UserType);
                     app.LoginClose();
 
                     //加载显示平台

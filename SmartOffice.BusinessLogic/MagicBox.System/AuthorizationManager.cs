@@ -21,12 +21,12 @@ namespace MagicBox.BusinessLogic
         /// <param name="OUList"></param>
         /// <param name="organization"></param>
         /// <returns></returns>
-        public IList<OrganizationUser> GetTreeOrganizationUser(IList<OrganizationUser> OUList = null)
+        public IList<OrganizationUser> GetTreeOrganizationUser(WebApiRequest request, IList<OrganizationUser> OUList = null)
         {
             IList<OrganizationUser> OrganizationUserList = null;
             if (OUList == null)
             {
-                var list = OrganizationManager.GetTreeOrganization();
+                var list = OrganizationManager.GetTreeOrganization(request);
                 OrganizationUserList = list;
             }
             else
@@ -34,7 +34,7 @@ namespace MagicBox.BusinessLogic
             foreach (var organizationUser in OrganizationUserList)
             {
                 InsertUser(organizationUser);
-                GetTreeOrganizationUser(organizationUser.children);
+                GetTreeOrganizationUser(request, organizationUser.children);
             }
             return OrganizationUserList;
         }
@@ -54,7 +54,7 @@ namespace MagicBox.BusinessLogic
             con.ConditionValue = 1;
             con.Relationship = Relationship.AND;
             con = cri.Conditions.New();
-            con.FieldName = "Organization";
+            con.FieldName = "OrganizationCode";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = OrganizationCode;
             var result = parser.Search<IUser>(cri);
@@ -100,7 +100,7 @@ namespace MagicBox.BusinessLogic
         public IList<UserAuthorization> GetUserAuthorization_Mobile(int? UserId)
         {
             var manager = new MenuManager();
-            var treeMenuList = manager.GetTreeMenu(null,"-2");
+            var treeMenuList = manager.GetTreeMenu(null, "-2");
             var treeList = GetUserMenuAuth(treeMenuList, null, UserId);
             return treeList;
         }
@@ -156,8 +156,8 @@ namespace MagicBox.BusinessLogic
                         isPrint = Core.Data.Enumerator.emYesOrNo.No,
                         isExport = Core.Data.Enumerator.emYesOrNo.No,
                         isImport = Core.Data.Enumerator.emYesOrNo.No,
-                        Icon=treeMenu.Icon,
-                        Remarks=treeMenu.Remarks
+                        Icon = treeMenu.Icon,
+                        Remarks = treeMenu.Remarks
                     };
 
                     GetUserMenuAuth(treeMenu.children, userAuth, UserId);

@@ -37,17 +37,18 @@ define(['Enumerator', /*'OrganizationModel', 'MenuModel', 'AuthorizationModel', 
                         Parameter: {
                             LoadChildren: "NoLoad",
                             Conditions: [
-                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y"/*, Relationship: "AND"*/ },
-                                //{ FieldName: "Code", Operation: "EQUAL", ConditionValue: "top" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                             ],
                         },
                     };
-                    Common.Utilities.ajax("api/Authorization/GetOrganizations", criteria, function (result) {
+                    Common.Utilities.ajax("api/Authorization/GetOrganizations", JSON.stringify(criteria), function (result) {
                         ko.mapping.fromJS(result, {}, self.organizationUser);
                         flagUser(true);
                     }, function (error) {
-                        app.message(e);
+                        app.message(error);
                     });
+
                     var flagMenu = ko.observable(false);
                     /*------------------------------------*/
                     MagicBox.Tree.initializer("#" + self.modelId + "-MenuBusinesstree");
@@ -56,7 +57,7 @@ define(['Enumerator', /*'OrganizationModel', 'MenuModel', 'AuthorizationModel', 
                         ko.mapping.fromJS(result, {}, self.treeMenu);
                         flagMenu(true);
                     }, function (error) {
-                        app.message(e);
+                        app.message(error);
                     });
                     /*------------------------------------*/
                     ko.computed(function () {

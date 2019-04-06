@@ -45,11 +45,11 @@ namespace MagicBox.Controllers
         [Zip]
         [HttpPost]
         [Route("api/Organization/GetOrganizationTree")]
-        public IList<OrganizationUser> GetOrganizationTree()
+        public IList<OrganizationUser> GetOrganizationTree(WebApiRequest request)
         {
             try
             {
-                return OrganizationManager.GetTreeOrganization();
+                return OrganizationManager.GetTreeOrganization(request);
             }
             catch (Exception ex)
             {

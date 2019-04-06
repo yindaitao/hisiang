@@ -19,13 +19,7 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
 
             //业务 Model
             var myModel = new userModel();
-
-            //部门信息
-            self.branchList = ko.observableArray();
-
-            //部门信息
-            self.departmentList = ko.observableArray();
-
+            
             //有需要保存的数据
             self.isSave = myModel.Status;
 
@@ -51,29 +45,30 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
                 }
             }, self.User.ConfirmPwd);
 
+            self.UserTypeList = ko.observableArray([{ Code: "", Name: "" }]);
+
             //初始化
             self.initialize = function () {
                 try {
-                    {
-                        //查询组织
-                        var criteria = {
-                            type: "Search",
-                            Parameter: {
-                                LoadChildren: "NoLoad",
-                                Conditions: [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
-                                ],
-                            },
-                        };
-                        var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
-                        for (var i in response.data) {
-                            var obj = {
-                                Code: response.data[i].Code,
-                                Name: response.data[i].Name,
-                            }
-                            self.branchList.push(obj)
-                        }
+
+                    switch (app.user.userType()) {
+                        case "Manager":
+                            self.UserTypeList.push({ Code: "OPManager", Name: "运营商管理员", });
+                            self.UserTypeList.push({ Code: "OPUser", Name: "运营商账号", });
+                            self.UserTypeList.push({ Code: "UserManager", Name: "用户管理员", });
+                            self.UserTypeList.push({ Code: "User", Name: "用户账号", });
+                            break;
+                        case "OPManager":
+                            self.UserTypeList.push({ Code: "OPUser", Name: "运营商账号", });
+                            break;
+                        case "OPUser":
+                            self.UserTypeList.push({ Code: "UserManager", Name: "用户管理员", });
+                            break;
+                        case "UserManager":
+                            self.UserTypeList.push({ Code: "User", Name: "用户账号", });
+                            break;
                     }
+                
                     {
                         //根据组织机构获取部门信息
                     }
@@ -132,7 +127,6 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
                 bindUIModel.UIStatus("New");
                 bindUIModel.Activated("Yes");
                 bindUIModel.CreatorId(app.user.userId());
-                bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
             }
 
@@ -210,93 +204,162 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
             };
 
             //选择组织机构
-            self.UserOrganizationEvent = function () {
-                try {
-                    app.loading(true);
-                    var treeId = "#" + self.modelId + "-Organizationtree";
-                    MagicBox.Tree.initializer(treeId);
-                    var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
-                    //使用正则全部匹配
-                    var reg = new RegExp("HtmlStringTemplate", "g");
-                    var newString = self.modelId;
-                    htmlContent = htmlContent.replace(reg, newString);
-
-                    var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", null);
-                    var organizationUser = ko.mapping.fromJS(result);
-
-                    var args = {
-                        init: {
-                            title: "组织机构",
-                            data: {
-                                organizationUser: organizationUser,
-                            },
-                            htmlContent: htmlContent
-                        },
-                        bindEventHandle: {
-                            confirm: function () {
-                                var thisSelf = this;
-                                var element = $(treeId + ".tree .selectedItem");
-                                var line = ko.dataFor(element[0]);
-                                console.log(line);
-                                self.User.OrganizationCode(line.code());
-                                self.User.OrganizationName(line.name());
-                                thisSelf.closing();
-                            },
-                            cancel: function () {
-                                var thisSelf = this;
-                                thisSelf.closing();
-                            }
+            {
+                //选择组织机构
+                self.selectOrganizationEvent = function () {
+                    try {
+                        if (Common.Utilities.isEmpty(self.User.CompanyId())) {
+                            app.message("请选择公司");
+                            return;
                         }
-                    };
-                    Common.message.ShowCustomer(app, args);
-                } catch (e) {
-                    app.message(e);
+                        app.loading(true);
+                        var treeId = "#" + self.modelId + "-Organizationtree";
+                        MagicBox.Tree.initializer(treeId);
+                        var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                        //使用正则全部匹配
+                        var reg = new RegExp("HtmlStringTemplate", "g");
+                        var newString = self.modelId;
+                        htmlContent = htmlContent.replace(reg, newString);
+                        
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                ],
+                            },
+                        };
+
+                        var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                        var organizationUser = ko.mapping.fromJS(result);
+
+                        var args = {
+                            init: {
+                                title: "组织机构",
+                                data: {
+                                    organizationUser: organizationUser,
+                                },
+                                htmlContent: htmlContent
+                            },
+                            bindEventHandle: {
+                                confirm: function () {
+                                    var thisSelf = this;
+                                    var element = $(treeId + ".tree .selectedItem");
+                                    var line = ko.dataFor(element[0]);
+                                    console.log(line);
+                                    self.User.OrganizationCode(line.code());
+                                    self.User.OrganizationName(line.name());
+                                    thisSelf.closing();
+                                },
+                                cancel: function () {
+                                    var thisSelf = this;
+                                    thisSelf.closing();
+                                }
+                            }
+                        };
+                        Common.message.ShowCustomer(app, args);
+                    } catch (e) {
+                        app.message(e);
+                    }
                 }
+
             }
 
             //选择公司
-            self.UserBranchEvent = function () {
-                try {
-                    var conds = [
-                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
-                    ];
-                    
-                    var args = {
-                        url: "api/Branch/GetBranchs",
-                        isSingle: true,
-                        title: "请选择部门",
-                        searchField: "公司编码",
-                        primaryKey: "BranchId",
-                        init: {
-                            fields: [
-                                { name: "BranchId", description: "编码", width: 80 },
-                                { name: "BranchName", description: "名称", width: 250 },
-                            ]
-                        },
-                        model: function (branch) {
-                            var myself = this;
-                            myself.Choosed = ko.observable(false);
-                            myself.BranchId = ko.observable(branch.BranchId);
-                            myself.BranchName = ko.observable(branch.BranchName);
-                        },
-                        searchCriteria: {
-                            LoadChildren: "NoLoad",
-                            Conditions: conds
-                        },
-                        selectedCallBack: function (selectedData) {
-                            self.User.BranchCode(selectedData.BranchId);
-                            self.User.BranchName(selectedData.BranchName);
-                        },
-                        noSelectedValueCallBack: function () {
-                            if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                self.User.BranchCode(null);
-                                self.User.BranchName(null);
+            {
+                //选择公司
+                self.selectCompanyEvent = function (conditions) {
+                    try {
+                        var conds = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
+                        ];
+                        if (conditions) {
+                            conds = conditions;
+                        }
+
+                        var args = {
+                            url: "api/Company/GetCompanyList",
+                            isSingle: true,
+                            title: "请选择部门",
+                            searchField: "公司编码",
+                            primaryKey: "CompanyId",
+                            init: {
+                                fields: [
+                                    { name: "CompanyId", description: "编码", width: 80 },
+                                    { name: "ShortName", description: "简称", width: 100 },
+                                    { name: "CompanyName", description: "名称", width: 250 },
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.CompanyId = ko.observable(entity.CompanyId);
+                                myself.ShortName = ko.observable(entity.ShortName);
+                                myself.CompanyName = ko.observable(entity.CompanyName);
+                            },
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds
+                            },
+                            selectedCallBack: function (selectedData) {
+                                self.User.CompanyId(selectedData.CompanyId);
+                                self.User.CompanyName(selectedData.CompanyName);
+                            },
+                            noSelectedValueCallBack: function () {
+                                if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    self.User.CompanyId(null);
+                                    self.User.CompanyName(null);
+                                }
                             }
                         }
+                        Common.ChooseFormList.show(app, args);
+                    } catch (e) {
+                        app.message(e);
                     }
-                    Common.ChooseFormList.show(app, args);
-                } catch (e) {
-                    app.message(e);
+                }
+
+                //值改变时触发
+                self.changeCompanyEvent = function (line, value) {
+                    try {
+                        if (Common.Utilities.isEmpty(value)) {
+                            self.User.CompanyId(null);
+                            self.User.CompanyName(null);
+                            return;
+                        }
+                        app.loading(true);
+                        var conditions = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "ShortName", Operation: "CONTAIN", ConditionValue: value },
+                        ];
+                        //获取分支机构
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conditions,
+                            },
+                        };
+                        var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                        if (response.RecordCount >= 1) {
+                            if (response.RecordCount === 1) {
+                                self.User.CompanyId(response.data[0].CompanyId);
+                                self.User.CompanyName(response.data[0].CompanyName);
+                            } else {
+                                self.selectCompanyEvent(line, conditions)
+                            }
+                        } else {
+                            self.User.CompanyId(null);
+                            self.User.CompanyName(null);
+                            app.message("您输入的值不存在，请重新输入");
+                        }
+                    }
+                    catch (e) {
+                        app.message(e);
+                    } finally {
+                        app.loading(false);
+                    }
                 }
             }
             /*=====================================================================*/

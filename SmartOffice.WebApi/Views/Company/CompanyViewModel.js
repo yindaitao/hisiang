@@ -113,6 +113,7 @@ define(['Enumerator', 'CompanyModel', 'ChooseFormList'],
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.UIStatus("New");
+                bindUIModel.Activated("Yes");
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
             }

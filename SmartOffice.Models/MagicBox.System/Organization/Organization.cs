@@ -5,7 +5,7 @@ using System.Text;
 using MagicBox;
 using MagicBox.Core;
 
-namespace MagicBox.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 组织架构
@@ -36,13 +36,14 @@ namespace MagicBox.Models
         /// <summary>
         /// 可用
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "Y")]
-        public MagicBoxEnumerator.emYesOrNo Activated
+        public Enumerator.emYesOrNo Activated
         {
-            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated"); }
-            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated", value); }
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
         }
-
+        
         /// <summary>
         /// 创建人
         /// </summary>
@@ -52,7 +53,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-
+        
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -62,19 +63,20 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-
+        
         /// <summary>
         /// 创建时间
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "CreateDate", DbType = typeof(DateTime))]
         public System.DateTime CreateDate
         {
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-
+        
         /// <summary>
-        /// 更新人
+        /// 更新人Id
         /// </summary>
         [PropertyMapping(FieldName = "UpdatorId", DbType = typeof(Int32))]
         public System.Int32? UpdatorId
@@ -82,6 +84,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
+        
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -91,10 +94,11 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-
+        
         /// <summary>
         /// 更新时间
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "UpdateDate", DbType = typeof(DateTime))]
         public System.DateTime? UpdateDate
         {
@@ -151,35 +155,27 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Name"); }
             set { this.SetPropertyValue<System.String>("Name", value); }
         }
-
+        
         /// <summary>
-        /// 类型
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "OrganizationType", DbType = typeof(String))]
-        public MagicBoxEnumerator.emOrganizationType OrganizationType
-        {
-            get { return this.GetPropertyValue<MagicBoxEnumerator.emOrganizationType>("OrganizationType"); }
-            set { this.SetPropertyValue<MagicBoxEnumerator.emOrganizationType>("OrganizationType", value); }
-        }
-
-        /// <summary>
-        /// 上级编码
+        /// 上级部门编码
         /// </summary>
         [PropertyMapping(FieldName = "ParentId", DbType = typeof(String))]
-        public System.String ParentCode
+        public System.String ParentId
         {
-            get { return this.GetPropertyValue<System.String>("ParentCode"); }
-            set { this.SetPropertyValue<System.String>("ParentCode", value); }
+            get { return this.GetPropertyValue<System.String>("ParentId"); }
+            set { this.SetPropertyValue<System.String>("ParentId", value); }
         }
-
+        
+        /// <summary>
+        /// 上级部门名称
+        /// </summary>
         [PropertyMapping(FieldName = "ParentName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "ParentId", RightField = "Code")]
         public System.String ParentName
         {
             get { return this.GetPropertyValue<System.String>("ParentName"); }
             set { this.SetPropertyValue<System.String>("ParentName", value); }
         }
-
+        
         /// <summary>
         /// 公司编码
         /// </summary>
@@ -199,29 +195,40 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
-
+        
+        /// <summary>
+        /// 类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "OrganizationType", DbType = typeof(String))]
+        public MagicBoxEnumerator.emOrganizationType OrganizationType
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emOrganizationType>("OrganizationType"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emOrganizationType>("OrganizationType", value); }
+        }
+        
         /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        public MagicBoxEnumerator.emUIStatus UIStatus
+        public Enumerator.emUIStatus UIStatus
         {
             get
             {
-                var uistatus = MagicBoxEnumerator.emUIStatus.Original;
+                var uistatus = Enumerator.emUIStatus.Original;
                 switch ((this as IBusinessObjectStatus).Status)
                 {
                     case emBusinessObjectStatus.Original:
-                        uistatus = MagicBoxEnumerator.emUIStatus.Original;
+                        uistatus = Enumerator.emUIStatus.Original;
                         break;
                     case emBusinessObjectStatus.New:
-                        uistatus = MagicBoxEnumerator.emUIStatus.New;
+                        uistatus = Enumerator.emUIStatus.New;
                         break;
                     case emBusinessObjectStatus.Update:
-                        uistatus = MagicBoxEnumerator.emUIStatus.Modify;
+                        uistatus = Enumerator.emUIStatus.Modify;
                         break;
                     case emBusinessObjectStatus.Delete:
-                        uistatus = MagicBoxEnumerator.emUIStatus.Delete;
+                        uistatus = Enumerator.emUIStatus.Delete;
                         break;
                 }
                 return uistatus;
@@ -230,16 +237,16 @@ namespace MagicBox.Models
             {
                 switch (value)
                 {
-                    case MagicBoxEnumerator.emUIStatus.New:
+                    case Enumerator.emUIStatus.New:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.New;
                         break;
-                    case MagicBoxEnumerator.emUIStatus.Delete:
+                    case Enumerator.emUIStatus.Delete:
                         (this as IBusinessObjectBase).Delete();
                         break;
-                    case MagicBoxEnumerator.emUIStatus.Modify:
+                    case Enumerator.emUIStatus.Modify:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
                         break;
-                    case MagicBoxEnumerator.emUIStatus.Original:
+                    case Enumerator.emUIStatus.Original:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Original;
                         break;
                 }
@@ -247,7 +254,7 @@ namespace MagicBox.Models
         }
         #endregion
         #region Collection
-
+        
         #endregion
         /// <summary>
         /// 组织架构构造函数

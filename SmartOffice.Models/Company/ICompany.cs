@@ -39,7 +39,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 公司注册日期
         /// </summary>
-        System.String  RegiesterDate { get; set; }
+        System.DateTime?  RegiesterDate { get; set; }
         
         /// <summary>
         /// 公司法人

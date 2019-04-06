@@ -79,7 +79,7 @@ namespace MagicBox.Providers
                             break;
                     }
                     //存储微信ID
-                    manager.Save(user,user.UserId);
+                    manager.Save(user, user.UserId);
 
                     //添加查询条件中的值openid
                     //request.Parameter = request.Parameter.ToString().Replace("\"ConditionValue\": \"\"", "\"ConditionValue\": \"" + openid + "\"").Replace("\r\n", "");
@@ -107,6 +107,7 @@ namespace MagicBox.Providers
                 claims.Add(new Claim("CompanyId", user.CompanyId == null ? "" : user.CompanyId));
                 claims.Add(new Claim("CompanyName", user.CompanyName == null ? "" : user.CompanyName));
                 claims.Add(new Claim("OrganizationCode", user.OrganizationCode == null ? "" : user.OrganizationCode));
+                claims.Add(new Claim("UserType", user.UserType.ToString()));
 
                 //Bearer授权
                 ClaimsIdentity oAuthIdentity = new ClaimsIdentity(claims, OAuthDefaults.AuthenticationType);
@@ -123,6 +124,7 @@ namespace MagicBox.Providers
                         { "UserName", user.UserName.ToString() },
                         { "CompanyId", user.CompanyId.ToString() },
                         { "OrganizationCode", user.OrganizationCode.ToString() },
+                        { "UserType", user.UserType.ToString() },
                     });
 
                 //添加授权状态
@@ -191,7 +193,7 @@ namespace MagicBox.Providers
         {
             //1 小程序 2 公众号
             public emWeChat Flag { get; set; }
-            
+
             public string Code { get; set; }
 
         }

@@ -1,6 +1,8 @@
+using System;
+using MagicBox;
 using MagicBox.Core;
 
-namespace MagicBox.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 组织架构
@@ -8,6 +10,16 @@ namespace MagicBox.Models
     public interface IOrganization : IBusinessObjectBase , IMasterData
     {
         #region properties
+        
+        /// <summary>
+        /// 创建人名称
+        /// </summary>
+        System.String  Creator { get; set; }
+        
+        /// <summary>
+        /// 更新人名称
+        /// </summary>
+        System.String  Updator { get; set; }
         
         /// <summary>
         /// 显示顺序
@@ -23,18 +35,17 @@ namespace MagicBox.Models
         /// 名称
         /// </summary>
         System.String  Name { get; set; }
-
+        
         /// <summary>
-        /// 类型
+        /// 上级部门编码
         /// </summary>
-        MagicBoxEnumerator.emOrganizationType OrganizationType { get; set; }
+        System.String  ParentId { get; set; }
+        
         /// <summary>
-        /// 上级编码
+        /// 上级部门名称
         /// </summary>
-        System.String ParentCode { get; set; }
-
-        System.String ParentName { get; set; }
-
+        System.String  ParentName { get; set; }
+        
         /// <summary>
         /// 公司编码
         /// </summary>
@@ -44,8 +55,12 @@ namespace MagicBox.Models
         /// 公司名称
         /// </summary>
         System.String  CompanyName { get; set; }
-        
 
+        /// <summary>
+        /// 类型
+        /// </summary>
+        MagicBoxEnumerator.emOrganizationType  OrganizationType { get; set; }
+        
         #endregion
         #region Collection
 		

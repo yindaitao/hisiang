@@ -27,6 +27,7 @@ define(['Login', "MessageBox", "ApproveMessage",
                 userName: ko.observable(),
                 company: ko.observable(),//存储用户分支信息
                 organization: ko.observable(),//存储用户部门
+                userType: ko.observable(),//用户类型
             };
 
             //系统设置

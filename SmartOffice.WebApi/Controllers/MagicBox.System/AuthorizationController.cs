@@ -10,6 +10,9 @@ using SmartOffice.BusinessLogic;
 
 namespace MagicBox.Controllers
 {
+    /// <summary>
+    /// 权限
+    /// </summary>
     [Authorize]
     public class AuthorizationController : ApiControllerManager
     {
@@ -26,7 +29,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new AuthorizationManager();
-                return manager.GetTreeOrganizationUser();
+                return manager.GetTreeOrganizationUser(request);
             }
             catch (Exception ex)
             {
@@ -54,7 +57,12 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
-        ///[Zip]
+
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         [HttpPost]
         [Route("api/Authorization/GetUserAuthorization_Mobile")]
         public IList<AuthorizationManager.UserAuthorization> GetUserAuthorization_Mobile()
