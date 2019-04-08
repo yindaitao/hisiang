@@ -6,7 +6,7 @@
 				<image :src="img" mode="widthFix" class="response" />
 			</swiper-item>
 		</swiper> -->
-		
+
 		<!-- <image src="http://oa.magicbox.net.cn/Images/bannera.png" mode="widthFix" class="response"></image> -->
 		<swiper class="screen-swiper square-dot" :indicator-dots="true" :circular="true" :autoplay="true" interval="5000"
 		 duration="500" style="min-height: 255px;">
@@ -240,15 +240,18 @@
 					_this.iconList = [];
 					resultM.data.forEach((item) => {
 						item.children.forEach((_item) => {
-							if (_item.isVisible === 'Yes') {
-								_this.iconList.push({
-									id: _item.Code,
-									icon: _item.Icon,
-									color: _item.Remarks,
-									badge: 0,
-									name: _item.Name
-								})
-							}
+							_item.children.forEach((__item) => {
+								if (_item.isVisible === 'Yes') {
+									_this.iconList.push({
+										id: __item.Code,
+										icon: __item.Icon,
+										color: __item.Remarks,
+										badge: 0,
+										name: __item.Name
+									})
+								}
+							});
+
 						});
 					})
 				},
