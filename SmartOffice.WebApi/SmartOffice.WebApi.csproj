@@ -266,6 +266,10 @@
     <Content Include="MagicBox.System\ReportViewer\ReportViewer.js" />
     <Content Include="MagicBox.System\Report\html\Report.html" />
     <Content Include="MagicBox.System\Report\js\Report.js" />
+    <Content Include="Scripts\zoomify\zoomify.css" />
+    <Content Include="Scripts\zoomify\zoomify.js" />
+    <Content Include="Scripts\zoomify\zoomify.min.css" />
+    <Content Include="Scripts\zoomify\zoomify.min.js" />
     <Content Include="Views\Company\CompanyList.html" />
     <Content Include="Views\Company\CompanyListViewModel.js" />
     <Content Include="Views\Company\CompanyViewModel.js" />
