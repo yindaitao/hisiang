@@ -1,84 +1,115 @@
 <template>
-	<view>
-		<custom>费用报销</custom>
-		<view class="cu-bar bg-white solid-bottom" style="position: fixed;display: flex;z-index: 2;z-index: 999;width: 100%;">
-			<view class="action">
-				<text class="icon-redpacket text-orange"></text>
-				总金额:{{totalJine}}(元)
-			</view>
-			<view class="action">
-				<button class="cu-btn round bg-blue shadow" data-target="DialogModal2" @tap="showModal">
-					<text class="icon-upload"></text>提交
-				</button>
-			</view>
-		</view>
-		<view class="cu-modal" :class="modalName=='DialogModal2'?'show':''">
-			<view class="cu-dialog">
-				<view class="cu-bar bg-white justify-end">
-					<view class="content">操作提示</view>
-					<view class="action" @tap="hideModal">
-						<text class="icon-roundclose text-red"></text>
-					</view>
-				</view>
-				<view class="padding-xl bg-white">
-					<text class="text-black text-bold">确定提交申请?</text>
-				</view>
-				<view class="cu-bar bg-white">
-					<view class="action margin-0 flex-sub text-red" @tap="hideModal">取消</view>
-					<view class="action margin-0 flex-sub text-yellow solid-left" @tap="onlySave">存草稿</view>
-					<view class="action margin-0 flex-sub text-green solid-left" @tap="saveAndDoSteps">确定提交</view>
-				</view>
-			</view>
-		</view>
-		<view class="ul-swiper-box margin-top" style="margin-top: 50px;">
-			<form>
-				<block v-for="(item,index) in formList" :key="index">
-					<view class="cu-bar bg-gray solid-bottom margin-top">
-						<view class="action">
-							<text class="icon-title text-orange"></text>
-							报销明细({{item.id}})
-						</view>
-						<view class="action" v-if="formList.length!=1">
-							<button class="cu-btn icon" @tap="deleteOption(item)" data-target="menuModal">
-								<text class="icon-roundclosefill" style="font-size: 2em;color:red;"></text>
-							</button>
-						</view>
-					</view>
-					<view class="cu-form-group">
-						<view class="title">报销金额</view>
-						<input placeholder="请输入报销金额" name="input" type="digit" style="text-align: right;" @input="inputNum(item,$event)"
-						 :value="item.jine">
-						<text v-if="false" class="icon-roundclosefill text-orange"></text>
-					</view>
-					<view class="cu-form-group">
-						<view class="title">大写金额</view>
-						<view class="action">
-							<view class="cu-tag round bg-blue light">{{item.bigjine}}</view>
-						</view>
-					</view>
-					<view class="cu-form-group">
-						<view class="title">报销日期</view>
-						<picker v-bind:id="item.id" v-bind:name="item.id" mode="date" :value="item.itemDate" :start="startDate" :end="endDate"
-						 @change="bindDateChange(item,$event)">
-							<view class="picker">{{item.itemDate}}</view>
-						</picker>
-					</view>
-					<view class="cu-form-group">
-						<view class="title">报销类型</view>
-						<picker v-bind:id="item.id" v-bind:name="item.id" @change="bindPickerChange" :value="item.itemOptionIndex" :range="arrayType">
-							<view class="picker">{{arrayType[item.itemOptionIndex]}}</view>
-						</picker>
-					</view>
-					<view class="cu-form-group">
-						<view class="title">明细备注</view>
-						<view class="action">
-							<view>已输入({{item.itemReason.length}})个字符</view>
-						</view>
-					</view>
-					<view class="cu-form-group">
-						<textarea @input="textareaInput" :class="item.itemReason?'value':''" v-bind:id="item.id" v-bind:name="item.id"
-						 maxlength="-1" :disabled="modalName!=null" placeholder-class="placeholder" data-placeholder="在此输入明细备注" :value="item.itemReason" />
-						</view>
+  <view>
+    <custom>费用报销</custom>
+    <view
+      class="cu-bar bg-white solid-bottom"
+      style="position: fixed;display: flex;z-index: 2;z-index: 999;width: 100%;"
+    >
+      <view class="action">
+        <text class="icon-redpacket text-orange"></text>
+        总金额:{{totalJine}}(元)
+      </view>
+      <view class="action">
+        <button class="cu-btn round bg-blue shadow" data-target="DialogModal2" @tap="showModal">
+          <text class="icon-upload"></text>提交
+        </button>
+      </view>
+    </view>
+    <view class="cu-modal" :class="modalName=='DialogModal2'?'show':''">
+      <view class="cu-dialog">
+        <view class="cu-bar bg-white justify-end">
+          <view class="content">操作提示</view>
+          <view class="action" @tap="hideModal">
+            <text class="icon-roundclose text-black"></text>
+          </view>
+        </view>
+        <view class="padding-xl bg-white">
+          <text class="text-black text-bold">确定提交申请?</text>
+        </view>
+        <view class="cu-bar bg-white">
+          <view class="action margin-0 flex-sub text-grey" @tap="onlySave">存草稿</view>
+          <view class="action margin-0 flex-sub text-black solid-left" @tap="hideModal">取消</view>
+          <view class="action margin-0 flex-sub text-green solid-left" @tap="saveAndDoSteps">确定提交</view>
+        </view>
+      </view>
+    </view>
+    <view class="ul-swiper-box margin-top" style="margin-top: 50px;">
+      <form>
+        <block v-for="(item,index) in formList" :key="index">
+          <view class="cu-bar bg-gray solid-bottom margin-top">
+            <view class="action">
+              <text class="icon-title text-orange"></text>
+              报销明细({{item.id}})
+            </view>
+            <view class="action" v-if="formList.length!=1">
+              <button class="cu-btn icon" @tap="deleteOption(item)" data-target="menuModal">
+                <text class="icon-roundclosefill" style="font-size: 2em;color:red;"></text>
+              </button>
+            </view>
+          </view>
+          <view class="cu-form-group">
+            <view class="title">报销金额</view>
+            <input
+              placeholder="请输入报销金额"
+              name="input"
+              type="digit"
+              style="text-align: right;"
+              @input="inputNum(item,$event)"
+              :value="item.jine"
+            >
+            <text v-if="false" class="icon-roundclosefill text-orange"></text>
+          </view>
+          <view class="cu-form-group">
+            <view class="title">大写金额</view>
+            <view class="action">
+              <view class="cu-tag round bg-blue light">{{item.bigjine}}</view>
+            </view>
+          </view>
+          <view class="cu-form-group">
+            <view class="title">报销日期</view>
+            <picker
+              v-bind:id="item.id"
+              v-bind:name="item.id"
+              mode="date"
+              :value="item.itemDate"
+              :start="startDate"
+              :end="endDate"
+              @change="bindDateChange(item,$event)"
+            >
+              <view class="picker">{{item.itemDate}}</view>
+            </picker>
+          </view>
+          <view class="cu-form-group">
+            <view class="title">报销类型</view>
+            <picker
+              v-bind:id="item.id"
+              v-bind:name="item.id"
+              @change="bindPickerChange"
+              :value="item.itemOptionIndex"
+              :range="arrayType"
+            >
+              <view class="picker">{{arrayType[item.itemOptionIndex]}}</view>
+            </picker>
+          </view>
+          <view class="cu-form-group">
+            <view class="title">明细备注</view>
+            <view class="action">
+              <view>已输入({{item.itemReason.length}})个字符</view>
+            </view>
+          </view>
+          <view class="cu-form-group">
+            <textarea
+              @input="textareaInput"
+              :class="item.itemReason?'value':''"
+              v-bind:id="item.id"
+              v-bind:name="item.id"
+              maxlength="-1"
+              :disabled="modalName!=null"
+              placeholder-class="placeholder"
+              data-placeholder="在此输入明细备注"
+              :value="item.itemReason"
+            />
+          </view>
           <!-- 图片开始 -->
           <view class="cu-bar bg-white">
             <view class="action">选择图片</view>
@@ -167,6 +198,7 @@ export default {
           bigjine: ""
         }
       ],
+      editEntitysList: [],
       totalJine: "0.00",
       editflag: false,
       editItem: {},
@@ -183,7 +215,31 @@ export default {
   },
   methods: {
     showModal(e) {
-      console.log(e);
+      var isNull_ = false;
+      var content = "";
+      this.formList.forEach(_item => {
+        if (
+          _item.jine === "" ||
+          _item.jine === undefined ||
+          _item.jine === null
+        ) {
+          isNull_ = true;
+          content = "请输入报销金额";
+        }
+        if (
+          _item.itemDate === "" ||
+          _item.itemDate === undefined ||
+          _item.itemDate === null ||
+          _item.itemDate === "请选择"
+        ) {
+          isNull_ = true;
+          content = "请选择报销时间";
+        }
+      });
+      if (isNull_) {
+        uni.showToast({ title: content, icon: "none" });
+        return false;
+      }
       this.modalName = e.currentTarget.dataset.target;
     },
     hideModal(e) {
@@ -209,7 +265,6 @@ export default {
       _this.formList.forEach(_item => {
         var path = "";
         _item.imageList.forEach(_item_ => {
-          console.log(_item_);
           if (_this.editflag) {
             path += _item_.deleteurl + "|";
           } else {
@@ -220,13 +275,13 @@ export default {
           path = path.substr(0, path.length - 1);
         }
         _indx = parseInt(_indx) + 1;
-        _lines.push({
+        var lineItem = {
           LineNum: _indx,
           ObjType: "Reimbursement",
           Remarks: _item.itemReason,
           Amount: parseFloat(_item.jine).toFixed(2),
           Imgs: path,
-          DocDate: _this.getDate(),
+          DocDate: _item.itemDate,
           ReimbursementTypeCode:
             _this.resourceArray[_item.itemOptionIndex].ReimbursementTypeCode,
           ReimbursementTypeName: _this.arrayType[_item.itemOptionIndex],
@@ -234,10 +289,47 @@ export default {
           Closed: "N",
           LineStatus: "O",
           UIStatus: "New"
-        });
+        };
+        if (_this.editflag) {
+          lineItem.DocEntry = _item.DocEntry;
+        }
+        _lines.push(lineItem);
       });
       var ajaxJSON = {};
       if (_this.editflag) {
+        _this.editEntitysList[0].ReimbursementRequestLines.forEach(
+          _calcuItem => {
+            var _ishave = false;
+            _lines.forEach(__option => {
+              console.log("option Value");
+
+              console.log(__option.itemOptionIndex);
+
+              if (_calcuItem.DocEntry === __option.DocEntry) {
+                _calcuItem.UIStatus = "Modify";
+                _calcuItem.Amount = __option.Amount;
+                _calcuItem.ReimbursementTypeCode =
+                  __option.ReimbursementTypeCode;
+                _calcuItem.ReimbursementTypeName =
+                  __option.ReimbursementTypeName;
+                (_calcuItem.Remarks = __option.Remarks),
+                  (_calcuItem.Imgs = __option.Imgs);
+                _calcuItem.DocDate = __option.DocDate;
+                _ishave = true;
+              }
+            });
+            if (!_ishave) {
+              _calcuItem.UIStatus = "Delete";
+            }
+          }
+        );
+        _this.editEntitysList[0].Approve = _this.isDoSteps ? "Y" : "N";
+        (_this.editEntitysList[0].ApproveStatus = "P"),
+          (_this.editEntitysList[0].Amount = parseFloat(
+            _this.totalJine
+          ).toFixed(2));
+        _this.editEntitysList[0].UIStatus = "Modify";
+        ajaxJSON = _this.editEntitysList[0];
       } else {
         ajaxJSON = {
           DocNum: _this.$mbservices.getEntityNum(),
@@ -438,10 +530,23 @@ export default {
                   icon: "none",
                   duration: 1000
                 });
-                _item_.imageList.push({
-                  retInfo: JSON.parse(res1.data),
-                  url: item
-                });
+                var imagePath_ = {};
+                console.log("-------------------");
+                console.log(res1.data);
+
+                if (_this.editflag) {
+                  imagePath_ = {
+                    retInfo: JSON.parse(res1.data),
+                    url: item,
+                    deleteurl: JSON.parse(res1.data)[0].filePath
+                  };
+                } else {
+                  imagePath_ = {
+                    retInfo: JSON.parse(res1.data),
+                    url: item
+                  };
+                }
+                _item_.imageList.push(imagePath_);
 
                 console.log(_item_);
               },
@@ -494,9 +599,14 @@ export default {
         content: "确定删除图片?",
         success: function(ret) {
           if (ret.confirm) {
-            var ajaxParam = {
-              path: item.retInfo[0].filePath
-            };
+            console.log(item);
+
+            var ajaxParam = {};
+            if (_this.editflag) {
+              ajaxParam.path = item.deleteurl;
+            } else {
+              ajaxParam = { path: item.retInfo[0].filePath };
+            }
             _this.$mbservices.Request(
               _this.$webapi.deleteImage,
               "POST",
@@ -574,6 +684,11 @@ export default {
             return false;
           }
           //_this.formList = [];
+          _this.editEntitysList = [];
+          _this.editEntitysList = ret.data.data;
+          console.log("看编辑");
+          console.log(ret.data.data);
+
           ret.data.data.forEach(item => {
             if (item.ApproveStatus === "Pending") {
               item.AApproveStatus = "待审核";
@@ -608,6 +723,7 @@ export default {
               /* _item.Amount = parseFloat(item.Amount).toFixed(2); */
               _this.formList.push({
                 id: parseInt(_indx) + 1,
+                DocEntry: _item.DocEntry,
                 name: "",
                 jine: parseFloat(_item.Amount)
                   .toFixed(2)
@@ -623,6 +739,8 @@ export default {
                   parseFloat(_item.Amount).toFixed(2)
                 )
               });
+              console.log("itemoptionindex");
+              console.log(_this.formList);
             });
             //_this.formList.push(item);
           });
@@ -676,6 +794,8 @@ export default {
       ajaxJSON,
       function(success) {
         if (success.statusCode === 200) {
+          console.log("报销类型");
+
           console.log(success);
           _this.arrayType = [];
           _this.resourceArray = [];
@@ -683,7 +803,6 @@ export default {
             _this.arrayType.push(_item.ReimbursementTypeName);
             _this.resourceArray.push(_item);
           });
-          console.log(_this.resourceArray);
         }
       },
       function(err) {

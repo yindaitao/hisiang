@@ -99,14 +99,14 @@ namespace MagicBox.Models
             set { this.SetPropertyValue<System.String>("UserName", value); }
         }
 
-        [PropertyMapping(FieldName = "Organization", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "Organization", LeftField = "UserId", RightField = "UserId")]
-        public System.String Organization
+        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "OrganizationCode", LeftField = "UserId", RightField = "UserId")]
+        public System.String OrganizationCode
         {
-            get { return this.GetPropertyValue<System.String>("Organization"); }
-            set { this.SetPropertyValue<System.String>("Organization", value); }
+            get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
+            set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
         }
 
-        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "Organization", RightField = "Code")]
+        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "OrganizationCode", RightField = "Code")]
         public System.String OrganizationName
         {
             get { return this.GetPropertyValue<System.String>("OrganizationName"); }
