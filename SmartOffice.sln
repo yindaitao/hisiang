@@ -18,6 +18,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dlls", "Dlls", "{0F3C4D88-A
 		Dlls\MagicBox.Core.dll = Dlls\MagicBox.Core.dll
 		Dlls\MagicBox.Database.dll = Dlls\MagicBox.Database.dll
 		Dlls\MagicBox.Log.dll = Dlls\MagicBox.Log.dll
+		Dlls\MagicBox.Toolkit.exe = Dlls\MagicBox.Toolkit.exe
+		Dlls\MagicBox.Toolkit.exe.Config = Dlls\MagicBox.Toolkit.exe.Config
 		Dlls\MagicBox.WebApi.dll = Dlls\MagicBox.WebApi.dll
 		Dlls\MagicBox.WebSocket.dll = Dlls\MagicBox.WebSocket.dll
 		Dlls\MagicBox.WeChat.dll = Dlls\MagicBox.WeChat.dll
@@ -30,6 +32,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\CompanyHistory.xml = DataStructures\CompanyHistory.xml
 		DataStructures\CompanyReview.xml = DataStructures\CompanyReview.xml
 		DataStructures\Employee.xml = DataStructures\Employee.xml
+		DataStructures\Expend.xml = DataStructures\Expend.xml
+		DataStructures\ExpendRequest.xml = DataStructures\ExpendRequest.xml
+		DataStructures\ExpendType.xml = DataStructures\ExpendType.xml
 		DataStructures\Leave.xml = DataStructures\Leave.xml
 		DataStructures\LeaveRequest.xml = DataStructures\LeaveRequest.xml
 		DataStructures\Recruit.xml = DataStructures\Recruit.xml
@@ -60,6 +65,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 		DataStructures\MagicBox.System\Menu.xml = DataStructures\MagicBox.System\Menu.xml
 		DataStructures\MagicBox.System\Organization.xml = DataStructures\MagicBox.System\Organization.xml
 		DataStructures\MagicBox.System\Report.xml = DataStructures\MagicBox.System\Report.xml
+		DataStructures\MagicBox.System\Role.xml = DataStructures\MagicBox.System\Role.xml
 		DataStructures\MagicBox.System\User.xml = DataStructures\MagicBox.System\User.xml
 	EndProjectSection
 EndProject

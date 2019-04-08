@@ -406,6 +406,11 @@
     <Content Include="Views\Models\ReimbursementModel.js" />
     <Content Include="Views\Models\ReimbursementRequestModel.js" />
     <Content Include="Views\Models\ReimbursementTypeModel.js" />
+    <Content Include="Views\Reimbursement\Reimbursement.css" />
+    <Content Include="Views\Reimbursement\Reimbursement.html" />
+    <Content Include="Views\Reimbursement\ReimbursementList.html" />
+    <Content Include="Views\Reimbursement\ReimbursementListViewModel.js" />
+    <Content Include="Views\Reimbursement\ReimbursementViewModel.js" />
     <Content Include="Views\ReimbursementRequest\ReimbursementRequest.css" />
     <Content Include="Views\ReimbursementRequest\ReimbursementRequest.html" />
     <Content Include="Views\ReimbursementRequest\ReimbursementRequestList.html" />
@@ -787,6 +792,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="components\MagicBox\gridView\img\" />
+    <Folder Include="Views\NewFolder1\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
