@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<custom bgColor="bg-gradual-pink">部门列表</custom>
+		<custom>部门列表</custom>
 		<unitree ref="unitree" @trigger1="trigger1" @trigger2="trigger2" :TreeData="orgTreeList"></unitree>
 	</view>
 </template>

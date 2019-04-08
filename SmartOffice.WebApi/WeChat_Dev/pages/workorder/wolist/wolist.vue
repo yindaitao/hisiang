@@ -1,17 +1,21 @@
 <template>
 	<view class="ul-uni-tab-bar">
-		<custom bgColor="bg-gradual-pink">请假申请列表</custom>
+		<custom>请假申请列表</custom>
 		<view id="_tabBar" ref="_tabBar" v-if="!isMultiSelect" class="cu-bar search bg-white">
 			<view class="search-form round">
 				<text class="icon-search"></text>
 				<input @focus="InputFocus" @blur="InputBlur" :adjust-position="false" type="text" placeholder="输入搜索关键词"
-				 confirm-type="search"></input>
+				 confirm-type="search">
 			</view>
 			<view class="action">
-				<button class="cu-btn bg-green shadow-blur round">搜索</button>
+				<button class="cu-btn icon">
+					<text class="icon-search"></text>
+				</button>
 			</view>
 			<view class="action">
-				<button class="cu-btn bg-green shadow-blur round" @click="addWorkOrder">添加</button>
+				<button class="cu-btn icon" @click="addWorkOrder">
+					<text class="icon-roundadd"></text>
+				</button>
 			</view>
 		</view>
 		<view v-if="isMultiSelect" class="cu-bar search bg-white">

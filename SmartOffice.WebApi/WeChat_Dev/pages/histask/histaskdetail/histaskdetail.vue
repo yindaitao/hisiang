@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<custom bgColor="bg-gradual-pink">已办任务详情</custom>
+		<custom>已办任务详情</custom>
 		<!-- <view class="bg-white padding">
 			<view class="cu-form-group">
 				<textarea data-placeholder="在此输入审批意见" maxlength="-1" :disabled="modalName!=null" placeholder-class='placeholder'

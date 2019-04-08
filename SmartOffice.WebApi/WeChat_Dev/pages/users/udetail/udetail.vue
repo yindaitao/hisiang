@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<custom bgColor="bg-gradual-pink">人员详情</custom>
+		<custom>人员详情</custom>
 		<!-- 人员信息 -->
 		<view class="uni-padding-wrap uni-common-mt">
 			<view class="uni-card" style="border-top-left-radius: 10px;border-top-right-radius: 10px;">

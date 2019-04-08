@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<custom bgColor="bg-gradual-pink">待办任务详情</custom>
+		<custom>待办任务详情</custom>
 
 		<view class="bg-white padding">
 			<view class="cu-form-group">
