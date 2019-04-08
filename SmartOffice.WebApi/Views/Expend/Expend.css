@@ -1,0 +1,25 @@
+﻿
+.ExpendList {
+    width: 700px;
+}
+
+.ExpendList-gridview {
+    height: 400px;
+}
+
+.Expend-frame {
+    width: 800px;
+}
+
+.ExpendLines-gridview {
+    height: 150px;
+}
+
+.ExpendStatements-gridview {
+    height: 150px;
+}
+
+.ExpendImage {
+    height: 92px !important;
+    width: 92px !important;
+}

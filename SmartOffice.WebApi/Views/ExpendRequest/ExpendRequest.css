@@ -1,0 +1,25 @@
+﻿
+.ExpendRequestList {
+    width: 700px;
+}
+
+.ExpendRequestList-gridview {
+    height: 400px;
+}
+
+.ExpendRequest-frame {
+    width: 800px;
+}
+
+.ExpendRequestLines-gridview {
+    height: 150px;
+}
+
+.ExpendRequestStatements-gridview {
+    height: 150px;
+}
+
+.ExpendRequestImage {
+    height: 92px !important;
+    width: 92px !important;
+}
