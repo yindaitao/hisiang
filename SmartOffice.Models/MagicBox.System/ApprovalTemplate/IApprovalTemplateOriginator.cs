@@ -22,7 +22,7 @@ namespace MagicBox.Models
         System.Int32  UserId { get; set; }
 
         String UserName { get; set; }
-        System.String Organization { get; set; }
+        System.String OrganizationCode { get; set; }
         System.String OrganizationName { get; set; }
 
 
