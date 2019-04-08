@@ -111,6 +111,8 @@
     <Compile Include="MagicBox.System\ReportViewerManager.cs" />
     <Compile Include="MagicBox.System\UserManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ExpendRequestManager.cs" />
+    <Compile Include="ExpendManager.cs" />
     <Compile Include="ReimbursementRequestManager.cs" />
     <Compile Include="ReimbursementManager.cs" />
     <Compile Include="CompanyManager.cs" />

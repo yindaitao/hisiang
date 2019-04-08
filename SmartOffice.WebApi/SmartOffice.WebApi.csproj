@@ -403,9 +403,21 @@
     <Content Include="Views\Company\company.css" />
     <Content Include="Views\Company\Company.html" />
     <Content Include="Views\Models\CompanyModel.js" />
+    <Content Include="Views\Models\ExpendModel.js" />
+    <Content Include="Views\Models\ExpendRequestModel.js" />
     <Content Include="Views\Models\ReimbursementModel.js" />
     <Content Include="Views\Models\ReimbursementRequestModel.js" />
     <Content Include="Views\Models\ReimbursementTypeModel.js" />
+    <Content Include="Views\ExpendRequest\ExpendRequest.css" />
+    <Content Include="Views\ExpendRequest\ExpendRequest.html" />
+    <Content Include="Views\ExpendRequest\ExpendRequestList.html" />
+    <Content Include="Views\ExpendRequest\ExpendRequestListViewModel.js" />
+    <Content Include="Views\ExpendRequest\ExpendRequestViewModel.js" />
+    <Content Include="Views\Expend\Expend.css" />
+    <Content Include="Views\Expend\Expend.html" />
+    <Content Include="Views\Expend\ExpendList.html" />
+    <Content Include="Views\Expend\ExpendListViewModel.js" />
+    <Content Include="Views\Expend\ExpendViewModel.js" />
     <Content Include="Views\Reimbursement\Reimbursement.css" />
     <Content Include="Views\Reimbursement\Reimbursement.html" />
     <Content Include="Views\Reimbursement\ReimbursementList.html" />
@@ -750,6 +762,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ApplicationOAuthProvider.cs" />
+    <Compile Include="Controllers\ExpendController.cs" />
     <Compile Include="Controllers\LeaveRequestController.cs" />
     <Compile Include="Controllers\LeaveController.cs" />
     <Compile Include="Controllers\MagicBox.System\AccountController.cs" />
@@ -768,6 +781,7 @@
     <Compile Include="Controllers\CompanyController.cs" />
     <Compile Include="Controllers\MagicBox.System\UserController.cs" />
     <Compile Include="Controllers\MagicBox.System\WebSocketController.cs" />
+    <Compile Include="Controllers\ExpendRequestController.cs" />
     <Compile Include="Controllers\ReimbursementRequestController.cs" />
     <Compile Include="Controllers\ReimbursementController.cs" />
     <Compile Include="Controllers\ReimbursementTypeController.cs" />
@@ -792,7 +806,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="components\MagicBox\gridView\img\" />
-    <Folder Include="Views\NewFolder1\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

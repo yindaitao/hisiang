@@ -14,20 +14,20 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 报销申请单
     /// </summary>
-    public class ReimbursementRequestManager : DocumentData<ReimbursementRequest>
+    public class ExpendRequestManager : DocumentData<ExpendRequest>
     {
-        public ReimbursementRequestManager()
+        public ExpendRequestManager()
         {
-            ApproveObjectEvent += ReimbursementRequestManager_ApproveObjectEvent;
+            ApproveObjectEvent += ExpendRequestManager_ApproveObjectEvent;
         }
 
-        private void ReimbursementRequestManager_ApproveObjectEvent(ReimbursementRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
+        private void ExpendRequestManager_ApproveObjectEvent(ExpendRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
         {
             try
             {
-                approveNote.BusinessObjectName = "ReimbursementRequest";
-                approveNote.BusinessObjectType = "ReimbursementRequestViewModel";
-                approveNote.BusienssObjectHtml = "Views/ReimbursementRequest/ReimbursementRequest.html";
+                approveNote.BusinessObjectName = "ExpendRequest";
+                approveNote.BusinessObjectType = "ExpendRequestViewModel";
+                approveNote.BusienssObjectHtml = "Views/ExpendRequest/ExpendRequest.html";
 
             }
             catch (Exception ex)
@@ -43,7 +43,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public new WebApiResponse Save(ReimbursementRequest entity, int currentUserId)
+        public new WebApiResponse Save(ExpendRequest entity, int currentUserId)
         {
             var result = base.Save(entity, currentUserId);
             if (result.RecordCount == 1 && entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
@@ -68,7 +68,7 @@ namespace SmartOffice.BusinessLogic
                 var appSecret_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appSecret_MiniProgram"];
                 #endregion
 
-                var template = Common.GetTemplate("ReimbursementRequest.json");
+                var template = Common.GetTemplate("ExpendRequest.json");
                 var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(currentUserId).WechatOpenID)
                     .Replace("{url}", "http://oa.magicdata.net.cn")
                     .Replace("{miniprogramAppId}", appId_miniProgram)
@@ -94,7 +94,7 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public WebApiResponse Update(ReimbursementRequest entity, int currentUserId)
+        public WebApiResponse Update(ExpendRequest entity, int currentUserId)
         {
             try
             {
@@ -104,18 +104,17 @@ namespace SmartOffice.BusinessLogic
                 con.FieldName = "DocEntry";
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = entity.DocEntry;
-                var resultSearch = parser.Search<IReimbursementRequest>(cri);
+                var resultSearch = parser.Search<IExpendRequest>(cri);
                 if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
                 try
                 {
                     parser.BeginTransaction();
                     var oldEntity = resultSearch.BusinessObjects.FirstOrDefault();
                     oldEntity.Delete();
-                    var resultSave = parser.Save<IReimbursementRequest>(oldEntity);
+                    var resultSave = parser.Save<IExpendRequest>(oldEntity);
                     if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
                     entity.UIStatus = Enumerator.emUIStatus.New;
-                    foreach (var item in entity.ReimbursementRequestLines)
-                        item.UIStatus = Enumerator.emUIStatus.New;
+                   
 
                     var result = Save(entity, currentUserId);
 
@@ -144,7 +143,7 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public WebApiResponse Delete(ReimbursementRequest entity)
+        public WebApiResponse Delete(ExpendRequest entity)
         {
             if (entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
             {
@@ -152,7 +151,7 @@ namespace SmartOffice.BusinessLogic
             }
             entity.Delete();
             var parser = new BusinessObjectParser();
-            var result = parser.Save<IReimbursementRequest>(entity);
+            var result = parser.Save<IExpendRequest>(entity);
             if (result.ResultFlag == false)
             {
                 throw new Exception(result.ResultMessage);

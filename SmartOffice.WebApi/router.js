@@ -5,16 +5,22 @@
         CompanyListViewModel: "Views/Company/CompanyListViewModel",
         ReimbursementRequestListViewModel: "Views/ReimbursementRequest/ReimbursementRequestListViewModel",
         ReimbursementListViewModel: "Views/Reimbursement/ReimbursementListViewModel",
+        ExpendRequestListViewModel: "Views/ExpendRequest/ExpendRequestListViewModel",
+        ExpendListViewModel: "Views/Expend/ExpendListViewModel"
     }
 });
 define([
     'CompanyListViewModel',
     'ReimbursementRequestListViewModel',
-    'ReimbursementListViewModel'
+    'ReimbursementListViewModel',
+    'ExpendRequestListViewModel',
+    'ExpendListViewModel',
 ], function (
     CompanyListViewModel,
         ReimbursementRequestListViewModel,
-        ReimbursementListViewModel
+        ReimbursementListViewModel,
+        ExpendRequestListViewModel,
+        ExpendListViewModel
 ) {
         return new function () {
             var self = this;
@@ -36,7 +42,7 @@ define([
                         break;
 
                     case "ReimbursementRequestList":
-                        //应收核销申请
+                        //报销申请单
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -49,7 +55,7 @@ define([
                         break;
 
                     case "ReimbursementList":
-                        //应收核销申请
+                        //报销单
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -58,6 +64,32 @@ define([
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             },
+                        });
+                        break;
+                    case "ExpendRequestList":
+                        //支出申请单
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/ExpendRequest/ExpendRequestList.html",
+                            factory: ExpendRequestListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+
+                        });
+                        break;
+                    case "ExpendList":
+                        //支出单
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Expend/ExpendList.html",
+                            factory: ExpendListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+
                         });
                         break;
 
