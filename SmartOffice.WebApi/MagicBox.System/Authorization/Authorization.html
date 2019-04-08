@@ -46,6 +46,7 @@
                             </div>
                             <div class="col-md-8">
                                 <div class="Auth-right-frame">
+                                    <div data-bind="css:{disableTree:Common.Utilities.isEmpty(currentSelectedUser())}"></div>
                                     <div class="tree" id="HtmlStringTemplate-MenuBusinesstree"
                                          data-bind="template: { name: 'MenuBusinessTree-template-HtmlStringTemplate', foreach: treeMenu }">
                                     </div>

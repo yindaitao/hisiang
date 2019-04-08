@@ -74,6 +74,8 @@ define(['Enumerator', /*'OrganizationModel', 'MenuModel', 'AuthorizationModel', 
                 }
             };
 
+            self.currentSelectedUser = ko.observable(null);
+
             //对象关闭
             self.closing = function () {
                 try {
@@ -114,7 +116,7 @@ define(['Enumerator', /*'OrganizationModel', 'MenuModel', 'AuthorizationModel', 
                         userAuth: ko.toJS(self.treeMenu())
                     };
                     Common.Utilities.ajax("api/Authorization/Save", JSON.stringify(obj), function (res) {
-
+                        self.currentSelectedUser(null);
                         self.isSave(false);
                         app.loading(false);
                     }, function (err) {
@@ -130,6 +132,7 @@ define(['Enumerator', /*'OrganizationModel', 'MenuModel', 'AuthorizationModel', 
             {
                 self.userClickEvent = function (item) {
                     try {
+                        self.currentSelectedUser(item.code());
                         app.loading(true);
                         Common.Utilities.ajax("api/Authorization/GetTreeUserAuthorization", item.code(), function (result) {
                             ko.mapping.fromJS(result, {}, self.treeMenu);
