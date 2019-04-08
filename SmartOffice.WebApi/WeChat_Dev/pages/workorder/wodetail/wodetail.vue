@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<custom bgColor="bg-gradual-pink">请假申请详情</custom>
+		<custom>请假申请详情</custom>
 		<view class="example">
 			<uni-steps :data="list2" direction="column" :active="active"></uni-steps>
 			<button type="primary" @click="change">改变状态</button>

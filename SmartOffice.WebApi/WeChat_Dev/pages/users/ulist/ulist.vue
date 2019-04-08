@@ -1,17 +1,21 @@
 <template>
 	<view class="ul-uni-tab-bar">
-		<custom bgColor="bg-gradual-pink">人员列表</custom>
+		<custom>人员列表</custom>
 		<view v-if="!checkModel" class="cu-bar search bg-white">
 			<view class="search-form round">
 				<text class="icon-search"></text>
 				<input @focus="InputFocus" @blur="InputBlur" @input="searchInput" :adjust-position="false" type="text" placeholder="输入搜索关键词"
-				 confirm-type="search"></input>
+				 confirm-type="search"/>
 			</view>
 			<view class="action">
-				<button class="cu-btn bg-green shadow-blur round" @click="doSearch">搜索</button>
+				<button class="cu-btn icon" @click="doSearch">
+					<text class="icon-search"></text>
+				</button>
 			</view>
 			<view class="action">
-				<button class="cu-btn bg-green shadow-blur round" @click="addForm">添加</button>
+				<button class="cu-btn icon" @click="addForm">
+					<text class="icon-roundadd"></text>
+				</button>
 			</view>
 		</view>
 		<view v-if="checkModel" class="cu-bar search bg-white">

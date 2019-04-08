@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<custom bgColor="bg-gradual-pink">添加请假申请</custom>
+		<custom>添加请假申请</custom>
 		<form @submit="submitForm">
 			<view class="cu-form-group margin-top">
 				<view class="title">请假类型</view>

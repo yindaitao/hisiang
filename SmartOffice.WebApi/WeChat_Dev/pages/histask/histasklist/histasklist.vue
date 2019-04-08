@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<custom bgColor="bg-gradual-pink">已办任务列表</custom>
+		<custom>已办任务列表</custom>
 		<scroll-view scroll-x class="bg-white nav fixed" :style="[{top:CustomBar + 'px'}]">
 			<view class="cu-bar search bg-white">
 				<view class="action" @click="showSinglePicker">

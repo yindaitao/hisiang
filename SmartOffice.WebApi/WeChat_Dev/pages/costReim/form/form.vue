@@ -1,13 +1,14 @@
 <template>
 	<view>
-		<custom bgColor="bg-gradual-pink">费用报销</custom>
+		<custom>费用报销</custom>
 		<view class="cu-bar bg-white solid-bottom" style="position: fixed;display: flex;z-index: 2;z-index: 999;width: 100%;">
 			<view class="action">
-				<text class="icon-redpacket text-orange"></text> 总金额:{{totalJine}}(元)
+				<text class="icon-redpacket text-orange"></text>
+				总金额:{{totalJine}}(元)
 			</view>
 			<view class="action">
-				<button class="cu-btn round bg-green shadow" data-target="DialogModal2" @tap="showModal">
-					<text class="icon-upload"></text> 提交
+				<button class="cu-btn round bg-blue shadow" data-target="DialogModal2" @tap="showModal">
+					<text class="icon-upload"></text>提交
 				</button>
 			</view>
 		</view>
@@ -20,12 +21,12 @@
 					</view>
 				</view>
 				<view class="padding-xl bg-white">
-					<text class='text-black text-bold'>确定提交申请?</text>
+					<text class="text-black text-bold">确定提交申请?</text>
 				</view>
 				<view class="cu-bar bg-white">
 					<view class="action margin-0 flex-sub text-red" @tap="hideModal">取消</view>
 					<view class="action margin-0 flex-sub text-yellow solid-left" @tap="onlySave">存草稿</view>
-					<view class="action margin-0 flex-sub text-green  solid-left" @tap="saveAndDoSteps">确定提交</view>
+					<view class="action margin-0 flex-sub text-green solid-left" @tap="saveAndDoSteps">确定提交</view>
 				</view>
 			</view>
 		</view>
@@ -34,7 +35,8 @@
 				<block v-for="(item,index) in formList" :key="index">
 					<view class="cu-bar bg-gray solid-bottom margin-top">
 						<view class="action">
-							<text class="icon-title text-orange"></text> 报销明细({{item.id}})
+							<text class="icon-title text-orange"></text>
+							报销明细({{item.id}})
 						</view>
 						<view class="action" v-if="formList.length!=1">
 							<button class="cu-btn icon" @tap="deleteOption(item)" data-target="menuModal">
@@ -45,8 +47,8 @@
 					<view class="cu-form-group">
 						<view class="title">报销金额</view>
 						<input placeholder="请输入报销金额" name="input" type="digit" style="text-align: right;" @input="inputNum(item,$event)"
-						 :value="item.jine"></input>
-						<text v-if="false" class='icon-roundclosefill text-orange'></text>
+						 :value="item.jine">
+						<text v-if="false" class="icon-roundclosefill text-orange"></text>
 					</view>
 					<view class="cu-form-group">
 						<view class="title">大写金额</view>
@@ -75,586 +77,673 @@
 					</view>
 					<view class="cu-form-group">
 						<textarea @input="textareaInput" :class="item.itemReason?'value':''" v-bind:id="item.id" v-bind:name="item.id"
-						 maxlength="-1" :disabled="modalName!=null" placeholder-class='placeholder' data-placeholder="在此输入明细备注" :value="item.itemReason" />
+						 maxlength="-1" :disabled="modalName!=null" placeholder-class="placeholder" data-placeholder="在此输入明细备注" :value="item.itemReason" />
 						</view>
-				<!-- 图片开始 -->
-				<view class="cu-bar bg-white">
-					<view class="action">
-						选择图片
-					</view>
-					<view class="action">
-						{{item.imageList.length}}/9
-					</view>
-				</view>
-				<view class="cu-form-group">
-					<view class="grid col-4 grid-square flex-sub">
-						<view class="padding-xs bg-img" :style="'background-image:url(' + item.imageList[index1].url +')'" v-for="(_item,index1) in item.imageList"
-						 :key="index1" @tap="previewImage(item,$event)" :data-url="item.imageList[index1].url">
-							<view class="cu-tag bg-red" @tap.stop="deleteImage(item,_item)" :data-index="index1">
-								<text class='icon-delete'></text>
-							</view>
-						</view>
-						<view class="padding-xs solids" @tap="chooseImage(item)" v-if="item.imageList.length<9">
-							<text class='icon-cameraadd'></text>
-						</view>
-					</view>
-				</view>
-				<!-- 图片结束 -->
-			</block>
-			<uni-view class="uni-card-link margin-top" style="text-align: center;min-height: 100upx;top: 10px;"><i class="icon-add" @tap="addOption">增加&nbsp;&nbsp;报销明细</i></uni-view>
-	</form>
-	</view>
-	
-	</view>
+          <!-- 图片开始 -->
+          <view class="cu-bar bg-white">
+            <view class="action">选择图片</view>
+            <view class="action">{{item.imageList.length}}/9</view>
+          </view>
+          <view class="cu-form-group">
+            <view class="grid col-4 grid-square flex-sub">
+              <view
+                class="padding-xs bg-img"
+                :style="'background-image:url(' + item.imageList[index1].url +')'"
+                v-for="(_item,index1) in item.imageList"
+                :key="index1"
+                @tap="previewImage(item,$event)"
+                :data-url="item.imageList[index1].url"
+              >
+                <view
+                  class="cu-tag bg-red"
+                  @tap.stop="deleteImage(item,_item)"
+                  :data-index="index1"
+                >
+                  <text class="icon-delete"></text>
+                </view>
+              </view>
+              <view
+                class="padding-xs solids"
+                @tap="chooseImage(item)"
+                v-if="item.imageList.length<9"
+              >
+                <text class="icon-cameraadd"></text>
+              </view>
+            </view>
+          </view>
+          <!-- 图片结束 -->
+        </block>
+        <uni-view
+          class="uni-card-link margin-top"
+          style="text-align: center;min-height: 100upx;top: 10px;"
+        >
+          <i class="icon-add" @tap="addOption">增加&nbsp;&nbsp;报销明细</i>
+        </uni-view>
+      </form>
+    </view>
+  </view>
 </template>
 
 <script>
-	import abc from "../../../components/uni-datetimepicker.vue"
-	var sourceType = [
-			['camera'],
-			['album'],
-			['camera', 'album']
-		]
-		var sizeType = [
-			['compressed'],
-			['original'],
-			['compressed', 'original']
-		]
-	export default {
-		components: {
-			abc
-		},
-		watch:{
-			showValue(val){
-				console.log(val);
-			}
-		},
-		data() {
-			return {
-				modalName: null,
-				resourceArray:['选项一', '选项二', '选项三'],
-				arrayType: ['选项一', '选项二', '选项三'],
-				indexType: 0,
-				enddate:"",
-				themeColor: "",
-				
-				/*图片*/
-				imageList: [],
-				sourceTypeIndex: 2,
-				sourceType: ['拍照', '相册', '拍照或相册'],
-				sizeTypeIndex: 2,
-				sizeType: ['压缩', '原图', '压缩或原图'],
-				countIndex: 8,
-				count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
-				formList:[{id:1,name:"张三",jine:"",itemDate:"请选择",itemOptionIndex:0,itemOptionText:"",itemReason:"",imageList:[],bigjine:""}],
-				totalJine:"0.00",
-				editflag:false,
-				editItem:{},
-				isDoSteps:false
-			};
-		},
-		computed: {
-			startDate() {
-				return this.getDate('start');
-			},
-			endDate() {
-				return this.getDate('end');
-			}
-		},
-		methods: {
-			showModal(e) {
-				console.log(e);
-				this.modalName = e.currentTarget.dataset.target
-			},
-			hideModal(e) {
-				this.modalName = null
-			},
-			onlySave(){
-				this.modalName = null
-				this.isDoSteps=false;
-				this.submitForm();
-			},
-			saveAndDoSteps(){
-				this.modalName = null
-				this.isDoSteps=true;
-				this.submitForm();
-			},
-			submitForm(){
-				var _this=this;
-				uni.showLoading({
-					title:'正在提交...'
-				});
-				var _lines=new Array();var _indx=0;
-				_this.formList.forEach((_item)=>{
-					var path="";
-					_item.imageList.forEach((_item_)=>{
-						console.log(_item_);
-						if(_this.editflag)
-						{
-							path+=_item_.deleteurl+"|";
-						}
-						else{
-							path+=_item_.retInfo[0].filePath+"|";
-						}
-					});
-					if(path.length>0&&path.lastIndexOf('|')>0)
-					{
-						path=path.substr(0,path.length-1);
-					}
-					_indx=parseInt(_indx)+1;
-					_lines.push({
-						LineNum:_indx,
-						ObjType:"Reimbursement",
-						Remarks:_item.itemReason,
-						Amount:parseFloat(_item.jine).toFixed(2),
-						Imgs:path,
-						DocDate:_this.getDate(),
-						ReimbursementTypeCode:_this.resourceArray[_item.itemOptionIndex].ReimbursementTypeCode,
-						ReimbursementTypeName:_this.arrayType[_item.itemOptionIndex],
-						Canceled:"N",
-						Closed:"N",
-						LineStatus:"O",
-						UIStatus:"New"
-					})
-				})
-				var ajaxJSON={
-					DocNum:_this.$mbservices.getEntityNum(),
-					ObjType:"Reimbursement",
-					CreatorId:parseInt(uni.getStorageSync('JSUserInfo').UserId),
-					Remarks:"",
-					Approve:_this.isDoSteps?"Y":"N",
-					ApproveStatus:"P",
-					Canceled:"N",
-					Closed:"N",
-					Amount:parseFloat(_this.totalJine).toFixed(2),
-					Attachment:"",
-					Imgs:"",
-					DocDate:_this.getDate(),
-					OrganizationCode:JSON.parse(uni.getStorageSync('JSUserInfo').User).OrganizationCode,
-					ReimbursementTypeID:"",
-					ReimbursementRequestLines:_lines,
-					UIStatus:"New"
-				};
-				_this.$mbservices.Request(_this.$webapi.submitCostForm,'POST',ajaxJSON,function(succ){
-					setTimeout(function(){
-						uni.hideLoading();
-					},1000);
-					if (succ.data.RecordCount == undefined || succ.data.RecordCount <= 0) {
-						uni.showToast({
-							title: '' + succ.data
-						})
-						return false;
-					}
-					uni.showToast({
-						title: '成功'
-					})
-					uni.navigateBack({
-						animationDuration: 500
-					})
-				},function(err){
-					uni.showToast({
-						title:"失败:"+err.data
-					})
-				})
-			},
-			inputNum(item,event){
-				item.jine=event.detail.value;
-				if(parseFloat(item.jine).toFixed(2)>0)
-				{
-					item.bigjine=this.$mbservices.smalltoBIG(item.jine);
-					this.totalJine="0.00";//parseFloat(parseFloat(this.totalJine) +parseFloat(item.jine)).toFixed(2);
-					var cacheJIne="0.00";
-					this.formList.forEach((_item)=>{
-						cacheJIne=parseFloat(parseFloat(cacheJIne) +parseFloat(_item.jine)).toFixed(2);
-					});
-					this.totalJine=cacheJIne;
-				}else{
-					item.bigjine="";
-				}
-			},
-			onKeyInput: function(event) {
-				this.formList[parseInt(event.target.id)-1].jine=event.detail.value;
-				var _cache=0;
-				this.formList.forEach(item=>{
-					_cache=(parseFloat(item.jine)+parseFloat(_cache)).toFixed(2);
-				});
-				this.totalJine=_cache.toString();
-			},
-			textareaInput(e){
-				this.formList[parseInt(e.target.id)-1].itemReason=e.detail.value;
-			},
-			addOption(e){
-				this.formList.push({id:this.formList.length+1,name:"",jine:"",itemDate:"请选择",itemOptionIndex:0,itemOptionText:this.arrayType[0],itemReason:"",imageList:[],bigjine:""});
-			},
-			deleteOption(e){
-				if(this.formList.length===1){return false;}
-				var cache=new Array();
-				this.formList.forEach(item=>{
-					if(item.id!=e.id){cache.push(item);}
-				});
-				this.formList=[];var index=1;var _cache=0;
-				cache.forEach(item=>{
-					item.id=index;
-					_cache=(parseFloat(item.jine===""?"0.00":item.jine)+parseFloat(_cache)).toFixed(2);
-					this.formList.push(item);
-					index++;
-				});
-				this.totalJine=_cache;
-			},
-			bindPickerChange: function(e) {
-				this.indexType = e.target.value;
-				this.formList[parseInt(e.target.id)-1].itemOptionIndex=parseInt(e.target.value);
-				this.formList[parseInt(e.target.id)-1].itemOptionText=this.arrayType[parseInt(e.target.value)];
-			},
-			bindDateChange: function(item,e) {
-				//console.log(e);
-				//this.formList[parseInt(e.target.id) -1].itemDate=e.target.value;
-				//this.date = e.target.value
-				item.itemDate=e.target.value;
-			},
-			getDate(type) {
-				const date = new Date();
-		
-				let year = date.getFullYear();
-				let month = date.getMonth() + 1;
-				let day = date.getDate();
-		
-				if (type === 'start') {
-					year = year - 60;
-				} else if (type === 'end') {
-					year = year + 2;
-				}
-				month = month > 9 ? month : '0' + month;;
-				day = day > 9 ? day : '0' + day;
-		
-				return `${year}-${month}-${day}`;
-			},
-			onSelected(data) { //选择
-				console.log(data.value);
-			},
-			sourceTypeChange: function(e) {
-				this.sourceTypeIndex = e.target.value
-			},
-			sizeTypeChange: function(e) {
-				this.sizeTypeIndex = e.target.value
-			},
-			countChange: function(e) {
-				this.countIndex = e.target.value;
-			},
-			chooseImage: async function(_item_) {
-				console.log(_item_)
-				if (this.imageList.length === 9) {
-					let isContinue = await this.isFullImg();
-					console.log("是否继续?", isContinue);
-					if (!isContinue) {
-						return;
-					}
-				}
-				var _this = this;
-				uni.chooseImage({
-					sourceType: sourceType[this.sourceTypeIndex],
-					sizeType: sizeType[this.sizeTypeIndex],
-					count: this.imageList.length + this.count[this.countIndex] > 9 ? 9 - this.imageList.length : this.count[this.countIndex],
-					success: (res) => {
-						var imageSrc = res.tempFilePaths[0];
-						res.tempFilePaths.forEach((item) => {
-							/* 上传图片开始 */
-							uni.uploadFile({
-								url: _this.$webapi.uploadImages,
-								header: {
-									"Authorization": "bearer " + uni.getStorageSync('JSUserInfo').access_token
-								},
-								filePath: item,
-								fileType: 'image',
-								name: 'data',
-								success: (res1) => {
-									console.log('uploadImage success, res is:', res1)
-									uni.showToast({
-										title: '上传成功',
-										icon: 'none',
-										duration: 1000
-									});
-									_item_.imageList.push({
-										retInfo: JSON.parse(res1.data),
-										url: item
-									});
-									
-									console.log(_item_)
-								},
-								fail: (err) => {
-									console.log('uploadImage fail', err);
-									uni.showModal({
-										content: err.errMsg,
-										showCancel: false
-									});
-								}
-							});
-							/* 上传图片结束 */
-						})
-			
-					}
-				})
-			},
-			isFullImg: function() {
-				return new Promise((res) => {
-					uni.showModal({
-						content: "已经有9张图片了,是否清空现有图片？",
-						success: (e) => {
-							if (e.confirm) {
-								this.imageList = [];
-								res(true);
-							} else {
-								res(false)
-							}
-						},
-						fail: () => {
-							res(false)
-						}
-					})
-				})
-			},
-			previewImage: function(_item_,e) {
-				var current = e.target.dataset.src
-				var imagePath = [];
-				_item_.imageList.forEach((item) => {
-					imagePath.push(item.url);
-				})
-				uni.previewImage({
-					current: current,
-					urls: imagePath
-				})
-			},
-			deleteImage(imlist,item) {
-				var _this = this;
-				uni.showModal({
-					title: '操作提示',
-					content: '确定删除图片?',
-					success: function(ret) {
-						if (ret.confirm) {
-							var ajaxParam = {
-								path: item.retInfo[0].filePath
-							};
-							_this.$mbservices.Request(_this.$webapi.deleteImage, "POST", ajaxParam,
-								function(res) {
-									if (res.statusCode === 200) {
-										var cache = [];
-										imlist.imageList.forEach((_item) => {
-											console.log(_item)
-											console.log(item)
-											if (_item != item) {
-												cache.push(_item);
-											}
-										});
-										imlist.imageList = [];
-										cache.forEach((_item) => {
-											imlist.imageList.push(_item);
-										});
-									} else {
-										uni.showToast({
-											title: '有异常',
-											icon: 'none'
-										})
-									}
-								},
-								function(err) {
-									console.log("删除失败");
-									console.log(err);
-								})
-						}
-					}
-				})
-			},
-			getArrayIndex(keyValue){
-				var index=0;
-				this.resourceArray.forEach((item,_indx)=>{
-					if(item.ReimbursementTypeName===keyValue)
-					{
-						index=_indx;
-					}
-				});
-				return index;
-			},
-			getDetailData: function() {
-				this.pageIndex = parseInt(this.pageIndex) + 1;
-				var ajaxJSON = {
-					pageIndex: this.pageIndex,
-					rowsPerPage: '10',
-					type: "Initialize",
-					Parameter: {
-						LoadChildren: 'Load',
-						Conditions: [{
-							FieldName: "DocEntry",
-							Operation: "EQUAL",
-							ConditionValue: this.editItem.DocEntry,
-							Relationship: "AND"
-						}]
-					}
-				};
-				uni.showLoading({
-					title: '拼命加载中...'
-				});
-				var _this = this;
-				this.$mbservices.Request(this.$webapi.getReimList, 'POST', ajaxJSON, function(ret) {
-					if (!ret.data.data) {
-						uni.showToast({
-							title: '查无数据'
-						});
-						return false;
-					}
-					//_this.formList = [];
-					ret.data.data.forEach((item) => {
-						if (item.ApproveStatus === 'Pending') {
-							item.AApproveStatus = "待审核";
-						}
-						if (item.ApproveStatus === 'Approved') {
-							item.AApproveStatus = "已批准";
-						}
-						if (item.ApproveStatus === 'Rejected') {
-							item.AApproveStatus = "已拒绝";
-						}
-						item.Amount = parseFloat(item.Amount).toFixed(2);
-						_this.formList=[];
-						_this.totalJine=parseFloat(item.Amount).toFixed(2);
-						item.ReimbursementRequestLines.forEach((_item,_indx) => {
-							console.log(_indx);
-							console.log(_item);
-							
-							var _pathArr =(_item.Imgs!='undefined'&&_item.Imgs!=null&&_item.Imgs!='')? _item.Imgs.split("|"):[];
-							_item.pathArr = new Array();
-							_pathArr.forEach((_item_) => {
-								_item.pathArr.push({
-									retInfo:{},
-									url:_this.$webapi.webroot + '/' + _item_,
-									deleteurl:_item_
-								});
-							});
-							/* _item.Amount = parseFloat(item.Amount).toFixed(2); */
-							_this.formList.push({
-								id:parseInt(_indx)+1,
-								name:"",
-								jine:parseFloat(_item.Amount).toFixed(2).toString(),
-								itemDate:_item.DocDate,
-								itemOptionIndex:_this.getArrayIndex(_item.ReimbursementTypeName),
-								itemOptionText:_item.ReimbursementTypeName,
-								itemReason:_item.Remarks,
-								imageList:_item.pathArr,
-								bigjine:_this.$mbservices.smalltoBIG(parseFloat(_item.Amount).toFixed(2))
-							})
-						});
-						//_this.formList.push(item);
-					});
-					setTimeout(() => {
-						uni.hideLoading();
-					}, 1000);
-				}, function(ret) {
-					uni.showToast({
-						title: ret.errMsg,
-						icon: 'none',
-						success: function() {
-							setTimeout(function() {
-								uni.navigateBack();
-							}, 1000);
-						}
-					});
-				})
-			}
-		},
-		onLoad(e) {
-			/* 修改传递参数 */
-			console.log('传递参数');
-			console.log(JSON.parse(uni.getStorageSync('JSUserInfo').User).OrganizationCode );
-			if(e.flag==='modify')
-			{
-				this.editflag=true;
-			}
-			if(this.editflag)
-			{
-				this.editItem=JSON.parse(e.data);
-				this.getDetailData();
-			}
-			//this.formList=JSON
-			/* 初始化报销类型 */
-			console.log('初始化类型')
-			var ajaxJSON = {
-				pageIndex: 0,
-				rowsPerPage: '10000',
-				type: "Initialize",
-				Parameter: {
-					LoadChildren: 'NoLoad',
-					Conditions: []
-				}
-			};
-			var _this=this;
-			this.$mbservices.Request(this.$webapi.getRemTypeList, 'POST', ajaxJSON, function(success) {
-				if (success.statusCode === 200) {
-					console.log(success)
-					_this.arrayType=[];
-					_this.resourceArray=[];
-					success.data.data.forEach((_item)=>{
-						_this.arrayType.push(_item.ReimbursementTypeName);
-						_this.resourceArray.push(_item);
-					});
-					console.log(_this.resourceArray);
-				}
-			}, function(err) {
-				uni.showToast({
-					title: '获取报销类型失败',
-					icon: 'none'
-				});
-				console.log(err)
-			})
-		},
-		onUnload() {
-			this.totalJine="0.00";
-			this.imageList = [],
-			this.sourceTypeIndex = 2;
-			this.sourceType = ['拍照', '相册', '拍照或相册'];
-			this.sizeTypeIndex = 2;
-			this.sizeType = ['压缩', '原图', '压缩或原图'];
-			this.countIndex = 8;
-		}
-	}
+import abc from "../../../components/uni-datetimepicker.vue";
+var sourceType = [["camera"], ["album"], ["camera", "album"]];
+var sizeType = [["compressed"], ["original"], ["compressed", "original"]];
+export default {
+  components: {
+    abc
+  },
+  watch: {
+    showValue(val) {
+      console.log(val);
+    }
+  },
+  data() {
+    return {
+      modalName: null,
+      resourceArray: ["选项一", "选项二", "选项三"],
+      arrayType: ["选项一", "选项二", "选项三"],
+      indexType: 0,
+      enddate: "",
+      themeColor: "",
+
+      /*图片*/
+      imageList: [],
+      sourceTypeIndex: 2,
+      sourceType: ["拍照", "相册", "拍照或相册"],
+      sizeTypeIndex: 2,
+      sizeType: ["压缩", "原图", "压缩或原图"],
+      countIndex: 8,
+      count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      formList: [
+        {
+          id: 1,
+          name: "张三",
+          jine: "",
+          itemDate: "请选择",
+          itemOptionIndex: 0,
+          itemOptionText: "",
+          itemReason: "",
+          imageList: [],
+          bigjine: ""
+        }
+      ],
+      totalJine: "0.00",
+      editflag: false,
+      editItem: {},
+      isDoSteps: false
+    };
+  },
+  computed: {
+    startDate() {
+      return this.getDate("start");
+    },
+    endDate() {
+      return this.getDate("end");
+    }
+  },
+  methods: {
+    showModal(e) {
+      console.log(e);
+      this.modalName = e.currentTarget.dataset.target;
+    },
+    hideModal(e) {
+      this.modalName = null;
+    },
+    onlySave() {
+      this.modalName = null;
+      this.isDoSteps = false;
+      this.submitForm();
+    },
+    saveAndDoSteps() {
+      this.modalName = null;
+      this.isDoSteps = true;
+      this.submitForm();
+    },
+    submitForm() {
+      var _this = this;
+      uni.showLoading({
+        title: "正在提交..."
+      });
+      var _lines = new Array();
+      var _indx = 0;
+      _this.formList.forEach(_item => {
+        var path = "";
+        _item.imageList.forEach(_item_ => {
+          console.log(_item_);
+          if (_this.editflag) {
+            path += _item_.deleteurl + "|";
+          } else {
+            path += _item_.retInfo[0].filePath + "|";
+          }
+        });
+        if (path.length > 0 && path.lastIndexOf("|") > 0) {
+          path = path.substr(0, path.length - 1);
+        }
+        _indx = parseInt(_indx) + 1;
+        _lines.push({
+          LineNum: _indx,
+          ObjType: "Reimbursement",
+          Remarks: _item.itemReason,
+          Amount: parseFloat(_item.jine).toFixed(2),
+          Imgs: path,
+          DocDate: _this.getDate(),
+          ReimbursementTypeCode:
+            _this.resourceArray[_item.itemOptionIndex].ReimbursementTypeCode,
+          ReimbursementTypeName: _this.arrayType[_item.itemOptionIndex],
+          Canceled: "N",
+          Closed: "N",
+          LineStatus: "O",
+          UIStatus: "New"
+        });
+      });
+      var ajaxJSON = {};
+      if (_this.editflag) {
+      } else {
+        ajaxJSON = {
+          DocNum: _this.$mbservices.getEntityNum(),
+          ObjType: "Reimbursement",
+          CreatorId: parseInt(uni.getStorageSync("JSUserInfo").UserId),
+          Remarks: "",
+          Approve: _this.isDoSteps ? "Y" : "N",
+          ApproveStatus: "P",
+          Canceled: "N",
+          Closed: "N",
+          Amount: parseFloat(_this.totalJine).toFixed(2),
+          Attachment: "",
+          Imgs: "",
+          DocDate: _this.getDate(),
+          OrganizationCode: JSON.parse(uni.getStorageSync("JSUserInfo").User)
+            .OrganizationCode,
+          ReimbursementTypeID: "",
+          ReimbursementRequestLines: _lines,
+          UIStatus: "New"
+        };
+      }
+      var requestUrl = _this.editflag
+        ? _this.$webapi.updateCostItem
+        : _this.$webapi.submitCostForm;
+      _this.$mbservices.Request(
+        requestUrl,
+        "POST",
+        ajaxJSON,
+        function(succ) {
+          setTimeout(function() {
+            uni.hideLoading();
+          }, 1000);
+          if (
+            succ.data.RecordCount == undefined ||
+            succ.data.RecordCount <= 0
+          ) {
+            uni.showToast({
+              title: "" + succ.data
+            });
+            return false;
+          }
+          uni.showToast({
+            title: "成功"
+          });
+          uni.navigateBack({
+            animationDuration: 500
+          });
+        },
+        function(err) {
+          uni.showToast({
+            title: "失败:" + err.data
+          });
+        }
+      );
+    },
+    inputNum(item, event) {
+      item.jine = event.detail.value;
+      if (parseFloat(item.jine).toFixed(2) > 0) {
+        item.bigjine = this.$mbservices.smalltoBIG(item.jine);
+        this.totalJine = "0.00"; //parseFloat(parseFloat(this.totalJine) +parseFloat(item.jine)).toFixed(2);
+        var cacheJIne = "0.00";
+        this.formList.forEach(_item => {
+          cacheJIne = parseFloat(
+            parseFloat(cacheJIne) + parseFloat(_item.jine)
+          ).toFixed(2);
+        });
+        this.totalJine = cacheJIne;
+      } else {
+        item.bigjine = "";
+      }
+    },
+    onKeyInput: function(event) {
+      this.formList[parseInt(event.target.id) - 1].jine = event.detail.value;
+      var _cache = 0;
+      this.formList.forEach(item => {
+        _cache = (parseFloat(item.jine) + parseFloat(_cache)).toFixed(2);
+      });
+      this.totalJine = _cache.toString();
+    },
+    textareaInput(e) {
+      this.formList[parseInt(e.target.id) - 1].itemReason = e.detail.value;
+    },
+    addOption(e) {
+      this.formList.push({
+        id: this.formList.length + 1,
+        name: "",
+        jine: "",
+        itemDate: "请选择",
+        itemOptionIndex: 0,
+        itemOptionText: this.arrayType[0],
+        itemReason: "",
+        imageList: [],
+        bigjine: ""
+      });
+    },
+    deleteOption(e) {
+      if (this.formList.length === 1) {
+        return false;
+      }
+      var cache = new Array();
+      this.formList.forEach(item => {
+        if (item.id != e.id) {
+          cache.push(item);
+        }
+      });
+      this.formList = [];
+      var index = 1;
+      var _cache = 0;
+      cache.forEach(item => {
+        item.id = index;
+        _cache = (
+          parseFloat(item.jine === "" ? "0.00" : item.jine) + parseFloat(_cache)
+        ).toFixed(2);
+        this.formList.push(item);
+        index++;
+      });
+      this.totalJine = _cache;
+    },
+    bindPickerChange: function(e) {
+      this.indexType = e.target.value;
+      this.formList[parseInt(e.target.id) - 1].itemOptionIndex = parseInt(
+        e.target.value
+      );
+      this.formList[parseInt(e.target.id) - 1].itemOptionText = this.arrayType[
+        parseInt(e.target.value)
+      ];
+    },
+    bindDateChange: function(item, e) {
+      //console.log(e);
+      //this.formList[parseInt(e.target.id) -1].itemDate=e.target.value;
+      //this.date = e.target.value
+      item.itemDate = e.target.value;
+    },
+    getDate(type) {
+      const date = new Date();
+
+      let year = date.getFullYear();
+      let month = date.getMonth() + 1;
+      let day = date.getDate();
+
+      if (type === "start") {
+        year = year - 60;
+      } else if (type === "end") {
+        year = year + 2;
+      }
+      month = month > 9 ? month : "0" + month;
+      day = day > 9 ? day : "0" + day;
+
+      return `${year}-${month}-${day}`;
+    },
+    onSelected(data) {
+      //选择
+      console.log(data.value);
+    },
+    sourceTypeChange: function(e) {
+      this.sourceTypeIndex = e.target.value;
+    },
+    sizeTypeChange: function(e) {
+      this.sizeTypeIndex = e.target.value;
+    },
+    countChange: function(e) {
+      this.countIndex = e.target.value;
+    },
+    chooseImage: async function(_item_) {
+      console.log(_item_);
+      if (this.imageList.length === 9) {
+        let isContinue = await this.isFullImg();
+        console.log("是否继续?", isContinue);
+        if (!isContinue) {
+          return;
+        }
+      }
+      var _this = this;
+      uni.chooseImage({
+        sourceType: sourceType[this.sourceTypeIndex],
+        sizeType: sizeType[this.sizeTypeIndex],
+        count:
+          this.imageList.length + this.count[this.countIndex] > 9
+            ? 9 - this.imageList.length
+            : this.count[this.countIndex],
+        success: res => {
+          var imageSrc = res.tempFilePaths[0];
+          res.tempFilePaths.forEach(item => {
+            /* 上传图片开始 */
+            uni.uploadFile({
+              url: _this.$webapi.uploadImages,
+              header: {
+                Authorization:
+                  "bearer " + uni.getStorageSync("JSUserInfo").access_token
+              },
+              filePath: item,
+              fileType: "image",
+              name: "data",
+              success: res1 => {
+                console.log("uploadImage success, res is:", res1);
+                uni.showToast({
+                  title: "上传成功",
+                  icon: "none",
+                  duration: 1000
+                });
+                _item_.imageList.push({
+                  retInfo: JSON.parse(res1.data),
+                  url: item
+                });
+
+                console.log(_item_);
+              },
+              fail: err => {
+                console.log("uploadImage fail", err);
+                uni.showModal({
+                  content: err.errMsg,
+                  showCancel: false
+                });
+              }
+            });
+            /* 上传图片结束 */
+          });
+        }
+      });
+    },
+    isFullImg: function() {
+      return new Promise(res => {
+        uni.showModal({
+          content: "已经有9张图片了,是否清空现有图片？",
+          success: e => {
+            if (e.confirm) {
+              this.imageList = [];
+              res(true);
+            } else {
+              res(false);
+            }
+          },
+          fail: () => {
+            res(false);
+          }
+        });
+      });
+    },
+    previewImage: function(_item_, e) {
+      var current = e.target.dataset.src;
+      var imagePath = [];
+      _item_.imageList.forEach(item => {
+        imagePath.push(item.url);
+      });
+      uni.previewImage({
+        current: current,
+        urls: imagePath
+      });
+    },
+    deleteImage(imlist, item) {
+      var _this = this;
+      uni.showModal({
+        title: "操作提示",
+        content: "确定删除图片?",
+        success: function(ret) {
+          if (ret.confirm) {
+            var ajaxParam = {
+              path: item.retInfo[0].filePath
+            };
+            _this.$mbservices.Request(
+              _this.$webapi.deleteImage,
+              "POST",
+              ajaxParam,
+              function(res) {
+                if (res.statusCode === 200) {
+                  var cache = [];
+                  imlist.imageList.forEach(_item => {
+                    console.log(_item);
+                    console.log(item);
+                    if (_item != item) {
+                      cache.push(_item);
+                    }
+                  });
+                  imlist.imageList = [];
+                  cache.forEach(_item => {
+                    imlist.imageList.push(_item);
+                  });
+                } else {
+                  uni.showToast({
+                    title: "有异常",
+                    icon: "none"
+                  });
+                }
+              },
+              function(err) {
+                console.log("删除失败");
+                console.log(err);
+              }
+            );
+          }
+        }
+      });
+    },
+    getArrayIndex(keyValue) {
+      var index = 0;
+      this.resourceArray.forEach((item, _indx) => {
+        if (item.ReimbursementTypeName === keyValue) {
+          index = _indx;
+        }
+      });
+      return index;
+    },
+    getDetailData: function() {
+      this.pageIndex = parseInt(this.pageIndex) + 1;
+      var ajaxJSON = {
+        pageIndex: this.pageIndex,
+        rowsPerPage: "10",
+        type: "Initialize",
+        Parameter: {
+          LoadChildren: "Load",
+          Conditions: [
+            {
+              FieldName: "DocEntry",
+              Operation: "EQUAL",
+              ConditionValue: this.editItem.DocEntry,
+              Relationship: "AND"
+            }
+          ]
+        }
+      };
+      uni.showLoading({
+        title: "拼命加载中..."
+      });
+      var _this = this;
+      this.$mbservices.Request(
+        this.$webapi.getReimList,
+        "POST",
+        ajaxJSON,
+        function(ret) {
+          if (!ret.data.data) {
+            uni.showToast({
+              title: "查无数据"
+            });
+            return false;
+          }
+          //_this.formList = [];
+          ret.data.data.forEach(item => {
+            if (item.ApproveStatus === "Pending") {
+              item.AApproveStatus = "待审核";
+            }
+            if (item.ApproveStatus === "Approved") {
+              item.AApproveStatus = "已批准";
+            }
+            if (item.ApproveStatus === "Rejected") {
+              item.AApproveStatus = "已拒绝";
+            }
+            item.Amount = parseFloat(item.Amount).toFixed(2);
+            _this.formList = [];
+            _this.totalJine = parseFloat(item.Amount).toFixed(2);
+            item.ReimbursementRequestLines.forEach((_item, _indx) => {
+              console.log(_indx);
+              console.log(_item);
+
+              var _pathArr =
+                _item.Imgs != "undefined" &&
+                _item.Imgs != null &&
+                _item.Imgs != ""
+                  ? _item.Imgs.split("|")
+                  : [];
+              _item.pathArr = new Array();
+              _pathArr.forEach(_item_ => {
+                _item.pathArr.push({
+                  retInfo: {},
+                  url: _this.$webapi.webroot + "/" + _item_,
+                  deleteurl: _item_
+                });
+              });
+              /* _item.Amount = parseFloat(item.Amount).toFixed(2); */
+              _this.formList.push({
+                id: parseInt(_indx) + 1,
+                name: "",
+                jine: parseFloat(_item.Amount)
+                  .toFixed(2)
+                  .toString(),
+                itemDate: _item.DocDate,
+                itemOptionIndex: _this.getArrayIndex(
+                  _item.ReimbursementTypeName
+                ),
+                itemOptionText: _item.ReimbursementTypeName,
+                itemReason: _item.Remarks,
+                imageList: _item.pathArr,
+                bigjine: _this.$mbservices.smalltoBIG(
+                  parseFloat(_item.Amount).toFixed(2)
+                )
+              });
+            });
+            //_this.formList.push(item);
+          });
+          setTimeout(() => {
+            uni.hideLoading();
+          }, 1000);
+        },
+        function(ret) {
+          uni.showToast({
+            title: ret.errMsg,
+            icon: "none",
+            success: function() {
+              setTimeout(function() {
+                uni.navigateBack();
+              }, 1000);
+            }
+          });
+        }
+      );
+    }
+  },
+  onLoad(e) {
+    /* 修改传递参数 */
+    console.log("传递参数");
+    console.log(
+      JSON.parse(uni.getStorageSync("JSUserInfo").User).OrganizationCode
+    );
+    if (e.flag === "modify") {
+      this.editflag = true;
+    }
+    if (this.editflag) {
+      this.editItem = JSON.parse(e.data);
+      this.getDetailData();
+    }
+    //this.formList=JSON
+    /* 初始化报销类型 */
+    console.log("初始化类型");
+    var ajaxJSON = {
+      pageIndex: 0,
+      rowsPerPage: "10000",
+      type: "Initialize",
+      Parameter: {
+        LoadChildren: "NoLoad",
+        Conditions: []
+      }
+    };
+    var _this = this;
+    this.$mbservices.Request(
+      this.$webapi.getRemTypeList,
+      "POST",
+      ajaxJSON,
+      function(success) {
+        if (success.statusCode === 200) {
+          console.log(success);
+          _this.arrayType = [];
+          _this.resourceArray = [];
+          success.data.data.forEach(_item => {
+            _this.arrayType.push(_item.ReimbursementTypeName);
+            _this.resourceArray.push(_item);
+          });
+          console.log(_this.resourceArray);
+        }
+      },
+      function(err) {
+        uni.showToast({
+          title: "获取报销类型失败",
+          icon: "none"
+        });
+        console.log(err);
+      }
+    );
+  },
+  onUnload() {
+    this.totalJine = "0.00";
+    (this.imageList = []), (this.sourceTypeIndex = 2);
+    this.sourceType = ["拍照", "相册", "拍照或相册"];
+    this.sizeTypeIndex = 2;
+    this.sizeType = ["压缩", "原图", "压缩或原图"];
+    this.countIndex = 8;
+  }
+};
 </script>
 
 <style>
-	/* tab bar */
-	.ul-uni-tab-bar {
-		display: flex;
-		flex: 1;
-		flex-direction: column;
-		overflow: hidden;
-		height: 100%;
-	}
-	
-	.ul-uni-tab-bar .ul-list {
-		width: 750upx;
-		height: 100%;
-	}
-	
-	.ul-uni-swiper-tab {
-		width: 100%;
-		white-space: nowrap;
-		line-height: 80upx;
-		height: 80upx;
-		border-bottom: .1px solid #EAFFEA;
-		text-align: -webkit-center;
-	}
-	
-	.ul-swiper-tab-list {
-		font-size: 30upx;
-		width: 150upx;
-		display: inline-block;
-		text-align: center;
-		color: #555;
-	}
-	
-	.ul-uni-tab-bar .ul-swiper-box {
-		-webkit-box-flex: 1;
-		-webkit-flex: 1;
-		-ms-flex: 1;
-		flex: 1;
-		width: 100%;
-		height: calc(100% - 100rpx);
-	}
-	
+/* tab bar */
+.ul-uni-tab-bar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.ul-uni-tab-bar .ul-list {
+  width: 750upx;
+  height: 100%;
+}
+
+.ul-uni-swiper-tab {
+  width: 100%;
+  white-space: nowrap;
+  line-height: 80upx;
+  height: 80upx;
+  border-bottom: 0.1px solid #eaffea;
+  text-align: -webkit-center;
+}
+
+.ul-swiper-tab-list {
+  font-size: 30upx;
+  width: 150upx;
+  display: inline-block;
+  text-align: center;
+  color: #555;
+}
+
+.ul-uni-tab-bar .ul-swiper-box {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  -ms-flex: 1;
+  flex: 1;
+  width: 100%;
+  height: calc(100% - 100rpx);
+}
 </style>
