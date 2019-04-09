@@ -36,6 +36,7 @@ namespace MagicBox.Controllers
             #endregion
             //文件存放的地址
             string filePath = ConfigurationManager.AppSettings["files"].ToString();
+            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
             var provider = new MyStreamProvider(filePath);
             try
             {
@@ -50,9 +51,10 @@ namespace MagicBox.Controllers
                     string fileName = file.LocalFileName;
 
                     var fileInfo = new FileInfo(file.LocalFileName);
+                    var varPath = urlconvertor(fileInfo.FullName);
                     uploadFiles.Add(new uploadFile
                     {
-                        filePath = fileInfo.FullName,
+                        filePath = varPath,//fileInfo.FullName,
                         fileSize = fileInfo.Length,
                         rawFileName = file.OldFileName,
                         newFileName = fileInfo.Name
