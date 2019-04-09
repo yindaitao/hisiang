@@ -13,7 +13,7 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 报销单
     /// </summary>
-    public class ExpendManager : DocumentData<Expend>
+    public class ReimbursementManager : DocumentData<Reimbursement>
     {
       
     }
