@@ -545,7 +545,7 @@ Common.Utilities = new function () {
         xhr.onreadystatechange = function () {
             if (xhr.readyState === xhr.DONE) {
                 if (xhr.status === 200) {
-                    options.done(this);
+                    options.done(this,options.fileName);
                 }
                 else {
                     options.fail(this);

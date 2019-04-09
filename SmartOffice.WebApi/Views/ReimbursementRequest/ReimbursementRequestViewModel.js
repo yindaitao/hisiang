@@ -286,190 +286,129 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                 //上传附件操作
                 {
 
-                    //上传图片
-                    self.uploadComplated = function (fileObject) {
-                        try {
-                            var path = "";
-                            $.ajax({
-                                url: "api/ReimbursementRequest/PaymentAttachmentPath",
-                                async: false,
-                                type: "GET",
-                            }).done(function (response) {
-                                path = response;
-                            }).fail(function (e) {
-                                throw e;
-                            });
-                            var filePath = path + "/" + fileObject[0].newFileName;
-                            self.ReimbursementRequest.Attachment(filePath);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    }
+                    {
 
-
-                    //删除附件
-                    self.deleteAttachmentEvent = function () {
-                        try {
-                            var attachment = self.ReimbursementRequest.Attachment();
-                            attachment = attachment.split('/')[1];
-                            var path = "";
-                            $.ajax({
-                                url: "api/ReimbursementRequest/physicalPath",
-                                async: false,
-                                type: "GET",
-                            }).done(function (response) {
-                                path = response;
-                            }).fail(function (e) {
-                                throw e;
-                            });
-
-                            self.ReimbursementRequest.Attachment(null);
-                            self.saveEvent(null, null, function () {
-                                Common.Utilities.ajax("api/Upload/deleteFile", JSON.stringify(path + "\\" + attachment));
-                            });
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    }
-
-                    //下载图片
-                    self.downloadAttachmentEvent = function () {
-                        try {
-                            var attachment = self.ReimbursementRequest.Attachment();
-                            attachment = attachment.split('/')[1];
-                            var path = "";
-                            $.ajax({
-                                url: "api/ReimbursementRequest/physicalPath",
-                                async: false,
-                                type: "GET",
-                            }).done(function (response) {
-                                path = response;
-                            }).fail(function (e) {
-                                throw e;
-                            });
-
-                            Common.Utilities.myXhr({
-                                url: "api/download/file",
-                                type: 'POST',
-                                data: JSON.stringify(path + "\\" + attachment),
-                                dataType: "json",
-                                contentType: "application/json",
-                                async: true,
-                                done: function (result) {
-                                    app.loading(false);
-                                    var fileName = "NewMediaAttachment." + attachment.split('.')[1];
-                                    Common.Utilities.saveFile(result, fileName);
-                                },
-                                fail: function (error) {
-                                    app.loading(false);
-                                    app.message(error);
+                        //下载文件
+                        self.downloadFileEvent = function (line) {
+                            try {
+                                for (var i in line.Imgs().split(";")) {
+                                    var filePath = line.Imgs().split(";")[i];
+                                    if (Common.Utilities.isEmpty(filePath)) { continue; }
+                                    debugger
+                                    Common.Utilities.myXhr({
+                                        url: "api/download/file",
+                                        type: 'POST',
+                                        data: JSON.stringify(filePath),
+                                        dataType: "json",
+                                        contentType: "application/json",
+                                        async: true,
+                                        fileName: "template" + i + "." + filePath.split('.')[1],
+                                        done: function (result, fileName) {
+                                            app.loading(false);
+                                            Common.Utilities.saveFile(result, fileName);
+                                        },
+                                        fail: function (error) {
+                                            app.loading(false);
+                                            app.message(error);
+                                        }
+                                    });
                                 }
-                            });
-                        } catch (e) {
-                            app.message(e);
+                            } catch (e) {
+                                app.message(e);
+                            }
                         }
-                    }
 
-                    //显示图片
-                    self.showAttaEvent = function (args) {
-                        try {
 
-                            var img = $(args).attr("id");
-                            $("body #" + img).zoomify();
+                        //下载文件另存为
+                        self.downloadFileSaveAsEvent = function (line) {
+                            try {
+                                let href = line.Imgs();
+                                var a = document.createElement('a');
+                                var event = new MouseEvent('click');
 
-                        } catch (e) {
-                            app.message(e);
+                                a.download = '附件名称';
+                                a.href = href
+
+                                a.dispatchEvent(event)
+
+
+                            } catch (e) {
+                                app.message(e);
+                            }
                         }
-                    }
 
 
-
-
-                    //下载文件
-                    self.downloadFileEvent = function (line) {
-                        try {
-                            Common.Utilities.myXhr({
-                                url: "api/download/file",
-                                type: 'POST',
-                                data: JSON.stringify(line.Attachment()),
-                                dataType: "json",
-                                contentType: "application/json",
-                                async: true,
-                                done: function (result) {
-                                    app.loading(false);
-                                    var fileName = line.Name() + "-template." + line.Attachment().split('.')[1];
-                                    Common.Utilities.saveFile(result, fileName);
-                                },
-                                fail: function (error) {
-                                    app.loading(false);
-                                    app.message(error);
+                        //上传文件
+                        self.uploadComplatedEvent = function (line, fileObject) {
+                            try {
+                                var files = "";
+                                if (Common.Utilities.isEmpty(line.Imgs()) === false) {
+                                    files = line.Imgs();
                                 }
-                            });
-
-                        } catch (e) {
-                            app.message(e);
+                                line.Imgs(files + fileObject[0].filePath + ";");
+                            } catch (e) {
+                                app.message(e);
+                            }
                         }
+
                     }
-                    //下载文件
-                    self.downloadFileEvent = function (line) {
-                        try {
-                            let href = line.Attachment();
-                            var a = document.createElement('a');
-                            var event = new MouseEvent('click');
 
-                            a.download = '附件名称';
-                            a.href = href
-
-                            a.dispatchEvent(event)
-
-
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    }
-                    //下载图片
-                    self.downloadImgsEvent = function (line) {
-                        try {
-                            var attachment = self.DisbursePaymentRequest.Attachment();
-                            attachment = attachment.split('/')[1];
-                            var path = "";
-                            $.ajax({
-                                url: "api/DisbursePaymentRequest/physicalPath",
-                                async: false,
-                                type: "GET",
-                            }).done(function (response) {
-                                path = response;
-                            }).fail(function (e) {
-                                throw e;
-                            });
-
-                            Common.Utilities.myXhr({
-                                url: "api/download/file",
-                                type: 'POST',
-                                data: JSON.stringify(path + "\\" + attachment),
-                                dataType: "json",
-                                contentType: "application/json",
-                                async: true,
-                                done: function (result) {
-                                    app.loading(false);
-                                    var fileName = "NewMediaAttachment." + attachment.split('.')[1];
-                                    Common.Utilities.saveFile(result, fileName);
-                                },
-                                fail: function (error) {
-                                    app.loading(false);
-                                    app.message(error);
+                    //上传附件操作
+                    {
+                        //上传图片
+                        self.uploadComplated = function (fileObject) {
+                            try {
+                                var files = "";
+                                if (Common.Utilities.isEmpty(self.ReimbursementRequest.Imgs()) === false) {
+                                    files = self.ReimbursementRequest.Imgs();
                                 }
-                            });
-                        } catch (e) {
-                            app.message(e);
+                                self.ReimbursementRequest.Imgs(files + fileObject[0].filePath + ";");
+                            } catch (e) {
+                                app.message(e);
+                            }
                         }
-                    }
-                    //上传文件
-                    self.uploadComplatedEvent = function (line, fileObject) {
-                        try {
-                            line.Attachment(fileObject[0].VirtualDirectory);
-                        } catch (e) {
-                            app.message(e);
+
+                        //下载文件
+                        self.downloadAttachmentEvent = function () {
+                            try {
+                                for (var i in self.ReimbursementRequest.Imgs().split(";")) {
+                                    var filePath = self.ReimbursementRequest.Imgs().split(";")[i];
+                                    if (Common.Utilities.isEmpty(filePath)) { continue; }
+                                    debugger
+                                    Common.Utilities.myXhr({
+                                        url: "api/download/file",
+                                        type: 'POST',
+                                        data: JSON.stringify(filePath),
+                                        dataType: "json",
+                                        contentType: "application/json",
+                                        async: true,
+                                        fileName: "template" + i + "." + filePath.split('.')[1],
+                                        done: function (result, fileName) {
+                                            app.loading(false);
+                                            Common.Utilities.saveFile(result, fileName);
+                                        },
+                                        fail: function (error) {
+                                            app.loading(false);
+                                            app.message(error);
+                                        }
+                                    });
+                                }
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+
+
+                        //显示图片
+                        self.showAttaEvent = function (args) {
+                            try {
+
+                                var img = $(args).attr("id");
+                                $("body #" + img).zoomify();
+
+                            } catch (e) {
+                                app.message(e);
+                            }
                         }
                     }
 
