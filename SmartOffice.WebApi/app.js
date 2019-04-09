@@ -4,15 +4,17 @@
     paths: {
         Login: "/Login/Login",
         MessageBox: "/components/messageBox/messageBox",
-        ApproveMessage: "MagicBox.System/ApproveMessage/ApproveMessage"
+        ApproveMessage: "MagicBox.System/ApproveMessage/ApproveMessage",
+
+        Platform: "/Platform/PlatformManager",
     }
 })
-define(['Login', "MessageBox", "ApproveMessage",
+define(['Login', "MessageBox", "ApproveMessage", "Platform",
     "/components/messageBox/messageBoxManager.js",
     "/components/SelfBindingHandlers.js",
     '/Common/common.js',
     '/Common/handleTools.js'],
-    function (Login, MessageBox, ApproveMessage) {
+    function (Login, MessageBox, ApproveMessage, Platform) {
         return function appViewModel() {
             var self = this;
             self.ModelName = "App-ViewModel";
@@ -352,11 +354,72 @@ define(['Login', "MessageBox", "ApproveMessage",
             /*******************************************************************
              *  初始化
              ******************************************************************/
+            
             self.initialize = function () {
                 try {
-                    //注册
-                    LoginRegister();
-                    self.navigateToLogin();
+                    var domain = location.origin;
+                    var query = location.search.split('?')[1];
+
+                    if (Common.Utilities.isEmpty(query) === false) {
+                        var docEntryObj = query.split('&')[0];
+                        var userId = docEntryObj.split("=")[1];
+                        var timestamp = query.split('&')[1];
+                        var access_token = query.split('&')[1].split(';')[1];
+
+                        //访问
+                        $.ajax("/Token", {
+                            type: "POST",
+                            data: {
+                                grant_type: "password",
+                                username: userId,
+                                password: timestamp
+                            },
+                            headers: {
+                                "Authorization": "Basic " + access_token
+                            },
+                        }).done(function (data) {
+                            try {
+                                self.loading(false);
+                                if (data !== undefined) {
+                                    self.user.userId(data.UserId);
+                                    self.user.userCode(data.UserCode);
+                                    self.user.userName(data.UserName);
+                                    self.user.company(data.CompanyId);
+                                    self.user.organization(data.OrganizationCode);
+                                    self.user.userType(data.UserType);
+
+
+                                    //注册Platform
+                                    self.register({
+                                        modelId: "Platform",
+                                        modelType: "Platform",
+                                        isSingle: true,
+                                        htmlURL: "Platform/Platform.html",
+                                        factory: Platform,
+                                        initialize: function (mySelf) {
+                                            mySelf.initialize();
+                                        }
+                                    });
+                                    //导航
+                                    self.navigateToPlatform();
+                                } else {
+                                    app.message("出现未知错误。");
+                                }
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }).fail(function (error) {
+                            self.loggingIn(false);
+                            app.message(error);
+                        });
+
+                    } else {
+
+                        //注册
+                        LoginRegister();
+                        self.navigateToLogin();
+                    }
+
                     self.loading(false);
                 }
                 catch (e) {

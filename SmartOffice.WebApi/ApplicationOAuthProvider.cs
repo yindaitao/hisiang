@@ -20,6 +20,7 @@ namespace MagicBox.Providers
     /// </summary>
     public class ApplicationOAuthProvider : OAuthAuthorizationServerProvider
     {
+
         /// <summary>
         /// 当对令牌终结点的请求以  "grant_type" 或 "password"时调用。
         /// 当用户将名称和密码凭据直接提供给客户端应用程序的用户界面时, 
@@ -37,12 +38,31 @@ namespace MagicBox.Providers
             {
                 //实例化用户管理类型
                 var manager = new UserManager();
-                //登陆
-                var user = manager.Login(context.UserName, context.Password);
-                if (user == null)
+                Models.IUser user = null;
+                if (context.ClientId != "seajet")
                 {
-                    context.SetError("invalid_grant", "用户名或密码不正确。");
-                    return Task.FromResult<object>(null);
+                    //登陆
+                    user = manager.Login(context.UserName, context.Password);
+                    if (user == null)
+                    {
+                        context.SetError("invalid_grant", "用户名或密码不正确。");
+                        return Task.FromResult<object>(null);
+                    }
+                }
+                if (context.ClientId == "seajet")
+                {
+                    var timestamp = context.Password.Split(';')[0];
+
+                    var startValidDate = DateTime.Now.AddMinutes(-1);
+                    var endValidDate = DateTime.Now.AddMinutes(1);
+                    var timelint = MagicBox.Common.ConvertEx.TimeStampToDateTime(timestamp);
+
+                    if ((startValidDate < timelint && endValidDate > timelint) == false)
+                    {
+                        context.SetError("invalid_grant", "登陆地址已过期。");
+                        return Task.FromResult<object>(null);
+                    }
+                    user = manager.Login(Convert.ToInt32(context.UserName));
                 }
                 #region 移动端登录
                 if (!string.IsNullOrEmpty(context.Scope[0]))
@@ -81,20 +101,6 @@ namespace MagicBox.Providers
                     //存储微信ID
                     manager.Save(user, user.UserId);
 
-                    //添加查询条件中的值openid
-                    //request.Parameter = request.Parameter.ToString().Replace("\"ConditionValue\": \"\"", "\"ConditionValue\": \"" + openid + "\"").Replace("\r\n", "");
-                    //if (json != null)
-                    //{
-                    //    //返回的JSON字段值返序列成对象
-                    //    var token = JsonConvert.DeserializeObject<OpenIdToken>(json);
-                    //    //获取OpenId
-                    //    OpenId = token.openid;
-                    //}
-                    //else
-                    //{
-                    //    WeChatSDK.RedirectErrorHtml("无法获取应该信息");
-                    //    return;
-                    //}
                 }
 
                 #endregion
@@ -118,7 +124,7 @@ namespace MagicBox.Providers
                 //存储授权会话的状态；此部分值在前端是可以看到的
                 AuthenticationProperties properties = new AuthenticationProperties(new Dictionary<string, string>()
                     {
-                        { "User",Newtonsoft.Json.JsonConvert.SerializeObject(user) },
+                        //{ "User",Newtonsoft.Json.JsonConvert.SerializeObject(user) },
                         { "UserId", user.UserId.ToString() },
                         { "UserCode", user.UserCode.ToString() },
                         { "UserName", user.UserName.ToString() },
@@ -180,14 +186,26 @@ namespace MagicBox.Providers
         /// <returns></returns>
         public override Task ValidateClientAuthentication(OAuthValidateClientAuthenticationContext context)
         {
-            // 资源所有者密码凭据未提供客户端 ID。
-            if (context.ClientId == null)
+            string clientId, clientSecret;
+            context.TryGetBasicCredentials(out clientId, out clientSecret);
+            var cli = new List<string> { "seajet", "magic" };
+            if (cli.Contains(clientId) && clientSecret == "1234")
             {
                 context.Validated();
             }
-
             return Task.FromResult<object>(null);
         }
+
+
+        public override Task GrantClientCredentials(OAuthGrantClientCredentialsContext context)
+        {
+            var oAuthIdentity = new ClaimsIdentity(context.Options.AuthenticationType);
+            oAuthIdentity.AddClaim(new Claim(ClaimTypes.Name, "magic"));
+            var ticket = new AuthenticationTicket(oAuthIdentity, new AuthenticationProperties());
+            context.Validated(ticket);
+            return base.GrantClientCredentials(context);
+        }
+
         //移动端登录
         private class WeChatCode
         {

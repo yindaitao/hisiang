@@ -26,7 +26,7 @@ Common.Convert = new function () {
         if (!length) length = 2;
         value = String(value);
         var zeros = "";
-        for (var i = 0; i < (length - value.length) ; i++)
+        for (var i = 0; i < (length - value.length); i++)
             zeros += "0";
         return zeros + value;
     };
@@ -460,7 +460,7 @@ Common.Utilities = new function () {
     }
 
     //根据JS对象下载数据到EXCEL
-    self.downloadForJS = function (data, isTitle, fields  ,fileName) {
+    self.downloadForJS = function (data, isTitle, fields, fileName) {
 
         //debugger
         var arr = []
@@ -482,7 +482,7 @@ Common.Utilities = new function () {
                 for (var y = 0; y < fields.length; y++) {//字段
                     lineArr.push(line[fields[y].Code]);
                     //if (self.isEmpty(line[fields[y].Code]) !== true) {
-                        
+
                     //}
                 }
 
@@ -545,7 +545,7 @@ Common.Utilities = new function () {
         xhr.onreadystatechange = function () {
             if (xhr.readyState === xhr.DONE) {
                 if (xhr.status === 200) {
-                    options.done(this,options.fileName);
+                    options.done(this, options.fileName);
                 }
                 else {
                     options.fail(this);
@@ -612,7 +612,7 @@ Common.Utilities = new function () {
         var count = parseInt(years);
         var oldYear = tempDate.getFullYear();
         var oldMonth = tempDate.getMonth();
-        var oldDate = tempDate.getDate()-1;
+        var oldDate = tempDate.getDate() - 1;
         var newYear = oldYear + count;
         var newDate = new Date(newYear, oldMonth, oldDate);
         //防止月份数不一致，进行微调
@@ -632,7 +632,7 @@ Common.Utilities = new function () {
         //return this.AddDays(date, days);
     }
 
-    self.AddDays=function (date, days) {
+    self.AddDays = function (date, days) {
         var nd = new Date(date);
         nd = nd.valueOf();
         nd = nd + days * 24 * 60 * 60 * 1000;
@@ -655,8 +655,8 @@ Common.Utilities = new function () {
     }
     //拼接查询条件  全局条件  当前条件
     self.ConnectConditions = function (GlobalConditions, CurrentConditions) {
-        var conds = JSON.parse(JSON.stringify(GlobalConditions));       
-        
+        var conds = JSON.parse(JSON.stringify(GlobalConditions));
+
         if (self.isEmpty(conds)) {
             conds = [];
         }
@@ -664,17 +664,52 @@ Common.Utilities = new function () {
             if (conds.length > 0 && conds[conds.length - 1]["Relationship"] !== "AND") {
                 conds[conds.length - 1]["Relationship"] = "AND";
             }
-        }        
+        }
         if (self.isEmpty(CurrentConditions.length)) {//只有一个查询对象 直接push 返回
             conds.push(CurrentConditions);
             return conds;
         }
-        
+
         for (var i = 0; i < CurrentConditions.length; i++) {
             conds.push(CurrentConditions[i]);
         }
         return conds;
     }
+
+
+    /*
+        转base64
+    */
+    self.Base64_Encode = function (str) {
+        var c1, c2, c3;
+        var base64EncodeChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        var i = 0, len = str.length, string = '';
+
+        while (i < len) {
+            c1 = str.charCodeAt(i++) & 0xff;
+            if (i === len) {
+                string += base64EncodeChars.charAt(c1 >> 2);
+                string += base64EncodeChars.charAt((c1 & 0x3) << 4);
+                string += "==";
+                break;
+            }
+            c2 = str.charCodeAt(i++);
+            if (i === len) {
+                string += base64EncodeChars.charAt(c1 >> 2);
+                string += base64EncodeChars.charAt(((c1 & 0x3) << 4) | ((c2 & 0xF0) >> 4));
+                string += base64EncodeChars.charAt((c2 & 0xF) << 2);
+                string += "=";
+                break;
+            }
+            c3 = str.charCodeAt(i++);
+            string += base64EncodeChars.charAt(c1 >> 2);
+            string += base64EncodeChars.charAt(((c1 & 0x3) << 4) | ((c2 & 0xF0) >> 4));
+            string += base64EncodeChars.charAt(((c2 & 0xF) << 2) | ((c3 & 0xC0) >> 6));
+            string += base64EncodeChars.charAt(c3 & 0x3F);
+        }
+        return string;
+    }
+
 }
 
 /**
