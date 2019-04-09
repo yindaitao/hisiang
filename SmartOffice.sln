@@ -28,6 +28,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dlls", "Dlls", "{0F3C4D88-A
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStructures", "{11E37FE2-FA62-4165-BBDA-071C890B8390}"
 	ProjectSection(SolutionItems) = preProject
+		DataStructures\Backlog.xml = DataStructures\Backlog.xml
 		DataStructures\Borrow.xml = DataStructures\Borrow.xml
 		DataStructures\BorrowRequest.xml = DataStructures\BorrowRequest.xml
 		DataStructures\Company.xml = DataStructures\Company.xml
