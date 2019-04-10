@@ -6,7 +6,8 @@
         ReimbursementRequestListViewModel: "Views/ReimbursementRequest/ReimbursementRequestListViewModel",
         ReimbursementListViewModel: "Views/Reimbursement/ReimbursementListViewModel",
         ExpendRequestListViewModel: "Views/ExpendRequest/ExpendRequestListViewModel",
-        ExpendListViewModel: "Views/Expend/ExpendListViewModel"
+        ExpendListViewModel: "Views/Expend/ExpendListViewModel",
+        BacklogListViewModel: "Views/BacklogList/BacklogListViewModel"
     }
 });
 define([
@@ -15,12 +16,14 @@ define([
     'ReimbursementListViewModel',
     'ExpendRequestListViewModel',
     'ExpendListViewModel',
+    'BacklogListViewModel'
 ], function (
     CompanyListViewModel,
-        ReimbursementRequestListViewModel,
-        ReimbursementListViewModel,
-        ExpendRequestListViewModel,
-        ExpendListViewModel
+    ReimbursementRequestListViewModel,
+    ReimbursementListViewModel,
+    ExpendRequestListViewModel,
+    ExpendListViewModel,
+    BacklogListViewModel
 ) {
         return new function () {
             var self = this;
@@ -36,8 +39,7 @@ define([
                             factory: CompanyListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
-                            },
-                            
+                            }
                         });
                         break;
 
@@ -50,7 +52,7 @@ define([
                             factory: ReimbursementRequestListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
-                            },
+                            }
                         });
                         break;
 
@@ -63,7 +65,7 @@ define([
                             factory: ReimbursementListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
-                            },
+                            }
                         });
                         break;
                     case "ExpendRequestList":
@@ -75,8 +77,7 @@ define([
                             factory: ExpendRequestListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
-                            },
-
+                            }
                         });
                         break;
                     case "ExpendList":
@@ -88,11 +89,21 @@ define([
                             factory: ExpendListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
-                            },
-
+                            }
                         });
                         break;
-
+                    case "BacklogList":
+                        //支出单
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/BacklogList/BacklogList.html",
+                            factory:BacklogListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
                     default:
                         app.message("正在建设中……");
                         return;

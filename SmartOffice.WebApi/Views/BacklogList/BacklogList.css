@@ -1,0 +1,25 @@
+﻿
+.CompanyList {
+    width: 700px;
+}
+
+.CompanyList-gridview {
+    height: 400px;
+}
+
+.Company-frame {
+    width: 800px;
+}
+
+.CompanyLines-gridview {
+    height: 150px;
+}
+
+.CompanyStatements-gridview {
+    height: 150px;
+}
+
+.CompanyImage {
+    height: 92px !important;
+    width: 92px !important;
+}

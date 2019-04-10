@@ -81,6 +81,7 @@
                                 <div class="row">
                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                    <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:imgShowEvent">测试</button>-->
                                 </div>
                                 <hr />
                                 <div id="HtmlStringTemplate-gridview" class="ReimbursementRequestLines-gridview">
@@ -92,6 +93,7 @@
                                                 <th width="120">报销日期</th>
                                                 <th width="80">金额</th>
                                                 <th width="200">备注</th>
+                                                <!--<td width="100">test</td>-->
                                                 <th width="120">附件</th>
                                                 <th width="30">下载</th>
 
@@ -118,14 +120,17 @@
                                                 <td width="200">
                                                     <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
                                                 </td>
-                                                <td width="120" data-bind="visible:Common.Utilities.isEmpty(Imgs())===true">
-                                                    <my-upload id="HtmlStringTemplate-upload"
+                                                <!--<td width="100">
+                                                    <input data-bind="value:Common.Utilities.isEmpty($data.Imgs())" />
+                                                </td>-->
+                                                <td width="120">
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===true"
                                                                params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'上传附件'
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
                                                     </my-upload>
-                                                    <input type="button" value="查看" data-bind="visible:Common.Utilities.isEmpty(Imgs())===false" />
+                                                    <input id="showImgsWindow" type="button" value="查看" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===false,click:$parent.imgShowEvent($data)" />
                                                 </td>
                                                 <td width="30">
                                                     <button type="button" class="btn btn-default btn-xs"

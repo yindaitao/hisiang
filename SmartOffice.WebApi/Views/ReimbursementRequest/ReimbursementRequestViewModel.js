@@ -190,6 +190,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
 
             //事件处理
             {
+                //图片展示
+                self.imgShowEvent = function (line) {
+                    console.log("点击了查看");
+                    console.log(line);
+
+                }
                 //删除事件
                 self.cancelEvent = function () {
                     try {
@@ -305,7 +311,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                                 for (var i in line.Imgs().split(";")) {
                                     var filePath = line.Imgs().split(";")[i];
                                     if (Common.Utilities.isEmpty(filePath)) { continue; }
-                                    debugger
+                                    console.log(location);
+                                    console.log(filePath);
                                     Common.Utilities.myXhr({
                                         url: "api/download/file",
                                         type: 'POST',
@@ -533,6 +540,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                     }
                 }
             }
+
+
+
         }
         return ReimbursementRequestViewModel;
     });
