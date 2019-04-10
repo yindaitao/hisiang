@@ -35,6 +35,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
+
+                    app.loading(false);
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
@@ -43,6 +45,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
+                                    
                                     CreateNewObject(myModel.ExpendRequest, "", self.ExpendRequest);
 
                                     flagData(true);
@@ -73,73 +76,6 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         }
 
                     }
-
-                    //gridView 初始化
-                    {
-
-                        //gridView 初始化
-                        self.ExpendRequestLineGridView.initializer({
-                            objectName: "ExpendRequestLineGridView",
-                            tableId: self.modelId + "-gridview",
-                            isNavigator: false,
-                            model: myModel.ExpendRequestLine,
-                            models: self.ExpendRequest.ExpendRequestLines,
-                        });
-
-
-                        //gridView 加载数据状态
-                        ko.computed(function () {
-                            var State = self.ExpendRequestLineGridView.loading();
-                            if (flagData() === true && State === false) {
-                                if (self.ExpendRequest.Canceled() === "Yes"//单据已取消
-                                    || self.ExpendRequest.DocStatus() === "Close"//单据已关闭
-                                    || (self.ExpendRequest.DocStatus() === "Open"
-                                        && self.ExpendRequest.Approve() === "Yes"
-                                        && self.ExpendRequest.ApproveStatus() !== "Rejected")
-                                    || (self.ExpendRequest.UIStatus() !== "New"
-                                        && self.ExpendRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                ) {
-                                    self.OrderEdit(true);  //
-                                } else {
-                                    self.OrderEdit(false);
-                                }
-                                app.loading(false);
-                            }
-                            else {
-                                app.loading(true);
-                            }
-                        });
-                    }
-
-                    /*=================================================================================*/
-                    //TODO
-                    //监控子表集合，判断是否有删除行的行为
-                    var isCalculateRunning = true;
-                    {
-                        //总计金额
-                        ko.computed(function () {
-                            self.sum.amount(0);//金额
-
-                            for (var i in self.ExpendRequest.ExpendRequestLines()) {
-                                var line = self.ExpendRequest.ExpendRequestLines()[i];
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
-                            }
-
-                            //记录状态
-                            var uiStatus = self.ExpendRequest.UIStatus();
-                            var status = self.ExpendRequest.Status();
-
-                            self.ExpendRequest.Amount(self.sum.amount());
-
-                            //回写状态
-                            self.ExpendRequest.UIStatus(uiStatus);
-                            self.ExpendRequest.Status(status);
-
-                        });
-                    }
-
-                    /*-------------------------------------------------------------*/
-                    //TODO
                 }
                 catch (e) {
                     app.message(e);
@@ -154,6 +90,11 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
 
             //关闭
             self.closing = function (data, event) {
+
+                console.log(self.ExpendRequest);
+
+
+
                 var args = {
                     modelId: self.modelId,
                 };
@@ -180,7 +121,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                 bindUIModel.DocStatus("Open");
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                
                 bindUIModel.OrganizationCode(app.user.organization());
             }
 
@@ -209,7 +150,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        Common.Utilities.ajax("api/ExpendRequest/Add", ko.toJSON(self.ExpendRequest),
+                        console.log(self.ExpendRequest);
+                        Common.Utilities.ajax("api/ExpendRequest/Save", ko.toJSON(self.ExpendRequest),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
@@ -242,6 +184,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                     try {
                         app.loading(true);
                         self.ExpendRequest.Approve("Yes");
+                        self.ExpendRequest.UIStatus("Modify");
                         self.saveEvent(null, null, null);
                     } catch (e) {
                         app.message(e);
@@ -251,6 +194,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                 //添加事件
                 self.newEvent = function () {
                     try {
+                        console.log("")
+                        
                         CreateNewObject(myModel.ExpendRequest, "", self.ExpendRequest);
                     } catch (e) {
                         app.message(e);
@@ -381,10 +326,6 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                             app.message(e);
                         }
                     }
-
-
-
-
                     //下载文件
                     self.downloadFileEvent = function (line) {
                         try {
@@ -494,21 +435,21 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
             //-------------- 漏斗选择框 -----------------------------------------------------------------------------------------------------------\\
             {
 
-                /////////////报销类型/////////////////////////////////////////////////////////
+                /////////////支出类型/////////////////////////////////////////////////////////
                 {
                     //获取执行人
-                    self.selectedExpendTypeNameEvent = function (line, conditions) {
+                    self.selectedExpendTypeNameEvent = function () {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
                             ];
-                            if (conditions) {
-                                conds = conditions;
-                            }
+                            //if (conditions) {
+                            //    conds = conditions;
+                            //}
                             var args = {
                                 url: "api/ExpendType/GetRecords",
                                 isSingle: true,
-                                title: "报销类型",
+                                title: "支出类型",
                                 searchField: "名称",
                                 primaryKey: "ExpendTypeName",
                                 init: {
@@ -528,8 +469,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    line.ExpendTypeCode(selectedData.ExpendTypeCode);
-                                    line.ExpendTypeName(selectedData.ExpendTypeName);
+                                    self.ExpendRequest.ExpendTypeCode(selectedData.ExpendTypeCode);
+                                    self.ExpendRequest.ExpendTypeName(selectedData.ExpendTypeName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -545,14 +486,15 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                     }
 
                     //执行人的值改变时触发
-                    self.changeExpendTypeNameEvent = function (line, value) {
+                    self.changeExpendTypeNameEvent = function () {
                         try {
+                            console.log("改变执行");
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "ExpendTypeName", Operation: "CONTAIN", ConditionValue: value },
                             ];
-                            //获取执行人
+                            获取执行人
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
@@ -560,7 +502,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/ExpendType/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/ExpendRequest/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     line.ExpendTypeCode(response.data[0].ExpendTypeCode);

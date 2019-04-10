@@ -128,8 +128,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                             var ExpendRequest = response.data[0];
 
                             ExpendRequest.Closed = "Yes";
-                            ExpendRequest.Canceled = "Yes"
-
+                            ExpendRequest.Canceled = "Yes";
+                            ExpendRequest.UIStatus = "Delete";
                             Common.Utilities.ajax("/api/ExpendRequest/Save", ko.toJSON(ExpendRequest), function (response) {
                                 if (response.RecordCount >= 1) {
 
@@ -188,32 +188,11 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    //var fieldName = columnName.Code;
-                    console.log(1)
-                    var Conditions = self.Conditions;
-                    var selectedBPCode = self.ExpendRequestLists.selectedBPCode();
-                    var BeginCreateDate = self.ExpendRequestLists.BeginCreateDate();
-                    var EndCreateDate = self.ExpendRequestLists.EndCreateDate();
-
-                    if (Common.Utilities.isEmpty(selectedBPCode) === false) {
-                        var thisCond = {
-                            FieldName: "BPCode", Operation: "CONTAIN", ConditionValue: selectedBPCode
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisCond);
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        return;
                     }
-
-                    if (Common.Utilities.isEmpty(BeginCreateDate) === false) {
-                        var thisConds = {
-                            FieldName: "CreateDate", Operation: "GRATER_THAN", ConditionValue: BeginCreateDate + " 00:00:00"
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisConds);
-                    }
-                    if (Common.Utilities.isEmpty(EndCreateDate) === false) {
-                        var thisConds = {
-                            FieldName: "CreateDate", Operation: "LESS_THAN", ConditionValue: EndCreateDate + " 23:59:59"
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisConds);
-                    }
+                    var fieldName = columnName.Code;
+                      
 
                     //gridView 加载数据
                     self.ExpendRequestListGridView.dataLoading({
@@ -221,11 +200,9 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         model: myExpendRequestModel.ExpendRequest,
                         models: self.ExpendRequestList,
                         data: {
-                            IsReverse: true,
                             LoadChildren: "NoLoad",
-                            Conditions: Conditions,
-                            Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
+                            Conditions: [
+                                { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue }
                             ]
                         },
                     });

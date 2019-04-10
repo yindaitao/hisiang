@@ -116,6 +116,7 @@
     <Compile Include="ReimbursementRequestManager.cs" />
     <Compile Include="ReimbursementManager.cs" />
     <Compile Include="CompanyManager.cs" />
+    <Compile Include="ExpendTypeManager.cs" />
     <Compile Include="ReimbursementTypeManager.cs" />
   </ItemGroup>
   <ItemGroup>
