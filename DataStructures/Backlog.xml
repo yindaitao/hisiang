@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<DataStructure>
+  <TableStructure>
+    <Table  Name="Backlog" Description="待办事项" Type="Simple"  ClassName="Backlog">
+      <Field Name="BaseType" Description="单据类型" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="DocEntry" Description="单据编号" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="CreateDate" Description="单据日期" DbType="datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Remark" Description="备注" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+    </Table>
+  </TableStructure>
+  <ObjectStructure>
+    <Object ObjectType="Simple" ObjectCode="Backlog" ObjectName="待办事项" TableName="Backlog" NameSpace="Backlog" IsLog="">
+      <ChildTables>
+      </ChildTables>
+    </Object>
+  </ObjectStructure>
+</DataStructure>

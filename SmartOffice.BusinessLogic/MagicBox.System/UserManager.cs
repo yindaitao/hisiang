@@ -47,6 +47,24 @@ namespace MagicBox.BusinessLogic
                 throw ex;
             }
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns></returns>
+        public IUser Login(int userId)
+        {
+            return  GetUser(userId);
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns></returns>
+        public Task<IUser> Logins(int userId)
+        {
+            return Task.FromResult<IUser>(GetUser(userId));
+        }
 
         /// <summary>
         /// 获取指定用户
@@ -76,7 +94,7 @@ namespace MagicBox.BusinessLogic
             else
                 throw new Exception(result.ResultMessage);
         }
-        
+
         /// <summary>
         /// 根据微信公众号ID获取用户信息
         /// </summary>
@@ -120,7 +138,7 @@ namespace MagicBox.BusinessLogic
             else
                 throw new Exception(result.ResultMessage);
         }
-        
+
         /// <summary>
         /// 绑定微信号
         /// </summary>
@@ -230,6 +248,6 @@ namespace MagicBox.BusinessLogic
                 throw (ex);
             }
         }
-        
+
     }
 }

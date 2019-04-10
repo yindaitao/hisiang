@@ -30,7 +30,10 @@ define(["Platform", "ChooseFormList", "/components/ChooseFormList/ChooseFormList
                             grant_type: "password",
                             username: self.UserName(),
                             password: hex_md5(self.Password())
-                        }
+                        },
+                        headers: {
+                            "Authorization": "Basic " + Common.Utilities.Base64_Encode("magic:1234")
+                        },
                     }).done(function (data) {
                         try {
                             self.loggingIn(false);
