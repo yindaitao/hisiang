@@ -17,7 +17,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
 
             //模块Id
             self.modelId = options.modelId;
-            
+
             //Model
             var myExpendRequestModel = new ExpendRequestModel();
 
@@ -26,7 +26,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
 
             //绑定对象到UI
             self.ExpendRequestList = ko.observableArray();
-            
+
 
             //ViewModel初始化
             self.initialize = function () {
@@ -45,7 +45,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         else
                             app.loading(true);
                     });
-
+                    console.log(app.user.userId());
                     //gridView 加载数据
                     self.ExpendRequestListGridView.dataLoading({
                         url: "api/ExpendRequest/GetRecords",
@@ -53,7 +53,9 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         models: self.ExpendRequestList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.Conditions,
+                            Conditions: [{
+                                FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId()
+                            }],//self.Conditions
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
@@ -192,7 +194,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         return;
                     }
                     var fieldName = columnName.Code;
-                      
+
 
                     //gridView 加载数据
                     self.ExpendRequestListGridView.dataLoading({
@@ -202,7 +204,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: [
-                                { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue }
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }
                             ]
                         },
                     });
@@ -221,7 +224,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         model: myExpendRequestModel.ExpendRequest,
                         models: self.ExpendRequestList,
                         data: {
-                            
+
                             LoadChildren: "NoLoad",
                             Conditions: cons,
                             Sorts: [
@@ -232,7 +235,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }   
+            }
 
             //根据指定的对象类型和对象内容，打开指定的单据
             var openDocument = function (app, BusinessOrderType, baseObject) {
@@ -287,7 +290,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                     app.message(e);
                 }
             }
-        
+
 
         }
         return ExpendRequestListViewModel;
