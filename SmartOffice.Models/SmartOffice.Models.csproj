@@ -54,6 +54,8 @@
     <Compile Include="Data\Enumerator.cs" />
     <Compile Include="ExpendRequest\ExpendRequest.cs" />
     <Compile Include="ExpendRequest\IExpendRequest.cs" />
+    <Compile Include="ExpendType\ExpendType.cs" />
+    <Compile Include="ExpendType\IExpendType.cs" />
     <Compile Include="Expend\Expend.cs" />
     <Compile Include="Expend\IExpend.cs" />
     <Compile Include="Leave\ILeave.cs" />

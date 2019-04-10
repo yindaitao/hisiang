@@ -16,6 +16,49 @@ namespace SmartOffice.Controllers
     {
 
         /// <summary>
+        /// 获取数据（客户主数据）
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/ExpendRequest/GetRecords")]
+        public WebApiResponse GetRecords(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ExpendRequestManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/ExpendRequest/Save")]
+        public WebApiResponse Save(ExpendRequest Entity)
+        {
+            try
+            {
+                var manager = new ExpendRequestManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
+        /// <summary>
         /// 获取单据下一个编号
         /// </summary>
         /// <returns></returns>
@@ -34,135 +77,5 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
-
-
-        /// <summary>
-        /// 获取数据（报销类型）
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/ExpendRequest/GetRecords")]
-        public WebApiResponse GetExpendRequestList(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new ExpendRequestManager();
-                return manager.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 保存
-        /// </summary>
-        /// <param name="Entity"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/ExpendRequest/Add")]
-        public WebApiResponse Add(ExpendRequest Entity)
-        {
-            try
-            {
-                var manager = new ExpendRequestManager();
-                return manager.Save(Entity, CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 保存
-        /// </summary>
-        /// <param name="Entity"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/ExpendRequest/Update")]
-        public WebApiResponse Update(ExpendRequest Entity)
-        {
-            try
-            {
-                var manager = new ExpendRequestManager();
-                return manager.Update(Entity, CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-
-        /// <summary>
-        /// 保存
-        /// </summary>
-        /// <param name="Entity"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/ExpendRequest/Delete")]
-        public WebApiResponse Delete(ExpendRequest Entity)
-        {
-            try
-            {
-                var manager = new ExpendRequestManager();
-                return manager.Delete(Entity);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/ExpendRequest/GetExpendRequests")]
-        public WebApiResponse GetRecords(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new ExpendRequestManager();
-                return manager.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/ExpendRequest/GetExpendRequestDetail")]
-        public WebApiResponse GetExpendRequestDetail(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new ExpendRequestManager();
-                return manager.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-
     }
 }

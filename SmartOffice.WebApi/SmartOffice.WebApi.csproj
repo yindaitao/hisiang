@@ -409,6 +409,7 @@
     <Content Include="Views\Models\CompanyModel.js" />
     <Content Include="Views\Models\ExpendModel.js" />
     <Content Include="Views\Models\ExpendRequestModel.js" />
+    <Content Include="Views\Models\ExpendTypeModel.js" />
     <Content Include="Views\Models\ReimbursementModel.js" />
     <Content Include="Views\Models\ReimbursementRequestModel.js" />
     <Content Include="Views\Models\ReimbursementTypeModel.js" />
@@ -788,6 +789,7 @@
     <Compile Include="Controllers\ExpendRequestController.cs" />
     <Compile Include="Controllers\ReimbursementRequestController.cs" />
     <Compile Include="Controllers\ReimbursementController.cs" />
+    <Compile Include="Controllers\ExpendTypeController.cs" />
     <Compile Include="Controllers\ReimbursementTypeController.cs" />
     <Compile Include="Controllers\WeChatController.cs" />
     <Compile Include="Download\DownloadResult.cs" />
