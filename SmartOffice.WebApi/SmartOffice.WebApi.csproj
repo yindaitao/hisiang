@@ -406,6 +406,18 @@
     <Content Include="Scripts\jquery-2.2.4.min.map" />
     <Content Include="Views\Company\company.css" />
     <Content Include="Views\Company\Company.html" />
+    <Content Include="Views\BorrowRequest\BorrowRequest.css" />
+    <Content Include="Views\BorrowRequest\BorrowRequest.html" />
+    <Content Include="Views\BorrowRequest\BorrowRequestList.html" />
+    <Content Include="Views\BorrowRequest\BorrowRequestListViewModel.js" />
+    <Content Include="Views\BorrowRequest\BorrowRequestViewModel.js" />
+    <Content Include="Views\Borrow\Borrow.css" />
+    <Content Include="Views\Borrow\Borrow.html" />
+    <Content Include="Views\Borrow\BorrowList.html" />
+    <Content Include="Views\Borrow\BorrowListViewModel.js" />
+    <Content Include="Views\Borrow\BorrowViewModel.js" />
+    <Content Include="Views\Models\BorrowModel.js" />
+    <Content Include="Views\Models\BorrowRequestModel.js" />
     <Content Include="Views\Models\CompanyModel.js" />
     <Content Include="Views\Models\ExpendModel.js" />
     <Content Include="Views\Models\ExpendRequestModel.js" />
@@ -767,7 +779,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ApplicationOAuthProvider.cs" />
+    <Compile Include="Controllers\BorrowController.cs" />
     <Compile Include="Controllers\ExpendController.cs" />
+    <Compile Include="Controllers\BorrowRequestController.cs" />
     <Compile Include="Controllers\LeaveRequestController.cs" />
     <Compile Include="Controllers\LeaveController.cs" />
     <Compile Include="Controllers\MagicBox.System\AccountController.cs" />

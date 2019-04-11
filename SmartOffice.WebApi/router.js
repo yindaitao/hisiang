@@ -6,7 +6,9 @@
         ReimbursementRequestListViewModel: "Views/ReimbursementRequest/ReimbursementRequestListViewModel",
         ReimbursementListViewModel: "Views/Reimbursement/ReimbursementListViewModel",
         ExpendRequestListViewModel: "Views/ExpendRequest/ExpendRequestListViewModel",
-        ExpendListViewModel: "Views/Expend/ExpendListViewModel"
+        ExpendListViewModel: "Views/Expend/ExpendListViewModel",
+        BorrowRequestListViewModel: "Views/BorrowRequest/BorrowRequestListViewModel",
+        BorrowListViewModel: "Views/Borrow/BorrowListViewModel"
     }
 });
 define([
@@ -15,12 +17,18 @@ define([
     'ReimbursementListViewModel',
     'ExpendRequestListViewModel',
     'ExpendListViewModel',
+    'BorrowRequestListViewModel',
+    'BorrowListViewModel'
+
 ], function (
-    CompanyListViewModel,
+        CompanyListViewModel,
         ReimbursementRequestListViewModel,
         ReimbursementListViewModel,
         ExpendRequestListViewModel,
-        ExpendListViewModel
+        ExpendListViewModel,
+        BorrowRequestListViewModel,
+        BorrowListViewModel
+        
 ) {
         return new function () {
             var self = this;
@@ -86,6 +94,32 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/Expend/ExpendList.html",
                             factory: ExpendListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+
+                        });
+                        break;
+                    case "BorrowRequestList":
+                        //借款申请单
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/BorrowRequest/BorrowRequestList.html",
+                            factory: BorrowRequestListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            },
+
+                        });
+                        break;
+                    case "BorrowList":
+                        //借款单
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Borrow/BorrowList.html",
+                            factory: BorrowListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             },

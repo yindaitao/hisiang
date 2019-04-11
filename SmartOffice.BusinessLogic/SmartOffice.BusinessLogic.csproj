@@ -92,6 +92,8 @@
     <Compile Include="Common\OpenXMl\ValidationException.cs" />
     <Compile Include="Common\OpenXMl\XmlAttribute.cs" />
     <Compile Include="Common\OpenXMl\XMLRead.cs" />
+    <Compile Include="BorrowRequestManager.cs" />
+    <Compile Include="BorrowManager.cs" />
     <Compile Include="LeaveManager.cs" />
     <Compile Include="LeaveRequestManager.cs" />
     <Compile Include="MagicBox.System\AlertMessageManager.cs" />

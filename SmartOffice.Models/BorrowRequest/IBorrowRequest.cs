@@ -1,0 +1,54 @@
+using System;
+using MagicBox;
+using MagicBox.Core;
+
+namespace SmartOffice.Models
+{
+    /// <summary>
+    /// 支出申请单
+    /// </summary>
+    public interface IBorrowRequest : IBusinessObjectBase , IDocument, IApprove
+    {
+        #region properties
+        
+        /// <summary>
+        /// 创建人名称
+        /// </summary>
+        System.String  Creator { get; set; }
+        
+        /// <summary>
+        /// 更新人名称
+        /// </summary>
+        System.String  Updator { get; set; }
+        
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        System.String  OrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        System.String  OrganizationName { get; set; }
+        
+        /// <summary>
+        /// 金额
+        /// </summary>
+        System.Decimal  Amount { get; set; }
+        
+        /// <summary>
+        /// 是否还款
+        /// </summary>
+        Enumerator.emYesOrNo  isBack { get; set; }
+        
+        /// <summary>
+        /// 还款说明
+        /// </summary>
+        System.String  BackRemark { get; set; }
+        
+        #endregion
+        #region Collection
+		
+        #endregion
+    }
+}
