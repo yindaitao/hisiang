@@ -19,13 +19,14 @@ define([
     'ExpendRequestListViewModel',
     'ExpendListViewModel',
     'BorrowRequestListViewModel',
-    'BorrowListViewModel'
+    'BorrowListViewModel',
+    'BacklogListViewModel'
 ], function (
     CompanyListViewModel,
     ReimbursementRequestListViewModel,
     ReimbursementListViewModel,
     ExpendRequestListViewModel,
-    ExpendListViewModel, BorrowRequestListViewModel, BorrowListViewModel
+    ExpendListViewModel, BorrowRequestListViewModel, BorrowListViewModel, BacklogListViewModel
 ) {
         return new function () {
             var self = this;
