@@ -53,9 +53,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         models: self.ExpendRequestList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [{
-                                FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId()
-                            }],//self.Conditions
+                            Conditions: [],//self.Conditions
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
@@ -116,12 +114,12 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         type: "Search",
                         Parameter: {
                             Conditions: [
-                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry },
+                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry, Relationship: "AND" }
                             ],
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
-                        },
+                        }
                     };
 
                     Common.Utilities.ajax("/api/ExpendRequest/GetRecords", JSON.stringify(criteria), function (response) {
@@ -204,7 +202,6 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: [
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
                                 { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }
                             ]
                         },

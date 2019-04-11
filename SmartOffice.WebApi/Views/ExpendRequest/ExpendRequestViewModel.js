@@ -57,9 +57,9 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() },
-                                            ],
-                                        },
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(),Relationship:"AND" }
+                                            ]
+                                        }
                                     };
                                     Common.Utilities.ajax("api/ExpendRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {

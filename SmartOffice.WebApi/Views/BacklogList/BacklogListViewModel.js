@@ -74,6 +74,24 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
             self.searchEvent = function (columnName, fieldValue) {
                 try {
                     //ToDo
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        return;
+                    }
+                    var fieldName = columnName.Code;
+                    console.log(columnName);
+
+                    //gridView 加载数据
+                    self.BacklogListGridView.dataLoading({
+                        url: "api/Backlog/GetRecords",
+                        model: myBlacklogModel.Blacklog,
+                        models: self.BacklogList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: [
+                                { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }
+                            ]
+                        }
+                    });
                 } catch (e) {
                     app.message(e);
                 }

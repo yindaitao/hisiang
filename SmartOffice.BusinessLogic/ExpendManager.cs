@@ -15,33 +15,16 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class ExpendManager : DocumentData<Expend>
     {
-        ///// <summary>
-        ///// 
-        ///// </summary>
-        ///// <param name="uiEntities"></param>
-        ///// <param name="currentUserId"></param>
-        ///// <returns></returns>
-        //public WebApiResponse SaveEntity(Expend diEntity, int currentUserId)
-        //{
-        //    var parser = new BusinessObjectParser();
-        //    //var diEntity = Adapter.UIModeltoDIModel<UI, DI>(parser, uiEntity, currentUserId, UIToDI);
-        //    //var cri = new Criteria();
-        //    //var result = new BusinessObjectParser().Search<IExpendLine>(cri);
-        //    //var startNum = result.BusinessObjects.Count;
-        //    //foreach (var item in diEntity.ExpendLines)
-        //    //{
-        //    //    item.LineNum = ++startNum;
-        //    //}
-
-        //    SaveApprove(parser, diEntity, currentUserId);
-
-        //    //DI model 转 UI model
-        //    //uiEntity = Adapter.DIModeltoUIModel<UI, DI>(diEntity, DIToUI, parser);
-        //    return new WebApiResponse
-        //    {
-        //        RecordCount = 1,
-        //        data = diEntity
-        //    };
-        //}
+        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            var con = cri.Conditions.New();
+            con.FieldName = "CreatorId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = currentUserId;
+            con.Relationship = Relationship.AND;
+            var response = Search(cri);
+            return response;
+        }
     }
 }

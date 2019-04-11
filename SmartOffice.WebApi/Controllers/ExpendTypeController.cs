@@ -24,7 +24,7 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/ExpendType/GetRecords")]
-        public WebApiResponse GetCustomerList(WebApiRequest request)
+        public WebApiResponse GetRecords(WebApiRequest request)
         {
             try
             {

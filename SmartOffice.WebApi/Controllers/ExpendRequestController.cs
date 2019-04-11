@@ -28,7 +28,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ExpendRequestManager();
-                return manager.GetRecords(request);
+                return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
             {

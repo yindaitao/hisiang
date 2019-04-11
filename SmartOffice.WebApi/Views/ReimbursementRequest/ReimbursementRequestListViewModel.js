@@ -17,7 +17,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
 
             //模块Id
             self.modelId = options.modelId;
-            
+
             //Model
             var myReimbursementRequestModel = new ReimbursementRequestModel();
 
@@ -26,7 +26,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
 
             //绑定对象到UI
             self.ReimbursementRequestList = ko.observableArray();
-            
+
 
             //ViewModel初始化
             self.initialize = function () {
@@ -114,12 +114,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                         type: "Search",
                         Parameter: {
                             Conditions: [
-                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry },
+                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry, Relationship: "AND" }
                             ],
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
-                        },
+                        }
                     };
 
                     Common.Utilities.ajax("/api/ReimbursementRequest/GetReimbursementRequests", JSON.stringify(criteria), function (response) {
@@ -128,9 +128,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                             var ReimbursementRequest = response.data[0];
 
                             ReimbursementRequest.Closed = "Yes";
-                            ReimbursementRequest.Canceled = "Yes"
+                            ReimbursementRequest.Canceled = "Yes";
 
-                            Common.Utilities.ajax("/api/ReimbursementRequest/Save", ko.toJSON(ReimbursementRequest), function (response) {
+                            Common.Utilities.ajax("/api/ReimbursementRequest/Delete", ko.toJSON(ReimbursementRequest), function (response) {
                                 if (response.RecordCount >= 1) {
 
                                     //gridView 加载数据
@@ -188,31 +188,11 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    //var fieldName = columnName.Code;
-                    var Conditions = self.Conditions;
-                    var selectedBPCode = self.ReimbursementRequestLists.selectedBPCode();
-                    var BeginCreateDate = self.ReimbursementRequestLists.BeginCreateDate();
-                    var EndCreateDate = self.ReimbursementRequestLists.EndCreateDate();
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        return;
+                    }
+                    var fieldName = columnName.Code;
 
-                    if (Common.Utilities.isEmpty(selectedBPCode) === false) {
-                        var thisCond = {
-                            FieldName: "BPCode", Operation: "CONTAIN", ConditionValue: selectedBPCode
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisCond);
-                    }
-
-                    if (Common.Utilities.isEmpty(BeginCreateDate) === false) {
-                        var thisConds = {
-                            FieldName: "CreateDate", Operation: "GRATER_THAN", ConditionValue: BeginCreateDate + " 00:00:00"
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisConds);
-                    }
-                    if (Common.Utilities.isEmpty(EndCreateDate) === false) {
-                        var thisConds = {
-                            FieldName: "CreateDate", Operation: "LESS_THAN", ConditionValue: EndCreateDate + " 23:59:59"
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisConds);
-                    }
 
                     //gridView 加载数据
                     self.ReimbursementRequestListGridView.dataLoading({
@@ -220,18 +200,19 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                         model: myReimbursementRequestModel.ReimbursementRequest,
                         models: self.ReimbursementRequestList,
                         data: {
-                            IsReverse: true,
                             LoadChildren: "NoLoad",
-                            Conditions: Conditions,
+                            Conditions: [
+                                { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }
+                            ],
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
-                        },
+                        }
                     });
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //advancedSearchEvent
             self.advancedSearchEvent = function (cons) {
@@ -243,7 +224,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                         model: myReimbursementRequestModel.ReimbursementRequest,
                         models: self.ReimbursementRequestList,
                         data: {
-                            
+
                             LoadChildren: "NoLoad",
                             Conditions: cons,
                             Sorts: [
@@ -254,7 +235,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                 } catch (e) {
                     app.message(e);
                 }
-            }   
+            }
 
             //根据指定的对象类型和对象内容，打开指定的单据
             var openDocument = function (app, BusinessOrderType, baseObject) {
@@ -309,7 +290,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                     app.message(e);
                 }
             }
-        
+
 
         }
         return ReimbursementRequestListViewModel;
