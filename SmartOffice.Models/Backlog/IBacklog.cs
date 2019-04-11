@@ -1,0 +1,59 @@
+using System;
+using MagicBox;
+using MagicBox.Core;
+
+namespace SmartOffice.Models
+{
+    /// <summary>
+    /// 待办事项
+    /// </summary>
+    public interface IBacklog : IBusinessObjectBase , ISimple
+    {
+        #region properties
+        
+        /// <summary>
+        /// 单据类型
+        /// </summary>
+        System.String  BaseType { get; set; }
+        
+        /// <summary>
+        /// 单据类型名称
+        /// </summary>
+        System.String  BaseTypeName { get; set; }
+        
+        /// <summary>
+        /// 单据编号
+        /// </summary>
+        System.String  DocEntry { get; set; }
+        
+        /// <summary>
+        /// 单据日期
+        /// </summary>
+        System.DateTime?  CreateDate { get; set; }
+        
+        /// <summary>
+        /// 创建人Id
+        /// </summary>
+        System.Int32  CreatorId { get; set; }
+        
+        /// <summary>
+        /// 创建人名称
+        /// </summary>
+        System.String  Creator { get; set; }
+        
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        System.String  OrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        System.String  OrganizationName { get; set; }
+        
+        #endregion
+        #region Collection
+		
+        #endregion
+    }
+}

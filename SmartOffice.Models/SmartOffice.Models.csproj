@@ -49,6 +49,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Backlog\Backlog.cs" />
+    <Compile Include="Backlog\IBacklog.cs" />
     <Compile Include="BorrowRequest\BorrowRequest.cs" />
     <Compile Include="BorrowRequest\IBorrowRequest.cs" />
     <Compile Include="Borrow\Borrow.cs" />

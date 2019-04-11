@@ -15,6 +15,9 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class LeaveManager : MasterData<ILeave>
     {
-        
+        public WebApiResponse Save(Leave entity, object currentUserId)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
