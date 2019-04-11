@@ -270,6 +270,9 @@
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
     <Content Include="Scripts\zoomify\zoomify.min.js" />
+    <Content Include="Views\BacklogList\BacklogList.css" />
+    <Content Include="Views\BacklogList\BacklogList.html" />
+    <Content Include="Views\BacklogList\BacklogListViewModel.js" />
     <Content Include="Views\Company\CompanyList.html" />
     <Content Include="Views\Company\CompanyListViewModel.js" />
     <Content Include="Views\Company\CompanyViewModel.js" />

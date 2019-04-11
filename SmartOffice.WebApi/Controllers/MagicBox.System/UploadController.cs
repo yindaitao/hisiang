@@ -86,7 +86,7 @@ namespace MagicBox.Controllers
             }
             #endregion
             //文件存放的地址
-            string filePath = ConfigurationManager.AppSettings["ItemImages"].ToString();
+            string filePath = ConfigurationManager.AppSettings["files"].ToString();
             filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
             var provider = new MyStreamProvider(filePath);
             try

@@ -730,6 +730,16 @@ Common.Validate = new function () {
         }
         return false;
     }
+    //只允许输入整数或者小数判断
+    self.isAmount = function (val) {
+        if (val.length > 0 && val != undefined) {
+            var reg = /^\d+$|^\d*\.\d+$/g;///^[0-9]+([.]{1}[0-9]+){0,1}$/;
+            if (!reg.test(val)) {
+                return true;
+            }
+        }
+        return false;
+    }
     //判断输入的字符是否为:a-z,A-Z,0-9    
     self.isString = function (val) {
         //var str = document.getElementById('str').value.trim();
@@ -743,7 +753,8 @@ Common.Validate = new function () {
         }
         return false;
     }
-    //判断输入的字符是否为中文    
+
+    //判断输入的字符是否为中文
     self.IsChinese = function (val) {
         //var str = document.getElementById('str').value.trim();
         if (val.length != 0) {

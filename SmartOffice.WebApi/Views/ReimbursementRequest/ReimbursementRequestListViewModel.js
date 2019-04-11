@@ -189,7 +189,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
             self.searchEvent = function (columnName, fieldValue) {
                 try {
                     //var fieldName = columnName.Code;
-                    console.log(1)
                     var Conditions = self.Conditions;
                     var selectedBPCode = self.ReimbursementRequestLists.selectedBPCode();
                     var BeginCreateDate = self.ReimbursementRequestLists.BeginCreateDate();

@@ -169,7 +169,7 @@ define([], function () {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
 						self.Status(true);
-						myModel.Status(true);
+                        myModel.Status(true);
 					}
 				}
 			}, self.Amount);
@@ -661,7 +661,7 @@ define([], function () {
 			self.ReimbursementRequestLines.subscribe(function (oldValue) {
 				//todo
 			}, self.ReimbursementRequestLines, "beforeChange");
-			self.ReimbursementRequestLines.subscribe(function (newValue) {
+            self.ReimbursementRequestLines.subscribe(function (newValue) {
                 for (var i in newValue) {
                     var line = newValue[i];
                     if (line.Status() === true || line.UIStatus() !== "Original") {

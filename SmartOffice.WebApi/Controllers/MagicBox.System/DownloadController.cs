@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Web;
 using System.Web.Http;
 
 namespace NewMediaOperationalPlatform.WebApi.Controllers.MagicBox.System
@@ -23,7 +24,9 @@ namespace NewMediaOperationalPlatform.WebApi.Controllers.MagicBox.System
         {
             try
             {
-                var stream = new FileStream(file, FileMode.Open);
+                string tmpRootDir = HttpContext.Current.Request.PhysicalApplicationPath;//获取程序根目录  
+                string imagesurl2 = tmpRootDir + file.Replace(@"/", @"\"); //转换成绝对路径 
+                var stream = new FileStream(imagesurl2, FileMode.Open);
                 var result = new DownloadResult(stream);
                 return result;
             }

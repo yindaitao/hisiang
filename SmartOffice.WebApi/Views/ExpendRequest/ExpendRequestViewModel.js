@@ -438,7 +438,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                 /////////////支出类型/////////////////////////////////////////////////////////
                 {
                     //获取执行人
-                    self.selectedExpendTypeNameEvent = function () {
+                    self.selectedExpendTypeNameEvent = function (line, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
@@ -473,10 +473,11 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                     self.ExpendRequest.ExpendTypeName(selectedData.ExpendTypeName);
                                 },
                                 noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        line.ExpendTypeCode(null);
-                                        line.ExpendTypeName(null);
-                                    }
+                                    //if (conditions) {
+                                    //    //当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.ExpendTypeCode(null);
+                                    //    line.ExpendTypeName(null);
+                                    //}
                                 }
                             }
                             Common.ChooseFormList.show(app, args);
@@ -488,13 +489,11 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                     //执行人的值改变时触发
                     self.changeExpendTypeNameEvent = function () {
                         try {
-                            console.log("改变执行");
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "ExpendTypeName", Operation: "CONTAIN", ConditionValue: value },
                             ];
-                            获取执行人
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
