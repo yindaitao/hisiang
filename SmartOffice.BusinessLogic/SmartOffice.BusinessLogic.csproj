@@ -123,13 +123,13 @@
     <Compile Include="ReimbursementTypeManager.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\SmartOffice.Models\SmartOffice.Models.csproj">
       <Project>{f706a2f5-de13-4519-abc5-7c2842ce2252}</Project>
       <Name>SmartOffice.Models</Name>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
