@@ -9,6 +9,7 @@
         ExpendListViewModel: "Views/Expend/ExpendListViewModel",
         BorrowRequestListViewModel: "Views/BorrowRequest/BorrowRequestListViewModel",
         BorrowListViewModel: "Views/Borrow/BorrowListViewModel"
+        BacklogListViewModel: "Views/BacklogList/BacklogListViewModel"
     }
 });
 define([
@@ -17,18 +18,12 @@ define([
     'ReimbursementListViewModel',
     'ExpendRequestListViewModel',
     'ExpendListViewModel',
-    'BorrowRequestListViewModel',
-    'BorrowListViewModel'
-
 ], function (
-        CompanyListViewModel,
+    CompanyListViewModel,
         ReimbursementRequestListViewModel,
         ReimbursementListViewModel,
         ExpendRequestListViewModel,
-        ExpendListViewModel,
-        BorrowRequestListViewModel,
-        BorrowListViewModel
-        
+        ExpendListViewModel
 ) {
         return new function () {
             var self = this;
@@ -44,8 +39,7 @@ define([
                             factory: CompanyListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
-                            },
-                            
+                            }
                         });
                         break;
 
@@ -58,7 +52,7 @@ define([
                             factory: ReimbursementRequestListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
-                            },
+                            }
                         });
                         break;
 
@@ -71,7 +65,7 @@ define([
                             factory: ReimbursementListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
-                            },
+                            }
                         });
                         break;
                     case "ExpendRequestList":
@@ -83,8 +77,7 @@ define([
                             factory: ExpendRequestListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
-                            },
-
+                            }
                         });
                         break;
                     case "ExpendList":
@@ -96,34 +89,19 @@ define([
                             factory: ExpendListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
-                            },
-
+                            }
                         });
                         break;
-                    case "BorrowRequestList":
-                        //借款申请单
+                    case "BacklogList":
+                        //支出单
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
-                            htmlURL: "Views/BorrowRequest/BorrowRequestList.html",
-                            factory: BorrowRequestListViewModel,
+                            htmlURL: "Views/BacklogList/BacklogList.html",
+                            factory:BacklogListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
-                            },
-
-                        });
-                        break;
-                    case "BorrowList":
-                        //借款单
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Borrow/BorrowList.html",
-                            factory: BorrowListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            },
-
+                            }
                         });
                         break;
 
