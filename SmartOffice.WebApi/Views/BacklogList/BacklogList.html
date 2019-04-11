@@ -13,6 +13,48 @@
                 </div>
                 <div class="viewform-body">
                     <div class="CompanyList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,searchEvent:searchEvent"></my-listfromtoolbar>
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="CompanyList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="23">
+                                                <input type="checkbox">
+                                            </th>
+                                            <th width="80">类型名称</th>
+                                            <th width="80">编码</th>
+                                            <th width="120">备注</th>
+                                            <th width="60">创建人</th>
+                                            <th width="80">创建时间</th>
+                                            <th width="60">创建部门</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:BacklogList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <th width="23">
+                                                <input type="checkbox" data-bind="checked:Choosed">
+                                            </th>
+                                            <td width="80">
+                                                <a href="#" data-bind="text:BaseTypeName,click:$parent.openDetail"></a>
+                                            </td>
+                                            <td width="80">
+                                                <a href="#" data-bind="text:DocEntry,click:$parent.openDetail"></a>
+                                            </td>
+
+                                            <td width="120" data-bind="text:Remarks"></td>
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="80" data-bind="text:CreateDate"></td>
+                                            <td width="60" data-bind="text:OrganizationName"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="viewform-footer">
