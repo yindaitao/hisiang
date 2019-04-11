@@ -273,6 +273,16 @@
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
+    <Content Include="Views\BorrowRequest\BorrowRequest.css" />
+    <Content Include="Views\BorrowRequest\BorrowRequest.html" />
+    <Content Include="Views\BorrowRequest\BorrowRequestList.html" />
+    <Content Include="Views\BorrowRequest\BorrowRequestListViewModel.js" />
+    <Content Include="Views\BorrowRequest\BorrowRequestViewModel.js" />
+    <Content Include="Views\Borrow\Borrow.css" />
+    <Content Include="Views\Borrow\Borrow.html" />
+    <Content Include="Views\Borrow\BorrowList.html" />
+    <Content Include="Views\Borrow\BorrowListViewModel.js" />
+    <Content Include="Views\Borrow\BorrowViewModel.js" />
     <Content Include="Views\Company\CompanyList.html" />
     <Content Include="Views\Company\CompanyListViewModel.js" />
     <Content Include="Views\Company\CompanyViewModel.js" />
@@ -772,6 +782,8 @@
   <ItemGroup>
     <Compile Include="ApplicationOAuthProvider.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
+    <Compile Include="Controllers\BorrowController.cs" />
+    <Compile Include="Controllers\BorrowRequestController.cs" />
     <Compile Include="Controllers\ExpendController.cs" />
     <Compile Include="Controllers\LeaveRequestController.cs" />
     <Compile Include="Controllers\LeaveController.cs" />
