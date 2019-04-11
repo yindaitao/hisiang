@@ -1,0 +1,25 @@
+﻿
+.BorrowRequestList {
+    width: 700px;
+}
+
+.BorrowRequestList-gridview {
+    height: 400px;
+}
+
+.BorrowRequest-frame {
+    width: 800px;
+}
+
+.BorrowRequestLines-gridview {
+    height: 150px;
+}
+
+.BorrowRequestStatements-gridview {
+    height: 150px;
+}
+
+.BorrowRequestImage {
+    height: 92px !important;
+    width: 92px !important;
+}

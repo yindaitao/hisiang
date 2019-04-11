@@ -51,6 +51,10 @@
   <ItemGroup>
     <Compile Include="Backlog\Backlog.cs" />
     <Compile Include="Backlog\IBacklog.cs" />
+    <Compile Include="BorrowRequest\BorrowRequest.cs" />
+    <Compile Include="BorrowRequest\IBorrowRequest.cs" />
+    <Compile Include="Borrow\Borrow.cs" />
+    <Compile Include="Borrow\IBorrow.cs" />
     <Compile Include="Company\Company.cs" />
     <Compile Include="Company\ICompany.cs" />
     <Compile Include="Data\Enumerator.cs" />
