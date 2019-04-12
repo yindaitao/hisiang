@@ -50,6 +50,14 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ReimbursementManager();
+                if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                {
+                    return manager.Save(Entity, CurrentUserId, 1);//作废处理
+                }
+                if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No&&Entity.Closed== MagicBox.Core.Data.Enumerator.emYesOrNo.Yes&&Entity.DocStatus== MagicBox.Core.Data.Enumerator.emDocStatus.Close)
+                {
+                    return manager.Save(Entity, CurrentUserId, 2);//完结处理
+                }
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
@@ -70,7 +78,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ReimbursementManager();
-                return manager.GetRecords(request, CurrentUserId);
+                return manager.GetRecords(request);
             }
             catch (Exception ex)
             {

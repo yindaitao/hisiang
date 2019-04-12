@@ -78,6 +78,26 @@ namespace SmartOffice
             Breastfeeding,
 
         }
+
+        /// <summary>
+        /// 最终状态类型
+        /// </summary>
+        public enum emFinalState
+        {
+
+            [Value("W")]
+            [Description("未完结")]
+            Waitting,
+
+            [Value("F")]
+            [Description("已完结")]
+            Finish,
+
+            [Value("D")]
+            [Description("已作废")]
+            Delete,
+
+        }
     }
 }
 

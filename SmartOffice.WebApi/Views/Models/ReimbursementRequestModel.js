@@ -532,7 +532,22 @@ define([], function () {
 					}
 				}
 			}, self.DocStatus);
-			
+
+            //最终状态
+            self.FinalState = ko.observable(entity.FinalState);
+            self.FinalState.subscribe(function (oldValue) {
+                //todo
+            }, self.FinalState, "beforeChange");
+            self.FinalState.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.FinalState);
+
 			//部门编码
 			self.OrganizationCode = ko.observable(entity.OrganizationCode);
 			self.OrganizationCode.subscribe(function (oldValue) {

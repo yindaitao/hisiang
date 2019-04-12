@@ -70,7 +70,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ExpendManager();
-                return manager.GetRecords(request, CurrentUserId);
+                return manager.GetRecords(request);
             }
             catch (Exception ex)
             {

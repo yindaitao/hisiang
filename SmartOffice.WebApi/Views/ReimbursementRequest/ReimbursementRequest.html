@@ -27,10 +27,10 @@
                             </div>
 
                             <div class="col-sm-1">
-                                <!-- ko if:ReimbursementRequest.Canceled()==='Yes'-->
+                                <!-- ko if:(ReimbursementRequest.Canceled()==='Yes'||ReimbursementRequest.FinalState()==='Delete')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:ReimbursementRequest.Approve()==="Yes" -->
+                                <!-- ko if:(ReimbursementRequest.Approve()==="Yes"&&ReimbursementRequest.FinalState()==='Waitting') -->
                                 <!-- ko if:ReimbursementRequest.ApproveStatus()==="Pending" -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
@@ -38,8 +38,11 @@
                                 <span class="label label-danger label-tag-lg">已拒绝</span>
                                 <!-- /ko -->
                                 <!-- ko if: (ReimbursementRequest.Closed()==='Yes' && ReimbursementRequest.DocStatus()==='Close')-->
-                                <span class="label label-success label-tag-lg">已结单</span>
+                                <span class="label label-success label-tag-lg">审批完成</span>
                                 <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if:ReimbursementRequest.FinalState()==='Finish' -->
+                                <span class="label label-success label-tag-lg">已结案</span>
                                 <!-- /ko -->
                             </div>
                         </div>
