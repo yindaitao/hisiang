@@ -102,7 +102,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
             self.deleteEvent = function () {
                 try {
                     var sy = self.ExpendRequestListGridView.selectedRow;
-                    if (sy.Approve() == "Yes" && sy.ApproveStatus() !== "Rejected") {
+                    if (sy.Approve() === "Yes" && sy.ApproveStatus() !== "Rejected") {
                         app.message("单据已提交 不允许作废！");
                         return;
                     }
