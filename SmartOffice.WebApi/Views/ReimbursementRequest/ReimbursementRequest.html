@@ -114,8 +114,13 @@
                                                     </my-inputselectbox>
                                                 </td>
                                                 <td width="120">
-                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate-'+($index()+1),
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
                                                        bindField:DocDate,bindTitle:'报销日期'"></my-inputdatebox>
+                                                    <!--<my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
+                                                                                                 bindField:EffectiveDate,
+                                                                                                 bindTitle:'报销日期'">
+                                                    </my-inputdatebox>-->
+
                                                 </td>
                                                 <td width="80">
                                                     <input type="text" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">

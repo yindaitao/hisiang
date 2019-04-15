@@ -274,6 +274,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                 //添加行
                 self.newLineEvent = function () {
                     try {
+                        debugger
                         self.ReimbursementRequestLineGridView.addRow({
                             DocEntry: self.ReimbursementRequest.DocEntry(),
                             LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
@@ -282,6 +283,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                             UIStatus: "New",
                             LineStatus: "Open"
                         });
+                        console.log(self.ReimbursementRequestLineGridView);
                         self.ReimbursementRequest.UIStatus("Modify");
 
                     } catch (e) {
