@@ -14,7 +14,7 @@
                 <div class="viewform-body small">
                     <div class="ReimbursementRequest-frame">
                         <div class="row">
-
+                            <!--ko if:ReimbursementRequest.Canceled()!=='Yes'-->
                             <div class="col-sm-9">
                                 <!-- ko if:ReimbursementRequest.Approve()!=="Yes" -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
@@ -25,7 +25,10 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
                                 <!-- /ko -->
                             </div>
-
+                            <!-- /ko -->
+                            <!--ko if:ReimbursementRequest.Canceled()==='Yes'-->
+                            <div class="col-sm-9"></div>
+                            <!-- /ko -->
                             <div class="col-sm-1">
                                 <!-- ko if:(ReimbursementRequest.Canceled()==='Yes'||ReimbursementRequest.FinalState()==='Delete')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
@@ -116,14 +119,9 @@
                                                 <td width="120">
                                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
                                                        bindField:DocDate,bindTitle:'报销日期'"></my-inputdatebox>
-                                                    <!--<my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
-                                                                                                 bindField:EffectiveDate,
-                                                                                                 bindTitle:'报销日期'">
-                                                    </my-inputdatebox>-->
-
                                                 </td>
                                                 <td width="80">
-                                                    <input type="text" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                    <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </td>
                                                 <td width="200">
                                                     <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
@@ -132,7 +130,7 @@
                                                     <input data-bind="value:Common.Utilities.isEmpty($data.Imgs())" />
                                                 </td>-->
                                                 <td width="120">
-                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===true"
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:(Common.Utilities.isEmpty($data.Imgs())===true&&$parent.OrderEdit===true)"
                                                                params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'上传附件'
                                                                            ,autoClosedUploadForm:true

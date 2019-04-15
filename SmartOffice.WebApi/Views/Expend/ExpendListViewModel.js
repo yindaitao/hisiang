@@ -188,31 +188,13 @@ define(['Enumerator', 'ExpendModel', 'ExpendViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    //var fieldName = columnName.Code;
-                    console.log(1)
-                    var Conditions = self.Conditions;
-                    var selectedBPCode = self.ExpendLists.selectedBPCode();
-                    var BeginCreateDate = self.ExpendLists.BeginCreateDate();
-                    var EndCreateDate = self.ExpendLists.EndCreateDate();
-
-                    if (Common.Utilities.isEmpty(selectedBPCode) === false) {
-                        var thisCond = {
-                            FieldName: "BPCode", Operation: "CONTAIN", ConditionValue: selectedBPCode
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisCond);
-                    }
-
-                    if (Common.Utilities.isEmpty(BeginCreateDate) === false) {
-                        var thisConds = {
-                            FieldName: "CreateDate", Operation: "GRATER_THAN", ConditionValue: BeginCreateDate + " 00:00:00"
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisConds);
-                    }
-                    if (Common.Utilities.isEmpty(EndCreateDate) === false) {
-                        var thisConds = {
-                            FieldName: "CreateDate", Operation: "LESS_THAN", ConditionValue: EndCreateDate + " 23:59:59"
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisConds);
+                    var conds = [];
+                    if (!Common.Utilities.isEmpty(fieldValue)) {
+                        if (Common.Utilities.isEmpty(columnName.Code)) {
+                            app.message("请选择查询依据的字段名称");
+                            return;
+                        }
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
 
                     //gridView 加载数据
@@ -223,16 +205,16 @@ define(['Enumerator', 'ExpendModel', 'ExpendViewModel'],
                         data: {
                             IsReverse: true,
                             LoadChildren: "NoLoad",
-                            Conditions: Conditions,
+                            Conditions: conds,
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
-                        },
+                        }
                     });
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //advancedSearchEvent
             self.advancedSearchEvent = function (cons) {

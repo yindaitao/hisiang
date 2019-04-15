@@ -17,7 +17,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
 
             //模块Id
             self.modelId = options.modelId;
-            
+
             //Model
             var myReimbursementModel = new ReimbursementModel();
 
@@ -26,7 +26,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
 
             //绑定对象到UI
             self.ReimbursementList = ko.observableArray();
-            
+
 
             //ViewModel初始化
             self.initialize = function () {
@@ -188,31 +188,13 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    //var fieldName = columnName.Code;
-                    console.log(1)
-                    var Conditions = self.Conditions;
-                    var selectedBPCode = self.ReimbursementLists.selectedBPCode();
-                    var BeginCreateDate = self.ReimbursementLists.BeginCreateDate();
-                    var EndCreateDate = self.ReimbursementLists.EndCreateDate();
-
-                    if (Common.Utilities.isEmpty(selectedBPCode) === false) {
-                        var thisCond = {
-                            FieldName: "BPCode", Operation: "CONTAIN", ConditionValue: selectedBPCode
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisCond);
-                    }
-
-                    if (Common.Utilities.isEmpty(BeginCreateDate) === false) {
-                        var thisConds = {
-                            FieldName: "CreateDate", Operation: "GRATER_THAN", ConditionValue: BeginCreateDate + " 00:00:00"
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisConds);
-                    }
-                    if (Common.Utilities.isEmpty(EndCreateDate) === false) {
-                        var thisConds = {
-                            FieldName: "CreateDate", Operation: "LESS_THAN", ConditionValue: EndCreateDate + " 23:59:59"
-                        };
-                        Conditions = Common.Utilities.ConnectConditions(Conditions, thisConds);
+                    var conds = [];
+                    if (!Common.Utilities.isEmpty(fieldValue)) {
+                        if (Common.Utilities.isEmpty(columnName.Code)) {
+                            app.message("请选择查询依据的字段名称");
+                            return;
+                        }
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
 
                     //gridView 加载数据
@@ -223,7 +205,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                         data: {
                             IsReverse: true,
                             LoadChildren: "NoLoad",
-                            Conditions: Conditions,
+                            Conditions: conds,
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
@@ -244,7 +226,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                         model: myReimbursementModel.Reimbursement,
                         models: self.ReimbursementList,
                         data: {
-                            
+
                             LoadChildren: "NoLoad",
                             Conditions: cons,
                             Sorts: [
@@ -255,7 +237,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }   
+            }
 
             //根据指定的对象类型和对象内容，打开指定的单据
             var openDocument = function (app, BusinessOrderType, baseObject) {
@@ -310,7 +292,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     app.message(e);
                 }
             }
-        
+
 
         }
         return ReimbursementListViewModel;

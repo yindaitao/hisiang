@@ -188,11 +188,14 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
-                        return;
+                    var conds = [];
+                    if (!Common.Utilities.isEmpty(fieldValue)) {
+                        if (Common.Utilities.isEmpty(columnName.Code)) {
+                            app.message("请选择查询依据的字段名称");
+                            return;
+                        }
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-                    var fieldName = columnName.Code;
-
 
                     //gridView 加载数据
                     self.BorrowRequestListGridView.dataLoading({
@@ -201,15 +204,13 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                         models: self.BorrowRequestList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [
-                                { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }
-                            ]
+                            Conditions: conds
                         }
                     });
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //advancedSearchEvent
             self.advancedSearchEvent = function (cons) {

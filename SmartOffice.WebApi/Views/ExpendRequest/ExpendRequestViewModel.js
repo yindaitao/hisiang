@@ -85,18 +85,13 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
 
             self.sum = {
                 //金额
-                amount: ko.observable(0),
+                amount: ko.observable(0)
             }
 
             //关闭
             self.closing = function (data, event) {
-
-                console.log(self.ExpendRequest);
-
-
-
                 var args = {
-                    modelId: self.modelId,
+                    modelId: self.modelId
                 };
                 if (self.isSave()) {
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
@@ -150,7 +145,6 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        console.log(self.ExpendRequest);
                         Common.Utilities.ajax("api/ExpendRequest/Save", ko.toJSON(self.ExpendRequest),
                             //执行成功
                             function (response) {
@@ -161,7 +155,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.ExpendRequest(response.data));
-                                        self.newEvent();
+                                        self.isSave(false);
+                                        //self.newEvent();
                                     }
                                     app.message("保存成功！");
                                 }
@@ -194,8 +189,6 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                 //添加事件
                 self.newEvent = function () {
                     try {
-                        console.log("")
-                        
                         CreateNewObject(myModel.ExpendRequest, "", self.ExpendRequest);
                     } catch (e) {
                         app.message(e);

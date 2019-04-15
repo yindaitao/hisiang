@@ -188,12 +188,14 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
-                        return;
+                    var conds = [];
+                    if (!Common.Utilities.isEmpty(fieldValue)) {
+                        if (Common.Utilities.isEmpty(columnName.Code)) {
+                            app.message("请选择查询依据的字段名称");
+                            return;
+                        }
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-                    var fieldName = columnName.Code;
-
-
                     //gridView 加载数据
                     self.ReimbursementRequestListGridView.dataLoading({
                         url: "api/ReimbursementRequest/GetReimbursementRequests",
@@ -201,9 +203,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                         models: self.ReimbursementRequestList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [
-                                { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }
-                            ],
+                            Conditions: conds,
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]

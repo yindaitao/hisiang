@@ -15,7 +15,6 @@
                     <div class="BorrowRequestList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,newEvent:newEvent
-                                            ,deleteEvent:deleteEvent
                                             ,searchEvent:searchEvent
                                             ,advancedSearchEvent:advancedSearchEvent
                                             ,exportEvent:exportEvent"></my-listfromtoolbar>
@@ -26,9 +25,9 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="23">
+                                            <!--<th width="23">
                                                 <input type="checkbox">
-                                            </th>
+                                            </th>-->
 
 
                                             <th width="80" data-field="DocEntry">单据编号</th>
@@ -55,9 +54,9 @@
                                     <tbody data-bind="foreach:BorrowRequestList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <th width="23">
+                                            <!--<th width="23">
                                                 <input type="checkbox" data-bind="checked:Choosed">
-                                            </th>
+                                            </th>-->
 
                                             <td width="80">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>

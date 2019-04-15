@@ -24,9 +24,9 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="23">
+                                            <!--<th width="23">
                                                 <input type="checkbox">
-                                            </th>
+                                            </th>-->
 
                                             <th width="80">单据编号</th>
                                             <th width="100">部门名称</th>
@@ -48,9 +48,9 @@
                                     <tbody data-bind="foreach:ExpendList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <th width="23">
+                                            <!--<th width="23">
                                                 <input type="checkbox" data-bind="checked:Choosed">
-                                            </th>
+                                            </th>-->
 
                                             <td width="80">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>

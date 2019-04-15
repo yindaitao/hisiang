@@ -63,7 +63,6 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                                     };
                                     Common.Utilities.ajax("api/BorrowRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
-                                            console.log(response);
                                             Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data[0], self.BorrowRequest);
 
                                         }
@@ -90,13 +89,8 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
 
             //关闭
             self.closing = function (data, event) {
-
-                console.log(self.BorrowRequest);
-
-
-
                 var args = {
-                    modelId: self.modelId,
+                    modelId: self.modelId
                 };
                 if (self.isSave()) {
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
@@ -150,7 +144,6 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        console.log(self.BorrowRequest);
                         self.BorrowRequest.DocNum(self.BorrowRequest.DocEntry());
                         Common.Utilities.ajax("api/BorrowRequest/Save", ko.toJSON(self.BorrowRequest),
                             //执行成功
@@ -162,7 +155,8 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.BorrowRequest(response.data));
-                                        self.newEvent();
+                                        self.isSave(false);
+                                        //self.newEvent();
                                     }
                                     app.message("保存成功！");
                                 }
@@ -195,8 +189,6 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 //添加事件
                 self.newEvent = function () {
                     try {
-                        console.log("")
-                        
                         CreateNewObject(myModel.BorrowRequest, "", self.BorrowRequest);
                     } catch (e) {
                         app.message(e);

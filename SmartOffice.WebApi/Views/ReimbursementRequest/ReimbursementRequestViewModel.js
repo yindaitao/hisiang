@@ -54,13 +54,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() },
-                                            ],
-                                        },
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                                            ]
+                                        }
                                     };
                                     Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
-
                                             Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
 
                                         }
@@ -122,11 +121,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                             var _uiStatus = ""; var _status = "";
                             for (var i in self.ReimbursementRequest.ReimbursementRequestLines()) {
                                 var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
-                                console.log(Common.Convert.ToDouble(line.Amount()));
-                                //if (Common.Validate.isAmount(line.Amount())) {
-                                //    app.message("输入金额不正确");
-                                //    return false;
-                                //}
                                 self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
                                 _uiStatus = line.UIStatus(); _status = line.Status();
                             }
@@ -186,16 +180,13 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.OrganizationCode(app.user.organization());
-            }
+            };
 
             //事件处理
             {
                 //图片展示
                 self.imgShowEvent = function (line) {
-                    console.log("点击了查看");
-                    console.log(line);
-
-                }
+                };
                 //删除事件
                 self.cancelEvent = function () {
                     try {
@@ -204,13 +195,13 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                                 app.loading(true);
                                 self.ReimbursementRequest.Canceled("Yes");
                                 self.ReimbursementRequest.UIStatus("Modify");
-                                save();
+                                self.saveEvent();
                             }
                         });
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //被删除行的集合
                 var DeleteDataList = [];
@@ -233,7 +224,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.ReimbursementRequest(response.data));
-                                        self.newEvent();
+                                        self.isSave(false);
+                                        //self.newEvent();
                                     }
                                     app.message("保存成功！");
                                 }
@@ -260,7 +252,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //添加事件
                 self.newEvent = function () {
@@ -269,27 +261,25 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //添加行
                 self.newLineEvent = function () {
                     try {
-                        debugger
                         self.ReimbursementRequestLineGridView.addRow({
                             DocEntry: self.ReimbursementRequest.DocEntry(),
                             LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                             VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                            DocDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                            DocDate: (new Date()).format("yyyy-MM-dd"),
                             UIStatus: "New",
                             LineStatus: "Open"
                         });
-                        console.log(self.ReimbursementRequestLineGridView);
                         self.ReimbursementRequest.UIStatus("Modify");
 
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //删除行
                 self.deleteLineEvent = function () {
@@ -313,8 +303,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                                 for (var i in line.Imgs().split(";")) {
                                     var filePath = line.Imgs().split(";")[i];
                                     if (Common.Utilities.isEmpty(filePath)) { continue; }
-                                    console.log(location);
-                                    console.log(filePath);
                                     Common.Utilities.myXhr({
                                         url: "api/download/file",
                                         type: 'POST',
@@ -366,11 +354,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList'],
                                     files = line.Imgs();
                                 }
                                 line.Imgs(files + fileObject[0].filePath + ";");
-                                console.log(line);
                             } catch (e) {
                                 app.message(e);
                             }
-                        }
+                        };
 
                     }
 
