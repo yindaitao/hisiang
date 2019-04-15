@@ -100,7 +100,8 @@
                                                 <th width="80">金额</th>
                                                 <th width="200">备注</th>
                                                 <!--<td width="100">test</td>-->
-                                                <th width="120">附件</th>
+                                                <th width="100">上传附件</th>
+                                                <th width="100">查看附件</th>
                                                 <th width="30">下载</th>
 
                                             </tr>
@@ -129,18 +130,20 @@
                                                 <!--<td width="100">
                                                     <input data-bind="value:Common.Utilities.isEmpty($data.Imgs())" />
                                                 </td>-->
-                                                <td width="120">
-                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:(Common.Utilities.isEmpty($data.Imgs())===true&&$parent.OrderEdit===true)"
+                                                <td width="100">
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:($parent.ReimbursementRequest.Approve()!=='Yes'&&$parent.ReimbursementRequest.Canceled()!=='Yes')"
                                                                params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'上传附件'
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
                                                     </my-upload>
+                                                </td>
+                                                <td width="100">
                                                     <input id="showImgsWindow" type="button" value="查看" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===false,click:$parent.imgShowEvent($data)" />
                                                 </td>
                                                 <td width="30">
                                                     <button type="button" class="btn btn-default btn-xs"
-                                                            data-bind="click:$parent.downloadFileEvent,disable:Common.Utilities.isEmpty(Imgs())===true">
+                                                            data-bind="click:$parent.downloadFileEvent,disable:(Common.Utilities.isEmpty(Imgs())===true&&Common.Utilities.isEmpty($data.Imgs())===false)">
                                                         <span class="glyphicon glyphicon-download" aria-hidden="true"></span>
                                                     </button>
                                                 </td>

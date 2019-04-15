@@ -45,7 +45,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
-                                    
+
                                     CreateNewObject(myModel.BorrowRequest, "", self.BorrowRequest);
 
                                     flagData(true);
@@ -57,7 +57,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(),Relationship:"AND" }
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
                                             ]
                                         }
                                     };
@@ -84,8 +84,8 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
 
             self.sum = {
                 //金额
-                amount: ko.observable(0),
-            }
+                amount: ko.observable(0)
+            };
 
             //关闭
             self.closing = function (data, event) {
@@ -115,9 +115,9 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 bindUIModel.DocStatus("Open");
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                
+
                 bindUIModel.OrganizationCode(app.user.organization());
-            }
+            };
 
             //事件处理
             {
@@ -129,13 +129,13 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                                 app.loading(true);
                                 self.BorrowRequest.Canceled("Yes");
                                 self.BorrowRequest.UIStatus("Modify");
-                                save();
+                                self.saveEvent();
                             }
                         });
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //被删除行的集合
                 var DeleteDataList = [];
@@ -172,7 +172,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //提交审批
                 self.submitApproveEvent = function () {
@@ -184,7 +184,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //添加事件
                 self.newEvent = function () {
@@ -193,9 +193,9 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
-               
+
 
 
                 //审批过程
@@ -209,10 +209,10 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
             }
 
-        }
+        };
         return BorrowRequestViewModel;
     });
