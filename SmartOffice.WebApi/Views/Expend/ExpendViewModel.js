@@ -3,7 +3,7 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ExpendModel: "Views/Models/ExpendModel",
+        ExpendModel: "Views/Models/ExpendModel"
     },
 });
 define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
@@ -54,9 +54,9 @@ define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() },
-                                            ],
-                                        },
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                            ]
+                                        }
                                     };
                                     Common.Utilities.ajax("api/Expend/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
@@ -83,7 +83,7 @@ define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
                             model: myModel.ExpendLine,
-                            models: self.Expend.ExpendLines,
+                            models: self.Expend.ExpendLines
                         });
 
 
@@ -149,13 +149,13 @@ define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
 
             self.sum = {
                 //金额
-                amount: ko.observable(0),
-            }
+                amount: ko.observable(0)
+            };
 
             //关闭
             self.closing = function (data, event) {
                 var args = {
-                    modelId: self.modelId,
+                    modelId: self.modelId
                 };
                 if (self.isSave()) {
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
@@ -180,7 +180,7 @@ define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
                 bindUIModel.DocStatus("Open");
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                //bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.OrganizationCode(app.user.organization());
             }
 
@@ -264,7 +264,7 @@ define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
                             DocEntry: self.Expend.DocEntry(),
                             LineNum: Common.Utilities.GetNextLineNum(self.Expend.ExpendLines().concat(DeleteDataList)),
                             VisOrder: Common.Utilities.GetNextLineNum(self.Expend.ExpendLines().concat(DeleteDataList)),
-                            DocDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                            //DocDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
                             UIStatus: "New",
                             LineStatus: "Open"
                         });

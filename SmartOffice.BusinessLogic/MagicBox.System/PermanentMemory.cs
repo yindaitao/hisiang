@@ -112,6 +112,94 @@ namespace MagicBox.BusinessLogic
                         }
                         #endregion
                         break;
+                    case "ExpendRequest":
+                        #region 支出
+                        switch ((bo as IApprove).ApproveStatus)
+                        {
+                            //审批通过后
+                            case Core.Data.Enumerator.emApproveStatus.Approved:
+                                //保存支出单
+                                IExpendRequest extendrequest = (bo as IExpendRequest);
+                                extendrequest.Closed= Core.Data.Enumerator.emYesOrNo.Yes;
+                                extendrequest.DocStatus= Core.Data.Enumerator.emDocStatus.Close;
+                                var ret = parser.Save<IExpendRequest>(extendrequest);
+                                if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                Expend extend = new Expend();
+                                extend.DocNum = extendrequest.DocNum;
+                                extend.Amount = extendrequest.Amount;
+                                extend.Approve = extendrequest.Approve;
+                                extend.ApproveComments = extendrequest.ApproveComments;
+                                extend.ApproveStatus = extendrequest.ApproveStatus;
+                                extend.BaseType = extendrequest.ObjectType;
+                                extend.Canceled = extendrequest.Canceled;
+                                extend.Closed = extendrequest.Closed;
+                                extend.CreateDate = extendrequest.CreateDate;
+                                extend.Creator = extendrequest.Creator;
+                                extend.CreatorId = extendrequest.CreatorId;
+                                extend.DocStatus = extendrequest.DocStatus;
+                                extend.ExpendTypeCode = extendrequest.ExpendTypeCode;
+                                extend.ExpendTypeName = extendrequest.ExpendTypeName;
+                                extend.OrganizationCode = extendrequest.OrganizationCode;
+                                extend.OrganizationName = extendrequest.OrganizationName;
+                                extend.Remarks = extendrequest.Remarks;
+                                extend.BaseEntry = extendrequest.DocEntry;
+                                var result = parser.Save<Expend>(extend);
+                                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                                break;
+                            case Core.Data.Enumerator.emApproveStatus.Pending:
+                                break;
+                            //拒绝
+                            case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                break;
+                            default:
+                                break;
+                        }
+                        #endregion
+                        break;
+                    case "BorrowRequest":
+                        #region 借款
+                        switch ((bo as IApprove).ApproveStatus)
+                        {
+                            //审批通过后
+                            case Core.Data.Enumerator.emApproveStatus.Approved:
+                                //保存支出单
+                                IBorrowRequest borrowrequest = (bo as IBorrowRequest);
+                                borrowrequest.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                borrowrequest.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                var ret = parser.Save<IBorrowRequest>(borrowrequest);
+                                if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                Borrow borrow = new Borrow();
+                                borrow.DocNum = borrowrequest.DocNum;
+                                borrow.Amount = borrowrequest.Amount;
+                                borrow.Approve = borrowrequest.Approve;
+                                borrow.ApproveComments = borrowrequest.ApproveComments;
+                                borrow.ApproveStatus = borrowrequest.ApproveStatus;
+                                borrow.BaseType = borrowrequest.ObjectType;
+                                borrow.Canceled = borrowrequest.Canceled;
+                                borrow.Closed = borrowrequest.Closed;
+                                borrow.CreateDate = borrowrequest.CreateDate;
+                                borrow.Creator = borrowrequest.Creator;
+                                borrow.CreatorId = borrowrequest.CreatorId;
+                                borrow.DocStatus = borrowrequest.DocStatus;
+                                borrow.isBack = borrowrequest.isBack;
+                                borrow.BackRemark = borrowrequest.BackRemark;
+                                borrow.OrganizationCode = borrowrequest.OrganizationCode;
+                                borrow.OrganizationName = borrowrequest.OrganizationName;
+                                borrow.Remarks = borrowrequest.Remarks;
+                                borrow.BaseEntry = borrowrequest.DocEntry;
+                                var result = parser.Save<Borrow>(borrow);
+                                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                                break;
+                            case Core.Data.Enumerator.emApproveStatus.Pending:
+                                break;
+                            //拒绝
+                            case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                break;
+                            default:
+                                break;
+                        }
+                        #endregion
+                        break;
                     default:
                         break;
                 }
