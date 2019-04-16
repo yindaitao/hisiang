@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MagicBox.Models;
+using SmartOffice.BusinessLogic.Common;
 
 namespace MagicBox.BusinessLogic
 {
@@ -217,6 +218,49 @@ namespace MagicBox.BusinessLogic
                 var saveResult = parser.Save<IAlertMessage>(am);
                 if (saveResult.ResultFlag == false) throw new Exception(result.ResultMessage);
             }
+        }
+    }
+
+    public class PushWeiXinManager
+    {
+        public static void SendApproveMessageToWx(BusinessObjectParser parser, int OriginatorId, int TargetEntry, int ToUser, string ObjectType)
+        {
+            #region
+            /// <summary>
+            /// 公众号Id
+            /// </summary>
+            var appId = System.Configuration.ConfigurationManager.AppSettings["appId_OfficialAccounts"];
+            /// <summary>
+            /// 公众号
+            /// </summary>
+            var appSecret = System.Configuration.ConfigurationManager.AppSettings["appSecret_OfficialAccounts"];
+
+            /// <summary>
+            /// 小程序
+            /// </summary>
+            var appId_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appId_MiniProgram"];
+            /// <summary>
+            /// 小程序
+            /// </summary>
+            var appSecret_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appSecret_MiniProgram"];
+            #endregion
+            string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
+            string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
+            var template = Common.GetTemplate("ReimbursementRequest.json");
+            var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
+                .Replace("{url}", "http://oa.magicdata.net.cn")
+                .Replace("{miniprogramAppId}", appId_miniProgram)
+                .Replace("{DocEntry}", TargetEntry.ToString())
+                .Replace("{first}", "您收到一张单据，请求审批")
+                .Replace("{keyword1}", "报销单")
+                .Replace("{keyword2}", TargetEntry.ToString())
+                .Replace("{keyword3}", Originator)
+                .Replace("{keyword4}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
+                .Replace("{remark}", "");
+
+            var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(appId, appSecret);
+            var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
+            LogHelper.Write(wechatResult);
         }
     }
 }

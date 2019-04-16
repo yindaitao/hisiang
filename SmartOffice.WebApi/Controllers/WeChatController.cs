@@ -1,11 +1,13 @@
 ﻿using FreightForwarderResourcePlanning.BusinessLogic;
 using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
+using MagicBox.Core;
 using MagicBox.Log;
 using MagicBox.Models;
 using MagicBox.WebApi;
 using MagicBox.WeChat;
 using Newtonsoft.Json;
+using SmartOffice.BusinessLogic.Common;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
@@ -113,7 +115,7 @@ namespace SmartOffice.WebApi.Controllers
                 string code = System.Web.HttpContext.Current.Request.QueryString["code"];
                 string appId = ConfigurationManager.AppSettings["appId_OfficialAccounts"];
                 string appSecret = ConfigurationManager.AppSettings["appSecret_OfficialAccounts"];
-                var acessToken = SDK.GetWeChatAccessToken(appId, appSecret,code);
+                var acessToken = SDK.GetWeChatAccessToken(appId, appSecret, code);
                 var openId = acessToken.openid;
                 var user = UserManager.GetUser(openId);
                 var MyCode = new Dictionary<string, string>()
@@ -167,7 +169,7 @@ namespace SmartOffice.WebApi.Controllers
                     var acessToken = SDK.GetWeChatAccessToken(code);
                     var openId = acessToken.openid;
                     var user = UserManager.GetUser(openId);
-                    
+
                     if (user != null)
                     {
                         var MyCode = new Dictionary<string, string>()
@@ -208,6 +210,47 @@ namespace SmartOffice.WebApi.Controllers
             Logger.Writer("重定向地址：" + url);
             return Redirect(url);
         }
+
+        /// <summary>
+        /// 静默方式获取公众号openid
+        /// </summary>
+        /// <param name="menuId"></param>
+        [Zip]
+        [HttpGet]
+        [AllowAnonymous]
+        [Route("api/WeChat/GetPublicAccountOpenId")]
+        public IHttpActionResult GetPublicAccountOpenId()
+        {
+            try
+            {
+                LogHelper.Write("回调函数可以进来");
+                string code = System.Web.HttpContext.Current.Request.QueryString["code"];
+                LogHelper.Write("Code:" + code);
+                if (!string.IsNullOrEmpty(code))
+                {
+                    var acessToken = SDK.GetWeChatAccessToken(code);
+                    LogHelper.Write("ACTOKEN:"+ acessToken);
+                    var openId = acessToken.openid;
+                    LogHelper.Write("openId:" + openId);
+                    string UserId = System.Web.HttpContext.Current.Request.QueryString["id"];
+                    if (!string.IsNullOrEmpty(UserId))
+                    {
+                        var user = UserManager.GetUser(Convert.ToInt32(UserId));
+                        user.WechatOpenID = openId;
+                        var parser = new BusinessObjectParser();
+                        (user as User).UIStatus = MagicBox.MagicBoxEnumerator.emUIStatus.Modify;
+                        var result = parser.Save<IUser>(user);
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+            return null;
+        }
+
 
         /// <summary>
         /// 处理微信返回的数据
@@ -467,7 +510,7 @@ namespace SmartOffice.WebApi.Controllers
                     var obj = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
                     var openid = obj["openid"];
 
-                    var user = UserManager.GetUser(openid,true);
+                    var user = UserManager.GetUser(openid, true);
                     //var user = UserManager.GetUser("oHjXG0-38kQJjtvMalKz30IFZtzU");
                     var Token = GetToken(user);
                     //WeChatLogin loginModel = new WeChatLogin();

@@ -110,6 +110,10 @@ namespace MagicBox.BusinessLogic
                                         #region write alert message quanue
                                         AlertMessageManager.SendApproveMessage(parser, currentUserId, approveNote.DocEntry, stage.UserId, (diEntity as IField).ObjectType);
                                         #endregion
+
+                                        #region 微信推送
+                                        PushWeiXinManager.SendApproveMessageToWx(parser, currentUserId, approveNote.DocEntry, stage.UserId, (diEntity as IField).ObjectType);
+                                        #endregion
                                     }
                                     #endregion
 

@@ -1,7 +1,7 @@
 /**
  * 验证为NULL
  */
-var isEmpty = function(value) {
+var isEmpty = function (value) {
 	if (value === undefined || value === null || value === "")
 		return true;
 	else
@@ -11,16 +11,16 @@ module.exports = {
 	/**
 	 *设置数据存储
 	 * */
-	"setStorageInfo": function(key, data, callback) {
+	"setStorageInfo": function (key, data, callback) {
 		uni.setStorage({
 			key: key,
 			data: data,
-			success: function(result) {
+			success: function (result) {
 				if (callback) {
 					callback(result);
 				}
 			},
-			fail: function(result) {
+			fail: function (result) {
 				if (callback) {
 					callback(result);
 				}
@@ -30,15 +30,15 @@ module.exports = {
 	/** 
 	 * 获取存储数据
 	 */
-	"getStorageInfo": function(key, callback) {
+	"getStorageInfo": function (key, callback) {
 		uni.getStorage({
 			key: key,
-			success: function(result) {
+			success: function (result) {
 				if (callback) {
 					callback(result)
 				}
 			},
-			fail: function(result) {
+			fail: function (result) {
 				if (callback) {
 					callback(result)
 				}
@@ -48,7 +48,7 @@ module.exports = {
 	/** 
 	 * 验证AccessToken是否过期
 	 */
-	"validateAccessToken": function(key, callback) {
+	"validateAccessToken": function (key, callback) {
 		//无身份信息
 		if (isEmpty(uni.getStorageSync(key))) {
 			if (callback) {
@@ -86,7 +86,7 @@ module.exports = {
 	/** 
 	 * 无回调验证AccessToken过期
 	 */
-	"validateAccessTokenSync": function(key) {
+	"validateAccessTokenSync": function (key) {
 		if (isEmpty(uni.getStorageSync(key))) {
 			return false;
 		} else {
@@ -101,13 +101,13 @@ module.exports = {
 	/**
 	 * 获取组织架构TreeList
 	 */
-	"getOrgTreeList": function() {
+	"getOrgTreeList": function () {
 		return uni.getStorageSync('orgTreeList');
 	},
 	/**
 	 * 提交请求
 	 */
-	"Request": function(url, method, data, success, fail) {
+	"Request": function (url, method, data, success, fail) {
 		if (!this.validateAccessTokenSync('JSUserInfo')) {
 			uni.reLaunch({
 				url: '/pages/login/login'
@@ -121,10 +121,10 @@ module.exports = {
 				"Authorization": "bearer " + uni.getStorageSync('JSUserInfo').access_token
 			},
 			data: data,
-			success: function(ret) {
+			success: function (ret) {
 				success(ret);
 			},
-			fail: function(ret) {
+			fail: function (ret) {
 				fail(ret);
 			}
 
@@ -133,7 +133,7 @@ module.exports = {
 	/**
 	 * 小写数字转大写汉字
 	 */
-	"smalltoBIG": function(value) {
+	"smalltoBIG": function (value) {
 		var _cache = parseFloat(value).toFixed(2);
 		/*小写转大写*/
 		var fraction = ['角', '分'];
@@ -163,7 +163,7 @@ module.exports = {
 	/**
 	 * 计算两个时间的时间差
 	 */
-	"calcuDateLong": function(sdate, edate, callback) {
+	"calcuDateLong": function (sdate, edate, callback) {
 		if (!sdate) {
 			uni.showToast({
 				title: '开始时间为空',
@@ -241,7 +241,7 @@ module.exports = {
 	/**
 	 * 日期、时间格式化
 	 */
-	"formatDateTime": function(date, fmt) { //author: meizz   
+	"formatDateTime": function (date, fmt) { //author: meizz   
 		var d = new Date(date);
 		var o = {
 			"M+": d.getMonth() + 1, //月份   
@@ -262,7 +262,7 @@ module.exports = {
 	/**
 	 * 生成单据编码
 	 */
-	"getEntityNum": function() {
+	"getEntityNum": function () {
 		var d = new Date();
 		var month = d.getMonth() + 1;
 		var day = d.getDate();
@@ -271,8 +271,40 @@ module.exports = {
 		var Seconds = d.getSeconds();
 		var num = d.getFullYear() + (month > 9 ? month : '0' + month) + (day > 9 ? day : '0' + day) + (hour > 9 ? hour :
 			'0' + hour) + (minutes > 9 ? minutes : '0' + minutes) + (Seconds > 9 ? Seconds : '0' + Seconds) + (Math.ceil(Math
-			.random() * 10)) + (Math.ceil(Math.random() * 10)) + (Math.ceil(Math.random() * 10)) + (Math.ceil(Math.random() *
-			10));
+				.random() * 10)) + (Math.ceil(Math.random() * 10)) + (Math.ceil(Math.random() * 10)) + (Math.ceil(Math.random() *
+					10));
 		return num;
+	},
+	/*
+        转base64
+    */
+	"Base64Encode": function (str) {
+		var c1, c2, c3;
+		var base64EncodeChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+		var i = 0, len = str.length, string = '';
+
+		while (i < len) {
+			c1 = str.charCodeAt(i++) & 0xff;
+			if (i === len) {
+				string += base64EncodeChars.charAt(c1 >> 2);
+				string += base64EncodeChars.charAt((c1 & 0x3) << 4);
+				string += "==";
+				break;
+			}
+			c2 = str.charCodeAt(i++);
+			if (i === len) {
+				string += base64EncodeChars.charAt(c1 >> 2);
+				string += base64EncodeChars.charAt(((c1 & 0x3) << 4) | ((c2 & 0xF0) >> 4));
+				string += base64EncodeChars.charAt((c2 & 0xF) << 2);
+				string += "=";
+				break;
+			}
+			c3 = str.charCodeAt(i++);
+			string += base64EncodeChars.charAt(c1 >> 2);
+			string += base64EncodeChars.charAt(((c1 & 0x3) << 4) | ((c2 & 0xF0) >> 4));
+			string += base64EncodeChars.charAt(((c2 & 0xF) << 2) | ((c3 & 0xC0) >> 6));
+			string += base64EncodeChars.charAt(c3 & 0x3F);
+		}
+		return string;
 	}
 }

@@ -8,7 +8,7 @@
 		<view class="content">
 			<view class="has-mglr-10 ">
 				<view class=" has-mgtb-10 ">
-					<input type="number" maxlength="11" v-model="login.phone" placeholder="请输入账号" class="is-input1 " @input="BindInput"
+					<input type="text" maxlength="11" v-model="login.phone" placeholder="请输入账号" class="is-input1 " @input="BindInput"
 					 data-val="phone" />
 				</view>
 				<view class=" has-radius has-mgtb-10">
@@ -115,12 +115,9 @@
 			},
 			defaultHandlerLogin: function() {
 				/* 授权 */
-
-				console.log('获取用户信息');
 				uni.getUserInfo({
 					provider: 'weixin',
 					success: function(infoRes) {
-						console.log(infoRes);
 					}
 				});
 
@@ -128,22 +125,19 @@
 
 				this.login.loading = true;
 				var __this = this;
-				console.log(this.login);
 				setTimeout((e => {
 					__this.login.loading = false;
 				}), 1500);
 				uni.login({
 					provider: __this.providerList[0].id,
 					success: (res) => {
-						/* uni.showModal({
-							title: '地址：' + __this.$webapi.login
-						}) */
 						console.log(res);
 						uni.request({
 							url: __this.$webapi.login,
 							method: "POST",
 							header: {
-								'content-type': 'application/x-www-form-urlencoded;charset=utf-8'
+								'content-type': 'application/x-www-form-urlencoded;charset=utf-8',
+								"Authorization": "Basic " +   __this.$mbservices.Base64Encode("magic:1234")
 							},
 							data: {
 								grant_type: 'password',

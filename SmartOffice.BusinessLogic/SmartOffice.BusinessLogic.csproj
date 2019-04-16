@@ -82,6 +82,7 @@
     <Compile Include="Common\DESEncrypt.cs" />
     <Compile Include="Common\DocumentData.cs" />
     <Compile Include="Common\JsonHelper.cs" />
+    <Compile Include="Common\LogHelper.cs" />
     <Compile Include="Common\MasterData.cs" />
     <Compile Include="Common\MasterDataList.cs" />
     <Compile Include="Common\ObjectData.cs" />
