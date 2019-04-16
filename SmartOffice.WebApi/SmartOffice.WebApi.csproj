@@ -419,6 +419,16 @@
     <Content Include="Scripts\jquery-2.2.4.min.map" />
     <Content Include="Views\Company\company.css" />
     <Content Include="Views\Company\Company.html" />
+    <Content Include="Views\ReimbursementType\ReimbursementType.css" />
+    <Content Include="Views\ReimbursementType\ReimbursementType.html" />
+    <Content Include="Views\ReimbursementType\ReimbursementTypeList.html" />
+    <Content Include="Views\ReimbursementType\ReimbursementTypeListViewModel.js" />
+    <Content Include="Views\ReimbursementType\ReimbursementTypeViewModel.js" />
+    <Content Include="Views\ExpendType\ExpendType.css" />
+    <Content Include="Views\ExpendType\ExpendType.html" />
+    <Content Include="Views\ExpendType\ExpendTypeList.html" />
+    <Content Include="Views\ExpendType\ExpendTypeListViewModel.js" />
+    <Content Include="Views\ExpendType\ExpendTypeViewModel.js" />
     <Content Include="Views\Models\BacklogModel.js" />
     <Content Include="Views\Models\CompanyModel.js" />
     <Content Include="Views\Models\ExpendModel.js" />

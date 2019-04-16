@@ -15,6 +15,30 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class ReimbursementTypeManager : MasterData<IReimbursementType>
     {
-        
+        public WebApiResponse Save(IList<ReimbursementType> EntityList, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                foreach (var EntitiyLists in EntityList)
+                {
+                    var result = parser.Save<IReimbursementType>(EntitiyLists);
+                    if (!result.ResultFlag) throw new Exception(result.ResultMessage.ToString());
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = EntityList.Count,
+                    data = EntityList
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+
+        }
     }
 }

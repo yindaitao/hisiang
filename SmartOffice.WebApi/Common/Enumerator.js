@@ -11,6 +11,18 @@ var Enumerator = {
         { Code: "No", Name: "否", },
     ]),
 
+    //支出类型
+    emDTExpendType: ko.observableArray([
+        { Code: "Person", Name: "个人类别", },
+        { Code: "Share", Name: "分摊类别", },
+    ]),
+
+    //报销类型
+    emDTReimbursementType: ko.observableArray([
+        { Code: "Person", Name: "个人类别", },
+        { Code: "Share", Name: "分摊类别", },
+    ]),
+
     //用户类型
     emUserType: ko.observableArray([
         { Code: "Manager", Name: "超级账号", },

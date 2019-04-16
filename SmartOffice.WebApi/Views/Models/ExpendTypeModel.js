@@ -219,6 +219,21 @@ define([], function () {
 					}
 				}
 			}, self.ExpendTypeName);
+			
+			//类型
+			self.DataType = ko.observable(entity.DataType);
+			self.DataType.subscribe(function (oldValue) {
+				//todo
+			}, self.DataType, "beforeChange");
+			self.DataType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DataType);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

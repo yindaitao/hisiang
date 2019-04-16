@@ -78,6 +78,39 @@ namespace SmartOffice
             Breastfeeding,
 
         }
+
+        /// <summary>
+        /// 支出类型
+        /// </summary>
+        public enum emDTExpendType
+        {
+
+            [Value("P")]
+            [Description("个人类别")]
+            Person,
+
+            [Value("S")]
+            [Description("分摊类别")]
+            Share,
+
+        }
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        public enum emDTReimbursementType
+        {
+
+            [Value("P")]
+            [Description("个人类别")]
+            Person,
+
+            [Value("S")]
+            [Description("分摊类别")]
+            Share,
+
+        }
+
+
     }
 }
 

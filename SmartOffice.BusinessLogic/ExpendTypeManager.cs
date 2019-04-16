@@ -11,10 +11,35 @@ using System.Threading.Tasks;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 报销类型
+    /// 支出类型
     /// </summary>
     public class ExpendTypeManager : MasterData<IExpendType>
     {
+        public WebApiResponse Save(IList<ExpendType> EntityList, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                foreach (var EntitiyLists in EntityList)
+                {
+                    var result = parser.Save<IExpendType>(EntitiyLists);
+                    if (!result.ResultFlag) throw new Exception(result.ResultMessage.ToString());
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = EntityList.Count,
+                    data = EntityList
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+
+        }
 
     }
 }

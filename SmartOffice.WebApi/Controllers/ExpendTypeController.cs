@@ -17,7 +17,7 @@ namespace SmartOffice.Controllers
 
 
         /// <summary>
-        /// 获取数据（报销类型）
+        /// 获取数据（支出类型）
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
@@ -45,12 +45,12 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/ExpendType/Save")]
-        public WebApiResponse Save(ExpendType Entity)
+        public WebApiResponse Save(IList<ExpendType> EntityList)
         {
             try
             {
                 var manager = new ExpendTypeManager();
-                return manager.Save(Entity, CurrentUserId);
+                return manager.Save(EntityList, CurrentUserId);
             }
             catch (Exception ex)
             {

@@ -1,0 +1,87 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">支出类型单</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="ExpendTypeList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
+                                            ,deleteEvent:deleteEvent
+                                            ,searchEvent:searchEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ,isSave:isSave
+                                            ,saveEvent:saveEvent"></my-listfromtoolbar>
+                        <hr>
+
+
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="ExpendTypeList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="23">
+                                                <input type="checkbox">
+                                            </th>
+                                            <th width="80" data-field="ExpendTypeCode">代码</th>
+                                            <th width="80" data-field="ExpendTypeName">名称</th>
+                                            <th width="100" data-field="DataType">支出类型</th>
+                                            <th width="120" data-field="Remarks">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:ExpendTypeList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <th width="23">
+                                                <input type="checkbox" data-bind="checked:Choosed">
+                                            </th>
+
+                                            <td width="80">
+                                                <!--ko if:(UIStatus()==='New')-->
+                                                <input type="text" placeholder="代码" class="form-control input-sm"
+                                                       data-bind="value:ExpendTypeCode,valueUpdate: 'afterkeydown'">
+                                                <!-- /ko -->
+                                                <!--ko if:(UIStatus()!=='New')-->
+                                                <input type="text" placeholder="代码" class="form-control input-sm"
+                                                       data-bind="value:ExpendTypeCode,valueUpdate: 'afterkeydown'" disabled="disabled">
+                                                <!-- /ko -->
+                                            </td>
+                                            <td width="80">
+                                                <input type="text" placeholder="类型名字" class="form-control input-sm"
+                                                       data-bind="value:ExpendTypeName,valueUpdate: 'afterkeydown'">
+                                            </td>
+                                            <td width="100">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emDTExpendType,optionsText:'Name',optionsValue:'Code',value:DataType" />
+                                            </td>
+                                            <td width="120">
+                                                <input type="text" placeholder="备注" class="form-control input-sm"
+                                                       data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
+                                            </td>
+
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

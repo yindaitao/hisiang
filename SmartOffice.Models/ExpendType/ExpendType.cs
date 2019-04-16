@@ -147,6 +147,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "DataType", DbType = typeof(String), DefaultValue = "P")]
+        public Enumerator.emDTExpendType DataType
+        {
+            get { return this.GetPropertyValue<Enumerator.emDTExpendType>("DataType"); }
+            set { this.SetPropertyValue<Enumerator.emDTExpendType>("DataType", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

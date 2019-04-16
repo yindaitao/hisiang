@@ -1,0 +1,25 @@
+﻿
+.ReimbursementTypeList {
+    width: 700px;
+}
+
+.ReimbursementTypeList-gridview {
+    height: 400px;
+}
+
+.ReimbursementType-frame {
+    width: 800px;
+}
+
+.ReimbursementTypeLines-gridview {
+    height: 150px;
+}
+
+.ReimbursementTypeStatements-gridview {
+    height: 150px;
+}
+
+.ReimbursementTypeImage {
+    height: 92px !important;
+    width: 92px !important;
+}

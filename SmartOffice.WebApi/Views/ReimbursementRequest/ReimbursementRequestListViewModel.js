@@ -31,6 +31,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
             //ViewModel初始化
             self.initialize = function () {
                 try {
+                    
                     //gridView 初始化
                     self.ReimbursementRequestListGridView.initializer({
                         objectName: "ReimbursementRequestListGridView",

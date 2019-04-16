@@ -21,6 +21,15 @@
 
       <Field Name="ExpendTypeCode" Description="代码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ExpendTypeName" Description="名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+
+      <Field Name="DataType" Description="类型" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emDTExpendType" Description="支出类型">
+          <ValidValue Name="Person" Value="P" Description="个人类别"/>
+          <ValidValue Name="Share" Value="S" Description="分摊类别"/>
+        </ValidDataType>
+      </Field>
+      
+      
     </Table>
   </TableStructure>
   <ObjectStructure>

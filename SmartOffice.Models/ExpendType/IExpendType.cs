@@ -31,6 +31,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  ExpendTypeName { get; set; }
         
+        /// <summary>
+        /// 类型
+        /// </summary>
+        Enumerator.emDTExpendType  DataType { get; set; }
+        
         #endregion
         #region Collection
 		

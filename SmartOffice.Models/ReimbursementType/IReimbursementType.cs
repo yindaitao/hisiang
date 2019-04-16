@@ -31,6 +31,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  ReimbursementTypeName { get; set; }
         
+        /// <summary>
+        /// 类型
+        /// </summary>
+        Enumerator.emDTReimbursementType  DataType { get; set; }
+        
         #endregion
         #region Collection
 		
