@@ -4,10 +4,11 @@
     paths: {
         Platform: "/Platform/PlatformManager",
         ChooseFormList: "/components/ChooseFormList/ChooseFormList",
+        ImageListShow: '/components/ImageListShow/ImageListShow'
     }
 });
-define(["Platform", "ChooseFormList", "/components/ChooseFormList/ChooseFormListManager.js", "/Common/md5encrypt.js"],
-    function (Platform, ChooseFormList) {
+define(["Platform", "ChooseFormList", "/components/ChooseFormList/ChooseFormListManager.js", "ImageListShow", "/components/ImageListShow/ImageListShowManager.js", "/Common/md5encrypt.js"],
+    function (Platform, ChooseFormList, ImageListShow) {
         return function Login(app) {
             var self = this;
             self.UserName = ko.observable().extend({ required: true });

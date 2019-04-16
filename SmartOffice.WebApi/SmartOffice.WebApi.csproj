@@ -161,6 +161,10 @@
     <Content Include="components\DataTime\GridViewDataTime.html" />
     <Content Include="components\fileUpload\myUpload.html" />
     <Content Include="components\fileUpload\myUpload.js" />
+    <Content Include="components\ImageListShow\ImageListShow.css" />
+    <Content Include="components\ImageListShow\ImageListShow.html" />
+    <Content Include="components\ImageListShow\ImageListShow.js" />
+    <Content Include="components\ImageListShow\ImageListShowManager.js" />
     <Content Include="components\inputCheckBox\myInputCheckBox.html" />
     <Content Include="components\inputCheckBox\myInputCheckBox.js" />
     <Content Include="components\inputDateBox\myInputDateBox.html" />

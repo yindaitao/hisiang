@@ -5,11 +5,12 @@
         Enumerator: "Common/Enumerator",
         BacklogModel: "Views/Models/BacklogModel",
         ExpendRequestViewModel: "Views/ExpendRequest/ExpendRequestViewModel",
-        ReimbursementRequestViewModel: "Views/ReimbursementRequest/ReimbursementRequestViewModel"
+        ReimbursementRequestViewModel: "Views/ReimbursementRequest/ReimbursementRequestViewModel",
+        BorrowRequestViewModel: 'Views/BorrowRequest/BorrowRequestViewModel'
     }
 });
-define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRequestViewModel'],
-    function (Enumerator, BacklogModel, ExpendRequestViewModel, ReimbursementRequestViewModel) {
+define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRequestViewModel','BorrowRequestViewModel'],
+    function (Enumerator, BacklogModel, ExpendRequestViewModel, ReimbursementRequestViewModel, BorrowRequestViewModel) {
         var BacklogListViewModel = function (app, options) {
             var self = this;
 
@@ -115,7 +116,15 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 baseObject: value
                             };
                             break;
-                        case "BorrowRequest":
+                        case "BorrowRequest": 
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "BorrowRequest",
+                                BusinessObjectType: BorrowRequestViewModel,
+                                html: "Views/BorrowRequest/BorrowRequest.html",
+                                baseObject: value
+                            };
                             break;
                         case "ExpendRequest":
                             args = {
