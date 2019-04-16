@@ -45,7 +45,7 @@ define(['Enumerator', 'ExpendTypeModel', 'ChooseFormList'],
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
-                                    
+
                                     CreateNewObject(myModel.ExpendType, "", self.ExpendType);
 
                                     flagData(true);
@@ -121,7 +121,7 @@ define(['Enumerator', 'ExpendTypeModel', 'ChooseFormList'],
                 bindUIModel.DocStatus("Open");
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                
+
                 bindUIModel.OrganizationCode(app.user.organization());
             }
 
@@ -195,7 +195,7 @@ define(['Enumerator', 'ExpendTypeModel', 'ChooseFormList'],
                 self.newEvent = function () {
                     try {
                         console.log("")
-                        
+
                         CreateNewObject(myModel.ExpendType, "", self.ExpendType);
                     } catch (e) {
                         app.message(e);
@@ -417,23 +417,23 @@ define(['Enumerator', 'ExpendTypeModel', 'ChooseFormList'],
                 //}
 
 
-            //    //审批过程
-            //    self.approveProcessEvent = function () {
-            //        try {
-            //            var criteria = {
-            //                objType: self.ExpendType.ObjectType(),
-            //                FieldValue: self.ExpendType.DocEntry()
-            //            };
-            //            Common.BusinessLogic.approveFlow(criteria);
-            //        } catch (e) {
-            //            app.message(e);
-            //        }
-            //    }
+                //    //审批过程
+                //    self.approveProcessEvent = function () {
+                //        try {
+                //            var criteria = {
+                //                objType: self.ExpendType.ObjectType(),
+                //                FieldValue: self.ExpendType.DocEntry()
+                //            };
+                //            Common.BusinessLogic.approveFlow(criteria);
+                //        } catch (e) {
+                //            app.message(e);
+                //        }
+                //    }
 
-            //}
+                //}
 
-            //-------------- 漏斗选择框 -----------------------------------------------------------------------------------------------------------\\
-            //{
+                //-------------- 漏斗选择框 -----------------------------------------------------------------------------------------------------------\\
+                //{
 
                 /////////////支出类型/////////////////////////////////////////////////////////
                 //{
@@ -524,8 +524,8 @@ define(['Enumerator', 'ExpendTypeModel', 'ChooseFormList'],
                 //}
 
 
-            //}
+                //}
 
-        }
-        return ExpendTypeViewModel;
-    });
+            }
+            return ExpendTypeViewModel;
+        } });
