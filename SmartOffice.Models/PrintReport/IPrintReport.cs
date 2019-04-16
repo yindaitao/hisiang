@@ -25,11 +25,11 @@ namespace MagicBox.Models
         /// 编码
         /// </summary>
         System.String  CompanyId { get; set; }
-        
+
         /// <summary>
         /// 报表类型
         /// </summary>
-        Enumerator.emReportType  ReportType { get; set; }
+        MagicBoxEnumerator.emReportType  ReportType { get; set; }
         
         /// <summary>
         /// 报表Id

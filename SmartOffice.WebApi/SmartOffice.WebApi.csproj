@@ -815,6 +815,7 @@
     <Compile Include="Controllers\MagicBox.System\MenuController.cs" />
     <Compile Include="Controllers\MagicBox.System\MyStreamProvider.cs" />
     <Compile Include="Controllers\MagicBox.System\OrganizationController.cs" />
+    <Compile Include="Controllers\MagicBox.System\PrintServicesController.cs" />
     <Compile Include="Controllers\MagicBox.System\ReportViewerController.cs" />
     <Compile Include="Controllers\MagicBox.System\UploadController.cs" />
     <Compile Include="Controllers\CompanyController.cs" />

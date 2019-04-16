@@ -180,5 +180,24 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 获取打印服务的地址
+        /// </summary>
+        /// <returns></returns>
+        [Zip]
+        [HttpGet]
+        [Route("api/ReportViewer/GetPrintServicesURL")]
+        public string GetPrintServicesURL()
+        {
+            try
+            {
+                return System.Configuration.ConfigurationManager.AppSettings["PrintServicesUrl"];
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }

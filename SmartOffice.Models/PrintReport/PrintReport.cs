@@ -38,10 +38,10 @@ namespace MagicBox.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo Activated
+        public MagicBoxEnumerator.emYesOrNo Activated
         {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated", value); }
         }
         
         /// <summary>
@@ -141,10 +141,10 @@ namespace MagicBox.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "ReportType", DbType = typeof(String))]
-        public Enumerator.emReportType ReportType
+        public MagicBoxEnumerator.emReportType ReportType
         {
-            get { return this.GetPropertyValue<Enumerator.emReportType>("ReportType"); }
-            set { this.SetPropertyValue<Enumerator.emReportType>("ReportType", value); }
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emReportType>("ReportType"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emReportType>("ReportType", value); }
         }
         
         /// <summary>
@@ -191,24 +191,24 @@ namespace MagicBox.Models
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        public Enumerator.emUIStatus UIStatus
+        public MagicBoxEnumerator.emUIStatus UIStatus
         {
             get
             {
-                var uistatus = Enumerator.emUIStatus.Original;
+                var uistatus = MagicBoxEnumerator.emUIStatus.Original;
                 switch ((this as IBusinessObjectStatus).Status)
                 {
                     case emBusinessObjectStatus.Original:
-                        uistatus = Enumerator.emUIStatus.Original;
+                        uistatus = MagicBoxEnumerator.emUIStatus.Original;
                         break;
                     case emBusinessObjectStatus.New:
-                        uistatus = Enumerator.emUIStatus.New;
+                        uistatus = MagicBoxEnumerator.emUIStatus.New;
                         break;
                     case emBusinessObjectStatus.Update:
-                        uistatus = Enumerator.emUIStatus.Modify;
+                        uistatus = MagicBoxEnumerator.emUIStatus.Modify;
                         break;
                     case emBusinessObjectStatus.Delete:
-                        uistatus = Enumerator.emUIStatus.Delete;
+                        uistatus = MagicBoxEnumerator.emUIStatus.Delete;
                         break;
                 }
                 return uistatus;
@@ -217,16 +217,16 @@ namespace MagicBox.Models
             {
                 switch (value)
                 {
-                    case Enumerator.emUIStatus.New:
+                    case MagicBoxEnumerator.emUIStatus.New:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.New;
                         break;
-                    case Enumerator.emUIStatus.Delete:
+                    case MagicBoxEnumerator.emUIStatus.Delete:
                         (this as IBusinessObjectBase).Delete();
                         break;
-                    case Enumerator.emUIStatus.Modify:
+                    case MagicBoxEnumerator.emUIStatus.Modify:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
                         break;
-                    case Enumerator.emUIStatus.Original:
+                    case MagicBoxEnumerator.emUIStatus.Original:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Original;
                         break;
                 }

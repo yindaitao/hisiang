@@ -112,6 +112,7 @@
     <Compile Include="MagicBox.System\PermanentMemory.cs" />
     <Compile Include="MagicBox.System\QueryParameter.cs" />
     <Compile Include="MagicBox.System\ReportResult.cs" />
+    <Compile Include="MagicBox.System\PrintServicesManager.cs" />
     <Compile Include="MagicBox.System\ReportViewerManager.cs" />
     <Compile Include="MagicBox.System\UserManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
