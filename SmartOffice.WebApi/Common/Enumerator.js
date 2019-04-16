@@ -94,6 +94,12 @@ var Enumerator = {
         { Code: "Reference", Name: "参考值", },
     ]),
 
+    //报表类型
+    emReportType: ko.observableArray([
+        { Code: "Document", Name: "单据", },
+        { Code: "Report", Name: "报表", },
+    ]),
+
     //单据状态
     emDocStatus: ko.observableArray([
         { Code: "New", Name: "新增", },

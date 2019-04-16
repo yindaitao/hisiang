@@ -246,6 +246,7 @@
     <Content Include="MagicBox.System\Models\InitializeModel.js" />
     <Content Include="MagicBox.System\Models\MenuModel.js" />
     <Content Include="MagicBox.System\Models\OrganizationModel.js" />
+    <Content Include="MagicBox.System\Models\PrintReportModel.js" />
     <Content Include="MagicBox.System\Models\RecursiveEntityModel.js" />
     <Content Include="MagicBox.System\Models\ReportModel.js" />
     <Content Include="MagicBox.System\Models\ReportSetting.js" />
