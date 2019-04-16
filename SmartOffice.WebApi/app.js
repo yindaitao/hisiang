@@ -5,8 +5,7 @@
         Login: "/Login/Login",
         MessageBox: "/components/messageBox/messageBox",
         ApproveMessage: "MagicBox.System/ApproveMessage/ApproveMessage",
-
-        Platform: "/Platform/PlatformManager",
+        Platform: "/Platform/PlatformManager"
     }
 })
 define(['Login', "MessageBox", "ApproveMessage", "Platform",
@@ -148,11 +147,9 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     //记录模块对象的参数
                     self[options.modelId].args = options;
 
-                    /*********************************************************
-                        模块打开
-                            data
-                                modelId     模块Id
-                    *********************************************************/
+                    //*********************************************************//
+                    //*    模块打开 data  modelId     模块Id
+                    //*********************************************************/
                     self["navigateTo" + options.modelType] = function (data) {
                         try {
                             self.loading(true);
@@ -243,12 +240,9 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                         }
                     };
 
-                    /*********************************************************
-                        模块关闭
-                            data
-                                modelId     模块Id
-                                isOutright  完全的，彻底地把窗体关闭
-                    *********************************************************/
+                    //*********************************************************//
+                    //    模块关闭 data modelId     模块Id isOutright  完全的，彻底地把窗体关闭
+                    //*********************************************************//
                     self[options.modelType + "Close"] = function (data) {
                         try {
                             /*************************************
@@ -354,7 +348,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
             /*******************************************************************
              *  初始化
              ******************************************************************/
-            
+
             self.initialize = function () {
                 try {
                     var domain = location.origin;
@@ -376,7 +370,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                             },
                             headers: {
                                 "Authorization": "Basic " + access_token
-                            },
+                            }
                         }).done(function (data) {
                             try {
                                 self.loading(false);
@@ -434,7 +428,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     modelType: "Login",
                     isSingle: true,
                     htmlURL: "Login/Login.html",
-                    factory: Login,
+                    factory: Login
                 });
             };
 
@@ -485,7 +479,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                             self.message(error);
                         });
                     }
-                }
+                };
 
                 //发送信息
                 self.sendMessage = function (message) {
@@ -495,7 +489,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                             self.socket.send(message);
                         }
                     }
-                }
+                };
 
                 //关闭服务器连接
                 self.closeWebSocket = function () {
@@ -504,7 +498,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                             self.socket.close();
                         }
                     }
-                }
+                };
 
                 //WebSocket Open Events 
                 self.SocketOpenFunction = function (data) {
@@ -516,7 +510,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     catch (e) {
                         self.message(e);
                     }
-                }
+                };
 
                 //消息处理模块
                 self.SocketMessageFunction = function (response) {
@@ -533,7 +527,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                                         content = chatMessage;
                                     }
                                     content = content + "<div class='row'><div class='col-sm-8 chat-session'>   " + message.split(':')[1] + "</div><div class='col-sm-4 text-right'>" + (new Date()).format("yyyy-MM-dd HH:mm:ss.fff") + "</div></div>"
-                                        + "<div class='row'><div class='col-sm-12'>" + message.split(':')[2] + "</div></div>"
+                                        + "<div class='row'><div class='col-sm-12'>" + message.split(':')[2] + "</div></div>";
                                     app["Chat" + i]().messageShowPlatform(content);
 
                                 }
@@ -550,7 +544,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                                 });
                                 var options = {
                                     modelId: modelId,
-                                    content: message,
+                                    content: message
                                 };
                                 self.navigateToApproveMessage(options);
                             }
@@ -560,7 +554,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     catch (e) {
                         self.message(e);
                     }
-                }
+                };
 
                 self.socketErrorFunction = function (error) {
                     try {
@@ -570,7 +564,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     catch (e) {
                         self.message(e);
                     }
-                }
+                };
 
                 //服务器端断开连接
                 self.socketCloseFunction = function (data) {
@@ -578,8 +572,8 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     if (data.type !== "close") {
                         self.navigateToLoggedOff();
                     }
-                }
+                };
             }
             /*===============================================================================================*/
-        }
+        };
     });
