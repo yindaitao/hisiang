@@ -63,7 +63,7 @@ define(['Enumerator', 'ApprovalStageModel'],
                         tableId: self.modelId + "-gridview",
                         isNavigator: false,
                         model: myModel.ApprovalStageLine,
-                        models: self.ApprovalStage.ApprovalStageLines, 
+                        models: self.ApprovalStage.ApprovalStageLines,
                     });
 
                     //gridView 加载数据状态
@@ -108,7 +108,7 @@ define(['Enumerator', 'ApprovalStageModel'],
                 }
             };
             /*==============================================================================*/
-           
+
 
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
@@ -283,18 +283,22 @@ define(['Enumerator', 'ApprovalStageModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //////////////////////////////////////////////////////////////////////
             {
                 //获取用户
                 self.selectedUserEvent = function (line, conditions) {
                     try {
-                        var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y",},
+                        var conds = [{
+                            "FieldName": "UserId",
+                            "Operation": "GRATER_THAN",
+                            "ConditionValue": 1,
+                            "Relationship": "AND"
+                        },
+                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                         ];
                         if (conditions) {
-
                             conds = conditions;
                         }
                         var args = {
@@ -307,7 +311,7 @@ define(['Enumerator', 'ApprovalStageModel'],
                                 fields: [
                                     { name: "UserId", description: "用户编码", width: 80 },
                                     { name: "UserName", description: "用户名称", width: 250 },
-                                    { name: "OrganizationName", description: "组织机构", width: 250 },
+                                    { name: "OrganizationName", description: "组织机构", width: 250 }
                                 ]
                             },
                             model: function (User) {
@@ -322,7 +326,6 @@ define(['Enumerator', 'ApprovalStageModel'],
                                 Conditions: conds
                             },
                             selectedCallBack: function (selectedData) {
-
                                 line.UserId(selectedData.UserId);
                                 line.UserName(selectedData.UserName);
                                 line.OrganizationName(selectedData.OrganizationName);
@@ -334,29 +337,33 @@ define(['Enumerator', 'ApprovalStageModel'],
                                     line.OrganizationName(null);
                                 }
                             }
-                        }
-
-                        
+                        };
                         Common.ChooseFormList.show(app, args);
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //用户发生变化后触发
                 self.changeUserEvent = function (line, value) {
                     try {
                         app.loading(true);
                         var conditions = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
+                            {
+                                "FieldName": "UserId",
+                                "Operation": "GRATER_THAN",
+                                "ConditionValue": 1,
+                                "Relationship": "AND"
+                            },
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                         ];
                         //条件
                         var criteria = {
                             type: "Search",
                             Parameter: {
                                 LoadChildren: "NoLoad",
-                                Conditions: conditions,
-                            },
+                                Conditions: conditions
+                            }
                         };
                         var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                         if (response.RecordCount >= 1) {
@@ -364,7 +371,7 @@ define(['Enumerator', 'ApprovalStageModel'],
                                 line.UserId(response.data[0].UserId);
                                 line.UserName(response.data[0].UserName);
                                 line.OrganizationName(response.data[0].OrganizationName);
-                               
+
                             } else {
                                 self.selectedUserEvent(line, conditions)
                             }
@@ -380,10 +387,10 @@ define(['Enumerator', 'ApprovalStageModel'],
                     } finally {
                         app.loading(false);
                     }
-                }
+                };
             }
             //////////////////////////////////////////////////////////////////////
 
-        }
+        };
         return ApprovalStageViewModel;
     });

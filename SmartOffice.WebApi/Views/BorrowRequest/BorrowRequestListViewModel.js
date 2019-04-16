@@ -17,7 +17,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
 
             //模块Id
             self.modelId = options.modelId;
-            
+
             //Model
             var myBorrowRequestModel = new BorrowRequestModel();
 
@@ -26,7 +26,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
 
             //绑定对象到UI
             self.BorrowRequestList = ko.observableArray();
-            
+
 
             //ViewModel初始化
             self.initialize = function () {
@@ -114,12 +114,12 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                         type: "Search",
                         Parameter: {
                             Conditions: [
-                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry },
+                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry, Relationship: "AND" }
                             ],
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
-                        },
+                        }
                     };
 
                     Common.Utilities.ajax("/api/BorrowRequest/GetRecords", JSON.stringify(criteria), function (response) {
@@ -188,11 +188,14 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
-                        return;
+                    var conds = [];
+                    if (!Common.Utilities.isEmpty(fieldValue)) {
+                        if (Common.Utilities.isEmpty(columnName.Code)) {
+                            app.message("请选择查询依据的字段名称");
+                            return;
+                        }
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-                    var fieldName = columnName.Code;
-                      
 
                     //gridView 加载数据
                     self.BorrowRequestListGridView.dataLoading({
@@ -201,15 +204,13 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                         models: self.BorrowRequestList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [
-                                { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue }
-                            ]
-                        },
+                            Conditions: conds
+                        }
                     });
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //advancedSearchEvent
             self.advancedSearchEvent = function (cons) {
@@ -221,7 +222,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                         model: myBorrowRequestModel.BorrowRequest,
                         models: self.BorrowRequestList,
                         data: {
-                            
+
                             LoadChildren: "NoLoad",
                             Conditions: cons,
                             Sorts: [
@@ -232,7 +233,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }   
+            }
 
             //根据指定的对象类型和对象内容，打开指定的单据
             var openDocument = function (app, BusinessOrderType, baseObject) {
@@ -287,7 +288,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                     app.message(e);
                 }
             }
-        
+
 
         }
         return BorrowRequestListViewModel;

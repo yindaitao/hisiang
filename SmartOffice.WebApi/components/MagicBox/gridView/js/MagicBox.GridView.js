@@ -270,7 +270,7 @@ MagicBox.GridView = function () {
                     thbind = " data-bind=\"style:{display: " + column.isVisible + " ? 'none' : 'block'}\"";
                 }
                 var htmlString = "<th" + thbind + ">"
-                    + "<div data-field='"+ column.field +"' style='width:" + parameters.gridObject.columnheads[col].width + "px;' "
+                    + "<div data-field='" + column.field + "' style='width:" + parameters.gridObject.columnheads[col].width + "px;' "
                     + databind + " class='cell-nowrap'>"
                     + parameters.gridObject.columnheads[col].title
                     + "</div>"
@@ -351,11 +351,11 @@ MagicBox.GridView = function () {
                 element = parameters.gridObject.columnfoots[col].element;
             $("#" + parameters.tableId + " .MagicBox-GridView-foot > table > tfoot > tr")
                 .append("<td colspan='"
-                + parameters.gridObject.columnfoots[col].colspan
-                + "'><a style='width:"
-                + parameters.gridObject.columnfoots[col].width
-                + "px;' class='cell-nowrap " + parameters.tableId + "-column" + parameters.gridObject.columnfoots[col].colspan + "' "
-                + databind + "></a></td>");
+                    + parameters.gridObject.columnfoots[col].colspan
+                    + "'><a style='width:"
+                    + parameters.gridObject.columnfoots[col].width
+                    + "px;' class='cell-nowrap " + parameters.tableId + "-column" + parameters.gridObject.columnfoots[col].colspan + "' "
+                    + databind + "></a></td>");
             $("#" + parameters.tableId + " .MagicBox-GridView-foot > table > tfoot > tr > td[class='" + parameters.tableId + "-foot" + parameters.gridObject.columnfoots[col].visOrder + "'] > a").append(element);
         }
     };
@@ -762,7 +762,7 @@ MagicBox.GridView = function () {
                 pageIndex: parameters.isNavigator === true ? 1 : null,
                 //其他的参数
                 Parameter: parameters.data,
-            }
+            };
             /*-----------------------------------------*/
             //获取数据
             $.ajax({

@@ -24,12 +24,12 @@ namespace SmartOffice.Controllers
         [Zip]
         [HttpPost]
         [Route("api/LeaveRequest/GetRecords")]
-        public WebApiResponse GetCustomerList(WebApiRequest request)
+        public WebApiResponse GetRecords(WebApiRequest request)
         {
             try
             {
                 var manager = new LeaveManager();
-                return manager.GetRecords(request);
+                return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
             {

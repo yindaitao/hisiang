@@ -37,7 +37,7 @@ namespace SmartOffice.Controllers
 
 
         /// <summary>
-        /// 获取数据（报销类型）
+        /// 获取数据
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
@@ -134,7 +134,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ReimbursementRequestManager();
-                return manager.GetRecords(request);
+                return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
             {

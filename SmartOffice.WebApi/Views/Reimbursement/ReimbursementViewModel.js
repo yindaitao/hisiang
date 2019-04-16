@@ -54,9 +54,9 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() },
-                                            ],
-                                        },
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(),Relationship:"AND" }
+                                            ]
+                                        }
                                     };
                                     Common.Utilities.ajax("api/Reimbursement/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
@@ -186,7 +186,7 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList'],
 
             //事件处理
             {
-                //删除事件
+                //删除事件(作废处理)
                 self.cancelEvent = function () {
                     try {
                         app.message("确认要作废此数据？", "YesNo", function (result) {
@@ -194,14 +194,30 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList'],
                                 app.loading(true);
                                 self.Reimbursement.Canceled("Yes");
                                 self.Reimbursement.UIStatus("Modify");
-                                save();
+                                self.saveEvent();
                             }
                         });
                     } catch (e) {
                         app.message(e);
                     }
-                }
-
+                };
+                //完结事件(完结处理)
+                self.finalEvent = function () {
+                    try {
+                        app.message("确认要完结此数据？", "YesNo", function (result) {
+                            if (result) {
+                                app.loading(true);
+                                self.Reimbursement.Canceled("No");
+                                self.Reimbursement.Closed("Yes");
+                                self.Reimbursement.DocStatus("Close");
+                                self.Reimbursement.UIStatus("Modify");
+                                self.saveEvent();
+                            }
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
                 //被删除行的集合
                 var DeleteDataList = [];
 
@@ -209,18 +225,18 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        Common.Utilities.ajax("api/Reimbursement/Add", ko.toJSON(self.Reimbursement),
+                        Common.Utilities.ajax("api/Reimbursement/Save", ko.toJSON(self.Reimbursement),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    Common.Utilities.InitNewObject(myModel.Reimbursement, response.data, self.Reimbursement);
-                                    if (options.Method === "Search") {
-                                        Common.Utilities.InitNewObject(myModel.Reimbursement, response.data, options.baseObject);
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.Reimbursement(response.data));
-                                        self.newEvent();
-                                    }
+                                    //Common.Utilities.InitNewObject(myModel.Reimbursement, response.data, self.Reimbursement);
+                                    //if (options.Method === "Search") {
+                                    //    Common.Utilities.InitNewObject(myModel.Reimbursement, response.data, options.baseObject);
+                                    //}
+                                    //else {
+                                    //    options.Models.splice(0, 0, new myModel.Reimbursement(response.data));
+                                    //    self.newEvent();
+                                    //}
                                     app.message("保存成功！");
                                 }
                                 else {
@@ -235,7 +251,7 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //提交审批
                 self.submitApproveEvent = function () {

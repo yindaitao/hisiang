@@ -34,7 +34,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                     //gridView 初始化
                     self.ExpendRequestListGridView.initializer({
                         objectName: "ExpendRequestListGridView",
-                        tableId: self.modelId + "-gridview",
+                        tableId: self.modelId + "-gridview"
                     });
 
                     //gridView 加载数据状态
@@ -45,7 +45,6 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         else
                             app.loading(true);
                     });
-                    console.log(app.user.userId());
                     //gridView 加载数据
                     self.ExpendRequestListGridView.dataLoading({
                         url: "api/ExpendRequest/GetRecords",
@@ -53,9 +52,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         models: self.ExpendRequestList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [{
-                                FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId()
-                            }],//self.Conditions
+                            Conditions: [],//self.Conditions
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
@@ -104,7 +101,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
             self.deleteEvent = function () {
                 try {
                     var sy = self.ExpendRequestListGridView.selectedRow;
-                    if (sy.Approve() == "Yes" && sy.ApproveStatus() !== "Rejected") {
+                    if (sy.Approve() === "Yes" && sy.ApproveStatus() !== "Rejected") {
                         app.message("单据已提交 不允许作废！");
                         return;
                     }
@@ -116,12 +113,12 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         type: "Search",
                         Parameter: {
                             Conditions: [
-                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry },
+                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry, Relationship: "AND" }
                             ],
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
-                        },
+                        }
                     };
 
                     Common.Utilities.ajax("/api/ExpendRequest/GetRecords", JSON.stringify(criteria), function (response) {
@@ -190,11 +187,14 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
-                        return;
+                    var conds = [];
+                    if (!Common.Utilities.isEmpty(fieldValue)) {
+                        if (Common.Utilities.isEmpty(columnName.Code)) {
+                            app.message("请选择查询依据的字段名称");
+                            return;
+                        }
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-                    var fieldName = columnName.Code;
-
 
                     //gridView 加载数据
                     self.ExpendRequestListGridView.dataLoading({
@@ -203,16 +203,13 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         models: self.ExpendRequestList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                                { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }
-                            ]
-                        },
+                            Conditions: conds
+                        }
                     });
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //advancedSearchEvent
             self.advancedSearchEvent = function (cons) {

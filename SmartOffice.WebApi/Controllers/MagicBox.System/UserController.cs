@@ -30,6 +30,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new UserManager();
+                
                 return manager.GetRecords(request);
             }
             catch (Exception ex)

@@ -45,7 +45,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
-                                    
+
                                     CreateNewObject(myModel.ExpendRequest, "", self.ExpendRequest);
 
                                     flagData(true);
@@ -57,9 +57,9 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() },
-                                            ],
-                                        },
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                            ]
+                                        }
                                     };
                                     Common.Utilities.ajax("api/ExpendRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
@@ -85,18 +85,13 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
 
             self.sum = {
                 //金额
-                amount: ko.observable(0),
+                amount: ko.observable(0)
             }
 
             //关闭
             self.closing = function (data, event) {
-
-                console.log(self.ExpendRequest);
-
-
-
                 var args = {
-                    modelId: self.modelId,
+                    modelId: self.modelId
                 };
                 if (self.isSave()) {
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
@@ -121,9 +116,9 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                 bindUIModel.DocStatus("Open");
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                
+
                 bindUIModel.OrganizationCode(app.user.organization());
-            }
+            };
 
             //事件处理
             {
@@ -135,13 +130,13 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                 app.loading(true);
                                 self.ExpendRequest.Canceled("Yes");
                                 self.ExpendRequest.UIStatus("Modify");
-                                save();
+                                self.saveEvent();
                             }
                         });
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //被删除行的集合
                 var DeleteDataList = [];
@@ -150,7 +145,6 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        console.log(self.ExpendRequest);
                         Common.Utilities.ajax("api/ExpendRequest/Save", ko.toJSON(self.ExpendRequest),
                             //执行成功
                             function (response) {
@@ -161,7 +155,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.ExpendRequest(response.data));
-                                        self.newEvent();
+                                        self.isSave(false);
+                                        //self.newEvent();
                                     }
                                     app.message("保存成功！");
                                 }
@@ -177,7 +172,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //提交审批
                 self.submitApproveEvent = function () {
@@ -189,18 +184,16 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //添加事件
                 self.newEvent = function () {
                     try {
-                        console.log("")
-                        
                         CreateNewObject(myModel.ExpendRequest, "", self.ExpendRequest);
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //添加行
                 self.newLineEvent = function () {
@@ -216,7 +209,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //删除行
                 self.deleteLineEvent = function () {
@@ -225,7 +218,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
 
                 //上传附件操作
@@ -249,7 +242,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
 
                     //删除附件
@@ -275,7 +268,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
                     //下载图片
                     self.downloadAttachmentEvent = function () {
@@ -313,7 +306,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
                     //显示图片
                     self.showAttaEvent = function (args) {
@@ -325,7 +318,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
                     //下载文件
                     self.downloadFileEvent = function (line) {
                         try {
@@ -350,7 +343,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
                     //下载文件
                     self.downloadFileEvent = function (line) {
                         try {
@@ -359,15 +352,13 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                             var event = new MouseEvent('click');
 
                             a.download = '附件名称';
-                            a.href = href
+                            a.href = href;
 
-                            a.dispatchEvent(event)
-
-
+                            a.dispatchEvent(event);
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
                     //下载图片
                     self.downloadImgsEvent = function (line) {
                         try {
@@ -404,7 +395,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
                     //上传文件
                     self.uploadComplatedEvent = function (line, fileObject) {
                         try {
@@ -412,7 +403,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
                 }
 
@@ -428,7 +419,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
             }
 
@@ -441,7 +432,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                     self.selectedExpendTypeNameEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
                             ];
                             //if (conditions) {
                             //    conds = conditions;
@@ -455,7 +446,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                 init: {
                                     fields: [
                                         { name: "ExpendTypeCode", description: "代码", width: 80 },
-                                        { name: "ExpendTypeName", description: "名称", width: 250 },
+                                        { name: "ExpendTypeName", description: "名称", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {
@@ -479,12 +470,12 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                     //    line.ExpendTypeName(null);
                                     //}
                                 }
-                            }
+                            };
                             Common.ChooseFormList.show(app, args);
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
                     //执行人的值改变时触发
                     self.changeExpendTypeNameEvent = function () {
@@ -492,14 +483,14 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "ExpendTypeName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "ExpendTypeName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
+                                    Conditions: conditions
+                                }
                             };
                             var response = Common.Utilities.ajaxAsync("api/ExpendRequest/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
@@ -507,7 +498,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                     line.ExpendTypeCode(response.data[0].ExpendTypeCode);
                                     line.ExpendTypeName(response.data[0].ExpendTypeName);
                                 } else {
-                                    self.selectedExpendTypeNameEvent(line, conditions)
+                                    self.selectedExpendTypeNameEvent(line, conditions);
                                 }
                             } else {
                                 line.ExpendTypeCode(null);
@@ -520,12 +511,9 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         } finally {
                             app.loading(false);
                         }
-                    }
+                    };
                 }
-
-
             }
-
-        }
+        };
         return ExpendRequestViewModel;
     });

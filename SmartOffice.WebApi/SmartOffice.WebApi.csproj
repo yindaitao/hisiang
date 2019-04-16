@@ -161,6 +161,10 @@
     <Content Include="components\DataTime\GridViewDataTime.html" />
     <Content Include="components\fileUpload\myUpload.html" />
     <Content Include="components\fileUpload\myUpload.js" />
+    <Content Include="components\ImageListShow\ImageListShow.css" />
+    <Content Include="components\ImageListShow\ImageListShow.html" />
+    <Content Include="components\ImageListShow\ImageListShow.js" />
+    <Content Include="components\ImageListShow\ImageListShowManager.js" />
     <Content Include="components\inputCheckBox\myInputCheckBox.html" />
     <Content Include="components\inputCheckBox\myInputCheckBox.js" />
     <Content Include="components\inputDateBox\myInputDateBox.html" />
@@ -430,6 +434,8 @@
     <Content Include="Views\ExpendType\ExpendTypeListViewModel.js" />
     <Content Include="Views\ExpendType\ExpendTypeViewModel.js" />
     <Content Include="Views\Models\BacklogModel.js" />
+    <Content Include="Views\Models\BorrowModel.js" />
+    <Content Include="Views\Models\BorrowRequestModel.js" />
     <Content Include="Views\Models\CompanyModel.js" />
     <Content Include="Views\Models\ExpendModel.js" />
     <Content Include="Views\Models\ExpendRequestModel.js" />

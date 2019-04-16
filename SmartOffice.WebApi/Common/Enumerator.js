@@ -187,6 +187,13 @@ var Enumerator = {
         { Code: "Close", Name: "已清", },
     ]),
 
+    //最终状态类型
+    emFinalState: ko.observableArray([
+        { Code: "Waitting", Name: "未完结", },
+        { Code: "Finish", Name: "已完结", },
+        { Code: "Delete", Name: "已作废", },
+    ]),
+
     //单据状态
     emLineStatus: ko.observableArray([
         { Code: "Open", Name: "未清", },

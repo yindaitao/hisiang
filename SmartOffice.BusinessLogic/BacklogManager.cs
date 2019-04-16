@@ -16,16 +16,12 @@ namespace SmartOffice.BusinessLogic
     {
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
-            //把JSON字符串转换成报表参数
-            var Parameter = JsonConvert.DeserializeObject<UICondition>(request.Parameter.ToString());
-
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             var con = cri.Conditions.New();
             con.FieldName = "CreatorId";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = currentUserId;
             con.Relationship = Relationship.AND;
-
             var response = Search(cri);
             return response;
         }

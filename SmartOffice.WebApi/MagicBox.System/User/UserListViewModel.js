@@ -46,8 +46,8 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         models: self.UserList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [{ FieldName: "UserId", Operation: "GRATER_THAN", ConditionValue: 1 }]
-                        },
+                            Conditions: [{ FieldName: "UserId", Operation: "GRATER_THAN", ConditionValue: 1, Relationship: "AND" }, { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }]
+                        }
                     });
 
                     //gridView 加载数据状态
@@ -106,9 +106,9 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         type: "Search",
                         Parameter: {
                             Conditions: [
-                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: userId },
-                            ],
-                        },
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: userId, Relationship: "AND" }
+                            ]
+                        }
                     };
 
                     Common.Utilities.ajax("/api/User/GetUsers", JSON.stringify(criteria), function (response) {
@@ -129,9 +129,9 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                                         data: {
                                             LoadChildren: "NoLoad",
                                             Conditions: [
-                                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                                             ]
-                                        },
+                                        }
                                     });
                                 }
                                 else {
@@ -148,7 +148,7 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //添加事件
             self.newEvent = function () {
@@ -173,7 +173,7 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
             //搜索
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    
+
                     var fieldName = null;
                     var ths = $("#" + self.modelId + " .MagicBox-GridView-title > table > thead > tr > th");
                     for (var i = 0; i < ths.length; i++) {
@@ -186,8 +186,8 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         }
                     }
 
-                    var con = [{ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue }];
-                    if (!!!fieldValue) { con = null;}
+                    var con = [{ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }, { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }];
+                    if (!!!fieldValue) { con = null; }
 
                     //gridView 加载数据
                     self.UserListGridView.dataLoading({

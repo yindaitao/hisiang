@@ -5,11 +5,12 @@
         Enumerator: "Common/Enumerator",
         BacklogModel: "Views/Models/BacklogModel",
         ExpendRequestViewModel: "Views/ExpendRequest/ExpendRequestViewModel",
-        ReimbursementRequestViewModel: "Views/ReimbursementRequest/ReimbursementRequestViewModel"
+        ReimbursementRequestViewModel: "Views/ReimbursementRequest/ReimbursementRequestViewModel",
+        BorrowRequestViewModel: 'Views/BorrowRequest/BorrowRequestViewModel'
     }
 });
-define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRequestViewModel'],
-    function (Enumerator, BacklogModel, ExpendRequestViewModel, ReimbursementRequestViewModel) {
+define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRequestViewModel','BorrowRequestViewModel'],
+    function (Enumerator, BacklogModel, ExpendRequestViewModel, ReimbursementRequestViewModel, BorrowRequestViewModel) {
         var BacklogListViewModel = function (app, options) {
             var self = this;
 
@@ -74,6 +75,24 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
             self.searchEvent = function (columnName, fieldValue) {
                 try {
                     //ToDo
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        return;
+                    }
+                    var fieldName = columnName.Code;
+                    console.log(columnName);
+
+                    //gridView 加载数据
+                    self.BacklogListGridView.dataLoading({
+                        url: "api/Backlog/GetRecords",
+                        model: myBlacklogModel.Blacklog,
+                        models: self.BacklogList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: [
+                                { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }
+                            ]
+                        }
+                    });
                 } catch (e) {
                     app.message(e);
                 }
@@ -97,7 +116,15 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 baseObject: value
                             };
                             break;
-                        case "BorrowRequest":
+                        case "BorrowRequest": 
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "BorrowRequest",
+                                BusinessObjectType: BorrowRequestViewModel,
+                                html: "Views/BorrowRequest/BorrowRequest.html",
+                                baseObject: value
+                            };
                             break;
                         case "ExpendRequest":
                             args = {

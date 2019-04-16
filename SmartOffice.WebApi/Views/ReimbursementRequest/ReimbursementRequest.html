@@ -14,7 +14,7 @@
                 <div class="viewform-body small">
                     <div class="ReimbursementRequest-frame">
                         <div class="row">
-
+                            <!--ko if:ReimbursementRequest.Canceled()!=='Yes'-->
                             <div class="col-sm-9">
                                 <!-- ko if:ReimbursementRequest.Approve()!=="Yes" -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
@@ -25,12 +25,15 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
                                 <!-- /ko -->
                             </div>
-
+                            <!-- /ko -->
+                            <!--ko if:ReimbursementRequest.Canceled()==='Yes'-->
+                            <div class="col-sm-9"></div>
+                            <!-- /ko -->
                             <div class="col-sm-1">
-                                <!-- ko if:ReimbursementRequest.Canceled()==='Yes'-->
+                                <!-- ko if:(ReimbursementRequest.Canceled()==='Yes'||ReimbursementRequest.FinalState()==='Delete')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:ReimbursementRequest.Approve()==="Yes" -->
+                                <!-- ko if:(ReimbursementRequest.Approve()==="Yes"&&ReimbursementRequest.FinalState()==='Waitting') -->
                                 <!-- ko if:ReimbursementRequest.ApproveStatus()==="Pending" -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
@@ -38,8 +41,11 @@
                                 <span class="label label-danger label-tag-lg">已拒绝</span>
                                 <!-- /ko -->
                                 <!-- ko if: (ReimbursementRequest.Closed()==='Yes' && ReimbursementRequest.DocStatus()==='Close')-->
-                                <span class="label label-success label-tag-lg">已结单</span>
+                                <span class="label label-success label-tag-lg">审批完成</span>
                                 <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if:ReimbursementRequest.FinalState()==='Finish' -->
+                                <span class="label label-success label-tag-lg">已结案</span>
                                 <!-- /ko -->
                             </div>
                         </div>
@@ -94,7 +100,8 @@
                                                 <th width="80">金额</th>
                                                 <th width="200">备注</th>
                                                 <!--<td width="100">test</td>-->
-                                                <th width="120">附件</th>
+                                                <th width="100">上传附件</th>
+                                                <th width="100">查看附件</th>
                                                 <th width="30">下载</th>
 
                                             </tr>
@@ -111,11 +118,11 @@
                                                     </my-inputselectbox>
                                                 </td>
                                                 <td width="120">
-                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate-'+($index()+1),
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
                                                        bindField:DocDate,bindTitle:'报销日期'"></my-inputdatebox>
                                                 </td>
                                                 <td width="80">
-                                                    <input type="text" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                    <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </td>
                                                 <td width="200">
                                                     <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
@@ -123,18 +130,20 @@
                                                 <!--<td width="100">
                                                     <input data-bind="value:Common.Utilities.isEmpty($data.Imgs())" />
                                                 </td>-->
-                                                <td width="120">
-                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===true"
+                                                <td width="100">
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:($parent.ReimbursementRequest.Approve()!=='Yes'&&$parent.ReimbursementRequest.Canceled()!=='Yes')"
                                                                params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'上传附件'
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
                                                     </my-upload>
-                                                    <input id="showImgsWindow" type="button" value="查看" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===false,click:$parent.imgShowEvent($data)" />
+                                                </td>
+                                                <td width="100">
+                                                    <input id="showImgsWindow" type="button" value="查看" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===false,click:$parent.imgShowEvent" />
                                                 </td>
                                                 <td width="30">
                                                     <button type="button" class="btn btn-default btn-xs"
-                                                            data-bind="click:$parent.downloadFileEvent,disable:Common.Utilities.isEmpty(Imgs())===true">
+                                                            data-bind="click:$parent.downloadFileEvent,disable:(Common.Utilities.isEmpty(Imgs())===true&&Common.Utilities.isEmpty($data.Imgs())===false)">
                                                         <span class="glyphicon glyphicon-download" aria-hidden="true"></span>
                                                     </button>
                                                 </td>
