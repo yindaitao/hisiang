@@ -53,6 +53,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                 break;
                             case "Search"://根据单据号加载
                                 {
+                                    console.log("走这个了");
                                     var criteria = {
                                         type: "Search",
                                         Parameter: {

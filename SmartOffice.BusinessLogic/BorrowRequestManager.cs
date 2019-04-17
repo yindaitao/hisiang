@@ -16,6 +16,26 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class BorrowRequestManager : MasterData<IBorrowRequest>
     {
+        public BorrowRequestManager()
+        {
+            ApproveObjectEvent += BorrowRequestManager_ApproveObjectEvent;
+        }
+
+        private void BorrowRequestManager_ApproveObjectEvent(IBorrowRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
+        {
+            try
+            {
+                approveNote.BusinessObjectName = "BorrowRequest";
+                approveNote.BusinessObjectType = "BorrowRequestViewModel";
+                approveNote.BusienssObjectHtml = "Views/BorrowRequest/BorrowRequest.html";
+
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
+
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);

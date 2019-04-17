@@ -47,7 +47,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
                         },
                     };
                     Common.Utilities.ajax("/api/ApprovalNote/GetApprovalNotes", JSON.stringify(criteria), function (response) {
-                        
+
                         if (response.RecordCount >= 1) {
                             Common.Utilities.InitNewObject(myModel.ApprovalNote, response.data[0], self.ApprovalNote);
                             self.ApprovalNote.Approver(app.user.userId());
@@ -86,7 +86,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
                 //    });
                 //}
                 //else {
-                    app.ApprovalNoteClose(args);
+                app.ApprovalNoteClose(args);
                 //}
             };
             /*==============================================================================*/
@@ -159,7 +159,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
             //打开原始单据
             self.openSourceOrderEvent = function () {
                 try {
-                    //debugger;
+                    console.log("ENENENENE");
                     var businessOrderNo = self.ApprovalNote.BusinessOrderNo();
                     var businessObjectName = self.ApprovalNote.BusinessObjectName();
                     var businessObjectType = self.ApprovalNote.BusinessObjectType();
@@ -176,9 +176,10 @@ define(['Enumerator', 'ApprovalNoteModel'],
                         BusinessObjectType: requirejs(businessObjectType),
                         html: busienssObjectHtml,// "MagicBox.System/ApprovalNote/ApprovalNote.html",
                         Models: null,
-                        baseObject: bo,
+                        baseObject: bo
                     };
-
+                    console.log("ENENENENE");
+                    console.log(args);
                     Common.Utilities.show(args);
                 } catch (e) {
                     app.message(e);

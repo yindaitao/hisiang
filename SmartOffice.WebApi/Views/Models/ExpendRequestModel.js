@@ -324,7 +324,22 @@ define([], function () {
 					}
 				}
 			}, self.OrganizationName);
-			
+
+            //最终状态
+            self.FinalState = ko.observable(entity.FinalState);
+            self.FinalState.subscribe(function (oldValue) {
+                //todo
+            }, self.FinalState, "beforeChange");
+            self.FinalState.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.FinalState);
+
 			//支出类型
 			self.ExpendTypeCode = ko.observable(entity.ExpendTypeCode);
 			self.ExpendTypeCode.subscribe(function (oldValue) {

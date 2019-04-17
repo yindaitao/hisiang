@@ -30,7 +30,12 @@ namespace SmartOffice.Models
         /// 部门名称
         /// </summary>
         System.String  OrganizationName { get; set; }
-        
+
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState FinalState { get; set; }
+
         /// <summary>
         /// 金额
         /// </summary>

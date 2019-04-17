@@ -16,6 +16,26 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class ExpendRequestManager : MasterData<IExpendRequest>
     {
+        public ExpendRequestManager()
+        {
+            ApproveObjectEvent += ExpendRequestManager_ApproveObjectEvent;
+        }
+
+        private void ExpendRequestManager_ApproveObjectEvent(IExpendRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
+        {
+            try
+            {
+                approveNote.BusinessObjectName = "ExpendRequest";
+                approveNote.BusinessObjectType = "ExpendRequestViewModel";
+                approveNote.BusienssObjectHtml = "Views/ExpendRequest/ExpendRequest.html";
+
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
+
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
