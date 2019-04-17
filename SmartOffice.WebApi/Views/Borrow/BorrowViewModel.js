@@ -50,19 +50,20 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                                 break;
                             case "Search"://根据单据号加载
                                 {
+                                    app.loading(false);
                                     var criteria = {
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() },
-                                            ],
-                                        },
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                            ]
+                                        }
                                     };
                                     Common.Utilities.ajax("api/Borrow/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
 
                                             Common.Utilities.InitNewObject(myModel.Borrow, response.data[0], self.Borrow);
-
+                                            self.OrderEdit(false);
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -73,72 +74,6 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                         }
 
                     }
-
-                    //gridView 初始化
-                    {
-
-                        //gridView 初始化
-                        self.BorrowLineGridView.initializer({
-                            objectName: "BorrowLineGridView",
-                            tableId: self.modelId + "-gridview",
-                            isNavigator: false,
-                            model: myModel.BorrowLine,
-                            models: self.Borrow.BorrowLines,
-                        });
-
-
-                        //gridView 加载数据状态
-                        ko.computed(function () {
-                            var State = self.BorrowLineGridView.loading();
-                            if (flagData() === true && State === false) {
-                                if (self.Borrow.Canceled() === "Yes"//单据已取消
-                                    || self.Borrow.DocStatus() === "Close"//单据已关闭
-                                    || (self.Borrow.DocStatus() === "Open"
-                                        && self.Borrow.Approve() === "Yes"
-                                        && self.Borrow.ApproveStatus() !== "Rejected")
-                                    || (self.Borrow.UIStatus() !== "New"
-                                        && self.Borrow.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                ) {
-                                    self.OrderEdit(true);  //
-                                } else {
-                                    self.OrderEdit(false);
-                                }
-                                app.loading(false);
-                            }
-                            else {
-                                app.loading(true);
-                            }
-                        });
-                    }
-
-                    /*=================================================================================*/
-                    //TODO
-                    //监控子表集合，判断是否有删除行的行为
-                    var isCalculateRunning = true;
-                    {
-                        //总计金额
-                        ko.computed(function () {
-                            self.sum.amount(0);//金额
-
-                            for (var i in self.Borrow.BorrowLines()) {
-                                var line = self.Borrow.BorrowLines()[i];
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
-                            }
-
-                            //记录状态
-                            var uiStatus = self.Borrow.UIStatus();
-                            var status = self.Borrow.Status();
-
-                            self.Borrow.Amount(self.sum.amount());
-
-                            //回写状态
-                            self.Borrow.UIStatus(uiStatus);
-                            self.Borrow.Status(status);
-
-                        });
-                    }
-
-                    /*-------------------------------------------------------------*/
                     //TODO
                 }
                 catch (e) {
@@ -149,8 +84,8 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
 
             self.sum = {
                 //金额
-                amount: ko.observable(0),
-            }
+                amount: ko.observable(0)
+            };
 
             //关闭
             self.closing = function (data, event) {
@@ -182,7 +117,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.OrganizationCode(app.user.organization());
-            }
+            };
 
             //事件处理
             {
@@ -194,13 +129,30 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                                 app.loading(true);
                                 self.Borrow.Canceled("Yes");
                                 self.Borrow.UIStatus("Modify");
-                                save();
+                                self.saveEvent();
                             }
                         });
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
+                //完结事件(完结处理)
+                self.finalEvent = function () {
+                    try {
+                        app.message("确认要完结此数据？", "YesNo", function (result) {
+                            if (result) {
+                                app.loading(true);
+                                self.Borrow.Canceled("No");
+                                self.Borrow.Closed("Yes");
+                                self.Borrow.DocStatus("Close");
+                                self.Borrow.UIStatus("Modify");
+                                self.saveEvent();
+                            }
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
 
                 //被删除行的集合
                 var DeleteDataList = [];
@@ -209,7 +161,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        Common.Utilities.ajax("api/Borrow/Add", ko.toJSON(self.Borrow),
+                        Common.Utilities.ajax("api/Borrow/Save", ko.toJSON(self.Borrow),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
@@ -235,7 +187,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //提交审批
                 self.submitApproveEvent = function () {
@@ -246,7 +198,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //添加事件
                 self.newEvent = function () {
@@ -255,7 +207,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //添加行
                 self.newLineEvent = function () {
@@ -271,7 +223,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //删除行
                 self.deleteLineEvent = function () {
@@ -280,7 +232,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
 
                 //上传附件操作
@@ -304,7 +256,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
 
                     //删除附件
@@ -330,7 +282,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
                     //下载图片
                     self.downloadAttachmentEvent = function () {
@@ -368,7 +320,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
                     //显示图片
                     self.showAttaEvent = function (args) {
@@ -380,7 +332,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
 
 
@@ -409,7 +361,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
                     //下载文件
                     self.downloadFileEvent = function (line) {
                         try {
@@ -426,7 +378,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
                     //下载图片
                     self.downloadImgsEvent = function (line) {
                         try {
@@ -463,7 +415,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
                     //上传文件
                     self.uploadComplatedEvent = function (line, fileObject) {
                         try {
@@ -471,7 +423,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
                 }
 
@@ -487,7 +439,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
             }
 
@@ -537,12 +489,12 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                                         line.BorrowTypeName(null);
                                     }
                                 }
-                            }
+                            };
                             Common.ChooseFormList.show(app, args);
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
                     //执行人的值改变时触发
                     self.changeBorrowTypeNameEvent = function (line, value) {
@@ -557,8 +509,8 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
+                                    Conditions: conditions
+                                }
                             };
                             var response = Common.Utilities.ajaxAsync("api/BorrowType/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
@@ -566,7 +518,7 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                                     line.BorrowTypeCode(response.data[0].BorrowTypeCode);
                                     line.BorrowTypeName(response.data[0].BorrowTypeName);
                                 } else {
-                                    self.selectedBorrowTypeNameEvent(line, conditions)
+                                    self.selectedBorrowTypeNameEvent(line, conditions);
                                 }
                             } else {
                                 line.BorrowTypeCode(null);
@@ -579,12 +531,10 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                         } finally {
                             app.loading(false);
                         }
-                    }
+                    };
                 }
-
-
             }
 
-        }
+        };
         return BorrowViewModel;
     });

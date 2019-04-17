@@ -262,6 +262,39 @@ group by BusinessType; ";
                 }
                 #endregion
 
+                #region 审批拒绝发出通知事件(中间步骤审核人员拒绝)
+                if (nextStage != null && Entity.ApproveStatus == MagicBox.Core.Data.Enumerator.emApproveStatus.Rejected)
+                {
+                    #region 回写业务单据的审批状态
+                    var ass = typeof(ApprovalNote).Assembly;
+                    var newObj = ass.CreateInstance(Entity.AssemblyName);
+
+                    cri = new Criteria();
+                    con = cri.Conditions.New();
+                    con.PropertyName = Entity.BusinessOrderKey;
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = Entity.BusinessOrderNo;
+
+                    var boSearchResult = parser.Search(newObj.GetType(), cri);
+                    if (boSearchResult.ResultFlag == false) throw new Exception(boSearchResult.ResultMessage);
+                    var bo = boSearchResult.BusinessObjects.FirstOrDefault();
+                    (bo as IApprove).ApproveStatus = Entity.ApproveStatus;
+                    (bo as IApprove).ApproveComments = Entity.ApprovalComments;
+                    //设置业务订单的状态为已更改
+                    (bo as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
+                    //保存业务对象
+                    var boSaveResult = parser.Save(newObj.GetType(), bo);
+                    if (boSaveResult.ResultFlag == false) throw new Exception(boSaveResult.ResultMessage);
+                    #endregion
+                    ApproveNoticeEvent?.Invoke(parser, bo);
+                    #region 推送自己一条消息，表示数据已处理
+                    string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", (bo as IField).ObjectType).ObjectName;
+                    var message = "【" + BusinessObject + "】【" + Entity.BusinessOrderNo.ToString() + "】已审批完成";
+                    AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批完成消息", message);
+                    #endregion
+
+                }
+                #endregion
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
             catch (Exception ex)

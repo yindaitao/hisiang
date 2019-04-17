@@ -24,16 +24,23 @@
                                 <!-- ko if:BorrowRequest.Approve()!=="Yes"||(BorrowRequest.Approve()==="Yes"&&BorrowRequest.ApproveStatus()==='Rejected') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
                                 <!-- /ko -->
+                                <!-- ko if: (BorrowRequest.Closed()==='Yes' && BorrowRequest.DocStatus()==='Close')-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent ,enable:isSave()===false" disabled="">打印</button>
+                                <!-- /ko -->
                             </div>
                             <!-- /ko -->
                             <!--ko if:BorrowRequest.Canceled()==='Yes'-->
-                            <div class="col-sm-9"></div>
+                            <div class="col-sm-9">
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
+                            </div>
                             <!-- /ko -->
                             <div class="col-sm-1">
-                                <!-- ko if:BorrowRequest.Canceled()==='Yes'-->
+                                <!-- ko if:(BorrowRequest.Canceled()==='Yes'||BorrowRequest.FinalState()==='Delete')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:BorrowRequest.Approve()==="Yes" -->
+                                <!-- ko if:(BorrowRequest.Approve()==="Yes"&&BorrowRequest.FinalState()==='Waitting') -->
                                 <!-- ko if:BorrowRequest.ApproveStatus()==="Pending" -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
@@ -41,8 +48,11 @@
                                 <span class="label label-danger label-tag-lg">已拒绝</span>
                                 <!-- /ko -->
                                 <!-- ko if: (BorrowRequest.Closed()==='Yes' && BorrowRequest.DocStatus()==='Close')-->
-                                <span class="label label-success label-tag-lg">已结单</span>
+                                <span class="label label-success label-tag-lg">审批完成</span>
                                 <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if:BorrowRequest.FinalState()==='Finish' -->
+                                <span class="label label-success label-tag-lg">已结案</span>
                                 <!-- /ko -->
                             </div>
                         </div>

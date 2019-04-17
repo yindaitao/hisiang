@@ -4,7 +4,7 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ReimbursementRequestModel: "Views/Models/ReimbursementRequestModel",
-        ReimbursementRequestViewModel: "Views/ReimbursementRequest/ReimbursementRequestViewModel",
+        ReimbursementRequestViewModel: "Views/ReimbursementRequest/ReimbursementRequestViewModel"
     },
 });
 define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewModel'],

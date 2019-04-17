@@ -6,11 +6,15 @@
         BacklogModel: "Views/Models/BacklogModel",
         ExpendRequestViewModel: "Views/ExpendRequest/ExpendRequestViewModel",
         ReimbursementRequestViewModel: "Views/ReimbursementRequest/ReimbursementRequestViewModel",
-        BorrowRequestViewModel: 'Views/BorrowRequest/BorrowRequestViewModel'
+        BorrowRequestViewModel: 'Views/BorrowRequest/BorrowRequestViewModel',
+
+        ReimbursementRequestModel: "Views/Models/ReimbursementRequestModel",
+        ExpendRequestModel: "Views/Models/ExpendRequestModel",
+        BorrowRequestModel: "Views/Models/BorrowRequestModel"
     }
 });
-define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRequestViewModel','BorrowRequestViewModel'],
-    function (Enumerator, BacklogModel, ExpendRequestViewModel, ReimbursementRequestViewModel, BorrowRequestViewModel) {
+define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRequestViewModel', 'BorrowRequestViewModel', 'ReimbursementRequestModel', 'ExpendRequestModel', 'BorrowRequestModel'],
+    function (Enumerator, BacklogModel, ExpendRequestViewModel, ReimbursementRequestViewModel, BorrowRequestViewModel, ReimbursementRequestModel, ExpendRequestModel, BorrowRequestModel) {
         var BacklogListViewModel = function (app, options) {
             var self = this;
 
@@ -36,7 +40,7 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                     self.BacklogListGridView.initializer({
                         objectName: "BacklogListGridView",
                         tableId: self.modelId + "-gridview",
-                        displayCount: 100,
+                        displayCount: 100
                     });
 
                     //gridView 加载数据
@@ -45,8 +49,8 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                         model: myBlacklogModel.Backlog,
                         models: self.BacklogList,
                         data: {
-                            LoadChildren: "NoLoad",
-                        },
+                            LoadChildren: "NoLoad"
+                        }
                     });
 
                     //gridView 加载数据状态
@@ -79,7 +83,6 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                         return;
                     }
                     var fieldName = columnName.Code;
-                    console.log(columnName);
 
                     //gridView 加载数据
                     self.BacklogListGridView.dataLoading({
@@ -113,16 +116,18 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 BusinessObjectName: "ReimbursementRequest",
                                 BusinessObjectType: ReimbursementRequestViewModel,
                                 html: "Views/ReimbursementRequest/ReimbursementRequest.html",
+                                Models: self.BacklogList,
                                 baseObject: value
                             };
                             break;
-                        case "BorrowRequest": 
+                        case "BorrowRequest":
                             args = {
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "BorrowRequest",
                                 BusinessObjectType: BorrowRequestViewModel,
                                 html: "Views/BorrowRequest/BorrowRequest.html",
+                                Models: self.BacklogList,
                                 baseObject: value
                             };
                             break;
@@ -131,8 +136,9 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "ExpendRequest",
-                                BusinessObjectType: ExpendRequestViewModel,
+                                BusinessObjectType: ExtendRequestViewModel,
                                 html: "Views/ExpendRequest/ExpendRequest.html",
+                                Models: self.BacklogList,
                                 baseObject: value
                             };
                             break;

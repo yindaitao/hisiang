@@ -3,8 +3,8 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ExpendRequestModel: "Views/Models/ExpendRequestModel",
-    },
+        ExpendRequestModel: "Views/Models/ExpendRequestModel"
+    }
 });
 define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
     function (Enumerator, ExpendRequestModel, ChooseFormList) {
@@ -164,7 +164,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                 if (response.RecordCount >= 1) {
                                     Common.Utilities.InitNewObject(myModel.ExpendRequest, response.data, self.ExpendRequest);
                                     if (options.Method === "Search") {
-                                        Common.Utilities.InitNewObject(myModel.ExpendRequest, response.data, options.baseObject);
+                                        //Common.Utilities.InitNewObject(myModel.ExpendRequest, response.data, options.baseObject);
+                                        app.loading(false);
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.ExpendRequest(response.data));

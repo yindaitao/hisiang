@@ -14,15 +14,12 @@
                 <div class="viewform-body small">
                     <div class="Borrow-frame">
                         <div class="row">
-
                             <div class="col-sm-9">
-                                <!-- ko if:Borrow.Approve()!=="Yes" -->
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
+                                <!-- ko if:(Borrow.Closed()==='No' && Borrow.DocStatus()==='Open'&&Borrow.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <!-- /ko -->
-                                <!-- ko if:Borrow.Approve()!=="Yes"||(Borrow.Approve()==="Yes"&&Borrow.ApproveStatus()==='Rejected') -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
+                                <!-- ko if:(Borrow.Closed()==='No' && Borrow.DocStatus()==='Open'&&Borrow.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                             </div>
 
@@ -30,148 +27,68 @@
                                 <!-- ko if:Borrow.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:Borrow.Approve()==="Yes" -->
-                                <!-- ko if:Borrow.ApproveStatus()==="Pending" -->
-                                <span class="label label-info label-tag-lg">审批中</span>
-                                <!-- /ko -->
-                                <!-- ko if: Borrow.Approve()==='Yes' && Borrow.ApproveStatus()==='Rejected' -->
-                                <span class="label label-danger label-tag-lg">已拒绝</span>
+                                <!-- ko if:Borrow.Canceled()==="No" -->
+                                <!-- ko if: (Borrow.Closed()==='No' && Borrow.DocStatus()==='Open')-->
+                                <span class="label label-success label-tag-lg">未完结</span>
                                 <!-- /ko -->
                                 <!-- ko if: (Borrow.Closed()==='Yes' && Borrow.DocStatus()==='Close')-->
-                                <span class="label label-success label-tag-lg">已结单</span>
+                                <span class="label label-success label-tag-lg">已完结</span>
                                 <!-- /ko -->
                                 <!-- /ko -->
                             </div>
                         </div>
                         <hr>
                         <div class="row" data-bind="allDisable:OrderEdit">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">单据号</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Borrow.DocEntry,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
                             <div class="row">
                                 <div class="row">
-                                    <div class="col-md-8">
+                                    <div class="col-md-12">
                                         <div class="row">
 
                                             <div class="col-sm-2">
-                                                <label class="control-label">单据号</label>
+                                                <label class="control-label">借款金额</label>
                                             </div>
-                                            <div class="col-sm-6">
+                                            <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Borrow.DocEntry,valueUpdate:'afterkeydown'" />
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="借款金额" data-bind="value:Borrow.Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false" />
                                                 </div>
                                             </div>
 
                                         </div>
 
                                     </div>
-
-                                    <div class="col-md-4">
-                                        <div class="row">
-                                            <div class="col-sm-3">
-                                                <label class="control-label">报销日期</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="报销日期" data-bind="value:Borrow.DocDate,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="row">
-                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent, enable:Borrow.UIStatus()==='New'">添加行</button>
-                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent, enable:Borrow.UIStatus()==='New'">删除行</button>
-                                </div>
-                                <hr />
-                                <div id="HtmlStringTemplate-gridview" class="BorrowLines-gridview">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th width="30">#</th>
-                                                <th width="100">报销类型</th>
-                                                <th width="80">金额</th>
-                                                <th width="200">备注</th>
-                                                <th width="50">附件</th>
-                                                <th width="30">下载</th>
+                                    <div class="col-md-12">
+                                        <div class="row">
 
-                                            </tr>
-                                        </thead>
-                                        <tbody data-bind="foreach:Borrow.BorrowLines">
-                                            <tr>
-                                                <th width="30" data-bind="text:$index()+1"></th>
-                                                <td width="100">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder-'+($index()+1),
-                                                                                                bindField:BorrowTypeName,
-                                                                                                bindTitle:'报销类型',
-                                                                                                selectEvent:$parent.selectedBorrowTypeNameEvent.bind($data,$data,null),
-                                                                                                changedEvent:$parent.changeBorrowTypeNameEvent.bind($data,$data)">
-                                                    </my-inputselectbox>
-                                                </td>
+                                            <div class="col-sm-2">
+                                                <label class="control-label" for="txtRemarks">备注</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <textarea class="form-control input-xs" rows="3" data-bind="value:Borrow.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                                </div>
+                                            </div>
 
-                                                <td width="80">
-                                                    <input type="text" data-bind="value:Amount,valueUpdate:'afterkeydown'">
-                                                </td>
-                                                <td width="200">
-                                                    <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
-                                                </td>
-                                                <td width="50">
-                                                    <my-upload id="HtmlStringTemplate-upload"
-                                                               params="element:'HtmlStringTemplate-upload'
-                                                                           ,title:'上传附件'
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
-                                                        上传附件
-                                                    </my-upload>
-                                                </td>
-                                                <td width="30">
-                                                    <button type="button" class="btn btn-default btn-xs"
-                                                            data-bind="click:$parent.downloadFileEvent,disable:Common.Utilities.isEmpty(Imgs())===true">
-                                                        <span class="glyphicon glyphicon-download" aria-hidden="true"></span>
-                                                    </button>
-                                                </td>
-
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label">合计</label>
-                                </div>
-                                <div class="col-sm-5">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="总计" disabled data-bind="value:sum.amount,valueUpdate:'afterkeydown'" />
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-8">
-                                    <textarea class="form-control input-xs" rows="5" data-bind="value:Borrow.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
-                                </div>
-                                <div class="col-sm-2 col-sm-offset-1">
-                                    <div class="BorrowImage">
-                                        <img id="HtmlStringTemplate-Attachment" class="BorrowImage"
-                                             data-bind="attr:{src:Borrow.Imgs},click:showAttaEvent.bind($element,$element)" />
-                                    </div>
-                                </div>
-                                <div class="col-sm-1">
-                                    <div class="row">
-                                        <my-upload id="HtmlStringTemplate-upload"
-                                                   params="element:'HtmlStringTemplate-upload'
-                                                            ,title:'上传附件'
-                                                            ,autoClosedUploadForm:true
-                                                            ,successCallback:uploadComplated
-                                                            ,allwaysShow:true" style="display:inline-block">上传</my-upload>
-                                    </div>
-                                    <!-- ko if:Common.Utilities.isEmpty(Borrow.Imgs())===false-->
-                                    <div class="row">
-                                        <div class="col-sm-6" data-bind="visible:Borrow.Imgs()">
-                                            <button type="button" class="btn btn-default btn-xs btn-block NoAuthorziation"
-                                                    data-bind="click:downloadAttachmentEvent">
-                                                下载
-                                            </button>
                                         </div>
+
                                     </div>
-                                    <!-- /ko -->
                                 </div>
                             </div>
                         </div>

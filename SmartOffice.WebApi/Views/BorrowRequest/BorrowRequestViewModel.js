@@ -65,6 +65,20 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data[0], self.BorrowRequest);
 
+
+                                            //可用不可用状态控制
+                                            if (self.BorrowRequest.Canceled() === "Yes"//单据已取消
+                                                || self.BorrowRequest.DocStatus() === "Close"//单据已关闭
+                                                || (self.BorrowRequest.DocStatus() === "Open"
+                                                    && self.BorrowRequest.Approve() === "Yes"
+                                                    && self.BorrowRequest.ApproveStatus() !== "Rejected")
+                                                || (self.BorrowRequest.UIStatus() !== "New"
+                                                    && self.BorrowRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                                            ) {
+                                                self.OrderEdit(true);  //
+                                            } else {
+                                                self.OrderEdit(false);
+                                            }
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -151,7 +165,9 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                                 if (response.RecordCount >= 1) {
                                     Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data, self.BorrowRequest);
                                     if (options.Method === "Search") {
-                                        Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data, options.baseObject);
+                                        console.log("先执行");
+                                        //Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data, options.baseObject);
+                                        app.loading(false);
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.BorrowRequest(response.data));

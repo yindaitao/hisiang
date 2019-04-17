@@ -249,7 +249,7 @@ define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
                             $.ajax({
                                 url: "api/Expend/PaymentAttachmentPath",
                                 async: false,
-                                type: "GET",
+                                type: "GET"
                             }).done(function (response) {
                                 path = response;
                             }).fail(function (e) {

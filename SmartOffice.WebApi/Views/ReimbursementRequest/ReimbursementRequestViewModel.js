@@ -230,7 +230,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 if (response.RecordCount >= 1) {
                                     Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data, self.ReimbursementRequest);
                                     if (options.Method === "Search") {
-                                        Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data, options.baseObject);
+                                        //Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data, options.baseObject);
+                                        app.loading(false);
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.ReimbursementRequest(response.data));
