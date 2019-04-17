@@ -105,6 +105,8 @@
     <Compile Include="MagicBox.System\Report\ReportParameters.cs" />
     <Compile Include="MagicBox.System\User\IUser.cs" />
     <Compile Include="MagicBox.System\User\User.cs" />
+    <Compile Include="PrintReport\IPrintReport.cs" />
+    <Compile Include="PrintReport\PrintReport.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequest.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestLine.cs" />

@@ -40,6 +40,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\ExpendType.xml = DataStructures\ExpendType.xml
 		DataStructures\Leave.xml = DataStructures\Leave.xml
 		DataStructures\LeaveRequest.xml = DataStructures\LeaveRequest.xml
+		DataStructures\PrintReport.xml = DataStructures\PrintReport.xml
 		DataStructures\Recruit.xml = DataStructures\Recruit.xml
 		DataStructures\Reimbursement.xml = DataStructures\Reimbursement.xml
 		DataStructures\ReimbursementRequest.xml = DataStructures\ReimbursementRequest.xml
@@ -54,6 +55,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SqlScript", "SqlScript", "{
 	ProjectSection(SolutionItems) = preProject
 		SqlScript\User.sql = SqlScript\User.sql
 		SqlScript\V_Backlog.sql = SqlScript\V_Backlog.sql
+		SqlScript\V_FastReport.sql = SqlScript\V_FastReport.sql
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.UnitTest", "SmartOffice.UnitTest\SmartOffice.UnitTest.csproj", "{4007074F-8534-4141-A308-614B74357484}"

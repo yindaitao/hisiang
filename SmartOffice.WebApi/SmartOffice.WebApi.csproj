@@ -246,6 +246,7 @@
     <Content Include="MagicBox.System\Models\InitializeModel.js" />
     <Content Include="MagicBox.System\Models\MenuModel.js" />
     <Content Include="MagicBox.System\Models\OrganizationModel.js" />
+    <Content Include="MagicBox.System\Models\PrintReportModel.js" />
     <Content Include="MagicBox.System\Models\RecursiveEntityModel.js" />
     <Content Include="MagicBox.System\Models\ReportModel.js" />
     <Content Include="MagicBox.System\Models\ReportSetting.js" />
@@ -814,6 +815,7 @@
     <Compile Include="Controllers\MagicBox.System\MenuController.cs" />
     <Compile Include="Controllers\MagicBox.System\MyStreamProvider.cs" />
     <Compile Include="Controllers\MagicBox.System\OrganizationController.cs" />
+    <Compile Include="Controllers\MagicBox.System\PrintServicesController.cs" />
     <Compile Include="Controllers\MagicBox.System\ReportViewerController.cs" />
     <Compile Include="Controllers\MagicBox.System\UploadController.cs" />
     <Compile Include="Controllers\CompanyController.cs" />

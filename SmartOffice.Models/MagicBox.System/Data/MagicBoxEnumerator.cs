@@ -101,6 +101,22 @@ namespace MagicBox
         }
 
         /// <summary>
+        /// 报表类型
+        /// </summary>
+        public enum emReportType
+        {
+
+            [Value("D")]
+            [Description("单据")]
+            Document,
+
+            [Value("R")]
+            [Description("报表")]
+            Report,
+
+        }
+
+        /// <summary>
         /// 权限类型
         /// </summary>
         public enum emAuthType
