@@ -48,7 +48,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
 
                     //gridView 加载数据
                     self.BorrowRequestListGridView.dataLoading({
-                        url: "api/BorrowRequest/GetRecords",
+                        url: "api/BorrowRequest/GetBorrowRequest",
                         model: myBorrowRequestModel.BorrowRequest,
                         models: self.BorrowRequestList,
                         data: {
@@ -122,7 +122,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                         }
                     };
 
-                    Common.Utilities.ajax("/api/BorrowRequest/GetRecords", JSON.stringify(criteria), function (response) {
+                    Common.Utilities.ajax("/api/BorrowRequest/GetBorrowRequest", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
 
                             var BorrowRequest = response.data[0];
@@ -135,7 +135,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
 
                                     //gridView 加载数据
                                     self.BorrowRequestListGridView.dataLoading({
-                                        url: "api/BorrowRequest/GetRecords",
+                                        url: "api/BorrowRequest/GetBorrowRequest",
                                         model: myBorrowRequestModel.BorrowRequest,
                                         models: self.BorrowRequestList,
                                         data: {
@@ -199,7 +199,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
 
                     //gridView 加载数据
                     self.BorrowRequestListGridView.dataLoading({
-                        url: "api/BorrowRequest/GetRecords",
+                        url: "api/BorrowRequest/GetBorrowRequest",
                         model: myBorrowRequestModel.BorrowRequest,
                         models: self.BorrowRequestList,
                         data: {
@@ -218,7 +218,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.BorrowRequestListGridView.dataLoading({
-                        url: "api/BorrowRequest/GetRecords",
+                        url: "api/BorrowRequest/GetBorrowRequest",
                         model: myBorrowRequestModel.BorrowRequest,
                         models: self.BorrowRequestList,
                         data: {

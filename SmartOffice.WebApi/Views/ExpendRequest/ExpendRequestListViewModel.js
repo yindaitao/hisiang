@@ -47,7 +47,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                     });
                     //gridView 加载数据
                     self.ExpendRequestListGridView.dataLoading({
-                        url: "api/ExpendRequest/GetRecords",
+                        url: "api/ExpendRequest/GetExpendRequest",
                         model: myExpendRequestModel.ExpendRequest,
                         models: self.ExpendRequestList,
                         data: {
@@ -121,7 +121,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         }
                     };
 
-                    Common.Utilities.ajax("/api/ExpendRequest/GetRecords", JSON.stringify(criteria), function (response) {
+                    Common.Utilities.ajax("/api/ExpendRequest/GetExpendRequest", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
 
                             var ExpendRequest = response.data[0];
@@ -134,7 +134,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
 
                                     //gridView 加载数据
                                     self.ExpendRequestListGridView.dataLoading({
-                                        url: "api/ExpendRequest/GetRecords",
+                                        url: "api/ExpendRequest/GetExpendRequest",
                                         model: myExpendRequestModel.ExpendRequest,
                                         models: self.ExpendRequestList,
                                         data: {
@@ -198,7 +198,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
 
                     //gridView 加载数据
                     self.ExpendRequestListGridView.dataLoading({
-                        url: "api/ExpendRequest/GetRecords",
+                        url: "api/ExpendRequest/GetExpendRequest",
                         model: myExpendRequestModel.ExpendRequest,
                         models: self.ExpendRequestList,
                         data: {
@@ -217,7 +217,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.ExpendRequestListGridView.dataLoading({
-                        url: "api/ExpendRequest/GetRecords",
+                        url: "api/ExpendRequest/GetExpendRequest",
                         model: myExpendRequestModel.ExpendRequest,
                         models: self.ExpendRequestList,
                         data: {

@@ -502,7 +502,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
             }
 
             //-------------- 漏斗选择框 -----------------------------------------------------------------------------------------------------------\\

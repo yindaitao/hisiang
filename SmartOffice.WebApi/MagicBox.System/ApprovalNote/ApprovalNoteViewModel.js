@@ -3,7 +3,7 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ApprovalNoteModel: "MagicBox.System/Models/ApprovalNoteModel",
+        ApprovalNoteModel: "MagicBox.System/Models/ApprovalNoteModel"
     },
 });
 define(['Enumerator', 'ApprovalNoteModel'],
@@ -42,9 +42,9 @@ define(['Enumerator', 'ApprovalNoteModel'],
                         type: "Search",
                         Parameter: {
                             Conditions: [
-                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() },
-                            ],
-                        },
+                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                            ]
+                        }
                     };
                     Common.Utilities.ajax("/api/ApprovalNote/GetApprovalNotes", JSON.stringify(criteria), function (response) {
 
@@ -121,7 +121,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //同意事件
             self.approvedEvent = function () {
@@ -138,7 +138,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //拒绝事件
             self.rejectedEvent = function () {
@@ -154,12 +154,11 @@ define(['Enumerator', 'ApprovalNoteModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //打开原始单据
             self.openSourceOrderEvent = function () {
                 try {
-                    console.log("ENENENENE");
                     var businessOrderNo = self.ApprovalNote.BusinessOrderNo();
                     var businessObjectName = self.ApprovalNote.BusinessObjectName();
                     var businessObjectType = self.ApprovalNote.BusinessObjectType();
@@ -168,7 +167,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
                     if (Common.Utilities.isEmpty(businessObjectName)) return;
                     app.loading(true);
                     var bo = {};
-                    bo[businessObjectKey] = function () { return businessOrderNo };
+                    bo[businessObjectKey] = function () { return businessOrderNo; };
                     var args = {
                         app: app,
                         Method: "Search",
@@ -178,13 +177,11 @@ define(['Enumerator', 'ApprovalNoteModel'],
                         Models: null,
                         baseObject: bo
                     };
-                    console.log("ENENENENE");
-                    console.log(args);
                     Common.Utilities.show(args);
                 } catch (e) {
                     app.message(e);
                 }
-            }
-        }
+            };
+        };
         return ApprovalNoteViewModel;
     });

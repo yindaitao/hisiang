@@ -86,7 +86,7 @@ define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
             self.sum = {
                 //金额
                 amount: ko.observable(0)
-            }
+            };
 
             //关闭
             self.closing = function (data, event) {

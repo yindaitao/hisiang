@@ -53,7 +53,6 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                 break;
                             case "Search"://根据单据号加载
                                 {
-                                    console.log("走这个了");
                                     var criteria = {
                                         type: "Search",
                                         Parameter: {
@@ -62,11 +61,24 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                             ]
                                         }
                                     };
+                                    
                                     Common.Utilities.ajax("api/ExpendRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
-
                                             Common.Utilities.InitNewObject(myModel.ExpendRequest, response.data[0], self.ExpendRequest);
 
+                                            //可用不可用状态控制
+                                            if (self.ExpendRequest.Canceled() === "Yes"//单据已取消
+                                                || self.ExpendRequest.DocStatus() === "Close"//单据已关闭
+                                                || (self.ExpendRequest.DocStatus() === "Open"
+                                                    && self.ExpendRequest.Approve() === "Yes"
+                                                    && self.ExpendRequest.ApproveStatus() !== "Rejected")
+                                                || (self.ExpendRequest.UIStatus() !== "New"
+                                                    && self.ExpendRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                                            ) {
+                                                self.OrderEdit(true);  //
+                                            } else {
+                                                self.OrderEdit(false);
+                                            }
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -421,7 +433,63 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         app.message(e);
                     }
                 };
+                self.printEvent = function () {
+                    try {
+                        app.loading(true);
+                        //获取打印服务的地址
+                        $.ajax({
+                            url: "api/ReportViewer/GetPrintServicesURL",
+                            async: false,
+                            type: "GET",
+                        }).done(function (url) {
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                                        { FieldName: "ReportType", Operation: "EQUAL", ConditionValue: "D", Relationship: "AND" },
+                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.ReimbursementRequest.ObjectType() },
+                                    ],
+                                },
+                            };
+                            //获取当前订单的打印模板
 
+                            Common.Utilities.ajax("api/PrintServices/GetPrintReport", JSON.stringify(criteria), function (result) {
+                                if (result.RecordCount <= 0) {
+                                    app.message("报表模板不存在，请联系管理员");
+                                    return;
+                                }
+                                var reportId = result.data[0].ReportId;
+                                var queryString = {
+                                    "timelint": (new Date()).getTime(),
+                                    "ReportId": reportId,
+                                    "CurrentUserId": app.user.userId(),
+                                    "branchId": app.user.company(),
+                                    "Parameters": JSON.stringify({
+                                        'ReportId': reportId,
+                                        'ReportParameters': [
+                                            {
+                                                'PlainData': '{DocEntry}',
+                                                'ParameterValue': self.ReimbursementRequest.DocEntry(),
+                                            }
+                                        ]
+                                    })
+                                };
+                                queryString = Common.Utilities.Base64_Encode(JSON.stringify(queryString));
+                                app.loading(false);
+                                window.open(url + "?" + queryString);
+                            }, function (error) {
+                                app.message(error);
+                            })
+                        }).fail(function (error) {
+                            app.message(error);
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
             }
 
             //-------------- 漏斗选择框 -----------------------------------------------------------------------------------------------------------\\

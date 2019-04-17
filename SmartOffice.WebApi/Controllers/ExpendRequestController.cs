@@ -28,6 +28,27 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ExpendRequestManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取数据（客户主数据）
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/ExpendRequest/GetExpendRequest")]
+        public WebApiResponse GetExpendRequest(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ExpendRequestManager();
                 return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)

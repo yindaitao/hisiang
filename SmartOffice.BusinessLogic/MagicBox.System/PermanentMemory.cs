@@ -144,6 +144,10 @@ namespace MagicBox.BusinessLogic
                                 break;
                             //拒绝
                             case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                var request1 = (bo as IExpendRequest);
+                                request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
+                                var result1 = parser.Save<IExpendRequest>(request1);
+                                if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
                                 break;
                             default:
                                 break;
@@ -182,6 +186,10 @@ namespace MagicBox.BusinessLogic
                                 break;
                             //拒绝
                             case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                var request1 = (bo as IBorrowRequest);
+                                request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
+                                var result1 = parser.Save<IBorrowRequest>(request1);
+                                if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
                                 break;
                             default:
                                 break;

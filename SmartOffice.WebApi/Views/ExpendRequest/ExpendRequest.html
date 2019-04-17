@@ -24,16 +24,23 @@
                                 <!-- ko if:ExpendRequest.Approve()!=="Yes"||(ExpendRequest.Approve()==="Yes"&&ExpendRequest.ApproveStatus()==='Rejected') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
                                 <!-- /ko -->
+                                <!-- ko if: (ExpendRequest.Closed()==='Yes' && ExpendRequest.DocStatus()==='Close')-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent ,enable:isSave()===false" disabled="">打印</button>
+                                <!-- /ko -->
                             </div>
                             <!-- /ko -->
                             <!--ko if:ExpendRequest.Canceled()==='Yes'-->
-                            <div class="col-sm-9"></div>
+                            <div class="col-sm-9">
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
+                            </div>
                             <!-- /ko -->
                             <div class="col-sm-1">
-                                <!-- ko if:ExpendRequest.Canceled()==='Yes'-->
+                                <!-- ko if:(ExpendRequest.Canceled()==='Yes'||ExpendRequest.FinalState()==='Delete')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:ExpendRequest.Approve()==="Yes" -->
+                                <!-- ko if:(ExpendRequest.Approve()==="Yes"&&ExpendRequest.FinalState()==='Waitting') -->
                                 <!-- ko if:ExpendRequest.ApproveStatus()==="Pending" -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
@@ -41,8 +48,11 @@
                                 <span class="label label-danger label-tag-lg">已拒绝</span>
                                 <!-- /ko -->
                                 <!-- ko if: (ExpendRequest.Closed()==='Yes' && ExpendRequest.DocStatus()==='Close')-->
-                                <span class="label label-success label-tag-lg">已结单</span>
+                                <span class="label label-success label-tag-lg">审批完成</span>
                                 <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if:ExpendRequest.FinalState()==='Finish' -->
+                                <span class="label label-success label-tag-lg">已结案</span>
                                 <!-- /ko -->
                             </div>
                         </div>

@@ -28,6 +28,27 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new BorrowRequestManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取数据（客户主数据）
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]   
+        [HttpPost]
+        [Route("api/BorrowRequest/GetBorrowRequest")]
+        public WebApiResponse GetBorrowRequest(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BorrowRequestManager();
                 return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
