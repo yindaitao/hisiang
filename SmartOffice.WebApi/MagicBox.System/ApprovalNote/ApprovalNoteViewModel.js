@@ -108,7 +108,9 @@ define(['Enumerator', 'ApprovalNoteModel'],
                             //        }
                             //    }
                             //}
-                            options.Models.remove(options.baseObject);
+                            if (options.Models !== null && options.Models !== undefined && options.Models != "") {
+                                options.Models.remove(options.baseObject);
+                            }
                             //debugger;
                             app.message("保存成功！");
                         }
@@ -177,8 +179,6 @@ define(['Enumerator', 'ApprovalNoteModel'],
                         Models: null,
                         baseObject: bo
                     };
-                    console.log("查看");
-                    console.log(requirejs(businessObjectType));
                     Common.Utilities.show(args);
                 } catch (e) {
                     app.message(e);

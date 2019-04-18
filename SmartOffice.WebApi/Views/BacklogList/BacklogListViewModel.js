@@ -136,7 +136,7 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "ExpendRequest",
-                                BusinessObjectType: ExtendRequestViewModel,
+                                BusinessObjectType: ExpendRequestViewModel,
                                 html: "Views/ExpendRequest/ExpendRequest.html",
                                 Models: self.BacklogList,
                                 baseObject: value

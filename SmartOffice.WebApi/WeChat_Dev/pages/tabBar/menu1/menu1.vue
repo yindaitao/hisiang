@@ -237,6 +237,13 @@
 				data: {},
 				success: resultM => {
 					console.log(resultM);
+					if(!resultM||resultM.statusCode===401)
+					{
+						uni.reLaunch({
+							url: '/pages/login/login'
+						});
+						return;
+					}
 					_this.iconList = [];
 					resultM.data.forEach((item) => {
 						item.children.forEach((_item) => {

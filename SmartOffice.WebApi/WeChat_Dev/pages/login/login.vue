@@ -6,7 +6,7 @@
 			</view>
 		</view>
 		<view class="content">
-			<view class="has-mglr-10 ">
+			<view class="has-mglr-10">
 				<view class=" has-mgtb-10 ">
 					<input type="text" maxlength="11" v-model="login.phone" placeholder="请输入账号" class="is-input1 " @input="BindInput"
 					 data-val="phone" />
@@ -156,6 +156,14 @@
 								}) */
 								console.log('结果');
 								console.log(result);
+								if(result.statusCode!=200)
+								{
+									uni.showToast({
+										title:result.data.error_description,
+										icon:'none'
+									});
+									return;
+								}
 								__this.acess_token = result.data.access_token;
 								let _this = __this;
 								this.$mbservices.setStorageInfo('JSUserInfo', result.data, function(result) {

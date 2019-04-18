@@ -726,6 +726,7 @@
     <Content Include="WeChat_Dev\static\iconfont.ttf" />
     <Content Include="WeChat_Dev\static\uni.ttf" />
     <Content Include="WeChat_Dev\uni.scss" />
+    <Content Include="WeChat_Dev\pages\tabBar\menu1\menu1.vue" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Platform\css\components.css" />
