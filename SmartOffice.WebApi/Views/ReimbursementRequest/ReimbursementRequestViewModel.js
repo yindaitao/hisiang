@@ -220,10 +220,28 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
+                        if (self.ReimbursementRequest.ReimbursementRequestLines().length <= 0) {
+                            app.message("请添加报销明细");
+                            return false;
+                        }
+                        var isNull = false;
+                        $.each(self.ReimbursementRequest.ReimbursementRequestLines(), function (index, data) {
+                            if (Common.Utilities.isEmpty(data.Amount())) {
+                                isNull = true;
+                            }
+                            if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
+                                isNull = true;
+                            }
+                        });
+                        if (isNull) {
+                            app.message("报销类型或金额为空");
+                            return false;
+                        }
                         var submitUrl = "api/ReimbursementRequest/Add";
                         if (self.ReimbursementRequest.UIStatus() === "Modify") {
                             submitUrl = "api/ReimbursementRequest/Update";
                         }
+
                         Common.Utilities.ajax(submitUrl, ko.toJSON(self.ReimbursementRequest),
                             //执行成功
                             function (response) {

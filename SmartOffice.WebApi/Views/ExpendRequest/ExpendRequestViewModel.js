@@ -61,7 +61,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                             ]
                                         }
                                     };
-                                    
+
                                     Common.Utilities.ajax("api/ExpendRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.ExpendRequest, response.data[0], self.ExpendRequest);
@@ -158,6 +158,14 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
+                        if (Common.Utilities.isEmpty(self.ExpendRequest.Amount())) {
+                            app.message("请输入金额");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.ExpendRequest.ExpendTypeCode())) {
+                            app.message("请选择支出类型");
+                            return false;
+                        }
                         Common.Utilities.ajax("api/ExpendRequest/Save", ko.toJSON(self.ExpendRequest),
                             //执行成功
                             function (response) {

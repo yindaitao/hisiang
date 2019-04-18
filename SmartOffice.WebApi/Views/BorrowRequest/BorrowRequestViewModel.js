@@ -158,6 +158,10 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.Amount())) {
+                            app.message("请输入金额");
+                            return false;
+                        }
                         self.BorrowRequest.DocNum(self.BorrowRequest.DocEntry());
                         Common.Utilities.ajax("api/BorrowRequest/Save", ko.toJSON(self.BorrowRequest),
                             //执行成功
