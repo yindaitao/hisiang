@@ -177,6 +177,8 @@ define(['Enumerator', 'ApprovalNoteModel'],
                         Models: null,
                         baseObject: bo
                     };
+                    console.log("查看");
+                    console.log(requirejs(businessObjectType));
                     Common.Utilities.show(args);
                 } catch (e) {
                     app.message(e);

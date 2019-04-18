@@ -3,8 +3,8 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ExpendRequestModel: "Views/Models/ExpendRequestModel"
-    }
+        ExpendRequestModel: "Views/Models/ExpendRequestModel",
+    },
 });
 define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
     function (Enumerator, ExpendRequestModel, ChooseFormList) {
@@ -99,7 +99,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
             self.sum = {
                 //金额
                 amount: ko.observable(0)
-            }
+            };
 
             //关闭
             self.closing = function (data, event) {
