@@ -27,7 +27,9 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                 userCode: ko.observable(),
                 userName: ko.observable(),
                 company: ko.observable(),//存储用户分支信息
+                companyname: ko.observable(),//存储用户分支信息(名称)
                 organization: ko.observable(),//存储用户部门
+                organizationname: ko.observable(),//存储用户部门(名称)
                 userType: ko.observable(),//用户类型
             };
 
@@ -379,7 +381,9 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                                     self.user.userCode(data.UserCode);
                                     self.user.userName(data.UserName);
                                     self.user.company(data.CompanyId);
+                                    self.user.companyname(data.CompanyName);
                                     self.user.organization(data.OrganizationCode);
+                                    self.user.organization(data.OrganizationName);
                                     self.user.userType(data.UserType);
 
 

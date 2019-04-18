@@ -181,6 +181,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.OrganizationCode(app.user.organization());
+                bindUIModel.OrganizationName(app.user.organizationname());
             };
 
             //事件处理
