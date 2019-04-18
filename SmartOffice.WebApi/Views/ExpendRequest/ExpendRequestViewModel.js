@@ -451,7 +451,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                         { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                                         { FieldName: "ReportType", Operation: "EQUAL", ConditionValue: "D", Relationship: "AND" },
-                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.ReimbursementRequest.ObjectType() },
+                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.ExpendRequest.ObjectType() },
                                     ],
                                 },
                             };
@@ -473,7 +473,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                         'ReportParameters': [
                                             {
                                                 'PlainData': '{DocEntry}',
-                                                'ParameterValue': self.ReimbursementRequest.DocEntry(),
+                                                'ParameterValue': self.ExpendRequest.DocEntry(),
                                             }
                                         ]
                                     })
