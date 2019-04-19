@@ -186,6 +186,18 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList'],
 
             //事件处理
             {
+                //图片展示
+                self.imgShowEvent = function (value) {
+                    var args = {
+                        url: value.Imgs(),
+                        isSingle: true,
+                        title: "图片展示",
+                        searchField: "",
+                        primaryKey: "ImageListShow",
+                        init: {}
+                    };
+                    Common.ImageListShow.show(app, args);
+                };
                 //删除事件(作废处理)
                 self.cancelEvent = function () {
                     try {
