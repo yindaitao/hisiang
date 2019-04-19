@@ -59,61 +59,63 @@
                         <hr>
                         <div class="row" data-bind="allDisable:OrderEdit">
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="row">
-
-                                            <div class="col-sm-2">
-                                                <label class="control-label">单据号</label>
-                                            </div>
-                                            <div class="col-sm-6">
-                                                <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:BorrowRequest.DocEntry,valueUpdate:'afterkeydown'" />
-                                                </div>
-                                            </div>
-
-                                        </div>
-
+                                <div class="col-sm-2">
+                                    <label class="control-label">单据号</label>
+                                </div>
+                                <div class="col-sm-10">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:BorrowRequest.DocEntry,valueUpdate:'afterkeydown'" />
                                     </div>
-                                    <div class="row">
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <div class="row">
-
-                                                    <div class="col-sm-2">
-                                                        <label class="control-label">借款金额</label>
-                                                    </div>
-                                                    <div class="col-sm-6">
-                                                        <div class="input-class">
-                                                            <input class="form-control input-text input-xs" type="text" placeholder="借款金额" data-bind="value:BorrowRequest.Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false" />
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-
-                                            </div>
-                                        </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">借款金额</label>
+                                </div>
+                                <div class="col-sm-10">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="借款金额" data-bind="value:BorrowRequest.Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false" />
                                     </div>
-                                    <div class="row">
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <div class="row">
+                                </div>
+                            </div>
 
-                                                    <div class="col-sm-2">
-                                                        <label class="control-label" for="txtRemarks">备注</label>
-                                                    </div>
-                                                    <div class="col-sm-6">
-                                                        <div class="input-class">
-                                                            <textarea class="form-control input-xs" rows="3" data-bind="value:BorrowRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-
-                                            </div>
-                                        </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">支付方式</label>
+                                </div>
+                                <div class="col-sm-10">
+                                    <div class="input-class">
+                                        <select id="_payType" class="form-control input-xs"
+                                                data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:BorrowRequest.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
                                     </div>
-
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">卡号(账号)</label>
+                                </div>
+                                <div class="col-sm-10">
+                                    <div class="input-class">
+                                        <input id="_AccountNumber" class="form-control input-text input-xs" type="text" placeholder="卡号(账号)" data-bind="value:BorrowRequest.AccountNumber,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">受理单位(银行)</label>
+                                </div>
+                                <div class="col-sm-10">
+                                    <input id="_AcceptingUnit" class="form-control input-text input-xs" type="text" placeholder="受理单位(银行)" data-bind="value:BorrowRequest.AcceptingUnit,valueUpdate:'afterkeydown'" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label" for="txtRemarks">备注</label>
+                                </div>
+                                <div class="col-sm-10">
+                                    <div class="input-class">
+                                        <textarea class="form-control input-xs" rows="3" data-bind="value:BorrowRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    </div>
                                 </div>
                             </div>
                         </div>

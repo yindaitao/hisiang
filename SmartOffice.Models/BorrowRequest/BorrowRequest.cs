@@ -158,6 +158,37 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 支付方式
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "PayType", DbType = typeof(String), DefaultValue = "B")]
+        public Enumerator.emPayType PayType
+        {
+            get { return this.GetPropertyValue<Enumerator.emPayType>("PayType"); }
+            set { this.SetPropertyValue<Enumerator.emPayType>("PayType", value); }
+        }
+
+        /// <summary>
+        /// 账号
+        /// </summary>
+        [PropertyMapping(FieldName = "AccountNumber", DbType = typeof(String), DefaultValue = "1")]
+        public System.String AccountNumber
+        {
+            get { return this.GetPropertyValue<System.String>("AccountNumber"); }
+            set { this.SetPropertyValue<System.String>("AccountNumber", value); }
+        }
+
+        /// <summary>
+        /// 受理单位(银行)
+        /// </summary>
+        [PropertyMapping(FieldName = "AcceptingUnit", DbType = typeof(String), DefaultValue = "1")]
+        public System.String AcceptingUnit
+        {
+            get { return this.GetPropertyValue<System.String>("AcceptingUnit"); }
+            set { this.SetPropertyValue<System.String>("AcceptingUnit", value); }
+        }
+
+        /// <summary>
         /// 审批意见
         /// </summary>
         [PropertyMapping(FieldName = "ApproveComments", DbType = typeof(String))]

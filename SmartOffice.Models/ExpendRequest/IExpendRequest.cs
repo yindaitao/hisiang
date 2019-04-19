@@ -10,26 +10,31 @@ namespace SmartOffice.Models
     public interface IExpendRequest : IBusinessObjectBase , IDocument, IApprove
     {
         #region properties
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
-        System.String  Creator { get; set; }
-        
+        System.String Creator { get; set; }
+
         /// <summary>
         /// 更新人名称
         /// </summary>
-        System.String  Updator { get; set; }
-        
+        System.String Updator { get; set; }
+
         /// <summary>
-        /// 部门编码
+        /// 支付方式
         /// </summary>
-        System.String  OrganizationCode { get; set; }
-        
+        Enumerator.emPayType PayType { get; set; }
+
         /// <summary>
-        /// 部门名称
+        /// 账号
         /// </summary>
-        System.String  OrganizationName { get; set; }
+        System.String AccountNumber { get; set; }
+
+        /// <summary>
+        /// 受理单位(银行)
+        /// </summary>
+        System.String AcceptingUnit { get; set; }
 
         /// <summary>
         /// 最终状态
@@ -37,19 +42,29 @@ namespace SmartOffice.Models
         Enumerator.emFinalState FinalState { get; set; }
 
         /// <summary>
+        /// 部门编码
+        /// </summary>
+        System.String OrganizationCode { get; set; }
+
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        System.String OrganizationName { get; set; }
+
+        /// <summary>
         /// 支出类型
         /// </summary>
-        System.String  ExpendTypeCode { get; set; }
-        
+        System.String ExpendTypeCode { get; set; }
+
         /// <summary>
         /// 支出类型名称
         /// </summary>
-        System.String  ExpendTypeName { get; set; }
-        
+        System.String ExpendTypeName { get; set; }
+
         /// <summary>
         /// 金额
         /// </summary>
-        System.Decimal  Amount { get; set; }
+        System.Decimal Amount { get; set; }
 
         /// <summary>
         /// 付费的客户公司Id

@@ -71,7 +71,7 @@
                                         </div>
 
                                     </div>
-                                    
+
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-sm-3">
@@ -79,6 +79,45 @@
                                             </div>
                                             <div class="col-sm-9">
                                                 <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="报销日期" data-bind="value:ReimbursementRequest.DocDate,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">支付方式</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class">
+                                                    <select id="_payType" class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:ReimbursementRequest.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">卡号(账号)</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class">
+                                                    <input id="_AccountNumber" class="form-control input-text input-xs" type="text" placeholder="卡号(账号)" data-bind="value:ReimbursementRequest.AccountNumber,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">受理单位(银行)</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <input id="_AcceptingUnit" class="form-control input-text input-xs" type="text" placeholder="受理单位(银行)" data-bind="value:ReimbursementRequest.AcceptingUnit,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
@@ -197,7 +236,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            
+
                             <div class="col-sm-2">
                                 <div class="col-sm-5">
                                     <label class="control-label">创建人</label>

@@ -104,7 +104,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
 
                                 } else {
                                     self.OrderEdit(false);
-                                    
+
                                 }
                                 app.loading(false);
                             }
@@ -226,6 +226,20 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
+                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.PayType())) {
+                            app.message("请选择支付方式");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.AccountNumber())) {
+                            app.message("请输入收款账号(银行卡号)");
+                            return false;
+                        }
+                        if (self.ReimbursementRequest.PayType() === "银行转账") {
+                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.AcceptingUnit())) {
+                                app.message("请输入受理银行");
+                                return false;
+                            }
+                        }
                         if (self.ReimbursementRequest.ReimbursementRequestLines().length <= 0) {
                             app.message("请添加报销明细");
                             return false;
@@ -282,6 +296,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 self.submitApproveEvent = function () {
                     try {
                         app.loading(true);
+                        self.OrderEdit(false);
                         self.ReimbursementRequest.Approve("Yes");
                         self.saveEvent(null, null, null);
                     } catch (e) {
@@ -539,7 +554,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     self.selectedReimbursementTypeNameEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "DataType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -622,8 +638,18 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 }
             }
 
+            {
+                self.PayTypeSelectChange = function (e) {
+                    if (self.ReimbursementRequest.PayType() != undefined && self.ReimbursementRequest.PayType() != "银行转账") {
+                        self.ReimbursementRequest.AcceptingUnit(self.ReimbursementRequest.PayType());
+                    }
+                    else {
+                        self.ReimbursementRequest.AcceptingUnit("");
+                        self.ReimbursementRequest.AccountNumber("");
+                    }
+                };
+            }
 
-
-        }
+        };
         return ReimbursementRequestViewModel;
     });

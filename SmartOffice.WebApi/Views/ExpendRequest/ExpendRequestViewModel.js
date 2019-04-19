@@ -134,6 +134,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                 bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
+
+
             };
 
             //事件处理
@@ -169,6 +171,21 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                             app.message("请选择支出类型");
                             return false;
                         }
+                        if (Common.Utilities.isEmpty(self.ExpendRequest.PayType())) {
+                            app.message("请选择支付方式");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.ExpendRequest.AccountNumber())) {
+                            app.message("请输入收款账号(银行卡号)");
+                            return false;
+                        }
+                        if (self.ExpendRequest.PayType() === "银行转账") {
+                            if (Common.Utilities.isEmpty(self.ExpendRequest.AcceptingUnit())) {
+                                app.message("请输入受理银行");
+                                return false;
+                            }
+                        }
+
                         Common.Utilities.ajax("api/ExpendRequest/Save", ko.toJSON(self.ExpendRequest),
                             //执行成功
                             function (response) {
@@ -182,6 +199,24 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                         options.Models.splice(0, 0, new myModel.ExpendRequest(response.data));
                                         self.isSave(false);
                                         //self.newEvent();
+                                    }
+
+                                    //监控是否可编辑
+                                    self.OrderEdit(false);
+                                    if (self.ExpendRequest.Approve() === "Yes") {
+                                        self.OrderEdit(true);
+                                    }
+                                    if (self.ExpendRequest.Canceled() === "Yes") {
+                                        self.OrderEdit(true);
+                                    }
+                                    if (self.ExpendRequest.ApproveStatus() === "Pending" || self.ExpendRequest.ApproveStatus() === "Approved") {
+                                        self.OrderEdit(true);
+                                    }
+                                    if (self.ExpendRequest.Closed() === "Yes" && self.ExpendRequest.DocStatus() === "Close") {
+                                        self.OrderEdit(true);
+                                    }
+                                    if (self.ExpendRequest.FinalState() === "Finish") {
+                                        self.OrderEdit(true);
                                     }
                                     app.message("保存成功！");
                                 }
@@ -203,6 +238,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                 self.submitApproveEvent = function () {
                     try {
                         app.loading(true);
+                        self.OrderEdit(false);
                         self.ExpendRequest.Approve("Yes");
                         self.ExpendRequest.UIStatus("Modify");
                         self.saveEvent(null, null, null);
@@ -513,7 +549,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                     self.selectedExpendTypeNameEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "DataType", Operation: "EQUAL", ConditionValue: "S", Relationship: "AND" }
                             ];
                             //if (conditions) {
                             //    conds = conditions;
@@ -594,6 +631,17 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                         }
                     };
                 }
+            }
+            {
+                self.PayTypeSelectChange = function (e) {
+                    if (self.ExpendRequest.PayType() != undefined && self.ExpendRequest.PayType() != "银行转账") {
+                        self.ExpendRequest.AcceptingUnit(self.ExpendRequest.PayType());
+                    }
+                    else {
+                        self.ExpendRequest.AcceptingUnit("");
+                        self.ExpendRequest.AccountNumber("");
+                    }
+                };
             }
         };
         return ExpendRequestViewModel;

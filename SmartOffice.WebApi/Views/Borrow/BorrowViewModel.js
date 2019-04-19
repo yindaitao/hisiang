@@ -537,7 +537,17 @@ define(['Enumerator', 'BorrowModel', 'ChooseFormList'],
                     };
                 }
             }
-
+            {
+                self.PayTypeSelectChange = function (e) {
+                    if (self.Borrow.PayType() != undefined && self.Borrow.PayType() != "银行转账") {
+                        self.Borrow.AcceptingUnit(self.Borrow.PayType());
+                    }
+                    else {
+                        self.Borrow.AcceptingUnit("");
+                        self.Borrow.AccountNumber("");
+                    }
+                };
+            }
         };
         return BorrowViewModel;
     });

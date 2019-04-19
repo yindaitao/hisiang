@@ -80,6 +80,8 @@ define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
                 catch (e) {
                     app.message(e);
                 }
+
+                self.OrderEdit(true);
             };
             /*=================================================================================================*/
 
@@ -534,6 +536,17 @@ define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
                         }
                     };
                 }
+            }
+            {
+                self.PayTypeSelectChange = function (e) {
+                    if (self.Expend.PayType() != undefined && self.Expend.PayType() != "银行转账") {
+                        self.Expend.AcceptingUnit(self.Expend.PayType());
+                    }
+                    else {
+                        self.Expend.AcceptingUnit("");
+                        self.Expend.AccountNumber("");
+                    }
+                };
             }
         };
         return ExpendViewModel;
