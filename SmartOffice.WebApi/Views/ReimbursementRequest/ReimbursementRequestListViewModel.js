@@ -202,6 +202,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                         }
                         conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
+                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.ReimbursementRequestListGridView.dataLoading({
                         url: "api/ReimbursementRequest/GetReimbursementRequests",
@@ -210,11 +211,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: conds,
-                            Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
-                            ]
+                            //Sorts: [
+                            //    { FieldName: "DocEntry", type: "Descending" }
+                            //]
                         }
                     });
+                    console.log(conds);
                 } catch (e) {
                     app.message(e);
                 }
@@ -224,6 +226,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
+                    console.log(cons);
                     //gridView 加载数据
                     self.ReimbursementRequestListGridView.dataLoading({
                         url: "api/ReimbursementRequest/GetReimbursementRequests",

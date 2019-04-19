@@ -201,7 +201,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                         }
                         conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-
+                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.ReimbursementListGridView.dataLoading({
                         url: "api/Reimbursement/GetReimbursements",

@@ -200,7 +200,8 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
                         }
                         conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-
+                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    
                     //gridView 加载数据
                     self.ExpendRequestListGridView.dataLoading({
                         url: "api/ExpendRequest/GetExpendRequest",
@@ -220,7 +221,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
-                    console.log(cons);
+                    
                     //gridView 加载数据
                     self.ExpendRequestListGridView.dataLoading({
                         url: "api/ExpendRequest/GetExpendRequest",

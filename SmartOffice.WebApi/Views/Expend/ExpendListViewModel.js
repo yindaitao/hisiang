@@ -201,7 +201,7 @@ define(['Enumerator', 'ExpendModel', 'ExpendViewModel'],
                         }
                         conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-
+                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.ExpendListGridView.dataLoading({
                         url: "api/Expend/GetRecords",

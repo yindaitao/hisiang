@@ -94,7 +94,7 @@ define(['Enumerator', 'ExpendTypeModel', 'ExpendTypeViewModel'],
 
             //通用查询条件
             self.Conditions = [
-                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                
                 
             ];
             /*=========================================================*/
@@ -215,13 +215,13 @@ define(['Enumerator', 'ExpendTypeModel', 'ExpendTypeViewModel'],
             self.searchEvent = function (columnName, fieldValue) {
                 try {
                     var conds = [];
-                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
-                        app.message("请选择查询依据的字段名称");
-                        return;
-                    } else {
+                    if (!Common.Utilities.isEmpty(fieldValue)) {
+                        if (Common.Utilities.isEmpty(columnName.Code)) {
+                            app.message("请选择查询依据的字段名称");
+                            return;
+                        }
                         conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-
                     var fieldName = columnName.Code;
                     var a = "p";
                     var b = "s";
@@ -231,6 +231,7 @@ define(['Enumerator', 'ExpendTypeModel', 'ExpendTypeViewModel'],
                         fieldValue = b;
                     }
                     self.Conditions.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    
                     //gridView 加载数据
                     self.ExpendTypeGridView.dataLoading({
                         url: "api/ExpendType/GetRecords",
@@ -238,10 +239,10 @@ define(['Enumerator', 'ExpendTypeModel', 'ExpendTypeViewModel'],
                         models: self.ExpendTypeList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.Conditions
- 
+                            Conditions: conds
                         },
                     });
+                    console.log();
                 } catch (e) {
                     app.message(e);
                 }
@@ -251,7 +252,6 @@ define(['Enumerator', 'ExpendTypeModel', 'ExpendTypeViewModel'],
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));   
-                    console.log(cons);
                     //gridView 加载数据
                     self.ExpendTypeGridView.dataLoading({
                         url: "api/ExpendType/GetRecords",
@@ -262,10 +262,11 @@ define(['Enumerator', 'ExpendTypeModel', 'ExpendTypeViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: cons,
                             Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
+                                { FieldName: "ExpendTypeCode", type: "Descending" }
                             ]
                         },
                     });
+                    console.log(cons);
                 } catch (e) {
                     app.message(e);
                 }
