@@ -92,15 +92,18 @@ define(["Platform", "ChooseFormList", "/components/ChooseFormList/ChooseFormList
             //已登陆，导航到已Platform
             var navigateToLoggedIn = function (persistentData) {
                 try {
+                    console.log(persistentData);
                     app.loading(true);
                     app.user.userId(persistentData.UserId);
                     app.user.userCode(persistentData.UserCode);
                     app.user.userName(persistentData.UserName);
                     app.user.company(persistentData.CompanyId);
+                    app.user.companyname(persistentData.CompanyName);
                     app.user.organization(persistentData.OrganizationCode);
+                    app.user.organizationname(persistentData.OrganizationName);
                     app.user.userType(persistentData.UserType);
                     app.LoginClose();
-
+                    console.log(app.user);
                     //加载显示平台
                     loadShowPlatform();
 

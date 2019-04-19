@@ -131,6 +131,9 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
 
                 bindUIModel.OrganizationCode(app.user.organization());
+                bindUIModel.OrganizationName(app.user.organizationname());
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
             };
 
             //事件处理

@@ -140,7 +140,9 @@ namespace MagicBox.Providers
                         { "UserCode", user.UserCode.ToString() },
                         { "UserName", user.UserName.ToString() },
                         { "CompanyId", user.CompanyId.ToString() },
+                        { "CompanyName",user.CompanyName.ToString() },
                         { "OrganizationCode", user.OrganizationCode.ToString() },
+                        { "OrganizationName", user.OrganizationName.ToString() },
                         { "UserType", user.UserType.ToString() },
                     });
 
