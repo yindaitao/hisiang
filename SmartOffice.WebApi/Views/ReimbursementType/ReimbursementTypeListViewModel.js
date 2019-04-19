@@ -27,6 +27,12 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
             //绑定对象到UI
             self.ReimbursementTypeList = ko.observableArray();
 
+            //通用查询条件
+            self.Conditions = [
+                //{ FieldName: "Activiced", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
+            ];
+
             ////有需要保存的数据
             self.isSave = true;//myModel.Status;
 
@@ -228,6 +234,7 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
                             Conditions: [
                                 { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
                                 { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }
+                                
                             ]
                         },
                     });

@@ -27,6 +27,11 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
             //绑定对象到UI
             self.ExpendRequestList = ko.observableArray();
 
+            //通用查询条件
+            self.Conditions = [
+                //{ FieldName: "Activiced", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
+            ];
 
             //ViewModel初始化
             self.initialize = function () {
@@ -215,6 +220,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ExpendRequestViewModel'],
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
+                    console.log(cons);
                     //gridView 加载数据
                     self.ExpendRequestListGridView.dataLoading({
                         url: "api/ExpendRequest/GetExpendRequest",

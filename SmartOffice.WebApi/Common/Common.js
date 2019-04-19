@@ -656,7 +656,7 @@ Common.Utilities = new function () {
     //拼接查询条件  全局条件  当前条件
     self.ConnectConditions = function (GlobalConditions, CurrentConditions) {
         var conds = JSON.parse(JSON.stringify(GlobalConditions));
-
+        
         if (self.isEmpty(conds)) {
             conds = [];
         }

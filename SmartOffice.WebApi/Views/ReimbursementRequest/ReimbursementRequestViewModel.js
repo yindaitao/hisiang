@@ -100,8 +100,11 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                         && self.ReimbursementRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
                                     self.OrderEdit(true);  //
+                                    $("#showImgsWindow").removeAttr("disabled");
+
                                 } else {
                                     self.OrderEdit(false);
+                                    
                                 }
                                 app.loading(false);
                             }

@@ -263,3 +263,4 @@ __pycache__/
 *.pyc
 /SmartOffice.WebApi/LeaveImage
 /SmartOffice.WebApi/ImagesBox
+/SmartOffice.WebApi/Logs

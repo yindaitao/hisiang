@@ -27,6 +27,11 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
             //绑定对象到UI
             self.BorrowRequestList = ko.observableArray();
 
+            //通用查询条件
+            self.Conditions = [
+                //{ FieldName: "Activiced", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
+            ];
 
             //ViewModel初始化
             self.initialize = function () {
