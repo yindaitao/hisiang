@@ -55,10 +55,20 @@ namespace SmartOffice.Models
         /// 基础单据
         /// </summary>
         System.Int32?  BaseEntry { get; set; }
-        
+
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String CompanyId { get; set; }
+
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String CompanyName { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

@@ -50,10 +50,20 @@ namespace SmartOffice.Models
         /// 还款说明
         /// </summary>
         System.String  BackRemark { get; set; }
-        
+
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String CompanyId { get; set; }
+
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String CompanyName { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }
