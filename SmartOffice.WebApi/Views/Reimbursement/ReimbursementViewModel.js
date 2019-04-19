@@ -54,7 +54,7 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(),Relationship:"AND" }
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
                                             ]
                                         }
                                     };
@@ -657,7 +657,17 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList'],
 
 
             }
-
-        }
+            {
+                self.PayTypeSelectChange = function (e) {
+                    if (self.Reimbursement.PayType() != undefined && self.Reimbursement.PayType() != "银行转账") {
+                        self.Reimbursement.AcceptingUnit(self.Reimbursement.PayType());
+                    }
+                    else {
+                        self.Reimbursement.AcceptingUnit("");
+                        self.Reimbursement.AccountNumber("");
+                    }
+                };
+            }
+        };
         return ReimbursementViewModel;
     });

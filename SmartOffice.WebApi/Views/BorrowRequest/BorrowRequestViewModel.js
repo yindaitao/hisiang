@@ -134,9 +134,12 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
+
+                
             };
 
             //事件处理
+
             {
                 //删除事件
                 self.cancelEvent = function () {
@@ -165,6 +168,20 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                             app.message("请输入金额");
                             return false;
                         }
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.PayType())) {
+                            app.message("请选择支付方式");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.AccountNumber())) {
+                            app.message("请输入收款账号(银行卡号)");
+                            return false;
+                        }
+                        if (self.BorrowRequest.PayType() === "银行转账") {
+                            if (Common.Utilities.isEmpty(self.BorrowRequest.AcceptingUnit())) {
+                                app.message("请输入受理银行");
+                                return false;
+                            }
+                        }
                         self.BorrowRequest.DocNum(self.BorrowRequest.DocEntry());
                         Common.Utilities.ajax("api/BorrowRequest/Save", ko.toJSON(self.BorrowRequest),
                             //执行成功
@@ -180,6 +197,28 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                                         options.Models.splice(0, 0, new myModel.BorrowRequest(response.data));
                                         self.isSave(false);
                                         //self.newEvent();
+                                    }
+                                    //监控是否可编辑
+                                    self.OrderEdit(false);
+                                    if (self.BorrowRequest.Approve() === "Yes") {
+                                        self.OrderEdit(true);
+                                        console.log("1");
+                                    }
+                                    if (self.BorrowRequest.Canceled() === "Yes") {
+                                        self.OrderEdit(true);
+                                        console.log("2");
+                                    }
+                                    if (self.BorrowRequest.ApproveStatus() === "Pending" || self.BorrowRequest.ApproveStatus() === "Approved") {
+                                        self.OrderEdit(true);
+                                        console.log("3");
+                                    }
+                                    if (self.BorrowRequest.Closed() === "Yes" && self.BorrowRequest.DocStatus() === "Close") {
+                                        self.OrderEdit(true);
+                                        console.log("4");
+                                    }
+                                    if (self.BorrowRequest.FinalState() === "Finish") {
+                                        self.OrderEdit(true);
+                                        console.log("5");
                                     }
                                     app.message("保存成功！");
                                 }
@@ -201,6 +240,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 self.submitApproveEvent = function () {
                     try {
                         app.loading(true);
+                        self.OrderEdit(false);
                         self.BorrowRequest.Approve("Yes");
                         self.BorrowRequest.UIStatus("Modify");
                         self.saveEvent(null, null, null);
@@ -289,6 +329,19 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                         });
                     } catch (e) {
                         app.message(e);
+                    }
+                };
+
+            }
+
+            {
+                self.PayTypeSelectChange = function (e) {
+                    if (self.BorrowRequest.PayType() != undefined && self.BorrowRequest.PayType() != "银行转账") {
+                        self.BorrowRequest.AcceptingUnit(self.BorrowRequest.PayType());
+                    }
+                    else {
+                        self.BorrowRequest.AcceptingUnit("");
+                        self.BorrowRequest.AccountNumber("");
                     }
                 };
             }

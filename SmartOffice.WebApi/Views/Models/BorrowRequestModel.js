@@ -250,6 +250,51 @@ define([], function () {
                 }
             }, self.ApproveComments);
 
+            //支付方式
+            self.PayType = ko.observable(entity.PayType);
+            self.PayType.subscribe(function (oldValue) {
+                //todo
+            }, self.PayType, "beforeChange");
+            self.PayType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.PayType);
+
+            //账号
+            self.AccountNumber = ko.observable(entity.AccountNumber);
+            self.AccountNumber.subscribe(function (oldValue) {
+                //todo
+            }, self.AccountNumber, "beforeChange");
+            self.AccountNumber.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.AccountNumber);
+
+            //受理单位(银行)
+            self.AcceptingUnit = ko.observable(entity.AcceptingUnit);
+            self.AcceptingUnit.subscribe(function (oldValue) {
+                //todo
+            }, self.AcceptingUnit, "beforeChange");
+            self.AcceptingUnit.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.AcceptingUnit);
+
             //取消
             self.Canceled = ko.observable(entity.Canceled);
             self.Canceled.subscribe(function (oldValue) {

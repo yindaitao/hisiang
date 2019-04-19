@@ -72,10 +72,49 @@
                                 </div>
                             </div>
                             <div class="row">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">支付方式</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class">
+                                                    <select id="_payType" disabled="disabled" class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">卡号(账号)</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class">
+                                                    <input id="_AccountNumber" disabled="disabled" class="form-control input-text input-xs" type="text" placeholder="卡号(账号)" data-bind="value:Reimbursement.AccountNumber,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">受理单位(银行)</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <input id="_AcceptingUnit" disabled="disabled" class="form-control input-text input-xs" type="text" placeholder="受理单位(银行)" data-bind="value:Reimbursement.AcceptingUnit,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <!--<div class="row">
-                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent, enable:Reimbursement.UIStatus()==='New'">添加行</button>
-                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent, enable:Reimbursement.UIStatus()==='New'">删除行</button>
-            </div>-->
+            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent, enable:Reimbursement.UIStatus()==='New'">添加行</button>
+            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent, enable:Reimbursement.UIStatus()==='New'">删除行</button>
+        </div>-->
                                 <!--<hr />-->
                                 <div id="HtmlStringTemplate-gridview" class="ReimbursementLines-gridview">
                                     <table>
@@ -148,21 +187,21 @@
                                     <textarea class="form-control input-xs" rows="5" data-bind="value:Reimbursement.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                 </div>
                                 <!--<div class="col-sm-2 col-sm-offset-1">
-                <div class="ReimbursementImage">
-                    <img id="HtmlStringTemplate-Attachment" class="ReimbursementImage"
-                         data-bind="attr:{src:Reimbursement.Imgs},click:showAttaEvent.bind($element,$element)" />
-                </div>
+            <div class="ReimbursementImage">
+                <img id="HtmlStringTemplate-Attachment" class="ReimbursementImage"
+                     data-bind="attr:{src:Reimbursement.Imgs},click:showAttaEvent.bind($element,$element)" />
             </div>
-            <div class="col-sm-1">
-                <div class="row">
-                    <my-upload id="HtmlStringTemplate-upload"
-                               params="element:'HtmlStringTemplate-upload'
-                                        ,title:'上传附件'
-                                        ,autoClosedUploadForm:true
-                                        ,successCallback:uploadComplated
-                                        ,allwaysShow:true" style="display:inline-block">上传</my-upload>
-                </div>
-            </div>-->
+        </div>
+        <div class="col-sm-1">
+            <div class="row">
+                <my-upload id="HtmlStringTemplate-upload"
+                           params="element:'HtmlStringTemplate-upload'
+                                    ,title:'上传附件'
+                                    ,autoClosedUploadForm:true
+                                    ,successCallback:uploadComplated
+                                    ,allwaysShow:true" style="display:inline-block">上传</my-upload>
+            </div>
+        </div>-->
                             </div>
                         </div>
                         <div class="row">
@@ -207,7 +246,7 @@
                                     </div>
                                     <div class="col-sm-10">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:ReimbursementRequest.CompanyName,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:Reimbursement.CompanyName,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
@@ -219,7 +258,7 @@
                                     </div>
                                     <div class="col-sm-10">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:ReimbursementRequest.OrganizationName,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:Reimbursement.OrganizationName,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>

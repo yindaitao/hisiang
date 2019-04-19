@@ -85,6 +85,14 @@ var Enumerator = {
         { Code: "Rejected", Name: "已拒绝", },
     ]),
 
+    //支付方式
+    emPayType: ko.observableArray([
+        { Code: "支付宝支付", Name: "支付宝支付", },
+        { Code: "微信支付", Name: "微信支付", },
+        { Code: "银行转账", Name: "银行转账", },
+        { Code: "现金支付", Name: "现金支付", },
+    ]),
+
     //报表参数类型
     emParameterType: ko.observableArray([
         { Code: "AnyValue", Name: "任何值", },
@@ -134,7 +142,7 @@ var Enumerator = {
         { Code: "VendorType9", Name: "博主资源补贴支付", },
     ]),
 
-//
+    //
 
     //性别
     emSex: ko.observableArray([
@@ -280,7 +288,7 @@ var Enumerator = {
     emContractedType: ko.observableArray([
         { Code: "ContractedAll", Name: "全约", },
         { Code: "ContractedPartial", Name: "半约", },
-        { Code: "ContractedDiscount", Name:"最低折扣", },
+        { Code: "ContractedDiscount", Name: "最低折扣", },
     ]),
 
     //资金类型
@@ -362,7 +370,7 @@ var Enumerator = {
         { Code: "SignType8", Name: "合作-非独家最低折扣和广告代理(公司)", },
         { Code: "SignType9", Name: "无合同-邮件确认合作细节", },
     ]),
-    
+
     //
     emInvoiceTP: ko.observableArray([
         { Code: "Ticket", Name: "先票后款", },
@@ -408,7 +416,7 @@ var Enumerator = {
         { Code: "HaveIntention", Name: "有出版意向", },
         { Code: "NoIntention", Name: "无出版意向", },
     ]),
-    
+
     //合作博主
     emCooperateResource: ko.observableArray([
         { Code: "Company", Name: "公司名义博主", },
@@ -565,14 +573,14 @@ var Enumerator = {
     ]),
     //退款原因
     emRefundType: ko.observableArray([
-     { Code: "Blogger", Name: "博主原因", },
-     { Code: "Customer", Name: "客户原因", },
-     { Code: "Rebate", Name: "返点原因", },
-     { Code: "Other", Name: "其他原因", },
+        { Code: "Blogger", Name: "博主原因", },
+        { Code: "Customer", Name: "客户原因", },
+        { Code: "Rebate", Name: "返点原因", },
+        { Code: "Other", Name: "其他原因", },
     ]),
     //数据字典分类
     emDictionaryType: ko.observableArray([
-     { Code: "Sys", Name: "系统", },
-     { Code: "Business", Name: "业务", },
+        { Code: "Sys", Name: "系统", },
+        { Code: "Business", Name: "业务", },
     ]),
 }

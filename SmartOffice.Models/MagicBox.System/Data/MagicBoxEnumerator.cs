@@ -246,6 +246,28 @@ namespace MagicBox
             Woman,
 
         }
-        
+        /// <summary>
+        /// 支付方式
+        /// </summary>
+        public enum emPayType
+        {
+
+            [Value("A")]
+            [Description("支付宝支付")]
+            支付宝支付,
+
+            [Value("W")]
+            [Description("微信支付")]
+            微信支付,
+
+            [Value("B")]
+            [Description("银行转账")]
+            银行转账,
+
+            [Value("C")]
+            [Description("现金支付")]
+            现金支付,
+
+        }
     }
 }
