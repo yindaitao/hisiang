@@ -48,5 +48,11 @@ module.exports = {
 	/* 获取待办任务列表 */
 	getTaskList:websiteUrl+'/api/ApprovalNote/GetApprovalNotes',
 	/* 提交审批结果 */
-	submitApproveNote:websiteUrl+'/api/ApprovalNote/Save'
+	submitApproveNote:websiteUrl+'/api/ApprovalNote/Save',
+	/* 获取支出分类 */
+	getExpendType:websiteUrl+'/api/ExpendType/GetRecords',
+	/* 支出申请最大编号 */
+	maxNumExpendRequest:websiteUrl+'/api/ExpendRequest/GetMaxDocEntry',
+	/* 提交支出申请 */
+	submitExpendRequest:websiteUrl+'/api/ExpendRequest/Save'
 }

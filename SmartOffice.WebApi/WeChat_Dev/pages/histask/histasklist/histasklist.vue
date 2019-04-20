@@ -10,7 +10,7 @@
 				<view class="search-form round">
 					<text class="icon-search"></text>
 					<input @focus="InputFocus" @blur="InputBlur" :adjust-position="false" type="text" placeholder="请输入关键字"
-					 confirm-type="search" style="float:left;"></input>
+					 confirm-type="search" style="float:left;"/>
 				</view>
 				<view class="action">
 					<button class="cu-btn bg-green shadow-blur round">搜索</button>
@@ -26,8 +26,8 @@
 							<text class="icon-title text-orange"></text>{{list.DocNum}}</view> -->
 						<view>
 							<text class="icon-peoplefill text-blue margin-right-xs"></text> {{list.OriginatorName}}/{{list.BBusinessType}}</view>
-						<view class="text-gray text-sm">
-							<text class="icon-timefill margin-right-xs"></text> {{list.ApprovalStageName}}</view>
+						<!-- <view class="text-gray text-sm">
+							<text class="icon-timefill margin-right-xs"></text> {{list.ApprovalStageName}}</view> -->
 						<!-- <view class="text-gray text-sm">
 							<text class="icon-coin margin-right-xs"></text>RMB:{{list.Amount}}</view> -->
 					</view>
@@ -175,8 +175,18 @@
 						if (item.ApproveStatus === 'Rejected') {
 							item.AApproveStatus = "已拒绝";
 						}
-						if (item.BusinessType === "Reimbursement") {
-							item.BBusinessType = "费用报销"
+						// if (item.BusinessType === "Reimbursement") {
+						// 	item.BBusinessType = "费用报销"
+						// }
+
+						if (item.BusinessType === "ReimbursementRequest") {
+							item.BBusinessType = "报销申请"
+						}
+						if (item.BusinessType === "ExpendRequest") {
+							item.BBusinessType = "支出申请"
+						}
+						if (item.BusinessType === "BorrowRequest") {
+							item.BBusinessType = "借款申请"
 						}
 						item.Amount = parseFloat(item.Amount).toFixed(2);
 						_this.dataList.push(item);

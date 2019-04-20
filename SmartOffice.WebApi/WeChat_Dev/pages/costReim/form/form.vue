@@ -1,115 +1,84 @@
 <template>
-  <view>
-    <custom>费用报销</custom>
-    <view
-      class="cu-bar bg-white solid-bottom"
-      style="position: fixed;display: flex;z-index: 2;z-index: 999;width: 100%;"
-    >
-      <view class="action">
-        <text class="icon-redpacket text-orange"></text>
-        总金额:{{totalJine}}(元)
-      </view>
-      <view class="action">
-        <button class="cu-btn round bg-blue shadow" data-target="DialogModal2" @tap="showModal">
-          <text class="icon-upload"></text>提交
-        </button>
-      </view>
-    </view>
-    <view class="cu-modal" :class="modalName=='DialogModal2'?'show':''">
-      <view class="cu-dialog">
-        <view class="cu-bar bg-white justify-end">
-          <view class="content">操作提示</view>
-          <view class="action" @tap="hideModal">
-            <text class="icon-roundclose text-black"></text>
-          </view>
-        </view>
-        <view class="padding-xl bg-white">
-          <text class="text-black text-bold">确定提交申请?</text>
-        </view>
-        <view class="cu-bar bg-white">
-          <view class="action margin-0 flex-sub text-grey" @tap="onlySave">存草稿</view>
-          <view class="action margin-0 flex-sub text-black solid-left" @tap="hideModal">取消</view>
-          <view class="action margin-0 flex-sub text-green solid-left" @tap="saveAndDoSteps">确定提交</view>
-        </view>
-      </view>
-    </view>
-    <view class="ul-swiper-box margin-top" style="margin-top: 50px;">
-      <form>
-        <block v-for="(item,index) in formList" :key="index">
-          <view class="cu-bar bg-gray solid-bottom margin-top">
-            <view class="action">
-              <text class="icon-title text-orange"></text>
-              报销明细({{item.id}})
-            </view>
-            <view class="action" v-if="formList.length!=1">
-              <button class="cu-btn icon" @tap="deleteOption(item)" data-target="menuModal">
-                <text class="icon-roundclosefill" style="font-size: 2em;color:red;"></text>
-              </button>
-            </view>
-          </view>
-          <view class="cu-form-group">
-            <view class="title">报销金额</view>
-            <input
-              placeholder="请输入报销金额"
-              name="input"
-              type="digit"
-              style="text-align: right;"
-              @input="inputNum(item,$event)"
-              :value="item.jine"
-            >
-            <text v-if="false" class="icon-roundclosefill text-orange"></text>
-          </view>
-          <view class="cu-form-group">
-            <view class="title">大写金额</view>
-            <view class="action">
-              <view class="cu-tag round bg-blue light">{{item.bigjine}}</view>
-            </view>
-          </view>
-          <view class="cu-form-group">
-            <view class="title">报销日期</view>
-            <picker
-              v-bind:id="item.id"
-              v-bind:name="item.id"
-              mode="date"
-              :value="item.itemDate"
-              :start="startDate"
-              :end="endDate"
-              @change="bindDateChange(item,$event)"
-            >
-              <view class="picker">{{item.itemDate}}</view>
-            </picker>
-          </view>
-          <view class="cu-form-group">
-            <view class="title">报销类型</view>
-            <picker
-              v-bind:id="item.id"
-              v-bind:name="item.id"
-              @change="bindPickerChange"
-              :value="item.itemOptionIndex"
-              :range="arrayType"
-            >
-              <view class="picker">{{arrayType[item.itemOptionIndex]}}</view>
-            </picker>
-          </view>
-          <view class="cu-form-group">
-            <view class="title">明细备注</view>
-            <view class="action">
-              <view>已输入({{item.itemReason.length}})个字符</view>
-            </view>
-          </view>
-          <view class="cu-form-group">
-            <textarea
-              @input="textareaInput"
-              :class="item.itemReason?'value':''"
-              v-bind:id="item.id"
-              v-bind:name="item.id"
-              maxlength="-1"
-              :disabled="modalName!=null"
-              placeholder-class="placeholder"
-              data-placeholder="在此输入明细备注"
-              :value="item.itemReason"
-            />
-          </view>
+	<view>
+		<custom>费用报销</custom>
+		<view class="cu-bar bg-white solid-bottom" style="position: fixed;display: flex;z-index: 2;z-index: 999;width: 100%;">
+			<view class="action">
+				<text class="icon-redpacket text-orange"></text>
+				总金额:{{totalJine}}(元)
+			</view>
+			<view class="action">
+				<button class="cu-btn round bg-blue shadow" data-target="DialogModal2" @tap="showModal">
+					<text class="icon-upload"></text>提交
+				</button>
+			</view>
+		</view>
+		<view class="cu-modal" :class="modalName=='DialogModal2'?'show':''">
+			<view class="cu-dialog">
+				<view class="cu-bar bg-white justify-end">
+					<view class="content">操作提示</view>
+					<view class="action" @tap="hideModal">
+						<text class="icon-roundclose text-black"></text>
+					</view>
+				</view>
+				<view class="padding-xl bg-white">
+					<text class="text-black text-bold">确定提交申请?</text>
+				</view>
+				<view class="cu-bar bg-white">
+					<view class="action margin-0 flex-sub text-grey" @tap="onlySave">存草稿</view>
+					<view class="action margin-0 flex-sub text-black solid-left" @tap="hideModal">取消</view>
+					<view class="action margin-0 flex-sub text-green solid-left" @tap="saveAndDoSteps">确定提交</view>
+				</view>
+			</view>
+		</view>
+		<view class="ul-swiper-box margin-top" style="margin-top: 50px;">
+			<form>
+				<block v-for="(item,index) in formList" :key="index">
+					<view class="cu-bar bg-gray solid-bottom margin-top">
+						<view class="action">
+							<text class="icon-title text-orange"></text>
+							报销明细({{item.id}})
+						</view>
+						<view class="action" v-if="formList.length!=1">
+							<button class="cu-btn icon" @tap="deleteOption(item)" data-target="menuModal">
+								<text class="icon-roundclosefill" style="font-size: 2em;color:red;"></text>
+							</button>
+						</view>
+					</view>
+					<view class="cu-form-group">
+						<view class="title">报销金额</view>
+						<input placeholder="请输入报销金额" name="input" type="digit" style="text-align: right;" @input="inputNum(item,$event)"
+						 :value="item.jine">
+						<text v-if="false" class="icon-roundclosefill text-orange"></text>
+					</view>
+					<view class="cu-form-group">
+						<view class="title">大写金额</view>
+						<view class="action">
+							<view class="cu-tag round bg-blue light">{{item.bigjine}}</view>
+						</view>
+					</view>
+					<view class="cu-form-group">
+						<view class="title">报销日期</view>
+						<picker v-bind:id="item.id" v-bind:name="item.id" mode="date" :value="item.itemDate" :start="startDate" :end="endDate"
+						 @change="bindDateChange(item,$event)">
+							<view class="picker">{{item.itemDate}}</view>
+						</picker>
+					</view>
+					<view class="cu-form-group">
+						<view class="title">报销类型</view>
+						<picker v-bind:id="item.id" v-bind:name="item.id" @change="bindPickerChange" :value="item.itemOptionIndex" :range="arrayType">
+							<view class="picker">{{arrayType[item.itemOptionIndex]}}</view>
+						</picker>
+					</view>
+					<view class="cu-form-group">
+						<view class="title">明细备注</view>
+						<view class="action">
+							<view>已输入({{item.itemReason.length}})个字符</view>
+						</view>
+					</view>
+					<view class="cu-form-group">
+						<textarea @input="textareaInput" :class="item.itemReason?'value':''" v-bind:id="item.id" v-bind:name="item.id"
+						 maxlength="-1" :disabled="modalName!=null" placeholder-class="placeholder" data-placeholder="在此输入明细备注" :value="item.itemReason" />
+						</view>
           <!-- 图片开始 -->
           <view class="cu-bar bg-white">
             <view class="action">选择图片</view>
@@ -117,37 +86,19 @@
           </view>
           <view class="cu-form-group">
             <view class="grid col-4 grid-square flex-sub">
-              <view
-                class="padding-xs bg-img"
-                :style="'background-image:url(' + item.imageList[index1].url +')'"
-                v-for="(_item,index1) in item.imageList"
-                :key="index1"
-                @tap="previewImage(item,$event)"
-                :data-url="item.imageList[index1].url"
-              >
-                <view
-                  class="cu-tag bg-red"
-                  @tap.stop="deleteImage(item,_item)"
-                  :data-index="index1"
-                >
+              <view class="padding-xs bg-img" :style="'background-image:url(' + item.imageList[index1].url +')'" v-for="(_item,index1) in item.imageList" :key="index1" @tap="previewImage(item,$event)" :data-url="item.imageList[index1].url">
+                <view class="cu-tag bg-red" @tap.stop="deleteImage(item,_item)" :data-index="index1">
                   <text class="icon-delete"></text>
                 </view>
               </view>
-              <view
-                class="padding-xs solids"
-                @tap="chooseImage(item)"
-                v-if="item.imageList.length<9"
-              >
+              <view class="padding-xs solids" @tap="chooseImage(item)" v-if="item.imageList.length<9">
                 <text class="icon-cameraadd"></text>
               </view>
             </view>
           </view>
           <!-- 图片结束 -->
         </block>
-        <uni-view
-          class="uni-card-link margin-top"
-          style="text-align: center;min-height: 100upx;top: 10px;"
-        >
+        <uni-view class="uni-card-link margin-top" style="text-align: center;min-height: 100upx;top: 10px;">
           <i class="icon-add" @tap="addOption">增加&nbsp;&nbsp;报销明细</i>
         </uni-view>
       </form>
@@ -765,9 +716,7 @@ export default {
   onLoad(e) {
     /* 修改传递参数 */
     console.log("传递参数");
-    console.log(
-      JSON.parse(uni.getStorageSync("JSUserInfo").User).OrganizationCode
-    );
+    //console.log(JSON.parse(uni.getStorageSync("JSUserInfo").User).OrganizationCode);
     if (e.flag === "modify") {
       this.editflag = true;
     }

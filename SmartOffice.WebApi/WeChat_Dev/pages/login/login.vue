@@ -7,7 +7,7 @@
 		</view>
 		<view class="content">
 			<view class="has-mglr-10">
-				<view class=" has-mgtb-10 ">
+				<view class=" has-mgtb-10">
 					<input type="text" maxlength="11" v-model="login.phone" placeholder="请输入账号" class="is-input1 " @input="BindInput"
 					 data-val="phone" />
 				</view>
@@ -18,8 +18,6 @@
 				<view class=" loginbtn has-radius has-mgtb-20">
 					<button open-type="getUserInfo" :loading="login.loading" @getuserinfo="defaultHandlerLogin"> {{ login.loading ? "登录中...":"登 录"}}
 					</button>
-					<!-- <br/>
-					<button type="primary" open-type="getUserInfo" @getuserinfo="mpGetUserInfo">获取用户信息</button> -->
 				</view>
 			</view>
 		</view>
@@ -40,8 +38,6 @@
 			uni.getProvider({
 				service: 'oauth',
 				success: (e) => {
-					console.log('oauth..........');
-					console.log(e);
 					this.providerList = e.provider.map((value) => {
 						let providerName = '';
 						switch (value) {
@@ -69,7 +65,6 @@
 							id: value
 						}
 					});
-					console.log(this.providerList);
 				},
 				fail: (e) => {
 					console.log("获取登录通道失败", e);
@@ -85,7 +80,8 @@
 				},
 				providerList: [],
 				acess_token: "",
-				hasUserInfo: false
+				hasUserInfo: false,
+				headerImg:""
 			};
 		},
 		methods: {
@@ -94,7 +90,6 @@
 				uni.login({
 					provider: this.providerList[0].id,
 					success: (res) => {
-						console.log('login success:', res);
 						// 更新保存在 store 中的登录状态
 						uni.showModal({
 							title: '登录提示',
@@ -109,15 +104,16 @@
 							content: "data: '" + JSON.stringify(err) + "'",
 							showCancel: false
 						});
-						console.log('login fail:', err);
 					}
 				});
 			},
 			defaultHandlerLogin: function() {
 				/* 授权 */
+				var ___this=this;
 				uni.getUserInfo({
 					provider: 'weixin',
 					success: function(infoRes) {
+						___this.headerImg=infoRes.userInfo.avatarUrl;
 					}
 				});
 
@@ -131,13 +127,12 @@
 				uni.login({
 					provider: __this.providerList[0].id,
 					success: (res) => {
-						console.log(res);
 						uni.request({
 							url: __this.$webapi.login,
 							method: "POST",
 							header: {
 								'content-type': 'application/x-www-form-urlencoded;charset=utf-8',
-								"Authorization": "Basic " +   __this.$mbservices.Base64Encode("magic:1234")
+								"Authorization": "Basic " + __this.$mbservices.Base64Encode("magic:1234")
 							},
 							data: {
 								grant_type: 'password',
@@ -151,59 +146,29 @@
 								ClientId: 'abcdefg'
 							},
 							success: (result) => {
-								/* uni.showModal({
-									title: '成功了:' + JSON.stringify(result.data)
-								}) */
-								console.log('结果');
-								console.log(result);
-								if(result.statusCode!=200)
-								{
+								if (result.statusCode != 200) {
 									uni.showToast({
-										title:result.data.error_description,
-										icon:'none'
+										title: result.data.error_description,
+										icon: 'none'
 									});
 									return;
 								}
 								__this.acess_token = result.data.access_token;
 								let _this = __this;
+								result.data.ProfilePhoto=__this.headerImg;
 								this.$mbservices.setStorageInfo('JSUserInfo', result.data, function(result) {
-									//请求权限开始 
-									/* uni.request({
-										url: _this.$webapi.getAccessToken,
-										method: "POST",
-										header: {
-											"Authorization": "bearer " + _this.acess_token
-										},
-										data: {},
-										success: resultM => {
-											console.log(resultM);
-											uni.reLaunch({
-												url: '/pages/tabBar/menu1/menu1'
-											})
-										},
-										fail: resultM => {
-											console.log("失败：" + resultM);
-										}
-									}); */
-									//请求权限结束 
 									uni.reLaunch({
 										url: '/pages/tabBar/menu1/menu1'
-									})
-								})
-
+									});
+									console.log("保存数据结束");
+									console.log(result.data);
+								});
 							},
 							fail: function(error) {
 								uni.showModal({
 									title: '失败:' + JSON.stringify(error)
 								})
 							}
-							/* (result) => {
-															uni.showModal({
-																title: '走失败:' + JSON.stringify(result.data)
-															})
-															console.log("走失败");
-															console.log(result);
-														} */
 						});
 					},
 					fail: (err) => {
@@ -212,7 +177,6 @@
 							content: "data: '" + JSON.stringify(err) + "'",
 							showCancel: false
 						});
-						console.log('login fail:', err);
 					}
 				});
 			},
@@ -221,7 +185,6 @@
 				this.login[dataval] = e.detail.value;
 			},
 			mpGetUserInfo(result) {
-				console.log('mpGetUserInfo', result);
 				if (result.detail.errMsg !== 'getUserInfo:ok') {
 					uni.showModal({
 						title: '获取用户信息失败',
@@ -231,7 +194,6 @@
 					return;
 				}
 				this.hasUserInfo = true;
-				console.log(result.detail.userInfo);
 			},
 			getAuthor(e) {
 

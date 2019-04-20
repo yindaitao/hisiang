@@ -164,7 +164,7 @@
 						break;
 					case "costApp":
 						uni.navigateTo({
-							url: "/pages/costApp/caform/caform",
+							url: "/pages/costApp/calist/calist",
 							title: "费用申请"
 						})
 						break;
@@ -176,8 +176,8 @@
 						break;
 					case "ReseFundApp":
 						uni.navigateTo({
-							url: "/pages/ReseFund/rfform/rfform",
-							title: "备用金申请"
+							url: "/pages/ReseFund/rflist/rflist",
+							title: "借款申请"
 						})
 						break;
 					case "userlist":
