@@ -242,7 +242,6 @@ define(['Enumerator', 'ExpendTypeModel', 'ExpendTypeViewModel'],
                             Conditions: conds
                         },
                     });
-                    console.log();
                 } catch (e) {
                     app.message(e);
                 }

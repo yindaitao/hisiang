@@ -125,7 +125,8 @@
                                                 <th width="120">报销日期</th>
                                                 <th width="80">金额</th>
                                                 <th width="200">备注</th>
-                                                <th width="50">附件</th>
+                                                <!--<th width="50">附件</th>-->
+                                                <th width="100">查看附件</th>
                                                 <th width="30">下载</th>
 
                                             </tr>
@@ -151,7 +152,7 @@
                                                 <td width="200">
                                                     <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'" disabled="disabled">
                                                 </td>
-                                                <td width="50">
+                                                <!--<td width="50">
                                                     <my-upload id="HtmlStringTemplate-upload" data-bind="visible:false"
                                                                params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'上传附件'
@@ -159,6 +160,9 @@
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
                                                         上传附件
                                                     </my-upload>
+                                                </td>-->
+                                                <td width="100">
+                                                    <input id="showImgsWindow" type="button" value="查看" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===false,click:$parent.imgShowEvent" />
                                                 </td>
                                                 <td width="30">
                                                     <button type="button" class="btn btn-default btn-xs"
