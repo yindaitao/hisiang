@@ -10,10 +10,13 @@
 				<view class="search-form round">
 					<text class="icon-search"></text>
 					<input @focus="InputFocus" @blur="InputBlur" :adjust-position="false" type="text" placeholder="请输入关键字"
-					 confirm-type="search" style="float:left;"/>
+					 confirm-type="search" style="float:left;" />
 				</view>
 				<view class="action">
-					<button class="cu-btn bg-green shadow-blur round">搜索</button>
+					<!-- <button class="cu-btn bg-green shadow-blur round">搜索</button> -->
+					<button class="cu-btn icon" @click="doSearch">
+						<text class="icon-search"></text>
+					</button>
 				</view>
 			</view>
 		</scroll-view>
@@ -87,9 +90,26 @@
 		},
 		methods: {
 			goDetail(item) {
-				uni.navigateTo({
-					url: '/pages/histask/histaskdetail/histaskdetail?data=' + JSON.stringify(item)
-				})
+
+				switch (item.BusinessType) {
+					case "ReimbursementRequest":
+						uni.navigateTo({
+							url: '/pages/histask/histaskdetail/histaskdetail?data=' + JSON.stringify(item)
+						});
+						break;
+					case "ExpendRequest":
+						uni.navigateTo({
+							url: '/pages/histask/histaskdetail/histaskcadetail?data=' + JSON.stringify(item)
+						});
+						break;
+					case "BorrowRequest":
+						uni.navigateTo({
+							url: '/pages/histask/histaskdetail/histaskrfdetail?data=' + JSON.stringify(item)
+						});
+						break;
+					default:
+						break;
+				}
 			},
 			onCancel(e) {
 				console.log(e)

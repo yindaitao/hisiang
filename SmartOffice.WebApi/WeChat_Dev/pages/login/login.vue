@@ -116,9 +116,21 @@
 						___this.headerImg=infoRes.userInfo.avatarUrl;
 					}
 				});
-
-
-
+				/* var redirectUrl ="https://so.magicdata.co?id=1" ;//+ user.UserId;
+                var urlPath = "https://open.weixin.qq.com/connect/oauth2/authorize?appid=wxee69f180ec6ab4de&redirect_uri=" + redirectUrl + "&response_type=code&scope=snsapi_base&state=123#wechat_redirect";
+				uni.request({
+					url:urlPath,
+					method:"POST",
+					data:{},
+					success:(res)=>{
+						console.log("这个");
+						console.log(res);
+					},
+					fail:(err)=>{
+						console.log("这个错误");
+						console.log(err);
+					}
+				}); */
 				this.login.loading = true;
 				var __this = this;
 				setTimeout((e => {

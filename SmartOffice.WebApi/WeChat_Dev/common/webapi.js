@@ -1,4 +1,4 @@
-var websiteUrl = "https://so.magicdata.co";
+var websiteUrl = "http://localhost:60201";
 /* http://localhost:60201 */
 /* http://oa.magicbox.net.cn */
 /* http://192.168.0.109:8080 */
@@ -9,6 +9,8 @@ module.exports = {
 	webroot: websiteUrl,
 	/* 登录 */
 	login: websiteUrl + '/Token',
+	/* 根据用户id获取用户信息 */
+	getUserInfo: websiteUrl + '/api/User/GetUsers',
 	/* 获取AccessToken */
 	getAccessToken: websiteUrl + '/api/Authorization/GetUserAuthorization_Mobile',
 	/* 获取组织架构TreeList */
@@ -33,6 +35,8 @@ module.exports = {
 	addLeaveEntity: websiteUrl + '/api/Leave/Save',
 	/* 获取请假列表 */
 	getLeaveList: websiteUrl + '/api/Leave/GetRecords',
+	/* 报销最大ID */
+	maxNumReimRequest: websiteUrl + '/api/ReimbursementRequest/GetMaxDocEntry',
 	/* 得到费用报销类型 */
 	getRemTypeList: websiteUrl + '/api/ReimbursementType/GetRecords',
 	/* 提交报销申请 */
@@ -46,13 +50,25 @@ module.exports = {
 	/* 获取审核步骤 */
 	getStages: websiteUrl + '/api/ApprovalTemplate/GetApprovalStage',
 	/* 获取待办任务列表 */
-	getTaskList:websiteUrl+'/api/ApprovalNote/GetApprovalNotes',
+	getTaskList: websiteUrl + '/api/ApprovalNote/GetApprovalNotes',
 	/* 提交审批结果 */
-	submitApproveNote:websiteUrl+'/api/ApprovalNote/Save',
+	submitApproveNote: websiteUrl + '/api/ApprovalNote/Save',
 	/* 获取支出分类 */
-	getExpendType:websiteUrl+'/api/ExpendType/GetRecords',
+	getExpendType: websiteUrl + '/api/ExpendType/GetRecords',
 	/* 支出申请最大编号 */
-	maxNumExpendRequest:websiteUrl+'/api/ExpendRequest/GetMaxDocEntry',
+	maxNumExpendRequest: websiteUrl + '/api/ExpendRequest/GetMaxDocEntry',
 	/* 提交支出申请 */
-	submitExpendRequest:websiteUrl+'/api/ExpendRequest/Save'
+	submitExpendRequest: websiteUrl + '/api/ExpendRequest/Save',
+	/* 获取支出申请列表 */
+	getExpendRequestList: websiteUrl + '/api/ExpendRequest/GetExpendRequest',
+	/* 支出申请单据详情 */
+	getItemExpendRequest: websiteUrl + '/api/ExpendRequest/GetRecords',
+	/* 借款申请最大编号 */
+	maxNumBorrowRequest: websiteUrl + '/api/BorrowRequest/GetMaxDocEntry',
+	/* 提交借款申请 */
+	submitBorrowRequest: websiteUrl + '/api/BorrowRequest/Save',
+	/* 获取借款申请列表 */
+	getBorrowRequestList: websiteUrl + '/api/BorrowRequest/GetBorrowRequest',
+	/* 借款申请单据详情 */
+	getItemBorrowRequest:websiteUrl+'/api/BorrowRequest/GetRecords'
 }

@@ -35,32 +35,10 @@
 				"navigationBarTitleText": "登录"
 			}
 		},
-
-
-		/* {
-			"path": "pages/index/index",
-			"style": {
-				"navigationBarTitleText": "待处理事项列表",
-				"app-plus": {
-					"titleNView": {
-						"buttons": [{
-								"type": "&#xe60a;"
-							},
-							{
-								"type": "favorite"
-							}
-						]
-					}
-				}
-			}
-		}, */
 		{
 			"path": "pages/person/personpage",
 			"style": {}
-		}
-
-
-	],
+		}],
 	"subPackages": [{
 			"root": "pages/histask",
 			"pages": [{
@@ -70,6 +48,12 @@
 				}
 			}, {
 				"path": "histaskdetail/histaskdetail",
+				"style": {}
+			}, {
+				"path": "histaskdetail/histaskcadetail",
+				"style": {}
+			}, {
+				"path": "histaskdetail/histaskrfdetail",
 				"style": {}
 			}]
 		}, {
@@ -81,6 +65,12 @@
 				}
 			}, {
 				"path": "taskdetail/taskdetail",
+				"style": {}
+			}, {
+				"path": "taskdetail/taskcadetail",
+				"style": {}
+			}, {
+				"path": "taskdetail/taskrfdetail",
 				"style": {}
 			}]
 		}, {
@@ -156,13 +146,18 @@
 			"pages": [{
 					"path": "rfform/rfform",
 					"style": {
-						"navigationBarTitleText": "备用金申请"
+						"navigationBarTitleText": "借款申请"
 					}
 				},
 				{
 					"path": "rflist/rflist",
 					"style": {
-						"navigationBarTitleText": "备用金申请历史"
+						"navigationBarTitleText": "借款申请"
+					}
+				}, {
+					"path": "rfdetail/rfdetail",
+					"style": {
+						"navigationBarTitleText": "借款申请"
 					}
 				}
 			]
@@ -216,13 +211,18 @@
 			"pages": [{
 					"path": "caform/caform",
 					"style": {
-						"navigationBarTitleText": "费用申请"
+						"navigationBarTitleText": "支出申请"
 					}
 				},
 				{
 					"path": "calist/calist",
 					"style": {
-						"navigationBarTitleText": "费用申请历史"
+						"navigationBarTitleText": "支出申请历史"
+					}
+				}, {
+					"path": "cadetail/cadetail",
+					"style": {
+						"navigationBarTitleText": "支出申请历史"
 					}
 				}
 			]

@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<custom>费用报销</custom>
+		<custom>报销申请</custom>
 		<view class="cu-bar bg-white solid-bottom" style="position: fixed;display: flex;z-index: 2;z-index: 999;width: 100%;">
 			<view class="action">
 				<text class="icon-redpacket text-orange"></text>
@@ -32,6 +32,38 @@
 		</view>
 		<view class="ul-swiper-box margin-top" style="margin-top: 50px;">
 			<form>
+				<view class="cu-form-group" readonly>
+					<view class="title">单据号</view>
+					<text class="cu-tag round bg-gray light">{{itemData.DocEntry}}</text>
+					<text v-if="false" class="icon-roundclosefill text-orange"></text>
+				</view>
+				<view class="cu-form-group">
+					<view class="title">支付方式</view>
+					<picker @change="bindPickerChange1" :value="indexPayType" :range="PayType">
+						<view class="picker">{{PayType[indexPayType]}}</view>
+					</picker>
+				</view>
+				<view class="cu-form-group">
+					<view class="title">账户(卡号)</view>
+					<input placeholder="账户(卡号)" name="input" style="text-align: right;" @input="inputNum11($event)" :value="itemData.AccountNumber">
+					<text v-if="false" class="icon-roundclosefill text-orange"></text>
+				</view>
+				<view class="cu-form-group">
+					<view class="title">受理单位(银行)</view>
+					<input placeholder="受理单位(银行)" name="input" type="digit" style="text-align: right;" @input="inputNum22($event)"
+					 :value="itemData.AcceptingUnit">
+					<text v-if="false" class="icon-roundclosefill text-orange"></text>
+				</view>
+				<view class="cu-form-group">
+					<view class="title">备注</view>
+					<view class="action">
+						<view>已输入({{itemData.Remarks.length!==undefined?itemData.Remarks.length:0}})个字符</view>
+					</view>
+				</view>
+				<view class="cu-form-group">
+					<textarea @input="textareaInput33" :class="itemData.Remarks?'value':''" maxlength="-1" :disabled="modalName!=null"
+					 id="_Remarks" name="_Remarks" placeholder-class="placeholder" data-placeholder="在此输入备注" :value="itemData.Remarks" />
+					</view>
 				<block v-for="(item,index) in formList" :key="index">
 					<view class="cu-bar bg-gray solid-bottom margin-top">
 						<view class="action">
@@ -121,6 +153,9 @@ export default {
   },
   data() {
     return {
+			PayType:['支付宝支付', '微信支付', '银行转账','现金支付'],
+			indexPayType:2,
+			
       modalName: null,
       resourceArray: ["选项一", "选项二", "选项三"],
       arrayType: ["选项一", "选项二", "选项三"],
@@ -136,6 +171,7 @@ export default {
       sizeType: ["压缩", "原图", "压缩或原图"],
       countIndex: 8,
       count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+			itemData:{DocEntry:"",indexPayType:2,AccountNumber:"",AcceptingUnit:"",PayType:"银行转账",Remarks:""},
       formList: [
         {
           id: 1,
@@ -166,6 +202,37 @@ export default {
   },
   methods: {
     showModal(e) {
+			if(this.itemData.PayType==="银行转账")
+			{
+				if(this.$mbservices.isEmpty(this.itemData.AccountNumber))
+				{
+					uni.showToast({
+						title:'请输入银行卡号',
+						icon:'none'
+					});
+					return false;
+				}
+				if(this.$mbservices.isEmpty(this.itemData.AcceptingUnit))
+				{
+					uni.showToast({
+						title:'请输入受理银行',
+						icon:'none'
+					});
+					return false;
+				}
+			}
+			if(this.itemData.PayType!=="银行转账"&&this.itemData.PayType!=="现金支付")
+			{
+				if(this.$mbservices.isEmpty(this.itemData.AccountNumber))
+				{
+					uni.showToast({
+						title:'请输入收款账户',
+						icon:'none'
+					});
+					return false;
+				}
+			}
+			
       var isNull_ = false;
       var content = "";
       this.formList.forEach(_item => {
@@ -252,10 +319,6 @@ export default {
           _calcuItem => {
             var _ishave = false;
             _lines.forEach(__option => {
-              console.log("option Value");
-
-              console.log(__option.itemOptionIndex);
-
               if (_calcuItem.DocEntry === __option.DocEntry) {
                 _calcuItem.UIStatus = "Modify";
                 _calcuItem.Amount = __option.Amount;
@@ -274,29 +337,36 @@ export default {
             }
           }
         );
-        _this.editEntitysList[0].Approve = _this.isDoSteps ? "Y" : "N";
-        (_this.editEntitysList[0].ApproveStatus = "P"),
+        _this.editEntitysList[0].Approve = _this.isDoSteps ? "Yes" : "No";
+        (_this.editEntitysList[0].ApproveStatus = "Pending"),
           (_this.editEntitysList[0].Amount = parseFloat(
             _this.totalJine
           ).toFixed(2));
+				_this.editEntitysList[0].PayType=_this.itemData.PayType;
+				_this.editEntitysList[0].AccountNumber=_this.itemData.AccountNumber;
+				_this.editEntitysList[0].AcceptingUnit=_this.itemData.AcceptingUnit;
+				_this.editEntitysList[0].Remarks= _this.itemData.Remarks;
         _this.editEntitysList[0].UIStatus = "Modify";
         ajaxJSON = _this.editEntitysList[0];
       } else {
         ajaxJSON = {
-          DocNum: _this.$mbservices.getEntityNum(),
+          DocNum: this.itemData.DocEntry,
           ObjType: "Reimbursement",
           CreatorId: parseInt(uni.getStorageSync("JSUserInfo").UserId),
-          Remarks: "",
-          Approve: _this.isDoSteps ? "Y" : "N",
-          ApproveStatus: "P",
-          Canceled: "N",
-          Closed: "N",
+          Remarks: _this.itemData.Remarks,
+          Approve: _this.isDoSteps ? "Yes" : "No",
+          ApproveStatus: "Pending",
+          Canceled: "No",
+          Closed: "No",
           Amount: parseFloat(_this.totalJine).toFixed(2),
           Attachment: "",
           Imgs: "",
           DocDate: _this.getDate(),
-          OrganizationCode: JSON.parse(uni.getStorageSync("JSUserInfo").User)
-            .OrganizationCode,
+          OrganizationCode: uni.getStorageSync("JSUserInfo").OrganizationCode,
+					CompanyId:uni.getStorageSync("JSUserInfo").CompanyId,
+					PayType:_this.itemData.PayType,
+					AccountNumber:_this.itemData.AccountNumber,
+					AcceptingUnit:_this.itemData.AcceptingUnit,
           ReimbursementTypeID: "",
           ReimbursementRequestLines: _lines,
           UIStatus: "New"
@@ -408,6 +478,14 @@ export default {
         parseInt(e.target.value)
       ];
     },
+		bindPickerChange1: function(e) {
+			this.indexPayType=e.target.value;
+			this.itemData.indexPayType=e.target.value;
+			this.itemData.PayType=this.PayType[this.indexPayType];
+			
+			if (this.PayType[this.indexPayType] != "银行转账") {this.itemData.AcceptingUnit=this.PayType[this.indexPayType];}
+		    else {this.itemData.AcceptingUnit="";}
+		},
     bindDateChange: function(item, e) {
       //console.log(e);
       //this.formList[parseInt(e.target.id) -1].itemDate=e.target.value;
@@ -448,7 +526,6 @@ export default {
       console.log(_item_);
       if (this.imageList.length === 9) {
         let isContinue = await this.isFullImg();
-        console.log("是否继续?", isContinue);
         if (!isContinue) {
           return;
         }
@@ -475,16 +552,12 @@ export default {
               fileType: "image",
               name: "data",
               success: res1 => {
-                console.log("uploadImage success, res is:", res1);
                 uni.showToast({
                   title: "上传成功",
                   icon: "none",
                   duration: 1000
                 });
                 var imagePath_ = {};
-                console.log("-------------------");
-                console.log(res1.data);
-
                 if (_this.editflag) {
                   imagePath_ = {
                     retInfo: JSON.parse(res1.data),
@@ -498,11 +571,8 @@ export default {
                   };
                 }
                 _item_.imageList.push(imagePath_);
-
-                console.log(_item_);
               },
               fail: err => {
-                console.log("uploadImage fail", err);
                 uni.showModal({
                   content: err.errMsg,
                   showCancel: false
@@ -550,8 +620,6 @@ export default {
         content: "确定删除图片?",
         success: function(ret) {
           if (ret.confirm) {
-            console.log(item);
-
             var ajaxParam = {};
             if (_this.editflag) {
               ajaxParam.path = item.deleteurl;
@@ -566,8 +634,6 @@ export default {
                 if (res.statusCode === 200) {
                   var cache = [];
                   imlist.imageList.forEach(_item => {
-                    console.log(_item);
-                    console.log(item);
                     if (_item != item) {
                       cache.push(_item);
                     }
@@ -584,8 +650,6 @@ export default {
                 }
               },
               function(err) {
-                console.log("删除失败");
-                console.log(err);
               }
             );
           }
@@ -637,9 +701,7 @@ export default {
           //_this.formList = [];
           _this.editEntitysList = [];
           _this.editEntitysList = ret.data.data;
-          console.log("看编辑");
-          console.log(ret.data.data);
-
+					var _$this=_this;
           ret.data.data.forEach(item => {
             if (item.ApproveStatus === "Pending") {
               item.AApproveStatus = "待审核";
@@ -651,11 +713,22 @@ export default {
               item.AApproveStatus = "已拒绝";
             }
             item.Amount = parseFloat(item.Amount).toFixed(2);
+						_$this.itemData.DocEntry=item.Amount;
+						_$this.itemData.PayType=item.PayType;
+						_$this.itemData.AccountNumber=item.AccountNumber;
+						_$this.itemData.AcceptingUnit=item.AcceptingUnit;
+						_$this.itemData.Remarks=item.Remarks;
+						_$this.PayType.forEach((_item,index)=>{
+											  if(_item===_this.itemData.PayType)
+											  {
+												  _this.indexPayType=index;
+												  _this.itemData.indexPayType=index;
+													
+											  }
+						});
             _this.formList = [];
             _this.totalJine = parseFloat(item.Amount).toFixed(2);
             item.ReimbursementRequestLines.forEach((_item, _indx) => {
-              console.log(_indx);
-              console.log(_item);
 
               var _pathArr =
                 _item.Imgs != "undefined" &&
@@ -690,8 +763,6 @@ export default {
                   parseFloat(_item.Amount).toFixed(2)
                 )
               });
-              console.log("itemoptionindex");
-              console.log(_this.formList);
             });
             //_this.formList.push(item);
           });
@@ -711,12 +782,26 @@ export default {
           });
         }
       );
-    }
+    },
+		inputNum11(event){
+			this.itemData.AccountNumber=event.detail.value;
+		},
+		inputNum22(event){
+			this.itemData.AcceptingUnit=event.detail.value;
+		},
+		textareaInput33(e) {
+		  this.itemData.Remarks = e.detail.value;
+		}
   },
   onLoad(e) {
+		/* 初始值 */
+		//最大编号
+		this.$mbservices.Request(this.$webapi.maxNumReimRequest,'GET',{},res=>{
+			this.itemData.DocEntry=res.data;
+			console.log(res.data);
+		},null);
+		
     /* 修改传递参数 */
-    console.log("传递参数");
-    //console.log(JSON.parse(uni.getStorageSync("JSUserInfo").User).OrganizationCode);
     if (e.flag === "modify") {
       this.editflag = true;
     }
@@ -724,9 +809,8 @@ export default {
       this.editItem = JSON.parse(e.data);
       this.getDetailData();
     }
-    //this.formList=JSON
+    
     /* 初始化报销类型 */
-    console.log("初始化类型");
     var ajaxJSON = {
       pageIndex: 0,
       rowsPerPage: "10000",
@@ -743,9 +827,6 @@ export default {
       ajaxJSON,
       function(success) {
         if (success.statusCode === 200) {
-          console.log("报销类型");
-
-          console.log(success);
           _this.arrayType = [];
           _this.resourceArray = [];
           success.data.data.forEach(_item => {
@@ -759,7 +840,6 @@ export default {
           title: "获取报销类型失败",
           icon: "none"
         });
-        console.log(err);
       }
     );
   },

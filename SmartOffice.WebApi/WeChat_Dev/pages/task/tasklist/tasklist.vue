@@ -13,7 +13,10 @@
 					 confirm-type="search" style="float:left;"></input>
 				</view>
 				<view class="action">
-					<button class="cu-btn bg-green shadow-blur round">搜索</button>
+					<!-- <button class="cu-btn bg-green shadow-blur round">搜索</button> -->
+					<button class="cu-btn icon" @click="doSearch">
+						<text class="icon-search"></text>
+					</button>
 				</view>
 			</view>
 		</scroll-view>
@@ -27,7 +30,7 @@
 						<view>
 							<text class="icon-peoplefill text-blue margin-right-xs"></text> {{list.OriginatorName}}/{{list.BBusinessType}}</view>
 						<view class="text-gray text-sm">
-							<text class="icon-timefill margin-right-xs"></text> {{list.ApprovalStageName}}</view>
+							<text class="icon-timefill margin-right-xs"></text> {{list.CreateDate}}</view>
 						<!-- <view class="text-gray text-sm">
 							<text class="icon-coin margin-right-xs"></text>RMB:{{list.Amount}}</view> -->
 					</view>
@@ -83,14 +86,27 @@
 				modalName: null,
 			}
 		},
-		onLoad: function() {
-
-		},
 		methods: {
 			goDetail(item) {
-				uni.navigateTo({
-					url: '/pages/task/taskdetail/taskdetail?data=' + JSON.stringify(item)
-				})
+				switch (item.BusinessType) {
+					case "ReimbursementRequest":
+						uni.navigateTo({
+							url: '/pages/task/taskdetail/taskdetail?data=' + JSON.stringify(item)
+						});
+						break;
+					case "ExpendRequest":
+						uni.navigateTo({
+							url: '/pages/task/taskdetail/taskcadetail?data=' + JSON.stringify(item)
+						});
+						break;
+					case "BorrowRequest":
+						uni.navigateTo({
+							url: '/pages/task/taskdetail/taskrfdetail?data=' + JSON.stringify(item)
+						});
+						break;
+					default:
+						break;
+				}
 			},
 			onCancel(e) {
 				console.log(e)
@@ -107,6 +123,103 @@
 			tabSelect(e) {
 				this.TabCur = e.currentTarget.dataset.id;
 				this.scrollLeft = (e.currentTarget.dataset.id - 1) * 60
+			},
+			newShowGetTaskList: async function(params) {
+				this.pageIndex = parseInt(this.pageIndex) + 1;
+				var ajaxJSON = {
+					pageIndex: this.pageIndex,
+					rowsPerPage: '10',
+					type: "Initialize",
+					Parameter: {
+						Sorts: [{
+							FieldName: "DocEntry",
+							type: "Descending"
+						}],
+						LoadChildren: 'NoLoad',
+						Conditions: [{
+								FieldName: "Canceled",
+								Operation: "EQUAL",
+								ConditionValue: 'N',
+								Relationship: "AND"
+							},
+							{
+								FieldName: "Closed",
+								Operation: "EQUAL",
+								ConditionValue: "N",
+								Relationship: "AND"
+							},
+							{
+								FieldName: "DocStatus",
+								Operation: "EQUAL",
+								ConditionValue: "O",
+								Relationship: "AND"
+							},
+							{
+								FieldName: "ApproveStatus",
+								Operation: "EQUAL",
+								ConditionValue: "P",
+								Relationship: "AND"
+							},
+							{
+								FieldName: "CreatorId",
+								Operation: "EQUAL",
+								ConditionValue: uni.getStorageSync('JSUserInfo').UserId,
+								Relationship: "AND"
+							}
+						]
+					}
+				};
+				if (params != undefined && params.length > 0) {
+					params.forEach((item) => {
+						ajaxJSON.Parameter.Conditions.push(item);
+					});
+				}
+				var _this = this;
+				this.$mbservices.Request(this.$webapi.getTaskList, 'POST', ajaxJSON, function(ret) {
+					if (!ret.data.data) {
+						_this.dataList = [];
+						uni.showToast({
+							title: '查无数据'
+						});
+						return false;
+					}
+					var _cacheList = [];
+					ret.data.data.forEach((item) => {
+						item.radchecked = false;
+						if (item.ApproveStatus === 'Pending') {
+							item.AApproveStatus = "待审核";
+						}
+						if (item.ApproveStatus === 'Approved') {
+							item.AApproveStatus = "已批准";
+						}
+						if (item.ApproveStatus === 'Rejected') {
+							item.AApproveStatus = "已拒绝";
+						}
+						if (item.BusinessType === "ReimbursementRequest") {
+							item.BBusinessType = "报销申请"
+						}
+						if (item.BusinessType === "ExpendRequest") {
+							item.BBusinessType = "支出申请"
+						}
+						if (item.BusinessType === "BorrowRequest") {
+							item.BBusinessType = "借款申请"
+						}
+
+						item.Amount = parseFloat(item.Amount).toFixed(2);
+						_cacheList.push(item);
+					});
+					_this.dataList = _cacheList;
+				}, function(ret) {
+					uni.showToast({
+						title: ret.errMsg,
+						icon: 'none',
+						success: function() {
+							setTimeout(function() {
+								uni.navigateBack();
+							}, 1000);
+						}
+					});
+				});
 			},
 			getTaskList(params) {
 				uni.showLoading({
@@ -171,6 +284,7 @@
 						return false;
 					}
 					_this.dataList = [];
+					console.log(ret.data.data);
 					ret.data.data.forEach((item) => {
 						item.radchecked = false;
 						if (item.ApproveStatus === 'Pending') {
@@ -182,9 +296,16 @@
 						if (item.ApproveStatus === 'Rejected') {
 							item.AApproveStatus = "已拒绝";
 						}
-						if (item.BusinessType === "Reimbursement") {
-							item.BBusinessType = "费用报销"
+						if (item.BusinessType === "ReimbursementRequest") {
+							item.BBusinessType = "报销申请"
 						}
+						if (item.BusinessType === "ExpendRequest") {
+							item.BBusinessType = "支出申请"
+						}
+						if (item.BusinessType === "BorrowRequest") {
+							item.BBusinessType = "借款申请"
+						}
+
 						item.Amount = parseFloat(item.Amount).toFixed(2);
 						_this.dataList.push(item);
 					});
@@ -207,7 +328,7 @@
 		onShow() {
 			if (!this.isFirstLoad) {
 				this.pageIndex = parseInt(this.pageIndex) - 1;
-				this.getTaskList();
+				this.newShowGetTaskList();
 			}
 			this.isFirstLoad = false;
 

@@ -1,11 +1,11 @@
 <template>
 	<view class="ul-uni-tab-bar">
-		<custom>费用报销历史记录</custom>
+		<custom>报销申请列表</custom>
 		<view id="_tabBar" ref="_tabBar" v-if="!isMultiSelect" class="cu-bar search bg-white">
 			<view class="search-form round">
 				<text class="icon-search"></text>
 				<input @focus="InputFocus" @blur="InputBlur" @input="searchInput" :adjust-position="false" type="text" placeholder="输入搜索关键词"
-				 confirm-type="search" :value="searchValue"/>
+				 confirm-type="search" :value="searchValue" />
 			</view>
 			<view class="action">
 				<button class="cu-btn icon" @click="doSearch">
@@ -39,18 +39,18 @@
 					<view class="cu-item" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in dataList" :key="index"
 					 @touchstart="ListTouchStart(index,$event)" @touchmove="ListTouchMove" @touchend="ListTouchEnd" :data-target="'move-box-' + index"
 					 @tap="goDetail(list)" style="position: relative;">
-						<view class="cu-tag bg-blue" style="position:absolute;top: 10px;right: 10px;" v-if="list.Approve==='No'">草稿</view>
+						<view class="cu-tag bg-blue" style="position:absolute;top: 10px;right: 10px;" v-if="list.Approve==='No'&&list.ApproveStatus!=='Rejected'">草稿</view>
 						<view v-if="isMultiSelect" style="height: 100%;text-align:center;vertical-align: middle;margin-top: 30px;">
 							<radio @click.stop="radioClick(list)" :checked="list.radchecked"></radio>
 						</view>
 						<view class="content padding-tb-sm">
 							<view>
-								<text class="icon-title text-orange"></text>
-								{{list.DocNum}}
+								<text class="icon-peoplefill text-blue margin-right-xs"></text>
+								{{list.CompanyName}}-{{list.OrganizationName}}-{{list.Creator}}
 							</view>
 							<view>
-								<text class="icon-peoplefill text-blue margin-right-xs"></text>
-								{{list.Creator}}/{{list.OrganizationName}}
+								<text class="icon-title text-orange"></text>
+								{{list.DocEntry}}-{{list.ExpendTypeName}}&nbsp;&nbsp;RMB:{{list.Amount}}
 							</view>
 							<view class="text-gray text-sm">
 								<text class="icon-timefill margin-right-xs"></text>
@@ -61,7 +61,7 @@
 								RMB:{{list.Amount}}
 							</view>
 						</view>
-						<view class="action" v-if="list.Approve!=='No'">
+						<view class="action" v-if="list.Approve!=='No'||list.ApproveStatus==='Rejected'">
 							<view v-if="list.ApproveStatus==='Pending'" class="cu-tag round bg-olive light">{{list.AApproveStatus}}</view>
 							<view v-if="list.ApproveStatus==='Approved'" class="cu-tag round bg-blue light">{{list.AApproveStatus}}</view>
 							<view v-if="list.ApproveStatus==='Rejected'" class="cu-tag round bg-red light">{{list.AApproveStatus}}</view>
@@ -130,8 +130,9 @@
 		onShow() {
 			if (!this.isFirstLoad) {
 				this.pageIndex = parseInt(this.pageIndex) - 1;
-				this.dataList = [];
-				this.getReimList();
+				//this.dataList = [];
+				console.log("也进来")
+				this.newShowGetReimList();
 			}
 			this.isFirstLoad = false;
 		},
@@ -144,12 +145,12 @@
 			query.exec(function(res) {
 				res[0].top; // #the-id节点的上边界坐标
 				res[1].scrollTop; // 显示区域的竖直滚动位置
-				_this.scrollBarHeight =uni.getSystemInfoSync().screenHeight-_this.CustomBar-res[0].height;
-					//uni.getSystemInfoSync().screenHeight -
-					//uni.getSystemInfoSync().statusBarHeight -
-					//res[0].height -
-					//uni.getSystemInfoSync().statusBarHeight;
-					
+				_this.scrollBarHeight = uni.getSystemInfoSync().screenHeight - _this.CustomBar - res[0].height;
+				//uni.getSystemInfoSync().screenHeight -
+				//uni.getSystemInfoSync().statusBarHeight -
+				//res[0].height -
+				//uni.getSystemInfoSync().statusBarHeight;
+
 			});
 			//#endif
 			//this.dataList = [];
@@ -160,8 +161,8 @@
 			this.searchParams = [];
 			this.searchValue = "";
 			this.pageIndex = 0;
-			this.dataList = [];
-			this.getReimList();
+			//this.dataList = [];
+			this.newShowGetReimList();
 			/* setTimeout(() => {
 				uni.stopPullDownRefresh();
 			}, 1000) */
@@ -171,8 +172,8 @@
 			this.searchParams = [];
 			this.searchValue = "";
 			this.pageIndex = 0;
-			this.dataList = [];
-			this.getReimList();
+			//this.dataList = [];
+			this.newShowGetReimList();
 		},
 		methods: {
 			goDetail(item) {
@@ -262,6 +263,76 @@
 						Relationship: "OR"
 					}
 				];
+			},
+			newShowGetReimList:async function(params) {
+				this.pageIndex = parseInt(this.pageIndex) + 1;
+				var ajaxJSON = {
+					pageIndex: this.pageIndex,
+					rowsPerPage: "10",
+					type: "Initialize",
+					Parameter: {
+						Sorts: [{
+							FieldName: "DocEntry",
+							type: "Descending"
+						}],
+						LoadChildren: "NoLoad",
+						Conditions: [{
+							FieldName: "CreatorId",
+							Operation: "EQUAL",
+							ConditionValue: parseInt(uni.getStorageSync("JSUserInfo").UserId),
+							Relationship: "AND"
+						}]
+					}
+				};
+				if (params != undefined && params.length > 0) {
+					params.forEach(item => {
+						ajaxJSON.Parameter.Conditions.push(item);
+					});
+				}
+				var _this = this;
+				this.$mbservices.Request(
+					this.$webapi.getReimList,
+					"POST",
+					ajaxJSON,
+					function(ret) {
+						console.log(ret);
+						if (!ret.data.data) {
+							_this.dataList = [];
+							uni.showToast({
+								title: "查无数据"
+							});
+							return false;
+						}
+						var _cacheList=[];
+						ret.data.data.forEach(item => {
+							item.radchecked = false;
+							if (item.ApproveStatus === "Pending") {
+								item.AApproveStatus = "待审核";
+							}
+							if (item.ApproveStatus === "Approved") {
+								item.AApproveStatus = "已批准";
+							}
+							if (item.ApproveStatus === "Rejected") {
+								item.AApproveStatus = "已拒绝";
+							}
+							item.Amount = parseFloat(item.Amount).toFixed(2);
+							//_this.dataList.push(item);
+							_cacheList.push(item);
+						});
+						_this.dataList=_cacheList;
+					},
+					function(ret) {
+						uni.showToast({
+							title: ret.errMsg,
+							icon: "none",
+							success: function() {
+								setTimeout(function() {
+									uni.navigateBack();
+								}, 1000);
+							}
+						});
+					}
+				);
 			},
 			getReimList(params) {
 				uni.showLoading({
@@ -380,29 +451,7 @@
 					url: "/pages/costReim/form/form"
 				});
 			},
-			trigger(e) {
-				console.log(e);
-				this.content[e.index].active = !e.item.active;
-				if (e.item.text === "添加") {
-					uni.navigateTo({
-						url: "/pages/workorder/woform/woform"
-					});
-				} else {
-					uni.showModal({
-						title: "提示",
-						content: `您${this.content[e.index].active ? "选中了" : "取消了"}${
-            e.item.text
-          }`,
-						success: function(res) {
-							if (res.confirm) {
-								console.log("用户点击确定");
-							} else if (res.cancel) {
-								console.log("用户点击取消");
-							}
-						}
-					});
-				}
-			},
+
 			// ListTouch触摸开始
 			ListTouchStart(indx, e) {
 				console.log(e);

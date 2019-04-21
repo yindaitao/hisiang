@@ -223,7 +223,7 @@ namespace MagicBox.BusinessLogic
 
     public class PushWeiXinManager
     {
-        public static void SendApproveMessageToWx(BusinessObjectParser parser, int OriginatorId, int TargetEntry, int ToUser, string ObjectType)
+        public static void SendApproveMessageToWx(BusinessObjectParser parser, int OriginatorId, int TargetEntry, int ToUser, string ObjectType,string message,string RequestType,string templatejson)
         {
             #region
             /// <summary>
@@ -246,13 +246,13 @@ namespace MagicBox.BusinessLogic
             #endregion
             string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
             string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
-            var template = Common.GetTemplate("ReimbursementRequest.json");
+            var template = Common.GetTemplate(templatejson);
             var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
                 .Replace("{url}", "http://oa.magicdata.net.cn")
                 .Replace("{miniprogramAppId}", appId_miniProgram)
                 .Replace("{DocEntry}", TargetEntry.ToString())
-                .Replace("{first}", "您收到一张单据，请求审批")
-                .Replace("{keyword1}", "报销单")
+                .Replace("{first}", message)
+                .Replace("{keyword1}", RequestType)
                 .Replace("{keyword2}", TargetEntry.ToString())
                 .Replace("{keyword3}", Originator)
                 .Replace("{keyword4}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))

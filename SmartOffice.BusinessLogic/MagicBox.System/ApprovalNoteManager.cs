@@ -160,6 +160,29 @@ group by BusinessType; ";
                         AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批", message);
                         #endregion
 
+                        #region 微信消息提醒-审批人
+                        string requestType = "", templatejson="";
+                        switch (Entity.BusinessType)
+                        {
+                            case "ReimbursementRequest":
+                                requestType = "报销";
+                                templatejson = "ReimbursementRequest.json";
+                                break;
+                            case "BorrowRequest":
+                                requestType = "借款";
+                                templatejson = "BorrowRequest.json";
+                                break;
+                            case "ExpendRequest":
+                                requestType = "支出";
+                                templatejson = "ExpendRequest.json";
+                                break;
+                            default:
+                                break;
+                        }
+                        PushWeiXinManager.SendApproveMessageToWx(parser, Entity.CreatorId, Entity.DocEntry, stage.UserId, Entity.BusinessType, "有一个单据申请需要您审批", requestType, templatejson);
+                        #endregion
+
+
                         #region 给发起人推送消息
                         var content = "您提交的申请单" + Entity.Approver.ToString();
                         switch (Entity.ApproveStatus)
@@ -258,7 +281,7 @@ group by BusinessType; ";
                     var message = "【" + BusinessObject + "】【" + Entity.BusinessOrderNo.ToString() + "】已审批完成";
                     AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批完成消息", message);
                     #endregion
-                    
+
                 }
                 #endregion
 

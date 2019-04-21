@@ -31,20 +31,19 @@
 						</view>
 						<view class="content padding-tb-sm">
 							<view>
-								<text class="icon-title text-orange"></text>
-								{{list.DocNum}}
+								<text class="icon-peoplefill text-blue margin-right-xs"></text>
+								{{list.CompanyName}}-{{list.OrganizationName}}-{{list.Creator}}
 							</view>
 							<view>
-								<text class="icon-peoplefill text-blue margin-right-xs"></text>
-								{{list.Creator}}/{{list.OrganizationName}}
+								<text class="icon-title text-orange"></text>
+								{{list.DocNum}}-{{list.ExpendTypeName}}&nbsp;&nbsp;RMB:{{list.Amount}}
 							</view>
 							<view class="text-gray text-sm">
 								<text class="icon-timefill margin-right-xs"></text>
 								{{list.CreateDate}}
 							</view>
 							<view class="text-gray text-sm">
-								<text class="icon-coin margin-right-xs"></text>
-								RMB:{{list.Amount}}
+
 							</view>
 						</view>
 						<view class="action" v-if="list.Approve!=='No'">
@@ -52,7 +51,7 @@
 							<view v-if="list.ApproveStatus==='Approved'" class="cu-tag round bg-blue light">{{list.AApproveStatus}}</view>
 							<view v-if="list.ApproveStatus==='Rejected'" class="cu-tag round bg-red light">{{list.AApproveStatus}}</view>
 						</view>
-						<view class="move" v-if="list.Approve==='No'">
+						<view class="move" v-if="list.Approve==='No'||list.ApproveStatus==='Rejected'">
 							<view class="bg-grey" @click.stop="editItem(list)">编辑</view>
 							<view class="bg-red" @click.stop="deleteItem(list)">删除</view>
 						</view>
@@ -71,8 +70,36 @@
 				searchValue: "",
 				scrollBarHeight: 0,
 				modalName: null,
-				dataList: []
+				dataList: [],
+				pageIndex: 0,
+				listTouchStart: 0,
+				listTouchDirection: null,
+				isFirstLoad: true,
+				searchParams: [],
 			};
+		},
+		onReachBottom() {
+			this.searchParams = [];
+			this.searchValue = "";
+			this.pageIndex = 0;
+			//this.dataList = [];
+			this.newShowGetExpendRequestList();
+			uni.stopPullDownRefresh();
+		},
+		onPullDownRefresh() {
+			this.searchParams = [];
+			this.searchValue = "";
+			this.pageIndex = 0;
+			//this.dataList = [];
+			this.newShowGetExpendRequestList();
+		},
+		onShow() {
+			if (!this.isFirstLoad) {
+				this.pageIndex = parseInt(this.pageIndex) - 1;
+				//this.dataList = [];
+				this.newShowGetExpendRequestList();
+			}
+			this.isFirstLoad = false;
 		},
 		onLoad() {
 			//#ifdef MP-WEIXIN
@@ -85,23 +112,273 @@
 				res[1].scrollTop; // 显示区域的竖直滚动位置
 				_this.scrollBarHeight =
 					uni.getSystemInfoSync().screenHeight - _this.CustomBar - res[0].height;
-				//uni.getSystemInfoSync().screenHeight -
-				//uni.getSystemInfoSync().statusBarHeight -
-				//res[0].height -
-				//uni.getSystemInfoSync().statusBarHeight;
 			});
 			//#endif
-			//this.dataList = [];
 			/*加载数据*/
-			this.getReimList();
+			this.getExpendRequestList();
 		},
 		methods: {
-			getReimList(params) {},
+			goDetail(item) {
+				uni.navigateTo({
+					url: "/pages/costApp/cadetail/cadetail?data=" + JSON.stringify(item)
+				});
+			},
+			newShowGetExpendRequestList:async function(params){
+				this.pageIndex = parseInt(this.pageIndex) + 1;
+				var ajaxJSON = {
+					pageIndex: this.pageIndex,
+					rowsPerPage: "10",
+					type: "Initialize",
+					Parameter: {
+						Sorts: [{
+							FieldName: "DocEntry",
+							type: "Descending"
+						}],
+						LoadChildren: "NoLoad",
+						Conditions: [{
+							FieldName: "Canceled",
+							Operation: "NOT_EQUAL",
+							ConditionValue: "Y",
+							Relationship: "AND"
+						}]
+					}
+				};
+				if (params != undefined && params.length > 0) {
+					params.forEach(item => {
+						ajaxJSON.Parameter.Conditions.push(item);
+					});
+				}
+				var _this = this;
+				this.$mbservices.Request(
+					this.$webapi.getExpendRequestList,
+					"POST",
+					ajaxJSON,
+					function(ret) {
+						console.log(ret);
+						if (!ret.data.data) {
+							_this.dataList = [];
+							uni.showToast({
+								title: "查无数据"
+							});
+							return false;
+						}
+						var _cacheList=[];
+						ret.data.data.forEach(item => {
+							item.radchecked = false;
+							if (item.ApproveStatus === "Pending") {
+								item.AApproveStatus = "待审核";
+							}
+							if (item.ApproveStatus === "Approved") {
+								item.AApproveStatus = "已批准";
+							}
+							if (item.ApproveStatus === "Rejected") {
+								item.AApproveStatus = "已拒绝";
+							}
+							item.Amount = parseFloat(item.Amount).toFixed(2);
+							//_this.dataList.push(item);
+							_cacheList.push(item);
+						});
+						_this.dataList=_cacheList;
+					},
+					function(ret) {
+						uni.showToast({
+							title: ret.errMsg,
+							icon: "none",
+							success: function() {
+								setTimeout(function() {
+									uni.navigateBack();
+								}, 1000);
+							}
+						});
+					}
+				);
+			},
+			getExpendRequestList(params) {
+				uni.showLoading({
+					title: "拼命加载中..."
+				});
+				this.pageIndex = parseInt(this.pageIndex) + 1;
+				var ajaxJSON = {
+					pageIndex: this.pageIndex,
+					rowsPerPage: "10",
+					type: "Initialize",
+					Parameter: {
+						Sorts: [{
+							FieldName: "DocEntry",
+							type: "Descending"
+						}],
+						LoadChildren: "NoLoad",
+						Conditions: [{
+							FieldName: "Canceled",
+							Operation: "NOT_EQUAL",
+							ConditionValue: "Y",
+							Relationship: "AND"
+						}]
+					}
+				};
+				if (params != undefined && params.length > 0) {
+					params.forEach(item => {
+						ajaxJSON.Parameter.Conditions.push(item);
+					});
+				}
+				var _this = this;
+				this.$mbservices.Request(
+					this.$webapi.getExpendRequestList,
+					"POST",
+					ajaxJSON,
+					function(ret) {
+						console.log(ret);
+						if (!ret.data.data) {
+							_this.dataList = [];
+							uni.showToast({
+								title: "查无数据"
+							});
+							return false;
+						}
+						setTimeout(() => {
+							ret.data.data.forEach(item => {
+								item.radchecked = false;
+								if (item.ApproveStatus === "Pending") {
+									item.AApproveStatus = "待审核";
+								}
+								if (item.ApproveStatus === "Approved") {
+									item.AApproveStatus = "已批准";
+								}
+								if (item.ApproveStatus === "Rejected") {
+									item.AApproveStatus = "已拒绝";
+								}
+								item.Amount = parseFloat(item.Amount).toFixed(2);
+								_this.dataList.push(item);
+							});
+							uni.hideLoading();
+						}, 1000);
+					},
+					function(ret) {
+						uni.showToast({
+							title: ret.errMsg,
+							icon: "none",
+							success: function() {
+								setTimeout(function() {
+									uni.navigateBack();
+								}, 1000);
+							}
+						});
+					}
+				);
+			},
 			addWorkOrder() {
 				uni.navigateTo({
 					url: "/pages/costApp/caform/caform"
 				});
 			},
+			makeParams() {
+				this.searchParams = [{
+						FieldName: "DocEntry",
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					},
+					{
+						FieldName: "DocNum",
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					},
+					{
+						FieldName: "Remarks",
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					},
+					{
+						FieldName: "Amount",
+						Operation: "CONTAIN",
+						ConditionValue: this.searchValue,
+						Relationship: "OR"
+					}
+				];
+			},
+			searchInput(e) {
+				this.searchValue = e.detail.value;
+			},
+			doSearch(e) {
+				this.dataList = [];
+				this.makeParams();
+				this.pageIndex = 0;
+				this.getExpendRequestList(this.searchParams);
+			},
+			loadMore() {
+				if (this.searchValue != undefined && this.searchValue.length > 0) {
+					this.makeParams();
+				}
+				this.getExpendRequestList(this.searchParams);
+			},
+			// ListTouch触摸开始
+			ListTouchStart(indx, e) {
+				console.log(e);
+				if (this.dataList[indx].Approve !== "No") {
+					return false;
+				}
+				this.listTouchStart = e.touches[0].pageX;
+			},
+
+			// ListTouch计算方向
+			ListTouchMove(e) {
+				this.listTouchDirection =
+					e.touches[0].pageX - this.listTouchStart > 0 ? "right" : "left";
+			},
+
+			// ListTouch计算滚动
+			ListTouchEnd(e) {
+				if (this.listTouchDirection == "left") {
+					this.modalName = e.currentTarget.dataset.target;
+				} else {
+					this.modalName = null;
+				}
+				this.listTouchDirection = null;
+			},
+			editItem(item) {
+				uni.navigateTo({
+					url: "/pages/costApp/caform/caform?flag=modify&data=" + JSON.stringify(item)
+				});
+			},
+			deleteItem(item) {
+				this.modalName = null;
+				var _this = this;
+				uni.showModal({
+					title: "操作提示",
+					content: "确定删除选中项?",
+					success(res) {
+						if (res.confirm) {
+							item.UIStatus = "Delete";
+							item.Canceled = "Yes";
+							_this.$mbservices.Request(
+								_this.$webapi.submitExpendRequest,
+								"POST",
+								item,
+								function(succ) {
+									console.log(succ);
+									if (succ.statusCode === 200) {
+										var cache = [];
+										_this.dataList.forEach(_item => {
+											if (_item != item) {
+												cache.push(_item);
+											}
+										});
+										_this.dataList = [];
+										cache.forEach(_item => {
+											_this.dataList.push(_item);
+										});
+									}
+								},
+								function(err) {
+									console.log(err);
+								}
+							);
+						}
+					}
+				});
+			}
 		}
 	};
 </script>

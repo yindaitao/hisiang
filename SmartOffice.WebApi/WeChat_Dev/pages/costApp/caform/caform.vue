@@ -74,12 +74,12 @@
 				<view class="cu-form-group">
 					<view class="title">备注</view>
 					<view class="action">
-						<view>已输入({{itemData.itemReason.length}})个字符</view>
+						<view>已输入({{itemData.Remarks.length!==undefined?itemData.Remarks.length:0}})个字符</view>
 					</view>
 				</view>
 				<view class="cu-form-group">
-					<textarea @input="textareaInput" :class="itemData.itemReason?'value':''" maxlength="-1" :disabled="modalName!=null"
-					 id="_Remarks" name="_Remarks" placeholder-class="placeholder" data-placeholder="在此输入备注" :value="itemData.itemReason" />
+					<textarea @input="textareaInput" :class="itemData.Remarks?'value':''" maxlength="-1" :disabled="modalName!=null"
+					 id="_Remarks" name="_Remarks" placeholder-class="placeholder" data-placeholder="在此输入备注" :value="itemData.Remarks" />
 					</view>
 		</form>
 		</view>
@@ -133,8 +133,8 @@
 				count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
 				totalJine:"0.00",
 				bigNum:"",
-				itemData:{DocEntry:"",indexExpentType:0,Amount:"","bigjine":"零",indexPayType:2,AccountNumber:"",AcceptingUnit:"",PayType:"银行转账",itemReason:"",invoicetext:"",pics:[]}
-				
+				itemData:{DocEntry:"",indexExpentType:0,Amount:"","bigjine":"零",indexPayType:2,AccountNumber:"",AcceptingUnit:"",PayType:"银行转账",Remarks:"",invoicetext:"",pics:[]},
+				editItem:{}
 			};
 		},
 		computed: {
@@ -157,9 +157,84 @@
 						_this.ExpentType.push(item.ExpendTypeName);
 					});
 				}
-			},function(err){})
+			},function(err){});
+			
+			/* 修改传递参数 */
+			if (e.flag === "modify") {
+			  this.editflag = true;
+			}
+			if (this.editflag) {
+			  this.editItem = JSON.parse(e.data);
+			  this.getDetailData();
+			}
 		},
 		methods: {
+			getDetailData: function() {
+			  this.pageIndex = parseInt(this.pageIndex) + 1;
+			  var ajaxJSON = {
+			    pageIndex: this.pageIndex,
+			    rowsPerPage: "10",
+			    type: "Initialize",
+			    Parameter: {
+			      LoadChildren: "Load",
+			      Conditions: [
+			        {
+			          FieldName: "DocEntry",
+			          Operation: "EQUAL",
+			          ConditionValue: this.editItem.DocEntry,
+			          Relationship: "AND"
+			        }
+			      ]
+			    }
+			  };
+			  uni.showLoading({
+			    title: "拼命加载中..."
+			  });
+			  var _this = this;
+			  this.$mbservices.Request(
+			    this.$webapi.getExpendRequestList,
+			    "POST",
+			    ajaxJSON,
+			    function(ret) {
+			      if (!ret.data.data) {
+			        uni.showToast({
+			          title: "查无数据"
+			        });
+			        return false;
+			      }
+				  _this.itemData=ret.data.data[0];
+				  _this.BaseExpendType.forEach((_item,index)=>{
+					  if(_item.ExpendTypeCode===_this.itemData.ExpendTypeCode)
+					  {
+						  _this.indexExpentType=index;
+						  _this.itemData.indexExpentType=index;
+					  }
+				  });
+				  _this.itemData.bigjine=_this.$mbservices.smalltoBIG(_this.itemData.Amount);
+				  _this.PayType.forEach((_item,index)=>{
+					  if(_item===_this.itemData.PayType)
+					  {
+						  _this.indexPayType=index;
+						  _this.itemData.indexPayType=index;
+					  }
+				  });
+			      setTimeout(() => {
+			        uni.hideLoading();
+			      }, 1000);
+			    },
+			    function(ret) {
+			      uni.showToast({
+			        title: ret.errMsg,
+			        icon: "none",
+			        success: function() {
+			          setTimeout(function() {
+			            uni.navigateBack();
+			          }, 1000);
+			        }
+			      });
+			    }
+			  );
+			},
 			submitForm() {
 			  var _this = this;
 			  var ajaxJSON={};
@@ -167,14 +242,18 @@
 			    title: "正在提交..."
 			  });
 			  if (_this.editflag) {
-			    
+			    _this.itemData.Approve=_this.isDoSteps ? "Y" : "N";
+				_this.itemData.ExpendTypeCode=_this.BaseExpendType[_this.indexExpentType].ExpendTypeCode;
+				_this.itemData.PayType=_this.itemData.PayType;
+				_this.itemData.UIStatus= "Modify";
+				ajaxJSON=_this.itemData;
 			  } else {
 			    ajaxJSON = {
 			      DocNum: _this.itemData.DocEntry,
 			      ObjType: "ExpendRequest",
 			      CreatorId: parseInt(uni.getStorageSync("JSUserInfo").UserId),
-			      Remarks: _this.itemData.itemReason,
-			      Approve: _this.isDoSteps ? "Y" : "N",
+			      Remarks: _this.itemData.Remarks,
+			      Approve: _this.isDoSteps ? "Yes" : "No",
 			      ApproveStatus: "Pending",
 			      Canceled: "No",
 			      Closed: "No",
@@ -184,7 +263,7 @@
 				  PayType:_this.itemData.PayType,
 				  AccountNumber:_this.itemData.AccountNumber,
 				  AcceptingUnit:_this.itemData.AcceptingUnit,
-				  ExpendTypeCode:_this.BaseExpendType[_this.indexPayType].ExpendTypeCode,
+				  ExpendTypeCode:_this.BaseExpendType[_this.indexExpentType].ExpendTypeCode,
 			      UIStatus: "New"
 			    };
 			  }
@@ -247,7 +326,7 @@
 				this.itemData.AcceptingUnit=event.detail.value;
 			},
 			textareaInput(e) {
-			  this.itemData.itemReason = e.detail.value;
+			  this.itemData.Remarks = e.detail.value;
 			},
 			hideModal(e) {
 			  this.modalName = null;
@@ -304,10 +383,12 @@
 			bindPickerChange: function(e) {
 				this.indexExpentType=e.target.value;
 				this.itemData.indexExpentType=e.target.value;
+				console.log("也走了"+this.indexExpentType);
 			},
 			bindPickerChange1: function(e) {
 				this.indexPayType=e.target.value;
 				this.itemData.indexPayType=e.target.value;
+				this.itemData.PayType=this.PayType[this.indexPayType];
 				
 				if (this.PayType[this.indexPayType] != "银行转账") {this.itemData.AcceptingUnit=this.PayType[this.indexPayType];}
                 else {this.itemData.AcceptingUnit="";}

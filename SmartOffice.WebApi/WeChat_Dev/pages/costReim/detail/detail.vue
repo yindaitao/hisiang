@@ -11,9 +11,10 @@
 		</view>
 		<view class="bg-white padding" v-if="numList.length>0">
 			<view class="cu-steps">
-				<view class="cu-item" :class="(item.Code==='First'||(item.Code==='Finish'&&entitys[0].Closed==='Yes'&&entitys[0].DocStatus==='Close'))?'text-blue':stepColor[item.ApproveStatus]" v-for="(item,index) in numList"
-				 :key="index">
-					<text class="num" :class="item.ApproveStatus===2?'err':''" :data-index="index + 1"></text> {{item.Name}}
+				<view class="cu-item" :class="(item.Code==='First'||(item.Code==='Finish'&&entitys[0].Closed==='Yes'&&entitys[0].DocStatus==='Close'))?'text-blue':stepColor[item.ApproveStatus]"
+				 v-for="(item,index) in numList" :key="index">
+					<text class="num" :class="item.ApproveStatus===2?'err':''" :data-index="index + 1" @tap="showStepInfo(item)"></text>
+					{{item.Name}}
 				</view>
 			</view>
 		</view>
@@ -25,11 +26,25 @@
 				总金额：<view class="cu-tag round bg-olive light" v-if="entitys.length>0">{{entitys[0].Amount}}</view>
 			</view>
 		</view>
-		<view v-if="entitys.length>0" class="cu-card dynamic margin-top" :class="isCard?'no-card':''" v-for="(item,index1) in entitys[0].ReimbursementRequestLines"
+		<view class="cu-card dynamic" :class="isCard?'no-card':''">
+			<view class="cu-item shadow">
+				<view style="position: relative;">
+					<view class="content">{{entitys[0].CompanyName}}&nbsp;/&nbsp;{{entitys[0].OrganizationName}}&nbsp;/&nbsp;{{entitys[0].Creator}}</view>
+					<view class="content">单据编号:{{entitys[0].DocEntry}}&nbsp;&nbsp;RMB:{{entitys[0].Amount}}</view>
+					<view class="content">支付方式:{{entitys[0].PayType}}&nbsp;&nbsp;账号(卡号):{{entitys[0].AccountNumber}}&nbsp;&nbsp;受理单位(银行):{{entitys[0].AcceptingUnit}}</view>
+					<view class="content">
+						<view class="text-gray text-sm">
+							<h4>备注：{{entitys[0].Remarks}}</h4>
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+		<view v-if="entitys.length>0" class="cu-card dynamic padding-sm" :class="isCard?'no-card':''" v-for="(item,index1) in entitys[0].ReimbursementRequestLines"
 		 :key="index1">
 			<view class="cu-item shadow">
 				<view style="position: relative;">
-					<view class="cu-tag bg-blue" style="position:absolute;top: 10px;right: 10px;">费用报销明细({{NumArray[index1]}})</view>
+					<view class="cu-tag bg-gray" style="position:absolute;top: 10px;right: 10px;">费用报销明细({{NumArray[index1]}})&nbsp;&nbsp;RMB:{{item.Amount}}</view>
 					<view class="content padding-tb-sm">
 						<view>
 							<text class="icon-list text-blue margin-right-xs"></text>{{item.ReimbursementTypeName}} 报销</view>
@@ -44,16 +59,16 @@
 					 :key="index">
 					</view>
 				</view>
-				<view class="text-gray text-sm text-right padding">
+				<!-- <view class="text-gray text-sm text-right padding">
 					<view class="cu-capsule round">
-						<view class='cu-tag bg-cyan '>
+						<view class='cu-tag bg-gray'>
 							明细{{index1+1}}总金额
 						</view>
-						<view class="cu-tag line-cyan">
+						<view class="cu-tag bg-gray">
 							{{item.Amount}}
 						</view>
 					</view>
-				</view>
+				</view> -->
 			</view>
 		</view>
 	</view>
@@ -68,7 +83,7 @@
 				NumArray: ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九',
 					'二十'
 				],
-				stepColor:['','text-blue','text-red'],
+				stepColor: ['', 'text-blue', 'text-red'],
 				numList: [],
 				num: 1,
 				itemData: {},
@@ -81,6 +96,15 @@
 			};
 		},
 		methods: {
+			showStepInfo(item) {
+				if (item.stageUserList.length <= 0) {
+					return false;
+				}
+				uni.showModal({
+					title: item.stageUserList[0].UserName + "\n\r\t" + this.$mbservices.formatDateTime(item.stageUserList[0].ApproveDatetime,
+						"yyyy-MM-dd hh:mm:ss") + "\n\r\t" + item.stageUserList[0].ApproveComments
+				})
+			},
 			deleteItem() {
 				var item = this.entitys[0];
 				item.UIStatus = "Delete";
@@ -166,7 +190,7 @@
 						if (item.ApproveStatus === 'Rejected') {
 							item.AApproveStatus = "已拒绝";
 						}
-						if (item.Approve === "Yes") {
+						if (item.Approve === "Yes" || item.ApproveStatus === 'Rejected') {
 							_this.getStages();
 						}
 						item.Amount = parseFloat(item.Amount).toFixed(2);

@@ -1,105 +1,88 @@
 <template>
 	<view class="page">
-		<custom>备用金申请</custom>
-		<form @submit="setNaivgationBarTitle">
-			<view class="uni-common-mt">
-				<view class="uni-form-item uni-column">
-					<!-- <view class="title">
-							报销明细({{item.id}})
-							<i v-if="formList.length!=1" class="eosfont1" style="float: right;color:red;" @tap="deleteOption(item)">删除</i>
-						</view> -->
-					<view class="uni-list">
-						<view class="uni-form-item uni-column">
-							<view class="title">事由</view>
-							<textarea id="description" name="description" class="uni-input" placeholder="请输入" style="min-height: 200upx;"
-							 :value="itemData.description" />
-							</view>
-							<view class="uni-list-cell" style="min-height: 51px;">
-								<view class="uni-list-cell-left">
-									申请金额(元)
-								</view>
-								<view class="uni-list-cell-db">
-									<input id="jine" name="jine"  @input="onKeyInput" type="digit" class="uni-input" style="text-align: right;" placeholder="请输入" :value="itemData.jine"/>
-								</view>
-							</view>
-							<view class="uni-list-cell" style="min-height: 1px;background-color:rgba(0,0,0,0);border-color: rgba(0,0,0,0);">
-								<view class="uni-list-cell-left">
-									大写
-								</view>
-								<view class="uni-list-cell-db uni-padding-wrap" style="text-align: right;">
-									<text id="bigjine" name="bigjine" class="uni-input" style="text-align:right;" :value="itemData.bigjine">{{itemData.bigjine}}</text>
-								</view>
-							</view>
-							<view id="start" class="uni-list-cell" hover-class="uni-list-cell-hover">
-								<view class="uni-list-cell-navigate uni-navigate-right uni-navigate-badge">
-									使用日期
-									<picker id="paydate" name="paydate" mode="date" :value="itemData.paydate" :start="startDate" :end="endDate" @change="bindDateChange">
-										<view class="uni-input">{{itemData.paydate}}</view>
-									</picker>
-								</view>
-							</view>
-							<view id="start" class="uni-list-cell" hover-class="uni-list-cell-hover">
-								<view class="uni-list-cell-navigate uni-navigate-right uni-navigate-badge">
-									归还日期
-									<picker id="paydate" name="paydate" mode="date" :value="itemData.paydate" :start="startDate" :end="endDate" @change="bindDateChange">
-										<view class="uni-input">{{itemData.paydate}}</view>
-									</picker>
-								</view>
-							</view>
-						<view class="uni-list-cell" style="min-height: 51px;">
-							<view class="uni-list-cell-left">
-								出纳
-							</view>
-							<view class="uni-list-cell-db">
-								<view class="with-fun">
-									<input id="title" name="title" class="uni-input" style="text-align: right;" placeholder="请输入出纳" :value="itemData.title" />
-									<view class="uni-icon uni-icon-clear" v-if="false" @click="clearIcon"></view>
-								</view>
-							</view>
-						</view>
-						<view class="uni-form-item uni-column">
-							<view class="title">备注</view>
-							<textarea id="description" name="description" class="uni-input" placeholder="请输入备注" style="min-height: 200upx;"
-							 :value="itemData.description" />
-							</view>
-					</view>		
-				</view>
-		</view>
-			<view class="uni-list" style="margin-bottom: 130upx;position: absolute;">
-			<view class="uni-common-mt">
-				<view class="uni-form-item uni-column">
-					<view class="uni-list-cell-left title" style="text-align: left;"><h3>图片</h3></view>
-				</view>
+		<custom>借款申请</custom>
+		<view class="cu-bar bg-white solid-bottom" style="position: fixed;display: flex;z-index: 2;z-index: 999;width: 100%;">
+			<view class="action">
+				<text class="icon-redpacket text-orange"></text>
+				总金额:{{totalJine}}(元)
 			</view>
-			<view class="uni-list-cell">
-				<view class="uni-list list-pd">
-					<view class="uni-list-cell cell-pd">
-						<view class="uni-uploader">
-							<view class="uni-uploader-body">
-								<view class="uni-uploader__files">
-									<block v-for="(image,index) in imageList" :key="index">
-										<view class="uni-uploader__file">
-											<image class="uni-uploader__img" :src="image" :data-src="image" @tap="previewImage"></image>
-										</view>
-									</block>
-									<view class="uni-uploader__input-box">
-										<view class="uni-uploader__input" @tap="chooseImage"></view>
-									</view>
-								</view>
-							</view>
-						</view>
+			<view class="action">
+				<button class="cu-btn round bg-blue shadow" data-target="DialogModal2" @tap="showModal">
+					<text class="icon-upload"></text>提交
+				</button>
+			</view>
+		</view>
+		<view class="cu-modal" :class="modalName=='DialogModal2'?'show':''">
+			<view class="cu-dialog">
+				<view class="cu-bar bg-white justify-end">
+					<view class="content">操作提示</view>
+					<view class="action" @tap="hideModal">
+						<text class="icon-roundclose text-black"></text>
 					</view>
 				</view>
+				<view class="padding-xl bg-white">
+					<text class="text-black text-bold">确定提交申请?</text>
+				</view>
+				<view class="cu-bar bg-white">
+					<view class="action margin-0 flex-sub text-grey" @tap="onlySave">存草稿</view>
+					<view class="action margin-0 flex-sub text-black solid-left" @tap="hideModal">取消</view>
+					<view class="action margin-0 flex-sub text-green solid-left" @tap="saveAndDoSteps">确定提交</view>
+				</view>
 			</view>
-			</view>
-			<view>
-				<uni-view data-v-92102e30="" class="fab-box fab leftBottom">
-				<uni-view data-v-92102e30="" class="fab-circle left" style="background-color: rgb(240, 240, 240);">
-					&nbsp;<button type="primary" style="width: 90%;margin-bottom: 0px;" formType="submit">提交申请</button>&nbsp;
-				</uni-view>
-			</uni-view>
 		</view>
+		<view class="ul-swiper-box margin-top" style="margin-top: 50px;">
+			<form @submit="setNaivgationBarTitle">
+				<view class="cu-form-group" readonly>
+					<view class="title">单据号</view>
+					<text class="cu-tag round bg-gray light">{{itemData.DocEntry}}</text>
+					<text v-if="false" class="icon-roundclosefill text-orange"></text>
+				</view>
+				<!-- <view class="cu-form-group">
+					<view class="title">支出类型</view>
+					<picker @change="bindPickerChange" :value="indexBorrowType" :range="BorrowType">
+						<view class="picker">{{BorrowType[indexBorrowType]}}</view>
+					</picker>
+				</view> -->
+				<view class="cu-form-group">
+					<view class="title">支出金额</view>
+					<input placeholder="支出金额" name="input" type="digit" style="text-align: right;" @input="inputNum" :value="itemData.Amount">
+					<text v-if="false" class="icon-roundclosefill text-orange"></text>
+				</view>
+				<view class="cu-form-group">
+					<view class="title">大写金额</view>
+					<view class="action">
+						<view class="cu-tag round bg-blue light">{{itemData.bigjine}}</view>
+					</view>
+				</view>
+				<view class="cu-form-group">
+					<view class="title">支付方式</view>
+					<picker @change="bindPickerChange1" :value="indexPayType" :range="PayType">
+						<view class="picker">{{PayType[indexPayType]}}</view>
+					</picker>
+				</view>
+				<view class="cu-form-group">
+					<view class="title">账户(卡号)</view>
+					<input placeholder="账户(卡号)" name="input" style="text-align: right;" @input="inputNum1($event)" :value="itemData.AccountNumber">
+					<text v-if="false" class="icon-roundclosefill text-orange"></text>
+				</view>
+				<view class="cu-form-group">
+					<view class="title">受理单位(银行)</view>
+					<input placeholder="受理单位(银行)" name="input" type="digit" style="text-align: right;" @input="inputNum2($event)"
+					 :value="itemData.AcceptingUnit">
+					<text v-if="false" class="icon-roundclosefill text-orange"></text>
+				</view>
+				<view class="cu-form-group">
+					<view class="title">备注</view>
+					<view class="action">
+						<view>已输入({{itemData.Remarks.length!==undefined?itemData.Remarks.length:0}})个字符</view>
+					</view>
+				</view>
+				<view class="cu-form-group">
+					<textarea @input="textareaInput" :class="itemData.Remarks?'value':''" maxlength="-1" :disabled="modalName!=null"
+					 id="_Remarks" name="_Remarks" placeholder-class="placeholder" data-placeholder="在此输入备注" :value="itemData.Remarks" />
+					</view>
 		</form>
+		</view>
 	</view>
 </template>
 
@@ -128,17 +111,15 @@
 			}
 		},
 		data() {
-			const currentDate = this.getDate({
-				format: true
-			});
-			let d = new Date();
-			let datetime1 = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() + " " + d.getHours() + ':' + d.getMinutes();
 			return {
-				arrayType: ['支票', '贷记', '电汇','汇票','现金','银行卡','其他'],
-				indexType: 0,
-				date: "请选择",//datetime1,
-				enddate:"",
-				time: '12:01',
+				modalName:null,
+				BaseBorrowType:[],
+				BorrowType: ['选项一', '选项二', '选项三'],
+				indexBorrowType: 0,
+				PayType:['支付宝支付', '微信支付', '银行转账','现金支付'],
+				indexPayType:2,
+				isDoSteps : false,
+				editflag: false,
 				showPicker: false,
 				themeColor: "",
 				
@@ -150,52 +131,250 @@
 				sizeType: ['压缩', '原图', '压缩或原图'],
 				countIndex: 8,
 				count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
-				formList:[{id:1,name:"张三",jine:"",itemDate:"请选择",itemOptionIndex:0,itemOptionText:"",itemReason:"",title:""}],
 				totalJine:"0.00",
 				bigNum:"",
-				itemData:{title:"",description:"",jine:"",bigjine:"",supplier:"",nameOrphone:"",invoiceindex:0,invoicetext:"",paydate:"请选择",pics:[]}
-				
+				itemData:{DocEntry:"",indexBorrowType:0,Amount:"","bigjine":"零",indexPayType:2,AccountNumber:"",AcceptingUnit:"",PayType:"银行转账",Remarks:"",invoicetext:"",pics:[]},
+				editItem:{}
 			};
 		},
 		computed: {
-			startDate() {
-				return this.getDate('start');
-			},
-			endDate() {
-				return this.getDate('end');
+		},
+		onLoad(e) {
+			var _this=this;
+			//最大编号
+			this.$mbservices.Request(this.$webapi.maxNumBorrowRequest,'GET',{},res=>{
+				this.itemData.DocEntry=res.data;
+			},null);
+			//获取支出分类
+			/* var conds = [{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },{ FieldName: "DataType", Operation: "EQUAL", ConditionValue: "S", Relationship: "AND" }];
+			
+			this.$mbservices.Request(this.$webapi.getBorrowType,'POST',conds,function(res){
+				if(!_this.$mbservices.isEmpty(res.data)&&res.data.RecordCount>0){
+					_this.BorrowType=[];
+					_this.BaseBorrowType=[];
+					res.data.data.forEach((item)=>{
+						_this.BaseBorrowType.push(item);
+						_this.BorrowType.push(item.BorrowTypeName);
+					});
+				}
+			},function(err){}); */
+			
+			/* 修改传递参数 */
+			if (e.flag === "modify") {
+			  this.editflag = true;
+			}
+			if (this.editflag) {
+			  this.editItem = JSON.parse(e.data);
+			  this.getDetailData();
 			}
 		},
-		
 		methods: {
-			smalltoBIG(n){
-				console.log("进来了")
-			    var fraction = ['角', '分'];    
-			    var digit = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'];    
-			    var unit = [ ['元', '万', '亿'], ['', '拾', '佰', '仟']  ];    
-			    var head = n < 0? '欠': '';    
-			    n = Math.abs(n);    
-			  
-			    var s = '';    
-			  
-			    for (var i = 0; i < fraction.length; i++)     
-			    {    
-			        s += (digit[Math.floor(n * 10 * Math.pow(10, i)) % 10] + fraction[i]).replace(/零./, '');    
-			    }    
-			    s = s || '整';    
-			    n = Math.floor(n);    
-			  
-			    for (var i = 0; i < unit[0].length && n > 0; i++)     
-			    {    
-			        var p = '';    
-			        for (var j = 0; j < unit[1].length && n > 0; j++)     
-			        {    
-			            p = digit[n % 10] + unit[1][j] + p;    
-			            n = Math.floor(n / 10);    
-			        }    
-			        s = p.replace(/(零.)*零$/, '').replace(/^$/, '零')  + unit[0][i] + s;    
-			    }    
-			    return this.itemData.bigjine= head + s.replace(/(零.)*零元/, '元').replace(/(零.)+/g, '零').replace(/^整$/, '零元整');    
+			getDetailData: function() {
+			  this.pageIndex = parseInt(this.pageIndex) + 1;
+			  var ajaxJSON = {
+			    pageIndex: this.pageIndex,
+			    rowsPerPage: "10",
+			    type: "Initialize",
+			    Parameter: {
+			      LoadChildren: "Load",
+			      Conditions: [
+			        {
+			          FieldName: "DocEntry",
+			          Operation: "EQUAL",
+			          ConditionValue: this.editItem.DocEntry,
+			          Relationship: "AND"
+			        }
+			      ]
+			    }
+			  };
+			  uni.showLoading({
+			    title: "拼命加载中..."
+			  });
+			  var _this = this;
+			  this.$mbservices.Request(
+			    this.$webapi.getBorrowRequestList,
+			    "POST",
+			    ajaxJSON,
+			    function(ret) {
+			      if (!ret.data.data) {
+			        uni.showToast({
+			          title: "查无数据"
+			        });
+			        return false;
+			      }
+			      console.log("看编辑");
+			      console.log(ret.data.data);
+				  _this.itemData=ret.data.data[0];
+				  _this.BaseBorrowType.forEach((_item,index)=>{
+					  if(_item.BorrowTypeCode===_this.itemData.BorrowTypeCode)
+					  {
+						  console.log("KKKKKKKKKKKKKKK");
+						  _this.indexBorrowType=index;
+						  _this.itemData.indexBorrowType=index;
+					  }
+				  });
+				  _this.itemData.bigjine=_this.$mbservices.smalltoBIG(_this.itemData.Amount);
+				  _this.PayType.forEach((_item,index)=>{
+					  if(_item===_this.itemData.PayType)
+					  {
+						  _this.indexPayType=index;
+						  _this.itemData.indexPayType=index;
+					  }
+				  });
+			      setTimeout(() => {
+			        uni.hideLoading();
+			      }, 1000);
+			    },
+			    function(ret) {
+			      uni.showToast({
+			        title: ret.errMsg,
+			        icon: "none",
+			        success: function() {
+			          setTimeout(function() {
+			            uni.navigateBack();
+			          }, 1000);
+			        }
+			      });
+			    }
+			  );
 			},
+			submitForm() {
+			  var _this = this;
+			  var ajaxJSON={};
+			  uni.showLoading({
+			    title: "正在提交..."
+			  });
+			  if (_this.editflag) {
+			    _this.itemData.Approve=_this.isDoSteps ? "Y" : "N";
+				//_this.itemData.BorrowTypeCode=_this.BaseBorrowType[_this.indexBorrowType].BorrowTypeCode;
+				_this.itemData.PayType=_this.itemData.PayType;
+				_this.itemData.UIStatus= "Modify";
+				ajaxJSON=_this.itemData;
+			  } else {
+			    ajaxJSON = {
+			      DocNum: _this.itemData.DocEntry,
+			      ObjType: "BorrowRequest",
+			      CreatorId: parseInt(uni.getStorageSync("JSUserInfo").UserId),
+			      Remarks: _this.itemData.Remarks,
+			      Approve: _this.isDoSteps ? "Y" : "N",
+			      ApproveStatus: "Pending",
+			      Canceled: "No",
+			      Closed: "No",
+			      Amount: parseFloat(_this.itemData.Amount).toFixed(2),
+			      OrganizationCode: uni.getStorageSync("JSUserInfo").OrganizationCode,
+				  CompanyId:uni.getStorageSync("JSUserInfo").CompanyId,
+				  PayType:_this.itemData.PayType,
+				  AccountNumber:_this.itemData.AccountNumber,
+				  AcceptingUnit:_this.itemData.AcceptingUnit,
+				  //BorrowTypeCode:_this.BaseBorrowType[_this.indexBorrowType].BorrowTypeCode,
+			      UIStatus: "New"
+			    };
+			  }
+			  var requestUrl =  _this.$webapi.submitBorrowRequest;
+			  _this.$mbservices.Request(
+			    requestUrl,
+			    "POST",
+			    ajaxJSON,
+			    function(succ) {
+			      setTimeout(function() {
+			        uni.hideLoading();
+			      }, 1000);
+			      if (
+			        succ.data.RecordCount == undefined ||
+			        succ.data.RecordCount <= 0
+			      ) {
+			        uni.showToast({
+			          title: "" + succ.data
+			        });
+			        return false;
+			      }
+			      uni.showToast({
+			        title: "成功"
+			      });
+			      uni.navigateBack({
+			        animationDuration: 500
+			      });
+			    },
+			    function(err) {
+			      uni.showToast({
+			        title: "失败:" + err.data
+			      });
+			    }
+			  );
+			},
+			onlySave() {
+			  this.modalName = null;
+			  this.isDoSteps = false;
+			  this.submitForm();
+			},
+			saveAndDoSteps() {
+			  this.modalName = null;
+			  this.isDoSteps = true;
+			  this.submitForm();
+			},
+			inputNum(event) {
+			  this.itemData.Amount = event.detail.value;
+			  if (parseFloat(this.itemData.Amount).toFixed(2) > 0) {
+			    this.itemData.bigjine = this.$mbservices.smalltoBIG(this.itemData.Amount);
+				this.totalJine=this.itemData.Amount;
+			  } else {
+			    this.itemData.bigjine = "零";
+				this.totalJine="";
+			  }
+			},
+			inputNum1(event){
+				this.itemData.AccountNumber=event.detail.value;
+			},
+			inputNum2(event){
+				this.itemData.AcceptingUnit=event.detail.value;
+			},
+			textareaInput(e) {
+			  this.itemData.Remarks = e.detail.value;
+			},
+			hideModal(e) {
+			  this.modalName = null;
+			},
+			showModal(e) {
+				if(this.$mbservices.isEmpty(this.itemData.Amount))
+				{
+					uni.showToast({
+						title:'请输入支出金额',
+						icon:'none'
+					});
+					return false;
+				}
+				if(this.itemData.PayType==="银行转账")
+				{
+					if(this.$mbservices.isEmpty(this.itemData.AccountNumber))
+					{
+						uni.showToast({
+							title:'请输入银行卡号',
+							icon:'none'
+						});
+						return false;
+					}
+					if(this.$mbservices.isEmpty(this.itemData.AcceptingUnit))
+					{
+						uni.showToast({
+							title:'请输入受理银行',
+							icon:'none'
+						});
+						return false;
+					}
+				}
+				if(this.itemData.PayType!=="银行转账"&&this.itemData.PayType!=="现金支付")
+				{
+					if(this.$mbservices.isEmpty(this.itemData.AccountNumber))
+					{
+						uni.showToast({
+							title:'请输入收款账户',
+							icon:'none'
+						});
+						return false;
+					}
+				}
+      			this.modalName = e.currentTarget.dataset.target;
+    		},
 			setNaivgationBarTitle: function (e) {
 				let title = e.detail.value.title
 				this.itemData.title=e.detail.value.title;
@@ -203,115 +382,19 @@
 				this.itemData.jine=e.detail.value.jine;
 				this.itemData.supplier=e.detail.value.supplier;
 				this.itemData.nameOrphone=e.detail.value.nameOrphone;
-				
-				console.log(this.itemData);
-			},
-			onKeyInput: function(event) {
-				console.log(event)
-				var _cache=parseFloat(event.detail.value).toFixed(2);
-				/*小写转大写*/
-				var fraction = ['角', '分'];    
-				var digit = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖'];    
-				var unit = [ ['元', '万', '亿'], ['', '拾', '佰', '仟']  ];    
-				var head = _cache < 0? '欠': '';    
-				_cache = Math.abs(_cache);
-				var s = '';
-				for (var i = 0; i < fraction.length; i++)     
-				{
-				    s += (digit[Math.floor(_cache * 10 * Math.pow(10, i)) % 10] + fraction[i]).replace(/零./, '');    
-				}
-				s = s || '整';
-				_cache = Math.floor(_cache);
-				for (var i = 0; i < unit[0].length && _cache > 0; i++)     
-				{
-				    var p = '';
-				    for (var j = 0; j < unit[1].length && _cache > 0; j++)     
-				    {
-				        p = digit[_cache % 10] + unit[1][j] + p;    
-				        _cache = Math.floor(_cache / 10);    
-				    }    
-				    s = p.replace(/(零.)*零$/, '').replace(/^$/, '零')  + unit[0][i] + s;    
-				}    
-				this.itemData.bigjine= head + s.replace(/(零.)*零元/, '元').replace(/(零.)+/g, '零').replace(/^整$/, '零元整');  
-			},
-			textareaInput(e){
-				this.formList[parseInt(e.target.id)-1].itemReason=e.detail.value;
-			},
-			imputBlur(e){
-			},
-			addOption(e){
-				this.formList.push({id:this.formList.length+1,name:"",jine:"",itemDate:"请选择",itemOptionIndex:0,itemOptionText:this.arrayType[0],itemReason:""});
-			},
-			deleteOption(e){
-				if(this.formList.length===1){return false;}
-				var cache=new Array();
-				this.formList.forEach(item=>{
-					if(item.id!=e.id){cache.push(item);}
-				});
-				this.formList=[];var index=1;var _cache=0;
-				cache.forEach(item=>{
-					item.id=index;
-					_cache=(parseFloat(item.jine===""?"0.00":item.jine)+parseFloat(_cache)).toFixed(2);
-					this.formList.push(item);
-					index++;
-				});
-				this.totalJine=_cache;
-			},
-			getdate(e) {
-				console.log(e);
-			},
-			onCancel(e) {
-				console.log(e);
-				switch(e.type){
-					case "start": 
-					this.date=e.data;
-					break;
-					case "end":
-					this.enddate=e.data;
-					break;
-				}
-				//this.date =e.data;//JSON.parse(e).data;
 			},
 			bindPickerChange: function(e) {
-				this.itemData.invoiceindex=e.target.value;
-				this.itemData.invoicetext=this.arrayType[parseInt(e.target.value)];
+				this.indexBorrowType=e.target.value;
+				this.itemData.indexBorrowType=e.target.value;
+				console.log("也走了"+this.indexBorrowType);
 			},
-			bindDateChange: function(e) {
-				//console.log(e);
-				this.itemData.paydate=e.target.value;
-				this.formList[parseInt(e.target.id) -1].itemDate=e.target.value;
-				this.date = e.target.value
-			},
-			bindTimeChange: function(e) {
-				this.time = e.target.value
-			},
-			getDate(type) {
-				const date = new Date();
-		
-				let year = date.getFullYear();
-				let month = date.getMonth() + 1;
-				let day = date.getDate();
-		
-				if (type === 'start') {
-					year = year - 60;
-				} else if (type === 'end') {
-					year = year + 2;
-				}
-				month = month > 9 ? month : '0' + month;;
-				day = day > 9 ? day : '0' + day;
-		
-				return `${year}-${month}-${day}`;
-			},
-			onShowDatePicker() { //显示
-				this.showPicker = true;
-			},
-			onSelected(data) { //选择
-				console.log(data.value);
-			},
-			showSinglePicker(e) {
-				console.log(this.$refs.picker);
-				//this.$refs.abc.type=e.target.id;
-				//this.$refs.abc.show();
+			bindPickerChange1: function(e) {
+				this.indexPayType=e.target.value;
+				this.itemData.indexPayType=e.target.value;
+				this.itemData.PayType=this.PayType[this.indexPayType];
+				
+				if (this.PayType[this.indexPayType] != "银行转账") {this.itemData.AcceptingUnit=this.PayType[this.indexPayType];}
+                else {this.itemData.AcceptingUnit="";}
 			},
 			sourceTypeChange: function(e) {
 				this.sourceTypeIndex = e.target.value
@@ -367,8 +450,6 @@
 		},
 		
 		onUnload() {
-			// this.date = this.$refs.abc.selectDtime;
-			
 			this.imageList = [],
 				this.sourceTypeIndex = 2;
 				this.sourceType = ['拍照', '相册', '拍照或相册'];
@@ -380,201 +461,4 @@
 </script>
 
 <style>
-	.fab-box {
-		position: fixed;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		z-index: 2;
-		width: 100%;
-		height: 110upx;
-	}
-
-	.fab-box.top {
-		width: 60upx;
-		height: 60upx;
-		right: 30upx;
-		bottom: 60upx;
-		border: 1px #5989b9 solid;
-		background: #6699cc;
-		border-radius: 10upx;
-		color: #fff;
-		transition: all 0.3;
-		opacity: 0;
-	}
-
-	.fab-box.active {
-		opacity: 1;
-	}
-
-	.fab-box.fab {
-		z-index: 10;
-		height: 110upx;
-	}
-
-	.fab-box.fab.leftBottom {
-		/* left: 30upx;*/
-		bottom: 5upx;
-		height: 110upx;
-	}
-
-	.fab-box.fab.leftTop {
-		left: 30upx;
-		top: 80upx;
-		/* #ifdef H5 */
-		top: calc(80upx + var(--window-top));
-		/* #endif */
-	}
-
-	.fab-box.fab.rightBottom {
-		right: 30upx;
-		bottom: 60upx;
-	}
-
-	.fab-box.fab.rightTop {
-		right: 30upx;
-		top: 80upx;
-		/* #ifdef H5 */
-		top: calc(80upx + var(--window-top));
-		/* #endif */
-	}
-
-	.fab-circle {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		position: absolute;
-		width: 100%;
-		height: 110upx;
-		background: #3c3e49;
-		padding: 3upx;
-		/* background: #5989b9; */
-		/* border-radius: 50%; */
-		box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.2);
-		z-index: 11;
-	}
-
-	.fab-circle.left {
-		left: 0;
-	}
-
-	.fab-circle.right {
-		right: 0;
-	}
-
-	.fab-circle.top {
-		top: 0;
-	}
-
-	.fab-circle.bottom {
-		bottom: 0;
-	}
-
-	.fab-circle .icon-jia {
-		color: #ffffff;
-		font-size: 50upx;
-		transition: all 0.3s;
-	}
-
-	.fab-circle .icon-jia.active {
-		transform: rotate(135deg);
-	}
-
-	.fab-content {
-		background: #6699cc;
-		box-sizing: border-box;
-		display: flex;
-		border-radius: 100upx;
-		overflow: hidden;
-		box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.1);
-		transition: all 0.2s;
-		width: 110upx;
-	}
-
-	.fab-content.left {
-		justify-content: flex-start;
-	}
-
-	.fab-content.right {
-		justify-content: flex-end;
-	}
-
-	.fab-content.flexDirection {
-		flex-direction: column;
-		justify-content: flex-end;
-	}
-
-	.fab-content.flexDirectionStart {
-		flex-direction: column;
-		justify-content: flex-start;
-	}
-
-	.fab-content.flexDirectionEnd {
-		flex-direction: column;
-		justify-content: flex-end;
-	}
-
-	.fab-content .fab-item {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		width: 110upx;
-		height: 110upx;
-		font-size: 24upx;
-		color: #fff;
-		opacity: 0;
-		transition: opacity 0.2s;
-	}
-
-	.fab-content .fab-item.active {
-		opacity: 1;
-	}
-
-	.fab-content .fab-item .content-image {
-		width: 50upx;
-		height: 50upx;
-		margin-bottom: 5upx;
-	}
-
-	.fab-content .fab-item.first {
-		width: 110upx;
-	}
-
-	@font-face {
-		font-family: 'iconfont';
-		src: url('https://at.alicdn.com/t/font_1028200_xhbo4rn58rp.ttf?t=1548214263520') format('truetype');
-	}
-
-	.icon {
-		font-family: 'iconfont' !important;
-		font-size: 16px;
-		font-style: normal;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-	}
-
-	.icon-jia:before {
-		content: '\e630';
-	}
-
-	.icon-arrow-up:before {
-		content: '\e603';
-	}
-	
-	/* 右侧图标 */
-	.eosfontright {
-		font-family: 'eosfont' !important;
-		font-size: 21px;
-		font-style: normal;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-	}
-	.eosfontright-date:before{
-		content: '\e6d0';
-	}
-	.eosfontright-type:before{
-		content: '\e748';
-	}
-	
 </style>

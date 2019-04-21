@@ -65,7 +65,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                     Common.Utilities.ajax("api/ExpendRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.ExpendRequest, response.data[0], self.ExpendRequest);
-
+                                            console.log(self.ExpendRequest.PayType());
                                             //可用不可用状态控制
                                             if (self.ExpendRequest.Canceled() === "Yes"//单据已取消
                                                 || self.ExpendRequest.DocStatus() === "Close"//单据已关闭
