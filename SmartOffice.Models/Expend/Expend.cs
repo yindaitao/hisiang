@@ -166,7 +166,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ApproveComments"); }
             set { this.SetPropertyValue<System.String>("ApproveComments", value); }
         }
-
+        
         /// <summary>
         /// 支付方式
         /// </summary>
@@ -177,7 +177,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emPayType>("PayType"); }
             set { this.SetPropertyValue<Enumerator.emPayType>("PayType", value); }
         }
-
+        
         /// <summary>
         /// 账号
         /// </summary>
@@ -187,7 +187,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("AccountNumber"); }
             set { this.SetPropertyValue<System.String>("AccountNumber", value); }
         }
-
+        
         /// <summary>
         /// 受理单位(银行)
         /// </summary>
@@ -197,7 +197,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("AcceptingUnit"); }
             set { this.SetPropertyValue<System.String>("AcceptingUnit", value); }
         }
-
+        
         /// <summary>
         /// 取消
         /// </summary>
@@ -300,7 +300,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("BaseEntry"); }
             set { this.SetPropertyValue<System.Int32?>("BaseEntry", value); }
         }
-
+        
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
@@ -310,7 +310,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
             set { this.SetPropertyValue<System.String>("CompanyId", value); }
         }
-
+        
         /// <summary>
         /// 付费的客户公司
         /// </summary>
@@ -320,7 +320,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
-
+        
+        /// <summary>
+        /// 所属公司Id
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String))]
+        public System.String InvCompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
+        }
+        
+        /// <summary>
+        /// 所属公司
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvCompanyId", RightField = "Code")]
+        public System.String InvCompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
+        }
+        
         /// <summary>
         /// UI状态
         /// </summary>

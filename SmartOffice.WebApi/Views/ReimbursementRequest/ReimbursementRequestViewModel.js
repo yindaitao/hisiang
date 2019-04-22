@@ -234,6 +234,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             app.message("请输入收款账号(银行卡号)");
                             return false;
                         }
+                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvCompanyId())) {
+                            app.message("请选择所属公司");
+                            return false;
+                        }
                         if (self.ReimbursementRequest.PayType() === "银行转账") {
                             if (Common.Utilities.isEmpty(self.ReimbursementRequest.AcceptingUnit())) {
                                 app.message("请输入受理银行");
@@ -257,12 +261,13 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             app.message("报销类型或金额为空");
                             return false;
                         }
+                        
                         var submitUrl = "api/ReimbursementRequest/Add";
                         if (self.ReimbursementRequest.UIStatus() === "Modify") {
                             submitUrl = "api/ReimbursementRequest/Update";
                         }
-
                         Common.Utilities.ajax(submitUrl, ko.toJSON(self.ReimbursementRequest),
+                            
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
@@ -585,6 +590,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 selectedCallBack: function (selectedData) {
                                     line.ReimbursementTypeCode(selectedData.ReimbursementTypeCode);
                                     line.ReimbursementTypeName(selectedData.ReimbursementTypeName);
+                                    
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -648,6 +654,98 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         self.ReimbursementRequest.AccountNumber("");
                     }
                 };
+            }
+
+            {
+
+                /////////////所属公司/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectOrganizationNameEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" },
+                            ];
+                            //if (conditions) {
+                            //    conds = conditions;
+                            //}
+                            var args = {
+                                url: "api/Organization/GetOrganizations",
+                                isSingle: true,
+                                title: "所属公司",
+                                searchField: "名称",
+                                primaryKey: "InvCompanyName",
+                                init: {
+                                    fields: [
+                                        { name: "InvCompanyId", description: "公司编码", width: 80 },
+                                        { name: "InvCompanyName", description: "公司名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.InvCompanyId = ko.observable(entity.Code);
+                                    myself.InvCompanyName = ko.observable(entity.Name);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    self.ReimbursementRequest.InvCompanyId(selectedData.InvCompanyId);
+                                    self.ReimbursementRequest.InvCompanyName(selectedData.InvCompanyName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeOrganizationNameEvent = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyName", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.InvCompanyId(response.data[0].InvCompanyId);
+                                    line.InvCompanyName(response.data[0].InvCompanyName);
+                                } else {
+                                    self.selectOrganizationNameEvent(line, conditions)
+                                }
+                            } else {
+                                line.InvCompanyId(null);
+                                line.InvCompanyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
             }
 
         };

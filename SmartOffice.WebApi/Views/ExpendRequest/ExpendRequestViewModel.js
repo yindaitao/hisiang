@@ -179,14 +179,19 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                             app.message("请输入收款账号(银行卡号)");
                             return false;
                         }
+                        if (Common.Utilities.isEmpty(self.ExpendRequest.InvCompanyId())) {
+                            app.message("请选择所属公司");
+                            return false;
+                        }
                         if (self.ExpendRequest.PayType() === "银行转账") {
                             if (Common.Utilities.isEmpty(self.ExpendRequest.AcceptingUnit())) {
                                 app.message("请输入受理银行");
                                 return false;
                             }
                         }
-
+                        console.log(self.ExpendRequest);
                         Common.Utilities.ajax("api/ExpendRequest/Save", ko.toJSON(self.ExpendRequest),
+                        
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
@@ -643,6 +648,99 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                     }
                 };
             }
+            {
+
+                /////////////所属公司/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectOrganizationNameEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" },
+                            ];
+                            //if (conditions) {
+                            //    conds = conditions;
+                            //}
+                            var args = {
+                                url: "api/Organization/GetOrganizations",
+                                isSingle: true,
+                                title: "所属公司",
+                                searchField: "名称",
+                                primaryKey: "InvCompanyName",
+                                init: {
+                                    fields: [
+                                        { name: "InvCompanyId", description: "公司编号", width: 80 },
+                                        { name: "InvCompanyName", description: "公司名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.InvCompanyId = ko.observable(entity.Code);
+                                    myself.InvCompanyName = ko.observable(entity.Name);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    self.ExpendRequest.InvCompanyId(selectedData.InvCompanyId);
+                                    self.ExpendRequest.InvCompanyName(selectedData.InvCompanyName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {
+                                    //    //当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.ExpendTypeCode(null);
+                                    //    line.ExpendTypeName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeOrganizationNameEvent = function () {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.InvCompanyId(response.data[0].InvCompanyId);
+                                    line.InvCompanyName(response.data[0].InvCompanyName);
+                                } else {
+                                    self.selectOrganizationNameEvent(line, conditions);
+                                }
+                            } else {
+                                line.InvCompanyId(null);
+                                line.InvCompanyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+            }
+
         };
         return ExpendRequestViewModel;
     });

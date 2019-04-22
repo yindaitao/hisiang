@@ -85,6 +85,19 @@
                             <div class="row">
 
                                 <div class="col-sm-2">
+                                    <label class="control-label">所属公司</label>
+                                </div>
+                                <div class="col-sm-10">
+                                    <div class="input-class">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:ExpendRequest.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
+                                                                           changedEvent:changeOrganizationNameEvent"></my-inputselectbox>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+
+                                <div class="col-sm-2">
                                     <label class="control-label">支出金额</label>
                                 </div>
                                 <div class="col-sm-10">

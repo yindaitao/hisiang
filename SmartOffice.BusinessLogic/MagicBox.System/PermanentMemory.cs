@@ -85,6 +85,7 @@ namespace MagicBox.BusinessLogic
                                 newObj.ReimbursementTypeCode = request.ReimbursementTypeCode;
                                 newObj.BaseType = request.ObjectType;
                                 newObj.BaseEntry = request.DocEntry;
+                                newObj.InvCompanyId = request.InvCompanyId;
                                 foreach (var oldLine in request.ReimbursementRequestLines)
                                 {
                                     var newLine = newObj.ReimbursementLines.New();
@@ -137,6 +138,7 @@ namespace MagicBox.BusinessLogic
                                 extend.OrganizationName = extendrequest.OrganizationName;
                                 extend.Remarks = extendrequest.Remarks;
                                 extend.BaseEntry = extendrequest.DocEntry;
+                                extend.InvCompanyId = extendrequest.InvCompanyId;
                                 var result = parser.Save<Expend>(extend);
                                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                 break;
