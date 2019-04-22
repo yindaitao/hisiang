@@ -50,7 +50,7 @@
 				</view>
 				<view class="cu-form-group">
 					<view class="title">受理单位(银行)</view>
-					<input placeholder="受理单位(银行)" name="input" type="digit" style="text-align: right;" @input="inputNum22($event)"
+					<input placeholder="受理单位(银行)" name="input" style="text-align: right;" @input="inputNum22($event)"
 					 :value="itemData.AcceptingUnit">
 					<text v-if="false" class="icon-roundclosefill text-orange"></text>
 				</view>

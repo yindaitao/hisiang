@@ -223,15 +223,11 @@ namespace SmartOffice.WebApi.Controllers
         {
             try
             {
-                LogHelper.Write("回调函数可以进来");
                 string code = System.Web.HttpContext.Current.Request.QueryString["code"];
-                LogHelper.Write("Code:" + code);
                 if (!string.IsNullOrEmpty(code))
                 {
                     var acessToken = SDK.GetWeChatAccessToken(code);
-                    LogHelper.Write("ACTOKEN:"+ acessToken);
                     var openId = acessToken.openid;
-                    LogHelper.Write("openId:" + openId);
                     string UserId = System.Web.HttpContext.Current.Request.QueryString["id"];
                     if (!string.IsNullOrEmpty(UserId))
                     {

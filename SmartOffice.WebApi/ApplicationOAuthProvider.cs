@@ -93,18 +93,8 @@ namespace MagicBox.Providers
                             url = string.Format("https://api.weixin.qq.com/sns/jscode2session?appid={0}&secret={1}&js_code={2}&grant_type=authorization_code", appId, appSecret, code);
                             json = GetMethod(url);
                             obj = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
-                            LogHelper.Write(obj.ToString());
                             openid = obj["openid"];
                             user.WechatOpenID_MP = openid;
-
-
-                            #region 静默获取openid
-                            //string redirectUrl = ConfigurationManager.AppSettings["redirecturl"] + "?id=" + user.UserId;
-                            //string urlPath = "https://open.weixin.qq.com/connect/oauth2/authorize?appid=" + ConfigurationManager.AppSettings["appId_OfficialAccounts"] + "&redirect_uri=" + redirectUrl + "&response_type=code&scope=snsapi_base&state=123#wechat_redirect";
-                            //LogHelper.Write(urlPath);
-                            //var reJson = GetMethod(urlPath);
-                            //LogHelper.Write(reJson.ToString());
-                            #endregion
                             break;
                         default:
                             break;

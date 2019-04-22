@@ -111,8 +111,26 @@ namespace MagicBox.BusinessLogic
                                         AlertMessageManager.SendApproveMessage(parser, currentUserId, approveNote.DocEntry, stage.UserId, (diEntity as IField).ObjectType);
                                         #endregion
 
-                                        #region 微信推送
-                                        PushWeiXinManager.SendApproveMessageToWx(parser, currentUserId, approveNote.DocEntry, stage.UserId, (diEntity as IField).ObjectType);
+                                        #region 微信消息提醒-审批人
+                                        string requestType = "", templatejson = "";
+                                        switch ((diEntity as IField).ObjectType)
+                                        {
+                                            case "ReimbursementRequest":
+                                                requestType = "报销";
+                                                templatejson = "ReimbursementRequest.json";
+                                                break;
+                                            case "BorrowRequest":
+                                                requestType = "借款";
+                                                templatejson = "BorrowRequest.json";
+                                                break;
+                                            case "ExpendRequest":
+                                                requestType = "支出";
+                                                templatejson = "ExpendRequest.json";
+                                                break;
+                                            default:
+                                                break;
+                                        }
+                                        PushWeiXinManager.SendApproveMessageToWx(parser, currentUserId, Convert.ToInt32(UniqueKey.PropertyValue.ToString()), stage.UserId, (diEntity as IField).ObjectType, "有一个单据申请需要您审批", requestType, templatejson);
                                         #endregion
                                     }
                                     #endregion
