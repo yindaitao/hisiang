@@ -420,7 +420,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 if (Common.Utilities.isEmpty(self.ReimbursementRequest.Imgs()) === false) {
                                     files = self.ReimbursementRequest.Imgs();
                                 }
-                                self.ReimbursementRequest.Imgs(files + fileObject[0].filePath + ";");
+                                self.ReimbursementRequest.Imgs(files + fileObject[0].filePath + "|");
                             } catch (e) {
                                 app.message(e);
                             }

@@ -30,8 +30,8 @@ define(function () {
                 if (Common.Utilities.isEmpty(options.url)) {
                     return false;
                 }
-                if (options.url.lastIndexOf(";") > 0) {
-                    arr = options.url.split(';');
+                if (options.url.lastIndexOf("|") > 0) {
+                    arr = options.url.split('|');
                     $.each(arr, function (index, data) {
                         if (!Common.Utilities.isEmpty(data)) {
                             self.pathList.push(location.href + "/" + data);
