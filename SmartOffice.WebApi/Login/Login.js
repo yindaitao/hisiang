@@ -92,7 +92,6 @@ define(["Platform", "ChooseFormList", "/components/ChooseFormList/ChooseFormList
             //已登陆，导航到已Platform
             var navigateToLoggedIn = function (persistentData) {
                 try {
-                    console.log(persistentData);
                     app.loading(true);
                     app.user.userId(persistentData.UserId);
                     app.user.userCode(persistentData.UserCode);

@@ -522,37 +522,36 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                         var message = response.data;
                         console.log(JSON.stringify(message));
                         if (Common.Utilities.isEmpty(message)) return;
-                        if (message.split(':').length > 1) {
-                            if (message.split(':')[0] === "IM") {
-                                var chatCount = app["ChatCount"];
-                                for (var i = 1; i <= chatCount; i++) {
-                                    var chatMessage = app["Chat" + i]().messageShowPlatform();
-                                    var content = "";
-                                    if (Common.Utilities.isEmpty(chatMessage) === false) {
-                                        content = chatMessage;
-                                    }
-                                    content = content + "<div class='row'><div class='col-sm-8 chat-session'>   " + message.split(':')[1] + "</div><div class='col-sm-4 text-right'>" + (new Date()).format("yyyy-MM-dd HH:mm:ss.fff") + "</div></div>"
-                                        + "<div class='row'><div class='col-sm-12'>" + message.split(':')[2] + "</div></div>";
-                                    app["Chat" + i]().messageShowPlatform(content);
 
+                        if (message.substr(0, 3) === "IM:") {
+                            var chatCount = app["ChatCount"];
+                            for (var i = 1; i <= chatCount; i++) {
+                                var chatMessage = app["Chat" + i]().messageShowPlatform();
+                                var content = "";
+                                if (Common.Utilities.isEmpty(chatMessage) === false) {
+                                    content = chatMessage;
                                 }
-                            } else {
-                                var modelId = self.newGuid("ApproveMessage");
-                                self.register({
-                                    modelId: modelId,
-                                    modelType: "ApproveMessage",
-                                    htmlURL: "MagicBox.System/ApproveMessage/ApproveMessage.html",
-                                    factory: ApproveMessage,
-                                    initialize: function (mySelf) {
-                                        mySelf.initialize();
-                                    }
-                                });
-                                var options = {
-                                    modelId: modelId,
-                                    content: message
-                                };
-                                self.navigateToApproveMessage(options);
+                                content = content + "<div class='row'><div class='col-sm-8 chat-session'>   " + message.split(':')[1] + "</div><div class='col-sm-4 text-right'>" + (new Date()).format("yyyy-MM-dd HH:mm:ss.fff") + "</div></div>"
+                                    + "<div class='row'><div class='col-sm-12'>" + message.split(':')[2] + "</div></div>";
+                                app["Chat" + i]().messageShowPlatform(content);
+
                             }
+                        } else {
+                            var modelId = self.newGuid("ApproveMessage");
+                            self.register({
+                                modelId: modelId,
+                                modelType: "ApproveMessage",
+                                htmlURL: "MagicBox.System/ApproveMessage/ApproveMessage.html",
+                                factory: ApproveMessage,
+                                initialize: function (mySelf) {
+                                    mySelf.initialize();
+                                }
+                            });
+                            var options = {
+                                modelId: modelId,
+                                content: message
+                            };
+                            self.navigateToApproveMessage(options);
                         }
 
                     }

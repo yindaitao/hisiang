@@ -25,7 +25,8 @@ define([
     'BorrowListViewModel',
     'BacklogListViewModel',
     'ExpendTypeListViewModel',
-    'ReimbursementTypeListViewModel'
+    'ReimbursementTypeListViewModel',
+    'Views/Common.js'
 ], function (
     CompanyListViewModel,
     ReimbursementRequestListViewModel,

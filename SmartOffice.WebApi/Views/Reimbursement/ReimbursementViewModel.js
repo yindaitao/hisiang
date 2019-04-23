@@ -507,11 +507,12 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList'],
                 //审批过程
                 self.approveProcessEvent = function () {
                     try {
-                        var criteria = {
-                            objType: self.Reimbursement.ObjectType(),
-                            FieldValue: self.Reimbursement.DocEntry()
+                        var request = {
+                            businessType: self.Reimbursement.ObjectType(),
+                            businessOrderNo: self.Reimbursement.DocEntry()
                         };
-                        Common.BusinessLogic.approveFlow(criteria);
+                        console.log(request)
+                        Common.BusinessLogic.approveFlow(request);
                     } catch (e) {
                         app.message(e);
                     }

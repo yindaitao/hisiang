@@ -7,6 +7,7 @@ using System.Data;
 using MagicBox.Models;
 using SmartOffice.Models;
 using SmartOffice.BusinessLogic.Common;
+using MagicBox.Log;
 
 namespace MagicBox.BusinessLogic
 {
@@ -159,7 +160,7 @@ group by BusinessType; ";
                         string message = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
                             + approveContent + "</h5>";
 
-                        AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批", message);
+                        AlertMessageManager.SendMessage(parser, null, Entity.Approver, approveNote.CreatorId, "审批", message);
                         #endregion
 
                         #region 微信消息提醒-审批人
@@ -187,13 +188,13 @@ group by BusinessType; ";
                         }
                         catch (Exception exx)
                         {
-                            
+                            Logger.Writer(exx);
                         }
                         #endregion
 
 
                         #region 给发起人推送消息
-                        var content = "您提交的申请单" + Entity.Approver.ToString();
+                        var content = "您提交的申请单" + Entity.BusinessOrderNo + "【" + Entity.Creator + "】";
                         switch (Entity.ApproveStatus)
                         {
                             case Core.Data.Enumerator.emApproveStatus.Approved:
@@ -221,7 +222,7 @@ group by BusinessType; ";
                             var boSearchResult = parser.Search(newObj.GetType(), cri);
                             if (boSearchResult.ResultFlag == false) throw new Exception(boSearchResult.ResultMessage);
                             var bo = boSearchResult.BusinessObjects.FirstOrDefault();
-                            string requestType = "", templatejson = "",Amount="",DetailPath="",MessAge= "您好，你有一个申请("+ currentStage .StageName+ ")已完成审批";
+                            string requestType = "", templatejson = "", Amount = "", DetailPath = "", MessAge = "您好，你有一个申请(" + currentStage.StageName + ")已完成审批";
                             switch (Entity.BusinessType)
                             {
                                 case "ReimbursementRequest":
@@ -415,7 +416,7 @@ group by BusinessType; ";
                     ApproveNoticeEvent?.Invoke(parser, bo);
                     #region 推送自己一条消息，表示数据已处理
                     string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", (bo as IField).ObjectType).ObjectName;
-                    var message = "【" + BusinessObject + "】【" + Entity.BusinessOrderNo.ToString() + "】已审批完成";
+                    var message = "【" + BusinessObject + "】【" + Entity.BusinessOrderNo.ToString() + "】已被【" + Entity.Creator + "】拒绝";
                     AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批完成消息", message);
                     #endregion
 

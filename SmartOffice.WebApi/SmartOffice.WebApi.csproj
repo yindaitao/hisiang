@@ -299,6 +299,7 @@
     <Content Include="Views\Businesstravel\BusinesstravelList.html" />
     <Content Include="Views\Businesstravel\BusinesstravelListViewModel.js" />
     <Content Include="Views\Businesstravel\BusinesstravelViewModel.js" />
+    <Content Include="Views\Common.js" />
     <Content Include="Views\Company\CompanyList.html" />
     <Content Include="Views\Company\CompanyListViewModel.js" />
     <Content Include="Views\Company\CompanyViewModel.js" />

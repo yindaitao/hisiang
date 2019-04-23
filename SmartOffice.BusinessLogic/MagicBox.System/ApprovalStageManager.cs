@@ -15,15 +15,36 @@ namespace MagicBox.BusinessLogic
         /// 
         /// </summary>
         /// <param name="objType"></param>
-        /// <param name="FieldValue"></param>
+        /// <param name="businessOrderNo"></param>
         /// <returns></returns>
-        public IList<Stage> GetApprovalStage(string templateId, int FieldValue)
+        public IList<Stage> GetApprovalStage(string templateId, string bussinessType, int businessOrderNo)
         {
             var stageList = new List<Stage>();
             stageList.Add(new Stage
             {
                 Code = "First"
             });
+
+            var parser = new BusinessObjectParser();
+            if (string.IsNullOrEmpty(templateId))
+            {
+                var crii = new Criteria();
+                var coni = crii.Conditions.New();
+                coni.FieldName = "BusinessType";
+                coni.Operation = emOperateSymbol.EQUAL;
+                coni.ConditionValue = bussinessType;
+                coni.Relationship = Relationship.AND;
+                coni = crii.Conditions.New();
+                coni.FieldName = "BusinessOrderNo";
+                coni.Operation = emOperateSymbol.EQUAL;
+                coni.ConditionValue = businessOrderNo;
+
+                var resulti = parser.Search<IApprovalNote>(crii);
+                if (resulti.ResultFlag == false) throw new Exception(resulti.ResultMessage);
+                var appNote = resulti.BusinessObjects.FirstOrDefault();
+                if (appNote == null) throw new Exception("无法找到对应的审批流程！");
+                templateId = appNote.Template;
+            }
 
             #region
             var cri = new Criteria();
@@ -32,7 +53,6 @@ namespace MagicBox.BusinessLogic
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = templateId;
 
-            var parser = new BusinessObjectParser();
             var result = parser.Search<IApprovalTemplate>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             //审批模板
@@ -68,9 +88,14 @@ namespace MagicBox.BusinessLogic
                     con.ConditionValue = templateId;
                     con.Relationship = Relationship.AND;
                     con = cri.Conditions.New();
+                    con.FieldName = "BusinessType";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = bussinessType;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
                     con.FieldName = "BusinessOrderNo";
                     con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = FieldValue;
+                    con.ConditionValue = businessOrderNo;
                     con.Relationship = Relationship.AND;
                     con = cri.Conditions.New();
                     con.FieldName = "ApprovalStage";
