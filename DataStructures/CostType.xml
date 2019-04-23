@@ -23,7 +23,7 @@
       <Field Name="CostTypeName" Description="名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
 
       <Field Name="DataType" Description="类型" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emDTCostType" Description="费用类型">
+        <ValidDataType Name="emDTCostType" Description="所属类型">
           <ValidValue Name="Person" Value="P" Description="个人类型"/>
           <ValidValue Name="Share" Value="S" Description="分摊类型"/>
         </ValidDataType>
