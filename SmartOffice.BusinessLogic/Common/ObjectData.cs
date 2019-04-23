@@ -53,8 +53,9 @@ namespace MagicBox.BusinessLogic
                     var approveTempResult = parser.Search<IApprovalTemplate>(cri);
                     if (approveTempResult.ResultFlag == false) throw new Exception(approveTempResult.ResultMessage);
                     //var approvalTemp = approveTempResult.BusinessObjects.FirstOrDefault();
-                    foreach (var approvalTemp in approveTempResult.BusinessObjects.ToList())
+                    if (approveTempResult.BusinessObjects.Count() > 0)
                     {
+                        var approvalTemp = approveTempResult.BusinessObjects.Where(key => key.ApprovalTemplateOriginators.Where(ckey => ckey.UserId == (diEntity as IFields).CreatorId).Count() > 0).FirstOrDefault();
                         if (approvalTemp != null)
                         {
                             //审核模板的查询条件
@@ -62,87 +63,83 @@ namespace MagicBox.BusinessLogic
                             //进入审核流程
                             //1、没有设置审批条件，默认全部需要审批
                             //2、审核条件值大于0时进行审批流程
-                            //3、例外人员不进入审核
                             var primaryValue = diEntity.PropertiesManager.GetPrimaryPropertyInfo().PropertyValue.ToString();
                             if (string.IsNullOrEmpty(approveQuery) || (string.IsNullOrEmpty(approveQuery) == false && Convert.ToInt32(parser.ExecuteScalar(approveQuery.Replace("{key}", primaryValue))) > 0))
                             {
-                                //在审核模板中，配置例外人员不进入审核
-                                if (approvalTemp.ApprovalTemplateOriginators.Where(key => key.UserId == (diEntity as IFields).CreatorId).Count() <= 0)
+                                (diEntity as IApprove).Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                (diEntity as IApprove).ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
+
+                                //同步阶段
+                                var approveStageCode = approvalTemp.ApprovalTemplateStages.OrderBy(a => a.LineNum).FirstOrDefault().StageCode;
+
+                                #region approve stage
+                                var criStage = new Criteria();
+                                var conStage = criStage.Conditions.New();
+                                conStage.FieldName = "Code";
+                                conStage.Operation = emOperateSymbol.EQUAL;
+                                conStage.ConditionValue = approveStageCode;
+                                var approveStageResult = parser.Search<IApprovalStage>(criStage);
+                                if (approveStageResult.ResultFlag == false) throw new Exception(approveStageResult.ResultMessage);
+                                var approveStage = approveStageResult.BusinessObjects.FirstOrDefault();
+
+                                foreach (var stage in approveStage.ApprovalStageLines)
                                 {
-                                    (diEntity as IApprove).Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                    (diEntity as IApprove).ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
+                                    #region approve note
+                                    var approveNote = new ApprovalNote();
+                                    approveNote.CreatorId = stage.UserId;
+                                    approveNote.CreateDate = DateTime.Now;
+                                    approveNote.Template = approvalTemp.Code;//审批模板
+                                    approveNote.BusinessType = (diEntity as IField).ObjectType;
+                                    approveNote.AssemblyName = diEntity.GetType().FullName;
+                                    var UniqueKey = (diEntity as IMappingManager).PropertiesManager.GetPrimaryPropertyInfo();
+                                    approveNote.BusinessOrderKey = UniqueKey.FieldName;
+                                    approveNote.BusinessOrderNo = UniqueKey.PropertyValue.ToString();
+                                    approveNote.ApprovalStage = approveStageCode;//审批阶段
+                                    approveNote.ApproveStatus = MagicBox.MagicBoxEnumerator.emApproveStatus.Pending;
+                                    approveNote.Originator = currentUserId;
 
-                                    //同步阶段
-                                    var approveStageCode = approvalTemp.ApprovalTemplateStages.OrderBy(a => a.LineNum).FirstOrDefault().StageCode;
+                                    ApproveObjectEvent?.Invoke(diEntity, approveNote);
 
-                                    #region approve stage
-                                    var criStage = new Criteria();
-                                    var conStage = criStage.Conditions.New();
-                                    conStage.FieldName = "Code";
-                                    conStage.Operation = emOperateSymbol.EQUAL;
-                                    conStage.ConditionValue = approveStageCode;
-                                    var approveStageResult = parser.Search<IApprovalStage>(criStage);
-                                    if (approveStageResult.ResultFlag == false) throw new Exception(approveStageResult.ResultMessage);
-                                    var approveStage = approveStageResult.BusinessObjects.FirstOrDefault();
-
-                                    foreach (var stage in approveStage.ApprovalStageLines)
-                                    {
-                                        #region approve note
-                                        var approveNote = new ApprovalNote();
-                                        approveNote.CreatorId = stage.UserId;
-                                        approveNote.CreateDate = DateTime.Now;
-                                        approveNote.Template = approvalTemp.Code;//审批模板
-                                        approveNote.BusinessType = (diEntity as IField).ObjectType;
-                                        approveNote.AssemblyName = diEntity.GetType().FullName;
-                                        var UniqueKey = (diEntity as IMappingManager).PropertiesManager.GetPrimaryPropertyInfo();
-                                        approveNote.BusinessOrderKey = UniqueKey.FieldName;
-                                        approveNote.BusinessOrderNo = UniqueKey.PropertyValue.ToString();
-                                        approveNote.ApprovalStage = approveStageCode;//审批阶段
-                                        approveNote.ApproveStatus = MagicBox.MagicBoxEnumerator.emApproveStatus.Pending;
-                                        approveNote.Originator = currentUserId;
-
-                                        ApproveObjectEvent?.Invoke(diEntity, approveNote);
-
-                                        var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
-                                        if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
-                                        #endregion
-
-                                        #region write alert message quanue
-                                        AlertMessageManager.SendApproveMessage(parser, currentUserId, approveNote.DocEntry, stage.UserId, (diEntity as IField).ObjectType);
-                                        #endregion
-
-                                        #region 微信消息提醒-审批人
-                                        string requestType = "", templatejson = "";
-                                        switch ((diEntity as IField).ObjectType)
-                                        {
-                                            case "ReimbursementRequest":
-                                                requestType = "个人报销";
-                                                templatejson = "ReimbursementRequest.json";
-                                                break;
-                                            case "BorrowRequest":
-                                                requestType = "借款申请";
-                                                templatejson = "BorrowRequest.json";
-                                                break;
-                                            case "ExpendRequest":
-                                                requestType = "分摊报销";
-                                                templatejson = "ExpendRequest.json";
-                                                break;
-                                            default:
-                                                break;
-                                        }
-                                        PushWeiXinManager.SendApproveMessageToWx(parser, currentUserId, Convert.ToInt32(UniqueKey.PropertyValue.ToString()), stage.UserId, (diEntity as IField).ObjectType, "有一个单据申请需要您审批", requestType, templatejson);
-                                        #endregion
-
-                                        #region 微信推送消息-发起人
-
-                                        #endregion
-                                    }
+                                    var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
+                                    if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
                                     #endregion
 
+                                    #region write alert message quanue
+                                    AlertMessageManager.SendApproveMessage(parser, currentUserId, approveNote.DocEntry, stage.UserId, (diEntity as IField).ObjectType);
+                                    #endregion
 
+                                    #region 微信消息提醒-审批人
+                                    string requestType = "", templatejson = "";
+                                    switch ((diEntity as IField).ObjectType)
+                                    {
+                                        case "ReimbursementRequest":
+                                            requestType = "个人报销";
+                                            templatejson = "ReimbursementRequest.json";
+                                            break;
+                                        case "BorrowRequest":
+                                            requestType = "借款申请";
+                                            templatejson = "BorrowRequest.json";
+                                            break;
+                                        case "ExpendRequest":
+                                            requestType = "分摊报销";
+                                            templatejson = "ExpendRequest.json";
+                                            break;
+                                        default:
+                                            break;
+                                    }
+                                    PushWeiXinManager.SendApproveMessageToWx(parser, currentUserId, Convert.ToInt32(UniqueKey.PropertyValue.ToString()), stage.UserId, (diEntity as IField).ObjectType, "有一个单据申请需要您审批", requestType, templatejson);
+                                    #endregion
+
+                                    #region 微信推送消息-发起人
+
+                                    #endregion
                                 }
+                                #endregion
+
+
                             }
                         }
+
                     }
 
                     #endregion

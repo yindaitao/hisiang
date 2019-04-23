@@ -236,20 +236,20 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             app.message("请选择支付方式");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.AccountNumber())) {
-                            app.message("请输入收款账号(银行卡号)");
-                            return false;
-                        }
+                        //if (Common.Utilities.isEmpty(self.ReimbursementRequest.AccountNumber())) {
+                        //    app.message("请输入收款账号(银行卡号)");
+                        //    return false;
+                        //}
                         if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvCompanyId())) {
                             app.message("请选择所属公司");
                             return false;
                         }
-                        if (self.ReimbursementRequest.PayType() === "银行转账") {
-                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.AcceptingUnit())) {
-                                app.message("请输入受理银行");
-                                return false;
-                            }
-                        }
+                        //if (self.ReimbursementRequest.PayType() === "银行转账") {
+                        //    if (Common.Utilities.isEmpty(self.ReimbursementRequest.AcceptingUnit())) {
+                        //        app.message("请输入受理银行");
+                        //        return false;
+                        //    }
+                        //}
                         if (self.ReimbursementRequest.ReimbursementRequestLines().length <= 0) {
                             app.message("请添加报销明细");
                             return false;
@@ -742,6 +742,98 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             } else {
                                 line.InvCompanyId(null);
                                 line.InvCompanyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+            }
+
+            {
+
+                /////////////费用类型/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectCostTypeNameEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                              
+                            ];
+                            //if (conditions) {
+                            //    conds = conditions;
+                            //}
+                            var args = {
+                                url: "api/CostType/GetRecords",
+                                isSingle: true,
+                                title: "费用类型",
+                                searchField: "名称",
+                                primaryKey: "CostTypeName",
+                                init: {
+                                    fields: [
+                                        { name: "CostTypeCode", description: "费用编码", width: 80 },
+                                        { name: "CostTypeName", description: "费用名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.CostTypeCode = ko.observable(entity.CostTypeCode);
+                                    myself.CostTypeName = ko.observable(entity.CostTypeName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    self.ReimbursementRequest.CostTypeCode(selectedData.CostTypeCode);
+                                    self.ReimbursementRequest.CostTypeName(selectedData.CostTypeName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeCostTypeNameEvent = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.CostTypeCode(response.data[0].CostTypeCode);
+                                    line.CostTypeName(response.data[0].CostTypeName);
+                                } else {
+                                    self.selectCostTypeNameEvent(line, conditions)
+                                }
+                            } else {
+                                line.CostTypeCode(null);
+                                line.CostTypeName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

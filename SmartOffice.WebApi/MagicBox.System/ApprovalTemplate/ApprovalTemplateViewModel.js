@@ -499,7 +499,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                             conds = conditions;
                         }
                         var args = {
-                            url: "api/BusinessObject/GetBusinessObjects",
+                            url: "api/BusinessObject/GetApproveObjects",
                             isSingle: true,
                             title: "请选择业务对象",
                             searchField: "编码",
@@ -554,7 +554,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                                 Conditions: conditions,
                             },
                         };
-                        var businesspartner = Common.Utilities.ajaxAsync("api/BusinessObject/GetBusinessObjects", app.user.ObjectCode);
+                        var businesspartner = Common.Utilities.ajaxAsync("api/BusinessObject/GetApproveObjects", app.user.ObjectCode);
                         if (businesspartner.RecordCount >= 1) {
                             if (businesspartner.RecordCount === 1) {
                                 self.ApprovalTemplate.BusinessType(businesspartner.data[0].ObjectCode);

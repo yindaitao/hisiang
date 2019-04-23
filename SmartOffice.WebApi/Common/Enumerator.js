@@ -11,6 +11,12 @@ var Enumerator = {
         { Code: "No", Name: "否", },
     ]),
 
+    //所属类型
+    emDTCostType: ko.observableArray([
+        { Code: "Person", Name: "个人类型", },
+        { Code: "Share", Name: "分摊类型", },
+    ]),
+
     //支出类型
     emDTExpendType: ko.observableArray([
         { Code: "Person", Name: "个人类别", },

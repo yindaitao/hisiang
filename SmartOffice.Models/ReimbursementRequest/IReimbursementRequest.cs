@@ -39,7 +39,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 最终状态
         /// </summary>
-        Enumerator.emFinalState?  FinalState { get; set; }
+        Enumerator.emFinalState  FinalState { get; set; }
         
         /// <summary>
         /// 部门编码
@@ -95,6 +95,31 @@ namespace SmartOffice.Models
         /// 所属公司
         /// </summary>
         System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 所属部门Id
+        /// </summary>
+        System.String  InvOrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 所属部门名称
+        /// </summary>
+        System.String  InvOrganizationName { get; set; }
+        
+        /// <summary>
+        /// 费用类型Code
+        /// </summary>
+        System.String  CostTypeCode { get; set; }
+        
+        /// <summary>
+        /// 费用类型名称
+        /// </summary>
+        System.String  CostTypeName { get; set; }
+        
+        /// <summary>
+        /// 所属部门
+        /// </summary>
+        System.String  InvDepartment { get; set; }
         
         #endregion
         #region Collection

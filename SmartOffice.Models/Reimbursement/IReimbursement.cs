@@ -101,6 +101,31 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  InvCompanyName { get; set; }
         
+        /// <summary>
+        /// 所属部门Id
+        /// </summary>
+        System.String  InvOrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 所属部门名称
+        /// </summary>
+        System.String  InvOrganizationName { get; set; }
+        
+        /// <summary>
+        /// 费用类型Code
+        /// </summary>
+        System.String  CostTypeCode { get; set; }
+        
+        /// <summary>
+        /// 费用类型名称
+        /// </summary>
+        System.String  CostTypeName { get; set; }
+        
+        /// <summary>
+        /// 所属部门
+        /// </summary>
+        System.String  InvDepartment { get; set; }
+        
         #endregion
         #region Collection
 		

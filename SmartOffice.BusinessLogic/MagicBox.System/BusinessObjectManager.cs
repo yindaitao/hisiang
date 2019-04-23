@@ -24,5 +24,26 @@ namespace MagicBox.BusinessLogic
             return response;
         }
 
+        /// <summary>
+        /// 获取审批对象
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetApproveObjects(WebApiRequest request)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            ICondition con = null;
+            if (cri.Conditions.Count() > 0)
+            {
+                con = cri.Conditions.LastOrDefault();
+                con.Relationship = Relationship.AND;
+                
+            }
+            con = cri.Conditions.New();
+            con.FieldName = "IsApprove";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "Y";
+            return Search(cri);
+        }
     }
 }

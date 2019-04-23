@@ -127,6 +127,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 单据张数
+        /// </summary>
+        [PropertyMapping(FieldName = "Count", DbType = typeof(Int32))]
+        public System.Int32? Count
+        {
+            get { return this.GetPropertyValue<System.Int32?>("Count"); }
+            set { this.SetPropertyValue<System.Int32?>("Count", value); }
+        }
+        
+        /// <summary>
         /// 图片路径
         /// </summary>
         [PropertyMapping(FieldName = "Imgs", DbType = typeof(String))]

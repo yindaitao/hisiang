@@ -435,6 +435,7 @@
     <Content Include="Scripts\jquery-2.2.4.min.map" />
     <Content Include="Views\Company\company.css" />
     <Content Include="Views\Company\Company.html" />
+    <Content Include="Views\Models\CostTypeModel.js" />
     <Content Include="Views\Models\BusinesstravelModel.js" />
     <Content Include="Views\Models\BusinesstravelRequestModel.js" />
     <Content Include="Views\ReimbursementType\ReimbursementType.css" />
@@ -818,6 +819,7 @@
     <Compile Include="Controllers\BusinesstravelController.cs" />
     <Compile Include="Controllers\BusinesstravelRequestController.cs" />
     <Compile Include="Controllers\ExpendController.cs" />
+    <Compile Include="Controllers\CostTypeController.cs" />
     <Compile Include="Controllers\LeaveRequestController.cs" />
     <Compile Include="Controllers\LeaveController.cs" />
     <Compile Include="Controllers\MagicBox.System\AccountController.cs" />

@@ -186,6 +186,22 @@ namespace SmartOffice
             [Description("火车-huoche")]
             火车,
 
+        /// <summary>
+        /// 所属类型
+        /// </summary>
+        public enum emDTCostType
+        {
+
+            [Value("P")]
+            [Description("个人类型")]
+            Person,
+
+            [Value("S")]
+            [Description("分摊类型")]
+            Share,
+
+        }
+
             [Value("B")]
             [Description("客车-bus")]
             客车,
