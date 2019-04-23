@@ -39,6 +39,27 @@ namespace MagicBox.Controllers
             }
         }
 
+        /// <summary>
+        /// 获取需要审批的对象
+        /// </summary>
+        /// <param name="Object"></param>
+        /// <returns></returns>
+        [Zip]
+        [Route("api/BusinessObject/GetApproveObjects")]
+        [HttpPost]
+        public WebApiResponse GetApproveObjects(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BusinessObjectManager();
+                return manager.GetApproveObjects(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
 
     }
 }
