@@ -55,7 +55,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
 
                             var request = {
                                 templateId: self.ApprovalNote.Template(),
-                                businessType:self.ApprovalNote.businessType(),
+                                businessType:self.ApprovalNote.BusinessType(),
                                 businessOrderNo: self.ApprovalNote.BusinessOrderNo()
                             };
                             var result = Common.Utilities.ajaxAsync("api/ApprovalTemplate/GetApprovalStage", request);
