@@ -33,7 +33,7 @@
 		<view class="ul-swiper-box margin-top" style="margin-top: 50px;">
 			<form @submit="setNaivgationBarTitle">
 				<view class="cu-form-group" readonly>
-					<view class="title">单据号</view>
+					<view class="title">单号</view>
 					<text class="cu-tag round bg-gray light">{{itemData.DocEntry}}</text>
 					<text v-if="false" class="icon-roundclosefill text-orange"></text>
 				</view>
@@ -44,12 +44,12 @@
 					</picker>
 				</view> -->
 				<view class="cu-form-group">
-					<view class="title">支出金额</view>
+					<view class="title">金额</view>
 					<input placeholder="支出金额" name="input" type="digit" style="text-align: right;" @input="inputNum" :value="itemData.Amount">
 					<text v-if="false" class="icon-roundclosefill text-orange"></text>
 				</view>
 				<view class="cu-form-group">
-					<view class="title">大写金额</view>
+					<view class="title">大写</view>
 					<view class="action">
 						<view class="cu-tag round bg-blue light">{{itemData.bigjine}}</view>
 					</view>
@@ -73,9 +73,9 @@
 				</view>
 				<view class="cu-form-group">
 					<view class="title">备注</view>
-					<view class="action">
+					<!-- <view class="action">
 						<view>已输入({{itemData.Remarks.length!==undefined?itemData.Remarks.length:0}})个字符</view>
-					</view>
+					</view> -->
 				</view>
 				<view class="cu-form-group">
 					<textarea @input="textareaInput" :class="itemData.Remarks?'value':''" maxlength="-1" :disabled="modalName!=null"
@@ -271,6 +271,7 @@
 			    };
 			  }
 			  var requestUrl =  _this.$webapi.submitBorrowRequest;
+			  var _$this=_this;
 			  _this.$mbservices.Request(
 			    requestUrl,
 			    "POST",
@@ -291,6 +292,7 @@
 			      uni.showToast({
 			        title: "成功"
 			      });
+				  _$this.$mbservices.setIsRefresh(true);
 			      uni.navigateBack({
 			        animationDuration: 500
 			      });

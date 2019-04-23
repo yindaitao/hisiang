@@ -1,6 +1,6 @@
 <template>
 	<view class="ul-uni-tab-bar">
-		<custom>支出申请列表</custom>
+		<custom>分摊报销列表</custom>
 		<view id="_tabBar" ref="_tabBar" v-if="!isMultiSelect" class="cu-bar search bg-white">
 			<view class="search-form round">
 				<text class="icon-search"></text>
@@ -76,6 +76,7 @@
 				listTouchDirection: null,
 				isFirstLoad: true,
 				searchParams: [],
+				isLoadMore: false
 			};
 		},
 		onReachBottom() {
@@ -94,9 +95,13 @@
 			this.newShowGetExpendRequestList();
 		},
 		onShow() {
-			if (!this.isFirstLoad) {
+			/* if (!this.isFirstLoad) {
 				this.pageIndex = parseInt(this.pageIndex) - 1;
-				//this.dataList = [];
+				this.newShowGetExpendRequestList();
+			} */
+			if (this.$mbservices.getIsRefresh()) {
+				this.pageIndex = 0; // parseInt(this.pageIndex) - 1;
+				this.$mbservices.setIsRefresh(false);
 				this.newShowGetExpendRequestList();
 			}
 			this.isFirstLoad = false;
@@ -123,7 +128,7 @@
 					url: "/pages/costApp/cadetail/cadetail?data=" + JSON.stringify(item)
 				});
 			},
-			newShowGetExpendRequestList:async function(params){
+			newShowGetExpendRequestList: async function(params) {
 				this.pageIndex = parseInt(this.pageIndex) + 1;
 				var ajaxJSON = {
 					pageIndex: this.pageIndex,
@@ -137,8 +142,8 @@
 						LoadChildren: "NoLoad",
 						Conditions: [{
 							FieldName: "Canceled",
-							Operation: "NOT_EQUAL",
-							ConditionValue: "Y",
+							Operation: "EQUAL",
+							ConditionValue: "N",
 							Relationship: "AND"
 						}]
 					}
@@ -162,7 +167,7 @@
 							});
 							return false;
 						}
-						var _cacheList=[];
+						var _cacheList = [];
 						ret.data.data.forEach(item => {
 							item.radchecked = false;
 							if (item.ApproveStatus === "Pending") {
@@ -178,7 +183,17 @@
 							//_this.dataList.push(item);
 							_cacheList.push(item);
 						});
-						_this.dataList=_cacheList;
+						//_this.dataList=_cacheList;
+						if (_this.isLoadMore) {
+							if (_cacheList.length <= 0) {
+								_this.pageIndex = parseInt(_this.pageIndex) - 1;
+							}
+							_cacheList.forEach(item => {
+								_this.dataList.push(item);
+							})
+						} else {
+							_this.dataList = _cacheList;
+						}
 					},
 					function(ret) {
 						uni.showToast({
@@ -210,8 +225,8 @@
 						LoadChildren: "NoLoad",
 						Conditions: [{
 							FieldName: "Canceled",
-							Operation: "NOT_EQUAL",
-							ConditionValue: "Y",
+							Operation: "EQUAL",
+							ConditionValue: "N",
 							Relationship: "AND"
 						}]
 					}
@@ -236,6 +251,7 @@
 							return false;
 						}
 						setTimeout(() => {
+							var _cacheList = [];
 							ret.data.data.forEach(item => {
 								item.radchecked = false;
 								if (item.ApproveStatus === "Pending") {
@@ -248,8 +264,10 @@
 									item.AApproveStatus = "已拒绝";
 								}
 								item.Amount = parseFloat(item.Amount).toFixed(2);
-								_this.dataList.push(item);
+								//_this.dataList.push(item);
+								_cacheList.push(item);
 							});
+							_this.dataList = _cacheList;
 							uni.hideLoading();
 						}, 1000);
 					},
@@ -272,14 +290,12 @@
 				});
 			},
 			makeParams() {
+				if (this.$mbservices.isEmpty(this.searchValue)) {
+					this.searchParams = [];
+					return false;
+				}
 				this.searchParams = [{
 						FieldName: "DocEntry",
-						Operation: "CONTAIN",
-						ConditionValue: this.searchValue,
-						Relationship: "OR"
-					},
-					{
-						FieldName: "DocNum",
 						Operation: "CONTAIN",
 						ConditionValue: this.searchValue,
 						Relationship: "OR"
@@ -302,7 +318,7 @@
 				this.searchValue = e.detail.value;
 			},
 			doSearch(e) {
-				this.dataList = [];
+				//this.dataList = [];
 				this.makeParams();
 				this.pageIndex = 0;
 				this.getExpendRequestList(this.searchParams);
@@ -311,7 +327,8 @@
 				if (this.searchValue != undefined && this.searchValue.length > 0) {
 					this.makeParams();
 				}
-				this.getExpendRequestList(this.searchParams);
+				this.isLoadMore = true;
+				this.newShowGetExpendRequestList(this.searchParams);
 			},
 			// ListTouch触摸开始
 			ListTouchStart(indx, e) {

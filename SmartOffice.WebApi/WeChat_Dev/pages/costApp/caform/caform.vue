@@ -1,6 +1,6 @@
 <template>
 	<view class="page">
-		<custom>支出申请</custom>
+		<custom>分摊报销</custom>
 		<view class="cu-bar bg-white solid-bottom" style="position: fixed;display: flex;z-index: 2;z-index: 999;width: 100%;">
 			<view class="action">
 				<text class="icon-redpacket text-orange"></text>
@@ -30,26 +30,45 @@
 				</view>
 			</view>
 		</view>
+		<view class="cu-modal" :class="modalName=='RadioModal'?'show':''" @tap="hideModal">
+			<view class="cu-dialog" @tap.stop="">
+				<radio-group class="block" @change="RadioChange">
+					<view class="cu-list menu text-left">
+						<view class="cu-item" v-for="(item,index) in invCompanys" :key="index">
+							<label class="flex justify-between align-center flex-sub">
+								<view class="flex-sub">{{item.Name}}</view>
+								<radio class="round" :class="radio==item.Code?'checked':''" :checked="radio==item.Code?true:false" :value="item.Code"></radio>
+							</label>
+						</view>
+					</view>
+				</radio-group>
+			</view>
+		</view>
 		<view class="ul-swiper-box margin-top" style="margin-top: 50px;">
 			<form @submit="setNaivgationBarTitle">
 				<view class="cu-form-group" readonly>
-					<view class="title">单据号</view>
+					<view class="title">单号</view>
 					<text class="cu-tag round bg-gray light">{{itemData.DocEntry}}</text>
 					<text v-if="false" class="icon-roundclosefill text-orange"></text>
 				</view>
+				<view class="cu-form-group" readonly>
+					<view class="title">公司</view>
+					<text class="cu-tag round bg-blue light" data-target="RadioModal" @tap="showModal1">{{itemData.InvCompanyName}}</text>
+					<text v-if="false" class="icon-roundclosefill text-orange"></text>
+				</view>
 				<view class="cu-form-group">
-					<view class="title">支出类型</view>
+					<view class="title">类型</view>
 					<picker @change="bindPickerChange" :value="indexExpentType" :range="ExpentType">
 						<view class="picker">{{ExpentType[indexExpentType]}}</view>
 					</picker>
 				</view>
 				<view class="cu-form-group">
-					<view class="title">支出金额</view>
-					<input placeholder="支出金额" name="input" type="digit" style="text-align: right;" @input="inputNum" :value="itemData.Amount">
+					<view class="title">金额</view>
+					<input placeholder="金额" name="input" type="digit" style="text-align: right;" @input="inputNum" :value="itemData.Amount">
 					<text v-if="false" class="icon-roundclosefill text-orange"></text>
 				</view>
 				<view class="cu-form-group">
-					<view class="title">大写金额</view>
+					<view class="title">大写</view>
 					<view class="action">
 						<view class="cu-tag round bg-blue light">{{itemData.bigjine}}</view>
 					</view>
@@ -73,9 +92,9 @@
 				</view>
 				<view class="cu-form-group">
 					<view class="title">备注</view>
-					<view class="action">
+					<!-- <view class="action">
 						<view>已输入({{itemData.Remarks.length!==undefined?itemData.Remarks.length:0}})个字符</view>
-					</view>
+					</view> -->
 				</view>
 				<view class="cu-form-group">
 					<textarea @input="textareaInput" :class="itemData.Remarks?'value':''" maxlength="-1" :disabled="modalName!=null"
@@ -122,7 +141,8 @@
 				editflag: false,
 				showPicker: false,
 				themeColor: "",
-				
+				radio: 'radio1',
+				invCompanys:[],
 				/*图片*/
 				imageList: [],
 				sourceTypeIndex: 2,
@@ -133,7 +153,7 @@
 				count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
 				totalJine:"0.00",
 				bigNum:"",
-				itemData:{DocEntry:"",indexExpentType:0,Amount:"","bigjine":"零",indexPayType:2,AccountNumber:"",AcceptingUnit:"",PayType:"银行转账",Remarks:"",invoicetext:"",pics:[]},
+				itemData:{DocEntry:"",indexExpentType:0,Amount:"","bigjine":"零",indexPayType:2,AccountNumber:"",AcceptingUnit:"",PayType:"银行转账",Remarks:"","InvCompanyId":"","InvCompanyName":"请选择",invoicetext:"",pics:[]},
 				editItem:{}
 			};
 		},
@@ -141,10 +161,9 @@
 		},
 		onLoad(e) {
 			var _this=this;
-			//最大编号
-			this.$mbservices.Request(this.$webapi.maxNumExpendRequest,'GET',{},res=>{
-				this.itemData.DocEntry=res.data;
-			},null);
+			/* 所属公司 */
+			this.getInvCompany();
+			
 			//获取支出分类
 			var conds = [{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },{ FieldName: "DataType", Operation: "EQUAL", ConditionValue: "S", Relationship: "AND" }];
 			
@@ -167,8 +186,64 @@
 			  this.editItem = JSON.parse(e.data);
 			  this.getDetailData();
 			}
+			
+			if(!this.editflag)
+			{
+				//最大编号
+				this.$mbservices.Request(this.$webapi.maxNumExpendRequest,'GET',{},res=>{
+					this.itemData.DocEntry=res.data;
+				},null);
+			}
 		},
 		methods: {
+			getInvCompany:async function(){
+				//invCompanys
+				var ajaxJSON={
+					pageIndex: 1,
+					rowsPerPage: "10000",
+					type: "Initialize",
+					Parameter: {
+					  LoadChildren: "NoLoad",
+					  Conditions: [
+					    {
+					      FieldName: "Activated",
+					      Operation: "EQUAL",
+					      ConditionValue: "Y",
+					      Relationship: "AND"
+					    },
+							{
+								FieldName: "OrganizationType",
+								Operation: "EQUAL",
+								ConditionValue: "B",
+								Relationship: "AND"
+							}
+					  ]
+					}
+				};
+				this.$mbservices.Request(this.$webapi.getOrgList,"POST",ajaxJSON,res=>{
+					if(res.data.RecordCount>0)
+					{
+						this.invCompanys=res.data.data;
+					}
+					
+				},err=>{})
+			},
+			selectOption(e){},
+			RadioChange(e) {
+				this.radio = e.detail.value;
+				this.itemData.InvCompanyId=e.detail.value;
+				//this.itemData.InvCompanyName=this.
+				this.invCompanys.forEach(item=>{
+					if(item.Code===e.detail.value)
+					{
+						this.itemData.InvCompanyName=item.Name;
+					}
+				})
+				console.log(e);
+			},
+			showModal1(e) {
+				this.modalName = e.currentTarget.dataset.target;
+			},
 			getDetailData: function() {
 			  this.pageIndex = parseInt(this.pageIndex) + 1;
 			  var ajaxJSON = {
@@ -264,10 +339,12 @@
 				  AccountNumber:_this.itemData.AccountNumber,
 				  AcceptingUnit:_this.itemData.AcceptingUnit,
 				  ExpendTypeCode:_this.BaseExpendType[_this.indexExpentType].ExpendTypeCode,
+				  InvCompanyId:_this.itemData.InvCompanyId,
 			      UIStatus: "New"
 			    };
 			  }
 			  var requestUrl =  _this.$webapi.submitExpendRequest;
+			  var _$this=_this;
 			  _this.$mbservices.Request(
 			    requestUrl,
 			    "POST",
@@ -288,6 +365,7 @@
 			      uni.showToast({
 			        title: "成功"
 			      });
+				  _$this.$mbservices.setIsRefresh(true);
 			      uni.navigateBack({
 			        animationDuration: 500
 			      });
@@ -332,6 +410,14 @@
 			  this.modalName = null;
 			},
 			showModal(e) {
+				if(this.$mbservices.isEmpty(this.itemData.InvCompanyId))
+				{
+					uni.showToast({
+						title:'请选择开票公司',
+						icon:'none'
+					});
+					return false;
+				}
 				if(this.$mbservices.isEmpty(this.itemData.Amount))
 				{
 					uni.showToast({

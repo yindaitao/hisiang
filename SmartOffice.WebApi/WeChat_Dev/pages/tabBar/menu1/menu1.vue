@@ -225,7 +225,6 @@
 
 		},
 		onLoad: function(e) {
-			console.log(uni.getStorageSync('JSUserInfo').access_token);
 			/* 菜单组合 */
 			var _this = this;
 			uni.request({
@@ -236,7 +235,6 @@
 				},
 				data: {},
 				success: resultM => {
-					console.log(resultM);
 					if(!resultM||resultM.statusCode===401)
 					{
 						uni.reLaunch({

@@ -5,16 +5,39 @@
 			<view class="action">
 				<text class="icon-title text-orange"></text> 流程步骤
 			</view>
-			<!-- <view class="action">
-				<button class="cu-btn bg-green shadow" @tap="deleteItem">删除</button>
-			</view> -->
 		</view>
 		<view class="bg-white padding" v-if="numList.length>0">
 			<view class="cu-steps">
 				<view class="cu-item" :class="(item.Code==='First'||(item.Code==='Finish'&&entitys[0].Closed==='Yes'&&entitys[0].DocStatus==='Close'))?'text-blue':stepColor[item.ApproveStatus]"
 				 v-for="(item,index) in numList" :key="index">
-					<text class="num" :class="item.ApproveStatus===2?'err':''" :data-index="index + 1" @tap="showStepInfo(item)"></text>
+					<text data-target="Modal" class="num" :class="item.ApproveStatus===2?'err':''" :data-index="index + 1" @tap="showStepInfo(item,$event)"></text>
 					{{item.Name}}
+				</view>
+			</view>
+		</view>
+		<view class="cu-modal" :class="modalName=='Modal'?'show':''">
+			<view class="cu-dialog">
+				<view class="cu-bar bg-white justify-end">
+					<view class="content">
+						<view>审核信息</view>
+					</view>
+					<view class="action" @tap="hideModal">
+						<text class="icon-roundclose text-black"></text>
+					</view>
+				</view>
+				<view>
+					<view class="cu-form-group" readonly>
+						<view class="title">时间</view>
+						<text class="text-orange">{{showcontent.date}}</text>
+					</view>
+					<view class="cu-form-group" readonly>
+						<view class="title">审核人</view>
+						<text class="text-orange">{{showcontent.name}}</text>
+					</view>
+					<view class="cu-form-group" readonly>
+						<view class="title">意见</view>
+						<text class="text-orange">{{showcontent.content}}</text>
+					</view>
 				</view>
 			</view>
 		</view>
@@ -31,6 +54,7 @@
 				<view style="position: relative;">
 					<view class="content">{{entitys[0].CompanyName}}&nbsp;/&nbsp;{{entitys[0].OrganizationName}}&nbsp;/&nbsp;{{entitys[0].Creator}}</view>
 					<view class="content">单据编号:{{entitys[0].DocEntry}}&nbsp;&nbsp;RMB:{{entitys[0].Amount}}</view>
+					<view class="content">开票公司:{{entitys[0].InvCompanyName}}</view>
 					<view class="content">支付方式:{{entitys[0].PayType}}&nbsp;&nbsp;账号(卡号):{{entitys[0].AccountNumber}}&nbsp;&nbsp;受理单位(银行):{{entitys[0].AcceptingUnit}}</view>
 					<view class="content">
 						<view class="text-gray text-sm">
@@ -59,16 +83,6 @@
 					 :key="index">
 					</view>
 				</view>
-				<!-- <view class="text-gray text-sm text-right padding">
-					<view class="cu-capsule round">
-						<view class='cu-tag bg-gray'>
-							明细{{index1+1}}总金额
-						</view>
-						<view class="cu-tag bg-gray">
-							{{item.Amount}}
-						</view>
-					</view>
-				</view> -->
 			</view>
 		</view>
 	</view>
@@ -92,18 +106,29 @@
 					Amount: '0.00',
 					ReimbursementLines: []
 				}],
-				stageArr: []
+				stageArr: [],
+				modalName: null,
+				showcontent: {}
 			};
 		},
 		methods: {
-			showStepInfo(item) {
+			hideModal(e) {
+				this.modalName = null
+			},
+			showStepInfo(item, e) {
 				if (item.stageUserList.length <= 0) {
 					return false;
 				}
-				uni.showModal({
+				console.log(e);
+				this.modalName = e.currentTarget.dataset.target;
+				this.showcontent.date = this.$mbservices.formatDateTime(item.stageUserList[0].ApproveDatetime,
+					'yyyy-MM-dd hh:mm:ss');
+				this.showcontent.name = item.stageUserList[0].UserName;
+				this.showcontent.content = item.stageUserList[0].ApproveComments;
+				/* uni.showModal({
 					title: item.stageUserList[0].UserName + "\n\r\t" + this.$mbservices.formatDateTime(item.stageUserList[0].ApproveDatetime,
 						"yyyy-MM-dd hh:mm:ss") + "\n\r\t" + item.stageUserList[0].ApproveComments
-				})
+				}) */
 			},
 			deleteItem() {
 				var item = this.entitys[0];
@@ -118,7 +143,6 @@
 					success(res) {
 						if (res.confirm) {
 							_this.$mbservices.Request(_this.$webapi.submitCostForm, 'POST', item, function(succ) {
-								console.log(succ);
 								if (succ.statusCode === 200) {
 									var cache = [];
 								}
@@ -137,7 +161,6 @@
 				var _this = this;
 				this.$mbservices.Request(this.$webapi.getStages, 'POST', ajaxJSON, function(succ) {
 					_this.numList = succ.data;
-					console.log(_this.numList);
 				}, function(err) {
 					console.log('获取步骤错误');
 				})
@@ -222,6 +245,8 @@
 			}
 		},
 		onLoad(e) {
+			console.log("编辑进来了");
+			console.log(e.data);
 			this.itemData = JSON.parse(e.data);
 			this.getDetailData();
 

@@ -235,7 +235,7 @@ namespace SmartOffice.Models
         /// 最终状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "FinalState", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "FinalState", DbType = typeof(String), DefaultValue = "W")]
         public Enumerator.emFinalState? FinalState
         {
             get { return this.GetPropertyValue<Enumerator.emFinalState?>("FinalState"); }

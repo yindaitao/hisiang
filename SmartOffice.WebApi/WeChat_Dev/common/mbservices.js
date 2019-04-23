@@ -317,5 +317,22 @@ module.exports = {
 			string += base64EncodeChars.charAt(c3 & 0x3F);
 		}
 		return string;
+	},
+	/**
+	 * 列表页判断是否刷新
+	 */
+	"getIsRefresh": function() {
+		if ((uni.getStorageSync("canrefresh") === 'true' || uni.getStorageSync("canrefresh") === true) && uni.getStorageSync(
+				"canrefresh") !== undefined && uni.getStorageSync(
+				"canrefresh") !== '') {
+			return true;
+		}
+		return false;
+	},
+	/**
+	 *设置列表页控制刷新  
+	 **/
+	"setIsRefresh": function(val) {
+		uni.setStorageSync("canrefresh", val);
 	}
 }

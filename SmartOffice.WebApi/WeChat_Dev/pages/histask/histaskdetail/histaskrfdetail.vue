@@ -11,19 +11,37 @@
 				<view class="cu-item" :class="(item.Code==='First'||(item.Code==='Finish'&&entitys[0].Closed==='Yes'&&entitys[0].DocStatus==='Close'))?'text-blue':stepColor[item.ApproveStatus]"
 				 v-for="(item,index) in numList" :key="index">
 					<!-- v-bind:class="item.Code==='First'||item.ApproveStatus===1?'text-blue':''" -->
-					<text class="num" :class="item.ApproveStatus===2?'err':''" :data-index="index + 1" @tap="showStepInfo(item)"></text>
+					<text data-target="Modal" class="num" :class="item.ApproveStatus===2?'err':''" :data-index="index + 1" @tap="showStepInfo(item,$event)"></text>
 					{{item.Name}}
 				</view>
 			</view>
 		</view>
-		<!-- <view class="cu-bar bg-white solid-bottom margin-top">
-			<view class="action">
-				<text class="icon-title text-orange"></text> 报销明细
+		<view class="cu-modal" :class="modalName=='Modal'?'show':''">
+			<view class="cu-dialog">
+				<view class="cu-bar bg-white justify-end">
+					<view class="content">
+						<view>审核信息</view>
+					</view>
+					<view class="action" @tap="hideModal">
+						<text class="icon-roundclose text-black"></text>
+					</view>
+				</view>
+				<view>
+					<view class="cu-form-group" readonly>
+						<view class="title">时间</view>
+						<text class="text-orange">{{showcontent.date}}</text>
+					</view>
+					<view class="cu-form-group" readonly>
+						<view class="title">审核人</view>
+						<text class="text-orange">{{showcontent.name}}</text>
+					</view>
+					<view class="cu-form-group" readonly>
+						<view class="title">意见</view>
+						<text class="text-orange">{{showcontent.content}}</text>
+					</view>
+				</view>
 			</view>
-			<view class="action">
-				总金额：<view class="cu-tag round bg-olive light" v-if="entitys.length>0">{{entitys[0].Amount}}</view>
-			</view>
-		</view> -->
+		</view>
 		<view v-if="entitys.length>0" class="cu-card dynamic margin-top" :class="isCard?'no-card':''" v-for="(item,index1) in entitys"
 		 :key="index1">
 			<view class="cu-item shadow">
@@ -74,19 +92,29 @@
 				stageArr: [],
 				textareaAValue: "",
 				modalName: null,
+				showcontent: {},
 				radio: 'P',
 				userinfo: {}
 			};
 		},
 		methods: {
-			showStepInfo(item) {
+			hideModal(e) {
+				this.modalName = null
+			},
+			showStepInfo(item, e) {
 				if (item.stageUserList.length <= 0) {
 					return false;
 				}
-				uni.showModal({
+				console.log(e);
+				this.modalName = e.currentTarget.dataset.target;
+				this.showcontent.date = this.$mbservices.formatDateTime(item.stageUserList[0].ApproveDatetime,
+					'yyyy-MM-dd hh:mm:ss');
+				this.showcontent.name = item.stageUserList[0].UserName;
+				this.showcontent.content = item.stageUserList[0].ApproveComments;
+				/* uni.showModal({
 					title: item.stageUserList[0].UserName + "\n\r\t" + this.$mbservices.formatDateTime(item.stageUserList[0].ApproveDatetime,
 						"yyyy-MM-dd hh:mm:ss") + "\n\r\t" + item.stageUserList[0].ApproveComments
-				})
+				}) */
 			},
 			actionClick(type, e) {
 				if (this.$mbservices.isEmpty(this.textareaAValue)) {

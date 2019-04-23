@@ -3,7 +3,6 @@
 	export default {
 		onLaunch: function() {
 			console.log('App Launch');
-
 			uni.getSystemInfo({
 				success: function(e) {
 					// #ifndef MP-WEIXIN
@@ -14,7 +13,8 @@
 						Vue.prototype.CustomBar = e.statusBarHeight + 45;
 					};
 					// #endif
-					//console.log(wx.getMenuButtonBoundingClientRect());
+					
+					
 					// #ifdef MP-WEIXIN
 					Vue.prototype.StatusBar = e.statusBarHeight;
 					let custom = wx.getMenuButtonBoundingClientRect();
@@ -105,7 +105,6 @@
 			const updateManager = uni.getUpdateManager();
 			updateManager.onCheckForUpdate(function(res) {
 				// 请求完新版本信息的回调
-				console.log(res.hasUpdate);
 			});
 
 			updateManager.onUpdateReady(function(res) {
@@ -144,7 +143,6 @@
 					imei: plus.device.imei
 				},
 				success: (res) => {
-					console.log('success', res);
 					if (res.statusCode == 200 && res.data.isUpdate) {
 						let openUrl = plus.os.name === 'iOS' ? res.data.iOS : res.data.Android;
 						// 提醒用户更新

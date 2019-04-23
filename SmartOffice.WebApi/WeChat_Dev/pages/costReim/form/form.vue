@@ -30,11 +30,30 @@
 				</view>
 			</view>
 		</view>
+		<view class="cu-modal" :class="modalName=='RadioModal'?'show':''" @tap="hideModal">
+			<view class="cu-dialog" @tap.stop="">
+				<radio-group class="block" @change="RadioChange">
+					<view class="cu-list menu text-left">
+						<view class="cu-item" v-for="(item,index) in invCompanys" :key="index">
+							<label class="flex justify-between align-center flex-sub">
+								<view class="flex-sub">{{item.Name}}</view>
+								<radio class="round" :class="radio==item.Code?'checked':''" :checked="radio==item.Code?true:false" :value="item.Code"></radio>
+							</label>
+						</view>
+					</view>
+				</radio-group>
+			</view>
+		</view>
 		<view class="ul-swiper-box margin-top" style="margin-top: 50px;">
 			<form>
 				<view class="cu-form-group" readonly>
-					<view class="title">单据号</view>
+					<view class="title">单号</view>
 					<text class="cu-tag round bg-gray light">{{itemData.DocEntry}}</text>
+					<text v-if="false" class="icon-roundclosefill text-orange"></text>
+				</view>
+				<view class="cu-form-group" readonly>
+					<view class="title">公司</view>
+					<text class="cu-tag round bg-blue light" data-target="RadioModal" @tap="showModal1">{{itemData.InvCompanyName}}</text>
 					<text v-if="false" class="icon-roundclosefill text-orange"></text>
 				</view>
 				<view class="cu-form-group">
@@ -50,15 +69,14 @@
 				</view>
 				<view class="cu-form-group">
 					<view class="title">受理单位(银行)</view>
-					<input placeholder="受理单位(银行)" name="input" style="text-align: right;" @input="inputNum22($event)"
-					 :value="itemData.AcceptingUnit">
+					<input placeholder="受理单位(银行)" name="input" style="text-align: right;" @input="inputNum22($event)" :value="itemData.AcceptingUnit">
 					<text v-if="false" class="icon-roundclosefill text-orange"></text>
 				</view>
 				<view class="cu-form-group">
 					<view class="title">备注</view>
-					<view class="action">
-						<view>已输入({{itemData.Remarks.length!==undefined?itemData.Remarks.length:0}})个字符</view>
-					</view>
+					<!-- <view class="action">
+						<view>已输入({{!this.$mbservices.isEmpty(itemData.Remarks)?itemData.Remarks.length:0}})个字符</view>
+					</view> -->
 				</view>
 				<view class="cu-form-group">
 					<textarea @input="textareaInput33" :class="itemData.Remarks?'value':''" maxlength="-1" :disabled="modalName!=null"
@@ -103,9 +121,9 @@
 					</view>
 					<view class="cu-form-group">
 						<view class="title">明细备注</view>
-						<view class="action">
-							<view>已输入({{item.itemReason.length}})个字符</view>
-						</view>
+						<!-- <view class="action">
+							<view>已输入({{!this.$mbservices.isEmpty(itemData.Remarks)?item.itemReason.length:0}})个字符</view>
+						</view> -->
 					</view>
 					<view class="cu-form-group">
 						<textarea @input="textareaInput" :class="item.itemReason?'value':''" v-bind:id="item.id" v-bind:name="item.id"
@@ -148,14 +166,14 @@ export default {
   },
   watch: {
     showValue(val) {
-      console.log(val);
     }
   },
   data() {
     return {
 			PayType:['支付宝支付', '微信支付', '银行转账','现金支付'],
 			indexPayType:2,
-			
+			radio: 'radio1',
+			invCompanys:[],
       modalName: null,
       resourceArray: ["选项一", "选项二", "选项三"],
       arrayType: ["选项一", "选项二", "选项三"],
@@ -171,7 +189,7 @@ export default {
       sizeType: ["压缩", "原图", "压缩或原图"],
       countIndex: 8,
       count: [1, 2, 3, 4, 5, 6, 7, 8, 9],
-			itemData:{DocEntry:"",indexPayType:2,AccountNumber:"",AcceptingUnit:"",PayType:"银行转账",Remarks:""},
+			itemData:{DocEntry:"",indexPayType:2,AccountNumber:"",AcceptingUnit:"",PayType:"银行转账",Remarks:"","InvCompanyId":"","InvCompanyName":"请选择"},
       formList: [
         {
           id: 1,
@@ -201,7 +219,63 @@ export default {
     }
   },
   methods: {
+		getInvCompany:async function(){
+			//invCompanys
+			var ajaxJSON={
+				pageIndex: 1,
+				rowsPerPage: "10000",
+				type: "Initialize",
+				Parameter: {
+				  LoadChildren: "NoLoad",
+				  Conditions: [
+				    {
+				      FieldName: "Activated",
+				      Operation: "EQUAL",
+				      ConditionValue: "Y",
+				      Relationship: "AND"
+				    },
+						{
+							FieldName: "OrganizationType",
+							Operation: "EQUAL",
+							ConditionValue: "B",
+							Relationship: "AND"
+						}
+				  ]
+				}
+			};
+			this.$mbservices.Request(this.$webapi.getOrgList,"POST",ajaxJSON,res=>{
+				if(res.data.RecordCount>0)
+				{
+					this.invCompanys=res.data.data;
+				}
+				
+			},err=>{})
+		},
+		selectOption(e){},
+		RadioChange(e) {
+			this.radio = e.detail.value;
+			this.itemData.InvCompanyId=e.detail.value;
+			//this.itemData.InvCompanyName=this.
+			this.invCompanys.forEach(item=>{
+				if(item.Code===e.detail.value)
+				{
+					this.itemData.InvCompanyName=item.Name;
+				}
+			})
+			console.log(e);
+		},
+		showModal1(e) {
+			this.modalName = e.currentTarget.dataset.target;
+		},
     showModal(e) {
+			if(this.$mbservices.isEmpty(this.itemData.InvCompanyId))
+			{
+				uni.showToast({
+					title:'请选择开票公司',
+					icon:'none'
+				});
+				return false;
+			}
 			if(this.itemData.PayType==="银行转账")
 			{
 				if(this.$mbservices.isEmpty(this.itemData.AccountNumber))
@@ -346,6 +420,7 @@ export default {
 				_this.editEntitysList[0].AccountNumber=_this.itemData.AccountNumber;
 				_this.editEntitysList[0].AcceptingUnit=_this.itemData.AcceptingUnit;
 				_this.editEntitysList[0].Remarks= _this.itemData.Remarks;
+				_this.editEntitysList[0].InvCompanyId=_this.itemData.InvCompanyId;
         _this.editEntitysList[0].UIStatus = "Modify";
         ajaxJSON = _this.editEntitysList[0];
       } else {
@@ -368,6 +443,7 @@ export default {
 					AccountNumber:_this.itemData.AccountNumber,
 					AcceptingUnit:_this.itemData.AcceptingUnit,
           ReimbursementTypeID: "",
+					InvCompanyId:_this.itemData.InvCompanyId,
           ReimbursementRequestLines: _lines,
           UIStatus: "New"
         };
@@ -375,6 +451,7 @@ export default {
       var requestUrl = _this.editflag
         ? _this.$webapi.updateCostItem
         : _this.$webapi.submitCostForm;
+				var _$this=_this;
       _this.$mbservices.Request(
         requestUrl,
         "POST",
@@ -395,6 +472,7 @@ export default {
           uni.showToast({
             title: "成功"
           });
+					_$this.$mbservices.setIsRefresh(true);
           uni.navigateBack({
             animationDuration: 500
           });
@@ -487,9 +565,6 @@ export default {
 		    else {this.itemData.AcceptingUnit="";}
 		},
     bindDateChange: function(item, e) {
-      //console.log(e);
-      //this.formList[parseInt(e.target.id) -1].itemDate=e.target.value;
-      //this.date = e.target.value
       item.itemDate = e.target.value;
     },
     getDate(type) {
@@ -510,8 +585,6 @@ export default {
       return `${year}-${month}-${day}`;
     },
     onSelected(data) {
-      //选择
-      console.log(data.value);
     },
     sourceTypeChange: function(e) {
       this.sourceTypeIndex = e.target.value;
@@ -523,7 +596,6 @@ export default {
       this.countIndex = e.target.value;
     },
     chooseImage: async function(_item_) {
-      console.log(_item_);
       if (this.imageList.length === 9) {
         let isContinue = await this.isFullImg();
         if (!isContinue) {
@@ -795,11 +867,7 @@ export default {
   },
   onLoad(e) {
 		/* 初始值 */
-		//最大编号
-		this.$mbservices.Request(this.$webapi.maxNumReimRequest,'GET',{},res=>{
-			this.itemData.DocEntry=res.data;
-			console.log(res.data);
-		},null);
+		
 		
     /* 修改传递参数 */
     if (e.flag === "modify") {
@@ -809,7 +877,15 @@ export default {
       this.editItem = JSON.parse(e.data);
       this.getDetailData();
     }
-    
+    if(!this.editflag)
+		{
+			//最大编号
+			this.$mbservices.Request(this.$webapi.maxNumReimRequest,'GET',{},res=>{
+				this.itemData.DocEntry=res.data;
+			},null);
+		}
+		/* 所属公司 */
+		this.getInvCompany();
     /* 初始化报销类型 */
     var ajaxJSON = {
       pageIndex: 0,
@@ -817,7 +893,9 @@ export default {
       type: "Initialize",
       Parameter: {
         LoadChildren: "NoLoad",
-        Conditions: []
+        Conditions: [
+					{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },{ FieldName: "DataType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
+				]
       }
     };
     var _this = this;

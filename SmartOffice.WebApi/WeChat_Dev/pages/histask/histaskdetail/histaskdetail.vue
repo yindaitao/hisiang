@@ -26,7 +26,33 @@
 				<view class="cu-item" :class="(item.Code==='First'||(item.Code==='Finish'&&entitys[0].Closed==='Yes'&&entitys[0].DocStatus==='Close'))?'text-blue':stepColor[item.ApproveStatus]" v-for="(item,index) in numList"
 				 :key="index">
 				 <!-- v-bind:class="item.Code==='First'||item.ApproveStatus===1?'text-blue':''" -->
-					<text class="num" :class="item.ApproveStatus===2?'err':''" :data-index="index + 1" @tap="showStepInfo(item)"></text> {{item.Name}}
+					<text data-target="Modal" class="num" :class="item.ApproveStatus===2?'err':''" :data-index="index + 1" @tap="showStepInfo(item,$event)"></text> {{item.Name}}
+				</view>
+			</view>
+		</view>
+		<view class="cu-modal" :class="modalName=='Modal'?'show':''">
+			<view class="cu-dialog">
+				<view class="cu-bar bg-white justify-end">
+					<view class="content">
+						<view>审核信息</view>
+					</view>
+					<view class="action" @tap="hideModal">
+						<text class="icon-roundclose text-black"></text>
+					</view>
+				</view>
+				<view>
+					<view class="cu-form-group" readonly>
+						<view class="title">时间</view>
+						<text class="text-orange">{{showcontent.date}}</text>
+					</view>
+					<view class="cu-form-group" readonly>
+						<view class="title">审核人</view>
+						<text class="text-orange">{{showcontent.name}}</text>
+					</view>
+					<view class="cu-form-group" readonly>
+						<view class="title">意见</view>
+						<text class="text-orange">{{showcontent.content}}</text>
+					</view>
 				</view>
 			</view>
 		</view>
@@ -43,6 +69,7 @@
 				<view style="position: relative;">
 					<view class="content">{{entitys[0].CompanyName}}&nbsp;/&nbsp;{{entitys[0].OrganizationName}}&nbsp;/&nbsp;{{entitys[0].Creator}}</view>
 					<view class="content">单据编号:{{entitys[0].DocEntry}}&nbsp;&nbsp;RMB:{{entitys[0].Amount}}</view>
+					<view class="content">开票公司:{{entitys[0].InvCompanyName}}</view>
 					<view class="content">支付方式:{{entitys[0].PayType}}&nbsp;&nbsp;账号(卡号):{{entitys[0].AccountNumber}}&nbsp;&nbsp;受理单位(银行):{{entitys[0].AcceptingUnit}}</view>
 					<view class="content">
 						<view class="text-gray text-sm">
@@ -108,18 +135,28 @@
 				stageArr: [],
 				textareaAValue: "",
 				modalName: null,
+				showcontent: {},
 				radio: 'P'
 			};
 		},
 		methods: {
-			showStepInfo(item) {
+			hideModal(e) {
+				this.modalName = null
+			},
+			showStepInfo(item, e) {
 				if (item.stageUserList.length <= 0) {
 					return false;
 				}
-				uni.showModal({
+				console.log(e);
+				this.modalName = e.currentTarget.dataset.target;
+				this.showcontent.date = this.$mbservices.formatDateTime(item.stageUserList[0].ApproveDatetime,
+					'yyyy-MM-dd hh:mm:ss');
+				this.showcontent.name = item.stageUserList[0].UserName;
+				this.showcontent.content = item.stageUserList[0].ApproveComments;
+				/* uni.showModal({
 					title: item.stageUserList[0].UserName + "\n\r\t" + this.$mbservices.formatDateTime(item.stageUserList[0].ApproveDatetime,
 						"yyyy-MM-dd hh:mm:ss") + "\n\r\t" + item.stageUserList[0].ApproveComments
-				})
+				}) */
 			},
 			actionClick(type, e) {
 				var _content = type === 'A' ? '确定同意申请?' : "确定拒绝申请?";

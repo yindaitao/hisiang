@@ -76,6 +76,7 @@
 				listTouchDirection: null,
 				isFirstLoad: true,
 				searchParams: [],
+				isLoadMore: false
 			};
 		},
 		onReachBottom() {
@@ -92,10 +93,17 @@
 			this.newShowGetBorrowRequestList();
 		},
 		onShow() {
-			if (!this.isFirstLoad) {
+			/* if (!this.isFirstLoad) {
 				this.pageIndex = parseInt(this.pageIndex) - 1;
 				this.newShowGetBorrowRequestList();
+			} */
+			if(this.$mbservices.getIsRefresh())
+			{
+				this.pageIndex = 0; // parseInt(this.pageIndex) - 1;
+				this.$mbservices.setIsRefresh(false);
+				this.newShowGetBorrowRequestList();
 			}
+			
 			this.isFirstLoad = false;
 		},
 		onLoad() {
@@ -137,8 +145,8 @@
 						LoadChildren: "NoLoad",
 						Conditions: [{
 							FieldName: "Canceled",
-							Operation: "NOT_EQUAL",
-							ConditionValue: "Y",
+							Operation: "EQUAL",
+							ConditionValue: "N",
 							Relationship: "AND"
 						}]
 					}
@@ -178,7 +186,17 @@
 							//_this.dataList.push(item);
 							_cacheList.push(item);
 						});
-						_this.dataList=_cacheList;
+						//_this.dataList=_cacheList;
+						if (_this.isLoadMore) {
+							if (_cacheList.length <= 0) {
+								_this.pageIndex = parseInt(_this.pageIndex) - 1;
+							}
+							_cacheList.forEach(item => {
+								_this.dataList.push(item);
+							})
+						} else {
+							_this.dataList = _cacheList;
+						}
 					},
 					function(ret) {
 						uni.showToast({
@@ -210,8 +228,8 @@
 						LoadChildren: "NoLoad",
 						Conditions: [{
 							FieldName: "Canceled",
-							Operation: "NOT_EQUAL",
-							ConditionValue: "Y",
+							Operation: "EQUAL",
+							ConditionValue: "N",
 							Relationship: "AND"
 						}]
 					}
@@ -236,6 +254,7 @@
 							return false;
 						}
 						setTimeout(() => {
+							var _cacheList=[];
 							ret.data.data.forEach(item => {
 								item.radchecked = false;
 								if (item.ApproveStatus === "Pending") {
@@ -248,8 +267,10 @@
 									item.AApproveStatus = "已拒绝";
 								}
 								item.Amount = parseFloat(item.Amount).toFixed(2);
-								_this.dataList.push(item);
+								//_this.dataList.push(item);
+								_cacheList.push(item);
 							});
+							_this.dataList=_cacheList;
 							uni.hideLoading();
 						}, 1000);
 					},
@@ -272,14 +293,12 @@
 				});
 			},
 			makeParams() {
+				if (this.$mbservices.isEmpty(this.searchValue)) {
+					this.searchParams=[];
+					return false;
+				}
 				this.searchParams = [{
 						FieldName: "DocEntry",
-						Operation: "CONTAIN",
-						ConditionValue: this.searchValue,
-						Relationship: "OR"
-					},
-					{
-						FieldName: "DocNum",
 						Operation: "CONTAIN",
 						ConditionValue: this.searchValue,
 						Relationship: "OR"
@@ -302,7 +321,7 @@
 				this.searchValue = e.detail.value;
 			},
 			doSearch(e) {
-				this.dataList = [];
+				//this.dataList = [];
 				this.makeParams();
 				this.pageIndex = 0;
 				this.getBorrowRequestList(this.searchParams);
@@ -311,7 +330,8 @@
 				if (this.searchValue != undefined && this.searchValue.length > 0) {
 					this.makeParams();
 				}
-				this.getBorrowRequestList(this.searchParams);
+				this.isLoadMore = true;
+				this.newShowGetBorrowRequestList(this.searchParams);
 			},
 			// ListTouch触摸开始
 			ListTouchStart(indx, e) {

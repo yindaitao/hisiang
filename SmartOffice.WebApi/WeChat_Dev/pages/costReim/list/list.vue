@@ -33,11 +33,11 @@
 			</view>
 		</view>
 		<view class="ul-swiper-box" style="margin-top: 2upx;">
-			<scroll-view scroll-y @scrolltolower="loadMore()" style="width: 100%;margin-bottom: 10px;" :style="{'height':scrollBarHeight+'px'}">
+			<scroll-view scroll-y @scrolltolower="loadMore" style="width: 100%;margin-bottom: 10px;" :style="{'height':scrollBarHeight+'px'}">
 				<!-- :style="{'height':scrollBarHeight+'px'}" -->
 				<view class="cu-list menu">
 					<view class="cu-item" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in dataList" :key="index"
-					 @touchstart="ListTouchStart(index,$event)" @touchmove="ListTouchMove" @touchend="ListTouchEnd" :data-target="'move-box-' + index"
+					 @touchstart="ListTouchStart(index,$event)" @touchmove="ListTouchMove(index,$event)" @touchend="ListTouchEnd(index,$event)" :data-target="'move-box-' + index"
 					 @tap="goDetail(list)" style="position: relative;">
 						<view class="cu-tag bg-blue" style="position:absolute;top: 10px;right: 10px;" v-if="list.Approve==='No'&&list.ApproveStatus!=='Rejected'">草稿</view>
 						<view v-if="isMultiSelect" style="height: 100%;text-align:center;vertical-align: middle;margin-top: 30px;">
@@ -119,7 +119,8 @@
 				listTouchDirection: null,
 				isFirstLoad: true,
 				searchParams: [],
-				searchValue: ""
+				searchValue: "",
+				isLoadMore: false
 			};
 		},
 		onNavigationBarButtonTap(e) {
@@ -128,13 +129,18 @@
 			});
 		},
 		onShow() {
-			if (!this.isFirstLoad) {
+			/* if (!this.isFirstLoad) {
 				this.pageIndex = parseInt(this.pageIndex) - 1;
-				//this.dataList = [];
-				console.log("也进来")
+				this.newShowGetReimList();
+			} */
+			if(this.$mbservices.getIsRefresh())
+			{
+				this.pageIndex = 0; // parseInt(this.pageIndex) - 1;
+				this.$mbservices.setIsRefresh(false);
 				this.newShowGetReimList();
 			}
 			this.isFirstLoad = false;
+			this.isLoadMore = false;
 		},
 		onLoad() {
 			//#ifdef MP-WEIXIN
@@ -146,11 +152,6 @@
 				res[0].top; // #the-id节点的上边界坐标
 				res[1].scrollTop; // 显示区域的竖直滚动位置
 				_this.scrollBarHeight = uni.getSystemInfoSync().screenHeight - _this.CustomBar - res[0].height;
-				//uni.getSystemInfoSync().screenHeight -
-				//uni.getSystemInfoSync().statusBarHeight -
-				//res[0].height -
-				//uni.getSystemInfoSync().statusBarHeight;
-
 			});
 			//#endif
 			//this.dataList = [];
@@ -182,6 +183,7 @@
 				});
 			},
 			editItem(item) {
+				console.log(item);
 				uni.navigateTo({
 					url: "/pages/costReim/form/form?flag=modify&data=" + JSON.stringify(item)
 				});
@@ -200,7 +202,6 @@
 								"POST",
 								item,
 								function(succ) {
-									console.log(succ);
 									if (succ.statusCode === 200) {
 										var cache = [];
 										_this.dataList.forEach(_item => {
@@ -226,7 +227,7 @@
 				this.searchValue = e.detail.value;
 			},
 			doSearch(e) {
-				this.dataList = [];
+				//this.dataList = [];
 				this.makeParams();
 				this.pageIndex = 0;
 				this.getReimList(this.searchParams);
@@ -235,9 +236,14 @@
 				if (this.searchValue != undefined && this.searchValue.length > 0) {
 					this.makeParams();
 				}
-				this.getReimList(this.searchParams);
+				this.isLoadMore = true;
+				this.newShowGetReimList(this.searchParams);
 			},
 			makeParams() {
+				if (this.$mbservices.isEmpty(this.searchValue)) {
+					this.searchParams=[];
+					return false;
+				}
 				this.searchParams = [{
 						FieldName: "DocEntry",
 						Operation: "CONTAIN",
@@ -264,7 +270,7 @@
 					}
 				];
 			},
-			newShowGetReimList:async function(params) {
+			newShowGetReimList: async function(params) {
 				this.pageIndex = parseInt(this.pageIndex) + 1;
 				var ajaxJSON = {
 					pageIndex: this.pageIndex,
@@ -281,6 +287,11 @@
 							Operation: "EQUAL",
 							ConditionValue: parseInt(uni.getStorageSync("JSUserInfo").UserId),
 							Relationship: "AND"
+						},{
+							FieldName: "Canceled",
+							Operation: "EQUAL",
+							ConditionValue: "N",
+							Relationship: "AND"
 						}]
 					}
 				};
@@ -295,7 +306,6 @@
 					"POST",
 					ajaxJSON,
 					function(ret) {
-						console.log(ret);
 						if (!ret.data.data) {
 							_this.dataList = [];
 							uni.showToast({
@@ -303,7 +313,8 @@
 							});
 							return false;
 						}
-						var _cacheList=[];
+						console.log(ret.data.data);
+						var _cacheList = [];
 						ret.data.data.forEach(item => {
 							item.radchecked = false;
 							if (item.ApproveStatus === "Pending") {
@@ -319,7 +330,17 @@
 							//_this.dataList.push(item);
 							_cacheList.push(item);
 						});
-						_this.dataList=_cacheList;
+						if (_this.isLoadMore) {
+							if (_cacheList.length <= 0) {
+								_this.pageIndex = parseInt(_this.pageIndex) - 1;
+							}
+							_cacheList.forEach(item => {
+								_this.dataList.push(item);
+							})
+						} else {
+							_this.dataList = _cacheList;
+						}
+
 					},
 					function(ret) {
 						uni.showToast({
@@ -339,7 +360,6 @@
 					title: "拼命加载中..."
 				});
 				this.pageIndex = parseInt(this.pageIndex) + 1;
-				console.log(uni.getStorageSync("JSUserInfo").UserId);
 				var ajaxJSON = {
 					pageIndex: this.pageIndex,
 					rowsPerPage: "10",
@@ -355,6 +375,11 @@
 							Operation: "EQUAL",
 							ConditionValue: parseInt(uni.getStorageSync("JSUserInfo").UserId),
 							Relationship: "AND"
+						},{
+							FieldName: "Canceled",
+							Operation: "EQUAL",
+							ConditionValue: "N",
+							Relationship: "AND"
 						}]
 					}
 				};
@@ -369,7 +394,6 @@
 					"POST",
 					ajaxJSON,
 					function(ret) {
-						console.log(ret);
 						if (!ret.data.data) {
 							_this.dataList = [];
 							uni.showToast({
@@ -377,7 +401,10 @@
 							});
 							return false;
 						}
+						console.log('aaaaaaaaaaaaaaaaa');
+						console.log(ret.data.data);
 						setTimeout(() => {
+							var _cacheList=[];
 							ret.data.data.forEach(item => {
 								item.radchecked = false;
 								if (item.ApproveStatus === "Pending") {
@@ -390,8 +417,10 @@
 									item.AApproveStatus = "已拒绝";
 								}
 								item.Amount = parseFloat(item.Amount).toFixed(2);
-								_this.dataList.push(item);
+								//_this.dataList.push(item);
+								_cacheList.push(item);
 							});
+							_this.dataList=_cacheList;
 							uni.hideLoading();
 						}, 1000);
 					},
@@ -425,14 +454,11 @@
 					item.radchecked = !item.radchecked;
 				});
 			},
-			deleteSelect(e) {
-				console.log("删除进来了");
-			},
+			deleteSelect(e) {},
 			cancelSelModel(e) {
 				this.isMultiSelect = false;
 			},
 			radioClick(item) {
-				console.log("ok");
 				item.radchecked = !item.radchecked;
 			},
 			actionView(item) {
@@ -441,9 +467,7 @@
 				item.radchecked = true;
 				uni.showActionSheet({
 					itemList: ["编辑", "删除"],
-					success: e => {
-						console.log(e);
-					}
+					success: e => {}
 				});
 			},
 			addWorkOrder() {
@@ -454,21 +478,26 @@
 
 			// ListTouch触摸开始
 			ListTouchStart(indx, e) {
-				console.log(e);
-				if (this.dataList[indx].Approve !== "No") {
+				if (this.dataList[indx].Approve === "Yes"&&(this.dataList[indx].ApproveStatus==='Pending'||this.dataList[indx].ApproveStatus==='Approved')) {
 					return false;
 				}
 				this.listTouchStart = e.touches[0].pageX;
 			},
 
 			// ListTouch计算方向
-			ListTouchMove(e) {
+			ListTouchMove(indx,e) {
+				if (this.dataList[indx].Approve === "Yes"&&(this.dataList[indx].ApproveStatus==='Pending'||this.dataList[indx].ApproveStatus==='Approved')) {
+					return false;
+				}
 				this.listTouchDirection =
 					e.touches[0].pageX - this.listTouchStart > 0 ? "right" : "left";
 			},
 
 			// ListTouch计算滚动
-			ListTouchEnd(e) {
+			ListTouchEnd(indx,e) {
+				if (this.dataList[indx].Approve === "Yes"&&(this.dataList[indx].ApproveStatus==='Pending'||this.dataList[indx].ApproveStatus==='Approved')) {
+					return false;
+				}
 				if (this.listTouchDirection == "left") {
 					this.modalName = e.currentTarget.dataset.target;
 				} else {

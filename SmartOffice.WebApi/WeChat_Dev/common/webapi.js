@@ -70,5 +70,5 @@ module.exports = {
 	/* 获取借款申请列表 */
 	getBorrowRequestList: websiteUrl + '/api/BorrowRequest/GetBorrowRequest',
 	/* 借款申请单据详情 */
-	getItemBorrowRequest:websiteUrl+'/api/BorrowRequest/GetRecords'
+	getItemBorrowRequest: websiteUrl + '/api/BorrowRequest/GetRecords'
 }
