@@ -245,9 +245,16 @@
 			}
 		},
 		onLoad(e) {
-			console.log("编辑进来了");
-			console.log(e.data);
-			this.itemData = JSON.parse(e.data);
+			try{
+				this.itemData = JSON.parse(e.data);
+			}catch(e){
+				//TODO handle the exception
+				if (this.$mbservices.isEmpty(e.data)) {
+					this.itemData.BusinessOrderNo=parseInt("0");
+				} else{
+					this.itemData.BusinessOrderNo=parseInt(e.data);
+				}
+			}
 			this.getDetailData();
 
 		}
