@@ -57,6 +57,8 @@
     <Compile Include="Borrow\IBorrow.cs" />
     <Compile Include="Company\Company.cs" />
     <Compile Include="Company\ICompany.cs" />
+    <Compile Include="CostType\CostType.cs" />
+    <Compile Include="CostType\ICostType.cs" />
     <Compile Include="Data\Enumerator.cs" />
     <Compile Include="ExpendRequest\ExpendRequest.cs" />
     <Compile Include="ExpendRequest\IExpendRequest.cs" />
