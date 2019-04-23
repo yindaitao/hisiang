@@ -61,7 +61,7 @@ define([],
                     //设置自动关闭的时间
                     var stop = setTimeout(function () {
                         self.closing();
-                    }, 10000);
+                    }, 120000);
 
                     //取消消失
                     $(".ApproveMessage-frame").click(function () {
