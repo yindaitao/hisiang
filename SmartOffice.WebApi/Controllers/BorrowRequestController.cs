@@ -84,7 +84,7 @@ namespace SmartOffice.Controllers
         /// 获取单据下一个编号
         /// </summary>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpGet]
         [Route("api/BorrowRequest/GetMaxDocEntry")]
         public int GetMaxDocEntry()

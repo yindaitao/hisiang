@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Data;
 using MagicBox.Models;
+using SmartOffice.Models;
+using SmartOffice.BusinessLogic.Common;
 
 namespace MagicBox.BusinessLogic
 {
@@ -161,25 +163,32 @@ group by BusinessType; ";
                         #endregion
 
                         #region 微信消息提醒-审批人
-                        string requestType = "", templatejson="";
-                        switch (Entity.BusinessType)
+                        try
                         {
-                            case "ReimbursementRequest":
-                                requestType = "报销";
-                                templatejson = "ReimbursementRequest.json";
-                                break;
-                            case "BorrowRequest":
-                                requestType = "借款";
-                                templatejson = "BorrowRequest.json";
-                                break;
-                            case "ExpendRequest":
-                                requestType = "支出";
-                                templatejson = "ExpendRequest.json";
-                                break;
-                            default:
-                                break;
+                            string requestType = "", templatejson = "";
+                            switch (Entity.BusinessType)
+                            {
+                                case "ReimbursementRequest":
+                                    requestType = "个人报销";
+                                    templatejson = "ReimbursementRequest.json";
+                                    break;
+                                case "BorrowRequest":
+                                    requestType = "借款申请";
+                                    templatejson = "BorrowRequest.json";
+                                    break;
+                                case "ExpendRequest":
+                                    requestType = "分摊报销";
+                                    templatejson = "ExpendRequest.json";
+                                    break;
+                                default:
+                                    break;
+                            }
+                            PushWeiXinManager.SendApproveMessageToWx(parser, Entity.CreatorId, Entity.DocEntry, stage.UserId, Entity.BusinessType, "有一个单据申请需要您审批", requestType, templatejson);
                         }
-                        PushWeiXinManager.SendApproveMessageToWx(parser, Entity.CreatorId, Entity.DocEntry, stage.UserId, Entity.BusinessType, "有一个单据申请需要您审批", requestType, templatejson);
+                        catch (Exception exx)
+                        {
+                            
+                        }
                         #endregion
 
 
@@ -195,6 +204,53 @@ group by BusinessType; ";
                                 break;
                         }
                         AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批提醒", content);
+                        #endregion
+
+                        #region 给发起人推送微信消息
+                        try
+                        {
+                            var ass = typeof(ApprovalNote).Assembly;
+                            var newObj = ass.CreateInstance(Entity.AssemblyName);
+
+                            cri = new Criteria();
+                            con = cri.Conditions.New();
+                            con.PropertyName = Entity.BusinessOrderKey;
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = Entity.BusinessOrderNo;
+
+                            var boSearchResult = parser.Search(newObj.GetType(), cri);
+                            if (boSearchResult.ResultFlag == false) throw new Exception(boSearchResult.ResultMessage);
+                            var bo = boSearchResult.BusinessObjects.FirstOrDefault();
+                            string requestType = "", templatejson = "",Amount="",DetailPath="",MessAge= "您好，你有一个申请("+ currentStage .StageName+ ")已完成审批";
+                            switch (Entity.BusinessType)
+                            {
+                                case "ReimbursementRequest":
+                                    requestType = "个人报销";
+                                    templatejson = "ReimbursementRequest.json";
+                                    Amount = (bo as IReimbursementRequest).Amount.ToString();
+                                    DetailPath = "costReim/detail/detail";
+                                    break;
+                                case "BorrowRequest":
+                                    requestType = "借款申请";
+                                    templatejson = "BorrowRequest.json";
+                                    Amount = (bo as IExpendRequest).Amount.ToString();
+                                    DetailPath = "ReseFund/rfdetail/rfdetail";
+                                    break;
+                                case "ExpendRequest":
+                                    requestType = "分摊报销";
+                                    templatejson = "ExpendRequest.json";
+                                    Amount = (bo as IBorrowRequest).Amount.ToString();
+                                    DetailPath = "costApp/cadetail/cadetail";
+                                    break;
+                                default:
+                                    break;
+                            }
+                            PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                        }
+                        catch (Exception exx)
+                        {
+                            LogHelper.Write(exx.Message.ToString());
+                        }
                         #endregion
 
                         #endregion
@@ -282,6 +338,53 @@ group by BusinessType; ";
                     AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批完成消息", message);
                     #endregion
 
+                    #region 给发起人推送微信消息
+                    try
+                    {
+                        var ass1 = typeof(ApprovalNote).Assembly;
+                        var newObj1 = ass1.CreateInstance(Entity.AssemblyName);
+
+                        cri = new Criteria();
+                        con = cri.Conditions.New();
+                        con.PropertyName = Entity.BusinessOrderKey;
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = Entity.BusinessOrderNo;
+
+                        var boSearchResult1 = parser.Search(newObj1.GetType(), cri);
+                        if (boSearchResult1.ResultFlag == false) throw new Exception(boSearchResult1.ResultMessage);
+                        var bo1 = boSearchResult1.BusinessObjects.FirstOrDefault();
+                        string requestType = "", templatejson = "", Amount = "", DetailPath = "", MessAge = "您好，你有一个申请已完成审批";
+                        switch (Entity.BusinessType)
+                        {
+                            case "ReimbursementRequest":
+                                requestType = "个人报销";
+                                templatejson = "ReimbursementRequest.json";
+                                Amount = (bo1 as IReimbursementRequest).Amount.ToString();
+                                DetailPath = "costReim/detail/detail";
+                                break;
+                            case "BorrowRequest":
+                                requestType = "借款申请";
+                                templatejson = "BorrowRequest.json";
+                                Amount = (bo1 as IExpendRequest).Amount.ToString();
+                                DetailPath = "ReseFund/rfdetail/rfdetail";
+                                break;
+                            case "ExpendRequest":
+                                requestType = "分摊报销";
+                                templatejson = "ExpendRequest.json";
+                                Amount = (bo1 as IBorrowRequest).Amount.ToString();
+                                DetailPath = "costApp/cadetail/cadetail";
+                                break;
+                            default:
+                                break;
+                        }
+                        PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                    }
+                    catch (Exception exx)
+                    {
+                        LogHelper.Write(exx.Message.ToString());
+                    }
+                    #endregion
+
                 }
                 #endregion
 
@@ -314,6 +417,53 @@ group by BusinessType; ";
                     string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", (bo as IField).ObjectType).ObjectName;
                     var message = "【" + BusinessObject + "】【" + Entity.BusinessOrderNo.ToString() + "】已审批完成";
                     AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator.Value, "审批完成消息", message);
+                    #endregion
+
+                    #region 给发起人推送微信消息
+                    try
+                    {
+                        var ass1 = typeof(ApprovalNote).Assembly;
+                        var newObj1 = ass1.CreateInstance(Entity.AssemblyName);
+
+                        cri = new Criteria();
+                        con = cri.Conditions.New();
+                        con.PropertyName = Entity.BusinessOrderKey;
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = Entity.BusinessOrderNo;
+
+                        var boSearchResult1 = parser.Search(newObj1.GetType(), cri);
+                        if (boSearchResult1.ResultFlag == false) throw new Exception(boSearchResult1.ResultMessage);
+                        var bo1 = boSearchResult1.BusinessObjects.FirstOrDefault();
+                        string requestType = "", templatejson = "", Amount = "", DetailPath = "", MessAge = "您好，你有一个申请已完成审批";
+                        switch (Entity.BusinessType)
+                        {
+                            case "ReimbursementRequest":
+                                requestType = "个人报销";
+                                templatejson = "ReimbursementRequest.json";
+                                Amount = (bo1 as IReimbursementRequest).Amount.ToString();
+                                DetailPath = "costReim/detail/detail";
+                                break;
+                            case "BorrowRequest":
+                                requestType = "借款申请";
+                                templatejson = "BorrowRequest.json";
+                                Amount = (bo1 as IExpendRequest).Amount.ToString();
+                                DetailPath = "ReseFund/rfdetail/rfdetail";
+                                break;
+                            case "ExpendRequest":
+                                requestType = "分摊报销";
+                                templatejson = "ExpendRequest.json";
+                                Amount = (bo1 as IBorrowRequest).Amount.ToString();
+                                DetailPath = "costApp/cadetail/cadetail";
+                                break;
+                            default:
+                                break;
+                        }
+                        PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "拒绝通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                    }
+                    catch (Exception exx)
+                    {
+                        LogHelper.Write(exx.Message.ToString());
+                    }
                     #endregion
 
                 }

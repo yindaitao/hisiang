@@ -116,21 +116,25 @@ namespace MagicBox.BusinessLogic
                                         switch ((diEntity as IField).ObjectType)
                                         {
                                             case "ReimbursementRequest":
-                                                requestType = "报销";
+                                                requestType = "个人报销";
                                                 templatejson = "ReimbursementRequest.json";
                                                 break;
                                             case "BorrowRequest":
-                                                requestType = "借款";
+                                                requestType = "借款申请";
                                                 templatejson = "BorrowRequest.json";
                                                 break;
                                             case "ExpendRequest":
-                                                requestType = "支出";
+                                                requestType = "分摊报销";
                                                 templatejson = "ExpendRequest.json";
                                                 break;
                                             default:
                                                 break;
                                         }
                                         PushWeiXinManager.SendApproveMessageToWx(parser, currentUserId, Convert.ToInt32(UniqueKey.PropertyValue.ToString()), stage.UserId, (diEntity as IField).ObjectType, "有一个单据申请需要您审批", requestType, templatejson);
+                                        #endregion
+
+                                        #region 微信推送消息-发起人
+
                                         #endregion
                                     }
                                     #endregion

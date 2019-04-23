@@ -203,6 +203,8 @@ namespace MagicBox.BusinessLogic
                     default:
                         break;
                 }
+                //审批完成推送发起人
+                //PushWeiXinManager
             }
             catch (Exception ex)
             {

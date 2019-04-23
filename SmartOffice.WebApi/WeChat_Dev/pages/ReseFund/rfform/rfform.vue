@@ -205,6 +205,7 @@
 			      console.log("看编辑");
 			      console.log(ret.data.data);
 				  _this.itemData=ret.data.data[0];
+				  _this.totalJine=parseFloat(_this.itemData.Amount).toFixed(2);
 				  _this.BaseBorrowType.forEach((_item,index)=>{
 					  if(_item.BorrowTypeCode===_this.itemData.BorrowTypeCode)
 					  {

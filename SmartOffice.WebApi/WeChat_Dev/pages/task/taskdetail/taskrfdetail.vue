@@ -147,17 +147,18 @@
 					content: _content,
 					success: function(succ) {
 						if (succ.confirm) {
-							uni.showLoading({
+							/* uni.showLoading({
 								title: '正在提交请稍后...'
-							})
+							}) */
 							_this.itemData.UIStatus = "Modify";
 							_this.itemData.ApproveStatus = type;
 							_this.itemData.ApprovalComments = _this.textareaAValue;
 							_this.itemData.Approver = parseInt(uni.getStorageSync('JSUserInfo').UserId);
+							var _$this=_this;
 							_this.$mbservices.Request(_this.$webapi.submitApproveNote, 'POST', _this.itemData, function(retsucc) {
-								setTimeout(function() {
+								/* setTimeout(function() {
 									uni.hideLoading();
-								}, 300);
+								}, 300); */
 								if (retsucc.data.RecordCount == undefined || retsucc.data.RecordCount <= 0) {
 									uni.showToast({
 										title: '' + retsucc.data
@@ -166,10 +167,11 @@
 								}
 								uni.showToast({
 									title: '成功'
-								})
+								});
+								_$this.$mbservices.setIsRefresh(true);
 								uni.navigateBack({
 									animationDuration: 500
-								})
+								});
 							}, function(reterr) {
 								uni.showToast({
 									title: '失败:' + reterr.data
@@ -193,6 +195,7 @@
 
 							var _$this = _this;
 							_this.$mbservices.Request(_this.$webapi.submitCostForm, 'POST', _this.entitys[0], function(retsucc) {
+								console.log(retsucc);
 								if (retsucc.RecordCount > 0) {
 									_$this.$mbservices.setIsRefresh(true);
 								}

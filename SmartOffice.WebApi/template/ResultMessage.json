@@ -1,0 +1,39 @@
+{
+  "touser": "{WeChatOpenId}",
+  "template_id": "e_iJcISFw50L7RQpEtlBFYU-flmpe599pF5kNDYK_BU",
+  "url": "{url}",
+  "miniprogram": {
+    "appid": "{miniprogramAppId}",
+    "page": "pages/{DetailPath}?data={DocEntry}"
+  },
+  "data": {
+    "first": {
+      "value": "{first}",
+      "color": "#173177"
+    },
+    "keyword1": {
+      "value": "{keyword1}",
+      "color": "#173177"
+    },
+    "keyword2": {
+      "value": "{keyword2}",
+      "color": "#173177"
+    },
+    "keyword3": {
+      "value": "{keyword3}",
+      "color": "#173177"
+    },
+    "keyword4": {
+      "value": "{keyword4}",
+      "color": "#173177"
+    },
+    "keyword5": {
+      "value": "{keyword5}",
+      "color": "#173177"
+    },
+    "remark": {
+      "value": "{remark}",
+      "color": "#173177"
+    }
+  }
+}

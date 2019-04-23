@@ -36,7 +36,7 @@
 							</view>
 							<view>
 								<text class="icon-title text-orange"></text>
-								{{list.DocNum}}-{{list.ExpendTypeName}}&nbsp;&nbsp;RMB:{{list.Amount}}
+								{{list.DocEntry}}-{{list.ExpendTypeName}}&nbsp;&nbsp;RMB:{{list.Amount}}
 							</view>
 							<view class="text-gray text-sm">
 								<text class="icon-timefill margin-right-xs"></text>

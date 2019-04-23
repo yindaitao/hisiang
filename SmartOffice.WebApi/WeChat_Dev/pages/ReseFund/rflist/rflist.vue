@@ -36,7 +36,7 @@
 							</view>
 							<view>
 								<text class="icon-title text-orange"></text>
-								{{list.DocNum}}-{{list.BorrowTypeName}}&nbsp;&nbsp;RMB:{{list.Amount}}
+								{{list.DocEntry}}-{{list.BorrowTypeName}}&nbsp;&nbsp;RMB:{{list.Amount}}
 							</view>
 							<view class="text-gray text-sm">
 								<text class="icon-timefill margin-right-xs"></text>
@@ -129,9 +129,6 @@
 				});
 			},
 			newShowGetBorrowRequestList:async function(params){
-				uni.showLoading({
-					title: "拼命加载中..."
-				});
 				this.pageIndex = parseInt(this.pageIndex) + 1;
 				var ajaxJSON = {
 					pageIndex: this.pageIndex,

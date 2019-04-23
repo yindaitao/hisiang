@@ -278,6 +278,7 @@
 			        return false;
 			      }
 				  _this.itemData=ret.data.data[0];
+				  _this.totalJine=parseFloat(_this.itemData.Amount).toFixed(2);
 				  _this.BaseExpendType.forEach((_item,index)=>{
 					  if(_item.ExpendTypeCode===_this.itemData.ExpendTypeCode)
 					  {

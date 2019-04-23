@@ -785,7 +785,7 @@ export default {
               item.AApproveStatus = "已拒绝";
             }
             item.Amount = parseFloat(item.Amount).toFixed(2);
-						_$this.itemData.DocEntry=item.Amount;
+						//_$this.itemData.DocEntry=item.Amount;
 						_$this.itemData.PayType=item.PayType;
 						_$this.itemData.AccountNumber=item.AccountNumber;
 						_$this.itemData.AcceptingUnit=item.AcceptingUnit;

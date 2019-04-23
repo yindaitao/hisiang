@@ -223,7 +223,7 @@ namespace MagicBox.BusinessLogic
 
     public class PushWeiXinManager
     {
-        public static void SendApproveMessageToWx(BusinessObjectParser parser, int OriginatorId, int TargetEntry, int ToUser, string ObjectType,string message,string RequestType,string templatejson)
+        public static void SendApproveMessageToWx(BusinessObjectParser parser, int OriginatorId, int TargetEntry, int ToUser, string ObjectType, string message, string RequestType, string templatejson)
         {
             #region
             /// <summary>
@@ -256,6 +256,60 @@ namespace MagicBox.BusinessLogic
                 .Replace("{keyword2}", TargetEntry.ToString())
                 .Replace("{keyword3}", Originator)
                 .Replace("{keyword4}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
+                .Replace("{remark}", "");
+
+            var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(appId, appSecret);
+            var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
+            LogHelper.Write(wechatResult);
+        }
+        /// <summary>
+        /// 微信推送发起人消息
+        /// </summary>
+        /// <param name="parser">BusinessObjectParser对象</param>
+        /// <param name="TargetEntry">单据编号</param>
+        /// <param name="Amount">金额</param>
+        /// <param name="ApproveStatus">审批状态</param>
+        /// <param name="ApproveContents">审批意见</param>
+        /// <param name="ToUser">推送目标用户ID</param>
+        /// <param name="DetailPath">小程序打开路径[eg:costReim/detail/detail、costApp/cadetail/cadetail、ReseFund/rfdetail/rfdetail]</param>
+        /// <param name="RequestType">单据类型[eg:个人报销、分摊报销、借款申请]</param>
+        /// <param name="templatejson">模板名称</param>
+        /// <param name="Message">提醒信息</param>
+        public static void SendApproveResultMessageToWx(BusinessObjectParser parser, int TargetEntry, string Amount, string ApproveStatus, string ApproveContents, int ToUser, string DetailPath, string RequestType, string templatejson, string Message)
+        {
+            #region
+            /// <summary>
+            /// 公众号Id
+            /// </summary>
+            var appId = System.Configuration.ConfigurationManager.AppSettings["appId_OfficialAccounts"];
+            /// <summary>
+            /// 公众号
+            /// </summary>
+            var appSecret = System.Configuration.ConfigurationManager.AppSettings["appSecret_OfficialAccounts"];
+
+            /// <summary>
+            /// 小程序
+            /// </summary>
+            var appId_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appId_MiniProgram"];
+            /// <summary>
+            /// 小程序
+            /// </summary>
+            var appSecret_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appSecret_MiniProgram"];
+            #endregion
+            //string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
+            //string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
+            var template = Common.GetTemplate("ResultMessage.json");
+            var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
+                .Replace("{url}", "http://oa.magicdata.net.cn")
+                .Replace("{miniprogramAppId}", appId_miniProgram)
+                .Replace("{DetailPath}", DetailPath)
+                .Replace("{DocEntry}", TargetEntry.ToString())
+                .Replace("{first}", Message)//"您好，你有一个申请(XXX步)已完成审批"
+                .Replace("{keyword1}", RequestType)
+                .Replace("{keyword2}", "申请单号:" + TargetEntry.ToString() + "  金额:" + Amount)
+                .Replace("{keyword3}", ApproveStatus)
+                .Replace("{keyword4}", ApproveContents)
+                .Replace("{keyword5}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
                 .Replace("{remark}", "");
 
             var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(appId, appSecret);

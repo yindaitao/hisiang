@@ -19,7 +19,7 @@ namespace SmartOffice.Controllers
         /// 获取单据下一个编号
         /// </summary>
         /// <returns></returns>
-        [Zip]
+        ///[Zip]
         [HttpGet]
         [Route("api/ReimbursementRequest/GetMaxDocEntry")]
         public int GetMaxDocEntry()
