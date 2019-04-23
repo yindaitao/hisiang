@@ -194,7 +194,7 @@
 						if (item.ApproveStatus === 'Rejected') {
 							item.AApproveStatus = "已拒绝";
 						}
-						if (item.Approve === "Yes") {
+						if (item.Approve === "Yes"|| item.ApproveStatus === 'Rejected') {
 							_this.getStages();
 						}
 						item.Amount = parseFloat(item.Amount).toFixed(2);

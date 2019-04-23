@@ -90,6 +90,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         //gridView 加载数据状态
                         ko.computed(function () {
                             var State = self.ReimbursementRequestLineGridView.loading();
+                            console.log($('.btnShowImages').length);
                             if (flagData() === true && State === false) {
                                 if (self.ReimbursementRequest.Canceled() === "Yes"//单据已取消
                                     || self.ReimbursementRequest.DocStatus() === "Close"//单据已关闭
@@ -100,7 +101,11 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                         && self.ReimbursementRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
                                     self.OrderEdit(true);  //
-                                    $("#showImgsWindow").removeAttr("disabled");
+
+                                    //$("#showImgsWindow").removeAttr("disabled");
+                                    $('.btnShowImages').each(function (index, data) {
+                                        $(data).removeAttr("disabled");
+                                    });
 
                                 } else {
                                     self.OrderEdit(false);
@@ -125,6 +130,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             var _uiStatus = ""; var _status = "";
                             for (var i in self.ReimbursementRequest.ReimbursementRequestLines()) {
                                 var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
+                                
                                 self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
                                 _uiStatus = line.UIStatus(); _status = line.Status();
                             }
@@ -355,8 +361,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         //下载文件
                         self.downloadFileEvent = function (line) {
                             try {
-                                for (var i in line.Imgs().split(";")) {
-                                    var filePath = line.Imgs().split(";")[i];
+                                for (var i in line.Imgs().split("|")) {
+                                    var filePath = line.Imgs().split("|")[i];
                                     if (Common.Utilities.isEmpty(filePath)) { continue; }
                                     Common.Utilities.myXhr({
                                         url: "api/download/file",
@@ -408,7 +414,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 if (Common.Utilities.isEmpty(line.Imgs()) === false) {
                                     files = line.Imgs();
                                 }
-                                line.Imgs(files + fileObject[0].filePath + ";");
+                                line.Imgs(files + fileObject[0].filePath + "|");
                             } catch (e) {
                                 app.message(e);
                             }

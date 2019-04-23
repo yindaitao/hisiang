@@ -23,9 +23,9 @@
 			<scroll-view scroll-y @scrolltolower="loadMore()" style="width: 100%;margin-bottom: 10px;" :style="{'height':scrollBarHeight+'px'}">
 				<view class="cu-list menu">
 					<view class="cu-item" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in dataList" :key="index"
-					 @touchstart="ListTouchStart(index,$event)" @touchmove="ListTouchMove" @touchend="ListTouchEnd" :data-target="'move-box-' + index"
+					 @touchstart="ListTouchStart(index,$event)" @touchmove="ListTouchMove(index,$event)" @touchend="ListTouchEnd(index,$event)" :data-target="'move-box-' + index"
 					 @tap="goDetail(list)" style="position: relative;">
-						<view class="cu-tag bg-blue" style="position:absolute;top: 10px;right: 10px;" v-if="list.Approve==='No'">草稿</view>
+						<view class="cu-tag bg-blue" style="position:absolute;top: 10px;right: 10px;" v-if="list.Approve==='No'&&list.ApproveStatus!=='Rejected'">草稿</view>
 						<view v-if="isMultiSelect" style="height: 100%;text-align:center;vertical-align: middle;margin-top: 30px;">
 							<radio @click.stop="radioClick(list)" :checked="list.radchecked"></radio>
 						</view>
@@ -46,7 +46,7 @@
 
 							</view>
 						</view>
-						<view class="action" v-if="list.Approve!=='No'">
+						<view class="action" v-if="list.Approve!=='No'||list.ApproveStatus==='Rejected'">
 							<view v-if="list.ApproveStatus==='Pending'" class="cu-tag round bg-olive light">{{list.AApproveStatus}}</view>
 							<view v-if="list.ApproveStatus==='Approved'" class="cu-tag round bg-blue light">{{list.AApproveStatus}}</view>
 							<view v-if="list.ApproveStatus==='Rejected'" class="cu-tag round bg-red light">{{list.AApproveStatus}}</view>
@@ -335,21 +335,26 @@
 			},
 			// ListTouch触摸开始
 			ListTouchStart(indx, e) {
-				console.log(e);
-				if (this.dataList[indx].Approve !== "No") {
+				if (this.dataList[indx].Approve === "Yes"&&(this.dataList[indx].ApproveStatus==='Pending'||this.dataList[indx].ApproveStatus==='Approved')) {
 					return false;
 				}
 				this.listTouchStart = e.touches[0].pageX;
 			},
 
 			// ListTouch计算方向
-			ListTouchMove(e) {
+			ListTouchMove(indx, e) {
+				if (this.dataList[indx].Approve === "Yes"&&(this.dataList[indx].ApproveStatus==='Pending'||this.dataList[indx].ApproveStatus==='Approved')) {
+					return false;
+				}
 				this.listTouchDirection =
 					e.touches[0].pageX - this.listTouchStart > 0 ? "right" : "left";
 			},
 
 			// ListTouch计算滚动
-			ListTouchEnd(e) {
+			ListTouchEnd(indx, e) {
+				if (this.dataList[indx].Approve === "Yes"&&(this.dataList[indx].ApproveStatus==='Pending'||this.dataList[indx].ApproveStatus==='Approved')) {
+					return false;
+				}
 				if (this.listTouchDirection == "left") {
 					this.modalName = e.currentTarget.dataset.target;
 				} else {
