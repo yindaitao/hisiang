@@ -152,7 +152,73 @@ namespace SmartOffice
             现金支付,
 
         }
+        /// <summary>
+        /// 明细分类
+        /// </summary>
+        public enum emDetailType
+        {
 
+            [Value("T")]
+            [Description("交通费用")]
+            交通费用,
+
+            [Value("O")]
+            [Description("其他费用")]
+            其他费用,
+
+        }
+
+        /// <summary>
+        /// 交通工具类型
+        /// </summary>
+        public enum emTrafficType
+        {
+
+            [Value("A")]
+            [Description("飞机-aircraft")]
+            飞机,
+
+            [Value("G")]
+            [Description("高铁-gaotie")]
+            高铁,
+
+            [Value("H")]
+            [Description("火车-huoche")]
+            火车,
+
+            [Value("B")]
+            [Description("客车-bus")]
+            客车,
+
+            [Value("S")]
+            [Description("轮船-ship")]
+            轮船,
+
+            [Value("T")]
+            [Description("出租车-taxi")]
+            出租车,
+
+            [Value("P")]
+            [Description("公交车-public")]
+            公交车,
+
+            [Value("Z")]
+            [Description("自驾租赁-zuche")]
+            自驾租赁,
+
+            [Value("M")]
+            [Description("自驾私车-myself")]
+            自驾私车,
+
+            [Value("C")]
+            [Description("自驾公车-common")]
+            自驾公车,
+
+            [Value("O")]
+            [Description("其他工具-other")]
+            其他工具,
+
+        }
     }
 }
 

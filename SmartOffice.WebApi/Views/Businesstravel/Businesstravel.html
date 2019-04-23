@@ -1,0 +1,301 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">报销单</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="Reimbursement-frame">
+                        <div class="row">
+
+                            <div class="col-sm-9">
+                                <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <!-- /ko -->
+                                <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
+                                <!-- /ko -->
+                            </div>
+
+                            <div class="col-sm-1">
+                                <!-- ko if:Reimbursement.Canceled()==='Yes'-->
+                                <span class="label label-danger label-tag-lg">已作废</span>
+                                <!-- /ko -->
+                                <!-- ko if:Reimbursement.Canceled()==="No" -->
+                                <!-- ko if: (Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open')-->
+                                <span class="label label-success label-tag-lg">未完结</span>
+                                <!-- /ko -->
+                                <!-- ko if: (Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close')-->
+                                <span class="label label-success label-tag-lg">已完结</span>
+                                <!-- /ko -->
+                                <!-- /ko -->
+                            </div>
+                        </div>
+                        <hr>
+                        <!--<hr>-->
+                        <div class="row" data-bind="allDisable:OrderEdit">
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="row">
+
+                                            <div class="col-sm-2">
+                                                <label class="control-label">单据号</label>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="input-class">
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Reimbursement.DocEntry,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-sm-3">
+                                                <label class="control-label">报销日期</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="报销日期" data-bind="value:Reimbursement.DocDate,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">支付方式</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class">
+                                                    <select id="_payType" disabled="disabled" class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">卡号(账号)</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class">
+                                                    <input id="_AccountNumber" disabled="disabled" class="form-control input-text input-xs" type="text" placeholder="卡号(账号)" data-bind="value:Reimbursement.AccountNumber,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="row">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">受理单位(银行)</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <input id="_AcceptingUnit" disabled="disabled" class="form-control input-text input-xs" type="text" placeholder="受理单位(银行)" data-bind="value:Reimbursement.AcceptingUnit,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <!--<div class="row">
+            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent, enable:Reimbursement.UIStatus()==='New'">添加行</button>
+            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent, enable:Reimbursement.UIStatus()==='New'">删除行</button>
+        </div>-->
+                                <!--<hr />-->
+                                <div id="HtmlStringTemplate-gridview" class="ReimbursementLines-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="100">报销类型</th>
+                                                <th width="120">报销日期</th>
+                                                <th width="80">金额</th>
+                                                <th width="200">备注</th>
+                                                <!--<th width="50">附件</th>-->
+                                                <th width="100">查看附件</th>
+                                                <th width="30">下载</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:Reimbursement.ReimbursementLines">
+                                            <tr>
+                                                <th width="30" data-bind="text:$index()+1"></th>
+                                                <td width="100" disabled="disabled">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder-'+($index()+1),
+                                                                                                bindField:ReimbursementTypeName,
+                                                                                                bindTitle:'报销类型',
+                                                                                                selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
+                                                                                                changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
+                                                    </my-inputselectbox>
+                                                </td>
+                                                <td width="120" disabled="disabled">
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate-'+($index()+1),
+                                                       bindField:DocDate,bindTitle:'报销日期'"></my-inputdatebox>
+                                                </td>
+                                                <td width="80">
+                                                    <input type="text" data-bind="value:Amount,valueUpdate:'afterkeydown'" disabled="disabled">
+                                                </td>
+                                                <td width="200">
+                                                    <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'" disabled="disabled">
+                                                </td>
+                                                <!--<td width="50">
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:false"
+                                                               params="element:'HtmlStringTemplate-upload'
+                                                                           ,title:'上传附件'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
+                                                        上传附件
+                                                    </my-upload>
+                                                </td>-->
+                                                <td width="100">
+                                                    <input id="showImgsWindow" type="button" value="查看" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===false,click:$parent.imgShowEvent" />
+                                                </td>
+                                                <td width="30">
+                                                    <button type="button" class="btn btn-default btn-xs"
+                                                            data-bind="click:$parent.downloadFileEvent,disable:Common.Utilities.isEmpty(Imgs())===true">
+                                                        <span class="glyphicon glyphicon-download" aria-hidden="true"></span>
+                                                    </button>
+                                                </td>
+
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">合计</label>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="总计" disabled data-bind="value:sum.amount,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <textarea class="form-control input-xs" rows="5" data-bind="value:Reimbursement.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                </div>
+                                <!--<div class="col-sm-2 col-sm-offset-1">
+            <div class="ReimbursementImage">
+                <img id="HtmlStringTemplate-Attachment" class="ReimbursementImage"
+                     data-bind="attr:{src:Reimbursement.Imgs},click:showAttaEvent.bind($element,$element)" />
+            </div>
+        </div>
+        <div class="col-sm-1">
+            <div class="row">
+                <my-upload id="HtmlStringTemplate-upload"
+                           params="element:'HtmlStringTemplate-upload'
+                                    ,title:'上传附件'
+                                    ,autoClosedUploadForm:true
+                                    ,successCallback:uploadComplated
+                                    ,allwaysShow:true" style="display:inline-block">上传</my-upload>
+            </div>
+        </div>-->
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Reimbursement.Creator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Reimbursement.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Reimbursement.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Reimbursement.UpdateDate,disable:true">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="row">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">所属公司</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:Reimbursement.CompanyName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="row">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">所属部门</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:Reimbursement.OrganizationName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
+
+
+
+<!--<div class="row">-->
+<!--<div class="col-sm-1">-->
+<!-- ko if:Reimbursement.Canceled()==='Yes'-->
+<!--<span class="label label-danger label-tag-lg">已作废</span>-->
+<!-- /ko -->
+<!-- ko if:Reimbursement.Approve()==="Yes" -->
+<!-- ko if:Reimbursement.ApproveStatus()==="Pending" -->
+<!--<span class="label label-info label-tag-lg">审批中</span>-->
+<!-- /ko -->
+<!-- ko if: Reimbursement.Approve()==='Yes' && Reimbursement.ApproveStatus()==='Rejected' -->
+<!--<span class="label label-danger label-tag-lg">已拒绝</span>-->
+<!-- /ko -->
+<!-- ko if: (Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close')-->
+<!--<span class="label label-success label-tag-lg">已结单</span>-->
+<!-- /ko -->
+<!-- /ko -->
+<!--</div>-->
+<!--</div>-->

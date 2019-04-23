@@ -1,0 +1,79 @@
+using System;
+using MagicBox;
+using MagicBox.Core;
+
+namespace SmartOffice.Models
+{
+    /// <summary>
+    /// 差旅费申请明细
+    /// </summary>
+    public interface IBusinesstravelLine : IBusinessObjectBase , IDocumentLine
+    {
+        #region properties
+        
+        /// <summary>
+        /// 金额
+        /// </summary>
+        System.Decimal  Amount { get; set; }
+        
+        /// <summary>
+        /// 单据张数
+        /// </summary>
+        System.Int32?  Count { get; set; }
+        
+        /// <summary>
+        /// 图片路径
+        /// </summary>
+        System.String  Imgs { get; set; }
+        
+        /// <summary>
+        /// 报销日期
+        /// </summary>
+        System.DateTime  DocDate { get; set; }
+        
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        System.String  BusinesstravelTypeCode { get; set; }
+        
+        /// <summary>
+        /// 报销类型名称
+        /// </summary>
+        System.String  BusinesstravelTypeName { get; set; }
+        
+        /// <summary>
+        /// 明细分类
+        /// </summary>
+        Enumerator.emDetailType  DetailType { get; set; }
+        
+        /// <summary>
+        /// 出发日期
+        /// </summary>
+        System.DateTime?  DocDateStart { get; set; }
+        
+        /// <summary>
+        /// 到达日期
+        /// </summary>
+        System.DateTime?  DocDateArrive { get; set; }
+        
+        /// <summary>
+        /// 出发地点
+        /// </summary>
+        System.String  StartPlace { get; set; }
+        
+        /// <summary>
+        /// 达到地点
+        /// </summary>
+        System.String  ArrivePlace { get; set; }
+        
+        /// <summary>
+        /// 交通工具类型
+        /// </summary>
+        Enumerator.emTrafficType?  TrafficType { get; set; }
+        
+        #endregion
+        #region Collection
+		
+        #endregion
+    }
+}

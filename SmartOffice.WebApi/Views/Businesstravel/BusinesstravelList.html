@@ -1,0 +1,104 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">报销单</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="ReimbursementList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,searchEvent:searchEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="ReimbursementList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <!--<th width="23">
+        <input type="checkbox">
+    </th>-->
+
+                                            <th width="80" data-field="DocEntry">单据编号</th>
+                                            <th width="100" data-field="OrganizationName">部门名称</th>
+                                            <th width="100" data-field="InvCompanyName">所属公司</th>
+                                            <th width="100" data-field="DocDate">报销日期</th>
+                                            <th width="80" data-field="Amount">报销金额</th>
+                                            <th width="80" data-field="BaseEntry">申请单号</th>
+                                            <th width="60" data-field="Approve">审批</th>
+                                            <th width="60" data-field="ApproveStatus">审批状态</th>
+                                            <th width="80" data-field="Canceled">取消</th>
+                                            <th width="80" data-field="Closed">关闭</th>
+                                            <th width="80" data-field="DocStatus">单据状态</th>
+                                            <th width="120" data-field="Remarks">备注</th>
+                                            <th width="60" data-field="Creator">创建人</th>
+                                            <th width="80" data-field="CreateDate">创建时间</th>
+                                            <th width="60" data-field="Updator">更新人</th>
+                                            <th width="80" data-field="UpdateDate">更新时间</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:ReimbursementList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <!--<th width="23">
+        <input type="checkbox" data-bind="checked:Choosed">
+    </th>-->
+
+                                            <td width="80">
+                                                <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="100" data-bind="text:OrganizationName"></td>
+                                            <td width="100" data-bind="text:InvCompanyName"></td>
+                                            <td width="100" data-bind="text:DocDate"></td>
+                                            <td width="80" data-bind="text:Amount"></td>
+                                            <td width="80" data-bind="text:BaseEntry"></td>
+
+                                            <td width="60">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Approve" />
+                                            </td>
+                                            <td width="60">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emApproveStatus,optionsText:'Name',optionsValue:'Code',value:ApproveStatus" />
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Canceled" />
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Closed" />
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code',value:DocStatus" />
+                                            </td>
+                                            <td width="120" data-bind="text:Remarks"></td>
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="80" data-bind="text:CreateDate"></td>
+                                            <td width="60" data-bind="text:Updator"></td>
+                                            <td width="80" data-bind="text:UpdateDate"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

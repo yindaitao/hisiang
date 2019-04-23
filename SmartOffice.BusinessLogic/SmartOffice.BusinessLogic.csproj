@@ -78,6 +78,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BacklogManager.cs" />
+    <Compile Include="BusinesstravelManager.cs" />
+    <Compile Include="BusinesstravelRequestManager.cs" />
     <Compile Include="Common\Common.cs" />
     <Compile Include="Common\DESEncrypt.cs" />
     <Compile Include="Common\DocumentData.cs" />

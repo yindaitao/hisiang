@@ -1,0 +1,164 @@
+using System;
+using MagicBox;
+using MagicBox.Core;
+
+namespace SmartOffice.Models
+{
+    /// <summary>
+    /// 差旅费申请
+    /// </summary>
+    public interface IBusinesstravel : IBusinessObjectBase , IDocument, IApprove
+    {
+        #region properties
+        
+        /// <summary>
+        /// 创建人名称
+        /// </summary>
+        System.String  Creator { get; set; }
+        
+        /// <summary>
+        /// 更新人名称
+        /// </summary>
+        System.String  Updator { get; set; }
+        
+        /// <summary>
+        /// 出差事由
+        /// </summary>
+        System.String  Reasons { get; set; }
+        
+        /// <summary>
+        /// 出差天数
+        /// </summary>
+        System.Decimal  Days { get; set; }
+        
+        /// <summary>
+        /// 支付方式
+        /// </summary>
+        Enumerator.emPayType  PayType { get; set; }
+        
+        /// <summary>
+        /// 账号
+        /// </summary>
+        System.String  AccountNumber { get; set; }
+        
+        /// <summary>
+        /// 受理单位(银行)
+        /// </summary>
+        System.String  AcceptingUnit { get; set; }
+        
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        System.String  OrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        System.String  OrganizationName { get; set; }
+        
+        /// <summary>
+        /// 金额
+        /// </summary>
+        System.Decimal  Amount { get; set; }
+        
+        /// <summary>
+        /// 预借金额
+        /// </summary>
+        System.Decimal  BorrowAmount { get; set; }
+        
+        /// <summary>
+        /// 补领金额
+        /// </summary>
+        System.Decimal  ReceiveAmount { get; set; }
+        
+        /// <summary>
+        /// 退还金额
+        /// </summary>
+        System.Decimal  ReturnAmount { get; set; }
+        
+        /// <summary>
+        /// 图片路径
+        /// </summary>
+        System.String  Imgs { get; set; }
+        
+        /// <summary>
+        /// 报销日期
+        /// </summary>
+        System.DateTime  DocDate { get; set; }
+        
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        System.String  BusinesstravelTypeCode { get; set; }
+        
+        /// <summary>
+        /// 报销类型名称
+        /// </summary>
+        System.String  BusinesstravelTypeName { get; set; }
+        
+        /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        System.String  BaseType { get; set; }
+        
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        System.Int32?  BaseEntry { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
+        
+        /// <summary>
+        /// 所属公司Id
+        /// </summary>
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
+        /// 所属公司
+        /// </summary>
+        System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 所属部门Id
+        /// </summary>
+        System.String  InvOrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 所属部门名称
+        /// </summary>
+        System.String  InvOrganizationName { get; set; }
+        
+        /// <summary>
+        /// 费用类型Code
+        /// </summary>
+        System.String  CostTypeCode { get; set; }
+        
+        /// <summary>
+        /// 费用类型名称
+        /// </summary>
+        System.String  CostTypeName { get; set; }
+        
+        /// <summary>
+        /// 所属部门
+        /// </summary>
+        System.String  InvDepartment { get; set; }
+        
+        #endregion
+        #region Collection
+		
+        /// <summary>
+        /// 差旅费申请明细集合
+        /// </summary>
+        IBusinesstravelLines BusinesstravelLines { get; }
+		
+        #endregion
+    }
+}

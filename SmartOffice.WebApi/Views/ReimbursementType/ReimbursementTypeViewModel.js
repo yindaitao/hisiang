@@ -57,7 +57,7 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ChooseFormList'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() },
+                                                //{ FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() },
                                             ],
                                         },
                                     };

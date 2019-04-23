@@ -289,6 +289,16 @@
     <Content Include="Views\Borrow\BorrowList.html" />
     <Content Include="Views\Borrow\BorrowListViewModel.js" />
     <Content Include="Views\Borrow\BorrowViewModel.js" />
+    <Content Include="Views\BusinesstravelRequest\BusinesstravelRequest.css" />
+    <Content Include="Views\BusinesstravelRequest\BusinesstravelRequest.html" />
+    <Content Include="Views\BusinesstravelRequest\BusinesstravelRequestList.html" />
+    <Content Include="Views\BusinesstravelRequest\BusinesstravelRequestListViewModel.js" />
+    <Content Include="Views\BusinesstravelRequest\BusinesstravelRequestViewModel.js" />
+    <Content Include="Views\Businesstravel\Businesstravel.css" />
+    <Content Include="Views\Businesstravel\Businesstravel.html" />
+    <Content Include="Views\Businesstravel\BusinesstravelList.html" />
+    <Content Include="Views\Businesstravel\BusinesstravelListViewModel.js" />
+    <Content Include="Views\Businesstravel\BusinesstravelViewModel.js" />
     <Content Include="Views\Company\CompanyList.html" />
     <Content Include="Views\Company\CompanyListViewModel.js" />
     <Content Include="Views\Company\CompanyViewModel.js" />
@@ -425,6 +435,8 @@
     <Content Include="Scripts\jquery-2.2.4.min.map" />
     <Content Include="Views\Company\company.css" />
     <Content Include="Views\Company\Company.html" />
+    <Content Include="Views\Models\BusinesstravelModel.js" />
+    <Content Include="Views\Models\BusinesstravelRequestModel.js" />
     <Content Include="Views\ReimbursementType\ReimbursementType.css" />
     <Content Include="Views\ReimbursementType\ReimbursementType.html" />
     <Content Include="Views\ReimbursementType\ReimbursementTypeList.html" />
@@ -803,6 +815,8 @@
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\BorrowController.cs" />
     <Compile Include="Controllers\BorrowRequestController.cs" />
+    <Compile Include="Controllers\BusinesstravelController.cs" />
+    <Compile Include="Controllers\BusinesstravelRequestController.cs" />
     <Compile Include="Controllers\ExpendController.cs" />
     <Compile Include="Controllers\LeaveRequestController.cs" />
     <Compile Include="Controllers\LeaveController.cs" />
@@ -849,6 +863,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="components\MagicBox\gridView\img\" />
+    <Folder Include="Views\NewFolder2\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
