@@ -17,7 +17,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="objType"></param>
         /// <param name="FieldValue"></param>
         /// <returns></returns>
-        public IList<Stage> GetApprovalStage(string objType, int FieldValue)
+        public IList<Stage> GetApprovalStage(string templateId, int FieldValue)
         {
             var stageList = new List<Stage>();
             stageList.Add(new Stage
@@ -28,9 +28,9 @@ namespace MagicBox.BusinessLogic
             #region
             var cri = new Criteria();
             var con = cri.Conditions.New();
-            con.FieldName = "BusinessType";
+            con.FieldName = "Code";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = objType;
+            con.ConditionValue = templateId;
 
             var parser = new BusinessObjectParser();
             var result = parser.Search<IApprovalTemplate>(cri);
@@ -63,9 +63,9 @@ namespace MagicBox.BusinessLogic
                     #region 审批记录
                     cri = new Criteria();
                     con = cri.Conditions.New();
-                    con.FieldName = "BusinessType";
+                    con.FieldName = "Template";
                     con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = objType;
+                    con.ConditionValue = templateId;
                     con.Relationship = Relationship.AND;
                     con = cri.Conditions.New();
                     con.FieldName = "BusinessOrderNo";

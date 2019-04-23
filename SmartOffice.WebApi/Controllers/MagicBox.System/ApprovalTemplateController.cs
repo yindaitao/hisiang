@@ -73,7 +73,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ApprovalStageManager();
-                return manager.GetApprovalStage(requst.objType, requst.FieldValue);
+                return manager.GetApprovalStage(requst.templateId, requst.FieldValue);
             }
             catch (Exception ex)
             {
@@ -83,7 +83,7 @@ namespace MagicBox.Controllers
 
         public class approvalRequest
         {
-            public string objType { get; set; }
+            public string templateId { get; set; }
             public int FieldValue { get; set; }
         }
     }

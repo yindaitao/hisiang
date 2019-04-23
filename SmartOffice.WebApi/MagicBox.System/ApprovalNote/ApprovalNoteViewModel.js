@@ -53,11 +53,11 @@ define(['Enumerator', 'ApprovalNoteModel'],
                             self.ApprovalNote.Approver(app.user.userId());
                             self.ApprovalNote.ApproverName(app.user.userName());
 
-                            var criteria = {
-                                objType: self.ApprovalNote.BusinessType(),
+                            var request = {
+                                templateId: self.ApprovalNote.Template(),
                                 FieldValue: self.ApprovalNote.BusinessOrderNo()
                             };
-                            var result = Common.Utilities.ajaxAsync("api/ApprovalTemplate/GetApprovalStage", criteria);
+                            var result = Common.Utilities.ajaxAsync("api/ApprovalTemplate/GetApprovalStage", request);
 
                             ko.mapping.fromJS(result, {}, self.approvalStage);
 
