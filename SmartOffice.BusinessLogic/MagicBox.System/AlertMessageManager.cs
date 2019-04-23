@@ -306,7 +306,7 @@ namespace MagicBox.BusinessLogic
                 .Replace("{DocEntry}", TargetEntry.ToString())
                 .Replace("{first}", Message)//"您好，你有一个申请(XXX步)已完成审批"
                 .Replace("{keyword1}", RequestType)
-                .Replace("{keyword2}", "申请单号:" + TargetEntry.ToString() + "  金额:" + Amount)
+                .Replace("{keyword2}", "申请单号:" + TargetEntry.ToString())
                 .Replace("{keyword3}", ApproveStatus)
                 .Replace("{keyword4}", ApproveContents)
                 .Replace("{keyword5}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))

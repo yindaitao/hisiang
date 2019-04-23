@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">个人报销申请单</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">个人报销申请</h4>
                 </div>
                 <div class="viewform-body small">
                     <div class="ReimbursementRequest-frame">
@@ -67,17 +67,15 @@
                                                     <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:ReimbursementRequest.DocEntry,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
-
                                         </div>
-
                                     </div>
 
                                     <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-sm-3">
+                                            <div class="col-sm-2">
                                                 <label class="control-label">报销日期</label>
                                             </div>
-                                            <div class="col-sm-9">
+                                            <div class="col-sm-10">
                                                 <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="报销日期" data-bind="value:ReimbursementRequest.DocDate,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
@@ -86,12 +84,26 @@
                             </div>
                             <div class="row">
                                 <div class="row">
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-sm-4">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">费用类型</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <!--<input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="费用类型" data-bind="value:ReimbursementRequest.DocEntry,valueUpdate:'afterkeydown'" />-->
+                                                    <select id="_payType" class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:ReimbursementRequest.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
                                                 <label class="control-label">支付方式</label>
                                             </div>
-                                            <div class="col-sm-8">
+                                            <div class="col-sm-10">
                                                 <div class="input-class">
                                                     <select id="_payType" class="form-control input-xs"
                                                             data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:ReimbursementRequest.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
@@ -99,7 +111,13 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="row">
+
+                                    <!--<div class="col-md-4">
                                         <div class="row">
                                             <div class="col-sm-4">
                                                 <label class="control-label">卡号(账号)</label>
@@ -120,19 +138,30 @@
                                                 <input id="_AcceptingUnit" class="form-control input-text input-xs" type="text" placeholder="受理单位(银行)" data-bind="value:ReimbursementRequest.AcceptingUnit,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="col-md-4">
+                                    </div>-->
+                                    <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-sm-5">
+                                            <div class="col-sm-2">
                                                 <label class="control-label">所属公司</label>
                                             </div>
-                                            <div class="col-sm-7">
+                                            <div class="col-sm-10">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:ReimbursementRequest.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
                                                                            changedEvent:changeOrganizationNameEvent"></my-inputselectbox>
                                             </div>
                                         </div>
                                     </div>
-
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">所属部门</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:ReimbursementRequest.InvCompanyName,bindTitle:'所属部门',selectEvent:selectOrganizationNameEvent.bind(null,null),
+                                                changedEvent:changeOrganizationNameEvent"></my-inputselectbox>-->
+                                                <input id="_AcceptingUnit" class="form-control input-text input-xs" type="text" placeholder="所属部门" data-bind="value:ReimbursementRequest.AcceptingUnit,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row">
@@ -147,10 +176,11 @@
                                         <thead>
                                             <tr>
                                                 <th width="30">#</th>
-                                                <th width="100">报销类型</th>
+                                                <th width="100">费用名称</th>
                                                 <th width="120">报销日期</th>
                                                 <th width="80">金额</th>
-                                                <th width="200">备注</th>
+                                                <th width="100">单据张数</th>
+                                                <!--<th width="200">备注</th>-->
                                                 <!--<td width="100">test</td>-->
                                                 <th width="100">上传附件</th>
                                                 <th width="100">查看附件</th>
@@ -161,15 +191,16 @@
                                         <tbody id="_tbody" data-bind="foreach:ReimbursementRequest.ReimbursementRequestLines">
                                             <tr>
                                                 <th width="30" data-bind="text:$index()+1"></th>
+
                                                 <td width="100">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder-'+($index()+1),
                                                                                                 bindField:ReimbursementTypeName,
-                                                                                                bindTitle:'报销类型',
+                                                                                                bindTitle:'费用名称',
                                                                                                 selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
                                                                                                 changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
                                                     </my-inputselectbox>
                                                 </td>
-                                                
+
                                                 <td width="120">
                                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
                                                        bindField:DocDate,bindTitle:'报销日期'"></my-inputdatebox>
@@ -177,12 +208,15 @@
                                                 <td width="80">
                                                     <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </td>
-                                                <td width="200">
-                                                    <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                                <td width="100">
+                                                    <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </td>
+                                                <!--<td width="200">
+                                                    <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                                </td>-->
                                                 <!--<td width="100">
-        <input data-bind="value:Common.Utilities.isEmpty($data.Imgs())" />
-    </td>-->
+                                                    <input data-bind="value:Common.Utilities.isEmpty($data.Imgs())" />
+                                                </td>-->
                                                 <td width="100">
                                                     <my-upload id="HtmlStringTemplate-upload" data-bind="visible:($parent.ReimbursementRequest.Approve()!=='Yes'&&$parent.ReimbursementRequest.Canceled()!=='Yes')"
                                                                params="element:'HtmlStringTemplate-upload'
@@ -192,7 +226,7 @@
                                                     </my-upload>
                                                 </td>
                                                 <td width="100">
-                                                    <input id='showImgsWindow'+$inedx class="btnShowImages" type="button" value="查看" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===false,click:$parent.imgShowEvent,disabled:false" />
+                                                    <input id='showImgsWindow' +$inedx class="btnShowImages" type="button" value="查看" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===false,click:$parent.imgShowEvent,disabled:false" />
                                                 </td>
                                                 <td width="30">
                                                     <button type="button" class="btn btn-default btn-xs"

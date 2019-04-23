@@ -566,7 +566,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "DataType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
+                                //{ FieldName: "DataType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
