@@ -153,6 +153,22 @@ namespace SmartOffice
 
         }
 
+        /// <summary>
+        /// 所属类型
+        /// </summary>
+        public enum emDTCostType
+        {
+
+            [Value("P")]
+            [Description("个人类型")]
+            Person,
+
+            [Value("S")]
+            [Description("分摊类型")]
+            Share,
+
+        }
+
     }
 }
 

@@ -17,6 +17,11 @@ namespace SmartOffice.Models
         System.Decimal  Amount { get; set; }
         
         /// <summary>
+        /// 单据张数
+        /// </summary>
+        System.Int32?  Count { get; set; }
+        
+        /// <summary>
         /// 图片路径
         /// </summary>
         System.String  Imgs { get; set; }

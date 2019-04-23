@@ -43,13 +43,13 @@
                         <div class="row" data-bind="allDisable:OrderEdit">
                             <div class="row">
                                 <div class="row">
-                                    <div class="col-md-8">
+                                    <div class="col-md-6">
                                         <div class="row">
 
                                             <div class="col-sm-2">
                                                 <label class="control-label">单据号</label>
                                             </div>
-                                            <div class="col-sm-6">
+                                            <div class="col-sm-10">
                                                 <div class="input-class">
                                                     <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Reimbursement.DocEntry,valueUpdate:'afterkeydown'" />
                                                 </div>
@@ -59,12 +59,12 @@
 
                                     </div>
 
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-sm-3">
+                                            <div class="col-sm-2">
                                                 <label class="control-label">报销日期</label>
                                             </div>
-                                            <div class="col-sm-8">
+                                            <div class="col-sm-10">
                                                 <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="报销日期" data-bind="value:Reimbursement.DocDate,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
@@ -73,7 +73,38 @@
                             </div>
                             <div class="row">
                                 <div class="row">
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">费用类型</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <!--<input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="费用类型" data-bind="value:ReimbursementRequest.DocEntry,valueUpdate:'afterkeydown'" />-->
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" data-bind="value:Reimbursement.CostTypeName,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">支付方式</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" data-bind="value:Reimbursement.PayType,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="row">
+
+                                    <!--<div class="col-md-4">
                                         <div class="row">
                                             <div class="col-sm-4">
                                                 <label class="control-label">支付方式</label>
@@ -85,8 +116,8 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="col-md-4">
+                                    </div>-->
+                                    <!--<div class="col-md-4">
                                         <div class="row">
                                             <div class="col-sm-4">
                                                 <label class="control-label">卡号(账号)</label>
@@ -107,24 +138,50 @@
                                                 <input id="_AcceptingUnit" disabled="disabled" class="form-control input-text input-xs" type="text" placeholder="受理单位(银行)" data-bind="value:Reimbursement.AcceptingUnit,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
+                                    </div>-->
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">所属公司</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" data-bind="value:Reimbursement.InvCompanyName,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
                                     </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">所属部门</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:ReimbursementRequest.InvCompanyName,bindTitle:'所属部门',selectEvent:selectOrganizationNameEvent.bind(null,null),
+                                                changedEvent:changeOrganizationNameEvent"></my-inputselectbox>-->
+                                                <input id="_AcceptingUnit" class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:Reimbursement.InvDepartment,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
                                 </div>
                             </div>
                             <div class="row">
                                 <!--<div class="row">
-            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent, enable:Reimbursement.UIStatus()==='New'">添加行</button>
-            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent, enable:Reimbursement.UIStatus()==='New'">删除行</button>
-        </div>-->
+                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent, enable:Reimbursement.UIStatus()==='New'">添加行</button>
+                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent, enable:Reimbursement.UIStatus()==='New'">删除行</button>
+                                </div>-->
                                 <!--<hr />-->
                                 <div id="HtmlStringTemplate-gridview" class="ReimbursementLines-gridview">
                                     <table>
                                         <thead>
                                             <tr>
                                                 <th width="30">#</th>
-                                                <th width="100">报销类型</th>
+                                                <th width="100">费用名称</th>
                                                 <th width="120">报销日期</th>
                                                 <th width="80">金额</th>
-                                                <th width="200">备注</th>
+                                                <th width="100">单据张数</th>
+                                                <!--<th width="200">备注</th>-->
                                                 <!--<th width="50">附件</th>-->
                                                 <th width="100">查看附件</th>
                                                 <th width="30">下载</th>
@@ -137,7 +194,7 @@
                                                 <td width="100" disabled="disabled">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder-'+($index()+1),
                                                                                                 bindField:ReimbursementTypeName,
-                                                                                                bindTitle:'报销类型',
+                                                                                                bindTitle:'费用名称',
                                                                                                 selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
                                                                                                 changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
                                                     </my-inputselectbox>
@@ -149,9 +206,12 @@
                                                 <td width="80">
                                                     <input type="text" data-bind="value:Amount,valueUpdate:'afterkeydown'" disabled="disabled">
                                                 </td>
-                                                <td width="200">
-                                                    <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'" disabled="disabled">
+                                                <td width="100">
+                                                    <input type="text" data-bind="value:Count,valueUpdate:'afterkeydown'" disabled="disabled">
                                                 </td>
+                                                <!--<td width="200">
+                                                    <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'" disabled="disabled">
+                                                </td>-->
                                                 <!--<td width="50">
                                                     <my-upload id="HtmlStringTemplate-upload" data-bind="visible:false"
                                                                params="element:'HtmlStringTemplate-upload'
@@ -191,21 +251,21 @@
                                     <textarea class="form-control input-xs" rows="5" data-bind="value:Reimbursement.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                 </div>
                                 <!--<div class="col-sm-2 col-sm-offset-1">
-            <div class="ReimbursementImage">
-                <img id="HtmlStringTemplate-Attachment" class="ReimbursementImage"
-                     data-bind="attr:{src:Reimbursement.Imgs},click:showAttaEvent.bind($element,$element)" />
-            </div>
-        </div>
-        <div class="col-sm-1">
-            <div class="row">
-                <my-upload id="HtmlStringTemplate-upload"
-                           params="element:'HtmlStringTemplate-upload'
-                                    ,title:'上传附件'
-                                    ,autoClosedUploadForm:true
-                                    ,successCallback:uploadComplated
-                                    ,allwaysShow:true" style="display:inline-block">上传</my-upload>
-            </div>
-        </div>-->
+                                    <div class="ReimbursementImage">
+                                        <img id="HtmlStringTemplate-Attachment" class="ReimbursementImage"
+                                             data-bind="attr:{src:Reimbursement.Imgs},click:showAttaEvent.bind($element,$element)" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-1">
+                                    <div class="row">
+                                        <my-upload id="HtmlStringTemplate-upload"
+                                                   params="element:'HtmlStringTemplate-upload'
+                                                            ,title:'上传附件'
+                                                            ,autoClosedUploadForm:true
+                                                            ,successCallback:uploadComplated
+                                                            ,allwaysShow:true" style="display:inline-block">上传</my-upload>
+                                    </div>
+                                </div>-->
                             </div>
                         </div>
                         <div class="row">
