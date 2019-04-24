@@ -142,19 +142,29 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             var _uiStatus = ""; var _status = "";
                             for (var i in self.BusinesstravelRequest.BusinesstravelRequestLines()) {
                                 var line = self.BusinesstravelRequest.BusinesstravelRequestLines()[i];
-                                if (line.DetailType() === "T") {
+                                if (line.DetailType() === "T" || line.DetailType() === "交通费用") {
                                     self.sum.amountT((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
                                 }
-                                if (line.DetailType() === "O") {
+                                if (line.DetailType() === "O" || line.DetailType() === "其他费用") {
                                     self.sum.amountO((Common.Convert.ToDouble(self.sum.amountO()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
                                 }
                                 self.sum.amount((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(self.sum.amountO())).toFixed(2));
                                 _uiStatus = line.UIStatus(); _status = line.Status();
                             }
+                            
                             //记录状态
                             //var uiStatus = self.BusinesstravelRequest.UIStatus();
                             //var status = self.BusinesstravelRequest.Status();
+
                             self.BusinesstravelRequest.Amount(self.sum.amount);
+                            if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) >= 0) {
+                                self.BusinesstravelRequest.ReceiveAmount(parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount()));
+                                self.BusinesstravelRequest.ReturnAmount(0);
+                            }
+                            if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) < 0) {
+                                self.BusinesstravelRequest.ReceiveAmount(0);
+                                self.BusinesstravelRequest.ReturnAmount(parseFloat(self.BusinesstravelRequest.BorrowAmount()) - parseFloat(self.sum.amount()));
+                            }
                             //回写状态
                             self.BusinesstravelRequest.UIStatus(_uiStatus);
                             self.BusinesstravelRequest.Status(_status);
@@ -172,12 +182,16 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
             };
             /*=================================================================================================*/
 
+
+
             self.sum = {
                 //金额
                 amount: ko.observable(0),
                 amountT: ko.observable(0),
                 amountO: ko.observable(0),
             }
+            self.BusinesstravelRequest.BorrowAmount = ko.observable(0);
+            
 
             //关闭
             self.closing = function (data, event) {
@@ -216,7 +230,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
 
             //事件处理
             {
-                
+
                 //图片展示
                 self.imgShowEvent = function (value) {
                     var args = {
@@ -287,7 +301,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             app.message("报销类型或金额为空");
                             return false;
                         }
-                        self.BusinesstravelRequest.Days(10);
                         var submitUrl = "api/BusinesstravelRequest/Add";
                         if (self.BusinesstravelRequest.UIStatus() === "Modify") {
                             submitUrl = "api/BusinesstravelRequest/Update";
@@ -400,6 +413,97 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                     }
                 };
 
+                {
+
+                    /////////////费用类型/////////////////////////////////////////////////////////
+                    {
+                        //获取执行人
+                        self.selectCostTypeNameEvent = function (line, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                                ];
+                                //if (conditions) {
+                                //    conds = conditions;
+                                //}
+                                var args = {
+                                    url: "api/CostType/GetRecords",
+                                    isSingle: true,
+                                    title: "费用类型",
+                                    searchField: "名称",
+                                    primaryKey: "CostTypeName",
+                                    init: {
+                                        fields: [
+                                            { name: "CostTypeCode", description: "费用编码", width: 80 },
+                                            { name: "CostTypeName", description: "费用名称", width: 250 }
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.CostTypeCode = ko.observable(entity.CostTypeCode);
+                                        myself.CostTypeName = ko.observable(entity.CostTypeName);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        self.BusinesstravelRequest.CostTypeCode(selectedData.CostTypeCode);
+                                        self.BusinesstravelRequest.CostTypeName(selectedData.CostTypeName);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        //    line.InvCompanyId(null);
+                                        //    line.InvCompanyName(null);
+                                        //}
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //执行人的值改变时触发
+                        self.changeCostTypeNameEvent = function (line, value) {
+                            try {
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions,
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        line.CostTypeCode(response.data[0].CostTypeCode);
+                                        line.CostTypeName(response.data[0].CostTypeName);
+                                    } else {
+                                        self.selectCostTypeNameEvent(line, conditions)
+                                    }
+                                } else {
+                                    line.CostTypeCode(null);
+                                    line.CostTypeName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        }
+                    }
+                }
 
                 //选择组织机构
                 {

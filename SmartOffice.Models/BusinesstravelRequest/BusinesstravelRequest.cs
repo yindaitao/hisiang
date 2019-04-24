@@ -261,7 +261,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emFinalState>("FinalState"); }
             set { this.SetPropertyValue<Enumerator.emFinalState>("FinalState", value); }
         }
-        
+
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ItemType", DbType = typeof(String), DefaultValue = "P")]
+        public Enumerator.emItemType ItemType
+        {
+            get { return this.GetPropertyValue<Enumerator.emItemType>("ItemType"); }
+            set { this.SetPropertyValue<Enumerator.emItemType>("ItemType", value); }
+        }
+
         /// <summary>
         /// 部门编码
         /// </summary>

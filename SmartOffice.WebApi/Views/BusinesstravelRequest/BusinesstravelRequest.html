@@ -91,9 +91,8 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <!--<input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="费用类型" data-bind="value:BusinesstravelRequest.DocEntry,valueUpdate:'afterkeydown'" />-->
-                                                    <select id="_payType" class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:BusinesstravelRequest.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:BusinesstravelRequest.CostTypeName,bindTitle:'费用类型',selectEvent:selectCostTypeNameEvent.bind(null,null),
+                                                                           changedEvent:changeCostTypeNameEvent"></my-inputselectbox>
                                                 </div>
                                             </div>
                                         </div>
@@ -170,7 +169,35 @@
                                     </div>
                                 </div>
                             </div>
-
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">报销类型</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <select class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emItemType,optionsText:'Name',optionsValue:'Code',value:BusinesstravelRequest.ItemType,optionsCaption:'请选择'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">出差天数</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <input type="text" class="form-control input-text input-xs" data-bind="value:BusinesstravelRequest.Days,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
                             <label>交通费用</label>
                             <div class="row">
                                 <div class="row">
@@ -218,14 +245,14 @@
                                                        bindField:DocDateStart,bindTitle:'出发日期'"></my-inputdatebox>
                                                 </td>
                                                 <td width="120">
-                                                    <input type="text" class="input-xs" data-bind="value:StartPlace,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                    <input type="text" class="input-xs" data-bind="value:StartPlace,valueUpdate:'afterkeydown'">
                                                 </td>
                                                 <td width="120">
                                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1),
                                                        bindField:DocDateArrive,bindTitle:'到达日期'"></my-inputdatebox>
                                                 </td>
                                                 <td width="120">
-                                                    <input type="text" class="input-xs" data-bind="value:ArrivePlace,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                    <input type="text" class="input-xs" data-bind="value:ArrivePlace,valueUpdate:'afterkeydown'">
                                                 </td>
                                                 <td width="120">
                                                     <select id="_payType" class="form-control input-xs"
@@ -409,7 +436,7 @@
                                     <label class="control-label">预借旅费</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="预借旅费" data-bind="value:BusinesstravelRequest.BorrowAmount" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                    <input class="form-control input-xs" type="text" placeholder="预借旅费" data-bind="value:BusinesstravelRequest.BorrowAmount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                 </div>
                             </div>
                             <div class="col-sm-2">

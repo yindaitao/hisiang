@@ -113,7 +113,22 @@ define([], function () {
 					}
 				}
 			}, self.Remarks);
-			
+
+            //报销类型
+            self.ItemType = ko.observable(entity.ItemType);
+            self.ItemType.subscribe(function (oldValue) {
+                //todo
+            }, self.ItemType, "beforeChange");
+            self.ItemType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ItemType);
+
 			//行状态
 			self.LineStatus = ko.observable(entity.LineStatus);
 			self.LineStatus.subscribe(function (oldValue) {

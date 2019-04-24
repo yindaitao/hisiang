@@ -80,7 +80,12 @@ namespace SmartOffice.Models
         /// 图片路径
         /// </summary>
         System.String  Imgs { get; set; }
-        
+
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        Enumerator.emItemType ItemType { get; set; }
+
         /// <summary>
         /// 报销日期
         /// </summary>
