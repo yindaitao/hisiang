@@ -850,6 +850,61 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 }
             }
 
+
+            //选择部门
+            self.OrganizationParentEvent = function () {
+                try {
+                    app.loading(true);
+                    var treeId = "#" + self.modelId + "-Organizationtree";
+                    MagicBox.Tree.initializer(treeId);
+                    var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                    //使用正则全部匹配
+                    var reg = new RegExp("HtmlStringTemplate", "g");
+                    var newString = self.modelId;
+                    htmlContent = htmlContent.replace(reg, newString);
+
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            LoadChildren: "NoLoad",
+                            Conditions: [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                            ],
+                        },
+                    };
+
+                    var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                    var organizationUser = ko.mapping.fromJS(result);
+
+                    var args = {
+                        init: {
+                            title: "组织机构",
+                            data: {
+                                organizationUser: organizationUser,
+                            },
+                            htmlContent: htmlContent
+                        },
+                        bindEventHandle: {
+                            confirm: function () {
+                                var thisSelf = this;
+                                var element = $(treeId + ".tree .selectedItem");
+                                var line = ko.dataFor(element[0]);
+                                self.ReimbursementRequest.InvOrganizationCode(line.code());
+                                self.ReimbursementRequest.InvOrganizationName(line.name());
+                                thisSelf.closing();
+                            },
+                            cancel: function () {
+                                var thisSelf = this;
+                                thisSelf.closing();
+                            }
+                        }
+                    };
+                    Common.message.ShowCustomer(app, args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
         };
         return ReimbursementRequestViewModel;
     });

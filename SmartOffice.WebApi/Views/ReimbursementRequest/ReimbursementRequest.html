@@ -164,9 +164,9 @@
                                                 <label class="control-label">所属部门</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:ReimbursementRequest.InvCompanyName,bindTitle:'所属部门',selectEvent:selectOrganizationNameEvent.bind(null,null),
-                                                changedEvent:changeOrganizationNameEvent"></my-inputselectbox>-->
-                                                <input id="_AcceptingUnit" class="form-control input-text input-xs" type="text" placeholder="所属部门" data-bind="value:ReimbursementRequest.InvDepartment,valueUpdate:'afterkeydown'" />
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:ReimbursementRequest.InvOrganizationName,bindTitle:'所属部门',selectEvent:OrganizationParentEvent,
+                                                changedEvent:OrganizationParentEvent"></my-inputselectbox>
+                                                
                                             </div>
                                         </div>
                                     </div>
