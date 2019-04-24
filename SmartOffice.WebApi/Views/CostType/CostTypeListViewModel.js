@@ -116,7 +116,7 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                                 //line.UIStatus("Delete");
                                 Common.Utilities.ajax("api/CostType/Save", ko.toJSON(cacheArr), function (response) {
                                     self.CostTypeGridView.refresh();
-                                    app.message("操作功能！");
+                                    app.message("删除成功！");
                                     app.loading(false);
                                 }, function (error) {
                                     app.message(error);
