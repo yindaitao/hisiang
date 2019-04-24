@@ -220,11 +220,11 @@ define([], function () {
 			}, self.DocDate);
 			
 			//报销类型
-			self.BusinesstravelTypeCode = ko.observable(entity.BusinesstravelTypeCode);
-			self.BusinesstravelTypeCode.subscribe(function (oldValue) {
+			self.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
+			self.ReimbursementTypeCode.subscribe(function (oldValue) {
 				//todo
-			}, self.BusinesstravelTypeCode, "beforeChange");
-			self.BusinesstravelTypeCode.subscribe(function (newValue) {
+			}, self.ReimbursementTypeCode, "beforeChange");
+			self.ReimbursementTypeCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -232,14 +232,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BusinesstravelTypeCode);
+			}, self.ReimbursementTypeCode);
 			
 			//报销类型名称
-			self.BusinesstravelTypeName = ko.observable(entity.BusinesstravelTypeName);
-			self.BusinesstravelTypeName.subscribe(function (oldValue) {
+			self.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+			self.ReimbursementTypeName.subscribe(function (oldValue) {
 				//todo
-			}, self.BusinesstravelTypeName, "beforeChange");
-			self.BusinesstravelTypeName.subscribe(function (newValue) {
+			}, self.ReimbursementTypeName, "beforeChange");
+			self.ReimbursementTypeName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -247,7 +247,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BusinesstravelTypeName);
+			}, self.ReimbursementTypeName);
 			
 			//明细分类
 			self.DetailType = ko.observable(entity.DetailType);
@@ -849,11 +849,11 @@ define([], function () {
 			}, self.DocDate);
 			
 			//报销类型
-			self.BusinesstravelTypeCode = ko.observable(entity.BusinesstravelTypeCode);
-			self.BusinesstravelTypeCode.subscribe(function (oldValue) {
+			self.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
+			self.ReimbursementTypeCode.subscribe(function (oldValue) {
 				//todo
-			}, self.BusinesstravelTypeCode, "beforeChange");
-			self.BusinesstravelTypeCode.subscribe(function (newValue) {
+			}, self.ReimbursementTypeCode, "beforeChange");
+			self.ReimbursementTypeCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -861,14 +861,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BusinesstravelTypeCode);
+			}, self.ReimbursementTypeCode);
 			
 			//报销类型名称
-			self.BusinesstravelTypeName = ko.observable(entity.BusinesstravelTypeName);
-			self.BusinesstravelTypeName.subscribe(function (oldValue) {
+			self.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+			self.ReimbursementTypeName.subscribe(function (oldValue) {
 				//todo
-			}, self.BusinesstravelTypeName, "beforeChange");
-			self.BusinesstravelTypeName.subscribe(function (newValue) {
+			}, self.ReimbursementTypeName, "beforeChange");
+			self.ReimbursementTypeName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -876,7 +876,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BusinesstravelTypeName);
+			}, self.ReimbursementTypeName);
 			
 			//付费的客户公司Id
 			self.CompanyId = ko.observable(entity.CompanyId);

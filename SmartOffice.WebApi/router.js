@@ -11,8 +11,10 @@
         BorrowListViewModel: "Views/Borrow/BorrowListViewModel",
         BacklogListViewModel: "Views/BacklogList/BacklogListViewModel",
         ExpendTypeListViewModel: "Views/ExpendType/ExpendTypeListViewModel",
+        CostTypeListViewModel: "Views/CostType/CostTypeListViewModel",
         ReimbursementTypeListViewModel: "Views/ReimbursementType/ReimbursementTypeListViewModel",
-        
+        BusinesstravelListViewModel: "Views/Businesstravel/BusinesstravelListViewModel",
+        BusinesstravelRequestListViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestListViewModel"
     }
 });
 define([
@@ -25,7 +27,10 @@ define([
     'BorrowListViewModel',
     'BacklogListViewModel',
     'ExpendTypeListViewModel',
+    'CostTypeListViewModel',
     'ReimbursementTypeListViewModel',
+    'BusinesstravelListViewModel',
+    'BusinesstravelRequestListViewModel',
     'Views/Common.js'
 ], function (
     CompanyListViewModel,
@@ -37,7 +42,10 @@ define([
     BorrowListViewModel,
     BacklogListViewModel,
     ExpendTypeListViewModel,
-    ReimbursementTypeListViewModel
+    CostTypeListViewModel,
+    ReimbursementTypeListViewModel,
+    BusinesstravelListViewModel,
+    BusinesstravelRequestListViewModel
 ) {
         return new function () {
             var self = this;
@@ -131,7 +139,7 @@ define([
                         });
                         break;
                     case "BorrowList":
-                        
+
                         //借款单
                         app.register({
                             modelId: modelId,
@@ -155,6 +163,18 @@ define([
                             }
                         });
                         break;
+                    case "CostType":
+                        //费用类型
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/CostType/CostTypeList.html",
+                            factory: CostTypeListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
                     case "ReimbursementType":
                         //支出类型
                         app.register({
@@ -162,6 +182,30 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/ReimbursementType/ReimbursementTypeList.html",
                             factory: ReimbursementTypeListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "BusinesstravelRequestList":
+                        //支出类型
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/BusinesstravelRequest/BusinesstravelRequestList.html",
+                            factory: BusinesstravelRequestListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "BusinesstravelList":
+                        //支出类型
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Businesstravel/BusinesstravelList.html",
+                            factory: BusinesstravelListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }
