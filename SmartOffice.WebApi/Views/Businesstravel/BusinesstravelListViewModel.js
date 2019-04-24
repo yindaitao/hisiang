@@ -3,29 +3,29 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ReimbursementModel: "Views/Models/ReimbursementModel",
-        ReimbursementViewModel: "Views/Reimbursement/ReimbursementViewModel",
+        BusinesstravelModel: "Views/Models/BusinesstravelModel",
+        BusinesstravelViewModel: "Views/Businesstravel/BusinesstravelViewModel",
     },
 });
-define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
-    function (Enumerator, ReimbursementModel, ReimbursementViewModel) {
-        var ReimbursementListViewModel = function (app, options) {
+define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
+    function (Enumerator, BusinesstravelModel, BusinesstravelViewModel) {
+        var BusinesstravelListViewModel = function (app, options) {
             var self = this;
 
             //模块信息
-            self.myName = "ReimbursementListInfo";
+            self.myName = "BusinesstravelListInfo";
 
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var myReimbursementModel = new ReimbursementModel();
+            var myBusinesstravelModel = new BusinesstravelModel();
 
             //列表
-            self.ReimbursementListGridView = new MagicBox.GridView();
+            self.BusinesstravelListGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.ReimbursementList = ko.observableArray();
+            self.BusinesstravelList = ko.observableArray();
 
             //通用查询条件
             self.Conditions = [
@@ -37,14 +37,14 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
             self.initialize = function () {
                 try {
                     //gridView 初始化
-                    self.ReimbursementListGridView.initializer({
-                        objectName: "ReimbursementListGridView",
+                    self.BusinesstravelListGridView.initializer({
+                        objectName: "BusinesstravelListGridView",
                         tableId: self.modelId + "-gridview",
                     });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.ReimbursementListGridView.loading();
+                        var State = self.BusinesstravelListGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -52,10 +52,10 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     });
 
                     //gridView 加载数据
-                    self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetReimbursements",
-                        model: myReimbursementModel.Reimbursement,
-                        models: self.ReimbursementList,
+                    self.BusinesstravelListGridView.dataLoading({
+                        url: "api/Businesstravel/GetBusinesstravels",
+                        model: myBusinesstravelModel.Businesstravel,
+                        models: self.BusinesstravelList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
@@ -78,7 +78,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                app.ReimbursementListClose(args);
+                app.BusinesstravelListClose(args);
             };
 
 
@@ -89,10 +89,10 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     var args = {
                         app: app,
                         Method: "Search",
-                        BusinessObjectName: "Reimbursement",
-                        BusinessObjectType: ReimbursementViewModel,
-                        html: "Views/Reimbursement/Reimbursement.html",
-                        Models: self.ReimbursementList,
+                        BusinessObjectName: "Businesstravel",
+                        BusinessObjectType: BusinesstravelViewModel,
+                        html: "Views/Businesstravel/Businesstravel.html",
+                        Models: self.BusinesstravelList,
                         baseObject: value,
                     };
                     Common.Utilities.show(args);
@@ -106,14 +106,14 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    var sy = self.ReimbursementListGridView.selectedRow;
+                    var sy = self.BusinesstravelListGridView.selectedRow;
                     if (sy.Approve() == "Yes" && sy.ApproveStatus() !== "Rejected") {
                         app.message("单据已提交 不允许作废！");
                         return;
                     }
                     app.loading(true);
                     //获取选中行的 DocEntry
-                    var docEntry = self.ReimbursementListGridView.selectedRow.DocEntry();
+                    var docEntry = self.BusinesstravelListGridView.selectedRow.DocEntry();
                     //根据选中行的 DocEntry 获取数据
                     var criteria = {
                         type: "Search",
@@ -127,22 +127,22 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                         },
                     };
 
-                    Common.Utilities.ajax("/api/Reimbursement/GetReimbursements", JSON.stringify(criteria), function (response) {
+                    Common.Utilities.ajax("/api/Businesstravel/GetBusinesstravels", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
 
-                            var Reimbursement = response.data[0];
+                            var Businesstravel = response.data[0];
 
-                            Reimbursement.Closed = "Yes";
-                            Reimbursement.Canceled = "Yes"
+                            Businesstravel.Closed = "Yes";
+                            Businesstravel.Canceled = "Yes"
 
-                            Common.Utilities.ajax("/api/Reimbursement/Save", ko.toJSON(Reimbursement), function (response) {
+                            Common.Utilities.ajax("/api/Businesstravel/Save", ko.toJSON(Businesstravel), function (response) {
                                 if (response.RecordCount >= 1) {
 
                                     //gridView 加载数据
-                                    self.ReimbursementListGridView.dataLoading({
-                                        url: "api/Reimbursement/GetReimbursements",
-                                        model: myReimbursementModel.Reimbursement,
-                                        models: self.ReimbursementList,
+                                    self.BusinesstravelListGridView.dataLoading({
+                                        url: "api/Businesstravel/GetBusinesstravels",
+                                        model: myBusinesstravelModel.Businesstravel,
+                                        models: self.BusinesstravelList,
                                         data: {
                                             LoadChildren: "NoLoad",
                                             Conditions: self.Conditions,
@@ -177,11 +177,11 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     app.loading(true);
                     var args = {
                         app: app,
-                        BusinessObjectName: "Reimbursement",
-                        BusinessObjectType: ReimbursementViewModel,
-                        html: "Views/Reimbursement/Reimbursement.html",
+                        BusinessObjectName: "Businesstravel",
+                        BusinessObjectType: BusinesstravelViewModel,
+                        html: "Views/Businesstravel/Businesstravel.html",
                         Method: "New",//New And Search
-                        Models: self.ReimbursementList,
+                        Models: self.BusinesstravelList,
                         baseObject: null,
                     };
                     Common.Utilities.show(args);
@@ -203,10 +203,10 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     }
                     self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
-                    self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetReimbursements",
-                        model: myReimbursementModel.Reimbursement,
-                        models: self.ReimbursementList,
+                    self.BusinesstravelListGridView.dataLoading({
+                        url: "api/Businesstravel/GetBusinesstravels",
+                        model: myBusinesstravelModel.Businesstravel,
+                        models: self.BusinesstravelList,
                         data: {
                             IsReverse: true,
                             LoadChildren: "NoLoad",
@@ -226,10 +226,10 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
-                    self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetReimbursements",
-                        model: myReimbursementModel.Reimbursement,
-                        models: self.ReimbursementList,
+                    self.BusinesstravelListGridView.dataLoading({
+                        url: "api/Businesstravel/GetBusinesstravels",
+                        model: myBusinesstravelModel.Businesstravel,
+                        models: self.BusinesstravelList,
                         data: {
 
                             LoadChildren: "NoLoad",
@@ -279,7 +279,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
             self.openOrder = function (line) {
                 var BusinessOrderType = line.BaseType();
                 var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "Reimbursement") {
+                if (BusinessOrderType === "Businesstravel") {
                     args = { DocEntry: line.BaseEntry }
                 }
                 self.openDocument(app, BusinessOrderType, args);
@@ -289,7 +289,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
             self.exportEvent = function () {
                 try {
                     /* get array of arrays */
-                    var data = ko.toJS(self.ReimbursementList());
+                    var data = ko.toJS(self.BusinesstravelList());
 
                     Common.Utilities.downloadForJS(data);
 
@@ -300,5 +300,5 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
 
 
         }
-        return ReimbursementListViewModel;
+        return BusinesstravelListViewModel;
     });

@@ -3,29 +3,29 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ReimbursementRequestModel: "Views/Models/ReimbursementRequestModel",
-        ReimbursementRequestViewModel: "Views/ReimbursementRequest/ReimbursementRequestViewModel"
+        BusinesstravelRequestModel: "Views/Models/BusinesstravelRequestModel",
+        BusinesstravelRequestViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestViewModel"
     },
 });
-define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewModel'],
-    function (Enumerator, ReimbursementRequestModel, ReimbursementRequestViewModel) {
-        var ReimbursementRequestListViewModel = function (app, options) {
+define(['Enumerator', 'BusinesstravelRequestModel', 'BusinesstravelRequestViewModel'],
+    function (Enumerator, BusinesstravelRequestModel, BusinesstravelRequestViewModel) {
+        var BusinesstravelRequestListViewModel = function (app, options) {
             var self = this;
 
             //模块信息
-            self.myName = "ReimbursementRequestListInfo";
+            self.myName = "BusinesstravelRequestListInfo";
 
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var myReimbursementRequestModel = new ReimbursementRequestModel();
+            var myBusinesstravelRequestModel = new BusinesstravelRequestModel();
 
             //列表
-            self.ReimbursementRequestListGridView = new MagicBox.GridView();
+            self.BusinesstravelRequestListGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.ReimbursementRequestList = ko.observableArray();
+            self.BusinesstravelRequestList = ko.observableArray();
 
             //通用查询条件
             self.Conditions = [
@@ -38,14 +38,14 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                 try {
                     
                     //gridView 初始化
-                    self.ReimbursementRequestListGridView.initializer({
-                        objectName: "ReimbursementRequestListGridView",
+                    self.BusinesstravelRequestListGridView.initializer({
+                        objectName: "BusinesstravelRequestListGridView",
                         tableId: self.modelId + "-gridview",
                     });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.ReimbursementRequestListGridView.loading();
+                        var State = self.BusinesstravelRequestListGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -53,10 +53,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                     });
 
                     //gridView 加载数据
-                    self.ReimbursementRequestListGridView.dataLoading({
-                        url: "api/ReimbursementRequest/GetReimbursementRequests",
-                        model: myReimbursementRequestModel.ReimbursementRequest,
-                        models: self.ReimbursementRequestList,
+                    self.BusinesstravelRequestListGridView.dataLoading({
+                        url: "api/BusinesstravelRequest/GetBusinesstravelRequests",
+                        model: myBusinesstravelRequestModel.BusinesstravelRequest,
+                        models: self.BusinesstravelRequestList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
@@ -79,7 +79,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                 var args = {
                     modelId: options.modelId,
                 };
-                app.ReimbursementRequestListClose(args);
+                app.BusinesstravelRequestListClose(args);
             };
 
 
@@ -90,10 +90,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                     var args = {
                         app: app,
                         Method: "Search",
-                        BusinessObjectName: "ReimbursementRequest",
-                        BusinessObjectType: ReimbursementRequestViewModel,
-                        html: "Views/ReimbursementRequest/ReimbursementRequest.html",
-                        Models: self.ReimbursementRequestList,
+                        BusinessObjectName: "BusinesstravelRequest",
+                        BusinessObjectType: BusinesstravelRequestViewModel,
+                        html: "Views/BusinesstravelRequest/BusinesstravelRequest.html",
+                        Models: self.BusinesstravelRequestList,
                         baseObject: value,
                     };
                     Common.Utilities.show(args);
@@ -107,14 +107,14 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    var sy = self.ReimbursementRequestListGridView.selectedRow;
+                    var sy = self.BusinesstravelRequestListGridView.selectedRow;
                     if (sy.Approve() == "Yes" && sy.ApproveStatus() !== "Rejected") {
                         app.message("单据已提交 不允许作废！");
                         return;
                     }
                     app.loading(true);
                     //获取选中行的 DocEntry
-                    var docEntry = self.ReimbursementRequestListGridView.selectedRow.DocEntry();
+                    var docEntry = self.BusinesstravelRequestListGridView.selectedRow.DocEntry();
                     //根据选中行的 DocEntry 获取数据
                     var criteria = {
                         type: "Search",
@@ -128,22 +128,22 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                         }
                     };
 
-                    Common.Utilities.ajax("/api/ReimbursementRequest/GetReimbursementRequests", JSON.stringify(criteria), function (response) {
+                    Common.Utilities.ajax("/api/BusinesstravelRequest/GetBusinesstravelRequests", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
 
-                            var ReimbursementRequest = response.data[0];
+                            var BusinesstravelRequest = response.data[0];
 
-                            ReimbursementRequest.Closed = "Yes";
-                            ReimbursementRequest.Canceled = "Yes";
+                            BusinesstravelRequest.Closed = "Yes";
+                            BusinesstravelRequest.Canceled = "Yes";
 
-                            Common.Utilities.ajax("/api/ReimbursementRequest/Delete", ko.toJSON(ReimbursementRequest), function (response) {
+                            Common.Utilities.ajax("/api/BusinesstravelRequest/Delete", ko.toJSON(BusinesstravelRequest), function (response) {
                                 if (response.RecordCount >= 1) {
 
                                     //gridView 加载数据
-                                    self.ReimbursementRequestListGridView.dataLoading({
-                                        url: "api/ReimbursementRequest/GetReimbursementRequests",
-                                        model: myReimbursementRequestModel.ReimbursementRequest,
-                                        models: self.ReimbursementRequestList,
+                                    self.BusinesstravelRequestListGridView.dataLoading({
+                                        url: "api/BusinesstravelRequest/GetBusinesstravelRequests",
+                                        model: myBusinesstravelRequestModel.BusinesstravelRequest,
+                                        models: self.BusinesstravelRequestList,
                                         data: {
                                             LoadChildren: "NoLoad",
                                             Conditions: self.Conditions,
@@ -178,11 +178,11 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                     app.loading(true);
                     var args = {
                         app: app,
-                        BusinessObjectName: "ReimbursementRequest",
-                        BusinessObjectType: ReimbursementRequestViewModel,
-                        html: "Views/ReimbursementRequest/ReimbursementRequest.html",
+                        BusinessObjectName: "BusinesstravelRequest",
+                        BusinessObjectType: BusinesstravelRequestViewModel,
+                        html: "Views/BusinesstravelRequest/BusinesstravelRequest.html",
                         Method: "New",//New And Search
-                        Models: self.ReimbursementRequestList,
+                        Models: self.BusinesstravelRequestList,
                         baseObject: null,
                     };
                     Common.Utilities.show(args);
@@ -204,10 +204,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                     }
                     self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
-                    self.ReimbursementRequestListGridView.dataLoading({
-                        url: "api/ReimbursementRequest/GetReimbursementRequests",
-                        model: myReimbursementRequestModel.ReimbursementRequest,
-                        models: self.ReimbursementRequestList,
+                    self.BusinesstravelRequestListGridView.dataLoading({
+                        url: "api/BusinesstravelRequest/GetBusinesstravelRequests",
+                        model: myBusinesstravelRequestModel.BusinesstravelRequest,
+                        models: self.BusinesstravelRequestList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: conds,
@@ -228,10 +228,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     console.log(cons);
                     //gridView 加载数据
-                    self.ReimbursementRequestListGridView.dataLoading({
-                        url: "api/ReimbursementRequest/GetReimbursementRequests",
-                        model: myReimbursementRequestModel.ReimbursementRequest,
-                        models: self.ReimbursementRequestList,
+                    self.BusinesstravelRequestListGridView.dataLoading({
+                        url: "api/BusinesstravelRequest/GetBusinesstravelRequests",
+                        model: myBusinesstravelRequestModel.BusinesstravelRequest,
+                        models: self.BusinesstravelRequestList,
                         data: {
 
                             LoadChildren: "NoLoad",
@@ -281,7 +281,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
             self.openOrder = function (line) {
                 var BusinessOrderType = line.BaseType();
                 var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "ReimbursementRequest") {
+                if (BusinessOrderType === "BusinesstravelRequest") {
                     args = { DocEntry: line.BaseEntry }
                 }
                 self.openDocument(app, BusinessOrderType, args);
@@ -291,7 +291,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
             self.exportEvent = function () {
                 try {
                     /* get array of arrays */
-                    var data = ko.toJS(self.ReimbursementRequestList());
+                    var data = ko.toJS(self.BusinesstravelRequestList());
 
                     Common.Utilities.downloadForJS(data);
 
@@ -302,5 +302,5 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
 
 
         }
-        return ReimbursementRequestListViewModel;
+        return BusinesstravelRequestListViewModel;
     });

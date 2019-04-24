@@ -34,12 +34,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        System.String  BusinesstravelTypeCode { get; set; }
+        System.String  ReimbursementTypeCode { get; set; }
         
         /// <summary>
         /// 报销类型名称
         /// </summary>
-        System.String  BusinesstravelTypeName { get; set; }
+        System.String  ReimbursementTypeName { get; set; }
         
         /// <summary>
         /// 明细分类

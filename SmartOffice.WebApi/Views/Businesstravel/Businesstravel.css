@@ -1,25 +1,25 @@
 ﻿
-.ReimbursementList {
+.BusinesstravelList {
     width: 700px;
 }
 
-.ReimbursementList-gridview {
+.BusinesstravelList-gridview {
     height: 400px;
 }
 
-.Reimbursement-frame {
+.Businesstravel-frame {
     width: 800px;
 }
 
-.ReimbursementLines-gridview {
+.BusinesstravelLines-gridview {
     height: 150px;
 }
 
-.ReimbursementStatements-gridview {
+.BusinesstravelStatements-gridview {
     height: 150px;
 }
 
-.ReimbursementImage {
+.BusinesstravelImage {
     height: 92px !important;
     width: 92px !important;
 }

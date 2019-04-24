@@ -346,21 +346,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        [PropertyMapping(FieldName = "BusinesstravelTypeCode", DbType = typeof(String))]
-        public System.String BusinesstravelTypeCode
+        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]
+        public System.String ReimbursementTypeCode
         {
-            get { return this.GetPropertyValue<System.String>("BusinesstravelTypeCode"); }
-            set { this.SetPropertyValue<System.String>("BusinesstravelTypeCode", value); }
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
         }
         
         /// <summary>
         /// 报销类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "BusinesstravelTypeName", DbType = typeof(String), IsLink = true, LinkTable = "BusinesstravelType", ShowField = "BusinesstravelTypeName", LeftField = "BusinesstravelTypeCode", RightField = "BusinesstravelTypeCode")]
-        public System.String BusinesstravelTypeName
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeCode", RightField = "ReimbursementTypeCode")]
+        public System.String ReimbursementTypeName
         {
-            get { return this.GetPropertyValue<System.String>("BusinesstravelTypeName"); }
-            set { this.SetPropertyValue<System.String>("BusinesstravelTypeName", value); }
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
         }
         
         /// <summary>

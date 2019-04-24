@@ -3,23 +3,23 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ReimbursementRequestModel: "Views/Models/ReimbursementRequestModel",
-        //ImageShowFormViewModel: 'Views/ReimbursementRequest/ImageShowFormViewModel'
+        BusinesstravelRequestModel: "Views/Models/BusinesstravelRequestModel",
+        //ImageShowFormViewModel: 'Views/BusinesstravelRequest/ImageShowFormViewModel'
     },
 });
-define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListShow'],
-    function (Enumerator, ReimbursementRequestModel, ChooseFormList, ImageListShow) {
-        var ReimbursementRequestViewModel = function (app, options) {
+define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageListShow'],
+    function (Enumerator, BusinesstravelRequestModel, ChooseFormList, ImageListShow) {
+        var BusinesstravelRequestViewModel = function (app, options) {
             var self = this;
 
             //对象名称
-            self.myName = "ReimbursementRequestInfo";
+            self.myName = "BusinesstravelRequestInfo";
 
             //对象的唯一Id
             self.modelId = options.modelId;
 
             //业务Model
-            var myModel = new ReimbursementRequestModel();
+            var myModel = new BusinesstravelRequestModel();
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -28,10 +28,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
             self.OrderEdit = ko.observable(false);
 
             //收款核销
-            self.ReimbursementRequest = new myModel.ReimbursementRequest({});
+            self.BusinesstravelRequest = new myModel.BusinesstravelRequest({});
 
             //列表
-            self.ReimbursementRequestLineGridView = new MagicBox.GridView();
+            self.BusinesstravelRequestLineGridView = new MagicBox.GridView();
 
             //ViewModel初始化
             self.initialize = function () {
@@ -44,7 +44,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
-                                    CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
+                                    CreateNewObject(myModel.BusinesstravelRequest, "", self.BusinesstravelRequest);
 
                                     flagData(true);
                                 }
@@ -59,9 +59,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                             ]
                                         }
                                     };
-                                    Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(criteria), function (response) {
+                                    Common.Utilities.ajax("api/BusinesstravelRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
+                                            Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data[0], self.BusinesstravelRequest);
 
                                         }
                                         flagData(true);
@@ -78,27 +78,27 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     {
 
                         //gridView 初始化
-                        self.ReimbursementRequestLineGridView.initializer({
-                            objectName: "ReimbursementRequestLineGridView",
+                        self.BusinesstravelRequestLineGridView.initializer({
+                            objectName: "BusinesstravelRequestLineGridView",
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
-                            model: myModel.ReimbursementRequestLine,
-                            models: self.ReimbursementRequest.ReimbursementRequestLines,
+                            model: myModel.BusinesstravelRequestLine,
+                            models: self.BusinesstravelRequest.BusinesstravelRequestLines,
                         });
 
 
                         //gridView 加载数据状态
                         ko.computed(function () {
-                            var State = self.ReimbursementRequestLineGridView.loading();
+                            var State = self.BusinesstravelRequestLineGridView.loading();
                             console.log($('.btnShowImages').length);
                             if (flagData() === true && State === false) {
-                                if (self.ReimbursementRequest.Canceled() === "Yes"//单据已取消
-                                    || self.ReimbursementRequest.DocStatus() === "Close"//单据已关闭
-                                    || (self.ReimbursementRequest.DocStatus() === "Open"
-                                        && self.ReimbursementRequest.Approve() === "Yes"
-                                        && self.ReimbursementRequest.ApproveStatus() !== "Rejected")
-                                    || (self.ReimbursementRequest.UIStatus() !== "New"
-                                        && self.ReimbursementRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                                if (self.BusinesstravelRequest.Canceled() === "Yes"//单据已取消
+                                    || self.BusinesstravelRequest.DocStatus() === "Close"//单据已关闭
+                                    || (self.BusinesstravelRequest.DocStatus() === "Open"
+                                        && self.BusinesstravelRequest.Approve() === "Yes"
+                                        && self.BusinesstravelRequest.ApproveStatus() !== "Rejected")
+                                    || (self.BusinesstravelRequest.UIStatus() !== "New"
+                                        && self.BusinesstravelRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
                                     self.OrderEdit(true);  //
 
@@ -128,19 +128,19 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         ko.computed(function () {
                             self.sum.amount(0);//金额
                             var _uiStatus = ""; var _status = "";
-                            for (var i in self.ReimbursementRequest.ReimbursementRequestLines()) {
-                                var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
+                            for (var i in self.BusinesstravelRequest.BusinesstravelRequestLines()) {
+                                var line = self.BusinesstravelRequest.BusinesstravelRequestLines()[i];
                                 
                                 self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
                                 _uiStatus = line.UIStatus(); _status = line.Status();
                             }
                             //记录状态
-                            //var uiStatus = self.ReimbursementRequest.UIStatus();
-                            //var status = self.ReimbursementRequest.Status();
-                            self.ReimbursementRequest.Amount(self.sum.amount);
+                            //var uiStatus = self.BusinesstravelRequest.UIStatus();
+                            //var status = self.BusinesstravelRequest.Status();
+                            self.BusinesstravelRequest.Amount(self.sum.amount);
                             //回写状态
-                            self.ReimbursementRequest.UIStatus(_uiStatus);
-                            self.ReimbursementRequest.Status(_status);
+                            self.BusinesstravelRequest.UIStatus(_uiStatus);
+                            self.BusinesstravelRequest.Status(_status);
                             self.isSave = myModel.Status;
 
                         });
@@ -168,12 +168,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 if (self.isSave()) {
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                         if (result) {
-                            app.ReimbursementRequestClose(args);
+                            app.BusinesstravelRequestClose(args);
                         }
                     });
                 }
                 else {
-                    app.ReimbursementRequestClose(args);
+                    app.BusinesstravelRequestClose(args);
                 }
             };
             /*==============================================================================*/
@@ -181,7 +181,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
-                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("ReimbursementRequest"));
+                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("BusinesstravelRequest"));
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.UIStatus("New");
                 bindUIModel.Canceled("No");
@@ -215,8 +215,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         app.message("确认要作废此数据？", "YesNo", function (result) {
                             if (result) {
                                 app.loading(true);
-                                self.ReimbursementRequest.Canceled("Yes");
-                                self.ReimbursementRequest.UIStatus("Modify");
+                                self.BusinesstravelRequest.Canceled("Yes");
+                                self.BusinesstravelRequest.UIStatus("Modify");
                                 self.saveEvent();
                             }
                         });
@@ -232,30 +232,30 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.PayType())) {
+                        if (Common.Utilities.isEmpty(self.BusinesstravelRequest.PayType())) {
                             app.message("请选择支付方式");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.AccountNumber())) {
+                        if (Common.Utilities.isEmpty(self.BusinesstravelRequest.AccountNumber())) {
                             app.message("请输入收款账号(银行卡号)");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvCompanyId())) {
+                        if (Common.Utilities.isEmpty(self.BusinesstravelRequest.InvCompanyId())) {
                             app.message("请选择所属公司");
                             return false;
                         }
-                        if (self.ReimbursementRequest.PayType() === "银行转账") {
-                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.AcceptingUnit())) {
+                        if (self.BusinesstravelRequest.PayType() === "银行转账") {
+                            if (Common.Utilities.isEmpty(self.BusinesstravelRequest.AcceptingUnit())) {
                                 app.message("请输入受理银行");
                                 return false;
                             }
                         }
-                        if (self.ReimbursementRequest.ReimbursementRequestLines().length <= 0) {
+                        if (self.BusinesstravelRequest.BusinesstravelRequestLines().length <= 0) {
                             app.message("请添加报销明细");
                             return false;
                         }
                         var isNull = false;
-                        $.each(self.ReimbursementRequest.ReimbursementRequestLines(), function (index, data) {
+                        $.each(self.BusinesstravelRequest.BusinesstravelRequestLines(), function (index, data) {
                             if (Common.Utilities.isEmpty(data.Amount())) {
                                 isNull = true;
                             }
@@ -268,22 +268,22 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             return false;
                         }
                         
-                        var submitUrl = "api/ReimbursementRequest/Add";
-                        if (self.ReimbursementRequest.UIStatus() === "Modify") {
-                            submitUrl = "api/ReimbursementRequest/Update";
+                        var submitUrl = "api/BusinesstravelRequest/Add";
+                        if (self.BusinesstravelRequest.UIStatus() === "Modify") {
+                            submitUrl = "api/BusinesstravelRequest/Update";
                         }
-                        Common.Utilities.ajax(submitUrl, ko.toJSON(self.ReimbursementRequest),
+                        Common.Utilities.ajax(submitUrl, ko.toJSON(self.BusinesstravelRequest),
                             
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data, self.ReimbursementRequest);
+                                    Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data, self.BusinesstravelRequest);
                                     if (options.Method === "Search") {
-                                        //Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data, options.baseObject);
+                                        //Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data, options.baseObject);
                                         app.loading(false);
                                     }
                                     else {
-                                        options.Models.splice(0, 0, new myModel.ReimbursementRequest(response.data));
+                                        options.Models.splice(0, 0, new myModel.BusinesstravelRequest(response.data));
                                         self.isSave(false);
                                         //self.newEvent();
                                     }
@@ -308,7 +308,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     try {
                         app.loading(true);
                         self.OrderEdit(false);
-                        self.ReimbursementRequest.Approve("Yes");
+                        self.BusinesstravelRequest.Approve("Yes");
                         self.saveEvent(null, null, null);
                     } catch (e) {
                         app.message(e);
@@ -318,7 +318,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 //添加事件
                 self.newEvent = function () {
                     try {
-                        CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
+                        CreateNewObject(myModel.BusinesstravelRequest, "", self.BusinesstravelRequest);
                     } catch (e) {
                         app.message(e);
                     }
@@ -327,15 +327,15 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 //添加行
                 self.newLineEvent = function () {
                     try {
-                        self.ReimbursementRequestLineGridView.addRow({
-                            DocEntry: self.ReimbursementRequest.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                        self.BusinesstravelRequestLineGridView.addRow({
+                            DocEntry: self.BusinesstravelRequest.DocEntry(),
+                            LineNum: Common.Utilities.GetNextLineNum(self.BusinesstravelRequest.BusinesstravelRequestLines().concat(DeleteDataList)),
+                            VisOrder: Common.Utilities.GetNextLineNum(self.BusinesstravelRequest.BusinesstravelRequestLines().concat(DeleteDataList)),
                             DocDate: (new Date()).format("yyyy-MM-dd"),
                             UIStatus: "New",
                             LineStatus: "Open"
                         });
-                        self.ReimbursementRequest.UIStatus("Modify");
+                        self.BusinesstravelRequest.UIStatus("Modify");
 
                     } catch (e) {
                         app.message(e);
@@ -345,8 +345,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 //删除行
                 self.deleteLineEvent = function () {
                     try {
-                        self.ReimbursementRequestLineGridView.deleteRow();
-                        self.ReimbursementRequest.UIStatus("Modify");
+                        self.BusinesstravelRequestLineGridView.deleteRow();
+                        self.BusinesstravelRequest.UIStatus("Modify");
                     } catch (e) {
                         app.message(e);
                     }
@@ -428,10 +428,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         self.uploadComplated = function (fileObject) {
                             try {
                                 var files = "";
-                                if (Common.Utilities.isEmpty(self.ReimbursementRequest.Imgs()) === false) {
-                                    files = self.ReimbursementRequest.Imgs();
+                                if (Common.Utilities.isEmpty(self.BusinesstravelRequest.Imgs()) === false) {
+                                    files = self.BusinesstravelRequest.Imgs();
                                 }
-                                self.ReimbursementRequest.Imgs(files + fileObject[0].filePath + "|");
+                                self.BusinesstravelRequest.Imgs(files + fileObject[0].filePath + "|");
                             } catch (e) {
                                 app.message(e);
                             }
@@ -440,8 +440,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         //下载文件
                         self.downloadAttachmentEvent = function () {
                             try {
-                                for (var i in self.ReimbursementRequest.Imgs().split(";")) {
-                                    var filePath = self.ReimbursementRequest.Imgs().split(";")[i];
+                                for (var i in self.BusinesstravelRequest.Imgs().split(";")) {
+                                    var filePath = self.BusinesstravelRequest.Imgs().split(";")[i];
                                     if (Common.Utilities.isEmpty(filePath)) { continue; }
                                     debugger
                                     Common.Utilities.myXhr({
@@ -488,8 +488,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            objType: self.ReimbursementRequest.ObjectType(),
-                            FieldValue: self.ReimbursementRequest.DocEntry()
+                            objType: self.BusinesstravelRequest.ObjectType(),
+                            FieldValue: self.BusinesstravelRequest.DocEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {
@@ -514,7 +514,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                         { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                                         { FieldName: "ReportType", Operation: "EQUAL", ConditionValue: "D", Relationship: "AND" },
-                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.ReimbursementRequest.ObjectType() },
+                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.BusinesstravelRequest.ObjectType() },
                                     ],
                                 },
                             };
@@ -536,7 +536,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                         'ReportParameters': [
                                             {
                                                 'PlainData': '{DocEntry}',
-                                                'ParameterValue': self.ReimbursementRequest.DocEntry(),
+                                                'ParameterValue': self.BusinesstravelRequest.DocEntry(),
                                             }
                                         ]
                                     })
@@ -652,12 +652,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
 
             {
                 self.PayTypeSelectChange = function (e) {
-                    if (self.ReimbursementRequest.PayType() != undefined && self.ReimbursementRequest.PayType() != "银行转账") {
-                        self.ReimbursementRequest.AcceptingUnit(self.ReimbursementRequest.PayType());
+                    if (self.BusinesstravelRequest.PayType() != undefined && self.BusinesstravelRequest.PayType() != "银行转账") {
+                        self.BusinesstravelRequest.AcceptingUnit(self.BusinesstravelRequest.PayType());
                     }
                     else {
-                        self.ReimbursementRequest.AcceptingUnit("");
-                        self.ReimbursementRequest.AccountNumber("");
+                        self.BusinesstravelRequest.AcceptingUnit("");
+                        self.BusinesstravelRequest.AccountNumber("");
                     }
                 };
             }
@@ -699,8 +699,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    self.ReimbursementRequest.InvCompanyId(selectedData.InvCompanyId);
-                                    self.ReimbursementRequest.InvCompanyName(selectedData.InvCompanyName);
+                                    self.BusinesstravelRequest.InvCompanyId(selectedData.InvCompanyId);
+                                    self.BusinesstravelRequest.InvCompanyName(selectedData.InvCompanyName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -755,5 +755,5 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
             }
 
         };
-        return ReimbursementRequestViewModel;
+        return BusinesstravelRequestViewModel;
     });
