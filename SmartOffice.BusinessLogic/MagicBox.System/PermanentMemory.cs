@@ -90,6 +90,7 @@ namespace MagicBox.BusinessLogic
                                 newObj.InvOrganizationCode = request.InvOrganizationCode;
                                 newObj.InvDepartment = request.InvDepartment;
                                 newObj.CostTypeCode = request.CostTypeCode;
+                                newObj.ItemType = request.ItemType;
                                 foreach (var oldLine in request.ReimbursementRequestLines)
                                 {
                                     var newLine = newObj.ReimbursementLines.New();

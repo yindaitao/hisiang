@@ -70,6 +70,12 @@
           <ValidValue Name="Delete" Value="D" Description="已作废"/>
         </ValidDataType>
       </Field>
+      <Field Name="ItemType" Description="报销类型" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emItemType" Description="报销类型">
+          <ValidValue Name="Person" Value="P" Description="个人类别"/>
+          <ValidValue Name="Share" Value="S" Description="分摊类别"/>
+        </ValidDataType>
+      </Field>
       <Field Name="OrganizationCode" Description="部门编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="OrganizationName" Description="部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="OrganizationCode"  RightField="Code"/>
 

@@ -29,6 +29,12 @@ var Enumerator = {
         { Code: "Share", Name: "分摊类别", },
     ]),
 
+    //报销类型
+    emItemType: ko.observableArray([
+        { Code: "Person", Name: "个人类别", },
+        { Code: "Share", Name: "分摊类别", },
+    ]),
+
     //用户类型
     emUserType: ko.observableArray([
         { Code: "Manager", Name: "超级账号", },
@@ -157,7 +163,7 @@ var Enumerator = {
     ]),
 
     //订单类型
-    emItemType: ko.observableArray([
+    emItemType2: ko.observableArray([
         { Code: "General", Name: "普通物料", },
         { Code: "Serial", Name: "序列号管理", },
         { Code: "Batch", Name: "批次管理", },
@@ -221,7 +227,7 @@ var Enumerator = {
     ]),
 
     //订单类型
-    emItemType: ko.observableArray([
+    emItemType1: ko.observableArray([
         { Code: "General", Name: "普通物料", },
         { Code: "Serial", Name: "序列号管理", },
         { Code: "Batch", Name: "批次管理", },

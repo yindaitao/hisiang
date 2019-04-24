@@ -244,6 +244,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             app.message("请选择所属公司");
                             return false;
                         }
+                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.ItemType())) {
+                            app.message("请选择报销类型");
+                            return false;
+                        }
                         //if (self.ReimbursementRequest.PayType() === "银行转账") {
                         //    if (Common.Utilities.isEmpty(self.ReimbursementRequest.AcceptingUnit())) {
                         //        app.message("请输入受理银行");

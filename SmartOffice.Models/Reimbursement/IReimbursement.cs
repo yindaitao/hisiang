@@ -37,6 +37,11 @@ namespace SmartOffice.Models
         System.String  AcceptingUnit { get; set; }
         
         /// <summary>
+        /// 报销类型
+        /// </summary>
+        Enumerator.emItemType  ItemType { get; set; }
+        
+        /// <summary>
         /// 部门编码
         /// </summary>
         System.String  OrganizationCode { get; set; }

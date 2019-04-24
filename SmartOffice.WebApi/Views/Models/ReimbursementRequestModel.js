@@ -607,7 +607,22 @@ define([], function () {
 					}
 				}
 			}, self.FinalState);
-			
+
+            //报销类型
+            self.ItemType = ko.observable(entity.ItemType);
+            self.ItemType.subscribe(function (oldValue) {
+                //todo
+            }, self.ItemType, "beforeChange");
+            self.ItemType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ItemType);
+
 			//部门编码
 			self.OrganizationCode = ko.observable(entity.OrganizationCode);
 			self.OrganizationCode.subscribe(function (oldValue) {

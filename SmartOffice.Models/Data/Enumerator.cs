@@ -167,6 +167,21 @@ namespace SmartOffice
             其他费用,
 
         }
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        public enum emItemType
+        {
+
+            [Value("P")]
+            [Description("个人类别")]
+            Person,
+
+            [Value("S")]
+            [Description("分摊类别")]
+            Share,
+
+        }
 
         /// <summary>
         /// 所属类型
