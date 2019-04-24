@@ -164,7 +164,7 @@ define([
                         });
                         break;
                     case "CostType":
-                        //支出类型
+                        //费用类型
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
