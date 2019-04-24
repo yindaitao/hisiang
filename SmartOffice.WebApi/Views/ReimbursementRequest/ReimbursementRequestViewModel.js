@@ -324,12 +324,13 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     }
                 };
 
-                //添加行
+                //添加行(交通费)
                 self.newLineEvent = function () {
                     try {
                         self.ReimbursementRequestLineGridView.addRow({
                             DocEntry: self.ReimbursementRequest.DocEntry(),
                             LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                            
                             VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                             DocDate: (new Date()).format("yyyy-MM-dd"),
                             UIStatus: "New",
@@ -341,6 +342,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         app.message(e);
                     }
                 };
+                
 
                 //删除行
                 self.deleteLineEvent = function () {

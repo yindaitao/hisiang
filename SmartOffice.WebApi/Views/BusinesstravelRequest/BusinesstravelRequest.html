@@ -158,12 +158,20 @@
                                             <div class="col-sm-10">
                                                 <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:BusinesstravelRequest.InvCompanyName,bindTitle:'所属部门',selectEvent:selectOrganizationNameEvent.bind(null,null),
                                                 changedEvent:changeOrganizationNameEvent"></my-inputselectbox>-->
-                                                <input id="_AcceptingUnit" class="form-control input-text input-xs" type="text" placeholder="所属部门" data-bind="value:BusinesstravelRequest.AcceptingUnit,valueUpdate:'afterkeydown'" />
+                                                <!--<input id="_AcceptingUnit" class="form-control input-text input-xs" type="text" placeholder="所属部门" data-bind="value:BusinesstravelRequest.AcceptingUnit,valueUpdate:'afterkeydown'" />-->
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                                                           bindField:BusinesstravelRequest.InvOrganizationName,
+                                                                           bindTitle:'部门',
+                                                                           selectEvent:selectOrganizationEvent.bind(null,null),
+                                                                           changedEvent:selectOrganizationEvent.bind(null,null)">
+                                                </my-inputselectbox>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+
+                            <label>交通费用</label>
                             <div class="row">
                                 <div class="row">
                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
@@ -177,7 +185,11 @@
                                             <tr>
                                                 <th width="30">#</th>
                                                 <th width="100">费用名称</th>
-                                                <th width="120">报销日期</th>
+                                                <th width="120">出发日期</th>
+                                                <th width="120">出发地点</th>
+                                                <th width="120">到达日期</th>
+                                                <th width="120">到达地点</th>
+                                                <th width="120">交通工具</th>
                                                 <th width="80">金额</th>
                                                 <th width="100">单据张数</th>
                                                 <!--<th width="200">备注</th>-->
@@ -189,11 +201,11 @@
                                             </tr>
                                         </thead>
                                         <tbody id="_tbody" data-bind="foreach:BusinesstravelRequest.BusinesstravelRequestLines">
-                                            <tr>
+                                            <tr data-bind="visible:$data.DetailType()==='T'||$data.DetailType()==='交通费用'">
                                                 <th width="30" data-bind="text:$index()+1"></th>
 
                                                 <td width="100">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder-'+($index()+1),
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder1-'+($index()+1),
                                                                                                 bindField:ReimbursementTypeName,
                                                                                                 bindTitle:'费用名称',
                                                                                                 selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
@@ -202,14 +214,28 @@
                                                 </td>
 
                                                 <td width="120">
-                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
-                                                       bindField:DocDate,bindTitle:'报销日期'"></my-inputdatebox>
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1-'+($index()+1),
+                                                       bindField:DocDateStart,bindTitle:'出发日期'"></my-inputdatebox>
+                                                </td>
+                                                <td width="120">
+                                                    <input type="text" class="input-xs" data-bind="value:StartPlace,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                </td>
+                                                <td width="120">
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1),
+                                                       bindField:DocDateArrive,bindTitle:'到达日期'"></my-inputdatebox>
+                                                </td>
+                                                <td width="120">
+                                                    <input type="text" class="input-xs" data-bind="value:ArrivePlace,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                </td>
+                                                <td width="120">
+                                                    <select id="_payType" class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emTrafficType,optionsText:'Name',optionsValue:'Code',value:TrafficType,optionsCaption:'请选择'" />
                                                 </td>
                                                 <td width="80">
                                                     <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </td>
                                                 <td width="100">
-                                                    <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                    <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </td>
                                                 <!--<td width="200">
                                                     <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
@@ -218,8 +244,8 @@
                                                     <input data-bind="value:Common.Utilities.isEmpty($data.Imgs())" />
                                                 </td>-->
                                                 <td width="100">
-                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:($parent.BusinesstravelRequest.Approve()!=='Yes'&&$parent.BusinesstravelRequest.Canceled()!=='Yes')"
-                                                               params="element:'HtmlStringTemplate-upload'
+                                                    <my-upload id="HtmlStringTemplate-upload2" data-bind="visible:($parent.BusinesstravelRequest.Approve()!=='Yes'&&$parent.BusinesstravelRequest.Canceled()!=='Yes')"
+                                                               params="element:'HtmlStringTemplate-upload2'
                                                                            ,title:'上传附件'
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
@@ -241,12 +267,98 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label">合计</label>
+                                <div class="col-sm-2">
+                                    <label class="control-label">(交通费用)合计</label>
                                 </div>
-                                <div class="col-sm-11">
+                                <div class="col-sm-10">
                                     <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="总计" disabled data-bind="value:sum.amount,valueUpdate:'afterkeydown'" />
+                                        <input class="form-control input-text input-xs" type="text" placeholder="总计" disabled data-bind="value:sum.amountT,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <label>其他费用</label>
+                            <div class="row">
+                                <div class="row">
+                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent1">添加行</button>
+                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent1">删除行</button>
+                                    <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:imgShowEvent">测试</button>-->
+                                </div>
+                                <hr />
+                                <div id="HtmlStringTemplate-gridview1" class="BusinesstravelRequestLines-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="100">费用名称</th>
+                                                <!--<th width="120">报销日期</th>-->
+                                                <th width="80">金额</th>
+                                                <th width="100">单据张数</th>
+                                                <!--<th width="100">test</th>-->
+                                                <!--<th width="200">备注</th>-->
+                                                <th width="100">上传附件</th>
+                                                <th width="100">查看附件</th>
+                                                <th width="30">下载</th>
+
+                                            </tr>
+                                        </thead>
+                                        <tbody id="_tbody" data-bind="foreach:BusinesstravelRequest.BusinesstravelRequestLines">
+                                            <tr data-bind="visible:$data.DetailType()==='O'||$data.DetailType()==='其他费用'">
+                                                <th width="30" data-bind="text:$index()+1"></th>
+                                                <td width="100">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder2-'+($index()+1),
+                                                                                                bindField:ReimbursementTypeName,
+                                                                                                bindTitle:'费用名称',
+                                                                                                selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
+                                                                                                changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
+                                                    </my-inputselectbox>
+                                                </td>
+
+                                                <!--<td width="120">
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
+                                                       bindField:DocDate,bindTitle:'报销日期'"></my-inputdatebox>
+                                                </td>-->
+                                                <td width="80">
+                                                    <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                </td>
+                                                <td width="100">
+                                                    <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                </td>
+                                                <!--<td width="200">
+                                                    <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                                </td>-->
+                                                <!--<td width="100">
+                                                    <input data-bind="value:Common.Utilities.isEmpty($data.Imgs())" />
+                                                </td>-->
+                                                <td width="100">
+                                                    <my-upload id="HtmlStringTemplate-upload1" data-bind="visible:($parent.BusinesstravelRequest.Approve()!=='Yes'&&$parent.BusinesstravelRequest.Canceled()!=='Yes')"
+                                                               params="element:'HtmlStringTemplate-upload1'
+                                                                           ,title:'上传附件'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
+                                                    </my-upload>
+                                                </td>
+                                                <td width="100">
+                                                    <input class="btnShowImages" type="button" value="查看" data-bind="visible:Common.Utilities.isEmpty($data.Imgs())===false,click:$parent.imgShowEvent" />
+                                                </td>
+                                                <td width="30">
+                                                    <button type="button" class="btn btn-default btn-xs"
+                                                            data-bind="click:$parent.downloadFileEvent,disable:(Common.Utilities.isEmpty(Imgs())===true&&Common.Utilities.isEmpty($data.Imgs())===false)">
+                                                        <span class="glyphicon glyphicon-download" aria-hidden="true"></span>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">(其他费用)合计</label>
+                                </div>
+                                <div class="col-sm-10">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="总计" disabled data-bind="value:sum.amountO,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                             </div>
@@ -280,6 +392,41 @@
                                 </div>-->
                                 <!-- /ko -->
                                 <!--</div>-->
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">报销金额</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="报销金额" data-bind="value:sum.amount(),disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">预借旅费</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="预借旅费" data-bind="value:BusinesstravelRequest.BorrowAmount" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">补领金额</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="补领金额" data-bind="value:BusinesstravelRequest.ReceiveAmount,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">退还金额</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="退还金额" data-bind="value:BusinesstravelRequest.ReturnAmount,disable:true">
+                                </div>
                             </div>
                         </div>
                         <div class="row">

@@ -4,7 +4,20 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
-
+    //交通工具类型
+    emTrafficType: ko.observableArray([
+        { Code: "飞机", Name: "飞机", },
+        { Code: "高铁", Name: "高铁", },
+        { Code: "火车", Name: "火车", },
+        { Code: "客车", Name: "客车", },
+        { Code: "轮船", Name: "轮船", },
+        { Code: "出租车", Name: "出租车", },
+        { Code: "公交车", Name: "公交车", },
+        { Code: "自驾租赁", Name: "自驾租赁", },
+        { Code: "自驾私车", Name: "自驾私车", },
+        { Code: "自驾公车", Name: "自驾公车", },
+        { Code: "其他工具", Name: "其他工具", },
+    ]),
     //
     emYesOrNo: ko.observableArray([
         { Code: "Yes", Name: "是", },
