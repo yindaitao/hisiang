@@ -1,0 +1,25 @@
+﻿
+.CostTypeList {
+    width: 700px;
+}
+
+.CostTypeList-gridview {
+    height: 400px;
+}
+
+.CostType-frame {
+    width: 800px;
+}
+
+.CostTypeLines-gridview {
+    height: 150px;
+}
+
+.CostTypeStatements-gridview {
+    height: 150px;
+}
+
+.CostTypeImage {
+    height: 92px !important;
+    width: 92px !important;
+}

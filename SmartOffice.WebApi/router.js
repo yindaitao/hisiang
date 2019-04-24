@@ -11,9 +11,10 @@
         BorrowListViewModel: "Views/Borrow/BorrowListViewModel",
         BacklogListViewModel: "Views/BacklogList/BacklogListViewModel",
         ExpendTypeListViewModel: "Views/ExpendType/ExpendTypeListViewModel",
+        CostTypeListViewModel: "Views/CostType/CostTypeListViewModel",
         ReimbursementTypeListViewModel: "Views/ReimbursementType/ReimbursementTypeListViewModel",
         BusinesstravelListViewModel: "Views/Businesstravel/BusinesstravelListViewModel",
-        BusinesstravelRequestListViewModel:"Views/BusinesstravelRequest/BusinesstravelRequestListViewModel"
+        BusinesstravelRequestListViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestListViewModel"
     }
 });
 define([
@@ -26,6 +27,7 @@ define([
     'BorrowListViewModel',
     'BacklogListViewModel',
     'ExpendTypeListViewModel',
+    'CostTypeListViewModel',
     'ReimbursementTypeListViewModel',
     'BusinesstravelListViewModel',
     'BusinesstravelRequestListViewModel',
@@ -40,6 +42,7 @@ define([
     BorrowListViewModel,
     BacklogListViewModel,
     ExpendTypeListViewModel,
+    CostTypeListViewModel,
     ReimbursementTypeListViewModel,
     BusinesstravelListViewModel,
     BusinesstravelRequestListViewModel
@@ -136,7 +139,7 @@ define([
                         });
                         break;
                     case "BorrowList":
-                        
+
                         //借款单
                         app.register({
                             modelId: modelId,
@@ -155,6 +158,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/ExpendType/ExpendTypeList.html",
                             factory: ExpendTypeListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "CostType":
+                        //支出类型
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/CostType/CostTypeList.html",
+                            factory: CostTypeListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

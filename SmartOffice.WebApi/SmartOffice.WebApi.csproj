@@ -436,6 +436,11 @@
     <Content Include="Scripts\jquery-2.2.4.min.map" />
     <Content Include="Views\Company\company.css" />
     <Content Include="Views\Company\Company.html" />
+    <Content Include="Views\CostType\CostType.css" />
+    <Content Include="Views\CostType\CostType.html" />
+    <Content Include="Views\CostType\CostTypeList.html" />
+    <Content Include="Views\CostType\CostTypeListViewModel.js" />
+    <Content Include="Views\CostType\CostTypeViewModel.js" />
     <Content Include="Views\Models\CostTypeModel.js" />
     <Content Include="Views\Models\BusinesstravelModel.js" />
     <Content Include="Views\Models\BusinesstravelRequestModel.js" />
