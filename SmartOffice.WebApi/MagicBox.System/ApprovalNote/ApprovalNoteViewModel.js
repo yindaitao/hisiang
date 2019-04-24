@@ -129,11 +129,6 @@ define(['Enumerator', 'ApprovalNoteModel'],
             //同意事件
             self.approvedEvent = function () {
                 try {
-                    //判断审批意见不能为空！
-                    if (Common.Utilities.isEmpty(self.ApprovalNote.ApprovalComments())) {
-                        app.message("审批意见不能为空！！");
-                        return;
-                    }
                     self.ApprovalNote.ApproveStatus("Approved");
                     saveEvent();
                     //self.closing();
@@ -146,11 +141,6 @@ define(['Enumerator', 'ApprovalNoteModel'],
             //拒绝事件
             self.rejectedEvent = function () {
                 try {
-                    //判断审批意见不能为空！
-                    if (Common.Utilities.isEmpty(self.ApprovalNote.ApprovalComments())) {
-                        app.message("审批意见不能为空！！");
-                        return;
-                    }
                     self.ApprovalNote.ApproveStatus("Rejected");
                     saveEvent();
                     //self.closing();

@@ -157,11 +157,21 @@
                                             <div class="col-sm-10">
                                                 <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:ReimbursementRequest.InvCompanyName,bindTitle:'所属部门',selectEvent:selectOrganizationNameEvent.bind(null,null),
                                                 changedEvent:changeOrganizationNameEvent"></my-inputselectbox>-->
-                                                <input id="_AcceptingUnit" class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:Reimbursement.InvDepartment,valueUpdate:'afterkeydown'" />
+                                                <input id="_AcceptingUnit" class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:Reimbursement.InvOrganizationName,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
-
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">报销类型</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emItemType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.ItemType" />
+                                            </div>
+                                        </div>
+                                    </div>
 
 
                                 </div>

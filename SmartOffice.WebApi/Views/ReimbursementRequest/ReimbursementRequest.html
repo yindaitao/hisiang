@@ -43,7 +43,6 @@
                                     <span class="glyphicon glyphicon-paperclip"></span>
                                 </button>
                                 <!-- /ko -->
-                                
                                 <!-- ko if: (ReimbursementRequest.Closed()==='Yes' && ReimbursementRequest.DocStatus()==='Close')-->
                                 <span class="label label-success label-tag-lg">审批完成</span>
                                 <!-- /ko -->
@@ -165,9 +164,22 @@
                                                 <label class="control-label">所属部门</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:ReimbursementRequest.InvCompanyName,bindTitle:'所属部门',selectEvent:selectOrganizationNameEvent.bind(null,null),
-                                                changedEvent:changeOrganizationNameEvent"></my-inputselectbox>-->
-                                                <input id="_AcceptingUnit" class="form-control input-text input-xs" type="text" placeholder="所属部门" data-bind="value:ReimbursementRequest.InvDepartment,valueUpdate:'afterkeydown'" />
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:ReimbursementRequest.InvOrganizationName,bindTitle:'所属部门',selectEvent:OrganizationParentEvent,
+                                                changedEvent:OrganizationParentEvent"></my-inputselectbox>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">报销类型</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <select class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emItemType,optionsText:'Name',optionsValue:'Code',value:ReimbursementRequest.ItemType,optionsCaption:'请选择'" />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
