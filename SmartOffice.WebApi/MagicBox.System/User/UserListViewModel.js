@@ -46,7 +46,8 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         models: self.UserList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [{ FieldName: "UserId", Operation: "GRATER_THAN", ConditionValue: 1, Relationship: "AND" }, { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }]
+                            Conditions: [{ FieldName: "UserId", Operation: "GRATER_THAN", ConditionValue: 1, Relationship: "AND" },
+                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }]
                         }
                     });
 
@@ -106,7 +107,7 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         type: "Search",
                         Parameter: {
                             Conditions: [
-                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: userId, Relationship: "AND" }
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: userId}
                             ]
                         }
                     };
@@ -115,12 +116,10 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         if (response.RecordCount >= 1) {
 
                             var User = response.data[0];
-
-                            User.Activated = "No";
-
+                            //User.Activated = "No";
+                            response.data[0].UIStatus="Delete";
                             Common.Utilities.ajax("/api/User/Save", ko.toJSON(User), function (response) {
                                 if (response.RecordCount >= 1) {
-
                                     //gridView 加载数据
                                     self.UserListGridView.dataLoading({
                                         url: "api/User/GetUsers",
@@ -129,10 +128,11 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                                         data: {
                                             LoadChildren: "NoLoad",
                                             Conditions: [
-                                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
                                             ]
                                         }
                                     });
+                                    app.message("删除成功！");
                                 }
                                 else {
                                     throw response.data;
@@ -174,7 +174,7 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
             self.searchEvent = function (columnName, fieldValue) {
                 try {
 
-                    var fieldName = null;
+                    var fieldName = columnName.Code;
                     var ths = $("#" + self.modelId + " .MagicBox-GridView-title > table > thead > tr > th");
                     for (var i = 0; i < ths.length; i++) {
                         var th = ths[i];
@@ -186,8 +186,11 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         }
                     }
 
-                    var con = [{ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }, { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }];
-                    if (!!!fieldValue) { con = null; }
+                    var con = [{ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" },
+                               { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }];
+                    if (!!!fieldValue) {
+                        con = [{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }];
+                    }
 
                     //gridView 加载数据
                     self.UserListGridView.dataLoading({

@@ -22,25 +22,25 @@
                         <div class="row">
                             <div class="row">
                                 <div class="col-sm-2 col-sm-offset-1">
-                                    <label class="control-label" for="inputUserName">编码</label>
+                                    <label class="control-label" for="inputUserName">英文名称</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input class="form-control  input-xs" type="text" placeholder="编码" required data-bind="value:User.UserCode,valueUpdate:'afterkeydown',enable:User.UIStatus()==='New'" />
+                                    <input class="form-control  input-xs" type="text" placeholder="英文名称" required data-bind="value:User.UserCode,valueUpdate:'afterkeydown',enable:User.UIStatus()==='New'" />
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2 col-sm-offset-1">
-                                    <label class="control-label">名称</label>
+                                    <label class="control-label">中文名称</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control input-xs" placeholder="名称" data-bind="value:User.UserName,valueUpdate:'afterkeydown'" />
+                                    <input type="text" class="form-control input-xs" placeholder="中文名称" data-bind="value:User.UserName,valueUpdate:'afterkeydown'" />
                                 </div>
                             </div>
 
                             <!-- ko if:app.user.userType()=== 'Manager' || app.user.userType()=== 'OPManager' || app.user.userType()=== 'OPUser' -->
                             <div class="row">
                                 <div class="col-sm-2 col-sm-offset-1">
-                                    <label class="control-label">名称</label>
+                                    <label class="control-label">角色</label>
                                 </div>
                                 <div class="col-sm-8">
                                     <select id="HtmlStringTemplate-select-UserType" class="form-control input-xs"
