@@ -753,6 +753,18 @@ Common.Validate = new function () {
         }
         return false;
     }
+    //小数点前后无限位验证
+    self.isNums = function (val) {
+        if (val.length > 0 && val != undefined) {
+            var reg = /^(([^0][0-9]+|0)\.([0-9]{1,2})$)|^([^0][0-9]+|0)$/;
+            if (!reg.test(val)) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+       
+    }
 
     //判断输入的字符是否为中文
     self.IsChinese = function (val) {

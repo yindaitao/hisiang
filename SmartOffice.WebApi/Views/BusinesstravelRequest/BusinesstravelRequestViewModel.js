@@ -64,7 +64,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     Common.Utilities.ajax("api/BusinesstravelRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data[0], self.BusinesstravelRequest);
-                                            console.log();
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -151,25 +150,26 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 self.sum.amount((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(self.sum.amountO())).toFixed(2));
                                 _uiStatus = line.UIStatus(); _status = line.Status();
                             }
-                            
+
                             //记录状态
                             //var uiStatus = self.BusinesstravelRequest.UIStatus();
                             //var status = self.BusinesstravelRequest.Status();
 
                             self.BusinesstravelRequest.Amount(self.sum.amount);
                             if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) >= 0) {
-                                self.BusinesstravelRequest.ReceiveAmount(parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount()));
+                                self.BusinesstravelRequest.ReceiveAmount((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())).toFixed(2));
                                 self.BusinesstravelRequest.ReturnAmount(0);
                             }
                             if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) < 0) {
                                 self.BusinesstravelRequest.ReceiveAmount(0);
-                                self.BusinesstravelRequest.ReturnAmount(parseFloat(self.BusinesstravelRequest.BorrowAmount()) - parseFloat(self.sum.amount()));
+                                self.BusinesstravelRequest.ReturnAmount((parseFloat(self.BusinesstravelRequest.BorrowAmount()) - parseFloat(self.sum.amount())).toFixed(2));
                             }
                             //回写状态
                             self.BusinesstravelRequest.UIStatus(_uiStatus);
                             self.BusinesstravelRequest.Status(_status);
-                            self.isSave = myModel.Status;
 
+                            self.isSave = myModel.Status;
+                            
                         });
                     }
 
@@ -191,7 +191,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 amountO: ko.observable(0),
             }
             self.BusinesstravelRequest.BorrowAmount = ko.observable(0);
-            
+            self.BusinesstravelRequest.Days = ko.observable(0);
 
             //关闭
             self.closing = function (data, event) {
@@ -228,7 +228,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.CostTypeName("差旅费");
                 bindUIModel.CostTypeCode("CLF");
-                
+
             };
 
             //事件处理
@@ -345,6 +345,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         app.loading(true);
                         self.OrderEdit(false);
                         self.BusinesstravelRequest.Approve("Yes");
+                        self.BusinesstravelRequest.ApproveStatus("Pending");
                         self.saveEvent(null, null, null);
                     } catch (e) {
                         app.message(e);

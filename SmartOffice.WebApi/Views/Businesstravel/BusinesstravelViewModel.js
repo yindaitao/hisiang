@@ -31,6 +31,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList'],
 
             //列表
             self.BusinesstravelLineGridView = new MagicBox.GridView();
+            self.BusinesstravelLineGridView1 = new MagicBox.GridView();
 
             //ViewModel初始化
             self.initialize = function () {
@@ -77,7 +78,16 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList'],
                     //gridView 初始化
                     {
 
-                        //gridView 初始化
+                        //gridView 初始化1
+                        self.BusinesstravelLineGridView.initializer({
+                            objectName: "BusinesstravelLineGridView",
+                            tableId: self.modelId + "-gridview",
+                            isNavigator: false,
+                            model: myModel.BusinesstravelLine,
+                            models: self.Businesstravel.BusinesstravelLines,
+                        });
+
+                        //gridView 初始化2
                         self.BusinesstravelLineGridView.initializer({
                             objectName: "BusinesstravelLineGridView",
                             tableId: self.modelId + "-gridview",
