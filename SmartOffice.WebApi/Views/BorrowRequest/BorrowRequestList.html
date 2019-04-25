@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">借款申请单</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">借款申请列表</h4>
                 </div>
                 <div class="viewform-body">
                     <div class="BorrowRequestList">
@@ -28,27 +28,17 @@
                                             <!--<th width="23">
                                                 <input type="checkbox">
                                             </th>-->
-
-
                                             <th width="80" data-field="DocEntry">单据编号</th>
                                             <th width="100" data-field="OrganizationName">部门名称</th>
                                             <th width="80" data-field="Amount">借款金额</th>
-                                            <th width="60" data-field="Approve">审批</th>
                                             <th width="60" data-field="ApproveStatus">审批状态</th>
-                                            <th width="80" data-field="Canceled">取消</th>
-                                            <th width="80" data-field="Closed">关闭</th>
+                                            <th width="80" data-field="Canceled">作废</th>
                                             <th width="80" data-field="DocStatus">单据状态</th>
                                             <th width="120" data-field="Remarks">备注</th>
-
                                             <th width="80" data-field="isBack">是否还款</th>
                                             <th width="120" data-field="BackRemark">还款备注</th>
-
                                             <th width="60" data-field="Creator">创建人</th>
                                             <th width="80" data-field="CreateDate">创建时间</th>
-                                            <th width="60" data-field="Updator">更新人</th>
-                                            <th width="80" data-field="UpdateDate">更新时间</th>
-
-
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:BorrowRequestList">
@@ -63,12 +53,6 @@
                                             </td>
                                             <td width="100" data-bind="text:OrganizationName"></td>
                                             <td width="80" data-bind="text:Amount"></td>
-
-
-                                            <td width="60">
-                                                <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Approve" />
-                                            </td>
                                             <td width="60">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emApproveStatus,optionsText:'Name',optionsValue:'Code',value:ApproveStatus" />
@@ -79,14 +63,9 @@
                                             </td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Closed" />
-                                            </td>
-                                            <td width="80">
-                                                <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code',value:DocStatus" />
                                             </td>
                                             <td width="120" data-bind="text:Remarks"></td>
-
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:isBack" />
@@ -95,8 +74,6 @@
 
                                             <td width="60" data-bind="text:Creator"></td>
                                             <td width="80" data-bind="text:CreateDate"></td>
-                                            <td width="60" data-bind="text:Updator"></td>
-                                            <td width="80" data-bind="text:UpdateDate"></td>
                                         </tr>
                                     </tbody>
                                 </table>
