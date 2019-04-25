@@ -184,7 +184,7 @@ define(['Enumerator', 'ApprovalStageModel'],
                             }
                             else {
                                 options.Models.push(new myModel.ApprovalStage(response.data));
-                                self.newEvent();
+                               // self.newEvent();
                             }
                             app.message("保存成功！");
                         }
