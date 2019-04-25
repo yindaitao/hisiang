@@ -226,6 +226,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
+                bindUIModel.CostTypeName("差旅费");
+                bindUIModel.CostTypeCode("CLF");
+                
             };
 
             //事件处理
