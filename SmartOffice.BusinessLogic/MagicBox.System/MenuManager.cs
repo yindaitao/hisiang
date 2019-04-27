@@ -105,6 +105,10 @@ namespace MagicBox.BusinessLogic
                     if (result.BusinessObjects.LastOrDefault() != menu)
                         con.Relationship = Relationship.OR;
                 }
+
+                var _sort = cri.Sorts.New();
+                _sort.FieldName = "VisOrder";
+                _sort.type = SortType.Ascending;
                 var resultMenu = parser.Search<IMenu>(cri);
                 if (resultMenu.ResultFlag == false)
                     throw new Exception(resultMenu.ResultMessage);

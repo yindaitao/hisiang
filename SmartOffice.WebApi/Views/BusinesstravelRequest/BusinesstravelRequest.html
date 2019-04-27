@@ -14,6 +14,7 @@
                 <div class="viewform-body small">
                     <div class="BusinesstravelRequest-frame">
                         <div class="row">
+                            <!--<input data-bind="value:BusinesstravelRequest.ApproveStatus()"/>-->
                             <!--ko if:BusinesstravelRequest.Canceled()!=='Yes'-->
                             <div class="col-sm-9">
                                 <!-- ko if:BusinesstravelRequest.Approve()!=="Yes" -->
@@ -38,9 +39,12 @@
                                 <!-- /ko -->
                                 <!-- ko if:(BusinesstravelRequest.Approve()==="Yes"&&BusinesstravelRequest.FinalState()==='Waitting') -->
                                 <!-- ko if:BusinesstravelRequest.ApproveStatus()==="Pending" -->
+                                <span class="label label-info label-tag-lg">待审核</span>
+                                <!-- /ko -->
+                                <!-- ko if:BusinesstravelRequest.Approve()==='Yes'&&(BusinesstravelRequest.Closed()==='No' && BusinesstravelRequest.DocStatus()==='Open') && (BusinesstravelRequest.ApproveStatus()==='Rejected'||BusinesstravelRequest.ApproveStatus()==='Approved') -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
-                                <!-- ko if: BusinesstravelRequest.Approve()==='Yes' && BusinesstravelRequest.ApproveStatus()==='Rejected' -->
+                                <!-- ko if: BusinesstravelRequest.Approve()==='Yes' && BusinesstravelRequest.ApproveStatus()==='Rejected'&&(BusinesstravelRequest.Closed()==='No' && BusinesstravelRequest.DocStatus()==='Open') -->
                                 <span class="label label-danger label-tag-lg">已拒绝</span>
                                 <!-- /ko -->
                                 <!-- ko if: (BusinesstravelRequest.Closed()==='Yes' && BusinesstravelRequest.DocStatus()==='Close')-->
@@ -196,7 +200,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div> 
+                            </div>
                             <label>交通费用</label>
                             <div class="row">
                                 <div class="row">

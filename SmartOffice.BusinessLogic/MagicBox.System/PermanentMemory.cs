@@ -91,6 +91,9 @@ namespace MagicBox.BusinessLogic
                                 newObj.InvDepartment = request.InvDepartment;
                                 newObj.CostTypeCode = request.CostTypeCode;
                                 newObj.ItemType = request.ItemType;
+                                newObj.PayType = request.PayType;
+                                newObj.AccountNumber = request.AccountNumber;
+                                newObj.AcceptingUnit = request.AcceptingUnit;
                                 foreach (var oldLine in request.ReimbursementRequestLines)
                                 {
                                     var newLine = newObj.ReimbursementLines.New();
@@ -113,6 +116,81 @@ namespace MagicBox.BusinessLogic
                                 var request1 = (bo as IReimbursementRequest);
                                 request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
                                 var result1 = parser.Save<IReimbursementRequest>(request1);
+                                if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
+                                break;
+                            default:
+                                break;
+                        }
+                        #endregion
+                        break;
+                    case "BusinesstravelRequest"://差旅
+                        #region 报销
+                        switch ((bo as IApprove).ApproveStatus)
+                        {
+                            //审批通过后
+                            case Core.Data.Enumerator.emApproveStatus.Approved:
+                                var btr_request = (bo as IBusinesstravelRequest);
+                                btr_request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                btr_request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                var ret = parser.Save<IBusinesstravelRequest>(btr_request);
+                                if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                var _newObj = new Businesstravel();
+                                _newObj.DocNum = btr_request.DocNum;
+                                _newObj.CreatorId = btr_request.CreatorId;
+                                _newObj.CreateDate = btr_request.CreateDate;
+                                _newObj.Remarks = btr_request.Remarks;
+                                _newObj.OrganizationCode = btr_request.OrganizationCode;
+                                _newObj.Amount = btr_request.Amount;
+                                _newObj.Imgs = btr_request.Imgs;
+                                _newObj.DocDate = btr_request.DocDate;
+                                _newObj.ReimbursementTypeCode = btr_request.ReimbursementTypeCode;
+                                _newObj.BaseType = btr_request.ObjectType;
+                                _newObj.BaseEntry = btr_request.DocEntry;
+                                _newObj.InvCompanyId = btr_request.InvCompanyId;
+                                _newObj.CompanyId = btr_request.CompanyId;
+                                _newObj.InvOrganizationCode = btr_request.InvOrganizationCode;
+                                _newObj.InvDepartment = btr_request.InvDepartment;
+                                _newObj.CostTypeCode = btr_request.CostTypeCode;
+                                _newObj.ItemType = btr_request.ItemType;
+                                _newObj.Days = btr_request.Days;
+                                _newObj.ReimbursementTypeCode = btr_request.ReimbursementTypeCode;
+                                _newObj.ApproveStatus = btr_request.ApproveStatus;
+                                _newObj.ApproveComments = btr_request.ApproveComments;
+                                _newObj.PayType = btr_request.PayType;
+                                _newObj.AccountNumber = btr_request.AccountNumber;
+                                _newObj.AcceptingUnit = btr_request.AcceptingUnit;
+                                _newObj.OrganizationCode = btr_request.OrganizationCode;
+                                _newObj.BorrowAmount = btr_request.BorrowAmount;
+                                _newObj.ReceiveAmount = btr_request.ReceiveAmount;
+                                _newObj.ReturnAmount = btr_request.ReturnAmount;
+                                _newObj.CompanyId = btr_request.CompanyId;
+                                _newObj.InvCompanyId = btr_request.InvCompanyId;
+                                _newObj.InvOrganizationCode = btr_request.InvOrganizationCode;
+                                _newObj.ItemType = btr_request.ItemType;
+                                _newObj.InvDepartment = btr_request.InvDepartment;
+                                _newObj.Reasons = btr_request.Reasons;
+                                foreach (var oldLine in btr_request.BusinesstravelRequestLines)
+                                {
+                                    var newLine = _newObj.BusinesstravelLines.New();
+                                    newLine.LineNum = oldLine.LineNum;
+                                    newLine.Remarks = oldLine.Remarks;
+                                    newLine.Amount = oldLine.Amount;
+                                    newLine.Imgs = oldLine.Imgs;
+                                    newLine.DocDate = oldLine.DocDate;
+                                    newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
+                                    newLine.Count = oldLine.Count;
+
+                                }
+                                var result = parser.Save<IBusinesstravel>(_newObj);
+                                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                                break;
+                            case Core.Data.Enumerator.emApproveStatus.Pending:
+                                break;
+                            //拒绝
+                            case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                var btr_request1 = (bo as IBusinesstravelRequest);
+                                btr_request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
+                                var result1 = parser.Save<IBusinesstravelRequest>(btr_request1);
                                 if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
                                 break;
                             default:

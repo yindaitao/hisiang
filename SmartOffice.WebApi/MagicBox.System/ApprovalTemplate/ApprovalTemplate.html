@@ -16,7 +16,7 @@
                         <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                         <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
                         <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
-                        
+
                         <hr />
                         <div class="row">
                             <div class="row">
@@ -40,7 +40,7 @@
                                     <div class="col-sm-3">
                                         <label class="control-label">业务对象</label>
                                     </div>
-                                    <div class="col-sm-2">
+                                    <div class="col-sm-6">
                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                                                    bindField:ApprovalTemplate.BusinessTypeName,
                                                                                    bindTitle:'业务对象',
@@ -48,6 +48,9 @@
                                                                                    changedEvent:changeBusinessTypeEvent">
                                         </my-inputselectbox>
                                     </div>
+                                    <!--ko if:isEdit==='New'-->
+                                    <div class="col-sm-2"><span style="color:red;">(注:可多选)</span></div>
+                                    <!--/ko-->
                                 </div>
                             </div>
                             <div class="row">

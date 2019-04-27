@@ -27,16 +27,19 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'BusinesstravelRequestViewMo
             //绑定对象到UI
             self.BusinesstravelRequestList = ko.observableArray();
 
+            //计算审批状态-需要审批中状态
+            //self.BusinesstravelRequest.ApproveStatus = ko.observable();
+
             //通用查询条件
             self.Conditions = [
-                //{ FieldName: "Activiced", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                //{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    
+
                     //gridView 初始化
                     self.BusinesstravelRequestListGridView.initializer({
                         objectName: "BusinesstravelRequestListGridView",
@@ -46,6 +49,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'BusinesstravelRequestViewMo
                     //gridView 加载数据状态
                     ko.computed(function () {
                         var State = self.BusinesstravelRequestListGridView.loading();
+
                         if (State === false)
                             app.loading(false);
                         else

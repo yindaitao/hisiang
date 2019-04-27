@@ -17,10 +17,10 @@ define(function () {
 
         //窗体标题
         self.title = ko.observable(options.title ? options.title : "列表");
-
+        
         //多选，还是单选
         self.isSingle = ko.observable(options.isSingle ? options.isSingle : false);
-
+        
         //grid
         self.GridView = new MagicBox.GridView();
 
@@ -113,6 +113,8 @@ define(function () {
 
         //选择行事件
         self.selectedLineCheckboxChangedEvent = function (line) {
+            console.log("TTTTTTTTTTTTT");
+            console.log(self.isSingle());
             try {
                 if (line.Choosed()) {
                     if (self.isSingle() === true) {

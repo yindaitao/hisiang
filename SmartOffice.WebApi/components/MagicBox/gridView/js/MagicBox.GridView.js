@@ -822,6 +822,24 @@ MagicBox.GridView = function () {
                 if (parameters.loadChildObject && entities.length > 0)
                     entities = entities[0][parameters.loadChildObject];
                 var mapping = ko.utils.arrayMap(entities, function (child) {
+                    /*************cfz-start**************/
+                    if (!Common.Utilities.isEmpty(child.Approve)) {
+                        var oladStatus = child.ApproveStatus;
+                        if (child.Approve === "Yes" && (child.ApproveStatus === "Approved" || child.ApproveStatus === "Rejected")) {
+                            child.ApproveStatus = "Approving";
+                        }
+                        if (child.Approve === "Yes" && child.Closed === "Yes" && child.DocStatus === "Close") {
+                            child.ApproveStatus = oladStatus;
+                        }
+                        if (child.Approve === "No") {
+                            child.ApproveStatus = "Draftsaving";
+                        }
+                        //else {
+                        //    child.ApproveStatus = oladStatus;
+                        //}
+                    }
+                    /*************cfz-end**********************/
+
                     var newNode = new parameters.model(child);
                     return newNode;
                 });

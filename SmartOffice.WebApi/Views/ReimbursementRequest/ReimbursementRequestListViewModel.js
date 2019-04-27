@@ -29,7 +29,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
 
             //通用查询条件
             self.Conditions = [
-                //{ FieldName: "Activiced", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                //{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 

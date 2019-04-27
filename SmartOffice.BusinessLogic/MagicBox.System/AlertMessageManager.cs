@@ -140,7 +140,7 @@ namespace MagicBox.BusinessLogic
             string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
             string approveContent = "【" + Originator
                 + "】新建一条【"
-                + BusinessObject + "】；单据编码：<a class=\"businessObjectEvent\" data-bo=\""
+                + BusinessObject + "】；审批单据编码：<a class=\"businessObjectEvent\" data-bo=\""
                 + "ApprovalNote:DocEntry:"
                 + TargetEntry.ToString() + "\" href=\"#\">"
                 + TargetEntry.ToString() + "</a>";

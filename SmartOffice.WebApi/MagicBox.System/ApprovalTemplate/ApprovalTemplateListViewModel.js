@@ -118,6 +118,7 @@ define(['Enumerator', 'ApprovalTemplateModel', 'ApprovalTemplateViewModel'],
                             var ApprovalTemplate = response.data[0];
 
                             ApprovalTemplate.Activated = "No";
+                            ApprovalTemplate.UIStatus="Modify";
 
                             Common.Utilities.ajax("/api/ApprovalTemplate/Save", ko.toJSON(ApprovalTemplate), function (response) {
                                 if (response.RecordCount >= 1) {

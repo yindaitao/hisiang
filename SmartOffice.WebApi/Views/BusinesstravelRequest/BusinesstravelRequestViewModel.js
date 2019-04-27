@@ -155,7 +155,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             //var uiStatus = self.BusinesstravelRequest.UIStatus();
                             //var status = self.BusinesstravelRequest.Status();
 
-                            self.BusinesstravelRequest.Amount(self.sum.amount);
+                            self.BusinesstravelRequest.Amount(self.sum.amount());
                             if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) >= 0) {
                                 self.BusinesstravelRequest.ReceiveAmount((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())).toFixed(2));
                                 self.BusinesstravelRequest.ReturnAmount(0);

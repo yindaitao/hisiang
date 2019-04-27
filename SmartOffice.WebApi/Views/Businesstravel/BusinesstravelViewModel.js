@@ -88,7 +88,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList'],
                         });
 
                         //gridView 初始化2
-                        self.BusinesstravelLineGridView.initializer({
+                        self.BusinesstravelLineGridView1.initializer({
                             objectName: "BusinesstravelLineGridView",
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
@@ -132,7 +132,13 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList'],
 
                             for (var i in self.Businesstravel.BusinesstravelLines()) {
                                 var line = self.Businesstravel.BusinesstravelLines()[i];
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
+                                if (line.DetailType() === "T" || line.DetailType() === "交通费用") {
+                                    self.sum.amountT((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
+                                }
+                                if (line.DetailType() === "O" || line.DetailType() === "其他费用") {
+                                    self.sum.amountO((Common.Convert.ToDouble(self.sum.amountO()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
+                                }
+                                self.sum.amount((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(self.sum.amountO())).toFixed(2));
                             }
 
                             //记录状态
@@ -140,6 +146,14 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList'],
                             var status = self.Businesstravel.Status();
 
                             self.Businesstravel.Amount(self.sum.amount());
+                            if ((parseFloat(self.sum.amount()) - parseFloat(self.Businesstravel.BorrowAmount())) >= 0) {
+                                self.Businesstravel.ReceiveAmount((parseFloat(self.sum.amount()) - parseFloat(self.Businesstravel.BorrowAmount())).toFixed(2));
+                                self.Businesstravel.ReturnAmount(0);
+                            }
+                            if ((parseFloat(self.sum.amount()) - parseFloat(self.Businesstravel.BorrowAmount())) < 0) {
+                                self.Businesstravel.ReceiveAmount(0);
+                                self.Businesstravel.ReturnAmount((parseFloat(self.Businesstravel.BorrowAmount()) - parseFloat(self.sum.amount())).toFixed(2));
+                            }
 
                             //回写状态
                             self.Businesstravel.UIStatus(uiStatus);
@@ -192,6 +206,11 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList'],
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.OrganizationCode(app.user.organization());
+                bindUIModel.OrganizationName(app.user.organizationname());
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
+                bindUIModel.CostTypeName("差旅费");
+                bindUIModel.CostTypeCode("CLF");
             }
 
             //事件处理
@@ -544,7 +563,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList'],
                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                         { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                                         { FieldName: "ReportType", Operation: "EQUAL", ConditionValue: "D", Relationship: "AND" },
-                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.BusinesstravelRequest.ObjectType() },
+                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.Businesstravel.ObjectType() },
                                     ],
                                 },
                             };
@@ -566,7 +585,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList'],
                                         'ReportParameters': [
                                             {
                                                 'PlainData': '{DocEntry}',
-                                                'ParameterValue': self.BusinesstravelRequest.DocEntry(),
+                                                'ParameterValue': self.Businesstravel.DocEntry(),
                                             }
                                         ]
                                     })

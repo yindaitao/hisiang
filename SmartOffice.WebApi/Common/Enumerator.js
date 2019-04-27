@@ -108,6 +108,8 @@ var Enumerator = {
         { Code: "Pending", Name: "待审核", },
         { Code: "Approved", Name: "已批准", },
         { Code: "Rejected", Name: "已拒绝", },
+        { Code: "Approving", Name: "审批中", },
+        { Code: "Draftsaving", Name: "草    稿", },
     ]),
 
     //支付方式
@@ -145,6 +147,8 @@ var Enumerator = {
         { Code: "Pending", Name: "待审核", },
         { Code: "Approved", Name: "已批准", },
         { Code: "Rejected", Name: "拒绝", },
+        { Code: "Approving", Name: "审批中", },
+        { Code: "Draftsaving", Name: "草    稿", },
     ]),
 
     //消息类型
@@ -218,6 +222,8 @@ var Enumerator = {
         { Code: "Pending", Name: "待审核", },
         { Code: "Approved", Name: "已批准", },
         { Code: "Rejected", Name: "已拒绝", },
+        { Code: "Approving", Name: "审批中", },
+        { Code: "Draftsaving", Name: "草    稿", },
     ]),
 
     //单据状态
@@ -294,6 +300,8 @@ var Enumerator = {
         { Code: "Pending", Name: "待审核", },
         { Code: "Approved", Name: "已批准", },
         { Code: "Rejected", Name: "拒绝", },
+        { Code: "Approving", Name: "审批中", },
+        { Code: "Draftsaving", Name: "草    稿", },
     ]),
 
     //价格标准

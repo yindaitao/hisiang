@@ -35,7 +35,8 @@
                                             <th width="80" data-field="Amount">报销金额</th>
                                             <th width="80" data-field="BaseEntry">申请单号</th>
                                             <th width="60" data-field="Approve">审批</th>
-                                            <th width="60" data-field="ApproveStatus">审批状态</th>
+                                            <th width="70" data-field="ApproveStatus">审批状态</th>
+                                            <th width="70" data-field="FinalState">完结状态</th>
                                             <th width="80" data-field="Canceled">取消</th>
                                             <th width="80" data-field="Closed">关闭</th>
                                             <th width="80" data-field="DocStatus">单据状态</th>
@@ -66,9 +67,13 @@
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Approve" />
                                             </td>
-                                            <td width="60">
+                                            <td width="70">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emApproveStatus,optionsText:'Name',optionsValue:'Code',value:ApproveStatus" />
+                                            </td>
+                                            <td width="70">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emFinalState,optionsText:'Name',optionsValue:'Code',value:FinalState" />
                                             </td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"

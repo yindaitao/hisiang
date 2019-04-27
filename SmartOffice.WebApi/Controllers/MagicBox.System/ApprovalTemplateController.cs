@@ -52,6 +52,10 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ApprovalTemplateManager();
+                if (Entity.BusinessType.Contains(","))
+                {
+                    return manager.Save(Entity, CurrentUserId, true);
+                }
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)

@@ -10,6 +10,8 @@ define(['Enumerator', 'ApprovalTemplateModel'],
     function (Enumerator, ApprovalTemplateModel) {
         var ApprovalTemplateViewModel = function (app, options) {
             var self = this;
+            //记录参数options.Method对象
+            self.isEdit = options.Method;
 
             //对象名称
             self.myName = "ApprovalTemplateInfo";
@@ -212,7 +214,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                             }
                             else {
                                 options.Models.push(new myModel.ApprovalTemplate(response.data));
-                               // self.newEvent();
+                                // self.newEvent();
                             }
                             app.message("保存成功！");
                         }
@@ -314,7 +316,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                 self.selectedUserEvent = function (line, conditions) {
                     try {
                         var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", },
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", },
                         ];
                         if (conditions) {
                             conds = conditions;
@@ -368,7 +370,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                     try {
                         app.loading(true);
                         var conditions = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
                         ];
                         //条件
                         var criteria = {
@@ -408,7 +410,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                 self.selectedApprovalStageEvent = function (line, conditions) {
                     try {
                         var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", },
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", },
                         ];
                         if (conditions) {
                             conds = conditions;
@@ -457,7 +459,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                     try {
                         app.loading(true);
                         var conditions = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
                         ];
                         //条件
                         var criteria = {
@@ -500,7 +502,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                         }
                         var args = {
                             url: "api/BusinessObject/GetApproveObjects",
-                            isSingle: true,
+                            isSingle: options.Method !== "New" ? true : false,
                             title: "请选择业务对象",
                             searchField: "编码",
                             primaryKey: "ObjectCode",
@@ -521,8 +523,24 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                                 Conditions: conds
                             },
                             selectedCallBack: function (selectedData) {
-                                self.ApprovalTemplate.BusinessType(selectedData.ObjectCode);
-                                self.ApprovalTemplate.BusinessTypeName(selectedData.ObjectName);
+                                if (self.isEdit === "New") {
+                                    var _BusinessType = "", _BusinessTypeName = "";
+                                    ko.utils.arrayForEach(selectedData, function (el, index) {
+                                        _BusinessType += el.ObjectCode + ",";
+                                        _BusinessTypeName += el.ObjectName + ",";
+                                    });
+                                    if (Common.Utilities.isEmpty(_BusinessType)) {
+                                        return false;
+                                    }
+                                    _BusinessType = _BusinessType.substr(0, _BusinessType.length - 1);
+                                    _BusinessTypeName = _BusinessTypeName.substr(0, _BusinessTypeName.length - 1);
+                                    self.ApprovalTemplate.BusinessType(_BusinessType);
+                                    self.ApprovalTemplate.BusinessTypeName(_BusinessTypeName);
+                                } else {
+                                    self.ApprovalTemplate.BusinessType(selectedData.ObjectCode);
+                                    self.ApprovalTemplate.BusinessTypeName(selectedData.ObjectName);
+                                }
+
                             },
                             noSelectedValueCallBack: function () {
                                 if (conditions) {
@@ -543,8 +561,8 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                     try {
                         app.loading(true);
                         var conditions = [
-                                    //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    //{ FieldName: "BranchName", Operation: "CONTAIN", ConditionValue: value },
+                            //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            //{ FieldName: "BranchName", Operation: "CONTAIN", ConditionValue: value },
                         ];
                         //获取业务对象
                         var criteria = {
