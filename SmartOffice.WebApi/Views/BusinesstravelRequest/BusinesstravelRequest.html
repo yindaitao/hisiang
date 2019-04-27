@@ -23,7 +23,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
                                 <!-- /ko -->
                                 <!-- ko if:BusinesstravelRequest.Approve()!=="Yes"||(BusinesstravelRequest.Approve()==="Yes"&&BusinesstravelRequest.ApproveStatus()==='Rejected') -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave()" disabled="">保 存</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
                                 <!-- /ko -->
                                 <!-- ko if: (BusinesstravelRequest.Closed()==='Yes' && BusinesstravelRequest.DocStatus()==='Close')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent ,enable:isSave()===false" disabled="">打印</button>
@@ -201,7 +201,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <label>交通费用</label>
+                            <label>长途交通费用</label>
                             <div class="row">
                                 <div class="row">
                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
@@ -298,7 +298,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-2">
-                                    <label class="control-label">(交通费用)合计</label>
+                                    <label class="control-label">(长途交通费用)合计</label>
                                 </div>
                                 <div class="col-sm-10">
                                     <div class="input-class">

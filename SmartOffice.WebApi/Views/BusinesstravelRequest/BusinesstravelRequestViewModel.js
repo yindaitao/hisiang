@@ -154,21 +154,38 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             //记录状态
                             //var uiStatus = self.BusinesstravelRequest.UIStatus();
                             //var status = self.BusinesstravelRequest.Status();
+                            if (options.Method === "New") {
+                                self.BusinesstravelRequest.Amount(self.sum.amount());
+                                //if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) >= 0) {
+                                //    self.BusinesstravelRequest.ReceiveAmount((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())).toFixed(2));
+                                //    self.BusinesstravelRequest.ReturnAmount(0);
+                                //}
+                                //if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) < 0) {
+                                //    self.BusinesstravelRequest.ReceiveAmount(0);
+                                //    self.BusinesstravelRequest.ReturnAmount((parseFloat(self.BusinesstravelRequest.BorrowAmount()) - parseFloat(self.sum.amount())).toFixed(2));
+                                //}
 
-                            self.BusinesstravelRequest.Amount(self.sum.amount());
-                            if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) >= 0) {
-                                self.BusinesstravelRequest.ReceiveAmount((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())).toFixed(2));
-                                self.BusinesstravelRequest.ReturnAmount(0);
+                                self.BusinesstravelRequest.UIStatus(_uiStatus);
+                                self.BusinesstravelRequest.Status(_status);
                             }
-                            if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) < 0) {
-                                self.BusinesstravelRequest.ReceiveAmount(0);
-                                self.BusinesstravelRequest.ReturnAmount((parseFloat(self.BusinesstravelRequest.BorrowAmount()) - parseFloat(self.sum.amount())).toFixed(2));
-                            }
+
                             //回写状态
-                            self.BusinesstravelRequest.UIStatus(_uiStatus);
-                            self.BusinesstravelRequest.Status(_status);
-
                             self.isSave = myModel.Status;
+                            if (myModel.IsFirstOpen()) {
+                                self.isSave(false);
+                            } else {
+                                //self.BusinesstravelRequest.Amount(self.sum.amount());
+
+                                //if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) >= 0) {
+                                //    self.BusinesstravelRequest.ReceiveAmount((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())).toFixed(2));
+                                //    self.BusinesstravelRequest.ReturnAmount(0);
+                                //}
+                                //if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) < 0) {
+                                //    self.BusinesstravelRequest.ReceiveAmount(0);
+                                //    self.BusinesstravelRequest.ReturnAmount((parseFloat(self.BusinesstravelRequest.BorrowAmount()) - parseFloat(self.sum.amount())).toFixed(2));
+                                //}
+                               
+                            }
                             
                         });
                     }
@@ -190,9 +207,8 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 amountT: ko.observable(0),
                 amountO: ko.observable(0),
             }
-            self.BusinesstravelRequest.BorrowAmount = ko.observable(0);
-            self.BusinesstravelRequest.Days = ko.observable(0);
-
+            //self.BusinesstravelRequest.BorrowAmount = ko.observable(0);
+            //self.BusinesstravelRequest.Days = ko.observable(0);
             //关闭
             self.closing = function (data, event) {
                 var args = {
@@ -869,7 +885,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
 
             {
                 self.PayTypeSelectChange = function (e) {
-                    if (self.BusinesstravelRequest.PayType() != undefined && self.BusinesstravelRequest.PayType() != "银行转账") {
+                    if (self.BusinesstravelRequest.PayType() !== undefined && self.BusinesstravelRequest.PayType() !== "银行转账") {
                         self.BusinesstravelRequest.AcceptingUnit(self.BusinesstravelRequest.PayType());
                     }
                     else {
