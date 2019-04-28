@@ -78,10 +78,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 		DataStructures\MagicBox.System\User.xml = DataStructures\MagicBox.System\User.xml
 	EndProjectSection
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataDictionary", "DataDictionary", "{75818709-6749-4AB1-8F18-347D38550268}"
-	ProjectSection(SolutionItems) = preProject
-		..\..\SeajetFRP\FreightForwarderResourcePlanning.Models.DI\DataStructures\SystemBase\CompanySetting.xml = ..\..\SeajetFRP\FreightForwarderResourcePlanning.Models.DI\DataStructures\SystemBase\CompanySetting.xml
-	EndProjectSection
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataDictionary", "DataDictionary", "{05E01285-DA71-4083-9EA3-EAB4D1AF0301}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -111,7 +108,7 @@ Global
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{0865E06C-C300-4B9C-A3A7-F1D6CF8068B2} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
-		{75818709-6749-4AB1-8F18-347D38550268} = {0865E06C-C300-4B9C-A3A7-F1D6CF8068B2}
+		{05E01285-DA71-4083-9EA3-EAB4D1AF0301} = {0865E06C-C300-4B9C-A3A7-F1D6CF8068B2}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {666CEBB7-804C-4C55-83FC-7CFACC6C4C2A}
