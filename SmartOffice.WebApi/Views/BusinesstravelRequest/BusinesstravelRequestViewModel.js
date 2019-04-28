@@ -168,11 +168,12 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 self.BusinesstravelRequest.UIStatus(_uiStatus);
                                 self.BusinesstravelRequest.Status(_status);
                             }
-
+                            self.BusinesstravelRequest.Amount(self.sum.amount());
                             //回写状态
-                            self.isSave = myModel.Status;
+                            self.isSave(!myModel.Status());
                             if (myModel.IsFirstOpen()) {
-                                self.isSave(false);
+                                console.log("吱吱吱吱");
+                                //self.isSave = myModel.Status;
                             } else {
                                 //self.BusinesstravelRequest.Amount(self.sum.amount());
 
@@ -184,9 +185,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 //    self.BusinesstravelRequest.ReceiveAmount(0);
                                 //    self.BusinesstravelRequest.ReturnAmount((parseFloat(self.BusinesstravelRequest.BorrowAmount()) - parseFloat(self.sum.amount())).toFixed(2));
                                 //}
-                               
+
                             }
-                            
+
                         });
                     }
 
