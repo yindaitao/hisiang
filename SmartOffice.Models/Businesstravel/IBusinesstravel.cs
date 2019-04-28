@@ -47,6 +47,11 @@ namespace SmartOffice.Models
         System.String  AcceptingUnit { get; set; }
         
         /// <summary>
+        /// 是否冲借款
+        /// </summary>
+        Enumerator.emIsRepaymentBorrow  IsRepaymentBorrow { get; set; }
+        
+        /// <summary>
         /// 部门编码
         /// </summary>
         System.String  OrganizationCode { get; set; }
@@ -60,6 +65,11 @@ namespace SmartOffice.Models
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
+        
+        /// <summary>
+        /// 冲销总额
+        /// </summary>
+        System.Decimal  RepaymentAmount { get; set; }
         
         /// <summary>
         /// 预借金额
@@ -77,15 +87,20 @@ namespace SmartOffice.Models
         System.Decimal  ReturnAmount { get; set; }
         
         /// <summary>
+        /// 报销类型
+        /// </summary>
+        Enumerator.emItemType  ItemType { get; set; }
+        
+        /// <summary>
+        /// 分摊类型
+        /// </summary>
+        Enumerator.emFenTanType?  FenTanType { get; set; }
+        
+        /// <summary>
         /// 图片路径
         /// </summary>
         System.String  Imgs { get; set; }
-
-        /// <summary>
-        /// 报销类型
-        /// </summary>
-        Enumerator.emItemType ItemType { get; set; }
-
+        
         /// <summary>
         /// 报销日期
         /// </summary>
@@ -163,6 +178,16 @@ namespace SmartOffice.Models
         /// 差旅费申请明细集合
         /// </summary>
         IBusinesstravelLines BusinesstravelLines { get; }
+		
+        /// <summary>
+        /// 差旅费报销冲销借款明细集合
+        /// </summary>
+        IBusinesstravelRepaymentLines BusinesstravelRepaymentLines { get; }
+		
+        /// <summary>
+        /// 差旅费报销分摊指定明细集合
+        /// </summary>
+        IBusinesstravelDividingLines BusinesstravelDividingLines { get; }
 		
         #endregion
     }
