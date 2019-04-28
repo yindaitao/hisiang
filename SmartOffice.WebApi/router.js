@@ -9,12 +9,15 @@
         ExpendListViewModel: "Views/Expend/ExpendListViewModel",
         BorrowRequestListViewModel: "Views/BorrowRequest/BorrowRequestListViewModel",
         BorrowListViewModel: "Views/Borrow/BorrowListViewModel",
+        
         BacklogListViewModel: "Views/BacklogList/BacklogListViewModel",
         ExpendTypeListViewModel: "Views/ExpendType/ExpendTypeListViewModel",
         CostTypeListViewModel: "Views/CostType/CostTypeListViewModel",
+        BranchSettingListViewModel: "Views/BranchSetting/BranchSettingListViewModel",
         ReimbursementTypeListViewModel: "Views/ReimbursementType/ReimbursementTypeListViewModel",
         BusinesstravelListViewModel: "Views/Businesstravel/BusinesstravelListViewModel",
-        BusinesstravelRequestListViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestListViewModel"
+        BusinesstravelRequestListViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestListViewModel",
+        
     }
 });
 define([
@@ -28,10 +31,12 @@ define([
     'BacklogListViewModel',
     'ExpendTypeListViewModel',
     'CostTypeListViewModel',
+    'BranchSettingListViewModel',
     'ReimbursementTypeListViewModel',
     'BusinesstravelListViewModel',
     'BusinesstravelRequestListViewModel',
-    'Views/Common.js'
+    'Views/Common.js',
+    
 ], function (
     CompanyListViewModel,
     ReimbursementRequestListViewModel,
@@ -42,10 +47,12 @@ define([
     BorrowListViewModel,
     BacklogListViewModel,
     ExpendTypeListViewModel,
-    CostTypeListViewModel,
+        CostTypeListViewModel,
+        BranchSettingListViewModel,
     ReimbursementTypeListViewModel,
     BusinesstravelListViewModel,
-    BusinesstravelRequestListViewModel
+    BusinesstravelRequestListViewModel,
+    
 ) {
         return new function () {
             var self = this;
@@ -211,6 +218,20 @@ define([
                             }
                         });
                         break;
+                    case "BranchSetting":
+                        //公司配置单
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/BranchSetting/BranchSettingList.html",
+                            factory: BranchSettingListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    
+                        
                     default:
                         app.message("正在建设中……");
                         return;
