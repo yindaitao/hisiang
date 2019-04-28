@@ -74,7 +74,7 @@
     </Table>
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="BranchSetting" ObjectName="公司信息配置" TableName="BranchSetting" NameSpace="BranchSetting" IsLog="Yes" IsUsed="Yes">
+    <Object ObjectType="Document" ObjectCode="BranchSetting" ObjectName="公司信息配置" TableName="BranchSetting" NameSpace="BranchSetting" IsLog="Yes">
       <ChildTables>
         <!--
         子表定义
