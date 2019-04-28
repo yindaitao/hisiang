@@ -78,11 +78,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 		DataStructures\MagicBox.System\User.xml = DataStructures\MagicBox.System\User.xml
 	EndProjectSection
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataDictionary", "DataDictionary", "{05E01285-DA71-4083-9EA3-EAB4D1AF0301}"
-	ProjectSection(SolutionItems) = preProject
-		BranchSetting.xml = BranchSetting.xml
-	EndProjectSection
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -111,7 +106,6 @@ Global
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{0865E06C-C300-4B9C-A3A7-F1D6CF8068B2} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
-		{05E01285-DA71-4083-9EA3-EAB4D1AF0301} = {0865E06C-C300-4B9C-A3A7-F1D6CF8068B2}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {666CEBB7-804C-4C55-83FC-7CFACC6C4C2A}
