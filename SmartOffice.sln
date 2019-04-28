@@ -79,6 +79,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataDictionary", "DataDictionary", "{05E01285-DA71-4083-9EA3-EAB4D1AF0301}"
+	ProjectSection(SolutionItems) = preProject
+		BranchSetting.xml = BranchSetting.xml
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
