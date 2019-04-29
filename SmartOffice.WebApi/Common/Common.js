@@ -656,7 +656,7 @@ Common.Utilities = new function () {
     //拼接查询条件  全局条件  当前条件
     self.ConnectConditions = function (GlobalConditions, CurrentConditions) {
         var conds = JSON.parse(JSON.stringify(GlobalConditions));
-        
+
         if (self.isEmpty(conds)) {
             conds = [];
         }
@@ -763,7 +763,7 @@ Common.Validate = new function () {
             return false;
         }
         return false;
-       
+
     }
 
     //判断输入的字符是否为中文
@@ -794,5 +794,16 @@ Common.Validate = new function () {
         return false;
     }
 
-
+    //判断是否为日期格式
+    self.IsDate = function (val) {
+        try {
+            var _validate = new Date(val);
+            if (_validate === '' || _validate === undefined || _validate === null || _validate === "" || _validate.toString() === "Invalid Date") {
+                return true;
+            }
+            return false;
+        } catch (e) {
+            return true;
+        }
+    };
 }
