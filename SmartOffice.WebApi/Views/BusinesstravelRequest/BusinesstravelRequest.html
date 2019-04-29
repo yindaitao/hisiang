@@ -605,15 +605,9 @@
                                                             <th width="30" data-bind="text:$index()+1"></th>
 
                                                             <td width="100">
-                                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder2-'+($index()+1),
-                                                                                                bindField:DocEntry,
-                                                                                                bindTitle:'借款单据',
-                                                                                                selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
-                                                                                                changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
-                                                                </my-inputselectbox>-->
-                                                                <label data-bind="text:CompanyName"></label>
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'+$index,bindField:$data.CompanyName,bindTitle:'所属公司',selectEvent:$parent.selectOrganizationNameEvent.bind($data,$data),
+                                                                           changedEvent:$parent.changeOrganizationNameEvent"></my-inputselectbox>
                                                             </td>
-
                                                             <td width="120">
                                                                 <label data-bind="text:InvOrganizationName"></label>
                                                             </td>
