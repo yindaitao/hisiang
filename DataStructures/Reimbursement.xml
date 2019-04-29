@@ -67,6 +67,7 @@
         <ValidDataType Name="emItemType" Description="报销类型">
           <ValidValue Name="Person" Value="P" Description="个人类别"/>
           <ValidValue Name="Share" Value="S" Description="分摊类别"/>
+          <ValidValue Name="Other" Value="O" Description="其他类别"/>
         </ValidDataType>
       </Field>
 

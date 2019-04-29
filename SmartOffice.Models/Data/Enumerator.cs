@@ -9,6 +9,38 @@ namespace SmartOffice
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
         /// <summary>
+        /// 是否冲借款
+        /// </summary>
+        public enum emIsRepaymentBorrow
+        {
+
+            [Value("Y")]
+            [Description("是")]
+            Yes,
+
+            [Value("N")]
+            [Description("否")]
+            No,
+
+        }
+
+        /// <summary>
+        /// 支付方式
+        /// </summary>
+        public enum emFenTanType
+        {
+
+            [Value("A")]
+            [Description("全员分摊")]
+            全员分摊,
+
+            [Value("G")]
+            [Description("指定分摊")]
+            指定分摊,
+
+        }
+
+        /// <summary>
         /// UI对象状态
         /// </summary>
         public enum emUIStatus
@@ -196,6 +228,10 @@ namespace SmartOffice
             [Value("S")]
             [Description("分摊类型")]
             Share,
+
+            [Value("O")]
+            [Description("其他类型")]
+            Other,
 
         }
 

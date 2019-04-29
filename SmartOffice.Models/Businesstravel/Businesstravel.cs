@@ -176,18 +176,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emApproveStatus?>("ApproveStatus"); }
             set { this.SetPropertyValue<Enumerator.emApproveStatus?>("ApproveStatus", value); }
         }
-
-        /// <summary>
-        /// 报销类型
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "ItemType", DbType = typeof(String), DefaultValue = "P")]
-        public Enumerator.emItemType ItemType
-        {
-            get { return this.GetPropertyValue<Enumerator.emItemType>("ItemType"); }
-            set { this.SetPropertyValue<Enumerator.emItemType>("ItemType", value); }
-        }
-
+        
         /// <summary>
         /// 审批意见
         /// </summary>
@@ -227,6 +216,17 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("AcceptingUnit"); }
             set { this.SetPropertyValue<System.String>("AcceptingUnit", value); }
+        }
+        
+        /// <summary>
+        /// 是否冲借款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentBorrow", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emIsRepaymentBorrow IsRepaymentBorrow
+        {
+            get { return this.GetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsRepaymentBorrow"); }
+            set { this.SetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsRepaymentBorrow", value); }
         }
         
         /// <summary>
@@ -293,6 +293,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 冲销总额
+        /// </summary>
+        [PropertyMapping(FieldName = "RepaymentAmount", DbType = typeof(Decimal))]
+        public System.Decimal RepaymentAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("RepaymentAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("RepaymentAmount", value); }
+        }
+        
+        /// <summary>
         /// 预借金额
         /// </summary>
         [PropertyMapping(FieldName = "BorrowAmount", DbType = typeof(Decimal))]
@@ -320,6 +330,28 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Decimal>("ReturnAmount"); }
             set { this.SetPropertyValue<System.Decimal>("ReturnAmount", value); }
+        }
+        
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ItemType", DbType = typeof(String), DefaultValue = "P")]
+        public Enumerator.emItemType ItemType
+        {
+            get { return this.GetPropertyValue<Enumerator.emItemType>("ItemType"); }
+            set { this.SetPropertyValue<Enumerator.emItemType>("ItemType", value); }
+        }
+        
+        /// <summary>
+        /// 分摊类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "FenTanType", DbType = typeof(String))]
+        public Enumerator.emFenTanType? FenTanType
+        {
+            get { return this.GetPropertyValue<Enumerator.emFenTanType?>("FenTanType"); }
+            set { this.SetPropertyValue<Enumerator.emFenTanType?>("FenTanType", value); }
         }
         
         /// <summary>
@@ -530,6 +562,24 @@ namespace SmartOffice.Models
         /// </summary>
         public IBusinesstravelLines BusinesstravelLines { get { return _BusinesstravelLines; } }
         
+        /// <summary>
+        /// 差旅费报销冲销借款明细集合
+        /// </summary>
+        private IBusinesstravelRepaymentLines _BusinesstravelRepaymentLines;
+        /// <summary>
+        /// 差旅费报销冲销借款明细集合
+        /// </summary>
+        public IBusinesstravelRepaymentLines BusinesstravelRepaymentLines { get { return _BusinesstravelRepaymentLines; } }
+        
+        /// <summary>
+        /// 差旅费报销分摊指定明细集合
+        /// </summary>
+        private IBusinesstravelDividingLines _BusinesstravelDividingLines;
+        /// <summary>
+        /// 差旅费报销分摊指定明细集合
+        /// </summary>
+        public IBusinesstravelDividingLines BusinesstravelDividingLines { get { return _BusinesstravelDividingLines; } }
+        
         #endregion
         /// <summary>
         /// 差旅费申请构造函数
@@ -539,6 +589,12 @@ namespace SmartOffice.Models
             
             _BusinesstravelLines = new BusinesstravelLines(this);            
             base.SetPropertyValue<IBusinesstravelLines>("BusinesstravelLines", _BusinesstravelLines);
+            
+            _BusinesstravelRepaymentLines = new BusinesstravelRepaymentLines(this);            
+            base.SetPropertyValue<IBusinesstravelRepaymentLines>("BusinesstravelRepaymentLines", _BusinesstravelRepaymentLines);
+            
+            _BusinesstravelDividingLines = new BusinesstravelDividingLines(this);            
+            base.SetPropertyValue<IBusinesstravelDividingLines>("BusinesstravelDividingLines", _BusinesstravelDividingLines);
             
             this.ObjectType = "Businesstravel";
         }

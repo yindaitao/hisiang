@@ -4,6 +4,17 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
+    //是否冲借款
+    emIsRepaymentBorrow: ko.observableArray([
+        { Code: "Yes", Name: "是", },
+        { Code: "No", Name: "否", },
+    ]),
+    //支付方式
+    emFenTanType: ko.observableArray([
+        { Code: "全员分摊", Name: "全员分摊", },
+        { Code: "指定分摊", Name: "指定分摊", },
+    ]),
+
     //交通工具类型
     emTrafficType: ko.observableArray([
         { Code: "飞机", Name: "飞机", },
@@ -28,24 +39,28 @@ var Enumerator = {
     emDTCostType: ko.observableArray([
         { Code: "Person", Name: "个人类型", },
         { Code: "Share", Name: "分摊类型", },
+        { Code: "Other", Name: "其他类型", },
     ]),
 
     //支出类型
     emDTExpendType: ko.observableArray([
         { Code: "Person", Name: "个人类别", },
         { Code: "Share", Name: "分摊类别", },
+        { Code: "Other", Name: "其他类型", },
     ]),
 
     //报销类型
     emDTReimbursementType: ko.observableArray([
         { Code: "Person", Name: "个人类别", },
         { Code: "Share", Name: "分摊类别", },
+        { Code: "Other", Name: "其他类型", },
     ]),
 
     //报销类型
     emItemType: ko.observableArray([
         { Code: "Person", Name: "个人类别", },
         { Code: "Share", Name: "分摊类别", },
+        { Code: "Other", Name: "其他类型", },
     ]),
 
     //用户类型

@@ -7,158 +7,183 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费申请
     /// </summary>
-    public interface IBusinesstravelRequest : IBusinessObjectBase, IDocument, IApprove
+    public interface IBusinesstravelRequest : IBusinessObjectBase , IDocument, IApprove
     {
         #region properties
-
+        
         /// <summary>
         /// 创建人名称
         /// </summary>
-        System.String Creator { get; set; }
-
+        System.String  Creator { get; set; }
+        
         /// <summary>
         /// 更新人名称
         /// </summary>
-        System.String Updator { get; set; }
-
+        System.String  Updator { get; set; }
+        
         /// <summary>
         /// 出差事由
         /// </summary>
-        System.String Reasons { get; set; }
-
+        System.String  Reasons { get; set; }
+        
         /// <summary>
         /// 出差天数
         /// </summary>
-        System.Decimal Days { get; set; }
-
+        System.Decimal  Days { get; set; }
+        
         /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emPayType PayType { get; set; }
-
+        Enumerator.emPayType  PayType { get; set; }
+        
         /// <summary>
         /// 账号
         /// </summary>
-        System.String AccountNumber { get; set; }
-
+        System.String  AccountNumber { get; set; }
+        
         /// <summary>
         /// 受理单位(银行)
         /// </summary>
-        System.String AcceptingUnit { get; set; }
-
+        System.String  AcceptingUnit { get; set; }
+        
+        /// <summary>
+        /// 是否冲借款
+        /// </summary>
+        Enumerator.emIsRepaymentBorrow  IsRepaymentBorrow { get; set; }
+        
         /// <summary>
         /// 最终状态
         /// </summary>
-        Enumerator.emFinalState FinalState { get; set; }
-
-        /// <summary>
-        /// 报销类型
-        /// </summary>
-        Enumerator.emItemType ItemType { get; set; }
-
+        Enumerator.emFinalState  FinalState { get; set; }
+        
         /// <summary>
         /// 部门编码
         /// </summary>
-        System.String OrganizationCode { get; set; }
-
+        System.String  OrganizationCode { get; set; }
+        
         /// <summary>
         /// 部门名称
         /// </summary>
-        System.String OrganizationName { get; set; }
-
+        System.String  OrganizationName { get; set; }
+        
         /// <summary>
         /// 金额
         /// </summary>
-        System.Decimal Amount { get; set; }
-
+        System.Decimal  Amount { get; set; }
+        
+        /// <summary>
+        /// 冲销总额
+        /// </summary>
+        System.Decimal  RepaymentAmount { get; set; }
+        
         /// <summary>
         /// 预借金额
         /// </summary>
-        System.Decimal BorrowAmount { get; set; }
-
+        System.Decimal  BorrowAmount { get; set; }
+        
         /// <summary>
         /// 补领金额
         /// </summary>
-        System.Decimal ReceiveAmount { get; set; }
-
+        System.Decimal  ReceiveAmount { get; set; }
+        
         /// <summary>
         /// 退还金额
         /// </summary>
-        System.Decimal ReturnAmount { get; set; }
-
+        System.Decimal  ReturnAmount { get; set; }
+        
         /// <summary>
         /// 图片路径
         /// </summary>
-        System.String Imgs { get; set; }
-
+        System.String  Imgs { get; set; }
+        
         /// <summary>
         /// 报销日期
         /// </summary>
-        System.DateTime DocDate { get; set; }
-
+        System.DateTime  DocDate { get; set; }
+        
         /// <summary>
         /// 报销类型
         /// </summary>
-        System.String ReimbursementTypeCode { get; set; }
-
+        System.String  ReimbursementTypeCode { get; set; }
+        
         /// <summary>
         /// 报销类型名称
         /// </summary>
-        System.String ReimbursementTypeName { get; set; }
-
+        System.String  ReimbursementTypeName { get; set; }
+        
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
-        System.String CompanyId { get; set; }
-
+        System.String  CompanyId { get; set; }
+        
         /// <summary>
         /// 付费的客户公司
         /// </summary>
-        System.String CompanyName { get; set; }
-
+        System.String  CompanyName { get; set; }
+        
         /// <summary>
         /// 所属公司Id
         /// </summary>
-        System.String InvCompanyId { get; set; }
-
+        System.String  InvCompanyId { get; set; }
+        
         /// <summary>
         /// 所属公司
         /// </summary>
-        System.String InvCompanyName { get; set; }
-
+        System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        Enumerator.emItemType  ItemType { get; set; }
+        
+        /// <summary>
+        /// 分摊类型
+        /// </summary>
+        Enumerator.emFenTanType?  FenTanType { get; set; }
+        
         /// <summary>
         /// 所属部门Id
         /// </summary>
-        System.String InvOrganizationCode { get; set; }
-
+        System.String  InvOrganizationCode { get; set; }
+        
         /// <summary>
         /// 所属部门名称
         /// </summary>
-        System.String InvOrganizationName { get; set; }
-
+        System.String  InvOrganizationName { get; set; }
+        
         /// <summary>
         /// 费用类型Code
         /// </summary>
-        System.String CostTypeCode { get; set; }
-
+        System.String  CostTypeCode { get; set; }
+        
         /// <summary>
         /// 费用类型名称
         /// </summary>
-        System.String CostTypeName { get; set; }
-
+        System.String  CostTypeName { get; set; }
+        
         /// <summary>
         /// 所属部门
         /// </summary>
-        System.String InvDepartment { get; set; }
-
+        System.String  InvDepartment { get; set; }
+        
         #endregion
         #region Collection
-
+		
         /// <summary>
         /// 差旅费申请明细集合
         /// </summary>
         IBusinesstravelRequestLines BusinesstravelRequestLines { get; }
-
+		
+        /// <summary>
+        /// 差旅费报销冲销借款明细集合
+        /// </summary>
+        IBusinesstravelRequestRepaymentLines BusinesstravelRequestRepaymentLines { get; }
+		
+        /// <summary>
+        /// 差旅费报销分摊指定明细集合
+        /// </summary>
+        IBusinesstravelRequestDividingLines BusinesstravelRequestDividingLines { get; }
+		
         #endregion
     }
 }
