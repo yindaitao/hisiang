@@ -112,6 +112,9 @@ namespace MagicBox.BusinessLogic
 
             return oul;
         }
+
+
+
         /// <summary>
         /// 获取树形组织机构App
         /// </summary>
@@ -168,6 +171,58 @@ namespace MagicBox.BusinessLogic
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             return result.BusinessObjects;
         }
+
+
+        #region 获取所选组织架构下所有子集集合(非树形)
+        /// <summary>
+        /// 获取树形组织机构(父项前端传)
+        /// </summary>
+        /// <param name="OUList"></param>
+        /// <param name="organization"></param>
+        /// <returns></returns>
+        public IList<Organization> GetTreeOrganizationByParentId(WebApiRequest request, int CurrentId)
+        {
+            var cri = new Criteria();
+            var SearchCriteria = Newtonsoft.Json.JsonConvert.DeserializeObject<UICriteria>(request.Parameter.ToString());
+            //UI的检索条件转换成DI检索条件
+            MagicBoxSystemUtilities.CreateCriteria(cri, SearchCriteria);
+
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IOrganization>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            List<Organization> list = new List<Organization>();
+            var cri1 = new Criteria();
+            var con = cri1.Conditions.New();
+            con.FieldName = "Activated";
+            con.ConditionValue = "Y";
+            con.ConditionType = emConditionType.FieldValue;
+            con.Operation = emOperateSymbol.EQUAL;
+            con.Relationship = Relationship.AND;
+            con = cri1.Conditions.New();
+            con.FieldName = "CompanyId";
+            con.ConditionValue = UserManager.GetUser(CurrentId).CompanyId;
+            con.ConditionType = emConditionType.FieldValue;
+            con.Relationship = Relationship.AND;
+            con.Operation = emOperateSymbol.EQUAL;
+            var alldata = parser.Search<Organization>(cri1);
+            GetListOrganizationByParentId(ref list, alldata.BusinessObjects.ToList(), result.BusinessObjects.Count <= 0 ? "-100" : result.BusinessObjects.FirstOrDefault().ParentId);
+            return list;
+        }
+        /// <summary>
+        /// 根据父项代码获取组织(父项前端传)
+        /// </summary>
+        /// <param name="organizationCode"></param>
+        /// <returns></returns>
+        private void GetListOrganizationByParentId(ref List<Organization> _list, List<Organization> BaseData, string ParentId = "-1")
+        {
+            var searchList = BaseData.FindAll(c => c.ParentId == ParentId);
+            foreach (var item in searchList)
+            {
+                _list.Add(item);
+                GetListOrganizationByParentId(ref _list, BaseData, item.Code);
+            }
+        }
+        #endregion
 
     }
 }

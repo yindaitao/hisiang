@@ -12,9 +12,9 @@ var myFileUploadViewModel = function (params) {
 
     //自动关闭上传窗体
     self.myAutoClosedUploadForm = ko.observable(params.autoClosedUploadForm);
-    
+
     //是否一直显示按钮
-    self.myAllwaysShow = ko.observable(params.allwaysShow===true?true:false);
+    self.myAllwaysShow = ko.observable(params.allwaysShow === true ? true : false);
     //上传是否完成
     self.isComplated = ko.observable(false);
 
@@ -37,7 +37,7 @@ var myFileUploadViewModel = function (params) {
 
     //上传按钮的选择事件
     self.selectedFilesEvent = function (element) {
-        try {            
+        try {
             if (params.buttonClickEvent) {
                 if (params.buttonClickEvent(params.uploadOptions) === false) {
                     return;
@@ -46,6 +46,10 @@ var myFileUploadViewModel = function (params) {
 
             var input = $(element).next();
             $(input).unbind("change");
+            if (self.myUploadType() === '.pdf') {
+                $(input).attr({ 'accept': '.pdf' });
+            }
+            
             //input框变化时
             input.change(function (event) {
                 try {
@@ -71,9 +75,9 @@ var myFileUploadViewModel = function (params) {
                     }
 
                     //把html加载到body上
-                    if (self.myAllwaysShow()==false) {
+                    if (self.myAllwaysShow() == false) {
                         $("#" + self.modelId).appendTo("body");
-                    }                    
+                    }
                 }
                 catch (e) {
                     if (params.errorCallback) params.errorCallback(e);
@@ -81,7 +85,7 @@ var myFileUploadViewModel = function (params) {
             });
 
             //input框单击事件
-            input.click();            
+            input.click();
 
         }
         catch (e) {
@@ -97,7 +101,7 @@ var myFileUploadViewModel = function (params) {
                 var fd = new FormData();
                 fd.append("data", obj.file, obj.fileName);
                 fd.append("name", obj.name);
-                fd.append("size", obj.fileSize);                
+                fd.append("size", obj.fileSize);
 
                 //自定义参数
                 if (params.uploadOptions && params.uploadOptions.args) {

@@ -670,7 +670,6 @@ MagicBox.GridView = function () {
     //添加行  是否插入在第一行 默认是
     self.addRow = function (newData, ifFirst) {
         var newRow = new parameters.model(newData);
-        console.log("New ROW");
         
         //parameters.models().length
         if (ifFirst === false) {
@@ -679,7 +678,6 @@ MagicBox.GridView = function () {
         else {
             parameters.models.splice(0, 0, newRow);
         }
-        console.log(parameters.models());
         return newRow;
     }
 

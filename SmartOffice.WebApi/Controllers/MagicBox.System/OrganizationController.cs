@@ -56,6 +56,26 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 获取树形组织结构By  ParentId
+        /// </summary>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/Organization/GetOrganizationTreeByParentId")]
+        public IList<Organization> GetOrganizationTreeByParentId(WebApiRequest request)
+        {
+            try
+            {
+                return new OrganizationManager().GetTreeOrganizationByParentId(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
         /// <summary>
         /// 获取树形组织结构App
         /// </summary>
