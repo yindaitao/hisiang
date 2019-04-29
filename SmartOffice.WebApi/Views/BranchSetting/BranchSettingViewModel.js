@@ -276,9 +276,9 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                             return false;
                         }
                         var submitUrl = "api/BranchSetting/Add";
-                        if (self.BranchSetting.UIStatus() === "Modify") {
-                            submitUrl = "api/BranchSetting/Update";
-                        }
+                        //if (self.BranchSetting.UIStatus() === "Modify") {
+                        //    submitUrl = "api/BranchSetting/Update";
+                        //}
                         console.log(self.BranchSetting);
                         Common.Utilities.ajax(submitUrl, ko.toJSON(self.BranchSetting),
 

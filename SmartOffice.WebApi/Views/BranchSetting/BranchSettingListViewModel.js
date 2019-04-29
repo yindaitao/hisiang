@@ -54,7 +54,7 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
 
                     //gridView 加载数据
                     self.BranchSettingListGridView.dataLoading({
-                        url: "api/BranchSetting/GetBranchSettings",
+                        url: "api/BranchSetting/GetRecords",
                         model: myBranchSettingModel.BranchSetting,
                         models: self.BranchSettingList,
                         data: {

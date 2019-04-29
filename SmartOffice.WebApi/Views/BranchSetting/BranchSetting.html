@@ -14,20 +14,20 @@
                 <div class="viewform-body small">
                     <div class="BranchSetting-frame">
                         <div class="row">
-                            
+
                             <div class="col-sm-6">
-                                
+
                                 <!--<button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>-->
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>-->
-                                
+
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
-                                
+
                             </div>
-                            
+
                             <div class="col-sm-6"></div>
-                            
-                            
+
+
                         </div>
                         <hr>
                         <div class="row">
@@ -88,92 +88,92 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="row">
-                                            <div class="col-sm-2">
+                                            <div class="col-sm-1">
                                                 <label class="control-label">税号</label>
                                             </div>
-                                            <div class="col-sm-10">
+                                            <div class="col-sm-11">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="公司税号" data-bind="value:BranchSetting.TaxNumber,valueUpdate:'afterkeydown'" />
                                             </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">注册地址</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="注册地址" data-bind="value:BranchSetting.RegisterAddress,valueUpdate:'afterkeydown'" />
-                                                
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-sm-1">
+                                                    <label class="control-label">注册地址</label>
+                                                </div>
+                                                <div class="col-sm-11">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="注册地址" data-bind="value:BranchSetting.RegisterAddress,valueUpdate:'afterkeydown'" />
+
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">办公地址</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="办公地址" data-bind="value:BranchSetting.OfficeAddress,valueUpdate:'afterkeydown'" />
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-sm-1">
+                                                    <label class="control-label">办公地址</label>
+                                                </div>
+                                                <div class="col-sm-11">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="办公地址" data-bind="value:BranchSetting.OfficeAddress,valueUpdate:'afterkeydown'" />
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
                                 <div class="row">
-                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-                                    
+                                    <div class="row">
+                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+
+                                    </div>
+                                    <hr />
+                                    <div id="HtmlStringTemplate-gridview" class="BranchSettingLines-gridview">
+                                        <table>
+                                            <thead>
+                                                <tr>
+                                                    <th width="30">序号</th>
+                                                    <th width="100">简码</th>
+                                                    <th width="120">银行名称</th>
+                                                    <th width="80">账户</th>
+                                                    <th width="100">开户号</th>
+
+                                                    <th width="100">币种</th>
+                                                    <th width="100">是否可用</th>
+
+
+                                                </tr>
+                                            </thead>
+                                            <tbody id="_tbody" data-bind="foreach:BranchSetting.BranchSettingLines">
+                                                <tr>
+                                                    <th width="30" data-bind="text:$index()+1"></th>
+
+                                                    <td width="100">
+                                                        <input type="text" class="input-xs" data-bind="value:Code,valueUpdate:'afterkeydown'" />
+                                                    </td>
+
+                                                    <td width="120">
+                                                        <input type="text" class="input-xs" data-bind="value:BankName,valueUpdate:'afterkeydown'" />
+                                                    </td>
+                                                    <td width="80">
+                                                        <input type="text" class="input-xs" data-bind="value:Account,valueUpdate:'afterkeydown'" />
+                                                    </td>
+                                                    <td width="100">
+                                                        <input type="text" class="input-xs" data-bind="value:UserName,valueUpdate:'afterkeydown'" />
+                                                    </td>
+                                                    <td width="100">
+                                                        <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
+                                                    </td>
+                                                    <td width="100">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
+                                                    </td>
+
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
-                                <hr />
-                                <div id="HtmlStringTemplate-gridview" class="BranchSettingLines-gridview">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th width="30">序号</th>
-                                                <th width="100">简码</th>
-                                                <th width="120">银行名称</th>
-                                                <th width="80">账户</th>
-                                                <th width="100">开户号</th>
-                                  
-                                                <th width="100">币种</th>
-                                                <th width="100">是否可用</th>
-                                                
 
-                                            </tr>
-                                        </thead>
-                                        <tbody id="_tbody" data-bind="foreach:BranchSetting.BranchSettingLines">
-                                            <tr>
-                                                <th width="30" data-bind="text:$index()+1"></th>
 
-                                                <td width="100">
-                                                    <input type="text" class="input-xs" data-bind="value:Code,valueUpdate:'afterkeydown'" />
-                                                </td>
-
-                                                <td width="120">
-                                                    <input type="text" class="input-xs" data-bind="value:BankName,valueUpdate:'afterkeydown'" />
-                                                </td>
-                                                <td width="80">
-                                                    <input type="text" class="input-xs" data-bind="value:Account,valueUpdate:'afterkeydown'" />
-                                                </td>
-                                                <td width="100">
-                                                    <input type="text" class="input-xs" data-bind="value:UserName,valueUpdate:'afterkeydown'" />
-                                                </td>
-                                                <td width="100">
-                                                    <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
-                                                </td>
-                                                <td width="100">
-                                                    <select class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
-                                                </td>
-                                                
-
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            
-                            
                             </div>
                         </div>
                         <div class="row">
