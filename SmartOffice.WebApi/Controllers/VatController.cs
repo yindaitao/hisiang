@@ -14,8 +14,6 @@ namespace SmartOffice.Controllers
     [Authorize]
     public class VatController : ApiControllerManager
     {
-
-
         /// <summary>
         /// 获取数据
         /// </summary>

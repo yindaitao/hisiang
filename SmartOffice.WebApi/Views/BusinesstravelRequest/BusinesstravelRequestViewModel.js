@@ -370,9 +370,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             return false;
                         }
                         var submitUrl = "api/BusinesstravelRequest/Add";
-                        if (self.BusinesstravelRequest.UIStatus() === "Modify") {
-                            submitUrl = "api/BusinesstravelRequest/Update";
-                        }
+                        //if (self.BusinesstravelRequest.UIStatus() === "Modify") {
+                        //    submitUrl = "api/BusinesstravelRequest/Update";
+                        //}
                         Common.Utilities.ajax(submitUrl, ko.toJSON(self.BusinesstravelRequest),
 
                             //执行成功
@@ -439,7 +439,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             UIStatus: "New",
                             LineStatus: "Open"
                         });
-                        self.BusinesstravelRequest.UIStatus("Modify");
+                        //self.BusinesstravelRequest.UIStatus("Modify");
 
                     } catch (e) {
                         app.message(e);
@@ -459,7 +459,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             UIStatus: "New",
                             LineStatus: "Open"
                         });
-                        self.BusinesstravelRequest.UIStatus("Modify");
+                        //self.BusinesstravelRequest.UIStatus("Modify");
 
                     } catch (e) {
                         app.message(e);
@@ -481,7 +481,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             UIStatus: "New",
                             LineStatus: "Open"
                         });
-                        self.BusinesstravelRequest.UIStatus("Modify");
+                        //self.BusinesstravelRequest.UIStatus("Modify");
                     } catch (e) {
                         app.message(e);
                     }
@@ -504,7 +504,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             UIStatus: "New",
                             LineStatus: "Open"
                         });
-                        self.BusinesstravelRequest.UIStatus("Modify");
+                        //self.BusinesstravelRequest.UIStatus("Modify");
                     } catch (e) {
                         app.message(e);
                     }
@@ -783,7 +783,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                                                     CompanyName: item.CompanyName,
                                                                     InvOrganizationCode: item.OrganizationCode,
                                                                     InvOrganizationName: item.OrganizationName,
-                                                                    UserId: item.UserCode,
+                                                                    UserId: item.UserId,
                                                                     UserName: item.UserName,
                                                                     //DetailType: "O",
                                                                     DocDate: (new Date()).format("yyyy-MM-dd"),
