@@ -98,6 +98,7 @@
     <Compile Include="Common\OpenXMl\XMLRead.cs" />
     <Compile Include="BorrowRequestManager.cs" />
     <Compile Include="BorrowManager.cs" />
+    <Compile Include="VatManager.cs" />
     <Compile Include="CostTypeManager.cs" />
     <Compile Include="LeaveManager.cs" />
     <Compile Include="LeaveRequestManager.cs" />

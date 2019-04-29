@@ -1,0 +1,25 @@
+﻿
+.VatList {
+    width: 700px;
+}
+
+.VatList-gridview {
+    height: 400px;
+}
+
+.Vat-frame {
+    width: 800px;
+}
+
+.VatLines-gridview {
+    height: 150px;
+}
+
+.VatStatements-gridview {
+    height: 150px;
+}
+
+.VatImage {
+    height: 92px !important;
+    width: 92px !important;
+}

@@ -9,10 +9,10 @@
         ExpendListViewModel: "Views/Expend/ExpendListViewModel",
         BorrowRequestListViewModel: "Views/BorrowRequest/BorrowRequestListViewModel",
         BorrowListViewModel: "Views/Borrow/BorrowListViewModel",
-        
         BacklogListViewModel: "Views/BacklogList/BacklogListViewModel",
         ExpendTypeListViewModel: "Views/ExpendType/ExpendTypeListViewModel",
         CostTypeListViewModel: "Views/CostType/CostTypeListViewModel",
+        VatListViewModel: "Views/Vat/VatListViewModel",
         BranchSettingListViewModel: "Views/BranchSetting/BranchSettingListViewModel",
         ReimbursementTypeListViewModel: "Views/ReimbursementType/ReimbursementTypeListViewModel",
         BusinesstravelListViewModel: "Views/Businesstravel/BusinesstravelListViewModel",
@@ -31,6 +31,7 @@ define([
     'BacklogListViewModel',
     'ExpendTypeListViewModel',
     'CostTypeListViewModel',
+    'VatListViewModel',
     'BranchSettingListViewModel',
     'ReimbursementTypeListViewModel',
     'BusinesstravelListViewModel',
@@ -47,11 +48,13 @@ define([
     BorrowListViewModel,
     BacklogListViewModel,
     ExpendTypeListViewModel,
-        CostTypeListViewModel,
-        BranchSettingListViewModel,
+    CostTypeListViewModel,
+    VatListViewModel,
+    BranchSettingListViewModel,
     ReimbursementTypeListViewModel,
     BusinesstravelListViewModel,
     BusinesstravelRequestListViewModel,
+        
     
 ) {
         return new function () {
@@ -177,6 +180,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/CostType/CostTypeList.html",
                             factory: CostTypeListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "Vat":
+                        //税
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Vat/VatList.html",
+                            factory: VatListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

@@ -158,6 +158,8 @@
     <Compile Include="Reimbursement\Reimbursement.cs" />
     <Compile Include="Reimbursement\ReimbursementLine.cs" />
     <Compile Include="Reimbursement\ReimbursementLines.cs" />
+    <Compile Include="Vat\IVat.cs" />
+    <Compile Include="Vat\Vat.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

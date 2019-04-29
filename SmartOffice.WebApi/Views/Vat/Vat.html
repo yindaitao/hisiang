@@ -1,0 +1,151 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">税列表</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="CostType-frame">
+                        <div class="row">
+
+                            <div class="col-sm-9">
+                                <!-- ko if:CostType.Approve()!=="Yes" -->
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
+                                <!-- /ko -->
+                                <!-- ko if:CostType.Approve()!=="Yes"||(CostType.Approve()==="Yes"&&CostType.ApproveStatus()==='Rejected') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
+                                <!-- /ko -->
+                            </div>
+
+                            <div class="col-sm-1">
+                                <!-- ko if:CostType.Canceled()==='Yes'-->
+                                <span class="label label-danger label-tag-lg">已作废</span>
+                                <!-- /ko -->
+                                <!-- ko if:CostType.Approve()==="Yes" -->
+                                <!-- ko if:CostType.ApproveStatus()==="Pending" -->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <!-- /ko -->
+                                <!-- ko if: CostType.Approve()==='Yes' && CostType.ApproveStatus()==='Rejected' -->
+                                <span class="label label-danger label-tag-lg">已拒绝</span>
+                                <!-- /ko -->
+                                <!-- ko if: (CostType.Closed()==='Yes' && CostType.DocStatus()==='Close')-->
+                                <span class="label label-success label-tag-lg">已结单</span>
+                                <!-- /ko -->
+                                <!-- /ko -->
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row" data-bind="allDisable:OrderEdit">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">单据号</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:CostType.DocEntry,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="col-md-12">
+                                <div class="row">
+
+                                    <div class="col-sm-2">
+                                        <label class="control-label">单据类型</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <div class="input-class">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:CostType.CostTypeName,bindTitle:'支出类型',selectEvent:selectedCostTypeNameEvent.bind(null,null),
+                                                                           changedEvent:changeCostTypeNameEvent"></my-inputselectbox>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="col-md-12">
+                                <div class="row">
+
+                                    <div class="col-sm-2">
+                                        <label class="control-label">支出金额</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="支出金额" data-bind="value:CostType.Amount,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="col-md-12">
+                                <div class="row">
+
+                                    <div class="col-sm-2">
+                                        <label class="control-label" for="txtRemarks">备注</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <div class="input-class">
+                                            <textarea class="form-control input-xs" rows="3" data-bind="value:CostType.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:CostType.Creator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:CostType.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:CostType.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:CostType.UpdateDate,disable:true">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

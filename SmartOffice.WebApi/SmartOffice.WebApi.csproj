@@ -442,6 +442,12 @@
     <Content Include="Scripts\jquery-2.2.4.min.map" />
     <Content Include="Views\Company\company.css" />
     <Content Include="Views\Company\Company.html" />
+    <Content Include="Views\Models\VatModel.js" />
+    <Content Include="Views\Vat\Vat.css" />
+    <Content Include="Views\Vat\Vat.html" />
+    <Content Include="Views\Vat\VatList.html" />
+    <Content Include="Views\Vat\VatListViewModel.js" />
+    <Content Include="Views\Vat\VatViewModel.js" />
     <Content Include="Views\CostType\CostType.css" />
     <Content Include="Views\CostType\CostType.html" />
     <Content Include="Views\CostType\CostTypeList.html" />
@@ -831,6 +837,7 @@
     <Compile Include="Controllers\BorrowRequestController.cs" />
     <Compile Include="Controllers\BusinesstravelController.cs" />
     <Compile Include="Controllers\BusinesstravelRequestController.cs" />
+    <Compile Include="Controllers\VatController.cs" />
     <Compile Include="Controllers\ExpendController.cs" />
     <Compile Include="Controllers\CostTypeController.cs" />
     <Compile Include="Controllers\LeaveRequestController.cs" />

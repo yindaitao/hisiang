@@ -236,6 +236,42 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        public enum emInvoiceType
+        {
+
+            [Value("D")]
+            [Description("记税")]
+            Dedicated,
+
+            [Value("C")]
+            [Description("不记税")]
+            Common,
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public enum emVatCategory
+        {
+
+            [Value("I")]
+            [Description("收入")]
+            Income,
+
+            [Value("S")]
+            [Description("支出")]
+            Spending,
+
+            [Value("C")]
+            [Description("公共项")]
+            Common,
+
+        }
+
+        /// <summary>
         /// 交通工具类型
         /// </summary>
         public enum emTrafficType

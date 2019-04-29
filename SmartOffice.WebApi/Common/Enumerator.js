@@ -35,6 +35,19 @@ var Enumerator = {
         { Code: "No", Name: "否", },
     ]),
 
+    //
+    emInvoiceType: ko.observableArray([
+        { Code: "Dedicated", Name: "记税", },
+        { Code: "Common", Name: "不记税", },
+    ]),
+
+    //
+    emVatCategory: ko.observableArray([
+        { Code: "Income", Name: "收入", },
+        { Code: "Spending", Name: "支出", },
+        { Code: "Common", Name: "公共项", },
+    ]),
+
     //所属类型
     emDTCostType: ko.observableArray([
         { Code: "Person", Name: "个人类型", },
