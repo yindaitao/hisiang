@@ -37,8 +37,8 @@ var Enumerator = {
 
     //
     emInvoiceType: ko.observableArray([
-        { Code: "Dedicated", Name: "记税", },
-        { Code: "Common", Name: "不记税", },
+        { Code: "Dedicated", Name: "专用发票", },
+        { Code: "Common", Name: "普通发票", },
     ]),
 
     //
