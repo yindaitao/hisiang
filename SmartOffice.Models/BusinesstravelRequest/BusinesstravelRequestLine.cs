@@ -177,6 +177,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 图片名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ImgName", DbType = typeof(String))]
+        public System.String ImgName
+        {
+            get { return this.GetPropertyValue<System.String>("ImgName"); }
+            set { this.SetPropertyValue<System.String>("ImgName", value); }
+        }
+        
+        /// <summary>
         /// 图片路径
         /// </summary>
         [PropertyMapping(FieldName = "Imgs", DbType = typeof(String))]
