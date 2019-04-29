@@ -70,13 +70,18 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 		DataStructures\MagicBox.System\ApprovalStage.xml = DataStructures\MagicBox.System\ApprovalStage.xml
 		DataStructures\MagicBox.System\ApprovalTemplate.xml = DataStructures\MagicBox.System\ApprovalTemplate.xml
 		DataStructures\MagicBox.System\Authorization.xml = DataStructures\MagicBox.System\Authorization.xml
-		DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml = DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml
 		DataStructures\MagicBox.System\Initialize.xml = DataStructures\MagicBox.System\Initialize.xml
 		DataStructures\MagicBox.System\Menu.xml = DataStructures\MagicBox.System\Menu.xml
 		DataStructures\MagicBox.System\Organization.xml = DataStructures\MagicBox.System\Organization.xml
 		DataStructures\MagicBox.System\Report.xml = DataStructures\MagicBox.System\Report.xml
 		DataStructures\MagicBox.System\Role.xml = DataStructures\MagicBox.System\Role.xml
 		DataStructures\MagicBox.System\User.xml = DataStructures\MagicBox.System\User.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataBase", "DataBase", "{9ABCC6C3-92ED-4395-A685-4A319813D95D}"
+	ProjectSection(SolutionItems) = preProject
+		DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml = DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml
+		Vat.xml = Vat.xml
 	EndProjectSection
 EndProject
 Global
@@ -107,6 +112,7 @@ Global
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{0865E06C-C300-4B9C-A3A7-F1D6CF8068B2} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
+		{9ABCC6C3-92ED-4395-A685-4A319813D95D} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {666CEBB7-804C-4C55-83FC-7CFACC6C4C2A}
