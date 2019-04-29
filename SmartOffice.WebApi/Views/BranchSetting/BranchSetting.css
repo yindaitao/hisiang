@@ -1,0 +1,25 @@
+﻿
+.BranchSettingList {
+    width: 700px;
+}
+
+.BranchSettingList-gridview {
+    height: 400px;
+}
+
+.BranchSetting-frame {
+    width: 800px;
+}
+
+.BranchSettingLines-gridview {
+    height: 150px;
+}
+
+.BranchSettingStatements-gridview {
+    height: 150px;
+}
+
+.BranchSettingImage {
+    height: 92px !important;
+    width: 92px !important;
+}

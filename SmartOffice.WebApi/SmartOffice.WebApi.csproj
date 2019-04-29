@@ -244,6 +244,7 @@
     <Content Include="MagicBox.System\Models\ApprovalTemplateModel.js" />
     <Content Include="MagicBox.System\Models\AuthorizationMenuModel.js" />
     <Content Include="MagicBox.System\Models\AuthorizationModel.js" />
+    <Content Include="MagicBox.System\Models\BranchSettingModel.js" />
     <Content Include="MagicBox.System\Models\InitializeModel.js" />
     <Content Include="MagicBox.System\Models\MenuModel.js" />
     <Content Include="MagicBox.System\Models\OrganizationModel.js" />
@@ -279,6 +280,11 @@
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
+    <Content Include="Views\BranchSetting\BranchSetting.css" />
+    <Content Include="Views\BranchSetting\BranchSetting.html" />
+    <Content Include="Views\BranchSetting\BranchSettingList.html" />
+    <Content Include="Views\BranchSetting\BranchSettingListViewModel.js" />
+    <Content Include="Views\BranchSetting\BranchSettingViewModel.js" />
     <Content Include="Views\BorrowRequest\BorrowRequest.css" />
     <Content Include="Views\BorrowRequest\BorrowRequest.html" />
     <Content Include="Views\BorrowRequest\BorrowRequestList.html" />
@@ -441,6 +447,7 @@
     <Content Include="Views\CostType\CostTypeList.html" />
     <Content Include="Views\CostType\CostTypeListViewModel.js" />
     <Content Include="Views\CostType\CostTypeViewModel.js" />
+    <Content Include="Views\Models\BranchSettingModel.js" />
     <Content Include="Views\Models\CostTypeModel.js" />
     <Content Include="Views\Models\BusinesstravelModel.js" />
     <Content Include="Views\Models\BusinesstravelRequestModel.js" />
@@ -846,6 +853,7 @@
     <Compile Include="Controllers\MagicBox.System\UserController.cs" />
     <Compile Include="Controllers\MagicBox.System\WebSocketController.cs" />
     <Compile Include="Controllers\ExpendRequestController.cs" />
+    <Compile Include="Controllers\BranchSettingController.cs" />
     <Compile Include="Controllers\ReimbursementRequestController.cs" />
     <Compile Include="Controllers\ReimbursementController.cs" />
     <Compile Include="Controllers\ExpendTypeController.cs" />

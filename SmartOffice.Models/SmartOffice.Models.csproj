@@ -55,6 +55,12 @@
     <Compile Include="BorrowRequest\IBorrowRequest.cs" />
     <Compile Include="Borrow\Borrow.cs" />
     <Compile Include="Borrow\IBorrow.cs" />
+    <Compile Include="BranchSetting\BranchSetting.cs" />
+    <Compile Include="BranchSetting\BranchSettingLine.cs" />
+    <Compile Include="BranchSetting\BranchSettingLines.cs" />
+    <Compile Include="BranchSetting\IBranchSetting.cs" />
+    <Compile Include="BranchSetting\IBranchSettingLine.cs" />
+    <Compile Include="BranchSetting\IBranchSettingLines.cs" />
     <Compile Include="BusinesstravelRequest\BusinesstravelRequest.cs" />
     <Compile Include="BusinesstravelRequest\BusinesstravelRequestDividingLine.cs" />
     <Compile Include="BusinesstravelRequest\BusinesstravelRequestDividingLines.cs" />

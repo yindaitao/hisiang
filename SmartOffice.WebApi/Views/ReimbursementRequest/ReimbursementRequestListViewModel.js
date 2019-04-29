@@ -79,6 +79,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                 var args = {
                     modelId: options.modelId,
                 };
+                console.log(args);
                 app.ReimbursementRequestListClose(args);
             };
 
