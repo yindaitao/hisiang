@@ -242,11 +242,11 @@ namespace SmartOffice
         {
 
             [Value("D")]
-            [Description("记税")]
+            [Description("专用发票")]
             Dedicated,
 
             [Value("C")]
-            [Description("不记税")]
+            [Description("普通发票")]
             Common,
 
         }

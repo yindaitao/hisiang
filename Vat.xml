@@ -37,8 +37,8 @@
       </Field>
       <Field Name="InvoiceType" Description="发票类型" DbType="Char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emInvoiceType" Description="">
-          <ValidValue Name="Dedicated" Value="D" Description="记税"/>
-          <ValidValue Name="Common" Value="C" Description="不记税"/>
+          <ValidValue Name="Dedicated" Value="D" Description="专用发票"/>
+          <ValidValue Name="Common" Value="C" Description="普通发票"/>
         </ValidDataType>
       </Field>
       <Field Name="VatCategory" Description="税种" DbType="Char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">

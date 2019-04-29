@@ -29,12 +29,14 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            
-                                            <th width="80" data-field="Code">编码</th>
-                                            <th width="80" data-field="Name">名称</th>
-                                            <th width="80" data-field="Rate">税率</th>
+                                            <th width="23">
+                                                <input type="checkbox">
+                                            </th>
+                                            <th width="60" data-field="Code">编码</th>
+                                            <th width="120" data-field="Name">名称</th>
+                                            <th width="60" data-field="Rate">税率</th>
                                             <th width="80" data-field="InvoiceType">发票类型</th>
-                                            <th width="80" data-field="VatCategory">税种</th>
+                                            <th width="60" data-field="VatCategory">税种</th>
                                             <th width="80" data-field="Activated">可用</th>
                                             <th width="80" data-field="Creator">创建人</th>
                                             <th width="80" data-field="CreateDate">创建时间</th>
@@ -46,6 +48,9 @@
                                     <tbody data-bind="foreach:VatList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
+                                            <th width="23">
+                                                <input type="checkbox" data-bind="checked:Choosed">
+                                            </th>
                                             <td width="80">
                                                 <!--ko if:(UIStatus()==='New')-->
                                                 <input type="text" placeholder="编码" class="form-control input-sm"
