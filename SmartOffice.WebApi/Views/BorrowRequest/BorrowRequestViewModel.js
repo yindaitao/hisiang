@@ -30,7 +30,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
             self.BorrowRequest = new myModel.BorrowRequest({});
 
             //列表
-            self.BorrowRequestLineGridView = new MagicBox.GridView();
+            self.RepaymentBorrowDetailLineGridView = new MagicBox.GridView();
 
             //ViewModel初始化
             self.initialize = function () {
@@ -62,6 +62,8 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                                         }
                                     };
                                     Common.Utilities.ajax("api/BorrowRequest/GetRecords", JSON.stringify(criteria), function (response) {
+
+
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data[0], self.BorrowRequest);
 
@@ -88,6 +90,18 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                                 break;
                         }
 
+                    }
+                    //gridView 初始化
+                    {
+
+                        //gridView 初始化
+                        self.RepaymentBorrowDetailLineGridView.initializer({
+                            objectName: "RepaymentBorrowDetailLineGridView",
+                            tableId: self.modelId + "-gridview",
+                            isNavigator: false,
+                            model: myModel.RepaymentBorrowDetailLine,
+                            models: self.BorrowRequest.RepaymentBorrowDetailLines,
+                        });
                     }
                 }
                 catch (e) {
@@ -129,6 +143,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 bindUIModel.DocStatus("Open");
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+
 
                 bindUIModel.OrganizationCode(app.user.organization());
                 bindUIModel.OrganizationName(app.user.organizationname());
@@ -172,16 +187,27 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                             app.message("请选择支付方式");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.BorrowRequest.AccountNumber())) {
-                            app.message("请输入收款账号(银行卡号)");
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.CostTypeName())) {
+                            app.message("请输选择费用类型");
                             return false;
                         }
-                        if (self.BorrowRequest.PayType() === "银行转账") {
-                            if (Common.Utilities.isEmpty(self.BorrowRequest.AcceptingUnit())) {
-                                app.message("请输入受理银行");
-                                return false;
-                            }
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.BackDate())) {
+                            app.message("请输选择还款日期");
+                            return false;
                         }
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.InvCompanyName())) {
+                            app.message("请输选择所属公司");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.InvOrganizationName())) {
+                            app.message("请输选择所属部门");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.CostTypeName())) {
+                            app.message("请输选择费用类型");
+                            return false;
+                        }
+                        
                         self.BorrowRequest.DocNum(self.BorrowRequest.DocEntry());
                         Common.Utilities.ajax("api/BorrowRequest/Save", ko.toJSON(self.BorrowRequest),
                             //执行成功
@@ -335,6 +361,191 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
             }
 
             {
+
+                /////////////所属公司/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectOrganizationNameEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" },
+                            ];
+                            //if (conditions) {
+                            //    conds = conditions;
+                            //}
+                            var args = {
+                                url: "api/Organization/GetOrganizations",
+                                isSingle: true,
+                                title: "所属公司",
+                                searchField: "名称",
+                                primaryKey: "InvCompanyName",
+                                init: {
+                                    fields: [
+                                        { name: "InvCompanyId", description: "公司编码", width: 80 },
+                                        { name: "InvCompanyName", description: "公司名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.InvCompanyId = ko.observable(entity.Code);
+                                    myself.InvCompanyName = ko.observable(entity.Name);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    self.BorrowRequest.InvCompanyId(selectedData.InvCompanyId);
+                                    self.BorrowRequest.InvCompanyName(selectedData.InvCompanyName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeOrganizationNameEvent = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "InvCompanyName", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.InvCompanyId(response.data[0].InvCompanyId);
+                                    line.InvCompanyName(response.data[0].InvCompanyName);
+                                } else {
+                                    self.selectOrganizationNameEvent(line, conditions)
+                                }
+                            } else {
+                                line.InvCompanyId(null);
+                                line.InvCompanyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+            }
+
+            {
+
+                /////////////费用类型/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectCostTypeNameEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            //if (conditions) {
+                            //    conds = conditions;
+                            //}
+                            var args = {
+                                url: "api/CostType/GetRecords",
+                                isSingle: true,
+                                title: "费用类型",
+                                searchField: "名称",
+                                primaryKey: "CostTypeName",
+                                init: {
+                                    fields: [
+                                        { name: "CostTypeCode", description: "费用编码", width: 80 },
+                                        { name: "CostTypeName", description: "费用名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.CostTypeCode = ko.observable(entity.CostTypeCode);
+                                    myself.CostTypeName = ko.observable(entity.CostTypeName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    self.BorrowRequest.CostTypeCode(selectedData.CostTypeCode);
+                                    self.BorrowRequest.CostTypeName(selectedData.CostTypeName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeCostTypeNameEvent = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.CostTypeCode(response.data[0].CostTypeCode);
+                                    line.CostTypeName(response.data[0].CostTypeName);
+                                } else {
+                                    self.selectCostTypeNameEvent(line, conditions)
+                                }
+                            } else {
+                                line.CostTypeCode(null);
+                                line.CostTypeName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+            }
+
+            {
+                //支付方式
                 self.PayTypeSelectChange = function (e) {
                     if (self.BorrowRequest.PayType() != undefined && self.BorrowRequest.PayType() != "银行转账") {
                         self.BorrowRequest.AcceptingUnit(self.BorrowRequest.PayType());
@@ -345,7 +556,62 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                     }
                 };
             }
+            //选择部门
+            self.OrganizationParentEvent = function () {
+                try {
+                    app.loading(true);
+                    var treeId = "#" + self.modelId + "-Organizationtree";
+                    MagicBox.Tree.initializer(treeId);
+                    var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                    //使用正则全部匹配
+                    var reg = new RegExp("HtmlStringTemplate", "g");
+                    var newString = self.modelId;
+                    htmlContent = htmlContent.replace(reg, newString);
 
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            LoadChildren: "NoLoad",
+                            Conditions: [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                            ],
+                        },
+                    };
+
+                    var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                    var organizationUser = ko.mapping.fromJS(result);
+
+                    var args = {
+                        init: {
+                            title: "组织机构",
+                            data: {
+                                organizationUser: organizationUser,
+                            },
+                            htmlContent: htmlContent
+                        },
+                        bindEventHandle: {
+                            confirm: function () {
+                                var thisSelf = this;
+                                var element = $(treeId + ".tree .selectedItem");
+                                var line = ko.dataFor(element[0]);
+                                self.BorrowRequest.InvOrganizationCode(line.code());
+                                self.BorrowRequest.InvOrganizationName(line.name());
+                                thisSelf.closing();
+                            },
+                            cancel: function () {
+                                var thisSelf = this;
+                                thisSelf.closing();
+                            }
+                        }
+                    };
+                    Common.message.ShowCustomer(app, args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+        
         };
+        
         return BorrowRequestViewModel;
     });

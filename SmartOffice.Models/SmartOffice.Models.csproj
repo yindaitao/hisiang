@@ -53,6 +53,10 @@
     <Compile Include="Backlog\IBacklog.cs" />
     <Compile Include="BorrowRequest\BorrowRequest.cs" />
     <Compile Include="BorrowRequest\IBorrowRequest.cs" />
+    <Compile Include="BorrowRequest\IRepaymentBorrowDetailLine.cs" />
+    <Compile Include="BorrowRequest\IRepaymentBorrowDetailLines.cs" />
+    <Compile Include="BorrowRequest\RepaymentBorrowDetailLine.cs" />
+    <Compile Include="BorrowRequest\RepaymentBorrowDetailLines.cs" />
     <Compile Include="Borrow\Borrow.cs" />
     <Compile Include="Borrow\IBorrow.cs" />
     <Compile Include="BranchSetting\BranchSetting.cs" />
@@ -158,6 +162,12 @@
     <Compile Include="Reimbursement\Reimbursement.cs" />
     <Compile Include="Reimbursement\ReimbursementLine.cs" />
     <Compile Include="Reimbursement\ReimbursementLines.cs" />
+    <Compile Include="RepaymentRequest\IRepaymentRequest.cs" />
+    <Compile Include="RepaymentRequest\IRepaymentRequestLine.cs" />
+    <Compile Include="RepaymentRequest\IRepaymentRequestLines.cs" />
+    <Compile Include="RepaymentRequest\RepaymentRequest.cs" />
+    <Compile Include="RepaymentRequest\RepaymentRequestLine.cs" />
+    <Compile Include="RepaymentRequest\RepaymentRequestLines.cs" />
     <Compile Include="Vat\IVat.cs" />
     <Compile Include="Vat\Vat.cs" />
   </ItemGroup>
