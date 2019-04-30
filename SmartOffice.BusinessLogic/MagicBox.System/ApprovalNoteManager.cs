@@ -153,7 +153,7 @@ group by BusinessType; ";
                         string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", Entity.BusinessType).ObjectName;
                         string approveContent = "【" + Originator
                             + "】新建一条【"
-                            + BusinessObject + "】；单据编码：<a class=\"businessObjectEvent\" data-bo=\""
+                            + BusinessObject + "】；审批单据编码：<a class=\"businessObjectEvent\" data-bo=\""
                             + "ApprovalNote:DocEntry:"
                             + approveNote.DocEntry.ToString() + "\" href=\"#\">"
                             + approveNote.DocEntry.ToString() + "</a>";
