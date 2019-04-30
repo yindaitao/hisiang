@@ -45,6 +45,12 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
             };
             self.checkStatus.ischecked.subscribe(function (value) {
                 if (!self.checkStatus.ischecked()) {
+                    if ($("#Stages").hasClass('active')) {
+                        $("#ApprovalTemplate").addClass('active');
+                        $("#Stages").removeClass('active');
+                        $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
+                        $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                    }
                     return false;
                 }
                 //先查询有没有借款申请
@@ -68,15 +74,21 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         JSON.stringify(criteria),
                         function (res) {
                             if (res.RecordCount >= 1) {
+                                self.BusinesstravelRequest.IsRepaymentBorrow("Y");
                                 return true;
                             }
                             else {
                                 self.checkStatus.ischecked(false);
+                                self.BusinesstravelRequest.IsRepaymentBorrow("N");
                                 app.message("您当前没有借款");
                                 //return false;
                             }
                         },
-                        function (err) { }
+                        function (err) {
+                            app.message("查询借款异常");
+                            self.checkStatus.ischecked(false);
+                            self.BusinesstravelRequest.IsRepaymentBorrow("N");
+                        }
                     );
 
                 } catch (e) {
@@ -202,6 +214,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             self.sum.amount(0);//金额
                             self.sum.amountT(0);
                             self.sum.amountO(0);
+                            self.sum.amountFT(0);
                             var _uiStatus = ""; var _status = "";
                             for (var i in self.BusinesstravelRequest.BusinesstravelRequestLines()) {
                                 var line = self.BusinesstravelRequest.BusinesstravelRequestLines()[i];
@@ -215,9 +228,12 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 _uiStatus = line.UIStatus(); _status = line.Status();
                             }
 
+                            //分摊总金额合计
+                            ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestDividingLines(), function (item, index) {
+                                self.sum.amountFT(parseFloat(parseFloat(item.Amount()) + parseFloat(self.sum.amountFT())).toFixed(2));
+                            });
+
                             //记录状态
-                            //var uiStatus = self.BusinesstravelRequest.UIStatus();
-                            //var status = self.BusinesstravelRequest.Status();
                             if (options.Method === "New") {
                                 self.BusinesstravelRequest.Amount(self.sum.amount());
                                 //if ((parseFloat(self.sum.amount()) - parseFloat(self.BusinesstravelRequest.BorrowAmount())) >= 0) {
@@ -232,9 +248,10 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 self.BusinesstravelRequest.UIStatus(_uiStatus);
                                 self.BusinesstravelRequest.Status(_status);
                             }
-                            self.BusinesstravelRequest.Amount(self.sum.amount());
+                            //self.BusinesstravelRequest.Amount(self.sum.amount());
                             //回写状态
-                            self.isSave(!myModel.Status());
+                            //self.isSave(myModel.Status());
+                            //self.isSave(false);
                         });
                     }
 
@@ -382,6 +399,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     if (options.Method === "Search") {
                                         //Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data, options.baseObject);
                                         app.loading(false);
+                                        self.isSave(false);
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.BusinesstravelRequest(response.data));
@@ -434,7 +452,8 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             LineNum: Common.Utilities.GetNextLineNum(self.BusinesstravelRequest.BusinesstravelRequestLines().concat(DeleteDataList)),
                             VisOrder: Common.Utilities.GetNextLineNum(self.BusinesstravelRequest.BusinesstravelRequestLines().concat(DeleteDataList)),
                             DetailType: "T",
-                            Currency:"CNY",
+                            Currency: "CNY",
+                            Amount: 0,
                             DocDate: (new Date()).format("yyyy-MM-dd"),
                             UIStatus: "New",
                             LineStatus: "Open"
@@ -454,6 +473,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             LineNum: Common.Utilities.GetNextLineNum(self.BusinesstravelRequest.BusinesstravelRequestLines().concat(DeleteDataList)),
                             VisOrder: Common.Utilities.GetNextLineNum(self.BusinesstravelRequest.BusinesstravelRequestLines().concat(DeleteDataList)),
                             DetailType: "O",
+                            Amount: 0,
                             DocDate: (new Date()).format("yyyy-MM-dd"),
                             Currency: "CNY",
                             UIStatus: "New",
@@ -477,6 +497,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             Closed: "No",
                             UserId: app.user.userId(),
                             //DetailType: "O",
+                            Amount: 0,
                             DocDate: (new Date()).format("yyyy-MM-dd"),
                             UIStatus: "New",
                             LineStatus: "Open"
@@ -499,6 +520,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             Closed: "No",
                             UserId: app.user.userId(),
                             Count: 1,
+                            Amount: 0,
                             //DetailType: "O",
                             DocDate: (new Date()).format("yyyy-MM-dd"),
                             UIStatus: "New",
@@ -514,7 +536,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 self.deleteLineEvent = function () {
                     try {
                         self.BusinesstravelRequestLineGridView.deleteRow();
-                        self.BusinesstravelRequest.UIStatus("Modify");
+                        //self.BusinesstravelRequest.UIStatus("Modify");
                     } catch (e) {
                         app.message(e);
                     }
@@ -523,7 +545,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 self.deleteLineEvent1 = function () {
                     try {
                         self.BusinesstravelRequestLineGridView1.deleteRow();
-                        self.BusinesstravelRequest.UIStatus("Modify");
+                        //self.BusinesstravelRequest.UIStatus("Modify");
                     } catch (e) {
                         app.message(e);
                     }
@@ -534,7 +556,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 self.deleteLineEvent2 = function () {
                     try {
                         self.BusinesstravelRequestLineGridView2.deleteRow();
-                        self.BusinesstravelRequest.UIStatus("Modify");
+                        //self.BusinesstravelRequest.UIStatus("Modify");
                     } catch (e) {
                         app.message(e);
                     }
@@ -544,7 +566,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 self.deleteLineEvent3 = function () {
                     try {
                         self.BusinesstravelRequestLineGridView3.deleteRow();
-                        self.BusinesstravelRequest.UIStatus("Modify");
+                        //self.BusinesstravelRequest.UIStatus("Modify");
                     } catch (e) {
                         app.message(e);
                     }
@@ -791,7 +813,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                                                     LineStatus: "Open"
                                                                 });
                                                             });
-                                                            self.BusinesstravelRequest.UIStatus("Modify");
+                                                            //self.BusinesstravelRequest.UIStatus("Modify");
                                                         }
                                                     }, function (err) {
 
@@ -1213,6 +1235,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
             }
 
             {
+                //支付方式选择改变
                 self.PayTypeSelectChange = function (e) {
                     if (self.BusinesstravelRequest.PayType() !== undefined && self.BusinesstravelRequest.PayType() !== "银行转账") {
                         self.BusinesstravelRequest.AcceptingUnit(self.BusinesstravelRequest.PayType());
@@ -1220,6 +1243,25 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                     else {
                         self.BusinesstravelRequest.AcceptingUnit("");
                         self.BusinesstravelRequest.AccountNumber("");
+                    }
+                };
+                //报销类型选择改变
+                self.ItemTypeSelectChange = function (e) {
+                    if (self.BusinesstravelRequest.ItemType() !== undefined && (self.BusinesstravelRequest.ItemType() !== "Share" || self.BusinesstravelRequest.ItemType() !== "S")) {
+                        if ($("#Terms").hasClass('active')) {
+                            $("#ApprovalTemplate").addClass('active');
+                            $("#Terms").removeClass('active');
+                            $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
+                            $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                        }
+                    }
+                    if (self.BusinesstravelRequest.ItemType() === undefined) {
+                        if ($("#Terms").hasClass('active')) {
+                            $("#ApprovalTemplate").addClass('active');
+                            $("#Terms").removeClass('active');
+                            $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
+                            $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                        }
                     }
                 };
             }
