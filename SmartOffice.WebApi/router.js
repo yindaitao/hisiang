@@ -17,6 +17,7 @@
         ReimbursementTypeListViewModel: "Views/ReimbursementType/ReimbursementTypeListViewModel",
         BusinesstravelListViewModel: "Views/Businesstravel/BusinesstravelListViewModel",
         BusinesstravelRequestListViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestListViewModel",
+        RepaymentRequestListViewModel: "Views/RepaymentRequest/RepaymentRequestListViewModel",
         
     }
 });
@@ -36,6 +37,7 @@ define([
     'ReimbursementTypeListViewModel',
     'BusinesstravelListViewModel',
     'BusinesstravelRequestListViewModel',
+    'RepaymentRequestListViewModel',
     'Views/Common.js',
     
 ], function (
@@ -53,7 +55,8 @@ define([
     BranchSettingListViewModel,
     ReimbursementTypeListViewModel,
     BusinesstravelListViewModel,
-    BusinesstravelRequestListViewModel
+    BusinesstravelRequestListViewModel,
+    RepaymentRequestListViewModel
         
     
 ) {
@@ -245,7 +248,18 @@ define([
                             }
                         });
                         break;
-                    
+                    case "RepaymentRequestList":
+                        //线下还款申请
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/RepaymentRequest/RepaymentRequestList.html",
+                            factory: RepaymentRequestListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
                         
                     default:
                         app.message("正在建设中……");
