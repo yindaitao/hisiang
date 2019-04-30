@@ -248,7 +248,66 @@ define([], function () {
 					}
 				}
 			}, self.ReimbursementTypeName);
-					
+			
+		    //发票类型
+			self.VatCode = ko.observable(entity.VatCode);
+			self.VatCode.subscribe(function (oldValue) {
+			    //todo
+			}, self.VatCode, "beforeChange");
+			self.VatCode.subscribe(function (newValue) {
+			    if (self.UIStatus() !== undefined) {
+			        if (self.UIStatus() === "Original") {
+			            self.UIStatus("Modify");
+			            self.Status(true);
+			            myModel.Status(true);
+			        }
+			    }
+			}, self.VatCode);
+
+		    //发票类型名称
+			self.VatName = ko.observable(entity.VatName);
+			self.VatName.subscribe(function (oldValue) {
+			    //todo
+			}, self.VatName, "beforeChange");
+			self.VatName.subscribe(function (newValue) {
+			    if (self.UIStatus() !== undefined) {
+			        if (self.UIStatus() === "Original") {
+			            self.UIStatus("Modify");
+			            self.Status(true);
+			            myModel.Status(true);
+			        }
+			    }
+			}, self.VatName);
+
+		    //税率
+			self.VatRate = ko.observable(entity.VatRate);
+			self.VatRate.subscribe(function (oldValue) {
+			    //todo
+			}, self.VatRate, "beforeChange");
+			self.VatRate.subscribe(function (newValue) {
+			    if (self.UIStatus() !== undefined) {
+			        if (self.UIStatus() === "Original") {
+			            self.UIStatus("Modify");
+			            self.Status(true);
+			            myModel.Status(true);
+			        }
+			    }
+			}, self.VatRate);
+
+		    //币种
+			self.Currency = ko.observable(entity.Currency);
+			self.Currency.subscribe(function (oldValue) {
+			    //todo
+			}, self.Currency, "beforeChange");
+			self.Currency.subscribe(function (newValue) {
+			    if (self.UIStatus() !== undefined) {
+			        if (self.UIStatus() === "Original") {
+			            self.UIStatus("Modify");
+			            self.Status(true);
+			            myModel.Status(true);
+			        }
+			    }
+			}, self.Currency);
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

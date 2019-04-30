@@ -40,10 +40,30 @@ namespace SmartOffice.Models
         /// 报销类型名称
         /// </summary>
         System.String  ReimbursementTypeName { get; set; }
-        
+
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        System.String VatCode { get; set; }
+
+        /// <summary>
+        /// 发票类型名称
+        /// </summary>
+        System.String VatName { get; set; }
+
+        /// <summary>
+        /// 税率
+        /// </summary>
+        System.Decimal VatRate { get; set; }
+
+        /// <summary>
+        /// 币种
+        /// </summary>
+        System.String Currency { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }
