@@ -53,7 +53,7 @@ define([
     BranchSettingListViewModel,
     ReimbursementTypeListViewModel,
     BusinesstravelListViewModel,
-    BusinesstravelRequestListViewModel,
+    BusinesstravelRequestListViewModel
         
     
 ) {

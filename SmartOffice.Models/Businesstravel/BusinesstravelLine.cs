@@ -177,6 +177,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 图片名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ImgName", DbType = typeof(String))]
+        public System.String ImgName
+        {
+            get { return this.GetPropertyValue<System.String>("ImgName"); }
+            set { this.SetPropertyValue<System.String>("ImgName", value); }
+        }
+        
+        /// <summary>
         /// 图片路径
         /// </summary>
         [PropertyMapping(FieldName = "Imgs", DbType = typeof(String))]
@@ -210,7 +220,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "BusinesstravelType", ShowField = "BusinesstravelTypeName", LeftField = "BusinesstravelTypeCode", RightField = "BusinesstravelTypeCode")]
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeCode", RightField = "ReimbursementTypeCode")]
         public System.String ReimbursementTypeName
         {
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }

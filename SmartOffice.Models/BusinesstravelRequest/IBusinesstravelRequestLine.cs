@@ -42,6 +42,11 @@ namespace SmartOffice.Models
         System.Int32?  Count { get; set; }
         
         /// <summary>
+        /// 图片名称
+        /// </summary>
+        System.String  ImgName { get; set; }
+        
+        /// <summary>
         /// 图片路径
         /// </summary>
         System.String  Imgs { get; set; }

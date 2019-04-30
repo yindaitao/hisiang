@@ -249,6 +249,21 @@ define([], function () {
 				}
 			}, self.Count);
 			
+			//图片名称
+			self.ImgName = ko.observable(entity.ImgName);
+			self.ImgName.subscribe(function (oldValue) {
+				//todo
+			}, self.ImgName, "beforeChange");
+			self.ImgName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ImgName);
+			
 			//图片路径
 			self.Imgs = ko.observable(entity.Imgs);
 			self.Imgs.subscribe(function (oldValue) {
