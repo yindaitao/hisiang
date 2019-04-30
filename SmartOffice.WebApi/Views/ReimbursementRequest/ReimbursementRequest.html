@@ -194,8 +194,10 @@
                                                 <th width="30">#</th>
                                                 <th width="100">费用名称</th>
                                                 <th width="120">报销日期</th>
+                                                <td width="50">币种</td>
                                                 <th width="80">金额</th>
                                                 <th width="100">单据张数</th>
+                                                <th width="100">发票类型</th>
                                                 <!--<th width="200">备注</th>-->
                                                 <!--<td width="100">test</td>-->
                                                 <th width="100">上传附件</th>
@@ -221,6 +223,9 @@
                                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
                                                        bindField:DocDate,bindTitle:'报销日期'"></my-inputdatebox>
                                                 </td>
+                                                <td width="50">
+                                                    <input disabled="disabled" data-bind="value:Currency" />
+                                                </td>
                                                 <td width="80">
                                                     <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </td>
@@ -233,6 +238,14 @@
                                                 <!--<td width="100">
                                                     <input data-bind="value:Common.Utilities.isEmpty($data.Imgs())" />
                                                 </td>-->
+                                                <td width="100">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder11-'+($index()+1),
+                                                                                                bindField:VatName,
+                                                                                                bindTitle:'发票类型',
+                                                                                                selectEvent:$parent.selectedVatEvent.bind($data,$data),
+                                                                                                changedEvent:$parent.changeVatEvent.bind($data,$data)">
+                                                    </my-inputselectbox>
+                                                </td>
                                                 <td width="100">
                                                     <my-upload id="HtmlStringTemplate-upload" data-bind="visible:($parent.ReimbursementRequest.Approve()!=='Yes'&&$parent.ReimbursementRequest.Canceled()!=='Yes')"
                                                                params="element:'HtmlStringTemplate-upload'

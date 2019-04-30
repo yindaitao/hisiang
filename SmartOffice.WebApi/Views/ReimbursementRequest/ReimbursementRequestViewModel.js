@@ -337,6 +337,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             
                             VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                             DocDate: (new Date()).format("yyyy-MM-dd"),
+                            Currency: "CNY",
                             UIStatus: "New",
                             LineStatus: "Open"
                         });
@@ -644,6 +645,100 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             } else {
                                 line.ReimbursementTypeCode(null);
                                 line.ReimbursementTypeName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+                /////////////发票类型/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectedVatEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                //{ FieldName: "DataType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
+                            ];
+                            //if (conditions) {
+                            //    conds = conditions;
+                            //}
+                            var args = {
+                                url: "api/Vat/GetRecords",
+                                isSingle: true,
+                                title: "发票类型",
+                                searchField: "名称",
+                                primaryKey: "VatName",
+                                init: {
+                                    fields: [
+                                        { name: "VatCode", description: "代码", width: 80 },
+                                        { name: "VatName", description: "名称", width: 250 },
+                                        { name: "VatRate", description: "税率", width: 100 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.VatCode = ko.observable(entity.Code);
+                                    myself.VatName = ko.observable(entity.Name);
+                                    myself.VatRate = ko.observable(entity.Rate);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.VatCode(selectedData.VatCode);
+                                    line.VatName(selectedData.VatName);
+                                    line.VatRate(selectedData.VatRate);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        line.VatCode(null);
+                                        line.VatName(null);
+                                        line.VatRate(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeVatEvent = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Vat/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.VatCode(selectedData.VatCode);
+                                    line.VatName(selectedData.VatName);
+                                    line.VatRate(selectedData.VatRate);
+                                } else {
+                                    self.selectedVatEvent(line, conditions)
+                                }
+                            } else {
+                                line.VatCode(null);
+                                line.VatName(null);
+                                line.VatRate(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
