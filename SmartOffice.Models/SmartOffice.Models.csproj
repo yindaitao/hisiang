@@ -53,6 +53,10 @@
     <Compile Include="Backlog\IBacklog.cs" />
     <Compile Include="BorrowRequest\BorrowRequest.cs" />
     <Compile Include="BorrowRequest\IBorrowRequest.cs" />
+    <Compile Include="BorrowRequest\IRepaymentBorrowDetailLine.cs" />
+    <Compile Include="BorrowRequest\IRepaymentBorrowDetailLines.cs" />
+    <Compile Include="BorrowRequest\RepaymentBorrowDetailLine.cs" />
+    <Compile Include="BorrowRequest\RepaymentBorrowDetailLines.cs" />
     <Compile Include="Borrow\Borrow.cs" />
     <Compile Include="Borrow\IBorrow.cs" />
     <Compile Include="BranchSetting\BranchSetting.cs" />

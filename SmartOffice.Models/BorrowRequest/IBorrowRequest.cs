@@ -5,80 +5,135 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 支出申请单
+    /// 借款申请单
     /// </summary>
     public interface IBorrowRequest : IBusinessObjectBase , IDocument, IApprove
     {
         #region properties
-
+        
         /// <summary>
         /// 创建人名称
         /// </summary>
-        System.String Creator { get; set; }
-
+        System.String  Creator { get; set; }
+        
         /// <summary>
         /// 更新人名称
         /// </summary>
-        System.String Updator { get; set; }
-
+        System.String  Updator { get; set; }
+        
         /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emPayType PayType { get; set; }
-
+        Enumerator.emPayType  PayType { get; set; }
+        
         /// <summary>
         /// 账号
         /// </summary>
-        System.String AccountNumber { get; set; }
-
+        System.String  AccountNumber { get; set; }
+        
         /// <summary>
         /// 受理单位(银行)
         /// </summary>
-        System.String AcceptingUnit { get; set; }
-
+        System.String  AcceptingUnit { get; set; }
+        
         /// <summary>
         /// 部门编码
         /// </summary>
-        System.String OrganizationCode { get; set; }
-
+        System.String  OrganizationCode { get; set; }
+        
         /// <summary>
         /// 部门名称
         /// </summary>
-        System.String OrganizationName { get; set; }
-
+        System.String  OrganizationName { get; set; }
+        
         /// <summary>
         /// 最终状态
         /// </summary>
-        Enumerator.emFinalState FinalState { get; set; }
-
+        Enumerator.emFinalState  FinalState { get; set; }
+        
+        /// <summary>
+        /// 还款时间
+        /// </summary>
+        System.DateTime?  BackDate { get; set; }
+        
+        /// <summary>
+        /// 费用类型Code
+        /// </summary>
+        System.String  CostTypeCode { get; set; }
+        
+        /// <summary>
+        /// 费用类型名称
+        /// </summary>
+        System.String  CostTypeName { get; set; }
+        
+        /// <summary>
+        /// 所属公司Id
+        /// </summary>
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
+        /// 所属公司
+        /// </summary>
+        System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 所属部门Id
+        /// </summary>
+        System.String  InvOrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 所属部门名称
+        /// </summary>
+        System.String  InvOrganizationName { get; set; }
+        
+        /// <summary>
+        /// 单据还款状态
+        /// </summary>
+        Enumerator.emItemStatus  ItemStatus { get; set; }
+        
+        /// <summary>
+        /// 未清金额
+        /// </summary>
+        System.Decimal  OpenAmount { get; set; }
+        
+        /// <summary>
+        /// 已清金额
+        /// </summary>
+        System.Decimal  CloseAmount { get; set; }
+        
         /// <summary>
         /// 金额
         /// </summary>
-        System.Decimal Amount { get; set; }
-
+        System.Decimal  Amount { get; set; }
+        
         /// <summary>
         /// 是否还款
         /// </summary>
-        Enumerator.emYesOrNo isBack { get; set; }
-
+        Enumerator.emYesOrNo  isBack { get; set; }
+        
         /// <summary>
         /// 还款说明
         /// </summary>
-        System.String BackRemark { get; set; }
-
+        System.String  BackRemark { get; set; }
+        
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
-        System.String CompanyId { get; set; }
-
+        System.String  CompanyId { get; set; }
+        
         /// <summary>
         /// 付费的客户公司
         /// </summary>
-        System.String CompanyName { get; set; }
-
+        System.String  CompanyName { get; set; }
+        
         #endregion
         #region Collection
-
+		
+        /// <summary>
+        /// 费用报销申请明细集合
+        /// </summary>
+        IRepaymentBorrowDetailLines RepaymentBorrowDetailLines { get; }
+		
         #endregion
     }
 }

@@ -124,18 +124,6 @@ define([
                             }
                         });
                         break;
-                    case "BacklogList":
-                        //支出单
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/BacklogList/BacklogList.html",
-                            factory: BacklogListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
                     case "BorrowRequestList":
                         //借款申请单
                         app.register({
@@ -156,6 +144,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/Borrow/BorrowList.html",
                             factory: BorrowListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "BacklogList":
+                        //支出单
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/BacklogList/BacklogList.html",
+                            factory: BacklogListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }
