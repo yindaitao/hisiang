@@ -676,14 +676,14 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     self.selectOrganizationNameEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" },
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                             ];
                             //if (conditions) {
                             //    conds = conditions;
                             //}
                             var args = {
-                                url: "api/Organization/GetOrganizations",
+                                url: "api/BranchSetting/GetRecords",
                                 isSingle: true,
                                 title: "所属公司",
                                 searchField: "名称",
@@ -697,8 +697,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.InvCompanyId = ko.observable(entity.Code);
-                                    myself.InvCompanyName = ko.observable(entity.Name);
+                                    myself.InvCompanyId = ko.observable(entity.DocEntry);
+                                    myself.InvCompanyName = ko.observable(entity.BranchName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -726,8 +726,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         try {
                             app.loading(true);
                             var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "InvCompanyName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                             ];
                             //获取执行人
                             var criteria = {
@@ -737,11 +737,11 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/BranchSetting/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.InvCompanyId(response.data[0].InvCompanyId);
-                                    line.InvCompanyName(response.data[0].InvCompanyName);
+                                    line.InvCompanyId(response.data[0].DocEntry);
+                                    line.InvCompanyName(response.data[0].BranchName);
                                 } else {
                                     self.selectOrganizationNameEvent(line, conditions)
                                 }
