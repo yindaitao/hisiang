@@ -752,6 +752,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
             }
 
             {
+                //支付方式
                 self.PayTypeSelectChange = function (e) {
                     if (self.ReimbursementRequest.PayType() != undefined && self.ReimbursementRequest.PayType() != "银行转账") {
                         self.ReimbursementRequest.AcceptingUnit(self.ReimbursementRequest.PayType());

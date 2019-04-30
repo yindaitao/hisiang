@@ -41,6 +41,22 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 单据还款状态
+        /// </summary>
+        public enum emItemStatus
+        {
+
+            [Value("O")]
+            [Description("未清")]
+            Open,
+
+            [Value("C")]
+            [Description("已清")]
+            Close,
+
+        }
+
+        /// <summary>
         /// UI对象状态
         /// </summary>
         public enum emUIStatus

@@ -263,6 +263,12 @@ var Enumerator = {
         { Code: "Draftsaving", Name: "草    稿", },
     ]),
 
+    //单据还款状态
+    emItemStatus: ko.observableArray([
+        { Code: "Open", Name: "未清", },
+        { Code: "Close", Name: "已清", },
+    ]),
+
     //单据状态
     emDocStatus: ko.observableArray([
         { Code: "Open", Name: "未清", },
