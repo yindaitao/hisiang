@@ -95,6 +95,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                     app.message(e.message);
                 }
             });
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -241,9 +242,15 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             });
                             //冲销总金额合计
                             ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines(), function (item, index) {
-                                self.sum.amountCX(parseFloat(parseFloat(item.RepaymentAmount()) + parseFloat(self.sum.amountCX())).toFixed(2));
-                                //item.Amount(item.RepaymentAmount());
-                                //item.LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
+                                console.log(parseFloat(item.RepaymentAmount()));
+                                if (parseFloat(item.RepaymentAmount()).toString() === 'NaN') {
+                                    item.RepaymentAmount(0);
+                                    item._LastAmount(parseFloat(item.TotalAmount()).toFixed(2));
+                                }
+                                else {
+                                    self.sum.amountCX(parseFloat(parseFloat(item.RepaymentAmount()) + parseFloat(self.sum.amountCX())).toFixed(2));
+                                    item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
+                                }
                             });
                             //计算剩余借款或者补领金额
                             if ((self.sum.amount() - self.sum.amountCX()) > 0) {
@@ -283,9 +290,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                     app.message(e);
                 }
             };
-            /*=================================================================================================*/
-
-
 
             self.sum = {
                 //金额
@@ -299,7 +303,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 amountSY: ko.observable(0)//剩余应还
             };
             self.sum.amountCX.subscribe(function (val) {
-                console.log(self.sum.amountCX());
                 if (self.sum.amountCX() <= 0) { return false; }
                 if (self.sum.amountCX() - self.sum.amount() > 0) {
                     app.message("冲销总金额不得大于报销总金额");
@@ -317,8 +320,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                     }
                 }
             });
-            //self.BusinesstravelRequest.BorrowAmount = ko.observable(0);
-            //self.BusinesstravelRequest.Days = ko.observable(0);
+
             //关闭
             self.closing = function (data, event) {
                 var args = {
@@ -335,7 +337,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                     app.BusinesstravelRequestClose(args);
                 }
             };
-            /*==============================================================================*/
 
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
@@ -359,6 +360,12 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
 
             //事件处理
             {
+                //还款金额文本框鼠标按下事件
+                self.onKeyPress1 = function (e) {
+                    //onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false"
+                    console.log("鼠标按下了");
+                    console.log(e);
+                };
 
                 //图片展示
                 self.imgShowEvent = function (value) {
@@ -372,6 +379,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                     };
                     Common.ImageListShow.show(app, args);
                 };
+
                 //删除事件
                 self.cancelEvent = function () {
                     try {
@@ -392,45 +400,54 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 var DeleteDataList = [];
                 var DeleteDataList2 = [];
                 var DeleteDataList3 = [];
+
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        //if (Common.Utilities.isEmpty(self.BusinesstravelRequest.PayType())) {
-                        //    app.message("请选择支付方式");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.BusinesstravelRequest.AccountNumber())) {
-                        //    app.message("请输入收款账号(银行卡号)");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.BusinesstravelRequest.InvCompanyId())) {
-                        //    app.message("请选择所属公司");
-                        //    return false;
-                        //}
-                        //if (self.BusinesstravelRequest.PayType() === "银行转账") {
-                        //    if (Common.Utilities.isEmpty(self.BusinesstravelRequest.AcceptingUnit())) {
-                        //        app.message("请输入受理银行");
-                        //        return false;
-                        //    }
-                        //}
-                        //if (self.BusinesstravelRequest.BusinesstravelRequestLines().length <= 0) {
-                        //    app.message("请添加报销明细");
-                        //    return false;
-                        //}
+                        //保存前验证
+                        if (Common.Utilities.isEmpty(self.BusinesstravelRequest.InvCompanyName())) {
+                            app.message("请选择所属分公司");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.BusinesstravelRequest.InvOrganizationName())) {
+                            app.message("请选择所属部门");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.BusinesstravelRequest.ItemType())) {
+                            app.message("请选择报销类型");
+                            return false;
+                        }
+                        if (self.BusinesstravelRequest.ItemType() === "Share" || self.BusinesstravelRequest.ItemType() === "S") {
+                            if (Common.Utilities.isEmpty(self.BusinesstravelRequest.FenTanType())) {
+                                app.message("请选择分摊类型");
+                                return false;
+                            }
+                        }
+                        if (self.sum.amountBL() > 0) {
+                            if (Common.Utilities.isEmpty(self.BusinesstravelRequest.PayType())) {
+                                app.message("请选择分支付方式");
+                                return false;
+                            }
+                        }
+                        if (self.BusinesstravelRequest.BusinesstravelRequestLines().length <= 0) {
+                            app.message("请添加报销明细");
+                            return false;
+                        }
+                        if (self.BusinesstravelRequest.ItemType() === "Share" || self.BusinesstravelRequest.ItemType() === "S") {
+                            if (self.BusinesstravelRequest.BusinesstravelRequestDividingLines().length <= 0) {
+                                app.message("请添加分摊明细");
+                                return false;
+                            }
+                        }
+                        if (self.checkStatus.ischecked()) {
+                            if (self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines().length <= 0) {
+                                app.message("请添加冲销明细");
+                                return false;
+                            }
+                        }
+                        //验证明细内容-报销明细
                         var isNull = false;
-                        //分摊删除重组
-                        ko.utils.arrayForEach(DeleteDataList3, function (item, index) {
-                            self.BusinesstravelRequest.BusinesstravelRequestDividingLines().push(item);
-                        });
-                        //冲销删除重组
-                        ko.utils.arrayForEach(DeleteDataList2, function (item, index) {
-                            self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines().push(item);
-                        });
-                        //报销删除重组
-                        ko.utils.arrayForEach(DeleteDataList, function (item, index) {
-                            self.BusinesstravelRequest.BusinesstravelRequestLines().push(item);
-                        });
                         $.each(self.BusinesstravelRequest.BusinesstravelRequestLines(), function (index, data) {
                             if (Common.Utilities.isEmpty(data.Amount())) {
                                 isNull = true;
@@ -443,40 +460,208 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             app.message("报销类型或金额为空");
                             return false;
                         }
-                        var submitUrl = "api/BusinesstravelRequest/Add";
-                        //if (options.Method === "Search") {
-                        //    submitUrl = "api/BusinesstravelRequest/Update";
-                        //}
-                        Common.Utilities.ajax(submitUrl, ko.toJSON(self.BusinesstravelRequest),
+                        //验证完毕检查是否有借款
+                        console.log("看下Option.Method");
+                        console.log(options.Method);
+                        if (!self.checkStatus.ischecked() && options.Method === "New") {
+                            try {
+                                var conds = [
+                                    { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                    { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
+                                    { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
+                                    { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                    { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                    { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                ];
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        Conditions: conds
+                                    }
+                                };
+                                Common.Utilities.ajax("api/BorrowRequest/GetRecords",
+                                    JSON.stringify(criteria),
+                                    function (res) {
+                                        if (res.RecordCount >= 1) {
+                                            app.message("您当前有借款未还清，是否要冲销？", "YesNo", function (result) {
+                                                if (result) {
+                                                    self.BusinesstravelRequest.IsRepaymentBorrow("Y");
+                                                    $("#ApprovalTemplate").removeClass("active");
+                                                    $("#Terms").removeClass("active");
+                                                    $("#Stages").addClass("active");
+                                                    $("#" + self.modelId + "-ApprovalTemplate-tabinfo").removeClass('active in');
+                                                    $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                                                    $("#" + self.modelId + "-Stages-tabinfo").addClass('active in');
+                                                    self.BusinesstravelRequestLineGridView2.addRow({
+                                                        DocEntry: self.BusinesstravelRequest.DocEntry(),
+                                                        LineNum: Common.Utilities.GetNextLineNum(self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines().concat(DeleteDataList)),
+                                                        VisOrder: Common.Utilities.GetNextLineNum(self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines().concat(DeleteDataList)),
+                                                        Canceled: "No",
+                                                        Closed: "No",
+                                                        UserId: app.user.userId(),
+                                                        //DetailType: "O",
+                                                        RepaymentAmount: 0,
+                                                        DocDate: (new Date()).format("yyyy-MM-dd"),
+                                                        UIStatus: "New",
+                                                        LineStatus: "Open"
+                                                    });
+                                                    //self.selectBorrowRequestEvent(self.BusinesstravelRequestLineGridView2()[0], null);
+                                                    //弹出选择借款-开始
+                                                    try {
+                                                        conds = [
+                                                            { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                                            { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
+                                                            { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                            { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
+                                                            { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                                            { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                                            { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                                        ];
+                                                        //if (conditions) {
+                                                        //    conds = conditions;
+                                                        //}
+                                                        var args = {
+                                                            url: "api/BorrowRequest/GetRecords",
+                                                            isSingle: true,
+                                                            title: "选择借款单",
+                                                            searchField: "名称",
+                                                            primaryKey: "BorrowRequestDocEntry",
+                                                            init: {
+                                                                fields: [
+                                                                    { name: "BorrowDate", description: "借款日期", width: 80 },
+                                                                    { name: "BorrowRequestDocEntry", description: "借款单号", width: 100 },
+                                                                    { name: "BorrowReason", description: "借款用途", width: 100 },
+                                                                    { name: "TotalAmount", description: "借款金额", width: 100 },
+                                                                    //{ name: "CompanyCode", description: "部门名称", width: 100 },
+                                                                    //{ name: "CompanyName", description: "部门名称", width: 100 }
+                                                                ]
+                                                            },
+                                                            model: function (entity) {
+                                                                var myself = this;
+                                                                myself.Choosed = ko.observable(false);
+                                                                myself.BorrowDate = ko.observable(entity.CreateDate);
+                                                                myself.BorrowRequestDocEntry = ko.observable(entity.DocEntry);
+                                                                myself.BorrowReason = ko.observable(entity.Remarks);
+                                                                myself.TotalAmount = ko.observable(entity.Amount);
+                                                                //myself.CompanyCode = ko.observable(entity.CompanyId);
+                                                                //myself.CompanyName = ko.observable(entity.CompanyName);
+                                                            },
+                                                            searchCriteria: {
+                                                                LoadChildren: "NoLoad",
+                                                                Conditions: conds
+                                                            },
+                                                            selectedCallBack: function (selectedData) {
+                                                                //验证是否已选
+                                                                var ReadySelect = false;
+                                                                ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines(), function (item, index) {
+                                                                    if (item.BorrowRequestDocEntry() === selectedData.BorrowRequestDocEntry) {
+                                                                        ReadySelect = true;
+                                                                    }
+                                                                });
+                                                                if (ReadySelect) {
+                                                                    app.message("已选择该借款单据");
+                                                                    return false;
+                                                                }
+                                                                self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines()[0].BorrowDate(selectedData.BorrowDate);
+                                                                self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines()[0].BorrowRequestDocEntry(selectedData.BorrowRequestDocEntry);
+                                                                self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines()[0].BorrowReason(selectedData.BorrowReason);
+                                                                self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines()[0].TotalAmount(selectedData.TotalAmount);
+                                                                //self.sum.amountJK();
+                                                                self.sum.amountJK(0);
+                                                                ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines(), function (item, index) {
+                                                                    self.sum.amountJK((parseFloat(item.TotalAmount()) + parseFloat(self.sum.amountJK())).toFixed(2));
+                                                                });
+                                                                //line.CompanyCode(selectedData.CompanyId);
+                                                                //line.CompanyName(selectedData.CompanyName);
+                                                            },
+                                                            noSelectedValueCallBack: function () {
+                                                                //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                                                //    line.InvCompanyId(null);
+                                                                //    line.InvCompanyName(null);
+                                                                //}
+                                                            }
+                                                        };
+                                                        Common.ChooseFormList.show(app, args);
+                                                    } catch (e) {
+                                                        app.message(e);
+                                                    }
+                                                    //弹出选择借款-结束
+                                                    return false;
+                                                }
+                                                else {
+                                                    self.DoSave();
+                                                }
+                                            });
+                                        }
+                                    },
+                                    function (err) {
+                                        app.message("查询借款异常");
+                                        self.checkStatus.ischecked(false);
+                                        self.BusinesstravelRequest.IsRepaymentBorrow("N");
+                                    }
+                                );
 
-                            //执行成功
-                            function (response) {
-                                if (response.RecordCount >= 1) {
-                                    Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data, self.BusinesstravelRequest);
-                                    if (options.Method === "Search") {
-                                        //Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data, options.baseObject);
-                                        app.loading(false);
-                                        self.isSave(false);
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.BusinesstravelRequest(response.data));
-                                        self.isSave(false);
-                                        //self.newEvent();
-                                    }
-                                    app.message("保存成功！");
-                                }
-                                else {
-                                    app.message(response.data);
-                                }
-                            },
-                            //执行错误
-                            function (e) {
-                                app.message(e);
+                            } catch (e) {
+                                app.message(e.message);
                             }
-                        );
+                        }
+                        if (!self.checkStatus.ischecked() && options.Method === "Search") {
+                            self.DoSave();
+                        }
+                        if (self.checkStatus.ischecked()) {
+                            self.DoSave();
+                        }
                     } catch (e) {
                         app.message(e);
                     }
+                };
+
+                //执行保存
+                self.DoSave = function () {
+                    //继续保存-开始
+
+                    //分摊删除重组
+                    ko.utils.arrayForEach(DeleteDataList3, function (item, index) {
+                        self.BusinesstravelRequest.BusinesstravelRequestDividingLines().push(item);
+                    });
+                    //冲销删除重组
+                    ko.utils.arrayForEach(DeleteDataList2, function (item, index) {
+                        self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines().push(item);
+                    });
+                    //报销删除重组
+                    ko.utils.arrayForEach(DeleteDataList, function (item, index) {
+                        self.BusinesstravelRequest.BusinesstravelRequestLines().push(item);
+                    });
+
+                    var submitUrl = "api/BusinesstravelRequest/Add";
+                    Common.Utilities.ajax(submitUrl, ko.toJSON(self.BusinesstravelRequest),
+                        //执行成功
+                        function (response) {
+                            if (response.RecordCount >= 1) {
+                                Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data, self.BusinesstravelRequest);
+                                if (options.Method === "Search") {
+                                    //Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data, options.baseObject);
+                                    app.loading(false);
+                                    self.isSave(false);
+                                }
+                                else {
+                                    options.Models.splice(0, 0, new myModel.BusinesstravelRequest(response.data));
+                                    self.isSave(false);
+                                    //self.newEvent();
+                                }
+                                app.message("保存成功！");
+                            }
+                            else {
+                                app.message(response.data);
+                            }
+                        },
+                        //执行错误
+                        function (e) {
+                            app.message(e);
+                        }
+                    );
+                    //继续保存-结束
                 };
 
                 //提交审批
@@ -601,6 +786,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         app.message(e);
                     }
                 };
+
                 //删除行(其他费)
                 self.deleteLineEvent1 = function () {
                     try {
@@ -613,7 +799,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         app.message(e);
                     }
                 };
-
 
                 //删除行(冲销明细)
                 self.deleteLineEvent2 = function () {
@@ -643,7 +828,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 };
 
                 {
-
                     /////////////费用类型/////////////////////////////////////////////////////////
                     {
                         //获取执行人
@@ -1118,7 +1302,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 };
             }
 
-            //-------------- 漏斗选择框 ------------------------\\
+            //报销类型、发票类型选择
             {
 
                 /////////////报销类型/////////////////////////////////////////////////////////
@@ -1304,6 +1488,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 }
             }
 
+            //支付方式选择
             {
                 //支付方式选择改变
                 self.PayTypeSelectChange = function (e) {
@@ -1336,6 +1521,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 };
             }
 
+            //公司、人员、借款单选择
             {
 
                 /////////////所属公司/////////////////////////////////////////////////////////
@@ -1766,7 +1952,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 }
             }
 
-            //其他按钮事件
+            //分摊报销功能按钮
             {
                 self.EditText = ko.observable(0);
                 self.EditCount3 = function () {
