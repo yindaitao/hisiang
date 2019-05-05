@@ -122,29 +122,45 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                     /*=================================================================================*/
                     //TODO
                     //监控子表集合，判断是否有删除行的行为
-                    //var isCalculateRunning = true;
-                    //{
-                    //    //总计金额
-                    //    ko.computed(function () {
-                    //        self.sum.amount(0);//金额
-                    //        var _uiStatus = ""; var _status = "";
-                    //        for (var i in self.RepaymentRequest.RepaymentRequestLines()) {
-                    //            var line = self.RepaymentRequest.RepaymentRequestLines()[i];
-                                
-                    //            self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
-                    //            _uiStatus = line.UIStatus(); _status = line.Status();
-                    //        }
-                    //        //记录状态
-                    //        //var uiStatus = self.RepaymentRequest.UIStatus();
-                    //        //var status = self.RepaymentRequest.Status();
-                    //        self.RepaymentRequest.Amount(self.sum.amount);
-                    //        //回写状态
-                    //        self.RepaymentRequest.UIStatus(_uiStatus);
-                    //        self.RepaymentRequest.Status(_status);
-                    //        self.isSave = myModel.Status;
-
-                    //    });
-                    //}
+                    var isCalculateRunning = true;
+                    {
+                        //总计金额
+                        ko.computed(function () {
+                            self.sum.amount(0);//金额
+                            var _uiStatus = ""; var _status = "";
+                            var _uiStatus = ""; var _status = "";
+                            //冲销总金额合计
+                            ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
+                               
+                                    if (parseFloat(item.RepaymentAmount()).toString() === 'NaN') {
+                                        item.RepaymentAmount(0);
+                                        item._LastAmount(0);//剩余金额
+                                        _uiStatus = item.UIStatus(); _status = item.Status();
+                                    }
+                                    else {
+                                        self.sum.amountJK(parseFloat(item.RepaymentAmount()).toFixed(2));
+                                        //self.RepaymentRequest.Amount(parseFloat(item.RepaymentAmount()).toFixed(2));//还款金额
+                                        //item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
+                                        //item.LastAmount(item._LastAmount());
+                                        if (self.RepaymentRequest.UIStatus() !== "Original") {
+                                            self.RepaymentRequest.Amount(self.sum.amountJK());//还款金额
+                                            item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
+                                            item.LastAmount(item._LastAmount());
+                                            _uiStatus = item.UIStatus(); _status = item.Status();
+                                        }
+                                    }
+                            });
+                            //记录状态
+                            //var uiStatus = self.RepaymentRequest.UIStatus();
+                            //var status = self.RepaymentRequest.Status();
+                            //回写状态 更新的单据再次打开，保存状态为true，需修复
+                            if (self.RepaymentRequest.UIStatus() !== "Original") {
+                                self.RepaymentRequest.UIStatus(_uiStatus);
+                                self.RepaymentRequest.Status(_status);
+                                self.isSave = myModel.Status;
+                            }
+                        });
+                    }
 
                     /*-------------------------------------------------------------*/
                     //TODO
@@ -158,8 +174,8 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
             self.sum = {
                 //金额
                 amount: ko.observable(0),
+                amountJK: ko.observable(0),//借款总金额
             }
-
             //关闭
             self.closing = function (data, event) {
                 var args = {
@@ -232,37 +248,28 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.RepaymentRequest.PayType())) {
-                            app.message("请选择支付方式");
+                        if (Common.Utilities.isEmpty(self.RepaymentRequest.RePayType())) {
+                            app.message("请选择还款方式");
                             return false;
                         }
-                        //if (Common.Utilities.isEmpty(self.RepaymentRequest.AccountNumber())) {
-                        //    app.message("请输入收款账号(银行卡号)");
-                        //    return false;
-                        //}
                         if (Common.Utilities.isEmpty(self.RepaymentRequest.InvCompanyId())) {
                             app.message("请选择所属公司");
                             return false;
                         }
-                     
+                        if (Common.Utilities.isEmpty(self.RepaymentRequest.Amount()) || self.RepaymentRequest.Amount() == 0) {
+                            app.message("还款金额不能为空！");
+                            return false;
+                        }
+                        else {
+                            if (self.RepaymentRequest.Amount() !== self.sum.amountJK()) {
+                                app.message("还款金额必须与添加行的还款合计相同！");
+                                return false;
+                            }
+                        }
                         if (self.RepaymentRequest.RepaymentRequestLines().length <= 0) {
-                            app.message("请添加报销明细");
+                            app.message("请添加要核销的借款信息");
                             return false;
                         }
-                        var isNull = false;
-                        $.each(self.RepaymentRequest.RepaymentRequestLines(), function (index, data) {
-                            if (Common.Utilities.isEmpty(data.Amount())) {
-                                isNull = true;
-                            }
-                            if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
-                                isNull = true;
-                            }
-                        });
-                        if (isNull) {
-                            app.message("报销类型或金额为空");
-                            return false;
-                        }
-                        
                         var submitUrl = "api/RepaymentRequest/Add";
                         if (self.RepaymentRequest.UIStatus() === "Modify") {
                             submitUrl = "api/RepaymentRequest/Update";
@@ -319,7 +326,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                     }
                 };
 
-                //添加行(交通费)
+                //添加行
                 self.newLineEvent = function () {
                     try {
                         self.RepaymentRequestLineGridView.addRow({
@@ -327,7 +334,6 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                             LineNum: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
                             VisOrder: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
                             UIStatus: "New",
-                            DocDate: (new Date()).format("yyyy-MM-dd"),
                             LineStatus: "Open"
                         });
                         self.RepaymentRequest.UIStatus("Modify");
@@ -634,6 +640,132 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                             } else {
                                 line.InvCompanyId(null);
                                 line.InvCompanyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+                /////////////选择借款单/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectBorrowRequestEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
+                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
+                                { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                            ];
+                            var args = {
+                                url: "api/BorrowRequest/GetRecords",
+                                isSingle: true,
+                                title: "选择借款单",
+                                searchField: "名称",
+                                primaryKey: "BorrowRequestDocEntry",
+                                init: {
+                                    fields: [
+                                        { name: "BorrowDate", description: "借款日期", width: 80 },
+                                        { name: "BorrowRequestDocEntry", description: "借款单号", width: 100 },
+                                        { name: "BorrowReason", description: "借款用途", width: 100 },
+                                        { name: "TotalAmount", description: "借款金额", width: 100 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.BorrowDate = ko.observable(entity.CreateDate);
+                                    myself.BorrowRequestDocEntry = ko.observable(entity.DocEntry);
+                                    myself.BorrowReason = ko.observable(entity.Remarks);
+                                    myself.TotalAmount = ko.observable(entity.Amount);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    //验证是否已选
+                                    var ReadySelect = false;
+                                    ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
+                                        if (item.BorrowRequestDocEntry() === selectedData.BorrowRequestDocEntry) {
+                                            ReadySelect = true;
+                                        }
+                                    });
+                                    if (ReadySelect) {
+                                        app.message("已选择该借款单据");
+                                        return false;
+                                    }
+                                    line.BorrowDate(selectedData.BorrowDate);
+                                    line.BorrowRequestDocEntry(selectedData.BorrowRequestDocEntry);
+                                    line.BorrowReason(selectedData.BorrowReason);
+                                    line.TotalAmount(selectedData.TotalAmount);
+                                    //self.sum.amountJK();
+                                    self.sum.amountJK(0);
+                                    ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
+                                        self.sum.amountJK((parseFloat(item.TotalAmount()) + parseFloat(self.sum.amountJK())).toFixed(2));
+                                    });
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeBorrowRequestEvent = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conds = [
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
+                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
+                                { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/BorrowRequest/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.BorrowDate(selectedData.BorrowDate);
+                                    line.BorrowRequestDocEntry(selectedData.BorrowRequestDocEntry);
+                                    line.BorrowReason(selectedData.BorrowReason);
+                                    line.TotalAmount(selectedData.TotalAmount);
+                                    //self.sum.amountJK();
+                                    self.sum.amountJK(0);
+                                } else {
+                                    self.selectBorrowRequestEvent(line, conditions)
+                                }
+                            } else {
+                                line.BorrowDate(null);
+                                line.BorrowRequestDocEntry(null);
+                                line.BorrowReason(null);
+                                line.TotalAmount(null);
+                                //self.sum.amountJK();
+                                self.sum.amountJK(0);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
