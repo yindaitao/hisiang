@@ -1134,13 +1134,17 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                         var conds = [
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                             { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
-                                            { FieldName: "ParentId", Operation: "EQUAL", ConditionValue: line.code(), Relationship: "AND" }
+                                            //{ FieldName: "ParentId", Operation: "EQUAL", ConditionValue: line.code(), Relationship: "OR", BracketOpenNum: "1" },
+                                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: line.code(), Relationship: "AND" }
                                         ];
                                         var criteria = {
                                             type: "Search",
                                             Parameter: {
                                                 Conditions: conds
-                                            }
+                                            },
+                                            Sort: [
+                                                { FieldName: "VisOrder", type: "Descending" }
+                                            ]
                                         };
                                         Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(criteria),
                                             function (res) {
@@ -1149,15 +1153,26 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                                     ];
 
-                                                    var conditions = [
-                                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                                        { FieldName: "EmployeeId", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: "1" },
-                                                        { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value, BracketCloseNum: "1" },
-                                                    ];
+                                                    //var conditions = [
+                                                    //    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                    //    { FieldName: "EmployeeId", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: "1" },
+                                                    //    { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value, BracketCloseNum: "1" },
+                                                    //];
 
                                                     ko.utils.arrayForEach(res, function (el, index) {
-                                                        
-                                                        _searchUserConds.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: el.Code, Relationship: "OR" });
+                                                        if (res.length <= 1) {
+                                                            _searchUserConds.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: el.Code, Relationship: "AND" });
+                                                        } else {
+                                                            if (index === 0) {
+                                                                _searchUserConds.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: el.Code, Relationship: "OR", BracketOpenNum: "1" });
+                                                            }
+                                                            else if (index === (res.length - 1)) {
+                                                                _searchUserConds.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: el.Code, BracketCloseNum: "1" });
+                                                            }
+                                                            else {
+                                                                _searchUserConds.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: el.Code, Relationship: "OR" });
+                                                            }
+                                                        }
                                                     });
                                                     var _criteria = {
                                                         type: "Search",
@@ -1176,6 +1191,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                                                     Canceled: "No",
                                                                     Closed: "No",
                                                                     Count: 1,
+                                                                    Amount: 0,
                                                                     CompanyCode: item.CompanyId,
                                                                     CompanyName: item.CompanyName,
                                                                     InvOrganizationCode: item.OrganizationCode,
@@ -1193,9 +1209,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                                     }, function (err) {
 
                                                     });
-                                                }
-                                                else {
-                                                    console.log("怎么回事儿？");
                                                 }
                                             },
                                             function (err) {

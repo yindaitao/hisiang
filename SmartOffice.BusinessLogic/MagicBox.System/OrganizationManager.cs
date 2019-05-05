@@ -205,7 +205,22 @@ namespace MagicBox.BusinessLogic
             con.Relationship = Relationship.AND;
             con.Operation = emOperateSymbol.EQUAL;
             var alldata = parser.Search<Organization>(cri1);
-            GetListOrganizationByParentId(ref list, alldata.BusinessObjects.ToList(), result.BusinessObjects.Count <= 0 ? "-100" : result.BusinessObjects.FirstOrDefault().ParentId);
+
+            //包含本身
+            string ConditionValue = "";
+            foreach (var item in cri.Conditions)
+            {
+                if (item.FieldName == "Code")
+                {
+                    ConditionValue = item.ConditionValue.ToString(); break;
+                }
+            }
+            var selfItem = alldata.BusinessObjects.ToList().FindAll(C => C.Code == ConditionValue);
+            foreach (var item in selfItem)
+            {
+                list.Add(item);
+                GetListOrganizationByParentId(ref list, alldata.BusinessObjects.ToList(), item.Code);
+            }
             return list;
         }
         /// <summary>
