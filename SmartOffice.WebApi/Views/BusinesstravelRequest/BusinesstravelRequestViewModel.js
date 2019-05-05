@@ -1134,7 +1134,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                         var conds = [
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                             { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
-                                            { FieldName: "ParentId", Operation: "EQUAL", ConditionValue: line.code() },
+                                            { FieldName: "ParentId", Operation: "EQUAL", ConditionValue: line.code(), Relationship: "AND" }
                                         ];
                                         var criteria = {
                                             type: "Search",
@@ -1144,11 +1144,19 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                         };
                                         Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(criteria),
                                             function (res) {
-                                                if (!Common.Utilities.isEmpty(res)) {
+                                                if (res.length > 0) {
                                                     var _searchUserConds = [
                                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                                     ];
+
+                                                    var conditions = [
+                                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                        { FieldName: "EmployeeId", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: "1" },
+                                                        { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value, BracketCloseNum: "1" },
+                                                    ];
+
                                                     ko.utils.arrayForEach(res, function (el, index) {
+                                                        
                                                         _searchUserConds.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: el.Code, Relationship: "OR" });
                                                     });
                                                     var _criteria = {
