@@ -255,9 +255,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     else {
                                         self.sum.amountCX(parseFloat(parseFloat(item.RepaymentAmount()) + parseFloat(self.sum.amountCX())).toFixed(2));//冲销总金额
                                         self.sum.amountJK(parseFloat(parseFloat(item.TotalAmount()) + parseFloat(self.sum.amountJK())).toFixed(2));//借款总金额
-                                        console.log("ASDFGH");
-                                        self.sum.amountSY(parseFloat(parseFloat(self.sum.amountJK()) - parseFloat(self.sum.amountCX())).toFixed(2));//剩余借款总金额
-
                                         item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));//单条明细剩余
                                     }
                                 }
@@ -266,6 +263,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             if ((self.sum.amount() - self.sum.amountCX()) > 0) {
                                 self.sum.amountBL(parseFloat(self.sum.amount() - self.sum.amountCX()).toFixed(2));
                                 self.sum.amountSY(0);
+                                self.sum.amountSY(parseFloat(parseFloat(self.sum.amountJK()) - parseFloat(self.sum.amountCX())).toFixed(2));//剩余借款总金额
                             }
                             if ((self.sum.amount() - self.sum.amountCX()) <= 0) {
                                 self.sum.amountBL(0);
@@ -442,37 +440,37 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         $.each(self.BusinesstravelRequest.BusinesstravelRequestLines(), function (index, data) {
                             if (data.DetailType() === "T" || data.DetailType() === "交通费用") {
                                 if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
-                                    app.message("长途交通费用,第" + (index + 1) + "行，费用名称不可以为空");
+                                    app.message("长途交通费用,第" + (index + 1) + "行，请选择费用名称");
                                     isNull = true;
                                     return false;
                                 }
                                 if (Common.Utilities.isEmpty(data.DocDateStart())) {
-                                    app.message("长途交通费用,第" + (index + 1) + "行，开始日期不可以为空");
+                                    app.message("长途交通费用,第" + (index + 1) + "行，请选择开始日期");
                                     isNull = true;
                                     return false;
                                 }
                                 if (Common.Utilities.isEmpty(data.StartPlace())) {
-                                    app.message("长途交通费用,第" + (index + 1) + "行，出发地点不可以为空");
+                                    app.message("长途交通费用,第" + (index + 1) + "行，请输入出发地点");
                                     isNull = true;
                                     return false;
                                 }
                                 if (Common.Utilities.isEmpty(data.DocDateArrive())) {
-                                    app.message("长途交通费用,第" + (index + 1) + "行，到达日期不可以为空");
+                                    app.message("长途交通费用,第" + (index + 1) + "行，请选择到达日期");
                                     isNull = true;
                                     return false;
                                 }
                                 if (Common.Utilities.isEmpty(data.ArrivePlace())) {
-                                    app.message("长途交通费用,第" + (index + 1) + "行，达到地点不可以为空");
+                                    app.message("长途交通费用,第" + (index + 1) + "行，请输入到达地点");
                                     isNull = true;
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(data.emTrafficType())) {
+                                if (Common.Utilities.isEmpty(data.TrafficType())) {
                                     app.message("长途交通费用,第" + (index + 1) + "行，请选择交通工具");
                                     isNull = true;
                                     return false;
                                 }
                                 if (Common.Utilities.isEmpty(data.Amount())) {
-                                    app.message("长途交通费用,第" + (index + 1) + "行，金额不可以为空");
+                                    app.message("长途交通费用,第" + (index + 1) + "行，请输入金额");
                                     isNull = true;
                                     return false;
                                 }
@@ -494,12 +492,12 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             }
                             if (data.DetailType() === "O" || data.DetailType() === "其他费用") {
                                 if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
-                                    app.message("其他费用,第" + (index + 1) + "行，费用名称不可以为空");
+                                    app.message("其他费用,第" + (index + 1) + "行，请选择费用名称");
                                     isNull = true;
                                     return false;
                                 }
                                 if (Common.Utilities.isEmpty(data.Amount())) {
-                                    app.message("其他费用,第" + (index + 1) + "行，金额不可以为空");
+                                    app.message("其他费用,第" + (index + 1) + "行，请输入金额");
                                     isNull = true;
                                     return false;
                                 }
@@ -742,6 +740,13 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             data.UIStatus = "Delete";
                         });
                     }
+                    //主表金额重新赋值
+                    self.BusinesstravelRequest.Amount(self.sum.amount());//报销总金额
+                    self.BusinesstravelRequest.RepaymentAmount(self.sum.amountCX());//冲销总金额
+                    self.BusinesstravelRequest.RepaymentAmount(self.sum.amountCX());//预借总金额
+                    self.BusinesstravelRequest.BorrowAmount(self.sum.amountJK());//预借总金额
+                    self.BusinesstravelRequest.ReceiveAmount(self.sum.amountBL());//补领总金额
+                    self.BusinesstravelRequest.ReturnAmount(self.sum.amountSY());//剩余未还金额
                     var submitUrl = "api/BusinesstravelRequest/Add";
                     Common.Utilities.ajax(submitUrl, ko.toJSON(self.BusinesstravelRequest),
                         //执行成功
