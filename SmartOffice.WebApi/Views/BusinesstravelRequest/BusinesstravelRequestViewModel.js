@@ -360,13 +360,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
 
             //事件处理
             {
-                //还款金额文本框鼠标按下事件
-                self.onKeyPress1 = function (e) {
-                    //onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false"
-                    console.log("鼠标按下了");
-                    console.log(e);
-                };
-
                 //图片展示
                 self.imgShowEvent = function (value) {
                     var args = {
@@ -449,20 +442,47 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         //验证明细内容-报销明细
                         var isNull = false;
                         $.each(self.BusinesstravelRequest.BusinesstravelRequestLines(), function (index, data) {
-                            if (Common.Utilities.isEmpty(data.Amount())) {
-                                isNull = true;
-                            }
                             if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
+                                app.message("第" + (index + 1) + "行，费用名称不可以为空");
                                 isNull = true;
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(data.DocDateStart())) {
+                                app.message("第" + (index + 1) + "行，开始日期不可以为空");
+                                isNull = true;
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(data.StartPlace())) {
+                                app.message("第" + (index + 1) + "行，出发地点不可以为空");
+                                isNull = true;
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(data.DocDateArrive())) {
+                                app.message("第" + (index + 1) + "行，到达日期不可以为空");
+                                isNull = true;
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(data.ArrivePlace())) {
+                                app.message("第" + (index + 1) + "行，达到地点不可以为空");
+                                isNull = true;
+                                return false;
+                            } 
+                            if (Common.Utilities.isEmpty(data.emTrafficType())) {
+                                app.message("第" + (index + 1) + "行，请选择交通工具");
+                                isNull = true;
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(data.Amount())) {
+                                app.message("第" + (index + 1) + "行，金额不可以为空");
+                                isNull = true;
+                                return false;
                             }
                         });
                         if (isNull) {
-                            app.message("报销类型或金额为空");
+                            //app.message("报销类型或金额为空");
                             return false;
                         }
                         //验证完毕检查是否有借款
-                        console.log("看下Option.Method");
-                        console.log(options.Method);
                         if (!self.checkStatus.ischecked() && options.Method === "New") {
                             try {
                                 var conds = [
