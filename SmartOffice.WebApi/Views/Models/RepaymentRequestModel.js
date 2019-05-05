@@ -23,7 +23,8 @@ define([], function () {
 			
 			self.Status = ko.observable(false);
 
-			
+		    //不记录按钮状态的属性
+			self._LastAmount = ko.observable(0);//剩余借款
 			//单据编号
 			self.DocEntry = ko.observable(entity.DocEntry);
 			self.DocEntry.subscribe(function (oldValue) {
