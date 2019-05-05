@@ -554,6 +554,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             return false;
                         }
                         //验证完毕检查是否有借款
+                        console.log("QQQQQQQQQQQQ");
+                        console.log(self.checkStatus.ischecked());
+                        console.log(options.Method);
                         if (!self.checkStatus.ischecked() && options.Method === "New") {
                             try {
                                 var conds = [
@@ -684,6 +687,8 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                                     self.DoSave();
                                                 }
                                             });
+                                        } else {
+                                            self.DoSave();
                                         }
                                     },
                                     function (err) {
