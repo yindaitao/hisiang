@@ -484,11 +484,11 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     isNull = true;
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(data.ImgName())) {
-                                    app.message("长途交通费用,第" + (index + 1) + "行，请上传电子发票,格式仅为：PDF");
-                                    isNull = true;
-                                    return false;
-                                }
+                                //if (Common.Utilities.isEmpty(data.ImgName())) {
+                                //    app.message("长途交通费用,第" + (index + 1) + "行，请上传电子发票,格式仅为：PDF");
+                                //    isNull = true;
+                                //    return false;
+                                //}
                             }
                             if (data.DetailType() === "O" || data.DetailType() === "其他费用") {
                                 if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
@@ -511,11 +511,11 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     isNull = true;
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(data.ImgName())) {
-                                    app.message("其他费用,第" + (index + 1) + "行，请上传电子发票,格式仅为：PDF");
-                                    isNull = true;
-                                    return false;
-                                }
+                                //if (Common.Utilities.isEmpty(data.ImgName())) {
+                                //    app.message("其他费用,第" + (index + 1) + "行，请上传电子发票,格式仅为：PDF");
+                                //    isNull = true;
+                                //    return false;
+                                //}
                             }
                         });
                         if (isNull) {
