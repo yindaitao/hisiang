@@ -1,4 +1,6 @@
-﻿require.config({
+﻿
+
+require.config({
     //版本号 => 日期
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
@@ -31,6 +33,16 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
 
             //列表
             self.RepaymentBorrowDetailLineGridView = new MagicBox.GridView();
+
+            ////标记借款金额
+            //self.AmountStatus = {
+            //    isAmount: ko.observable(0)
+            //};
+            //self.AmountStatus.isAmount.subscribe(function (value) {
+            //    console.log("YYYYYYYTTTTUUUUUUU");
+            //});
+            
+
 
             //ViewModel初始化
             self.initialize = function () {
@@ -103,6 +115,40 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                             models: self.BorrowRequest.RepaymentBorrowDetailLines,
                         });
                     }
+
+                    //未清金额
+                    var isCalculateRunning = true;
+                    {
+                        //总计金额
+                        ko.computed(function () {
+                            self.sum.amount(0);//总冲销金额
+                            
+                            var _uiStatus = ""; var _status = "";
+                            for (var i in self.BorrowRequest.RepaymentBorrowDetailLines()) {
+                                var line = self.BorrowRequest.RepaymentBorrowDetailLines()[i];
+
+                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.ARepaymentAmount())).toFixed(2));
+                                
+                                _uiStatus = line.UIStatus(); _status = line.Status();
+                            }
+                            //记录状态
+                            //var uiStatus = self.ReimbursementRequest.UIStatus();
+                            //var status = self.ReimbursementRequest.Status();
+                            //self.BorrowRequest.CloseAmount(self.sum.amount());
+
+
+                            self.amount1(self.BorrowRequest.Amount());
+                            //self.BorrowRequest.Amount(self.amount1());
+                            //回写状态
+                            //self.BorrowRequest.UIStatus(_uiStatus);
+                            //self.BorrowRequest.Status(_status);
+                            //self.BorrowRequest.Amount(self.amount1());
+                            self.isSave = myModel.Status;
+                            
+                            
+                        });
+                    }
+
                 }
                 catch (e) {
                     app.message(e);
@@ -112,8 +158,49 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
 
             self.sum = {
                 //金额
-                amount: ko.observable(0)
+                amount: ko.observable(0),
+                //diffamount: ko.observable(0)
             };
+
+
+            //self.amount1 = ko.observable(0);
+            //self.amount1.subscribe(function (oldValue) {
+            //    //todo
+            //}, self.amount1, "beforeChange");
+            //self.amount1.subscribe(function (newValue) {
+            //    self.BorrowRequest.OpenAmount(self.amount1());
+            //    if (self.BorrowRequest.UIStatus() !== undefined) {
+            //        if (self.BorrowRequest.UIStatus() === "") {
+            //            self.BorrowRequest.UIStatus("Modify");
+            //            self.BorrowRequest.Status(true);
+            //            myModel.BorrowRequest.Status(true);
+            //        }
+            //    }
+            //}, self.amount1);
+
+            //控制输入金额变化
+            self.amount1 = ko.observable(0);
+            self.amount1.subscribe(function (val) {
+                //self.BorrowRequest.OpenAmount(self.amount1());
+                if (options.Method === "Search") {
+                    self.isSave(true);
+                    self.BorrowRequest.Amount(self.amount1());
+                }
+
+                //if (self.BorrowRequest.UIStatus() !== undefined) {
+                //    console.log("找到UIStatus");
+                //    console.log(self.BorrowRequest.UIStatus());
+                //    if (self.BorrowRequest.UIStatus() === "") {
+                //        console.log("55555");
+                //        self.BorrowRequest.UIStatus("Modify");
+                //        self.BorrowRequest.Status(true);
+                //        myModel.BorrowRequest.Status(true);
+                //    }
+                //}
+            }, self.amount1);
+            
+            
+
 
             //关闭
             self.closing = function (data, event) {
@@ -143,14 +230,15 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 bindUIModel.DocStatus("Open");
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                //bindUIModel.OpenAmount(Common.Convert.ToDouble(BorrowRequest.Amount()) - Common.Convert.ToDouble(BorrowRequest.CloseAmount()));
 
 
                 bindUIModel.OrganizationCode(app.user.organization());
                 bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-
                 
+
             };
 
             //事件处理
@@ -207,7 +295,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                             app.message("请输选择费用类型");
                             return false;
                         }
-                        
+
                         self.BorrowRequest.DocNum(self.BorrowRequest.DocEntry());
                         Common.Utilities.ajax("api/BorrowRequest/Save", ko.toJSON(self.BorrowRequest),
                             //执行成功
@@ -215,11 +303,12 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                                 if (response.RecordCount >= 1) {
                                     Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data, self.BorrowRequest);
                                     if (options.Method === "Search") {
-                                        console.log("先执行");
                                         //Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data, options.baseObject);
                                         app.loading(false);
+                                        self.isSave(false);
                                     }
                                     else {
+
                                         options.Models.splice(0, 0, new myModel.BorrowRequest(response.data));
                                         self.isSave(false);
                                         //self.newEvent();
@@ -278,6 +367,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 //添加事件
                 self.newEvent = function () {
                     try {
+                        
                         CreateNewObject(myModel.BorrowRequest, "", self.BorrowRequest);
                     } catch (e) {
                         app.message(e);
@@ -610,8 +700,8 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                     app.message(e);
                 }
             }
-        
+
         };
-        
+
         return BorrowRequestViewModel;
     });
