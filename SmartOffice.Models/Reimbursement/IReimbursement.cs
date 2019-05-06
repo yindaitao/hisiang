@@ -37,9 +37,29 @@ namespace SmartOffice.Models
         System.String  AcceptingUnit { get; set; }
         
         /// <summary>
+        /// 是否冲借款
+        /// </summary>
+        Enumerator.emIsRepaymentBorrow  IsRepaymentBorrow { get; set; }
+        
+        /// <summary>
+        /// 是否复核
+        /// </summary>
+        Enumerator.emIsRepaymentBorrow  IsInspectAgain { get; set; }
+        
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState  FinalState { get; set; }
+        
+        /// <summary>
         /// 报销类型
         /// </summary>
         Enumerator.emItemType  ItemType { get; set; }
+        
+        /// <summary>
+        /// 分摊类型
+        /// </summary>
+        Enumerator.emFenTanType?  FenTanType { get; set; }
         
         /// <summary>
         /// 部门编码
@@ -55,6 +75,26 @@ namespace SmartOffice.Models
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
+        
+        /// <summary>
+        /// 冲销总额
+        /// </summary>
+        System.Decimal  RepaymentAmount { get; set; }
+        
+        /// <summary>
+        /// 预借金额
+        /// </summary>
+        System.Decimal  BorrowAmount { get; set; }
+        
+        /// <summary>
+        /// 补领金额
+        /// </summary>
+        System.Decimal  ReceiveAmount { get; set; }
+        
+        /// <summary>
+        /// 退还金额
+        /// </summary>
+        System.Decimal  ReturnAmount { get; set; }
         
         /// <summary>
         /// 图片路径
@@ -130,19 +170,24 @@ namespace SmartOffice.Models
         /// 所属部门
         /// </summary>
         System.String  InvDepartment { get; set; }
-
-        /// <summary>
-        /// 最终状态
-        /// </summary>
-        Enumerator.emFinalState FinalState { get; set; }
-
+        
         #endregion
         #region Collection
-
+		
         /// <summary>
         /// 费用报销明细集合
         /// </summary>
         IReimbursementLines ReimbursementLines { get; }
+		
+        /// <summary>
+        /// 普通报销冲销借款明细集合
+        /// </summary>
+        IReimbursementRepaymentLines ReimbursementRepaymentLines { get; }
+		
+        /// <summary>
+        /// 普通报销分摊指定明细集合
+        /// </summary>
+        IReimbursementDividingLines ReimbursementDividingLines { get; }
 		
         #endregion
     }

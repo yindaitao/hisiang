@@ -4,7 +4,7 @@
     paths: {
         Enumerator: "Common/Enumerator",
         BusinesstravelModel: "Views/Models/BusinesstravelModel",
-        BusinesstravelViewModel: "Views/Businesstravel/BusinesstravelViewModel",
+        BusinesstravelViewModel: "Views/Businesstravel/BusinesstravelViewModel"
     },
 });
 define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
@@ -27,15 +27,19 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
             //绑定对象到UI
             self.BusinesstravelList = ko.observableArray();
 
+            //计算审批状态-需要审批中状态
+            //self.Businesstravel.ApproveStatus = ko.observable();
+
             //通用查询条件
             self.Conditions = [
-                //{ FieldName: "Activiced", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                //{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
+
                     //gridView 初始化
                     self.BusinesstravelListGridView.initializer({
                         objectName: "BusinesstravelListGridView",
@@ -45,6 +49,7 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         var State = self.BusinesstravelListGridView.loading();
+
                         if (State === false)
                             app.loading(false);
                         else
@@ -119,12 +124,12 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                         type: "Search",
                         Parameter: {
                             Conditions: [
-                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry },
+                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry, Relationship: "AND" }
                             ],
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
-                        },
+                        }
                     };
 
                     Common.Utilities.ajax("/api/Businesstravel/GetBusinesstravels", JSON.stringify(criteria), function (response) {
@@ -133,9 +138,9 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                             var Businesstravel = response.data[0];
 
                             Businesstravel.Closed = "Yes";
-                            Businesstravel.Canceled = "Yes"
+                            Businesstravel.Canceled = "Yes";
 
-                            Common.Utilities.ajax("/api/Businesstravel/Save", ko.toJSON(Businesstravel), function (response) {
+                            Common.Utilities.ajax("/api/Businesstravel/Delete", ko.toJSON(Businesstravel), function (response) {
                                 if (response.RecordCount >= 1) {
 
                                     //gridView 加载数据
@@ -208,23 +213,24 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                         model: myBusinesstravelModel.Businesstravel,
                         models: self.BusinesstravelList,
                         data: {
-                            IsReverse: true,
                             LoadChildren: "NoLoad",
                             Conditions: conds,
-                            Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
-                            ]
-                        },
+                            //Sorts: [
+                            //    { FieldName: "DocEntry", type: "Descending" }
+                            //]
+                        }
                     });
+                    console.log(conds);
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //advancedSearchEvent
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
+                    console.log(cons);
                     //gridView 加载数据
                     self.BusinesstravelListGridView.dataLoading({
                         url: "api/Businesstravel/GetBusinesstravels",

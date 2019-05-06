@@ -199,6 +199,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否冲借款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentBorrow", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emIsRepaymentBorrow IsRepaymentBorrow
+        {
+            get { return this.GetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsRepaymentBorrow"); }
+            set { this.SetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsRepaymentBorrow", value); }
+        }
+        
+        /// <summary>
         /// 取消
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -254,6 +265,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 分摊类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "FenTanType", DbType = typeof(String))]
+        public Enumerator.emFenTanType? FenTanType
+        {
+            get { return this.GetPropertyValue<Enumerator.emFenTanType?>("FenTanType"); }
+            set { this.SetPropertyValue<Enumerator.emFenTanType?>("FenTanType", value); }
+        }
+        
+        /// <summary>
         /// 部门编码
         /// </summary>
         [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String))]
@@ -281,6 +303,46 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
+        }
+        
+        /// <summary>
+        /// 冲销总额
+        /// </summary>
+        [PropertyMapping(FieldName = "RepaymentAmount", DbType = typeof(Decimal))]
+        public System.Decimal RepaymentAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("RepaymentAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("RepaymentAmount", value); }
+        }
+        
+        /// <summary>
+        /// 预借金额
+        /// </summary>
+        [PropertyMapping(FieldName = "BorrowAmount", DbType = typeof(Decimal))]
+        public System.Decimal BorrowAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("BorrowAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("BorrowAmount", value); }
+        }
+        
+        /// <summary>
+        /// 补领金额
+        /// </summary>
+        [PropertyMapping(FieldName = "ReceiveAmount", DbType = typeof(Decimal))]
+        public System.Decimal ReceiveAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("ReceiveAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("ReceiveAmount", value); }
+        }
+        
+        /// <summary>
+        /// 退还金额
+        /// </summary>
+        [PropertyMapping(FieldName = "ReturnAmount", DbType = typeof(Decimal))]
+        public System.Decimal ReturnAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("ReturnAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("ReturnAmount", value); }
         }
         
         /// <summary>
@@ -353,7 +415,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
             set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
         }
-
+        
         /// <summary>
         /// 所属公司
         /// </summary>
@@ -363,7 +425,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
             set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
         }
-
+        
         /// <summary>
         /// 所属部门Id
         /// </summary>
@@ -471,6 +533,24 @@ namespace SmartOffice.Models
         /// </summary>
         public IReimbursementRequestLines ReimbursementRequestLines { get { return _ReimbursementRequestLines; } }
         
+        /// <summary>
+        /// 普通报销冲销借款明细集合
+        /// </summary>
+        private IReimbursementRequestRepaymentLines _ReimbursementRequestRepaymentLines;
+        /// <summary>
+        /// 普通报销冲销借款明细集合
+        /// </summary>
+        public IReimbursementRequestRepaymentLines ReimbursementRequestRepaymentLines { get { return _ReimbursementRequestRepaymentLines; } }
+        
+        /// <summary>
+        /// 普通报销分摊指定明细集合
+        /// </summary>
+        private IReimbursementRequestDividingLines _ReimbursementRequestDividingLines;
+        /// <summary>
+        /// 普通报销分摊指定明细集合
+        /// </summary>
+        public IReimbursementRequestDividingLines ReimbursementRequestDividingLines { get { return _ReimbursementRequestDividingLines; } }
+        
         #endregion
         /// <summary>
         /// 费用报销申请构造函数
@@ -480,6 +560,12 @@ namespace SmartOffice.Models
             
             _ReimbursementRequestLines = new ReimbursementRequestLines(this);            
             base.SetPropertyValue<IReimbursementRequestLines>("ReimbursementRequestLines", _ReimbursementRequestLines);
+            
+            _ReimbursementRequestRepaymentLines = new ReimbursementRequestRepaymentLines(this);            
+            base.SetPropertyValue<IReimbursementRequestRepaymentLines>("ReimbursementRequestRepaymentLines", _ReimbursementRequestRepaymentLines);
+            
+            _ReimbursementRequestDividingLines = new ReimbursementRequestDividingLines(this);            
+            base.SetPropertyValue<IReimbursementRequestDividingLines>("ReimbursementRequestDividingLines", _ReimbursementRequestDividingLines);
             
             this.ObjectType = "ReimbursementRequest";
         }
