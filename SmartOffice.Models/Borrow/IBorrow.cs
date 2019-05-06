@@ -85,7 +85,12 @@ namespace SmartOffice.Models
         /// 单据还款状态
         /// </summary>
         Enumerator.emItemStatus  ItemStatus { get; set; }
-        
+
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState FinalState { get; set; }
+
         /// <summary>
         /// 未清金额
         /// </summary>

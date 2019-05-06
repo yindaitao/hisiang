@@ -130,10 +130,15 @@ namespace SmartOffice.Models
         /// 所属部门
         /// </summary>
         System.String  InvDepartment { get; set; }
-        
+
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState FinalState { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 费用报销明细集合
         /// </summary>

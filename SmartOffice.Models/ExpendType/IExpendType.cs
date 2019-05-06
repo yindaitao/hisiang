@@ -35,10 +35,10 @@ namespace SmartOffice.Models
         /// 类型
         /// </summary>
         Enumerator.emDTExpendType  DataType { get; set; }
-        
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

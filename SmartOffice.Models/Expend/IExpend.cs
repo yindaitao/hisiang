@@ -70,7 +70,12 @@ namespace SmartOffice.Models
         /// 基础单据
         /// </summary>
         System.Int32?  BaseEntry { get; set; }
-        
+
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState FinalState { get; set; }
+
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>

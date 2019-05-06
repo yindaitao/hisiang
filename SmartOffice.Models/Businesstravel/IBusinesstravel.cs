@@ -130,7 +130,12 @@ namespace SmartOffice.Models
         /// 付费的客户公司Id
         /// </summary>
         System.String  CompanyId { get; set; }
-        
+
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState FinalState { get; set; }
+
         /// <summary>
         /// 付费的客户公司
         /// </summary>
