@@ -106,18 +106,18 @@ namespace MagicBox.BusinessLogic
                                     newLine.Count = oldLine.Count;
 
                                     newLine.LineStatus = oldLine.LineStatus;
-      newLine.DetailType=oldLine
-      newLine.DocDateStart=oldLine
-      newLine.DocDateArrive=oldLine
-      newLine.StartPlace=oldLine
-      newLine.ArrivePlace=oldLine
-      newLine.TrafficType=oldLine
-      newLine.VatCode=oldLine
-      newLine.VatRate=oldLine
-      newLine.Currency=oldLine
-      newLine.ImgName=oldLine
+                                    //newLine.DetailType=oldLine
+                                    //newLine.DocDateStart=oldLine
+                                    //newLine.DocDateArrive=oldLine
+                                    //newLine.StartPlace=oldLine
+                                    //newLine.ArrivePlace=oldLine
+                                    //newLine.TrafficType=oldLine
+                                    //newLine.VatCode=oldLine
+                                    //newLine.VatRate=oldLine
+                                    //newLine.Currency=oldLine
+                                    //newLine.ImgName=oldLine
 
-    }
+                                }
                                 foreach (var item in request.ReimbursementRequestRepaymentLines)//冲销明细
                                 {
                                     var newItem = newObj.ReimbursementRepaymentLines.New();
