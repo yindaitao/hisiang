@@ -18,8 +18,7 @@
         BusinesstravelListViewModel: "Views/Businesstravel/BusinesstravelListViewModel",
         BusinesstravelRequestListViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestListViewModel",
         RepaymentRequestListViewModel: "Views/RepaymentRequest/RepaymentRequestListViewModel",
-        RepaymentListViewModel: "Views/Repayment/RepaymentListViewModel",
-        
+        RepaymentListViewModel: "Views/Repayment/RepaymentListViewModel"
     }
 });
 define([
@@ -39,9 +38,8 @@ define([
     'BusinesstravelListViewModel',
     'BusinesstravelRequestListViewModel',
     'RepaymentRequestListViewModel',
-    'Views/Common.js',
     'RepaymentListViewModel',
-    
+    'Views/Common.js',
 ], function (
     CompanyListViewModel,
     ReimbursementRequestListViewModel,
@@ -59,10 +57,7 @@ define([
     BusinesstravelListViewModel,
     BusinesstravelRequestListViewModel,
     RepaymentRequestListViewModel,
-    RepaymentListViewModel
-        
-    
-) {
+    RepaymentListViewModel) {
         return new function () {
             var self = this;
 
@@ -253,6 +248,7 @@ define([
                         break;
                     case "RepaymentRequestList":
                         //线下还款申请
+                        console.log(RepaymentRequestListViewModel);
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -265,6 +261,7 @@ define([
                         break;
                     case "RepaymentList":
                         //还款单(财务)
+                        console.log(RepaymentListViewModel);
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -275,7 +272,7 @@ define([
                             }
                         });
                         break;
-                        
+
                     default:
                         app.message("正在建设中……");
                         return;

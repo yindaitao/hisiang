@@ -11,7 +11,7 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
     function (Enumerator, RepaymentModel, RepaymentViewModel) {
         var RepaymentListViewModel = function (app, options) {
             var self = this;
-            console.log("!!!!!!!!!!!!!!!!!!!");
+
             //模块信息
             self.myName = "RepaymentListInfo";
 
@@ -28,13 +28,15 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
             self.RepaymentList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [];
-            //{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
-            //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
+            self.Conditions = [
+                //{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
+                //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
+            ];
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    
+
                     //gridView 初始化
                     self.RepaymentListGridView.initializer({
                         objectName: "RepaymentListGridView",

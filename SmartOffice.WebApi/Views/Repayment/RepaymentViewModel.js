@@ -131,24 +131,24 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                             var _uiStatus = ""; var _status = "";
                             //冲销总金额合计
                             ko.utils.arrayForEach(self.Repayment.RepaymentLines(), function (item, index) {
-                               
-                                    if (parseFloat(item.RepaymentAmount()).toString() === 'NaN') {
-                                        item.RepaymentAmount(0);
-                                        item._LastAmount(0);//剩余金额
+
+                                if (parseFloat(item.RepaymentAmount()).toString() === 'NaN') {
+                                    item.RepaymentAmount(0);
+                                    item._LastAmount(0);//剩余金额
+                                    _uiStatus = item.UIStatus(); _status = item.Status();
+                                }
+                                else {
+                                    self.sum.amountJK(parseFloat(item.RepaymentAmount()).toFixed(2));
+                                    //self.Repayment.Amount(parseFloat(item.RepaymentAmount()).toFixed(2));//还款金额
+                                    //item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
+                                    //item.LastAmount(item._LastAmount());
+                                    if (self.Repayment.UIStatus() !== "Original") {
+                                        self.Repayment.Amount(self.sum.amountJK());//还款金额
+                                        item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
+                                        item.LastAmount(item._LastAmount());
                                         _uiStatus = item.UIStatus(); _status = item.Status();
                                     }
-                                    else {
-                                        self.sum.amountJK(parseFloat(item.RepaymentAmount()).toFixed(2));
-                                        //self.Repayment.Amount(parseFloat(item.RepaymentAmount()).toFixed(2));//还款金额
-                                        //item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
-                                        //item.LastAmount(item._LastAmount());
-                                        if (self.Repayment.UIStatus() !== "Original") {
-                                            self.Repayment.Amount(self.sum.amountJK());//还款金额
-                                            item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
-                                            item.LastAmount(item._LastAmount());
-                                            _uiStatus = item.UIStatus(); _status = item.Status();
-                                        }
-                                    }
+                                }
                             });
                             //记录状态
                             //var uiStatus = self.Repayment.UIStatus();
@@ -275,7 +275,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                             submitUrl = "api/Repayment/Update";
                         }
                         Common.Utilities.ajax(submitUrl, ko.toJSON(self.Repayment),
-                            
+
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
@@ -342,7 +342,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                         app.message(e);
                     }
                 };
-                
+
 
                 //删除行
                 self.deleteLineEvent = function () {
@@ -561,7 +561,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
             //-------------- 漏斗选择框 -----------------------------------------------------------------------------------------------------------\\
 
             {
-                
+
                 /////////////所属公司/////////////////////////////////////////////////////////
                 {
                     //获取执行人

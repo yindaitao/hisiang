@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">还款单</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">还款申请</h4>
                 </div>
                 <div class="viewform-body small">
                     <div class="Repayment-frame">
@@ -93,7 +93,7 @@
                                                 <label class="control-label">还款金额</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text"  placeholder="还款金额" data-bind="value:Repayment.Amount,valueUpdate:'afterkeydown'" />
+                                                <input class="form-control input-text input-xs" type="text" placeholder="还款金额" data-bind="value:Repayment.Amount,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
@@ -134,7 +134,7 @@
                                             <div class="col-sm-10">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Repayment.InvOrganizationName,bindTitle:'所属部门',selectEvent:OrganizationParentEvent,
                                                 changedEvent:OrganizationParentEvent"></my-inputselectbox>
-                                                
+
                                             </div>
                                         </div>
                                     </div>
