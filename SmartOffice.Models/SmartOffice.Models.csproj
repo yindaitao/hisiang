@@ -184,6 +184,12 @@
     <Compile Include="RepaymentRequest\RepaymentRequest.cs" />
     <Compile Include="RepaymentRequest\RepaymentRequestLine.cs" />
     <Compile Include="RepaymentRequest\RepaymentRequestLines.cs" />
+    <Compile Include="Repayment\IRepayment.cs" />
+    <Compile Include="Repayment\IRepaymentLine.cs" />
+    <Compile Include="Repayment\IRepaymentLines.cs" />
+    <Compile Include="Repayment\Repayment.cs" />
+    <Compile Include="Repayment\RepaymentLine.cs" />
+    <Compile Include="Repayment\RepaymentLines.cs" />
     <Compile Include="Vat\IVat.cs" />
     <Compile Include="Vat\Vat.cs" />
   </ItemGroup>

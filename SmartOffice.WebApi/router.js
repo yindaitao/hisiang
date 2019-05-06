@@ -18,6 +18,7 @@
         BusinesstravelListViewModel: "Views/Businesstravel/BusinesstravelListViewModel",
         BusinesstravelRequestListViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestListViewModel",
         RepaymentRequestListViewModel: "Views/RepaymentRequest/RepaymentRequestListViewModel",
+        RepaymentListViewModel: "Views/Repayment/RepaymentListViewModel",
         
     }
 });
@@ -39,6 +40,7 @@ define([
     'BusinesstravelRequestListViewModel',
     'RepaymentRequestListViewModel',
     'Views/Common.js',
+    'RepaymentListViewModel',
     
 ], function (
     CompanyListViewModel,
@@ -56,7 +58,8 @@ define([
     ReimbursementTypeListViewModel,
     BusinesstravelListViewModel,
     BusinesstravelRequestListViewModel,
-    RepaymentRequestListViewModel
+    RepaymentRequestListViewModel,
+    RepaymentListViewModel
         
     
 ) {
@@ -255,6 +258,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/RepaymentRequest/RepaymentRequestList.html",
                             factory: RepaymentRequestListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "RepaymentList":
+                        //还款单(财务)
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Repayment/RepaymentList.html",
+                            factory: RepaymentListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

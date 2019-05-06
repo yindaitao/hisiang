@@ -442,6 +442,7 @@
     <Content Include="Scripts\jquery-2.2.4.min.map" />
     <Content Include="Views\Company\company.css" />
     <Content Include="Views\Company\Company.html" />
+    <Content Include="Views\Models\RepaymentModel.js" />
     <Content Include="Views\Models\RepaymentRequestModel.js" />
     <Content Include="Views\Models\VatModel.js" />
     <Content Include="Views\RepaymentRequest\RepaymentRequest.css" />
@@ -449,6 +450,11 @@
     <Content Include="Views\RepaymentRequest\RepaymentRequestList.html" />
     <Content Include="Views\RepaymentRequest\RepaymentRequestListViewModel.js" />
     <Content Include="Views\RepaymentRequest\RepaymentRequestViewModel.js" />
+    <Content Include="Views\Repayment\Repayment.css" />
+    <Content Include="Views\Repayment\Repayment.html" />
+    <Content Include="Views\Repayment\RepaymentList.html" />
+    <Content Include="Views\Repayment\RepaymentListViewModel.js" />
+    <Content Include="Views\Repayment\RepaymentViewModel.js" />
     <Content Include="Views\Vat\Vat.css" />
     <Content Include="Views\Vat\Vat.html" />
     <Content Include="Views\Vat\VatList.html" />
@@ -843,6 +849,7 @@
     <Compile Include="Controllers\BorrowRequestController.cs" />
     <Compile Include="Controllers\BusinesstravelController.cs" />
     <Compile Include="Controllers\BusinesstravelRequestController.cs" />
+    <Compile Include="Controllers\RepaymentController.cs" />
     <Compile Include="Controllers\RepaymentRequestController.cs" />
     <Compile Include="Controllers\VatController.cs" />
     <Compile Include="Controllers\ExpendController.cs" />
