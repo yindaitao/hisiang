@@ -37,6 +37,11 @@ namespace SmartOffice.Models
         System.String  AcceptingUnit { get; set; }
         
         /// <summary>
+        /// 是否冲借款
+        /// </summary>
+        Enumerator.emIsRepaymentBorrow  IsRepaymentBorrow { get; set; }
+        
+        /// <summary>
         /// 最终状态
         /// </summary>
         Enumerator.emFinalState  FinalState { get; set; }
@@ -45,6 +50,11 @@ namespace SmartOffice.Models
         /// 报销类型
         /// </summary>
         Enumerator.emItemType  ItemType { get; set; }
+        
+        /// <summary>
+        /// 分摊类型
+        /// </summary>
+        Enumerator.emFenTanType?  FenTanType { get; set; }
         
         /// <summary>
         /// 部门编码
@@ -60,6 +70,26 @@ namespace SmartOffice.Models
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
+        
+        /// <summary>
+        /// 冲销总额
+        /// </summary>
+        System.Decimal  RepaymentAmount { get; set; }
+        
+        /// <summary>
+        /// 预借金额
+        /// </summary>
+        System.Decimal  BorrowAmount { get; set; }
+        
+        /// <summary>
+        /// 补领金额
+        /// </summary>
+        System.Decimal  ReceiveAmount { get; set; }
+        
+        /// <summary>
+        /// 退还金额
+        /// </summary>
+        System.Decimal  ReturnAmount { get; set; }
         
         /// <summary>
         /// 图片路径
@@ -133,6 +163,16 @@ namespace SmartOffice.Models
         /// 费用报销申请明细集合
         /// </summary>
         IReimbursementRequestLines ReimbursementRequestLines { get; }
+		
+        /// <summary>
+        /// 普通报销冲销借款明细集合
+        /// </summary>
+        IReimbursementRequestRepaymentLines ReimbursementRequestRepaymentLines { get; }
+		
+        /// <summary>
+        /// 普通报销分摊指定明细集合
+        /// </summary>
+        IReimbursementRequestDividingLines ReimbursementRequestDividingLines { get; }
 		
         #endregion
     }

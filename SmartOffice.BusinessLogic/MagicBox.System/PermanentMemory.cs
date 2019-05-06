@@ -105,6 +105,56 @@ namespace MagicBox.BusinessLogic
                                     newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
                                     newLine.Count = oldLine.Count;
 
+                                    newLine.LineStatus = oldLine.LineStatus;
+      newLine.DetailType=oldLine
+      newLine.DocDateStart=oldLine
+      newLine.DocDateArrive=oldLine
+      newLine.StartPlace=oldLine
+      newLine.ArrivePlace=oldLine
+      newLine.TrafficType=oldLine
+      newLine.VatCode=oldLine
+      newLine.VatRate=oldLine
+      newLine.Currency=oldLine
+      newLine.ImgName=oldLine
+
+    }
+                                foreach (var item in request.ReimbursementRequestRepaymentLines)//冲销明细
+                                {
+                                    var newItem = newObj.ReimbursementRepaymentLines.New();
+                                    newItem.DocEntry = item.DocEntry; newItem.LineNum = item.LineNum;
+                                    //;newItem.ObjType=item.ObjectType
+                                    //;newItem.VisOrder=item.VisibleOrder
+                                    newItem.Version = item.Version;
+                                    newItem.Remarks = item.Remarks;
+                                    newItem.LineStatus = item.LineStatus;
+                                    newItem.Closed = item.Closed;
+                                    newItem.Canceled = item.Canceled;
+                                    newItem.Amount = item.Amount;
+                                    newItem.TotalAmount = item.TotalAmount;
+                                    newItem.RepaymentAmount = item.RepaymentAmount;
+                                    newItem.LastAmount = item.LastAmount;
+                                    newItem.BorrowDate = item.BorrowDate;
+                                    newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
+                                    newItem.BorrowReason = item.BorrowReason;
+                                }
+                                foreach (var item in request.ReimbursementRequestDividingLines)//分摊明细
+                                {
+                                    var newItem = newObj.ReimbursementDividingLines.New();
+                                    newItem.DocEntry = item.DocEntry;
+                                    newItem.LineNum = item.LineNum;
+                                    //newItem.ObjType = item.ObjectType;
+                                    //newItem.VisOrder = item.VisibleOrder;
+                                    newItem.Version = item.Version;
+                                    newItem.Remarks = item.Remarks;
+                                    newItem.LineStatus = item.LineStatus;
+                                    newItem.Closed = item.Closed;
+                                    newItem.Canceled = item.Canceled;
+                                    newItem.Amount = item.Amount;
+                                    newItem.Count = item.Count;
+                                    newItem.CompanyCode = item.CompanyCode;
+                                    newItem.InvOrganizationCode = item.InvOrganizationCode;
+                                    newItem.UserId = item.UserId;
+                                    newItem.DocDate = item.DocDate;
                                 }
                                 var result = parser.Save<IReimbursement>(newObj);
                                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
@@ -169,7 +219,7 @@ namespace MagicBox.BusinessLogic
                                 _newObj.ItemType = btr_request.ItemType;
                                 _newObj.InvDepartment = btr_request.InvDepartment;
                                 _newObj.Reasons = btr_request.Reasons;
-                                foreach (var oldLine in btr_request.BusinesstravelRequestLines)
+                                foreach (var oldLine in btr_request.BusinesstravelRequestLines)//报销明细
                                 {
                                     var newLine = _newObj.BusinesstravelLines.New();
                                     newLine.LineNum = oldLine.LineNum;
@@ -180,6 +230,44 @@ namespace MagicBox.BusinessLogic
                                     newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
                                     newLine.Count = oldLine.Count;
 
+                                }
+                                foreach (var item in btr_request.BusinesstravelRequestRepaymentLines)//冲销明细
+                                {
+                                    var newItem = _newObj.BusinesstravelRepaymentLines.New();
+                                    newItem.DocEntry = item.DocEntry; newItem.LineNum = item.LineNum;
+                                    //;newItem.ObjType=item.ObjectType
+                                    //;newItem.VisOrder=item.VisibleOrder
+                                    newItem.Version = item.Version;
+                                    newItem.Remarks = item.Remarks;
+                                    newItem.LineStatus = item.LineStatus;
+                                    newItem.Closed = item.Closed;
+                                    newItem.Canceled = item.Canceled;
+                                    newItem.Amount = item.Amount;
+                                    newItem.TotalAmount = item.TotalAmount;
+                                    newItem.RepaymentAmount = item.RepaymentAmount;
+                                    newItem.LastAmount = item.LastAmount;
+                                    newItem.BorrowDate = item.BorrowDate;
+                                    newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
+                                    newItem.BorrowReason = item.BorrowReason;
+                                }
+                                foreach (var item in btr_request.BusinesstravelRequestDividingLines)//分摊明细
+                                {
+                                    var newItem = _newObj.BusinesstravelDividingLines.New();
+                                    newItem.DocEntry = item.DocEntry;
+                                    newItem.LineNum = item.LineNum;
+                                    //newItem.ObjType = item.ObjectType;
+                                    //newItem.VisOrder = item.VisibleOrder;
+                                    newItem.Version = item.Version;
+                                    newItem.Remarks = item.Remarks;
+                                    newItem.LineStatus = item.LineStatus;
+                                    newItem.Closed = item.Closed;
+                                    newItem.Canceled = item.Canceled;
+                                    newItem.Amount = item.Amount;
+                                    newItem.Count = item.Count;
+                                    newItem.CompanyCode = item.CompanyCode;
+                                    newItem.InvOrganizationCode = item.InvOrganizationCode;
+                                    newItem.UserId = item.UserId;
+                                    newItem.DocDate = item.DocDate;
                                 }
                                 var result = parser.Save<IBusinesstravel>(_newObj);
                                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
@@ -198,7 +286,7 @@ namespace MagicBox.BusinessLogic
                         }
                         #endregion
                         break;
-                    case "ExpendRequest":
+                    case "ExpendRequest"://支出
                         #region 支出
                         switch ((bo as IApprove).ApproveStatus)
                         {
@@ -206,8 +294,8 @@ namespace MagicBox.BusinessLogic
                             case Core.Data.Enumerator.emApproveStatus.Approved:
                                 //保存支出单
                                 IExpendRequest extendrequest = (bo as IExpendRequest);
-                                extendrequest.Closed= Core.Data.Enumerator.emYesOrNo.Yes;
-                                extendrequest.DocStatus= Core.Data.Enumerator.emDocStatus.Close;
+                                extendrequest.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                extendrequest.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
                                 var ret = parser.Save<IExpendRequest>(extendrequest);
                                 if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
                                 Expend extend = new Expend();
@@ -242,7 +330,7 @@ namespace MagicBox.BusinessLogic
                         }
                         #endregion
                         break;
-                    case "BorrowRequest":
+                    case "BorrowRequest"://借款
                         #region 借款
                         switch ((bo as IApprove).ApproveStatus)
                         {
