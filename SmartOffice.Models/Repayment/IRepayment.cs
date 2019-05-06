@@ -1,0 +1,119 @@
+using System;
+using MagicBox;
+using MagicBox.Core;
+
+namespace SmartOffice.Models
+{
+    /// <summary>
+    /// 还款单
+    /// </summary>
+    public interface IRepayment : IBusinessObjectBase , IDocument, IApprove
+    {
+        #region properties
+        
+        /// <summary>
+        /// 创建人名称
+        /// </summary>
+        System.String  Creator { get; set; }
+        
+        /// <summary>
+        /// 更新人名称
+        /// </summary>
+        System.String  Updator { get; set; }
+        
+        /// <summary>
+        /// 还款方式
+        /// </summary>
+        Enumerator.emPayType  RePayType { get; set; }
+        
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        System.String  OrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        System.String  OrganizationName { get; set; }
+        
+        /// <summary>
+        /// 还款金额
+        /// </summary>
+        System.Decimal  Amount { get; set; }
+        
+        /// <summary>
+        /// 冲销总额
+        /// </summary>
+        System.Decimal  RepaymentAmount { get; set; }
+        
+        /// <summary>
+        /// 图片路径
+        /// </summary>
+        System.String  Imgs { get; set; }
+        
+        /// <summary>
+        /// 还款日期
+        /// </summary>
+        System.DateTime  DocDate { get; set; }
+        
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        System.String  ReimbursementTypeCode { get; set; }
+        
+        /// <summary>
+        /// 报销类型名称
+        /// </summary>
+        System.String  ReimbursementTypeName { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
+        
+        /// <summary>
+        /// 所属公司Id
+        /// </summary>
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
+        /// 所属公司
+        /// </summary>
+        System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 所属部门Id
+        /// </summary>
+        System.String  InvOrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 所属部门名称
+        /// </summary>
+        System.String  InvOrganizationName { get; set; }
+        
+        /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        System.String  BaseType { get; set; }
+        
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        System.Int32?  BaseEntry { get; set; }
+        
+        #endregion
+        #region Collection
+		
+        /// <summary>
+        /// 还款明细行集合
+        /// </summary>
+        IRepaymentLines RepaymentLines { get; }
+		
+        #endregion
+    }
+}

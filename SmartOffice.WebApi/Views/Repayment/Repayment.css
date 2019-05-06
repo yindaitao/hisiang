@@ -1,0 +1,25 @@
+﻿
+.RepaymentList {
+    width: 700px;
+}
+
+.RepaymentList-gridview {
+    height: 400px;
+}
+
+.Repayment-frame {
+    width: 800px;
+}
+
+.RepaymentLines-gridview {
+    height: 150px;
+}
+
+.RepaymentStatements-gridview {
+    height: 150px;
+}
+
+.RepaymentImage {
+    height: 92px !important;
+    width: 92px !important;
+}
