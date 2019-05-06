@@ -248,7 +248,6 @@ define([
                         break;
                     case "RepaymentRequestList":
                         //线下还款申请
-                        console.log(RepaymentRequestListViewModel);
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -261,7 +260,6 @@ define([
                         break;
                     case "RepaymentList":
                         //还款单(财务)
-                        console.log(RepaymentListViewModel);
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
