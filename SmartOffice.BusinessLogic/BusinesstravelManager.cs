@@ -78,7 +78,7 @@ namespace SmartOffice.BusinessLogic
                                 var _restltBorrow = parser.Search<IBorrowRequest>(_criBorrow);
                                 if (!searResult.ResultFlag) { throw new Exception("查询借款对象时错误：" + _restltBorrow.ResultMessage); }
                                 var _entityBorrow = _restltBorrow.BusinessObjects.FirstOrDefault();
-                                if (_entityBorrow is null) { throw new Exception("查询借款对象为Null"); }
+                                if (_entityBorrow == null) { throw new Exception("查询借款对象为Null"); }
                                 if (String.IsNullOrEmpty(_entityBorrow.OpenAmount.ToString()))
                                 {
                                     _entityBorrow.OpenAmount = Convert.ToDecimal("0");

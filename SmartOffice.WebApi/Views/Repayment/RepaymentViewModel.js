@@ -100,7 +100,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                     || (self.Repayment.UIStatus() !== "New"
                                         && self.Repayment.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
-                                    self.OrderEdit(true);  //
+                                    self.OrderEdit(true);  //只读
 
                                     //$("#showImgsWindow").removeAttr("disabled");
                                     $('.btnShowImages').each(function (index, data) {
@@ -268,47 +268,18 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.Repayment.RePayType())) {
-                            app.message("请选择还款方式");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Repayment.InvCompanyId())) {
-                            app.message("请选择所属公司");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Repayment.Amount()) || self.Repayment.Amount() == 0) {
-                            app.message("还款金额不能为空！");
-                            return false;
-                        }
-                        else {
-                            if (self.Repayment.Amount() !== self.sum.amountJK()) {
-                                app.message("还款金额必须与添加行的还款合计相同！");
-                                return false;
-                            }
-                        }
-                        if (self.Repayment.RepaymentLines().length <= 0) {
-                            app.message("请添加要核销的借款信息");
-                            return false;
-                        }
-                        var submitUrl = "api/Repayment/Add";
-                        if (self.Repayment.UIStatus() === "Modify") {
-                            submitUrl = "api/Repayment/Update";
-                        }
-                        Common.Utilities.ajax(submitUrl, ko.toJSON(self.Repayment),
-
+                        Common.Utilities.ajax("api/Repayment/Save", ko.toJSON(self.Repayment),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    Common.Utilities.InitNewObject(myModel.Repayment, response.data, self.Repayment);
-                                    if (options.Method === "Search") {
-                                        //Common.Utilities.InitNewObject(myModel.Repayment, response.data, options.baseObject);
-                                        app.loading(false);
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.Repayment(response.data));
-                                        self.isSave(false);
-                                        //self.newEvent();
-                                    }
+                                    //Common.Utilities.InitNewObject(myModel.Reimbursement, response.data, self.Reimbursement);
+                                    //if (options.Method === "Search") {
+                                    //    Common.Utilities.InitNewObject(myModel.Reimbursement, response.data, options.baseObject);
+                                    //}
+                                    //else {
+                                    //    options.Models.splice(0, 0, new myModel.Reimbursement(response.data));
+                                    //    self.newEvent();
+                                    //}
                                     app.message("保存成功！");
                                 }
                                 else {
@@ -324,7 +295,6 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                         app.message(e);
                     }
                 };
-
                 //提交审批
                 self.submitApproveEvent = function () {
                     try {
