@@ -45,7 +45,17 @@ namespace SmartOffice.Models
         /// 是否复核
         /// </summary>
         Enumerator.emIsRepaymentBorrow  IsInspectAgain { get; set; }
-        
+
+        /// <summary>
+        /// 复核人Id
+        /// </summary>
+        System.Int32? InspectUserId { get; set; }
+
+        /// <summary>
+        /// 复核人名称
+        /// </summary>
+        System.String InspectUserName { get; set; }
+
         /// <summary>
         /// 最终状态
         /// </summary>

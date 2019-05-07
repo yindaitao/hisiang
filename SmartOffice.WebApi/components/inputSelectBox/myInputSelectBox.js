@@ -5,7 +5,7 @@ var myInputSelectBoxViewModel = function (params) {
     self.modelId = params.element;
 
     //是否可用
-    self.myEnable = ko.observable(params.enable === undefined ? true : params.enable());
+    self.myEnable = ko.observable(params.enable === undefined ? true : params.enable);
 
     //绑定字段
     self.myBindFieldValue = params.bindField;

@@ -27,6 +27,30 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
 
+            //明细列表是否可编辑
+            self.DetailEdit = ko.observable(false);
+
+            //用户类型
+            self.UserType = app.user.userType();
+
+            //是否复核
+            self.IsInspectAgainFlag = ko.observable(false);
+            self.IsInspectAgainFlag.subscribe(function (val) {
+                if (self.Businesstravel.IsInspectAgain() === "No" || self.Businesstravel.IsInspectAgain() === "N") {
+                    if (val) {
+                        app.message("确定复核?", "YesNo", function (result) {
+                            if (result) {
+                                //app.BusinesstravelClose(args);
+                                self.DoInspectAgain();
+                            }
+                            else {
+                                self.IsInspectAgainFlag(false);
+                            }
+                        });
+                    }
+                }
+            });
+
             //收款核销
             self.Businesstravel = new myModel.Businesstravel({});
 
@@ -186,12 +210,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                     || (self.Businesstravel.UIStatus() !== "New"
                                         && self.Businesstravel.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
-                                    self.OrderEdit(true);  //
-
-                                    //$("#showImgsWindow").removeAttr("disabled");
-                                    $('.btnShowImages').each(function (index, data) {
-                                        $(data).removeAttr("disabled");
-                                    });
+                                    //self.OrderEdit(true);
 
                                 } else {
                                     self.OrderEdit(false);
@@ -200,11 +219,15 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                 app.loading(false);
                             }
                             else {
+                                self.OrderEdit(true);
                                 app.loading(true);
                             }
 
                             if (self.Businesstravel.IsRepaymentBorrow() === "Yes" || self.Businesstravel.IsRepaymentBorrow() === "Y") {
                                 self.checkStatus.ischecked(true);
+                            }
+                            if (self.Businesstravel.IsInspectAgain() === "Yes" || self.Businesstravel.IsInspectAgain() === "Y") {
+                                self.IsInspectAgainFlag(true);
                             }
                         });
                     }
@@ -393,7 +416,10 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                 self.Businesstravel.Canceled("No");
                                 self.Businesstravel.Closed("Yes");
                                 self.Businesstravel.DocStatus("Close");
+                                self.Businesstravel.FinalState("Finish");
                                 self.Businesstravel.UIStatus("Modify");
+                                self.Businesstravel.UpdatorId(app.user.userId());
+                                self.Businesstravel.UpdateDate(new Date()).format("yyyy-MM-dd");
                                 self.saveEvent();
                             }
                         });
@@ -402,6 +428,14 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                     }
                 };
 
+                //复核处理
+                self.DoInspectAgain = function () {
+                    app.loading(true);
+                    self.Businesstravel.IsInspectAgain("Yes");
+                    self.Businesstravel.InspectUserId(app.user.userId());
+                    self.Businesstravel.UIStatus("Modify");
+                    self.saveEvent();
+                };
 
                 //被删除行的集合
                 var DeleteDataList = [];
@@ -572,9 +606,6 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                             return false;
                         }
                         //验证完毕检查是否有借款
-                        console.log("QQQQQQQQQQQQ");
-                        console.log(self.checkStatus.ischecked());
-                        console.log(options.Method);
                         if (!self.checkStatus.ischecked() && options.Method === "New") {
                             try {
                                 var conds = [
@@ -770,7 +801,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                     self.Businesstravel.BorrowAmount(self.sum.amountJK());//预借总金额
                     self.Businesstravel.ReceiveAmount(self.sum.amountBL());//补领总金额
                     self.Businesstravel.ReturnAmount(self.sum.amountSY());//剩余未还金额
-                    var submitUrl = "api/Businesstravel/Add";
+                    var submitUrl = "api/Businesstravel/Save";
                     Common.Utilities.ajax(submitUrl, ko.toJSON(self.Businesstravel),
                         //执行成功
                         function (response) {

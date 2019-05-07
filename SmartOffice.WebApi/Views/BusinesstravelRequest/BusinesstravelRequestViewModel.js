@@ -717,18 +717,20 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 self.DoSave = function () {
                     //继续保存-开始
 
-                    //分摊删除重组
-                    ko.utils.arrayForEach(DeleteDataList3, function (item, index) {
-                        self.BusinesstravelRequest.BusinesstravelRequestDividingLines().push(item);
-                    });
-                    //冲销删除重组
-                    ko.utils.arrayForEach(DeleteDataList2, function (item, index) {
-                        self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines().push(item);
-                    });
-                    //报销删除重组
-                    ko.utils.arrayForEach(DeleteDataList, function (item, index) {
-                        self.BusinesstravelRequest.BusinesstravelRequestLines().push(item);
-                    });
+                    if (options.Method === "Search") {
+                        //分摊删除重组
+                        ko.utils.arrayForEach(DeleteDataList3, function (item, index) {
+                            self.BusinesstravelRequest.BusinesstravelRequestDividingLines().push(item);
+                        });
+                        //冲销删除重组
+                        ko.utils.arrayForEach(DeleteDataList2, function (item, index) {
+                            self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines().push(item);
+                        });
+                        //报销删除重组
+                        ko.utils.arrayForEach(DeleteDataList, function (item, index) {
+                            self.BusinesstravelRequest.BusinesstravelRequestLines().push(item);
+                        });
+                    }
 
                     //冲销必填字段赋值
                     ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines(), function (data, index) {

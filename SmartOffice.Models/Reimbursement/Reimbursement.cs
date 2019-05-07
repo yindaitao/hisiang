@@ -219,7 +219,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsInspectAgain"); }
             set { this.SetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsInspectAgain", value); }
         }
-        
+
+        /// <summary>
+        /// 复核人Id
+        /// </summary>
+        [PropertyMapping(FieldName = "InspectUserId", DbType = typeof(Int32))]
+        public System.Int32? InspectUserId
+        {
+            get { return this.GetPropertyValue<System.Int32?>("InspectUserId"); }
+            set { this.SetPropertyValue<System.Int32?>("InspectUserId", value); }
+        }
+
+        /// <summary>
+        /// 复核人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "InspectUserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "InspectUserId", RightField = "UserId")]
+        public System.String InspectUserName
+        {
+            get { return this.GetPropertyValue<System.String>("InspectUserName"); }
+            set { this.SetPropertyValue<System.String>("InspectUserName", value); }
+        }
+
         /// <summary>
         /// 取消
         /// </summary>
