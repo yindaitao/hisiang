@@ -23,6 +23,13 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
+      <Field Name="FinalState" Description="最终状态" DbType="char" PSize="1" SSize="" DefaultValue="W" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emFinalState" Description="最终状态类型">
+          <ValidValue Name="Waitting" Value="W" Description="未完结"/>
+          <ValidValue Name="Finish" Value="F" Description="已完结"/>
+          <ValidValue Name="Delete" Value="D" Description="已作废"/>
+        </ValidDataType>
+      </Field>
       <Field Name="ApproveStatus" Description="审批状态" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emApproveStatus" Description="审批类型">
           <ValidValue Name="Pending" Value="P" Description="待审核"/>
@@ -81,6 +88,14 @@
       <Field Name="InvOrganizationName" Description="所属部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="InvOrganizationCode"  RightField="Code"/>
       <Field Name="BaseType" Description="基础单据类型" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="BaseEntry" Description="基础单据" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="IsInspectAgain" Description="是否复核" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsInspectAgain" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emIsRepaymentBorrow" Description="是否复核">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="InspectUserId" Description="复核人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="InspectUserName" Description="复核人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="InspectUserId"  RightField="UserId"/>
     </Table>
     <!--还款明细子表-->
     <Table Name="RepaymentLine" Description="还款明细行" Type="DocumentLine"  ClassName="RepaymentLine" CollectionClassName="RepaymentLines">

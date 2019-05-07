@@ -372,6 +372,77 @@ namespace MagicBox.BusinessLogic
                         }
                         #endregion
                         break;
+                    case "RepaymentRequest"://还款
+                        #region 还款
+                        switch ((bo as IApprove).ApproveStatus)
+                        {
+                            //审批通过后
+                            case Core.Data.Enumerator.emApproveStatus.Approved:
+                                //保存还款单
+                                IRepaymentRequest repaymentrequest = (bo as IRepaymentRequest);
+                                repaymentrequest.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                repaymentrequest.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                var ret = parser.Save<IRepaymentRequest>(repaymentrequest);
+                                if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                Repayment repayment = new Repayment();
+                                repayment.DocNum = repaymentrequest.DocNum;
+                                repayment.Amount = repaymentrequest.Amount;
+                                repayment.BaseType = repaymentrequest.ObjectType;
+                                repayment.CreateDate = repaymentrequest.CreateDate;
+                                repayment.Creator = repaymentrequest.Creator;
+                                repayment.CreatorId = repaymentrequest.CreatorId;
+                                repayment.DocDate = repaymentrequest.DocDate;
+                                repayment.RePayType = repaymentrequest.RePayType;
+                                repayment.RepaymentAmount = repaymentrequest.RepaymentAmount;
+                                repayment.OrganizationCode = repaymentrequest.OrganizationCode;
+                                repayment.OrganizationName = repaymentrequest.OrganizationName;
+                                repayment.InvOrganizationCode = repaymentrequest.InvOrganizationCode;
+                                repayment.InvOrganizationName= repaymentrequest.InvOrganizationName;
+                                repayment.InvCompanyId = repaymentrequest.InvCompanyId;
+                                repayment.InvCompanyName = repaymentrequest.InvCompanyName;
+                                repayment.CompanyId = repaymentrequest.CompanyId;
+                                repayment.OrganizationCode = repaymentrequest.OrganizationCode;
+                                repayment.OrganizationName = repaymentrequest.OrganizationName;
+                                repayment.Remarks = repaymentrequest.Remarks;
+                                repayment.BaseEntry = repaymentrequest.DocEntry;
+                                foreach (var item in repaymentrequest.RepaymentRequestLines)//还款明细
+                                {
+                                    var newItem = repayment.RepaymentLines.New();
+                                    newItem.DocEntry = item.DocEntry;
+                                    newItem.LineNum = item.LineNum;
+                                    //newItem.ObjType = item.ObjectType;
+                                    //newItem.VisOrder = item.VisibleOrder;
+                                    newItem.Version = item.Version;
+                                    newItem.Remarks = item.Remarks;
+                                    newItem.LineStatus = item.LineStatus;
+                                    newItem.Closed = item.Closed;
+                                    newItem.Canceled = item.Canceled;
+                                    newItem.Amount = item.Amount;
+                                    newItem.BorrowDate= item.BorrowDate;
+                                    newItem.BorrowReason = item.BorrowReason;
+                                    newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
+                                    newItem.LastAmount = item.LastAmount;
+                                    newItem.RepaymentAmount = item.RepaymentAmount;
+                                    newItem.TotalAmount = item.TotalAmount;
+                                }
+
+                                var result = parser.Save<Repayment>(repayment);
+                                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                                break;
+                            case Core.Data.Enumerator.emApproveStatus.Pending:
+                                break;
+                            //拒绝
+                            case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                var request1 = (bo as IRepaymentRequest);
+                                request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
+                                var result1 = parser.Save<IRepaymentRequest>(request1);
+                                if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
+                                break;
+                            default:
+                                break;
+                        }
+                        #endregion
+                        break;
                     default:
                         break;
                 }

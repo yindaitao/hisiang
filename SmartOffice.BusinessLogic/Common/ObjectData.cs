@@ -128,6 +128,10 @@ namespace MagicBox.BusinessLogic
                                             requestType = "差旅费报销";
                                             templatejson = "ReimbursementRequest.json";
                                             break;
+                                        case "RepaymentRequest":
+                                            requestType = "还款申请";
+                                            templatejson = "RepaymentRequest.json";
+                                            break;
                                         default:
                                             break;
                                     }

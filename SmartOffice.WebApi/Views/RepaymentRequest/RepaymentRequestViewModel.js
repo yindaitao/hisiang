@@ -144,7 +144,8 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                         //item.LastAmount(item._LastAmount());
                                         if (self.RepaymentRequest.UIStatus() !== "Original") {
                                             self.RepaymentRequest.Amount(self.sum.amountJK());//还款金额
-                                            item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
+                                            var LastAmount = parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2) == "NaN" ? 0 : parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2);
+                                            item._LastAmount(LastAmount);
                                             item.LastAmount(item._LastAmount());
                                             _uiStatus = item.UIStatus(); _status = item.Status();
                                         }
