@@ -53,7 +53,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\Role.xml = DataStructures\Role.xml
 		DataStructures\Salary.xml = DataStructures\Salary.xml
 		DataStructures\SalaryItem.xml = DataStructures\SalaryItem.xml
-		View_RepaymentBorrowDetailLine.xml = View_RepaymentBorrowDetailLine.xml
+		DataStructures\View_RepaymentBorrowDetailLine.xml = DataStructures\View_RepaymentBorrowDetailLine.xml
 		DataStructures\WorkRecord.xml = DataStructures\WorkRecord.xml
 	EndProjectSection
 EndProject
@@ -62,6 +62,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SqlScript", "SqlScript", "{
 		SqlScript\User.sql = SqlScript\User.sql
 		SqlScript\V_Backlog.sql = SqlScript\V_Backlog.sql
 		SqlScript\V_FastReport.sql = SqlScript\V_FastReport.sql
+		SqlScript\V_RepaymentBorrowDetailLine.sql = SqlScript\V_RepaymentBorrowDetailLine.sql
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.UnitTest", "SmartOffice.UnitTest\SmartOffice.UnitTest.csproj", "{4007074F-8534-4141-A308-614B74357484}"

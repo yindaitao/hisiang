@@ -50,8 +50,8 @@ namespace SmartOffice.BusinessLogic
 
         public WebApiResponse GetRepmentDetailRecords(WebApiRequest request)
         {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             var parser = new BusinessObjectParser();
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             var response = parser.Search<IRepaymentBorrowDetailLine>(cri);
             if (!response.ResultFlag) { throw new Exception("错误:" + response.ResultMessage); }
             return new WebApiResponse()
