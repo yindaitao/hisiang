@@ -23,7 +23,8 @@ define([], function () {
 			
 			self.Status = ko.observable(false);
 
-			
+		    //不记录按钮状态的属性
+			self._LastAmount = ko.observable(0);//剩余借款
 			//单据编号
 			self.DocEntry = ko.observable(entity.DocEntry);
 			self.DocEntry.subscribe(function (oldValue) {
@@ -817,7 +818,66 @@ define([], function () {
 					}
 				}
 			}, self.BaseEntry);
-					
+			
+		    //是否复核
+			self.IsInspectAgain = ko.observable(entity.IsInspectAgain);
+			self.IsInspectAgain.subscribe(function (oldValue) {
+			    //todo
+			}, self.IsInspectAgain, "beforeChange");
+			self.IsInspectAgain.subscribe(function (newValue) {
+			    if (self.UIStatus() !== undefined) {
+			        if (self.UIStatus() === "Original") {
+			            self.UIStatus("Modify");
+			            self.Status(true);
+			            myModel.Status(true);
+			        }
+			    }
+			}, self.IsInspectAgain);
+
+		    //最终状态
+			self.FinalState = ko.observable(entity.FinalState);
+			self.FinalState.subscribe(function (oldValue) {
+			    //todo
+			}, self.FinalState, "beforeChange");
+			self.FinalState.subscribe(function (newValue) {
+			    if (self.UIStatus() !== undefined) {
+			        if (self.UIStatus() === "Original") {
+			            self.UIStatus("Modify");
+			            self.Status(true);
+			            myModel.Status(true);
+			        }
+			    }
+			}, self.FinalState);
+
+		    //复核人名称
+			self.InspectUserName = ko.observable(entity.InspectUserName);
+			self.InspectUserName.subscribe(function (oldValue) {
+			    //todo
+			}, self.InspectUserName, "beforeChange");
+			self.InspectUserName.subscribe(function (newValue) {
+			    if (self.UIStatus() !== undefined) {
+			        if (self.UIStatus() === "Original") {
+			            self.UIStatus("Modify");
+			            self.Status(true);
+			            myModel.Status(true);
+			        }
+			    }
+			}, self.InspectUserName);
+
+		    //复核人ID
+			self.InspectUserId = ko.observable(entity.InspectUserId);
+			self.InspectUserId.subscribe(function (oldValue) {
+			    //todo
+			}, self.InspectUserId, "beforeChange");
+			self.InspectUserId.subscribe(function (newValue) {
+			    if (self.UIStatus() !== undefined) {
+			        if (self.UIStatus() === "Original") {
+			            self.UIStatus("Modify");
+			            self.Status(true);
+			            myModel.Status(true);
+			        }
+			    }
+			}, self.InspectUserId);
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

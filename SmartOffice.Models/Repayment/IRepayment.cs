@@ -24,7 +24,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 还款方式
         /// </summary>
-        Enumerator.emPayType  RePayType { get; set; }
+        Enumerator.emRePayType  RePayType { get; set; }
         
         /// <summary>
         /// 部门编码
@@ -105,10 +105,30 @@ namespace SmartOffice.Models
         /// 基础单据
         /// </summary>
         System.Int32?  BaseEntry { get; set; }
-        
+
+        /// <summary>
+        /// 是否复核
+        /// </summary>
+        Enumerator.emIsRepaymentBorrow IsInspectAgain { get; set; }
+      
+        /// <summary>
+        /// 复核人ID
+        /// </summary>
+        System.Int32? InspectUserId { get; set; }
+
+        /// <summary>
+        /// 复核人名称
+        /// </summary>
+        System.String InspectUserName { get; set; }
+
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState FinalState { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 还款明细行集合
         /// </summary>

@@ -144,7 +144,8 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                     //item.LastAmount(item._LastAmount());
                                     if (self.Repayment.UIStatus() !== "Original") {
                                         self.Repayment.Amount(self.sum.amountJK());//还款金额
-                                        item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
+                                        var LastAmount = parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2) == "NaN" ? 0 : parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2);
+                                        item._LastAmount(LastAmount);
                                         item.LastAmount(item._LastAmount());
                                         _uiStatus = item.UIStatus(); _status = item.Status();
                                     }
@@ -198,6 +199,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Repayment"));
+                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Repayment"));
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.UIStatus("New");
                 bindUIModel.Canceled("No");
@@ -225,6 +227,24 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                     };
                     Common.ImageListShow.show(app, args);
                 };
+                //完结事件(完结处理)
+                self.finalEvent = function () {
+                    try {
+                        app.message("确认要完结此数据？", "YesNo", function (result) {
+                            if (result) {
+                                app.loading(true);
+                                self.Repayment.Canceled("No");
+                                self.Repayment.Closed("Yes");
+                                self.Repayment.DocStatus("Close");
+                                self.Repayment.UIStatus("Modify");
+                                self.saveEvent();
+                            }
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //删除事件
                 self.cancelEvent = function () {
                     try {
@@ -660,8 +680,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                 { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
                                 { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },,
                                 { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
                             ];
@@ -735,7 +754,6 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                 { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
                                 { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
                                 { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
                             ];

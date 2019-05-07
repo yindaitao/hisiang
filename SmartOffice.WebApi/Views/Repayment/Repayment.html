@@ -9,49 +9,31 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">还款申请</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">还款单</h4>
                 </div>
                 <div class="viewform-body small">
                     <div class="Repayment-frame">
                         <div class="row">
-                            <!--ko if:Repayment.Canceled()!=='Yes'-->
-                            <div class="col-sm-6">
-                                <!-- ko if:Repayment.Approve()!=="Yes" -->
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
+                            <div class="col-sm-9">
+                                <!-- ko if:(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open'&&Repayment.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <!-- /ko -->
-                                <!-- ko if:Repayment.Approve()!=="Yes"||(Repayment.Approve()==="Yes"&&Repayment.ApproveStatus()==='Rejected') -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
-                                <!-- /ko -->
-                                <!-- ko if: (Repayment.Closed()==='Yes' && Repayment.DocStatus()==='Close')-->
-                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent ,enable:isSave()===false" disabled="">打印</button>-->
+                                <!-- ko if:(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open'&&Repayment.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                             </div>
-                            <!-- /ko -->
-                            <!--ko if:Repayment.Canceled()==='Yes'-->
-                            <div class="col-sm-6"></div>
-                            <!-- /ko -->
+
                             <div class="col-sm-1">
-                                <!-- ko if:(Repayment.Canceled()==='Yes'||Repayment.FinalState()==='Delete')-->
+                                <!-- ko if:Repayment.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:(Repayment.Approve()==="Yes"&&Repayment.FinalState()==='Waitting') -->
-                                <!-- ko if:Repayment.ApproveStatus()==="Pending" -->
-                                <span class="label label-info label-tag-lg">待审核</span>
-                                <!-- /ko -->
-                                <!-- ko if:Repayment.Approve()==='Yes'&&(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open') && (Repayment.ApproveStatus()==='Rejected'||Repayment.ApproveStatus()==='Approved') -->
-                                <span class="label label-info label-tag-lg">审批中</span>
-                                <!-- /ko -->
-                                <!-- ko if: Repayment.Approve()==='Yes' && Repayment.ApproveStatus()==='Rejected'&&(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open') -->
-                                <span class="label label-danger label-tag-lg">已拒绝</span>
+                                <!-- ko if:Repayment.Canceled()==="No" -->
+                                <!-- ko if: (Repayment.Closed()==='No' && Repayment.DocStatus()==='Open')-->
+                                <span class="label label-success label-tag-lg">未完结</span>
                                 <!-- /ko -->
                                 <!-- ko if: (Repayment.Closed()==='Yes' && Repayment.DocStatus()==='Close')-->
-                                <span class="label label-success label-tag-lg">审批完成</span>
+                                <span class="label label-success label-tag-lg">已完结</span>
                                 <!-- /ko -->
-                                <!-- /ko -->
-                                <!-- ko if:Repayment.FinalState()==='Finish' -->
-                                <span class="label label-success label-tag-lg">已结案</span>
                                 <!-- /ko -->
                             </div>
                         </div>
