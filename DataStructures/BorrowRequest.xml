@@ -106,48 +106,10 @@
       <Field Name="CompanyId" Description="付费的客户公司Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
     </Table>
-    <Table Name="RepaymentBorrowDetailLine" Description="费用报销申请明细" Type="DocumentLine"  ClassName="RepaymentBorrowDetailLine" CollectionClassName="RepaymentBorrowDetailLines">
-      <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="LineNum" Description="行号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="ObjType" Description="对象" DbType="nvarchar(30)" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="VisOrder" Description="顺序号" DbType="int" DefaultValue="" PropertyName="VisibleOrder" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="Version" Description="数据版本" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="Remarks" Description="备注" DbType="ntext" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
-      <Field Name="LineStatus" Description="行状态" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emLineStatus" Description="单据状态">
-          <ValidValue Name="Open" Value="O" Description="未清"/>
-          <ValidValue Name="Close" Value="C" Description="已清"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="Closed" Description="关闭" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emYesOrNo" Description="">
-          <ValidValue Name="Yes" Value="Y" Description="是"/>
-          <ValidValue Name="No" Value="N" Description="否"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="Canceled" Description="取消" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Canceled" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emYesOrNo" Description="">
-          <ValidValue Name="Yes" Value="Y" Description="是"/>
-          <ValidValue Name="No" Value="N" Description="否"/>
-        </ValidDataType>
-      </Field>
-
-      <Field Name="ADocEntry" Description="单据编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="ALineNum" Description="单据行号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="BCreateDate" Description="单据日期" DbType="datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="ARemarks" Description="备注" DbType="ntext" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="ARepaymentAmount" Description="偿还金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-    </Table>
-    
-    
   </TableStructure>
   <ObjectStructure>
     <Object ObjectType="Document" ObjectCode="BorrowRequest" ObjectName="借款申请单" TableName="BorrowRequest" NameSpace="BorrowRequest" IsLog="Yes" IsApprove="Yes">
       <ChildTables>
-        <ChildTable ParentTableName="BorrowRequest" ChildTableName="RepaymentBorrowDetailLine">
-          <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
-        </ChildTable>
       </ChildTables>
     </Object>
   </ObjectStructure>

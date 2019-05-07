@@ -65,6 +65,43 @@ namespace SmartOffice.BusinessLogic
                     if (flag == 2)
                     {
                         (_Entity as BusinesstravelRequest).FinalState = Enumerator.emFinalState.Finish;
+                        #region 有冲销借款，重新计算借款剩余情况
+                        if (_Entity.IsRepaymentBorrow == Enumerator.emIsRepaymentBorrow.Yes)
+                        {
+                            foreach (var item in _Entity.BusinesstravelRequestRepaymentLines)
+                            {
+                                var _criBorrow = new Criteria();
+                                var _conBorrow = _criBorrow.Conditions.New();
+                                _conBorrow.FieldName = "DocEntry";
+                                _conBorrow.Operation = emOperateSymbol.EQUAL;
+                                _conBorrow.ConditionValue = item.BorrowRequestDocEntry;
+                                var _restltBorrow = parser.Search<IBorrowRequest>(_criBorrow);
+                                if (!searResult.ResultFlag) { throw new Exception("查询借款对象时错误：" + _restltBorrow.ResultMessage); }
+                                var _entityBorrow = _restltBorrow.BusinessObjects.FirstOrDefault();
+                                if (_entityBorrow is null) { throw new Exception("查询借款对象为Null"); }
+                                if (String.IsNullOrEmpty(_entityBorrow.OpenAmount.ToString()))
+                                {
+                                    _entityBorrow.OpenAmount = Convert.ToDecimal("0");
+                                }
+                                if (String.IsNullOrEmpty(_entityBorrow.CloseAmount.ToString()))
+                                {
+                                    _entityBorrow.CloseAmount = Convert.ToDecimal("0");
+                                }
+                                _entityBorrow.CloseAmount = Convert.ToDecimal(_entityBorrow.CloseAmount) + Convert.ToDecimal(item.RepaymentAmount);
+                                _entityBorrow.OpenAmount = Convert.ToDecimal(_entityBorrow.Amount) - Convert.ToDecimal(_entityBorrow.CloseAmount);
+                                if (_entityBorrow.OpenAmount <= 0)
+                                {
+                                    //还款完成
+                                    _entityBorrow.isBack = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                    _entityBorrow.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                    _entityBorrow.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                    _entityBorrow.ItemStatus = Enumerator.emItemStatus.Close;
+                                }
+                                var _retSaveBorrowRequest = parser.Save<IBorrowRequest>(_entityBorrow);
+                                if (!_retSaveBorrowRequest.ResultFlag) { throw new Exception("错误:" + _retSaveBorrowRequest.ResultMessage); }
+                            }
+                        }
+                        #endregion
                     }
                     var secResult = parser.Save<IBusinesstravelRequest>(_Entity);
                     if (!secResult.ResultFlag) { throw new Exception("错误:" + secResult.ResultMessage); }

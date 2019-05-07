@@ -47,6 +47,20 @@ namespace SmartOffice.BusinessLogic
             var response = Search(cri);
             return response;
         }
+
+        public WebApiResponse GetRepmentDetailRecords(WebApiRequest request)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            var parser = new BusinessObjectParser();
+            var response = parser.Search<IRepaymentBorrowDetailLine>(cri);
+            if (!response.ResultFlag) { throw new Exception("错误:" + response.ResultMessage); }
+            return new WebApiResponse()
+            {
+                RecordCount = response.BusinessObjects.ToList().Count,
+                data = response.BusinessObjects.ToList()
+            };
+        }
+
         /// <summary>
         /// 获取对象的最大单据号
         /// </summary>

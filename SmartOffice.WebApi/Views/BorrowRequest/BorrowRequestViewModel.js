@@ -6,10 +6,11 @@ require.config({
     paths: {
         Enumerator: "Common/Enumerator",
         BorrowRequestModel: "Views/Models/BorrowRequestModel",
+        RepaymentBorrowDetailLineModel: "Views/Models/RepaymentBorrowDetailLineModel"
     },
 });
-define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
-    function (Enumerator, BorrowRequestModel, ChooseFormList) {
+define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'ChooseFormList'],
+    function (Enumerator, BorrowRequestModel, RepaymentBorrowDetailLineModel, ChooseFormList) {
         var BorrowRequestViewModel = function (app, options) {
             var self = this;
 
@@ -21,6 +22,9 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
 
             //业务Model
             var myModel = new BorrowRequestModel();
+
+            //业务冲销明细Model
+            var myDetailModel = new RepaymentBorrowDetailLineModel();
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -34,6 +38,9 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
             //列表
             self.RepaymentBorrowDetailLineGridView = new MagicBox.GridView();
 
+            //冲销明细
+            self.RepaymentBorrowDetailLines = ko.observableArray();
+
             ////标记借款金额
             //self.AmountStatus = {
             //    isAmount: ko.observable(0)
@@ -41,7 +48,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
             //self.AmountStatus.isAmount.subscribe(function (value) {
             //    console.log("YYYYYYYTTTTUUUUUUU");
             //});
-            
+
 
 
             //ViewModel初始化
@@ -98,22 +105,35 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                                     }, function (error) {
                                         throw error;
                                     });
+
+
+                                    //gridView 初始化
+                                    self.RepaymentBorrowDetailLineGridView.initializer({
+                                        objectName: "RepaymentBorrowDetailLineGridView",
+                                        tableId: self.modelId + "-gridview",
+                                        isNavigator: false,
+                                        model: myDetailModel.RepaymentBorrowDetailLine,
+                                        models: self.RepaymentBorrowDetailLines,
+                                    });
+                                    //表格加载数据
+                                    self.RepaymentBorrowDetailLineGridView.dataLoading({
+                                        url: "api/BorrowRequest/GetRepmentDetailRecords",
+                                        model: myDetailModel.RepaymentBorrowDetailLine,
+                                        models: self.RepaymentBorrowDetailLines,
+                                        data: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                            ],
+                                            Sorts: [
+                                                { FieldName: "DocEntry", type: "Descending" }
+                                            ]
+                                        },
+                                    });
                                 }
                                 break;
                         }
 
-                    }
-                    //gridView 初始化
-                    {
-
-                        //gridView 初始化
-                        self.RepaymentBorrowDetailLineGridView.initializer({
-                            objectName: "RepaymentBorrowDetailLineGridView",
-                            tableId: self.modelId + "-gridview",
-                            isNavigator: false,
-                            model: myModel.RepaymentBorrowDetailLine,
-                            models: self.BorrowRequest.RepaymentBorrowDetailLines,
-                        });
                     }
 
                     //未清金额
@@ -122,15 +142,15 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                         //总计金额
                         ko.computed(function () {
                             self.sum.amount(0);//总冲销金额
-                            
-                            var _uiStatus = ""; var _status = "";
-                            for (var i in self.BorrowRequest.RepaymentBorrowDetailLines()) {
-                                var line = self.BorrowRequest.RepaymentBorrowDetailLines()[i];
 
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.ARepaymentAmount())).toFixed(2));
-                                
-                                _uiStatus = line.UIStatus(); _status = line.Status();
-                            }
+                            var _uiStatus = ""; var _status = "";
+                            //for (var i in self.BorrowRequest.RepaymentBorrowDetailLines()) {
+                            //    var line = self.BorrowRequest.RepaymentBorrowDetailLines()[i];
+
+                            //    self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.ARepaymentAmount())).toFixed(2));
+
+                            //    _uiStatus = line.UIStatus(); _status = line.Status();
+                            //}
                             //记录状态
                             //var uiStatus = self.ReimbursementRequest.UIStatus();
                             //var status = self.ReimbursementRequest.Status();
@@ -144,8 +164,8 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                             //self.BorrowRequest.Status(_status);
                             //self.BorrowRequest.Amount(self.amount1());
                             self.isSave = myModel.Status;
-                            
-                            
+
+
                         });
                     }
 
@@ -198,8 +218,8 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 //    }
                 //}
             }, self.amount1);
-            
-            
+
+
 
 
             //关闭
@@ -237,7 +257,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                
+
 
             };
 
@@ -367,7 +387,7 @@ define(['Enumerator', 'BorrowRequestModel', 'ChooseFormList'],
                 //添加事件
                 self.newEvent = function () {
                     try {
-                        
+
                         CreateNewObject(myModel.BorrowRequest, "", self.BorrowRequest);
                     } catch (e) {
                         app.message(e);

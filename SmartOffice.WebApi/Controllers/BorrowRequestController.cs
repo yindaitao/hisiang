@@ -35,6 +35,28 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
+        
+        /// <summary>
+        /// 获取冲销明细数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]   
+        [HttpPost]
+        [Route("api/BorrowRequest/GetRepmentDetailRecords")]
+        public WebApiResponse GetRepmentDetailRecords(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BorrowRequestManager();
+                return manager.GetRepmentDetailRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
 
         /// <summary>
         /// 获取数据（客户主数据）

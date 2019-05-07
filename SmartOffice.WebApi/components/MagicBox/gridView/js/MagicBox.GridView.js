@@ -670,7 +670,7 @@ MagicBox.GridView = function () {
     //添加行  是否插入在第一行 默认是
     self.addRow = function (newData, ifFirst) {
         var newRow = new parameters.model(newData);
-        
+
         //parameters.models().length
         if (ifFirst === false) {
             parameters.models.splice(parameters.models().length, 0, newRow);
@@ -814,6 +814,8 @@ MagicBox.GridView = function () {
     //加载数据
     var setData = function (entities) {
         try {
+            console.log("kan lists");
+            console.log(entities);
             if (parameters.isAuto) {
                 parameters.models(null);
                 parameters.models(entities);
@@ -844,6 +846,8 @@ MagicBox.GridView = function () {
                     var newNode = new parameters.model(child);
                     return newNode;
                 });
+                console.log("Mapping");
+                console.log(mapping);
                 parameters.models(mapping);
             }
             self.clearSelectedRow();

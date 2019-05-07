@@ -222,7 +222,7 @@ namespace SmartOffice.Models
         public RepaymentBorrowDetailLine()
         {
             
-            this.ObjectType = "BorrowRequest";
+            this.ObjectType = "RepaymentBorrowDetailLine";
         }
     }
 }

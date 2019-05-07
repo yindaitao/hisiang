@@ -419,7 +419,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                 self.Businesstravel.FinalState("Finish");
                                 self.Businesstravel.UIStatus("Modify");
                                 self.Businesstravel.UpdatorId(app.user.userId());
-                                self.Businesstravel.UpdateDate(new Date()).format("yyyy-MM-dd");
+                                self.Businesstravel.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.saveEvent();
                             }
                         });

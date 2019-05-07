@@ -442,6 +442,7 @@
     <Content Include="Scripts\jquery-2.2.4.min.map" />
     <Content Include="Views\Company\company.css" />
     <Content Include="Views\Company\Company.html" />
+    <Content Include="Views\Models\RepaymentBorrowDetailLineModel.js" />
     <Content Include="Views\Models\RepaymentModel.js" />
     <Content Include="Views\Models\RepaymentRequestModel.js" />
     <Content Include="Views\Models\VatModel.js" />

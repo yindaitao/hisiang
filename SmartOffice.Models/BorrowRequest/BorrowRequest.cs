@@ -463,24 +463,12 @@ namespace SmartOffice.Models
         #endregion
         #region Collection
         
-        /// <summary>
-        /// 费用报销申请明细集合
-        /// </summary>
-        private IRepaymentBorrowDetailLines _RepaymentBorrowDetailLines;
-        /// <summary>
-        /// 费用报销申请明细集合
-        /// </summary>
-        public IRepaymentBorrowDetailLines RepaymentBorrowDetailLines { get { return _RepaymentBorrowDetailLines; } }
-        
         #endregion
         /// <summary>
         /// 借款申请单构造函数
         /// </summary>
         public BorrowRequest()
         {
-            
-            _RepaymentBorrowDetailLines = new RepaymentBorrowDetailLines(this);            
-            base.SetPropertyValue<IRepaymentBorrowDetailLines>("RepaymentBorrowDetailLines", _RepaymentBorrowDetailLines);
             
             this.ObjectType = "BorrowRequest";
         }

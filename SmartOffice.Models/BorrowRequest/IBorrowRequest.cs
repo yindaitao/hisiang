@@ -129,11 +129,6 @@ namespace SmartOffice.Models
         #endregion
         #region Collection
 		
-        /// <summary>
-        /// 费用报销申请明细集合
-        /// </summary>
-        IRepaymentBorrowDetailLines RepaymentBorrowDetailLines { get; }
-		
         #endregion
     }
 }

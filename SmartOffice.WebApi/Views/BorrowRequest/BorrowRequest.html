@@ -186,7 +186,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                
+
                                 <div class="col-md-6">
                                     <div class="row">
                                         <div class="col-sm-2">
@@ -199,8 +199,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                
-                                
+
+
                                 <div class="col-md-6">
                                     <div class="row">
                                         <div class="col-sm-2">
@@ -243,13 +243,11 @@
                             </div>-->
                         </div>
 
-
-
-
-
-
-
-                        <div class="row" data-bind="visible:BorrowRequest.RepaymentBorrowDetailLines().length>0">
+                        <div class="row" data-bind="visible:RepaymentBorrowDetailLines().length>0">
+                            <label>借款冲销明细</label>
+                        </div>
+                        <hr />
+                        <div class="row" data-bind="visible:RepaymentBorrowDetailLines().length>0">
                             <div id="HtmlStringTemplate-gridview" class="RepaymentBorrowDetailLines-gridview">
                                 <table>
                                     <thead>
@@ -266,7 +264,7 @@
 
                                         </tr>
                                     </thead>
-                                    <tbody id="_tbody" data-bind="foreach:BorrowRequest.RepaymentBorrowDetailLines">
+                                    <tbody id="_tbody" data-bind="foreach:RepaymentBorrowDetailLines">
                                         <tr>
                                             <th width="30" data-bind="text:$index()+1"></th>
 
@@ -291,15 +289,6 @@
 
                             </div>
                         </div>
-
-
-
-
-
-
-
-
-
 
 
                         <div class="row">
