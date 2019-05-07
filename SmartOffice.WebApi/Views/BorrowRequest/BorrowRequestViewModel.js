@@ -123,7 +123,8 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                                         data: {
                                             LoadChildren: "NoLoad",
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" },
+                                                { FieldName: "BFinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" }
                                             ],
                                             Sorts: [
                                                 { FieldName: "DocEntry", type: "Descending" }
@@ -143,29 +144,19 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                         ko.computed(function () {
                             self.sum.amount(0);//总冲销金额
 
-                            var _uiStatus = ""; var _status = "";
-                            //for (var i in self.BorrowRequest.RepaymentBorrowDetailLines()) {
+                            //for (var i in self.RepaymentBorrowDetailLines()) {
                             //    var line = self.BorrowRequest.RepaymentBorrowDetailLines()[i];
 
                             //    self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.ARepaymentAmount())).toFixed(2));
 
-                            //    _uiStatus = line.UIStatus(); _status = line.Status();
                             //}
-                            //记录状态
-                            //var uiStatus = self.ReimbursementRequest.UIStatus();
-                            //var status = self.ReimbursementRequest.Status();
-                            //self.BorrowRequest.CloseAmount(self.sum.amount());
 
+                            ko.utils.arrayForEach(self.RepaymentBorrowDetailLines(), function (item, index) {
+                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.ARepaymentAmount())).toFixed(2));
+                            });
+                           
 
-                            self.amount1(self.BorrowRequest.Amount());
-                            //self.BorrowRequest.Amount(self.amount1());
-                            //回写状态
-                            //self.BorrowRequest.UIStatus(_uiStatus);
-                            //self.BorrowRequest.Status(_status);
-                            //self.BorrowRequest.Amount(self.amount1());
                             self.isSave = myModel.Status;
-
-
                         });
                     }
 
@@ -181,46 +172,6 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                 amount: ko.observable(0),
                 //diffamount: ko.observable(0)
             };
-
-
-            //self.amount1 = ko.observable(0);
-            //self.amount1.subscribe(function (oldValue) {
-            //    //todo
-            //}, self.amount1, "beforeChange");
-            //self.amount1.subscribe(function (newValue) {
-            //    self.BorrowRequest.OpenAmount(self.amount1());
-            //    if (self.BorrowRequest.UIStatus() !== undefined) {
-            //        if (self.BorrowRequest.UIStatus() === "") {
-            //            self.BorrowRequest.UIStatus("Modify");
-            //            self.BorrowRequest.Status(true);
-            //            myModel.BorrowRequest.Status(true);
-            //        }
-            //    }
-            //}, self.amount1);
-
-            //控制输入金额变化
-            self.amount1 = ko.observable(0);
-            self.amount1.subscribe(function (val) {
-                //self.BorrowRequest.OpenAmount(self.amount1());
-                if (options.Method === "Search") {
-                    self.isSave(true);
-                    self.BorrowRequest.Amount(self.amount1());
-                }
-
-                //if (self.BorrowRequest.UIStatus() !== undefined) {
-                //    console.log("找到UIStatus");
-                //    console.log(self.BorrowRequest.UIStatus());
-                //    if (self.BorrowRequest.UIStatus() === "") {
-                //        console.log("55555");
-                //        self.BorrowRequest.UIStatus("Modify");
-                //        self.BorrowRequest.Status(true);
-                //        myModel.BorrowRequest.Status(true);
-                //    }
-                //}
-            }, self.amount1);
-
-
-
 
             //关闭
             self.closing = function (data, event) {
@@ -317,6 +268,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                         }
 
                         self.BorrowRequest.DocNum(self.BorrowRequest.DocEntry());
+                        self.BorrowRequest.OpenAmount(self.BorrowRequest.Amount());
                         Common.Utilities.ajax("api/BorrowRequest/Save", ko.toJSON(self.BorrowRequest),
                             //执行成功
                             function (response) {

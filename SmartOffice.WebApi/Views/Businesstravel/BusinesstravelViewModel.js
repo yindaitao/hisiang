@@ -77,6 +77,9 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                     }
                     return false;
                 }
+                if (self.Businesstravel.FinalState() === "Finish") {
+                    return false;
+                }
                 //先查询有没有借款申请
                 try {
                     var conds = [
@@ -149,6 +152,9 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                     Common.Utilities.ajax("api/Businesstravel/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Businesstravel, response.data[0], self.Businesstravel);
+                                            if (self.Businesstravel.IsRepaymentBorrow() === "Yes" || self.Businesstravel.IsRepaymentBorrow() === "Y") {
+                                                self.checkStatus.ischecked(true);
+                                            }
                                         }
                                         flagData(true);
                                     }, function (error) {

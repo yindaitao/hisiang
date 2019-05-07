@@ -117,7 +117,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 单据编号
+        /// 明细单据编号
         /// </summary>
         [PropertyMapping(FieldName = "ADocEntry", DbType = typeof(Int32))]
         public System.Int32? ADocEntry
@@ -127,7 +127,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 单据行号
+        /// 明细单据行号
         /// </summary>
         [PropertyMapping(FieldName = "ALineNum", DbType = typeof(Int32))]
         public System.Int32? ALineNum
@@ -137,7 +137,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 单据日期
+        /// 报销单单据日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "BCreateDate", DbType = typeof(DateTime))]
@@ -148,23 +148,54 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 备注
-        /// </summary>
-        [PropertyMapping(FieldName = "ARemarks", DbType = typeof(String))]
-        public System.String ARemarks
-        {
-            get { return this.GetPropertyValue<System.String>("ARemarks"); }
-            set { this.SetPropertyValue<System.String>("ARemarks", value); }
-        }
-        
-        /// <summary>
-        /// 偿还金额
+        /// 明细偿还金额
         /// </summary>
         [PropertyMapping(FieldName = "ARepaymentAmount", DbType = typeof(Decimal))]
         public System.Decimal ARepaymentAmount
         {
             get { return this.GetPropertyValue<System.Decimal>("ARepaymentAmount"); }
             set { this.SetPropertyValue<System.Decimal>("ARepaymentAmount", value); }
+        }
+        
+        /// <summary>
+        /// 报销单单号
+        /// </summary>
+        [PropertyMapping(FieldName = "BDocEntry", DbType = typeof(Int32))]
+        public System.Int32? BDocEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("BDocEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("BDocEntry", value); }
+        }
+        
+        /// <summary>
+        /// 报销单单据类型
+        /// </summary>
+        [PropertyMapping(FieldName = "BObjType", DbType = typeof(String))]
+        public System.String BObjType
+        {
+            get { return this.GetPropertyValue<System.String>("BObjType"); }
+            set { this.SetPropertyValue<System.String>("BObjType", value); }
+        }
+        
+        /// <summary>
+        /// 报销单单据类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "BObjTypeName", DbType = typeof(String))]
+        public System.String BObjTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("BObjTypeName"); }
+            set { this.SetPropertyValue<System.String>("BObjTypeName", value); }
+        }
+        
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "BFinalState", DbType = typeof(String), DefaultValue = "W")]
+        public Enumerator.emFinalState BFinalState
+        {
+            get { return this.GetPropertyValue<Enumerator.emFinalState>("BFinalState"); }
+            set { this.SetPropertyValue<Enumerator.emFinalState>("BFinalState", value); }
         }
         
         /// <summary>

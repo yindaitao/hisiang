@@ -377,6 +377,8 @@ namespace MagicBox.BusinessLogic
                                 borrow.OrganizationName = borrowrequest.OrganizationName;
                                 borrow.Remarks = borrowrequest.Remarks;
                                 borrow.BaseEntry = borrowrequest.DocEntry;
+                                borrow.OpenAmount = borrowrequest.OpenAmount;
+                                borrow.CloseAmount = borrowrequest.CloseAmount;
                                 var result = parser.Save<Borrow>(borrow);
                                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                 break;
