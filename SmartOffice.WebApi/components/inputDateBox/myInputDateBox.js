@@ -8,7 +8,7 @@ var myInputDateBoxViewModel = function (params) {
     self.myElementId = ko.observable(self.modelId);
 
     //是否可用
-    self.myEnable = ko.observable(params.enable === undefined ? true : params.enable());
+    self.myEnable = ko.observable(params.enable === undefined ? true : params.enable);
 
     //绑定字段
     self.myBindField = params.bindField;

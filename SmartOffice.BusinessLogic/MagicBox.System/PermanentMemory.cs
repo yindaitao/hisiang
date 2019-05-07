@@ -80,6 +80,10 @@ namespace MagicBox.BusinessLogic
                                 newObj.Remarks = request.Remarks;
                                 newObj.OrganizationCode = request.OrganizationCode;
                                 newObj.Amount = request.Amount;
+                                newObj.BorrowAmount = request.BorrowAmount;
+                                newObj.ReceiveAmount = request.ReceiveAmount;
+                                newObj.ReturnAmount = request.ReturnAmount;
+
                                 newObj.Imgs = request.Imgs;
                                 newObj.DocDate = request.DocDate;
                                 newObj.ReimbursementTypeCode = request.ReimbursementTypeCode;
@@ -94,6 +98,10 @@ namespace MagicBox.BusinessLogic
                                 newObj.PayType = request.PayType;
                                 newObj.AccountNumber = request.AccountNumber;
                                 newObj.AcceptingUnit = request.AcceptingUnit;
+
+                                newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
+                                newObj.RepaymentAmount = request.RepaymentAmount;
+                                newObj.FenTanType = request.FenTanType;
                                 foreach (var oldLine in request.ReimbursementRequestLines)
                                 {
                                     var newLine = newObj.ReimbursementLines.New();
@@ -104,18 +112,13 @@ namespace MagicBox.BusinessLogic
                                     newLine.DocDate = oldLine.DocDate;
                                     newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
                                     newLine.Count = oldLine.Count;
-
                                     newLine.LineStatus = oldLine.LineStatus;
-                                    //newLine.DetailType=oldLine
-                                    //newLine.DocDateStart=oldLine
-                                    //newLine.DocDateArrive=oldLine
-                                    //newLine.StartPlace=oldLine
-                                    //newLine.ArrivePlace=oldLine
-                                    //newLine.TrafficType=oldLine
-                                    //newLine.VatCode=oldLine
-                                    //newLine.VatRate=oldLine
-                                    //newLine.Currency=oldLine
-                                    //newLine.ImgName=oldLine
+                                    newLine.VatCode = oldLine.VatCode;
+                                    newLine.VatRate = oldLine.VatRate;
+                                    newLine.Currency = oldLine.Currency;
+                                    newLine.ImgName = oldLine.ImgName;
+
+
 
                                 }
                                 foreach (var item in request.ReimbursementRequestRepaymentLines)//冲销明细
@@ -191,6 +194,9 @@ namespace MagicBox.BusinessLogic
                                 _newObj.Remarks = btr_request.Remarks;
                                 _newObj.OrganizationCode = btr_request.OrganizationCode;
                                 _newObj.Amount = btr_request.Amount;
+                                _newObj.BorrowAmount = btr_request.BorrowAmount;
+                                _newObj.ReceiveAmount = btr_request.ReceiveAmount;
+                                _newObj.ReturnAmount = btr_request.ReturnAmount;
                                 _newObj.Imgs = btr_request.Imgs;
                                 _newObj.DocDate = btr_request.DocDate;
                                 _newObj.ReimbursementTypeCode = btr_request.ReimbursementTypeCode;
@@ -219,6 +225,11 @@ namespace MagicBox.BusinessLogic
                                 _newObj.ItemType = btr_request.ItemType;
                                 _newObj.InvDepartment = btr_request.InvDepartment;
                                 _newObj.Reasons = btr_request.Reasons;
+
+                                _newObj.IsRepaymentBorrow = btr_request.IsRepaymentBorrow;
+                                _newObj.RepaymentAmount = btr_request.RepaymentAmount;
+                                _newObj.FenTanType = btr_request.FenTanType;
+
                                 foreach (var oldLine in btr_request.BusinesstravelRequestLines)//报销明细
                                 {
                                     var newLine = _newObj.BusinesstravelLines.New();
@@ -229,6 +240,17 @@ namespace MagicBox.BusinessLogic
                                     newLine.DocDate = oldLine.DocDate;
                                     newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
                                     newLine.Count = oldLine.Count;
+
+                                    newLine.DetailType = oldLine.DetailType;
+                                    newLine.DocDateStart = oldLine.DocDateStart;
+                                    newLine.DocDateArrive = oldLine.DocDateArrive;
+                                    newLine.StartPlace = oldLine.StartPlace;
+                                    newLine.ArrivePlace = oldLine.ArrivePlace;
+                                    newLine.TrafficType = oldLine.TrafficType;
+                                    newLine.VatCode = oldLine.VatCode;
+                                    newLine.VatRate = oldLine.VatRate;
+                                    newLine.Currency = oldLine.Currency;
+                                    newLine.ImgName = oldLine.ImgName;
 
                                 }
                                 foreach (var item in btr_request.BusinesstravelRequestRepaymentLines)//冲销明细
