@@ -27,6 +27,10 @@
                                 <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
+                                <!--ko if:Reimbursement.IsInspectAgain()==='Yes'-->
+                                &nbsp;&nbsp;<input name="" disabled type="checkbox" data-bind="checked:true" />已复核&nbsp;&nbsp;复核人:<label data-bind="text:Reimbursement.InspectUserName()"></label>
+                                <!--/ko-->
                             </div>
                             <!-- /ko -->
                             <div class="col-sm-1">
