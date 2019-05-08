@@ -77,6 +77,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                     }
                     return false;
                 }
+                console.log(self.Businesstravel.FinalState());
                 if (self.Businesstravel.FinalState() === "Finish") {
                     return false;
                 }
@@ -229,9 +230,9 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                 app.loading(true);
                             }
 
-                            if (self.Businesstravel.IsRepaymentBorrow() === "Yes" || self.Businesstravel.IsRepaymentBorrow() === "Y") {
-                                self.checkStatus.ischecked(true);
-                            }
+                            //if (self.Businesstravel.IsRepaymentBorrow() === "Yes" || self.Businesstravel.IsRepaymentBorrow() === "Y") {
+                            //    self.checkStatus.ischecked(true);
+                            //}
                             if (self.Businesstravel.IsInspectAgain() === "Yes" || self.Businesstravel.IsInspectAgain() === "Y") {
                                 self.IsInspectAgainFlag(true);
                             }

@@ -372,7 +372,16 @@ namespace MagicBox.BusinessLogic
                                 borrow.Creator = borrowrequest.Creator;
                                 borrow.CreatorId = borrowrequest.CreatorId;
                                 borrow.isBack = borrowrequest.isBack;
+                                borrow.BackDate = borrowrequest.BackDate;
+                                borrow.CostTypeCode = borrowrequest.CostTypeCode;
+                                borrow.CostTypeName = borrowrequest.CostTypeName;
                                 borrow.BackRemark = borrowrequest.BackRemark;
+                                borrow.CompanyId = borrowrequest.CompanyId;
+                                borrow.CompanyName = borrowrequest.CompanyName;
+                                borrow.InvCompanyId = borrowrequest.InvCompanyId;
+                                borrow.InvCompanyName = borrowrequest.InvCompanyName;
+                                borrow.InvOrganizationCode = borrowrequest.InvOrganizationCode;
+                                borrow.InvOrganizationName = borrowrequest.InvOrganizationName;
                                 borrow.OrganizationCode = borrowrequest.OrganizationCode;
                                 borrow.OrganizationName = borrowrequest.OrganizationName;
                                 borrow.Remarks = borrowrequest.Remarks;

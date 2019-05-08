@@ -430,14 +430,14 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                     self.selectOrganizationNameEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" },
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                             ];
                             //if (conditions) {
                             //    conds = conditions;
                             //}
                             var args = {
-                                url: "api/Organization/GetOrganizations",
+                                url: "api/BranchSetting/GetRecords",
                                 isSingle: true,
                                 title: "所属公司",
                                 searchField: "名称",
@@ -451,8 +451,8 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.InvCompanyId = ko.observable(entity.Code);
-                                    myself.InvCompanyName = ko.observable(entity.Name);
+                                    myself.InvCompanyId = ko.observable(entity.DocEntry);
+                                    myself.InvCompanyName = ko.observable(entity.BranchName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",

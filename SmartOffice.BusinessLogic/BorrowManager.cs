@@ -27,6 +27,20 @@ namespace SmartOffice.BusinessLogic
             return response;
         }
 
+        public WebApiResponse GetRepmentDetailRecords(WebApiRequest request)
+        {
+            var parser = new BusinessObjectParser();
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+
+            var response = parser.Search<IRepaymentBorrowDetailLine>(cri);
+            if (!response.ResultFlag) { throw new Exception("错误:" + response.ResultMessage); }
+            return new WebApiResponse()
+            {
+                RecordCount = response.BusinessObjects.ToList().Count,
+                data = response.BusinessObjects.ToList()
+            };
+        }
+
         /// <summary>
         /// 作废、完结操作
         /// </summary>
