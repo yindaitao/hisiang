@@ -14,6 +14,12 @@
                 <div class="viewform-body small">
                     <div class="Repayment-frame">
                         <div class="row">
+                            <!--ko if:(Repayment.IsInspectAgain()==='No'||Repayment.IsInspectAgain()===''||Repayment.IsInspectAgain()===undefined)-->
+                            <div class="col-sm-9">
+                                <input name="InspectAgainBox" type="checkbox" data-bind="checked:IsInspectAgainFlag,attr:{disabled:IsInspectAgainFlag}" />复核
+                            </div>
+                            <!-- /ko -->
+                            <!--ko if:Repayment.IsInspectAgain()==='Yes'-->
                             <div class="col-sm-9">
                                 <!-- ko if:(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open'&&Repayment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
@@ -21,8 +27,12 @@
                                 <!-- ko if:(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open'&&Repayment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
+                                <!--ko if:Repayment.IsInspectAgain()==='Yes'-->
+                                &nbsp;&nbsp;<input name="" disabled type="checkbox" data-bind="checked:true" />已复核&nbsp;&nbsp;复核人:<label data-bind="text:Repayment.InspectUserName()"></label>
+                                <!--/ko-->
                             </div>
-
+                            <!-- /ko -->
                             <div class="col-sm-1">
                                 <!-- ko if:Repayment.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
