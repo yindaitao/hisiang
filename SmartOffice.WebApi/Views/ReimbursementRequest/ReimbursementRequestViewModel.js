@@ -89,12 +89,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         JSON.stringify(criteria),
                         function (res) {
                             if (res.RecordCount >= 1) {
-                                self.ReimbursementRequest.IsRepaymentBorrow("Y");
+                                //self.ReimbursementRequest.IsRepaymentBorrow("Y");
                                 return true;
                             }
                             else {
                                 self.checkStatus.ischecked(false);
-                                self.ReimbursementRequest.IsRepaymentBorrow("N");
+                                //self.ReimbursementRequest.IsRepaymentBorrow("N");
                                 app.message("您当前没有借款");
                                 //return false;
                             }
@@ -102,7 +102,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         function (err) {
                             app.message("查询借款异常");
                             self.checkStatus.ischecked(false);
-                            self.ReimbursementRequest.IsRepaymentBorrow("N");
+                            //self.ReimbursementRequest.IsRepaymentBorrow("N");
                         }
                     );
 
@@ -725,6 +725,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     self.ReimbursementRequest.BorrowAmount(self.sum.amountJK());//预借总金额
                     self.ReimbursementRequest.ReceiveAmount(self.sum.amountBL());//补领总金额
                     self.ReimbursementRequest.ReturnAmount(self.sum.amountSY());//剩余未还金额
+                    self.ReimbursementRequest.IsRepaymentBorrow("No");
+                    if (self.checkStatus.ischecked()) {
+                        self.ReimbursementRequest.IsRepaymentBorrow("Yes");
+                    }
                     var submitUrl = "api/ReimbursementRequest/Add";
                     if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                         submitUrl = "api/ReimbursementRequest/ManagerAdd";

@@ -88,12 +88,12 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         JSON.stringify(criteria),
                         function (res) {
                             if (res.RecordCount >= 1) {
-                                self.BusinesstravelRequest.IsRepaymentBorrow("Y");
+                                //self.BusinesstravelRequest.IsRepaymentBorrow("Y");
                                 return true;
                             }
                             else {
                                 self.checkStatus.ischecked(false);
-                                self.BusinesstravelRequest.IsRepaymentBorrow("N");
+                                //self.BusinesstravelRequest.IsRepaymentBorrow("N");
                                 app.message("您当前没有借款");
                                 //return false;
                             }
@@ -101,7 +101,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         function (err) {
                             app.message("查询借款异常");
                             self.checkStatus.ischecked(false);
-                            self.BusinesstravelRequest.IsRepaymentBorrow("N");
+                            //self.BusinesstravelRequest.IsRepaymentBorrow("N");
                         }
                     );
 
@@ -768,6 +768,10 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                     self.BusinesstravelRequest.BorrowAmount(self.sum.amountJK());//预借总金额
                     self.BusinesstravelRequest.ReceiveAmount(self.sum.amountBL());//补领总金额
                     self.BusinesstravelRequest.ReturnAmount(self.sum.amountSY());//剩余未还金额
+                    self.BusinesstravelRequest.IsRepaymentBorrow("No");
+                    if (self.checkStatus.ischecked()) {
+                        self.BusinesstravelRequest.IsRepaymentBorrow("Yes");
+                    }
                     var submitUrl = "api/BusinesstravelRequest/Add";
                     if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                         submitUrl = "api/BusinesstravelRequest/ManagerAdd";
