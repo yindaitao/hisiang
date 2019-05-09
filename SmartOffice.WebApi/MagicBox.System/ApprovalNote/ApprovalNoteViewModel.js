@@ -168,7 +168,8 @@ define(['Enumerator', 'ApprovalNoteModel'],
                         BusinessObjectType: requirejs(businessObjectType),
                         html: busienssObjectHtml,// "MagicBox.System/ApprovalNote/ApprovalNote.html",
                         Models: null,
-                        baseObject: bo
+                        baseObject: bo,
+                        BaseFrom:"ApprovalNote"
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

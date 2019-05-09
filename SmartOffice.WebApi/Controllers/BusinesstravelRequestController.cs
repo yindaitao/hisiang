@@ -87,6 +87,27 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
+        [Route("api/BusinesstravelRequest/ManagerAdd")]
+        public WebApiResponse ManagerAdd(BusinesstravelRequest Entity)
+        {
+            try
+            {
+                var manager = new BusinesstravelRequestManager();
+                return manager.ManagerSave(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
         [Route("api/BusinesstravelRequest/Update")]
         public WebApiResponse Update(BusinesstravelRequest Entity)
         {

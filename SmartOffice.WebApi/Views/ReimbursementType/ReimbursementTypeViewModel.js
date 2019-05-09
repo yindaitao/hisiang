@@ -90,11 +90,6 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ChooseFormList'],
 
             //关闭
             self.closing = function (data, event) {
-
-                console.log(self.ReimbursementType);
-
-
-
                 var args = {
                     modelId: self.modelId,
                 };
@@ -150,7 +145,6 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ChooseFormList'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        console.log(self.ReimbursementType);
                         Common.Utilities.ajax("api/ReimbursementType/Save", ko.toJSON(self.ReimbursementType),
                             //执行成功
                             function (response) {
@@ -194,8 +188,6 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ChooseFormList'],
                 //添加事件
                 self.newEvent = function () {
                     try {
-                        console.log("")
-                        
                         CreateNewObject(myModel.ReimbursementType, "", self.ReimbursementType);
                     } catch (e) {
                         app.message(e);

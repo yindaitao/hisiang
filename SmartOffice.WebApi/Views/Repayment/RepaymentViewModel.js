@@ -107,7 +107,6 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                         //gridView 加载数据状态
                         ko.computed(function () {
                             var State = self.RepaymentLineGridView.loading();
-                            console.log($('.btnShowImages').length);
                             if (flagData() === true && State === false) {
                                 if (self.Repayment.Canceled() === "Yes"//单据已取消
                                     || self.Repayment.DocStatus() === "Close"//单据已关闭

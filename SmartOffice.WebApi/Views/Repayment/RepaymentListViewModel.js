@@ -79,7 +79,6 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                console.log(args);
                 app.RepaymentListClose(args);
             };
 
@@ -129,7 +128,6 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
                             //]
                         }
                     });
-                    console.log(conds);
                 } catch (e) {
                     app.message(e);
                 }
@@ -139,7 +137,6 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
-                    console.log(cons);
                     //gridView 加载数据
                     self.RepaymentListGridView.dataLoading({
                         url: "api/Repayment/GetRepayments",

@@ -77,7 +77,6 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                     }
                     return false;
                 }
-                console.log(self.Businesstravel.FinalState());
                 if (self.Businesstravel.FinalState() === "Finish") {
                     return false;
                 }
@@ -1856,13 +1855,6 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                     };
                                     Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(criteria),
                                         function (res) {
-                                            if (res.RecordCount >= 1) {
-                                                console.log("获取的所有子部门");
-                                                console.log(res.data);
-                                            }
-                                            else {
-                                                console.log("怎么回事儿？");
-                                            }
                                         },
                                         function (err) {
                                             console.log(err);

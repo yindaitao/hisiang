@@ -98,7 +98,7 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <select id="_payType" class="form-control input-xs"
+                                                    <select id="_payType" class="form-control input-xs" disabled
                                                             data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
                                                 </div>
                                             </div>
@@ -116,7 +116,7 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Reimbursement.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
-                                                                           changedEvent:changeOrganizationNameEvent"></my-inputselectbox>
+                                                                           changedEvent:changeOrganizationNameEvent,enable:OrderEdit?false:true"></my-inputselectbox>
                                             </div>
                                         </div>
                                     </div>
@@ -129,6 +129,7 @@
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                                            bindField:Reimbursement.InvOrganizationName,
                                                                            bindTitle:'部门',
+                                                                           enable:OrderEdit?false:true,
                                                                            selectEvent:selectOrganizationEvent.bind(null,null),
                                                                            changedEvent:selectOrganizationEvent.bind(null,null)">
                                                 </my-inputselectbox>
@@ -146,7 +147,7 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <select class="form-control input-xs"
+                                                    <select class="form-control input-xs" disabled
                                                             data-bind="options:Enumerator.emItemType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.ItemType,optionsCaption:'请选择',event: { change: ItemTypeSelectChange}" />
                                                 </div>
                                             </div>
@@ -159,7 +160,7 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <select class="form-control input-xs"
+                                                    <select class="form-control input-xs" disabled
                                                             data-bind="options:Enumerator.emFenTanType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.FenTanType,optionsCaption:'请选择'" />
                                                 </div>
                                             </div>
@@ -200,7 +201,7 @@
                                                 <label class="control-label">是否冲借款</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <input type="checkbox" data-bind="checked:checkStatus.ischecked">
+                                                <input type="checkbox" data-bind="checked:checkStatus.ischecked" disabled>
                                                 <!--<input type="text" data-bind="value:checkStatus.ischecked()" />-->
                                                 <!--<div ,click:checkboxChange.bind($element,$element)><input type="radio" name="flavorGroup" value="Yes" data-bind="checked: spamFlavor" /> <label for="flavorGroup">是</label>&nbsp;&nbsp;<input type="radio" name="flavorGroup" value="No" data-bind="checked: spamFlavor" /> <label for="flavorGroup">否</label></div>-->
 
@@ -276,8 +277,8 @@
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                                <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>-->
                                                 <span>
                                                     <label class="control-label">费用明细合计(CNY)</label>
                                                     <span style="color:red;" data-bind="text:sum.amountT()"></span>
@@ -311,6 +312,7 @@
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder-'+($index()+1),
                                                                                                 bindField:ReimbursementTypeName,
                                                                                                 bindTitle:'费用名称',
+                                                                                                enable:$parent.OrderEdit?false:true,
                                                                                                 selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
                                                                                                 changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
                                                                 </my-inputselectbox>
@@ -318,16 +320,16 @@
 
                                                             <td width="120">
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
-                                                       bindField:DocDate,bindTitle:'报销日期'"></my-inputdatebox>
+                                                       bindField:DocDate,bindTitle:'报销日期',enable:$parent.OrderEdit?false:true"></my-inputdatebox>
                                                             </td>
                                                             <td width="50">
                                                                 <input disabled="disabled" data-bind="value:Currency" />
                                                             </td>
                                                             <td width="80">
-                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                                <input type="text" disabled class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
                                                             <td width="100">
-                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                                <input type="text" disabled class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
                                                             <!--<td width="200">
                                                                 <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
@@ -339,15 +341,17 @@
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder11-'+($index()+1),
                                                                                                 bindField:VatName,
                                                                                                 bindTitle:'发票类型',
+                                                                                                enable:$parent.OrderEdit?false:true,
                                                                                                 selectEvent:$parent.selectedVatEvent.bind($data,$data),
                                                                                                 changedEvent:$parent.changeVatEvent.bind($data,$data)">
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
-                                                                <my-upload id="HtmlStringTemplate-upload" data-bind="visible:($parent.Reimbursement.Approve()!=='Yes'&&$parent.Reimbursement.Canceled()!=='Yes')"
+                                                                <my-upload id="HtmlStringTemplate-upload" data-bind="visible:($parent.Reimbursement.Closed()!=='Yes'&&$parent.Reimbursement.DocStatus()!=='Close')"
                                                                            params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
+                                                                           ,enable:$parent.OrderEdit?false:true,
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
                                                                 </my-upload>
@@ -368,8 +372,8 @@
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent2">添加行</button>
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent2">删除行</button>
+                                                <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent2">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent2">删除行</button>-->
                                                 <span>
                                                     <label class="control-label">(冲销总金额)合计</label>
                                                     <span style="color:red;" data-bind="text:sum.amountCX()"></span>
@@ -407,7 +411,7 @@
 
                                                             <td width="120">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox3',bindField:$data.BorrowRequestDocEntry,bindTitle:'选择借款单',selectEvent:$parent.selectBorrowRequestEvent.bind($data,$data),
-                                                                           changedEvent:$parent.changeBorrowRequestEvent"></my-inputselectbox>
+                                                                           changedEvent:$parent.changeBorrowRequestEvent,enable:$parent.OrderEdit?false:true"></my-inputselectbox>
                                                             </td>
                                                             <!--<td width="120">
                                                                 <label data-bind="text:BorrowReason"></label>
@@ -422,7 +426,7 @@
                                                                 <label data-bind="text:LastAmount"></label>
                                                             </td>
                                                             <td width="120">
-                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                                <input type="text" disabled class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
                                                             <td width="120">
                                                                 <label data-bind="text:_LastAmount"></label>
@@ -440,13 +444,13 @@
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent3">添加行</button>
+                                                <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent3">添加行</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent3">删除行</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent1">按部门</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:EditCount3">改数量</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:EditAmount3">改金额</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:EditDate3">改日期</button>
-                                                <input type="text" data-bind="value:EditText" />
+                                                <input type="text" data-bind="value:EditText" />-->
                                                 <span>
                                                     <label class="control-label">(分摊总金额)合计</label>
                                                     <span style="color:red;" data-bind="text:sum.amountFT()"></span>
@@ -487,17 +491,17 @@
                                                             <td width="120">
                                                                 <!--<label data-bind="text:UserName"></label>-->
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox3',bindField:$data.UserName,bindTitle:'选择人员',selectEvent:$parent.selectUserNameEvent.bind($data,$data),
-                                                                           changedEvent:$parent.changeUserNameEvent"></my-inputselectbox>
+                                                                           changedEvent:$parent.changeUserNameEvent,enable:$parent.OrderEdit?false:true"></my-inputselectbox>
                                                             </td>
                                                             <td width="120">
-                                                                <input type="text" data-bind="value:Count,valueUpdate:'afterkeydown'" />
+                                                                <input type="text" disabled data-bind="value:Count,valueUpdate:'afterkeydown'" />
                                                             </td>
                                                             <td width="120">
-                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
+                                                                <input type="text" disabled class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
                                                             </td>
                                                             <td width="120">
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1),
-                                                       bindField:DocDate,bindTitle:'分摊日期'"></my-inputdatebox>
+                                                       bindField:DocDate,bindTitle:'分摊日期',enable:$parent.OrderEdit?false:true"></my-inputdatebox>
                                                             </td>
                                                         </tr>
                                                     </tbody>
@@ -510,7 +514,7 @@
                             <br />
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <textarea class="form-control input-xs" rows="2" data-bind="value:Reimbursement.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    <textarea class="form-control input-xs" disabled rows="2" data-bind="value:Reimbursement.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                 </div>
                             </div>
                             <div class="row">

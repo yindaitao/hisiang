@@ -103,7 +103,6 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                             if (result) {
                                 var cacheArr = [];
                                 $.each(self.CostTypeList(), function (index, data) {
-                                    console.log(data.isSelected);
                                     if (data.UIStatus() === "Original" || data.UIStatus() === "New") {
                                         //self.CostTypeGridView.deleteRow();
                                     } else {
@@ -152,7 +151,6 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
             self.saveEvent = function (myself, event, callback) {
                 try {
                     var sp = self.CostTypeList();
-                    console.log(sp);
                     for (var item in sp) {
                         //debugger;
 
@@ -174,7 +172,6 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                         }
                     }
 
-                    console.log(handleDataList);
                     Common.Utilities.ajax("api/CostType/Save", ko.toJSON(handleDataList), function (response) {
 
                         self.CostTypeGridView.refresh();
@@ -261,7 +258,6 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                             ]
                         },
                     });
-                    console.log(cons);
                 } catch (e) {
                     app.message(e);
                 }

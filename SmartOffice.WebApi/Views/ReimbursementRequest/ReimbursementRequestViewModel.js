@@ -39,8 +39,17 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
             //列表3【分摊明细】
             self.ReimbursementRequestLineGridView3 = new MagicBox.GridView();
 
+            //标记审批阶段可以修改数据
+            self.canEditData = ko.observable(false);
+            if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                self.isSave(true);
+                self.canEditData(true);
+                self.OrderEdit(false);
+            }
+
+
             //标记是否完结
-            self._FinalState = ko.observable("");
+            self._FinalState = ko.observable(true);
 
             //标记是否冲销借款
             self.checkStatus = {
@@ -195,9 +204,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     || (self.ReimbursementRequest.UIStatus() !== "New"
                                         && self.ReimbursementRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
-
                                     self.OrderEdit(true);
-
+                                    if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                        self.OrderEdit(false);
+                                    }
                                 } else {
                                     self.OrderEdit(false);
 
@@ -208,6 +218,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 app.loading(true);
                             }
 
+
+                            if (self.ReimbursementRequest.FinalState() === "Finish") {
+                                self._FinalState(false);
+                            }
 
                         });
                     }
@@ -354,8 +368,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                bindUIModel.CostTypeName("差旅费");
-                bindUIModel.CostTypeCode("CLF");
+                //bindUIModel.CostTypeName("差旅费");
+                //bindUIModel.CostTypeCode("CLF");
 
             };
 
@@ -468,11 +482,11 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 isNull = true;
                                 return false;
                             }
-                                //if (Common.Utilities.isEmpty(data.ImgName())) {
-                                //    app.message("费用明细,第" + (index + 1) + "行，请上传电子发票,格式仅为：PDF");
-                                //    isNull = true;
-                                //    return false;
-                                //}
+                            //if (Common.Utilities.isEmpty(data.ImgName())) {
+                            //    app.message("费用明细,第" + (index + 1) + "行，请上传电子发票,格式仅为：PDF");
+                            //    isNull = true;
+                            //    return false;
+                            //}
                         });
                         if (isNull) {
                             return false;
@@ -712,6 +726,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     self.ReimbursementRequest.ReceiveAmount(self.sum.amountBL());//补领总金额
                     self.ReimbursementRequest.ReturnAmount(self.sum.amountSY());//剩余未还金额
                     var submitUrl = "api/ReimbursementRequest/Add";
+                    if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                        submitUrl = "api/ReimbursementRequest/ManagerAdd";
+                    }
                     Common.Utilities.ajax(submitUrl, ko.toJSON(self.ReimbursementRequest),
                         //执行成功
                         function (response) {
@@ -770,7 +787,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             DocEntry: self.ReimbursementRequest.DocEntry(),
                             LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                             VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                           // DetailType: "T",
+                            // DetailType: "T",
                             Currency: "CNY",
                             Amount: 0,
                             DocDate: (new Date()).format("yyyy-MM-dd"),
@@ -1176,7 +1193,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                                 }
                                             },
                                             function (err) {
-                                                console.log(err);
                                             });
 
 
@@ -1759,13 +1775,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     };
                                     Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(criteria),
                                         function (res) {
-                                            if (res.RecordCount >= 1) {
-                                                console.log("获取的所有子部门");
-                                                console.log(res.data);
-                                            }
-                                            else {
-                                                console.log("怎么回事儿？");
-                                            }
                                         },
                                         function (err) {
                                             console.log(err);

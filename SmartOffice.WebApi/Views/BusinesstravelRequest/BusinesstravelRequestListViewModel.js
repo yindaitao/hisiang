@@ -220,7 +220,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'BusinesstravelRequestViewMo
                             //]
                         }
                     });
-                    console.log(conds);
                 } catch (e) {
                     app.message(e);
                 }
@@ -230,7 +229,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'BusinesstravelRequestViewMo
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
-                    console.log(cons);
                     //gridView 加载数据
                     self.BusinesstravelRequestListGridView.dataLoading({
                         url: "api/BusinesstravelRequest/GetBusinesstravelRequests",

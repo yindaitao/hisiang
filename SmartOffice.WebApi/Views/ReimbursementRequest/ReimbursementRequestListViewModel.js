@@ -79,7 +79,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                 var args = {
                     modelId: options.modelId,
                 };
-                console.log(args);
                 app.ReimbursementRequestListClose(args);
             };
 
@@ -217,7 +216,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                             //]
                         }
                     });
-                    console.log(conds);
                 } catch (e) {
                     app.message(e);
                 }
@@ -227,7 +225,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
-                    console.log(cons);
                     //gridView 加载数据
                     self.ReimbursementRequestListGridView.dataLoading({
                         url: "api/ReimbursementRequest/GetReimbursementRequests",
