@@ -935,9 +935,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
                                 ];
-                                //if (conditions) {
-                                //    conds = conditions;
-                                //}
+                                if (conditions) {
+                                    conds = conditions;
+                                }
                                 var args = {
                                     url: "api/CostType/GetRecords",
                                     isSingle: true,
@@ -1430,9 +1430,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 //{ FieldName: "DataType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
                             ];
-                            //if (conditions) {
-                            //    conds = conditions;
-                            //}
+                            if (conditions) {
+                                conds = conditions;
+                            }
                             var args = {
                                 url: "api/ReimbursementType/GetRecords",
                                 isSingle: true,
@@ -1520,9 +1520,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 //{ FieldName: "DataType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
                             ];
-                            //if (conditions) {
-                            //    conds = conditions;
-                            //}
+                            if (conditions) {
+                                conds = conditions;
+                            }
                             var args = {
                                 url: "api/Vat/GetRecords",
                                 isSingle: true,
@@ -1571,7 +1571,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "ReimbursementTypeName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
                             ];
                             //获取执行人
                             var criteria = {
@@ -1581,17 +1581,19 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Vat/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
-                                    line.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
+                                    line.VatCode(response.data[0].Code);
+                                    line.VatName(response.data[0].Name);
+                                    line.VatRate(response.data[0].Rate);
                                 } else {
-                                    self.selectedReimbursementTypeNameEvent(line, conditions)
+                                    self.selectedVatEvent(line, conditions)
                                 }
                             } else {
-                                line.ReimbursementTypeCode(null);
-                                line.ReimbursementTypeName(null);
+                                line.VatCode(null);
+                                line.VatName(null);
+                                line.VatRate(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -1845,7 +1847,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 //{ FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" },
                             ];
-                            //if (conditions) {
+                            //if (conditions.length > 0) {
                             //    conds = conditions;
                             //}
                             var args = {
@@ -1901,11 +1903,19 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
 
                     //执行人的值改变时触发
                     self.changeUserNameEvent = function (line, value) {
+                        app.message("请选择人员");
+                        line.UserId(null);
+                        line.UserName(null);
+                        line.InvOrganizationCode(null);
+                        line.InvOrganizationName(null);
+                        line.CompanyCode(null);
+                        line.CompanyName(null);
+                        return false;
                         try {
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "InvCompanyName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value },
                             ];
                             //获取执行人
                             var criteria = {
@@ -1915,17 +1925,25 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                            var response = Common.Utilities.ajaxAsync("apiapi/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.InvCompanyId(response.data[0].InvCompanyId);
-                                    line.InvCompanyName(response.data[0].InvCompanyName);
+                                    line.UserId(response.data[0].UserId);
+                                    line.UserName(response.data[0].UserName);
+                                    line.InvOrganizationCode(response.data[0].InvOrganizationCode);
+                                    line.InvOrganizationName(response.data[0].InvOrganizationName);
+                                    line.CompanyCode(response.data[0].CompanyCode);
+                                    line.CompanyName(response.data[0].CompanyName);
                                 } else {
-                                    self.selectOrganizationNameEvent(line, conditions)
+                                    self.selectUserNameEvent(line, conditions)
                                 }
                             } else {
-                                line.InvCompanyId(null);
-                                line.InvCompanyName(null);
+                                line.UserId(null);
+                                line.UserName(null);
+                                line.InvOrganizationCode(null);
+                                line.InvOrganizationName(null);
+                                line.CompanyCode(null);
+                                line.CompanyName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -2029,6 +2047,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
 
                     //执行人的值改变时触发
                     self.changeBorrowRequestEvent = function (line, value) {
+                        app.message("请选择借款单");
+                        line.InvCompanyId(response.data[0].InvCompanyId);
+                        line.InvCompanyName(response.data[0].InvCompanyName);
+                        return false;
                         try {
                             app.loading(true);
                             var conditions = [

@@ -826,14 +826,23 @@ MagicBox.GridView = function () {
                     /*************cfz-start**************/
                     if (!Common.Utilities.isEmpty(child.Approve)) {
                         var oladStatus = child.ApproveStatus;
-                        if (child.Approve === "Yes" && (child.ApproveStatus === "Approved" || child.ApproveStatus === "Rejected")) {
-                            child.ApproveStatus = "Approving";
+                        if (child.Approve === "Yes") {
+                            if (child.ApproveStatus === "Approved") {
+                                child.ApproveStatus = "Approving";
+                            }
+                            if (child.ApproveStatus === "Rejected") {
+                                child.ApproveStatus === "Rejected";
+                            }
                         }
                         if (child.Approve === "Yes" && child.Closed === "Yes" && child.DocStatus === "Close") {
                             child.ApproveStatus = oladStatus;
                         }
                         if (child.Approve === "No") {
-                            child.ApproveStatus = "Draftsaving";
+                            if (child.ApproveStatus === "Rejected") {
+                                child.ApproveStatus === "Rejected";
+                            } else {
+                                child.ApproveStatus = "Draftsaving";
+                            }
                         }
                         //else {
                         //    child.ApproveStatus = oladStatus;

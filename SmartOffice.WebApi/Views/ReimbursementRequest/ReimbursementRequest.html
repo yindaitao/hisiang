@@ -25,7 +25,7 @@
                                 <!-- ko if:ReimbursementRequest.Approve()!=="Yes"||(ReimbursementRequest.Approve()==="Yes"&&ReimbursementRequest.ApproveStatus()==='Rejected') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave()&&!canEditData()" disabled="">保 存</button>
                                 <!-- /ko -->
-                                <!-- ko if:isSave&&canEditData -->
+                                <!-- ko if:isSave&&canEditData-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent">保 存</button>
                                 <!-- /ko -->
                                 <!-- ko if: (ReimbursementRequest.Closed()==='Yes' && ReimbursementRequest.DocStatus()==='Close')-->
