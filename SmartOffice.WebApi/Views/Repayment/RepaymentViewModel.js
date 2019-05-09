@@ -33,6 +33,23 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
             //列表
             self.RepaymentLineGridView = new MagicBox.GridView();
 
+            //是否复核
+            self.IsInspectAgainFlag = ko.observable(false);
+            self.IsInspectAgainFlag.subscribe(function (val) {
+                if (self.Repayment.IsInspectAgain() === "No" || self.Repayment.IsInspectAgain() === "N") {
+                    if (val) {
+                        app.message("确定复核?", "YesNo", function (result) {
+                            if (result) {
+                                self.DoInspectAgain();
+                            }
+                            else {
+                                self.IsInspectAgainFlag(false);
+                            }
+                        });
+                    }
+                }
+            });
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -115,6 +132,10 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                             }
                             else {
                                 app.loading(true);
+                                self.OrderEdit(true);
+                            }
+                            if (self.Repayment.IsInspectAgain() === "Yes" || self.Repayment.IsInspectAgain() === "Y") {
+                                self.IsInspectAgainFlag(true);
                             }
                         });
                     }
@@ -243,6 +264,15 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                     } catch (e) {
                         app.message(e);
                     }
+                };
+
+                //复核处理
+                self.DoInspectAgain = function () {
+                    app.loading(true);
+                    self.Repayment.IsInspectAgain("Yes");
+                    self.Repayment.InspectUserId(app.user.userId());
+                    self.Repayment.UIStatus("Modify");
+                    self.saveEvent();
                 };
 
                 //删除事件

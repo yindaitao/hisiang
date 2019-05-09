@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
+using SmartOffice.Models;
 
 namespace MagicBox.BusinessLogic
 {
@@ -73,6 +74,43 @@ select * from [User] where Organization in (select DISTINCT   code from org)";
             return template;
         }
 
+        /// <summary>
+        /// 获取借款申请信息
+        /// </summary>
+        /// <param name="templateFile"></param>
+        /// <returns></returns>
+        public static IBorrowRequest GetBorrowRequest(string BorrowRequestDocEntry, BusinessObjectParser parser)
+        {
+            var _criBorrow = new Criteria();
+            var _conBorrow = _criBorrow.Conditions.New();
+            _conBorrow.FieldName = "DocEntry";
+            _conBorrow.Operation = emOperateSymbol.EQUAL;
+            _conBorrow.ConditionValue = BorrowRequestDocEntry;
+            var _restltBorrow = parser.Search<IBorrowRequest>(_criBorrow);
+            if (!_restltBorrow.ResultFlag) { throw new Exception("查询借款对象时错误：" + _restltBorrow.ResultMessage); }
+            var _entityBorrow = _restltBorrow.BusinessObjects.FirstOrDefault();
+            return _entityBorrow;
+            //if (_entityBorrow == null) { throw new Exception("查询借款对象为Null"); }
+        }
+
+        /// <summary>
+        /// 获取借款单财务信息
+        /// </summary>
+        /// <param name="templateFile"></param>
+        /// <returns></returns>
+        public static IBorrow GetBorrowInfo(string BorrowDocEntry, BusinessObjectParser parser)
+        {
+            var _criBorrow = new Criteria();
+            var _conBorrow = _criBorrow.Conditions.New();
+            _conBorrow.FieldName = "BaseEntry";
+            _conBorrow.Operation = emOperateSymbol.EQUAL;
+            _conBorrow.ConditionValue = BorrowDocEntry;
+            var _restltBorrow = parser.Search<IBorrow>(_criBorrow);
+            if (!_restltBorrow.ResultFlag) { throw new Exception("查询借款对象时错误：" + _restltBorrow.ResultMessage); }
+            var _entityBorrow = _restltBorrow.BusinessObjects.FirstOrDefault();
+            return _entityBorrow;
+            //if (_entityBorrow == null) { throw new Exception("查询借款对象为Null"); }
+        }
 
     }
 }
