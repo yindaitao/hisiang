@@ -54,7 +54,6 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    console.log(options);
                     app.loading(false);
                     /*-------------------------------------------------------------*/
                     //初始化数据
@@ -319,23 +318,18 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                     self.OrderEdit(false);
                                     if (self.Borrow.Approve() === "Yes") {
                                         self.OrderEdit(true);
-                                        console.log("1");
                                     }
                                     if (self.Borrow.Canceled() === "Yes") {
                                         self.OrderEdit(true);
-                                        console.log("2");
                                     }
                                     if (self.Borrow.ApproveStatus() === "Pending" || self.Borrow.ApproveStatus() === "Approved") {
                                         self.OrderEdit(true);
-                                        console.log("3");
                                     }
                                     if (self.Borrow.Closed() === "Yes" && self.Borrow.DocStatus() === "Close") {
                                         self.OrderEdit(true);
-                                        console.log("4");
                                     }
                                     if (self.Borrow.FinalState() === "Finish") {
                                         self.OrderEdit(true);
-                                        console.log("5");
                                     }
                                     app.message("保存成功！");
                                 }

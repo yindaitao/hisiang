@@ -17,13 +17,16 @@
                             <!--<input data-bind="value:ReimbursementRequest.ApproveStatus()"/>-->
                             <!--ko if:ReimbursementRequest.Canceled()!=='Yes'-->
                             <div class="col-sm-9">
-                                <!-- ko if:ReimbursementRequest.Approve()!=="Yes" -->
+                                <!-- ko if:ReimbursementRequest.Approve()!=="Yes"-->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
                                 <!-- /ko -->
                                 <!-- ko if:ReimbursementRequest.Approve()!=="Yes"||(ReimbursementRequest.Approve()==="Yes"&&ReimbursementRequest.ApproveStatus()==='Rejected') -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave()&&!canEditData()" disabled="">保 存</button>
+                                <!-- /ko -->
+                                <!-- ko if:isSave&&canEditData -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent">保 存</button>
                                 <!-- /ko -->
                                 <!-- ko if: (ReimbursementRequest.Closed()==='Yes' && ReimbursementRequest.DocStatus()==='Close')-->
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent ,enable:isSave()===false" disabled="">打印</button>-->
@@ -57,6 +60,7 @@
                             </div>
                         </div>
                         <hr>
+                        <input data-bind="value:OrderEdit" />
                         <div class="row" data-bind="allDisable:OrderEdit">
                             <div class="row">
                                 <div class="row">
@@ -95,7 +99,8 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="费用类型" data-bind="value:ReimbursementRequest.CostTypeName,valueUpdate:'afterkeydown'" />
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:ReimbursementRequest.CostTypeName,bindTitle:'费用类型',selectEvent:selectCostTypeNameEvent.bind(null,null),
+                                                                           changedEvent:changeCostTypeNameEvent"></my-inputselectbox>
                                                 </div>
                                             </div>
                                         </div>
@@ -176,21 +181,6 @@
                                     </div>
                                 </div>
                             </div>
-                            <!--<div class="row" data-bind="visible:ReimbursementRequest.ItemType()==='Share'||ReimbursementRequest.ItemType()==='S'">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-sm-1">
-                                                <label class="control-label">分摊类型</label>
-                                            </div>
-                                            <div class="col-sm-11">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emFenTanType,optionsText:'Name',optionsValue:'Code',value:ReimbursementRequest.FenTanType,optionsCaption:'请选择'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>-->
                             <div class="row">
                                 <div class="row">
                                     <div class="col-md-6">
@@ -210,9 +200,6 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <input type="checkbox" data-bind="checked:checkStatus.ischecked">
-                                                <!--<input type="text" data-bind="value:checkStatus.ischecked()" />-->
-                                                <!--<div ,click:checkboxChange.bind($element,$element)><input type="radio" name="flavorGroup" value="Yes" data-bind="checked: spamFlavor" /> <label for="flavorGroup">是</label>&nbsp;&nbsp;<input type="radio" name="flavorGroup" value="No" data-bind="checked: spamFlavor" /> <label for="flavorGroup">否</label></div>-->
-
                                             </div>
                                         </div>
                                     </div>
@@ -305,8 +292,6 @@
                                                             <th width="80">金额</th>
                                                             <th width="100">单据张数</th>
                                                             <th width="100">发票类型</th>
-                                                            <!--<th width="200">备注</th>-->
-                                                            <!--<td width="100">test</td>-->
                                                             <th width="100">上传发票</th>
                                                             <th width="100">文件名称</th>
 
@@ -317,16 +302,18 @@
                                                             <th width="30" data-bind="text:$index()+1"></th>
 
                                                             <td width="100">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder-'+($index()+1),
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder21-'+($index()+1),
                                                                                                 bindField:ReimbursementTypeName,
                                                                                                 bindTitle:'费用名称',
+                                                                                                enable:!$parent.OrderEdit(),
                                                                                                 selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
                                                                                                 changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
                                                                 </my-inputselectbox>
+
                                                             </td>
 
                                                             <td width="120">
-                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),enable:!$parent.OrderEdit(),
                                                        bindField:DocDate,bindTitle:'报销日期'"></my-inputdatebox>
                                                             </td>
                                                             <td width="50">
@@ -338,16 +325,11 @@
                                                             <td width="100">
                                                                 <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
-                                                            <!--<td width="200">
-                                                                <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
-                                                            </td>-->
-                                                            <!--<td width="100">
-                                                                <input data-bind="value:Common.Utilities.isEmpty($data.Imgs())" />
-                                                            </td>-->
                                                             <td width="100">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder11-'+($index()+1),
                                                                                                 bindField:VatName,
                                                                                                 bindTitle:'发票类型',
+                                                                                                enable:!$parent.OrderEdit(),
                                                                                                 selectEvent:$parent.selectedVatEvent.bind($data,$data),
                                                                                                 changedEvent:$parent.changeVatEvent.bind($data,$data)">
                                                                 </my-inputselectbox>
@@ -392,7 +374,6 @@
                                                             <th width="30">#</th>
                                                             <th width="100">借款日期</th>
                                                             <th width="120">借款单据</th>
-                                                            <!--<th width="120">借款用途</th>-->
                                                             <th width="120">借款总额</th>
                                                             <th width="120">已还金额</th>
                                                             <th width="120">未还金额</th>
@@ -405,22 +386,13 @@
                                                             <th width="30" data-bind="text:$index()+1"></th>
 
                                                             <td width="100">
-                                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder2-'+($index()+1),
-                                                                                                bindField:DocEntry,
-                                                                                                bindTitle:'借款单据',
-                                                                                                selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
-                                                                                                changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
-                                                                </my-inputselectbox>-->
                                                                 <label data-bind="text:BorrowDate"></label>
                                                             </td>
 
                                                             <td width="120">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox3',bindField:$data.BorrowRequestDocEntry,bindTitle:'选择借款单',selectEvent:$parent.selectBorrowRequestEvent.bind($data,$data),
-                                                                           changedEvent:$parent.changeBorrowRequestEvent"></my-inputselectbox>
+                                                                           enable:!$parent.OrderEdit(),changedEvent:$parent.changeBorrowRequestEvent"></my-inputselectbox>
                                                             </td>
-                                                            <!--<td width="120">
-                                                                <label data-bind="text:BorrowReason"></label>
-                                                            </td>-->
                                                             <td width="120">
                                                                 <label data-bind="text:TotalAmount"></label>
                                                             </td>
@@ -481,22 +453,13 @@
 
                                                             <td width="100">
                                                                 <label data-bind="text:CompanyName"></label>
-                                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'+$index,bindField:$data.CompanyName,bindTitle:'所属公司',selectEvent:$parent.selectOrganizationNameEvent1.bind($data,$data),
-                                                                changedEvent:$parent.changeOrganizationNameEvent1"></my-inputselectbox>-->
                                                             </td>
                                                             <td width="120">
                                                                 <label data-bind="text:InvOrganizationName"></label>
-                                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'+$index,
-                                                                           bindField:$data.InvOrganizationName,
-                                                                           bindTitle:'部门',
-                                                                           selectEvent:$parent.selectOrganizationEvent1.bind($data,$data),
-                                                                           changedEvent:$parent.selectOrganizationEvent1.bind($data,$data)">
-                                                                </my-inputselectbox>-->
                                                             </td>
                                                             <td width="120">
-                                                                <!--<label data-bind="text:UserName"></label>-->
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox3',bindField:$data.UserName,bindTitle:'选择人员',selectEvent:$parent.selectUserNameEvent.bind($data,$data),
-                                                                           changedEvent:$parent.changeUserNameEvent"></my-inputselectbox>
+                                                                           changedEvent:$parent.changeUserNameEvent,enable:!$parent.OrderEdit()"></my-inputselectbox>
                                                             </td>
                                                             <td width="120">
                                                                 <input type="text" data-bind="value:Count,valueUpdate:'afterkeydown'" />
@@ -505,7 +468,7 @@
                                                                 <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
                                                             </td>
                                                             <td width="120">
-                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1),
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1),enable:!$parent.OrderEdit(),
                                                        bindField:DocDate,bindTitle:'分摊日期'"></my-inputdatebox>
                                                             </td>
                                                         </tr>
@@ -559,60 +522,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <!--<div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="row">
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">所属公司</label>
-                                                </div>
-                                                <div class="col-sm-10">
-                                                    <div class="input-class">
-                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:ReimbursementRequest.CompanyName,valueUpdate:'afterkeydown'" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="row">
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">所属部门</label>
-                                                </div>
-                                                <div class="col-sm-10">
-                                                    <div class="input-class">
-                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:ReimbursementRequest.OrganizationName,valueUpdate:'afterkeydown'" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>-->
                                 </div>
-
-                                <!--<div class="col-sm-2 col-sm-offset-1">
-                                    <div class="ReimbursementRequestImage">
-                                        <img id="HtmlStringTemplate-Attachment" class="ReimbursementRequestImage"
-                                             data-bind="attr:{src:ReimbursementRequest.Imgs},click:showAttaEvent.bind($element,$element)" />
-                                    </div>
-                                </div>-->
-                                <!--<div class="col-sm-1">-->
-                                <!--<div class="row">
-                                    <my-upload id="HtmlStringTemplate-upload"
-                                               params="element:'HtmlStringTemplate-upload'
-                                                        ,title:'上传附件'
-                                                        ,autoClosedUploadForm:true
-                                                        ,successCallback:uploadComplated
-                                                        ,allwaysShow:true" style="display:inline-block">上传</my-upload>
-                                </div>-->
-                                <!-- ko if:Common.Utilities.isEmpty(ReimbursementRequest.Imgs())===false-->
-                                <!--<div class="row">
-                                    <div class="col-sm-6" data-bind="visible:ReimbursementRequest.Imgs()">
-                                        <button type="button" class="btn btn-default btn-xs btn-block NoAuthorziation"
-                                                data-bind="click:downloadAttachmentEvent">
-                                            下载
-                                        </button>
-                                    </div>
-                                </div>-->
-                                <!-- /ko -->
-                                <!--</div>-->
                             </div>
                         </div>
                     </div>

@@ -90,11 +90,6 @@ define(['Enumerator', 'CostTypeModel', 'ChooseFormList'],
 
             //关闭
             self.closing = function (data, event) {
-
-                console.log(self.CostType);
-
-
-
                 var args = {
                     modelId: self.modelId,
                 };
@@ -150,7 +145,6 @@ define(['Enumerator', 'CostTypeModel', 'ChooseFormList'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        console.log(self.CostType);
                         Common.Utilities.ajax("api/CostType/Save", ko.toJSON(self.CostType),
                             //执行成功
                             function (response) {
@@ -194,8 +188,6 @@ define(['Enumerator', 'CostTypeModel', 'ChooseFormList'],
                 //添加事件
                 self.newEvent = function () {
                     try {
-                        console.log("")
-
                         CreateNewObject(myModel.CostType, "", self.CostType);
                     } catch (e) {
                         app.message(e);

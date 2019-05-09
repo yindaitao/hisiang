@@ -53,7 +53,6 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
                         else
                             app.loading(true);
                     });
-                    console.log(app.user.userId());
                     //gridView 加载数据
                     self.ReimbursementTypeGridView.dataLoading({
                         url: "api/ReimbursementType/GetRecords",
@@ -100,7 +99,6 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    console.log(self.ReimbursementTypeGridView.isSelected());
                     if (self.ReimbursementTypeGridView.isSelected() == true) {
                         app.message("是否删除选中的行？", "YesNo", function (result) {
                             if (result) {
@@ -174,7 +172,6 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
                         }
                     }
 
-                    console.log(handleDataList);
                     Common.Utilities.ajax("api/ReimbursementType/Save", ko.toJSON(handleDataList), function (response) {
 
                         self.ReimbursementTypeGridView.refresh();

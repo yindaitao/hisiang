@@ -113,8 +113,6 @@ define(function () {
 
         //选择行事件
         self.selectedLineCheckboxChangedEvent = function (line) {
-            console.log("TTTTTTTTTTTTT");
-            console.log(self.isSingle());
             try {
                 if (line.Choosed()) {
                     if (self.isSingle() === true) {

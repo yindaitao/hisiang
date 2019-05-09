@@ -61,6 +61,43 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 审批阶段更改,审核人修改原始单据操作
+        /// </summary>
+        /// <param name="diEntity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public new WebApiResponse ManagerSave(BusinesstravelRequest entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+
+            #region 判断业务单据是否有创建人和更新人
+            if ((entity is ISimple) == false)
+            {
+                if ((entity as IFields).CreatorId == 0)
+                {
+                    throw new Exception("此单据没有创建人，请检查数据，重新提交。");
+                }
+                if ((entity as IBusinessObjectStatus).Status != emBusinessObjectStatus.New)
+                {
+                    if ((entity as IFields).UpdatorId == 0)
+                    {
+                        throw new Exception("此单据没有更新人，请检查数据，重新提交。");
+                    }
+                }
+            }
+            #endregion
+            entity.UpdatorId = currentUserId;
+            entity.UpdateDate = DateTime.Now;
+            var result = parser.Save<BusinesstravelRequest>(entity);
+            if (!result.ResultFlag) { throw new Exception("失败:" + result.ResultMessage); }
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = entity
+            };
+        }
+
+        /// <summary>
         /// 更新申请单
         ///     1、先把源单据删除
         ///     2、再进行保存

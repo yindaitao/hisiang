@@ -814,8 +814,6 @@ MagicBox.GridView = function () {
     //加载数据
     var setData = function (entities) {
         try {
-            console.log("kan lists");
-            console.log(entities);
             if (parameters.isAuto) {
                 parameters.models(null);
                 parameters.models(entities);
@@ -846,8 +844,6 @@ MagicBox.GridView = function () {
                     var newNode = new parameters.model(child);
                     return newNode;
                 });
-                console.log("Mapping");
-                console.log(mapping);
                 parameters.models(mapping);
             }
             self.clearSelectedRow();

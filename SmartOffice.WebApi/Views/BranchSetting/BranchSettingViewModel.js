@@ -90,7 +90,6 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                         //gridView 加载数据状态
                         ko.computed(function () {
                             var State = self.BranchSettingLineGridView.loading();
-                            console.log($('.btnShowImages').length);
                             if (flagData() === true && State === false) {
                                 //if (self.BranchSetting.Canceled() === "Yes"//单据已取消
                                 //    || self.BranchSetting.DocStatus() === "Close"//单据已关闭
@@ -279,7 +278,6 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                         //if (self.BranchSetting.UIStatus() === "Modify") {
                         //    submitUrl = "api/BranchSetting/Update";
                         //}
-                        console.log(self.BranchSetting);
                         Common.Utilities.ajax(submitUrl, ko.toJSON(self.BranchSetting),
 
                             //执行成功

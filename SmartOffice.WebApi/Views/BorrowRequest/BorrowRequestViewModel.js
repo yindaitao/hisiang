@@ -289,23 +289,18 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                                     self.OrderEdit(false);
                                     if (self.BorrowRequest.Approve() === "Yes") {
                                         self.OrderEdit(true);
-                                        console.log("1");
                                     }
                                     if (self.BorrowRequest.Canceled() === "Yes") {
                                         self.OrderEdit(true);
-                                        console.log("2");
                                     }
                                     if (self.BorrowRequest.ApproveStatus() === "Pending" || self.BorrowRequest.ApproveStatus() === "Approved") {
                                         self.OrderEdit(true);
-                                        console.log("3");
                                     }
                                     if (self.BorrowRequest.Closed() === "Yes" && self.BorrowRequest.DocStatus() === "Close") {
                                         self.OrderEdit(true);
-                                        console.log("4");
                                     }
                                     if (self.BorrowRequest.FinalState() === "Finish") {
                                         self.OrderEdit(true);
-                                        console.log("5");
                                     }
                                     app.message("保存成功！");
                                 }

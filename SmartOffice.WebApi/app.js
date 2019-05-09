@@ -520,7 +520,6 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                 self.SocketMessageFunction = function (response) {
                     try {
                         var message = response.data;
-                        console.log(JSON.stringify(message));
                         if (Common.Utilities.isEmpty(message)) return;
 
                         if (message.substr(0, 3) === "IM:") {

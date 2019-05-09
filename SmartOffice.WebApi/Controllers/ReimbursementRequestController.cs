@@ -85,6 +85,27 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
+        [Route("api/ReimbursementRequest/ManagerAdd")]
+        public WebApiResponse ManagerAdd(ReimbursementRequest Entity)
+        {
+            try
+            {
+                var manager = new ReimbursementRequestManager();
+                return manager.ManagerSave(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
         [Route("api/ReimbursementRequest/Update")]
         public WebApiResponse Update(ReimbursementRequest Entity)
         {
