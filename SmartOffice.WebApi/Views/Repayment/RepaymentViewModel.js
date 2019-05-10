@@ -24,6 +24,12 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
             //有需要保存的数据
             self.isSave = myModel.Status;
 
+            //是否有复核权限
+            self.iscfo = ko.observable(false);
+            if (app.user.isCFO() === "Yes" || app.user.userType() === "Manager") {
+                self.iscfo(true);
+            }
+
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
 
@@ -249,6 +255,10 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                 };
                 //完结事件(完结处理)
                 self.finalEvent = function () {
+                    if (Common.Utilities.isEmpty(self.Repayment.ImgName())) {
+                        app.message("请上传票据");
+                        return false;
+                    }
                     try {
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
@@ -269,9 +279,11 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
 
                 //复核处理
                 self.DoInspectAgain = function () {
+
                     app.loading(true);
                     self.Repayment.IsInspectAgain("Yes");
                     self.Repayment.InspectUserId(app.user.userId());
+                    self.Repayment.InspectUserName(app.user.userName());
                     self.Repayment.UIStatus("Modify");
                     self.saveEvent();
                 };
@@ -435,13 +447,14 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
 
 
                         //上传文件
-                        self.uploadComplatedEvent = function (line, fileObject) {
+                        self.uploadComplatedEvent = function (fileObject) {
                             try {
                                 var files = "";
-                                if (Common.Utilities.isEmpty(line.Imgs()) === false) {
-                                    files = line.Imgs();
+                                if (Common.Utilities.isEmpty(self.Repayment.Imgs()) === false) {
+                                    files = self.Repayment.Imgs();
                                 }
-                                line.Imgs(files + fileObject[0].filePath + "|");
+                                self.Repayment.Imgs(files + fileObject[0].filePath);
+                                self.Repayment.ImgName(files + fileObject[0].rawFileName);
                             } catch (e) {
                                 app.message(e);
                             }
@@ -685,10 +698,14 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                 { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
                                 { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },,
+                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
                                 { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                            ];
+                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" }];
+
+                            if (conditions.length > 0) {
+                                conds = conditions;
+                            }
+
                             var args = {
                                 url: "api/BorrowRequest/GetRecords",
                                 isSingle: true,

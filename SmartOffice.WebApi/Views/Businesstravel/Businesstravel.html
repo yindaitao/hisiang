@@ -14,11 +14,20 @@
                 <div class="viewform-body small">
                     <div class="Businesstravel-frame">
                         <div class="row">
-                            <!--ko if:(Businesstravel.IsInspectAgain()==='No'||Businesstravel.IsInspectAgain()===''||Businesstravel.IsInspectAgain()===undefined)&&iscfo-->
+                            <!--ko if:(Businesstravel.IsInspectAgain()==='No'||Businesstravel.IsInspectAgain()===''||Businesstravel.IsInspectAgain()===undefined)&&iscfo()&&Businesstravel.Canceled()!=='Yes'-->
                             <div class="col-sm-9">
                                 <input name="InspectAgainBox" type="checkbox" data-bind="checked:IsInspectAgainFlag,attr:{disabled:IsInspectAgainFlag}" />复核
                             </div>
                             <!-- /ko -->
+                            <!--ko if:(Businesstravel.IsInspectAgain()==='No'||Businesstravel.IsInspectAgain()===''||Businesstravel.IsInspectAgain()===undefined)&&!iscfo()&&Businesstravel.Canceled()!=='Yes'-->
+                            <div class="col-sm-9">
+                                <input name="InspectAgainBox" disabled type="checkbox" />未复核
+                            </div>
+                            <!-- /ko -->
+                            <!-- /ko -->
+                            <!--ko if:Businesstravel.Canceled()==='Yes'-->
+                            <div class="col-sm-9"></div>
+                            <!--/ko-->
                             <!--ko if:Businesstravel.IsInspectAgain()==='Yes'-->
                             <div class="col-sm-9">
                                 <!-- ko if:(Businesstravel.Closed()==='No' && Businesstravel.DocStatus()==='Open'&&Businesstravel.Canceled()==='No') -->

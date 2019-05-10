@@ -22,9 +22,14 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState  FinalState { get; set; }
+        
+        /// <summary>
         /// 还款方式
         /// </summary>
-        Enumerator.emRePayType  RePayType { get; set; }
+        Enumerator.emPayType  RePayType { get; set; }
         
         /// <summary>
         /// 部门编码
@@ -50,6 +55,11 @@ namespace SmartOffice.Models
         /// 图片路径
         /// </summary>
         System.String  Imgs { get; set; }
+        
+        /// <summary>
+        /// 图片名称
+        /// </summary>
+        System.String  ImgName { get; set; }
         
         /// <summary>
         /// 还款日期
@@ -105,30 +115,25 @@ namespace SmartOffice.Models
         /// 基础单据
         /// </summary>
         System.Int32?  BaseEntry { get; set; }
-
+        
         /// <summary>
         /// 是否复核
         /// </summary>
-        Enumerator.emIsRepaymentBorrow IsInspectAgain { get; set; }
-      
+        Enumerator.emIsRepaymentBorrow  IsInspectAgain { get; set; }
+        
         /// <summary>
-        /// 复核人ID
+        /// 复核人Id
         /// </summary>
-        System.Int32? InspectUserId { get; set; }
-
+        System.Int32?  InspectUserId { get; set; }
+        
         /// <summary>
         /// 复核人名称
         /// </summary>
-        System.String InspectUserName { get; set; }
-
-        /// <summary>
-        /// 最终状态
-        /// </summary>
-        Enumerator.emFinalState FinalState { get; set; }
-
+        System.String  InspectUserName { get; set; }
+        
         #endregion
         #region Collection
-
+		
         /// <summary>
         /// 还款明细行集合
         /// </summary>

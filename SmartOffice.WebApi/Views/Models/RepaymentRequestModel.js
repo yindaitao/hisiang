@@ -23,8 +23,9 @@ define([], function () {
 			
 			self.Status = ko.observable(false);
 
-		    //不记录按钮状态的属性
-			self._LastAmount = ko.observable(0);//剩余借款
+            //不记录按钮状态的属性
+            self._LastAmount = ko.observable(0);//剩余借款
+			
 			//单据编号
 			self.DocEntry = ko.observable(entity.DocEntry);
 			self.DocEntry.subscribe(function (oldValue) {
@@ -668,6 +669,21 @@ define([], function () {
 					}
 				}
 			}, self.Imgs);
+			
+			//图片名称
+			self.ImgName = ko.observable(entity.ImgName);
+			self.ImgName.subscribe(function (oldValue) {
+				//todo
+			}, self.ImgName, "beforeChange");
+			self.ImgName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ImgName);
 			
 			//还款日期
 			self.DocDate = ko.observable(entity.DocDate);

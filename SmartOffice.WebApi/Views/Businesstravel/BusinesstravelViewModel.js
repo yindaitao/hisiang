@@ -450,6 +450,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                     app.loading(true);
                     self.Businesstravel.IsInspectAgain("Yes");
                     self.Businesstravel.InspectUserId(app.user.userId());
+                    self.Businesstravel.InspectUserName(app.user.userName());
                     self.Businesstravel.UIStatus("Modify");
                     self.saveEvent();
                 };

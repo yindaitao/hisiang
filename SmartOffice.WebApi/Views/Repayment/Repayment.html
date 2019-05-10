@@ -14,11 +14,19 @@
                 <div class="viewform-body small">
                     <div class="Repayment-frame">
                         <div class="row">
-                            <!--ko if:(Repayment.IsInspectAgain()==='No'||Repayment.IsInspectAgain()===''||Repayment.IsInspectAgain()===undefined)-->
+                            <!--ko if:(Repayment.IsInspectAgain()==='No'||Repayment.IsInspectAgain()===''||Repayment.IsInspectAgain()===undefined)&&iscfo()&&Repayment.Canceled()!=='Yes'-->
                             <div class="col-sm-9">
                                 <input name="InspectAgainBox" type="checkbox" data-bind="checked:IsInspectAgainFlag,attr:{disabled:IsInspectAgainFlag}" />复核
                             </div>
                             <!-- /ko -->
+                            <!--ko if:(Repayment.IsInspectAgain()==='No'||Repayment.IsInspectAgain()===''||Repayment.IsInspectAgain()===undefined)&&!iscfo()&&Repayment.Canceled()!=='Yes'-->
+                            <div class="col-sm-9">
+                                <input name="InspectAgainBox" disabled type="checkbox" />未复核
+                            </div>
+                            <!-- /ko -->
+                            <!--ko if:Repayment.Canceled()==='Yes'-->
+                            <div class="col-sm-9"></div>
+                            <!--/ko-->
                             <!--ko if:Repayment.IsInspectAgain()==='Yes'-->
                             <div class="col-sm-9">
                                 <!-- ko if:(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open'&&Repayment.Canceled()==='No') -->
@@ -132,10 +140,42 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row" data-bind="visible:Repayment.IsInspectAgain()=='Yes'">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-sm-1">
+                                                <label class="control-label">上传凭证</label>
+                                            </div>
+                                            <div class="col-sm-11">
+                                                <my-upload id="HtmlStringTemplate-upload2" data-bind="visible:Common.Utilities.isEmpty(Repayment.ImgName())"
+                                                           params="element:'HtmlStringTemplate-upload2'
+                                                                           ,title:'上传票据'
+                                                                           ,uploadType:'.pdf'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,successCallback:uploadComplatedEvent">
+                                                </my-upload>
+                                                &nbsp;&nbsp;
+                                                <a data-bind="text:Repayment.ImgName,attr:{href:Repayment.Imgs()}" target="view_window"></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--<div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">凭证名称</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <a data-bind="text:Repayment.ImgName,attr:{href:Repayment.Imgs()}" target="view_window"></a>
+                                            </div>
+                                        </div>
+                                    </div>-->
+                                </div>
+                            </div>
                             <div class="row">
                                 <div class="row">
-                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                    <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>-->
                                     <span>
                                         <label class="control-label">还款合计(CNY)</label>
                                         <span style="color:red;" data-bind="text:sum.amountJK()"></span>

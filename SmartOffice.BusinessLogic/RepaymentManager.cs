@@ -68,6 +68,8 @@ namespace SmartOffice.BusinessLogic
                     if (flag == 2)
                     {
                         (_Entity as RepaymentRequest).FinalState = Enumerator.emFinalState.Finish;
+                        (_Entity as RepaymentRequest).Imgs = Entity.Imgs;//财务收款收据
+                        (_Entity as RepaymentRequest).ImgName = Entity.ImgName;//财务收款收据
                         #region 重新计算借款剩余情况
                         if (_Entity.RepaymentRequestLines.Count() > 0)
                         {

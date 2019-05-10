@@ -24,7 +24,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 还款方式
         /// </summary>
-        Enumerator.emRePayType RePayType { get; set; }
+        Enumerator.emPayType  RePayType { get; set; }
         
         /// <summary>
         /// 最终状态
@@ -55,6 +55,11 @@ namespace SmartOffice.Models
         /// 图片路径
         /// </summary>
         System.String  Imgs { get; set; }
+        
+        /// <summary>
+        /// 图片名称
+        /// </summary>
+        System.String  ImgName { get; set; }
         
         /// <summary>
         /// 还款日期

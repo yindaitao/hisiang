@@ -172,10 +172,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "RePayType", DbType = typeof(String), DefaultValue = "B")]
-        public Enumerator.emRePayType RePayType
+        public Enumerator.emPayType RePayType
         {
-            get { return this.GetPropertyValue<Enumerator.emRePayType>("RePayType"); }
-            set { this.SetPropertyValue<Enumerator.emRePayType>("RePayType", value); }
+            get { return this.GetPropertyValue<Enumerator.emPayType>("RePayType"); }
+            set { this.SetPropertyValue<Enumerator.emPayType>("RePayType", value); }
         }
         
         /// <summary>
@@ -270,6 +270,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Imgs"); }
             set { this.SetPropertyValue<System.String>("Imgs", value); }
+        }
+        
+        /// <summary>
+        /// 图片名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ImgName", DbType = typeof(String))]
+        public System.String ImgName
+        {
+            get { return this.GetPropertyValue<System.String>("ImgName"); }
+            set { this.SetPropertyValue<System.String>("ImgName", value); }
         }
         
         /// <summary>

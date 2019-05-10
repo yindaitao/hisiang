@@ -47,13 +47,23 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
             //冲销明细
             self.RepaymentBorrowDetailLines = ko.observableArray();
 
-            ////标记借款金额
-            //self.AmountStatus = {
-            //    isAmount: ko.observable(0)
-            //};
-            //self.AmountStatus.isAmount.subscribe(function (value) {
-            //    console.log("YYYYYYYTTTTUUUUUUU");
-            //});
+            //是否复核
+            self.IsInspectAgainFlag = ko.observable(false);
+            self.IsInspectAgainFlag.subscribe(function (val) {
+                if (self.Borrow.IsInspectAgain() === "No" || self.Borrow.IsInspectAgain() === "N") {
+                    if (val) {
+                        app.message("确定复核?", "YesNo", function (result) {
+                            if (result) {
+                                //app.BusinesstravelClose(args);
+                                self.DoInspectAgain();
+                            }
+                            else {
+                                self.IsInspectAgainFlag(false);
+                            }
+                        });
+                    }
+                }
+            });
 
 
 
@@ -104,6 +114,10 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                                 self.OrderEdit(true);  //
                                             } else {
                                                 self.OrderEdit(false);
+                                            }
+
+                                            if (self.Borrow.IsInspectAgain() === "Yes" || self.Borrow.IsInspectAgain() === "Y") {
+                                                self.IsInspectAgainFlag(true);
                                             }
                                         }
                                         flagData(true);
@@ -269,6 +283,16 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                     } catch (e) {
                         app.message(e);
                     }
+                };
+
+                //复核处理
+                self.DoInspectAgain = function () {
+                    app.loading(true);
+                    self.Borrow.IsInspectAgain("Yes");
+                    self.Borrow.InspectUserId(app.user.userId());
+                    self.Borrow.InspectUserName(app.user.userName());
+                    self.Borrow.UIStatus("Modify");
+                    self.saveEvent();
                 };
 
                 //被删除行的集合
