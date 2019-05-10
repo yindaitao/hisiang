@@ -194,7 +194,18 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emUserType>("UserType"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emUserType>("UserType", value); }
         }
-        
+
+        /// <summary>
+        /// 是否首席财务官
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsCFO", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo IsCFO
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsCFO"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsCFO", value); }
+        }
+
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>

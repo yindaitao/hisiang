@@ -840,6 +840,8 @@ MagicBox.GridView = function () {
                         if (child.Approve === "No") {
                             if (child.ApproveStatus === "Rejected") {
                                 child.ApproveStatus === "Rejected";
+                            } else if (child.ApproveStatus === "Approved") {
+                                child.ApproveStatus = "Approved";
                             } else {
                                 child.ApproveStatus = "Draftsaving";
                             }

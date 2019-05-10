@@ -101,6 +101,7 @@ define(["Platform", "ChooseFormList", "/components/ChooseFormList/ChooseFormList
                     app.user.organization(persistentData.OrganizationCode);
                     app.user.organizationname(persistentData.OrganizationName);
                     app.user.userType(persistentData.UserType);
+                    app.user.isCFO(persistentData.IsCFO );
                     app.LoginClose();
                     //加载显示平台
                     loadShowPlatform();

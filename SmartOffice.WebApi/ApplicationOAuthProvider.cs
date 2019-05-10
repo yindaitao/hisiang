@@ -115,6 +115,7 @@ namespace MagicBox.Providers
                 claims.Add(new Claim("CompanyName", user.CompanyName == null ? "" : user.CompanyName));
                 claims.Add(new Claim("OrganizationCode", user.OrganizationCode == null ? "" : user.OrganizationCode));
                 claims.Add(new Claim("UserType", user.UserType.ToString()));
+                claims.Add(new Claim("IsCFO", user.IsCFO.ToString()));
 
                 //Bearer授权
                 ClaimsIdentity oAuthIdentity = new ClaimsIdentity(claims, OAuthDefaults.AuthenticationType);
@@ -134,7 +135,8 @@ namespace MagicBox.Providers
                         { "OrganizationCode", user.OrganizationCode.ToString() },
                         { "OrganizationName", user.OrganizationName.ToString() },
                         { "UserType", user.UserType.ToString() },
-                    });
+                        { "IsCFO",user.IsCFO.ToString()}
+                });
 
                 //添加授权状态
                 AuthenticationTicket ticket = new AuthenticationTicket(oAuthIdentity, properties);

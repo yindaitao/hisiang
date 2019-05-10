@@ -19,7 +19,7 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
 
             //业务 Model
             var myModel = new userModel();
-            
+
             //有需要保存的数据
             self.isSave = myModel.Status;
 
@@ -68,7 +68,7 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
                             self.UserTypeList.push({ Code: "User", Name: "用户账号", });
                             break;
                     }
-                
+
                     {
                         //根据组织机构获取部门信息
                     }
@@ -126,6 +126,7 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
                 bindUIModel.Activated("Yes");
+                bindUIModel.IsCFO("No");
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
             }
@@ -220,7 +221,7 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
                         var reg = new RegExp("HtmlStringTemplate", "g");
                         var newString = self.modelId;
                         htmlContent = htmlContent.replace(reg, newString);
-                        
+
                         var criteria = {
                             type: "Search",
                             Parameter: {

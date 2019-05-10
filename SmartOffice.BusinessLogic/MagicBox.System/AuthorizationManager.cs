@@ -57,6 +57,12 @@ namespace MagicBox.BusinessLogic
             con.FieldName = "OrganizationCode";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = OrganizationCode;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "Activated";
+            con.ConditionValue = "Y";
+            con.Operation = emOperateSymbol.EQUAL;
+
             var result = parser.Search<IUser>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             return result.BusinessObjects;

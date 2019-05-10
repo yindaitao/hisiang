@@ -256,6 +256,8 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                 self.Repayment.Canceled("No");
                                 self.Repayment.Closed("Yes");
                                 self.Repayment.DocStatus("Close");
+                                self.Repayment.ApproveStatus("Approved");
+                                self.Repayment.FinalState("Finish");
                                 self.Repayment.UIStatus("Modify");
                                 self.saveEvent();
                             }
@@ -281,6 +283,10 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                             if (result) {
                                 app.loading(true);
                                 self.Repayment.Canceled("Yes");
+                                self.Repayment.ApproveStatus("Rejected");
+                                self.Repayment.FinalState("Finish");
+                                self.Repayment.UpdatorId(app.user.userId());
+                                self.Repayment.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Repayment.UIStatus("Modify");
                                 self.saveEvent();
                             }

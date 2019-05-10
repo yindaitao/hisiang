@@ -37,6 +37,11 @@ namespace SmartOffice.Models
         System.String  AcceptingUnit { get; set; }
         
         /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState  FinalState { get; set; }
+        
+        /// <summary>
         /// 部门编码
         /// </summary>
         System.String  OrganizationCode { get; set; }
@@ -85,12 +90,7 @@ namespace SmartOffice.Models
         /// 单据还款状态
         /// </summary>
         Enumerator.emItemStatus  ItemStatus { get; set; }
-
-        /// <summary>
-        /// 最终状态
-        /// </summary>
-        Enumerator.emFinalState FinalState { get; set; }
-
+        
         /// <summary>
         /// 未清金额
         /// </summary>
@@ -125,6 +125,21 @@ namespace SmartOffice.Models
         /// 基础单据
         /// </summary>
         System.Int32?  BaseEntry { get; set; }
+        
+        /// <summary>
+        /// 是否复核
+        /// </summary>
+        Enumerator.emIsRepaymentBorrow  IsInspectAgain { get; set; }
+        
+        /// <summary>
+        /// 复核人Id
+        /// </summary>
+        System.Int32?  InspectUserId { get; set; }
+        
+        /// <summary>
+        /// 复核人名称
+        /// </summary>
+        System.String  InspectUserName { get; set; }
         
         /// <summary>
         /// 付费的客户公司Id

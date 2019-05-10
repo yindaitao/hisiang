@@ -14,9 +14,14 @@
                 <div class="viewform-body small">
                     <div class="Reimbursement-frame">
                         <div class="row">
-                            <!--ko if:(Reimbursement.IsInspectAgain()==='No'||Reimbursement.IsInspectAgain()===''||Reimbursement.IsInspectAgain()===undefined)-->
+                            <!--ko if:(Reimbursement.IsInspectAgain()==='No'||Reimbursement.IsInspectAgain()===''||Reimbursement.IsInspectAgain()===undefined)&&iscfo-->
                             <div class="col-sm-9">
                                 <input name="InspectAgainBox" type="checkbox" data-bind="checked:IsInspectAgainFlag,attr:{disabled:IsInspectAgainFlag}" />复核
+                            </div>
+                            <!-- /ko -->
+                            <!--ko if:(Reimbursement.IsInspectAgain()==='No'||Reimbursement.IsInspectAgain()===''||Reimbursement.IsInspectAgain()===undefined)&&!iscfo()-->
+                            <div class="col-sm-9">
+                                <input name="InspectAgainBox" disabled type="checkbox" />未复核
                             </div>
                             <!-- /ko -->
                             <!--ko if:Reimbursement.IsInspectAgain()==='Yes'-->

@@ -31,6 +31,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                 organization: ko.observable(),//存储用户部门
                 organizationname: ko.observable(),//存储用户部门(名称)
                 userType: ko.observable(),//用户类型
+                isCFO: ko.observable(),//是否首席财务官
             };
 
             //系统设置
@@ -385,7 +386,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                                     self.user.organization(data.OrganizationCode);
                                     self.user.organization(data.OrganizationName);
                                     self.user.userType(data.UserType);
-
+                                    app.user.isCFO(persistentData.IsCFO);
 
                                     //注册Platform
                                     self.register({

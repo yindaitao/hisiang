@@ -935,7 +935,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
                                 ];
-                                if (conditions) {
+                                if (conditions.length > 0) {
                                     conds = conditions;
                                 }
                                 var args = {
@@ -1520,7 +1520,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 //{ FieldName: "DataType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
                             ];
-                            if (conditions) {
+                            if (conditions.length > 0) {
                                 conds = conditions;
                             }
                             var args = {

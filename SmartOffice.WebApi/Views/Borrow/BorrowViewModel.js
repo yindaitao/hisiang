@@ -29,6 +29,12 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
             //有需要保存的数据
             self.isSave = myModel.Status;
 
+            //是否有复核权限
+            self.iscfo = ko.observable(false);
+            if (app.user.isCFO() === "Yes" || app.user.userType() === "Manager") {
+                self.iscfo(true);
+            }
+
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
 
@@ -221,6 +227,10 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                             if (result) {
                                 app.loading(true);
                                 self.Borrow.Canceled("Yes");
+                                self.Borrow.ApproveStatus("Rejected");
+                                self.Borrow.FinalState("Finish");
+                                self.Borrow.UpdatorId(app.user.userId());
+                                self.Borrow.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Borrow.UIStatus("Modify");
                                 self.saveEvent();
                             }
@@ -248,6 +258,7 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                 self.Borrow.Canceled("No");
                                 self.Borrow.Closed("Yes");
                                 self.Borrow.DocStatus("Close");
+                                self.Borrow.ApproveStatus("Approved");
                                 self.Borrow.FinalState("Finish");
                                 self.Borrow.UIStatus("Modify");
                                 self.Borrow.UpdatorId(app.user.userId());

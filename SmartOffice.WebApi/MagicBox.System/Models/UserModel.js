@@ -294,7 +294,22 @@ define([], function () {
 					}
 				}
 			}, self.UserType);
-			
+
+            //是否首席财务官
+            self.IsCFO = ko.observable(entity.IsCFO);
+            self.IsCFO.subscribe(function (oldValue) {
+                //todo
+            }, self.IsCFO, "beforeChange");
+            self.IsCFO.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsCFO);
+
 			//付费的客户公司Id
 			self.CompanyId = ko.observable(entity.CompanyId);
 			self.CompanyId.subscribe(function (oldValue) {

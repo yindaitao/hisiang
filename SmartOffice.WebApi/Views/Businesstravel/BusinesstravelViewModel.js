@@ -24,6 +24,12 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
             //有需要保存的数据
             self.isSave = myModel.Status;
 
+            //是否有复核权限
+            self.iscfo = ko.observable(false);
+            if (app.user.isCFO() === "Yes" || app.user.userType() === "Manager") {
+                self.iscfo(true);
+            }
+
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
 
@@ -405,6 +411,10 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                             if (result) {
                                 app.loading(true);
                                 self.Businesstravel.Canceled("Yes");
+                                self.Businesstravel.ApproveStatus("Rejected");
+                                self.Businesstravel.FinalState("Finish");
+                                self.Businesstravel.UpdatorId(app.user.userId());
+                                self.Businesstravel.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Businesstravel.UIStatus("Modify");
                                 self.saveEvent();
                             }
@@ -422,6 +432,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                 self.Businesstravel.Canceled("No");
                                 self.Businesstravel.Closed("Yes");
                                 self.Businesstravel.DocStatus("Close");
+                                self.Businesstravel.ApproveStatus("Approved");
                                 self.Businesstravel.FinalState("Finish");
                                 self.Businesstravel.UIStatus("Modify");
                                 self.Businesstravel.UpdatorId(app.user.userId());

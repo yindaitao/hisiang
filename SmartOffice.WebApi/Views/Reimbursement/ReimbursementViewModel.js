@@ -24,6 +24,12 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
             //有需要保存的数据
             self.isSave = myModel.Status;
 
+            //是否有复核权限
+            self.iscfo = ko.observable(false);
+            if (app.user.isCFO() === "Yes" || app.user.userType() === "Manager") {
+                self.iscfo(true);
+            }
+
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
 
@@ -402,6 +408,10 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                             if (result) {
                                 app.loading(true);
                                 self.Reimbursement.Canceled("Yes");
+                                self.Reimbursement.ApproveStatus("Rejected");
+                                self.Reimbursement.FinalState("Finish");
+                                self.Reimbursement.UpdatorId(app.user.userId());
+                                self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Reimbursement.UIStatus("Modify");
                                 self.saveEvent();
                             }
@@ -419,10 +429,11 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                                 self.Reimbursement.Canceled("No");
                                 self.Reimbursement.Closed("Yes");
                                 self.Reimbursement.DocStatus("Close");
+                                self.Reimbursement.ApproveStatus("Approved");
                                 self.Reimbursement.FinalState("Finish");
-                                self.Reimbursement.UIStatus("Modify");
                                 self.Reimbursement.UpdatorId(app.user.userId());
                                 self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
+                                self.Reimbursement.UIStatus("Modify");
                                 self.saveEvent();
                             }
                         });
@@ -436,6 +447,7 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                     app.loading(true);
                     self.Reimbursement.IsInspectAgain("Yes");
                     self.Reimbursement.InspectUserId(app.user.userId());
+                    self.Reimbursement.InspectUserName(app.user.userName());
                     self.Reimbursement.UIStatus("Modify");
                     self.saveEvent();
                 };
