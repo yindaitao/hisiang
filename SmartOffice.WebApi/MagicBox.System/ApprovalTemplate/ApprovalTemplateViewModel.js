@@ -215,6 +215,9 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                             else {
                                 options.Models.push(new myModel.ApprovalTemplate(response.data));
                                 // self.newEvent();
+                                if (options.callback) {
+                                    options.callback();
+                                }
                             }
                             app.message("保存成功！");
                         }

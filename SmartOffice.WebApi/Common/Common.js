@@ -274,7 +274,6 @@ Common.Utilities = new function () {
                 modelForm: formType,//模态窗体
             };
             var margeArgs = Object.assign(args, options);
-
             options.app["navigateTo" + options.BusinessObjectName](margeArgs);
         }
         catch (e) {

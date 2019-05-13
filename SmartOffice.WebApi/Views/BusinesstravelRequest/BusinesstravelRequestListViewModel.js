@@ -179,7 +179,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'BusinesstravelRequestViewMo
             //添加事件
             self.newEvent = function () {
                 try {
-                    app.loading(true);
                     var args = {
                         app: app,
                         BusinessObjectName: "BusinesstravelRequest",
@@ -188,6 +187,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'BusinesstravelRequestViewMo
                         Method: "New",//New And Search
                         Models: self.BusinesstravelRequestList,
                         baseObject: null,
+                        callback: function () {
+                            self.BusinesstravelRequestListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

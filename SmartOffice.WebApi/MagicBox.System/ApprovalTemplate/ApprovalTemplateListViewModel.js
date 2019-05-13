@@ -53,6 +53,9 @@ define(['Enumerator', 'ApprovalTemplateModel', 'ApprovalTemplateViewModel'],
                             Conditions: [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
                                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
+                            ],
+                            Sorts: [
+                                { FieldName: "CreateDate", type: "Descending" }
                             ]
                         },
                     });
@@ -86,6 +89,9 @@ define(['Enumerator', 'ApprovalTemplateModel', 'ApprovalTemplateViewModel'],
                         html: "MagicBox.System/ApprovalTemplate/ApprovalTemplate.html",
                         Models: self.ApprovalTemplateList,
                         baseObject: value,
+                        callback: function () {
+                            self.ApprovalTemplateListGridView.refresh();
+                }
                     };
 
                     Common.Utilities.show(args);
@@ -109,6 +115,9 @@ define(['Enumerator', 'ApprovalTemplateModel', 'ApprovalTemplateViewModel'],
                             Conditions: [
                                 { FieldName: "Code", Operation: "EQUAL", ConditionValue: code },
                             ],
+                            Sorts: [
+                                { FieldName: "CreateDate", type: "Descending" }
+                            ]
                         },
                     };
 
@@ -132,6 +141,9 @@ define(['Enumerator', 'ApprovalTemplateModel', 'ApprovalTemplateViewModel'],
                                             LoadChildren: "NoLoad",
                                             Conditions: [
                                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                                            ],
+                                            Sorts: [
+                                                { FieldName: "CreateDate", type: "Descending" }
                                             ]
                                         },
                                     });
@@ -164,6 +176,9 @@ define(['Enumerator', 'ApprovalTemplateModel', 'ApprovalTemplateViewModel'],
                         Method: "New",//New And Search
                         Models: self.ApprovalTemplateList,
                         baseObject: null,
+                        callback: function () {
+                            self.ApprovalTemplateListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {
@@ -198,6 +213,9 @@ define(['Enumerator', 'ApprovalTemplateModel', 'ApprovalTemplateViewModel'],
                             LoadChildren: "NoLoad",
                             Conditions: [
                                { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue }
+                            ],
+                            Sorts: [
+                                { FieldName: "CreateDate", type: "Descending" }
                             ]
                         },
                     });
