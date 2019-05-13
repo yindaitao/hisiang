@@ -24,6 +24,9 @@
                                 <!-- ko if:RepaymentRequest.Approve()!=="Yes"||(RepaymentRequest.Approve()==="Yes"&&RepaymentRequest.ApproveStatus()==='Rejected') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
                                 <!-- /ko -->
+                                <!-- ko if:isSave&&canEditData -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent">保 存</button>
+                                <!-- /ko -->
                                 <!-- ko if: (RepaymentRequest.Closed()==='Yes' && RepaymentRequest.DocStatus()==='Close')-->
                                 <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent ,enable:isSave()===false" disabled="">打印</button>-->
                                 <!-- /ko -->
@@ -93,7 +96,7 @@
                                                 <label class="control-label">还款金额</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text"  placeholder="还款金额" data-bind="value:RepaymentRequest.Amount,valueUpdate:'afterkeydown'" />
+                                                <input class="form-control input-text input-xs" type="text" placeholder="还款金额" data-bind="value:RepaymentRequest.Amount,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
@@ -134,7 +137,7 @@
                                             <div class="col-sm-10">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:RepaymentRequest.InvOrganizationName,bindTitle:'所属部门',selectEvent:OrganizationParentEvent,
                                                 changedEvent:OrganizationParentEvent"></my-inputselectbox>
-                                                
+
                                             </div>
                                         </div>
                                     </div>
@@ -173,7 +176,7 @@
                                                 </td>
                                                 <td width="120">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox3',bindField:$data.BorrowRequestDocEntry,bindTitle:'选择借款单',selectEvent:$parent.selectBorrowRequestEvent.bind($data,$data),
-                                                                           changedEvent:$parent.changeBorrowRequestEvent"></my-inputselectbox>
+                                                                           changedEvent:$parent.changeBorrowRequestEvent,enable:!$parent.OrderEdit(),"></my-inputselectbox>
                                                 </td>
                                                 <td width="50">
                                                     <label data-bind="text:TotalAmount"></label>

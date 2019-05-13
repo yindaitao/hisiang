@@ -33,6 +33,13 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
             //列表
             self.RepaymentRequestLineGridView = new MagicBox.GridView();
 
+            self.canEditData = ko.observable(false);
+            if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                self.isSave(true);
+                self.canEditData(true);
+                self.OrderEdit(false);
+            }
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -90,7 +97,6 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                         //gridView 加载数据状态
                         ko.computed(function () {
                             var State = self.RepaymentRequestLineGridView.loading();
-                            console.log($('.btnShowImages').length);
                             if (flagData() === true && State === false) {
                                 if (self.RepaymentRequest.Canceled() === "Yes"//单据已取消
                                     || self.RepaymentRequest.DocStatus() === "Close"//单据已关闭
@@ -101,11 +107,9 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                         && self.RepaymentRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
                                     self.OrderEdit(true);  //
-
-                                    //$("#showImgsWindow").removeAttr("disabled");
-                                    $('.btnShowImages').each(function (index, data) {
-                                        $(data).removeAttr("disabled");
-                                    });
+                                    if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                        self.OrderEdit(false);
+                                    }
 
                                 } else {
                                     self.OrderEdit(false);
@@ -128,7 +132,6 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                         ko.computed(function () {
                             self.sum.amount(0);//金额
                             self.sum.amountJK(0);
-                            var _uiStatus = ""; var _status = "";
                             var _uiStatus = ""; var _status = "";
                             //冲销总金额合计
                             ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
@@ -250,26 +253,30 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                             app.message("请选择所属公司");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.RepaymentRequest.Amount()) || self.RepaymentRequest.Amount() == 0) {
+                        if (Common.Utilities.isEmpty(self.RepaymentRequest.Amount()) || self.RepaymentRequest.Amount() === 0) {
                             app.message("还款金额不能为空！");
                             return false;
                         }
-                        else {
-                            if (self.RepaymentRequest.Amount() !== self.sum.amountJK()) {
-                                app.message("还款金额必须与添加行的还款合计相同！");
-                                return false;
-                            }
-                        }
+                        //if (!Common.Utilities.isEmpty(self.RepaymentRequest.Amount()) && self.RepaymentRequest.Amount() >= 0) {
+                        //    if (self.RepaymentRequest.Amount() !== self.sum.amountJK()) {
+                        //        app.message("还款金额必须与添加行的还款合计相同！");
+                        //        return false;
+                        //    }
+                        //}
                         if (self.RepaymentRequest.RepaymentRequestLines().length <= 0) {
                             app.message("请添加要核销的借款信息");
                             return false;
                         }
+                        //var submitUrl = "api/RepaymentRequest/Add";
+                        //if (self.RepaymentRequest.UIStatus() === "Modify") {
+                        //    submitUrl = "api/RepaymentRequest/Update";
+                        //}
                         var submitUrl = "api/RepaymentRequest/Add";
-                        if (self.RepaymentRequest.UIStatus() === "Modify") {
-                            submitUrl = "api/RepaymentRequest/Update";
+                        if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                            submitUrl = "api/RepaymentRequest/ManagerAdd";
                         }
                         Common.Utilities.ajax(submitUrl, ko.toJSON(self.RepaymentRequest),
-                            
+
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
@@ -305,6 +312,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                         app.loading(true);
                         self.OrderEdit(false);
                         self.RepaymentRequest.Approve("Yes");
+                        self.RepaymentRequest.ApproveStatus("Pending");
                         self.saveEvent(null, null, null);
                     } catch (e) {
                         app.message(e);
@@ -336,7 +344,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                         app.message(e);
                     }
                 };
-                
+
 
                 //删除行
                 self.deleteLineEvent = function () {
@@ -555,7 +563,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
             //-------------- 漏斗选择框 -----------------------------------------------------------------------------------------------------------\\
 
             {
-                
+
                 /////////////所属公司/////////////////////////////////////////////////////////
                 {
                     //获取执行人

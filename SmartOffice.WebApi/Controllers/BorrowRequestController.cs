@@ -101,6 +101,26 @@ namespace SmartOffice.Controllers
             }
         }
 
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/BorrowRequest/ManagerSave")]
+        public WebApiResponse ManagerAdd(BorrowRequest Entity)
+        {
+            try
+            {
+                var manager = new BorrowRequestManager();
+                return manager.ManagerSave(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
 
         /// <summary>
         /// 获取单据下一个编号

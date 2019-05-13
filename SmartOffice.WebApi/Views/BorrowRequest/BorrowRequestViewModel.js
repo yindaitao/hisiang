@@ -49,6 +49,13 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
             //    console.log("YYYYYYYTTTTUUUUUUU");
             //});
 
+            //标记审批阶段可以修改数据
+            self.canEditData = ko.observable(false);
+            if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                self.isSave(true);
+                self.canEditData(true);
+                self.OrderEdit(false);
+            }
 
 
             //ViewModel初始化
@@ -97,6 +104,9 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                                                     && self.BorrowRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                             ) {
                                                 self.OrderEdit(true);  //
+                                                if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                                    self.OrderEdit(false);
+                                                }
                                             } else {
                                                 self.OrderEdit(false);
                                             }
@@ -154,7 +164,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                             ko.utils.arrayForEach(self.RepaymentBorrowDetailLines(), function (item, index) {
                                 self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.ARepaymentAmount())).toFixed(2));
                             });
-                           
+
 
                             self.isSave = myModel.Status;
                         });
@@ -269,7 +279,11 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
 
                         self.BorrowRequest.DocNum(self.BorrowRequest.DocEntry());
                         self.BorrowRequest.OpenAmount(self.BorrowRequest.Amount());
-                        Common.Utilities.ajax("api/BorrowRequest/Save", ko.toJSON(self.BorrowRequest),
+                        var submitUrl = "api/BorrowRequest/Save";
+                        if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                            submitUrl = "api/BorrowRequest/ManagerSave";
+                        }
+                        Common.Utilities.ajax(submitUrl, ko.toJSON(self.BorrowRequest),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {

@@ -111,11 +111,11 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                                 || (self.Borrow.UIStatus() !== "New"
                                                     && self.Borrow.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                             ) {
-                                                self.OrderEdit(true);  //
+                                                //self.OrderEdit(true);  //
                                             } else {
                                                 self.OrderEdit(false);
                                             }
-
+                                            self.OrderEdit(true);
                                             if (self.Borrow.IsInspectAgain() === "Yes" || self.Borrow.IsInspectAgain() === "Y") {
                                                 self.IsInspectAgainFlag(true);
                                             }
@@ -350,22 +350,22 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                         //self.newEvent();
                                     }
                                     //监控是否可编辑
-                                    self.OrderEdit(false);
-                                    if (self.Borrow.Approve() === "Yes") {
-                                        self.OrderEdit(true);
-                                    }
-                                    if (self.Borrow.Canceled() === "Yes") {
-                                        self.OrderEdit(true);
-                                    }
-                                    if (self.Borrow.ApproveStatus() === "Pending" || self.Borrow.ApproveStatus() === "Approved") {
-                                        self.OrderEdit(true);
-                                    }
-                                    if (self.Borrow.Closed() === "Yes" && self.Borrow.DocStatus() === "Close") {
-                                        self.OrderEdit(true);
-                                    }
-                                    if (self.Borrow.FinalState() === "Finish") {
-                                        self.OrderEdit(true);
-                                    }
+                                    //self.OrderEdit(false);
+                                    //if (self.Borrow.Approve() === "Yes") {
+                                    //    self.OrderEdit(true);
+                                    //}
+                                    //if (self.Borrow.Canceled() === "Yes") {
+                                    //    self.OrderEdit(true);
+                                    //}
+                                    //if (self.Borrow.ApproveStatus() === "Pending" || self.Borrow.ApproveStatus() === "Approved") {
+                                    //    self.OrderEdit(true);
+                                    //}
+                                    //if (self.Borrow.Closed() === "Yes" && self.Borrow.DocStatus() === "Close") {
+                                    //    self.OrderEdit(true);
+                                    //}
+                                    //if (self.Borrow.FinalState() === "Finish") {
+                                    //    self.OrderEdit(true);
+                                    //}
                                     app.message("保存成功！");
                                 }
                                 else {

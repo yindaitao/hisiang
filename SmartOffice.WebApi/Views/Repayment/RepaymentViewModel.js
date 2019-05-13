@@ -32,6 +32,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
 
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
+            self.OrderEdit1 = ko.observable(false);
 
             //收款核销
             self.Repayment = new myModel.Repayment({});
@@ -123,12 +124,6 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                         && self.Repayment.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
                                     self.OrderEdit(true);  //只读
-
-                                    //$("#showImgsWindow").removeAttr("disabled");
-                                    $('.btnShowImages').each(function (index, data) {
-                                        $(data).removeAttr("disabled");
-                                    });
-
                                 } else {
                                     self.OrderEdit(false);
 
@@ -154,7 +149,6 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                         ko.computed(function () {
                             self.sum.amount(0);//金额
                             var _uiStatus = ""; var _status = "";
-                            var _uiStatus = ""; var _status = "";
                             //冲销总金额合计
                             ko.utils.arrayForEach(self.Repayment.RepaymentLines(), function (item, index) {
 
@@ -170,7 +164,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                     //item.LastAmount(item._LastAmount());
                                     if (self.Repayment.UIStatus() !== "Original") {
                                         self.Repayment.Amount(self.sum.amountJK());//还款金额
-                                        var LastAmount = parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2) == "NaN" ? 0 : parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2);
+                                        var LastAmount = parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2) === "NaN" ? 0 : parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2);
                                         item._LastAmount(LastAmount);
                                         item.LastAmount(item._LastAmount());
                                         _uiStatus = item.UIStatus(); _status = item.Status();
