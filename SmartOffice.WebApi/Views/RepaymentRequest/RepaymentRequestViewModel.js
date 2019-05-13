@@ -127,38 +127,31 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                         //总计金额
                         ko.computed(function () {
                             self.sum.amount(0);//金额
+                            self.sum.amountJK(0);
                             var _uiStatus = ""; var _status = "";
                             var _uiStatus = ""; var _status = "";
                             //冲销总金额合计
                             ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
-                               
-                                    if (parseFloat(item.RepaymentAmount()).toString() === 'NaN') {
-                                        item.RepaymentAmount(0);
-                                        item._LastAmount(0);//剩余金额
-                                        _uiStatus = item.UIStatus(); _status = item.Status();
+                                if (Common.Utilities.isEmpty(item.TotalAmount())) {
+                                    item.RepaymentAmount(0);
+                                    item._LastAmount(0);
+                                }
+                                else {
+                                    if (parseFloat(item.Amount()).toString() === 'NaN') {
+                                        item.Amount(0);
+                                        item._LastAmount(parseFloat(item.LastAmount()).toFixed(2));
                                     }
                                     else {
-                                        self.sum.amountJK(parseFloat(item.RepaymentAmount()).toFixed(2));
-                                        //self.RepaymentRequest.Amount(parseFloat(item.RepaymentAmount()).toFixed(2));//还款金额
-                                        //item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
-                                        //item.LastAmount(item._LastAmount());
-                                        if (self.RepaymentRequest.UIStatus() !== "Original") {
-                                            self.RepaymentRequest.Amount(self.sum.amountJK());//还款金额
-                                            var LastAmount = parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2) == "NaN" ? 0 : parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2);
-                                            item._LastAmount(LastAmount);
-                                            item.LastAmount(item._LastAmount());
-                                            _uiStatus = item.UIStatus(); _status = item.Status();
-                                        }
+                                        self.sum.amountJK(parseFloat(parseFloat(item.Amount()) + parseFloat(self.sum.amountJK())).toFixed(2));//借款总金额
+                                        item._LastAmount(parseFloat(parseFloat(item.LastAmount()) - parseFloat(item.Amount())).toFixed(2));//单条明细剩余
                                     }
+                                }
                             });
                             //记录状态
-                            //var uiStatus = self.RepaymentRequest.UIStatus();
-                            //var status = self.RepaymentRequest.Status();
-                            //回写状态 更新的单据再次打开，保存状态为true，需修复
-                            if (self.RepaymentRequest.UIStatus() !== "Original") {
+                            if (options.Method === "New") {
+                                self.RepaymentRequest.Amount(self.sum.amountJK());
                                 self.RepaymentRequest.UIStatus(_uiStatus);
                                 self.RepaymentRequest.Status(_status);
-                                self.isSave = myModel.Status;
                             }
                         });
                     }
@@ -678,6 +671,8 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                         { name: "BorrowRequestDocEntry", description: "借款单号", width: 100 },
                                         { name: "BorrowReason", description: "借款用途", width: 100 },
                                         { name: "TotalAmount", description: "借款金额", width: 100 },
+                                        { name: "RepaymentAmount", description: "已还金额", width: 100 },
+                                        { name: "LastAmount", description: "未还金额", width: 100 }
                                     ]
                                 },
                                 model: function (entity) {
@@ -687,6 +682,8 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                     myself.BorrowRequestDocEntry = ko.observable(entity.DocEntry);
                                     myself.BorrowReason = ko.observable(entity.Remarks);
                                     myself.TotalAmount = ko.observable(entity.Amount);
+                                    myself.RepaymentAmount = ko.observable(entity.CloseAmount);
+                                    myself.LastAmount = ko.observable(entity.OpenAmount);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -711,8 +708,10 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                     //self.sum.amountJK();
                                     self.sum.amountJK(0);
                                     ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
-                                        self.sum.amountJK((parseFloat(item.TotalAmount()) + parseFloat(self.sum.amountJK())).toFixed(2));
+                                        self.sum.amountJK((parseFloat(item.Amount()) + parseFloat(self.sum.amountJK())).toFixed(2));
                                     });
+                                    line.RepaymentAmount(selectedData.RepaymentAmount);
+                                    line.LastAmount(selectedData.LastAmount);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

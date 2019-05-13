@@ -158,8 +158,10 @@
                                                 <th width="100">借款日期</th>
                                                 <th width="120">借款单号</th>
                                                 <th width="120">借款总额</th>
-                                                <th width="120">冲销金额</th>
-                                                <th width="120">剩余未还</th>
+                                                <th width="120">已还金额</th>
+                                                <th width="120">未还金额</th>
+                                                <th width="120">本次冲销</th>
+                                                <th width="120">未清金额</th>
 
                                             </tr>
                                         </thead>
@@ -177,7 +179,13 @@
                                                     <label data-bind="text:TotalAmount"></label>
                                                 </td>
                                                 <td width="120">
-                                                    <input type="text" class="input-xs" data-bind="value:RepaymentAmount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                    <label data-bind="text:RepaymentAmount"></label>
+                                                </td>
+                                                <td width="120">
+                                                    <label data-bind="text:LastAmount"></label>
+                                                </td>
+                                                <td width="120">
+                                                    <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </td>
                                                 <td width="120">
                                                     <label data-bind="text:_LastAmount"></label>
