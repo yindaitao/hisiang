@@ -312,6 +312,7 @@ Common.Utilities = new function () {
                 recursiveMapping(child[recursiveName], newNode, entityModel, recursiveName);
             return newNode;
         });
+
         observableEntity[recursiveName](newNodeMap);
     }
 

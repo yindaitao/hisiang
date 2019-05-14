@@ -68,6 +68,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 if (self.ReimbursementRequest.FinalState() === "Finish") {
                     return false;
                 }
+
+                //查看原始单据进来不用查询
+                if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                    return false;
+                }
+
                 //先查询有没有借款申请
                 try {
                     var conds = [
@@ -528,6 +534,13 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         if (isNull) {
                             return false;
                         }
+                        //分摊总金额是否等于报销总金额
+                        if (self.ReimbursementRequest.ItemType() === "Share" || self.ReimbursementRequest.ItemType() === "S") {
+                            if (self.sum.amountFT().toString() !== self.sum.amount().toString()) {
+                                app.message("分摊总金额不等于报销总金额");
+                                return false;
+                            }
+                        }
                         //验证完毕检查是否有借款
                         if (!self.checkStatus.ischecked() && options.Method === "New") {
                             try {
@@ -553,6 +566,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                             app.message("您当前有借款未还清，是否要冲销？", "YesNo", function (result) {
                                                 if (result) {
                                                     self.ReimbursementRequest.IsRepaymentBorrow("Y");
+                                                    self.checkStatus.ischecked(true);
                                                     $("#ApprovalTemplate").removeClass("active");
                                                     $("#Terms").removeClass("active");
                                                     $("#Stages").addClass("active");
@@ -705,9 +719,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     }
 
                     //冲销必填字段赋值
-                    ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (data, index) {
-                        data.LastAmount(data._LastAmount());
-                    });
+                    //ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (data, index) {
+                    //    data.LastAmount(data._LastAmount());
+                    //});
                     //是否冲销重新赋值
                     self.ReimbursementRequest.IsRepaymentBorrow("No");
                     if (self.checkStatus.ischecked()) {

@@ -84,7 +84,7 @@ namespace SmartOffice.BusinessLogic
                                 {
                                     _entityBorrowRequest.CloseAmount = Convert.ToDecimal("0");
                                 }
-                                _entityBorrowRequest.CloseAmount = Convert.ToDecimal(_entityBorrowRequest.CloseAmount) + Convert.ToDecimal(item.RepaymentAmount);//已清金额
+                                _entityBorrowRequest.CloseAmount = Convert.ToDecimal(_entityBorrowRequest.CloseAmount) + Convert.ToDecimal(item.Amount);//已清金额
                                 _entityBorrowRequest.OpenAmount = Convert.ToDecimal(_entityBorrowRequest.Amount) - Convert.ToDecimal(_entityBorrowRequest.CloseAmount);//未清金额
                                 if (_entityBorrowRequest.OpenAmount <= 0)
                                 {
@@ -108,7 +108,7 @@ namespace SmartOffice.BusinessLogic
                                 {
                                     _entityBorrow.CloseAmount = Convert.ToDecimal("0");
                                 }
-                                _entityBorrow.CloseAmount = Convert.ToDecimal(_entityBorrow.CloseAmount) + Convert.ToDecimal(item.RepaymentAmount);//已清金额
+                                _entityBorrow.CloseAmount = Convert.ToDecimal(_entityBorrow.CloseAmount) + Convert.ToDecimal(item.Amount);//已清金额
                                 _entityBorrow.OpenAmount = Convert.ToDecimal(_entityBorrow.Amount) - Convert.ToDecimal(_entityBorrow.CloseAmount);//未清金额
                                 if (_entityBorrow.OpenAmount <= 0)
                                 {

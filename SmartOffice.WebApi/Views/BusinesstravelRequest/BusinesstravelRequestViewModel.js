@@ -23,6 +23,10 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
 
             //有需要保存的数据
             self.isSave = myModel.Status;
+            self.isSave.subscribe(function (val) {
+                console.log("改变了");
+                console.log(val);
+            });
 
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
@@ -67,6 +71,12 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 if (self.BusinesstravelRequest.FinalState() === "Finish") {
                     return false;
                 }
+
+                //查看原始单据进来不用查询
+                if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                    return false;
+                }
+
                 //先查询有没有借款申请
                 try {
                     var conds = [
@@ -139,6 +149,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     Common.Utilities.ajax("api/BusinesstravelRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data[0], self.BusinesstravelRequest);
+                                            console.log("+++++++++++++++++++++++++++++++");
+                                            console.log(self.BusinesstravelRequest.BusinesstravelRequestLines());
+                                            console.log(response.data[0].BusinesstravelRequestLines);
                                             if (self.BusinesstravelRequest.IsRepaymentBorrow() === "Yes" || self.BusinesstravelRequest.IsRepaymentBorrow() === "Y") {
                                                 self.checkStatus.ischecked(true);
                                             }
@@ -203,7 +216,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     || (self.BusinesstravelRequest.UIStatus() !== "New"
                                         && self.BusinesstravelRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
-                                    
+
                                     self.OrderEdit(true);
                                     if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                                         self.OrderEdit(false);
@@ -217,8 +230,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             else {
                                 app.loading(true);
                             }
-
-
                         });
                     }
 
@@ -228,7 +239,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                     var isCalculateRunning = true;
                     {
                         //总计金额
-                        ko.computed(function () {
+                        ko.computed(function (val) {
                             self.sum.amount(0);//金额
                             self.sum.amountT(0);
                             self.sum.amountO(0);
@@ -285,10 +296,11 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             //记录状态
                             if (options.Method === "New") {
                                 self.BusinesstravelRequest.Amount(self.sum.amount());
-
+                                console.log("难道这个也进来了？");
                                 self.BusinesstravelRequest.UIStatus(_uiStatus);
                                 self.BusinesstravelRequest.Status(_status);
                             }
+                            console.log(myModel.Status() + "对比" + self.isSave());
                         });
                     }
 
@@ -349,6 +361,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
 
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
+                console.log("CreateNewObject");
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("BusinesstravelRequest"));
                 bindUIModel.CreatorId(app.user.userId());
@@ -364,7 +377,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.CostTypeName("差旅费");
                 bindUIModel.CostTypeCode("CLF");
-
             };
 
             //事件处理
@@ -571,6 +583,13 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         if (isNull) {
                             return false;
                         }
+                        //分摊总金额是否等于报销总金额
+                        if (self.BusinesstravelRequest.ItemType() === "Share" || self.BusinesstravelRequest.ItemType() === "S") {
+                            if (self.sum.amountFT().toString() !== self.sum.amount().toString()) {
+                                app.message("分摊总金额不等于报销总金额");
+                                return false;
+                            }
+                        }
                         //验证完毕检查是否有借款
                         if (!self.checkStatus.ischecked() && options.Method === "New") {
                             try {
@@ -596,6 +615,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                             app.message("您当前有借款未还清，是否要冲销？", "YesNo", function (result) {
                                                 if (result) {
                                                     self.BusinesstravelRequest.IsRepaymentBorrow("Y");
+                                                    self.checkStatus.ischecked(true);
                                                     $("#ApprovalTemplate").removeClass("active");
                                                     $("#Terms").removeClass("active");
                                                     $("#Stages").addClass("active");
@@ -748,9 +768,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                     }
 
                     //冲销必填字段赋值
-                    ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines(), function (data, index) {
-                        data.LastAmount(data._LastAmount());
-                    });
+                    //ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines(), function (data, index) {
+                    //    data.LastAmount(data._LastAmount());
+                    //});
                     //是否冲销重新赋值
                     self.BusinesstravelRequest.IsRepaymentBorrow("No");
                     if (self.checkStatus.ischecked()) {

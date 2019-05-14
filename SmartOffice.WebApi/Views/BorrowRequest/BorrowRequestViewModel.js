@@ -338,6 +338,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                         app.loading(true);
                         self.OrderEdit(false);
                         self.BorrowRequest.Approve("Yes");
+                        self.BorrowRequest.ApproveStatus("Pending");
                         self.BorrowRequest.UIStatus("Modify");
                         self.saveEvent(null, null, null);
                     } catch (e) {
