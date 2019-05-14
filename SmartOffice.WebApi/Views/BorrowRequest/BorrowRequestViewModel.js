@@ -489,8 +489,8 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                         try {
                             app.loading(true);
                             var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "InvCompanyName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                             ];
                             //获取执行人
                             var criteria = {
@@ -500,7 +500,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/BranchSetting/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     line.InvCompanyId(response.data[0].InvCompanyId);
