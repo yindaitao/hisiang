@@ -33,7 +33,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("1");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -48,7 +48,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("2");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -63,7 +63,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("3");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -78,7 +78,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("4");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -93,7 +93,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("5");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -108,7 +108,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("6");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -123,7 +123,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("7");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -138,7 +138,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("8");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -153,7 +153,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("9");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -168,7 +168,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("10");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -183,7 +183,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("11");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -198,7 +198,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("12");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -213,7 +213,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("13");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -228,7 +228,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("14");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -243,7 +243,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("15");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -258,7 +258,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("16");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -273,7 +273,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("17");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -288,7 +288,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("18");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -303,7 +303,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("19");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -318,7 +318,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("20");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -333,7 +333,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("21");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -348,7 +348,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("22");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -363,7 +363,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("23");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -378,7 +378,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("24");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -393,7 +393,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("25");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -408,7 +408,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("26");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -420,13 +420,12 @@ define([], function () {
                 //todo
             }, self.UIStatus, "beforeChange");
             self.UIStatus.subscribe(function (newValue) {
-                console.log("newValue:" + newValue);
                 if (newValue === "Original") {
                     self.Status(false);
                     myModel.Status(false);
                 }
                 else {
-                    self.Status(true); console.log("27");
+                    self.Status(true);
                     myModel.Status(true);
                 }
             }, self.UIStatus);
@@ -454,7 +453,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("28");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -469,7 +468,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("29");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -484,7 +483,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("30");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -499,7 +498,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("31");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -514,7 +513,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("32");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -529,7 +528,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("33");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -544,7 +543,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("34");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -559,7 +558,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("35");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -574,7 +573,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("36");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -589,7 +588,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("37");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -604,7 +603,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("38");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -619,7 +618,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("39");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -634,7 +633,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("40");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -649,7 +648,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("41");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -664,7 +663,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("42");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -679,7 +678,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("43");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -696,7 +695,7 @@ define([], function () {
                     myModel.Status(false);
                 }
                 else {
-                    self.Status(true); console.log("44");
+                    self.Status(true);
                     myModel.Status(true);
                 }
             }, self.UIStatus);
@@ -722,7 +721,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("45");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -737,7 +736,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("46");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -752,7 +751,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("47");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -767,7 +766,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("48");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -782,7 +781,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("49");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -797,7 +796,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("50");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -812,7 +811,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("51");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -827,7 +826,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("52");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -842,7 +841,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("53");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -857,7 +856,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("54");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -872,7 +871,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("55");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -887,7 +886,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("56");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -902,7 +901,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("57");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -917,7 +916,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("58");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -932,7 +931,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("59");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -947,7 +946,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("60");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -962,7 +961,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("61");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -977,7 +976,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("62");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -994,7 +993,7 @@ define([], function () {
                     myModel.Status(false);
                 }
                 else {
-                    self.Status(true); console.log("63");
+                    self.Status(true);
                     myModel.Status(true);
                 }
             }, self.UIStatus);
@@ -1020,7 +1019,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("64");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1036,7 +1035,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("65");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1051,7 +1050,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("66");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1066,7 +1065,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("67");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1081,7 +1080,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("68");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1096,7 +1095,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("69");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1111,7 +1110,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("70");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1126,7 +1125,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("71");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1141,7 +1140,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("72");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1156,7 +1155,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("73");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1171,7 +1170,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("74");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1186,7 +1185,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("75");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1201,7 +1200,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("76");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1216,7 +1215,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("77");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1231,7 +1230,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("78");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1246,7 +1245,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("79");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1261,7 +1260,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("80");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1276,7 +1275,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("81");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1291,7 +1290,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("82");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1306,7 +1305,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("83");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1321,7 +1320,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("84");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1336,7 +1335,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("85");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1351,7 +1350,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("86");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1366,7 +1365,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("87");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1381,7 +1380,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("88");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1396,7 +1395,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("89");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1411,7 +1410,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("90");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1426,7 +1425,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("91");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1441,7 +1440,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("92");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1456,7 +1455,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("93");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1471,7 +1470,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("94");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1486,7 +1485,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("95");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1501,7 +1500,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("96");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1516,7 +1515,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("97");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1531,7 +1530,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("98");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1546,7 +1545,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("99");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1561,7 +1560,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("100");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1576,7 +1575,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("101");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1591,7 +1590,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("102");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1606,7 +1605,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("103");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1621,7 +1620,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("104");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1636,7 +1635,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("105");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1651,7 +1650,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("106");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1666,7 +1665,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("107");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1681,7 +1680,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("108");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1696,7 +1695,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("109");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1711,7 +1710,7 @@ define([], function () {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
-                        self.Status(true); console.log("110");
+                        self.Status(true);
                         myModel.Status(true);
                     }
                 }
@@ -1728,7 +1727,7 @@ define([], function () {
                     myModel.Status(false);
                 }
                 else {
-                    self.Status(true); console.log("111");
+                    self.Status(true);
                     myModel.Status(true);
                 }
             }, self.UIStatus);
@@ -1747,7 +1746,7 @@ define([], function () {
                         if (self.UIStatus() !== undefined) {
                             if (self.UIStatus() === "Original") {
                                 self.UIStatus("Modify");
-                                self.Status(true); console.log("112");
+                                self.Status(true);
                                 myModel.Status(true);
                             }
                         }
@@ -1767,7 +1766,7 @@ define([], function () {
                         if (self.UIStatus() !== undefined) {
                             if (self.UIStatus() === "Original") {
                                 self.UIStatus("Modify");
-                                self.Status(true); console.log("113");
+                                self.Status(true);
                                 myModel.Status(true);
                             }
                         }
@@ -1787,7 +1786,7 @@ define([], function () {
                         if (self.UIStatus() !== undefined) {
                             if (self.UIStatus() === "Original") {
                                 self.UIStatus("Modify");
-                                self.Status(true); console.log("114");
+                                self.Status(true);
                                 myModel.Status(true);
                             }
                         }

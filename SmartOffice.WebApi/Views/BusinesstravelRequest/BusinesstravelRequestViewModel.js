@@ -23,10 +23,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
 
             //有需要保存的数据
             self.isSave = myModel.Status;
-            self.isSave.subscribe(function (val) {
-                console.log("改变了");
-                console.log(val);
-            });
 
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
@@ -149,11 +145,11 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     Common.Utilities.ajax("api/BusinesstravelRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data[0], self.BusinesstravelRequest);
-                                            console.log("+++++++++++++++++++++++++++++++");
-                                            console.log(self.BusinesstravelRequest.BusinesstravelRequestLines());
-                                            console.log(response.data[0].BusinesstravelRequestLines);
                                             if (self.BusinesstravelRequest.IsRepaymentBorrow() === "Yes" || self.BusinesstravelRequest.IsRepaymentBorrow() === "Y") {
                                                 self.checkStatus.ischecked(true);
+                                            }
+                                            if (self.isSave()) {
+                                                self.isSave(false);
                                             }
                                         }
                                         flagData(true);
@@ -296,11 +292,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             //记录状态
                             if (options.Method === "New") {
                                 self.BusinesstravelRequest.Amount(self.sum.amount());
-                                console.log("难道这个也进来了？");
                                 self.BusinesstravelRequest.UIStatus(_uiStatus);
                                 self.BusinesstravelRequest.Status(_status);
                             }
-                            console.log(myModel.Status() + "对比" + self.isSave());
                         });
                     }
 
@@ -361,7 +355,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
 
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
-                console.log("CreateNewObject");
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("BusinesstravelRequest"));
                 bindUIModel.CreatorId(app.user.userId());
