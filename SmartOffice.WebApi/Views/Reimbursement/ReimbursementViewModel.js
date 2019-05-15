@@ -84,6 +84,9 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                 if (self.Reimbursement.FinalState() === "Finish") {
                     return false;
                 }
+                if (true) {
+                    return false;
+                }
                 //先查询有没有借款申请
                 try {
                     var conds = [

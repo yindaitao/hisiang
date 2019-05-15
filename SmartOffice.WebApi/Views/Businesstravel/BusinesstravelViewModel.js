@@ -86,6 +86,9 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                 if (self.Businesstravel.FinalState() === "Finish") {
                     return false;
                 }
+                if (true) {
+                    return false;
+                }
                 //先查询有没有借款申请
                 try {
                     var conds = [

@@ -563,7 +563,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     JSON.stringify(criteria),
                                     function (res) {
                                         if (res.RecordCount >= 1) {
-                                            app.message("您当前有借款未还清，是否要冲销？", "YesNo", function (result) {1`1`
+                                            app.message("您当前有借款未还清，是否要冲销？", "YesNo", function (result) {
                                                 if (result) {
                                                     self.ReimbursementRequest.IsRepaymentBorrow("Y");
                                                     self.checkStatus.ischecked(true);
