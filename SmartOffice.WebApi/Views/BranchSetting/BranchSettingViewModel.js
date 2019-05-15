@@ -224,66 +224,71 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                             app.message("请输入公司简码");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.BranchSetting.Name())) {
-                            app.message("请输入公司编码");
-                            return false;
-                        }
+                        //if (Common.Utilities.isEmpty(self.BranchSetting.Name())) {
+                        //    app.message("请输入公司编码");
+                        //    return false;
+                        //}
                         if (Common.Utilities.isEmpty(self.BranchSetting.BranchName())) {
                             app.message("请输入公司名称");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.BranchSetting.Phone())) {
-                            app.message("请输入公司电话");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.BranchSetting.TaxNumber())) {
-                            app.message("请输入公司税号");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.BranchSetting.RegisterAddress())) {
-                            app.message("请输入公司注册地址");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.BranchSetting.OfficeAddress())) {
-                            app.message("请输入公司办公地址");
-                            return false;
-                        }
+                        //if (Common.Utilities.isEmpty(self.BranchSetting.Phone())) {
+                        //    app.message("请输入公司电话");
+                        //    return false;
+                        //}
+                        //if (Common.Utilities.isEmpty(self.BranchSetting.TaxNumber())) {
+                        //    app.message("请输入公司税号");
+                        //    return false;
+                        //}
+                        //if (Common.Utilities.isEmpty(self.BranchSetting.RegisterAddress())) {
+                        //    app.message("请输入公司注册地址");
+                        //    return false;
+                        //}
+                        //if (Common.Utilities.isEmpty(self.BranchSetting.OfficeAddress())) {
+                        //    app.message("请输入公司办公地址");
+                        //    return false;
+                        //}
                         //if (self.ReimbursementRequest.BranchSettingLines().length <= 0) {
                         //    app.message("请添加公司明细");
                         //    return false;
                         //}
-                        var isNull = false;
-                        $.each(self.BranchSetting.BranchSettingLines(), function (index, data) {
-                            if (Common.Utilities.isEmpty(data.Code())) {
-                                isNull = true;
-                            }
-                            if (Common.Utilities.isEmpty(data.BankName())) {
-                                isNull = true;
-                            }
-                            if (Common.Utilities.isEmpty(data.Account())) {
-                                isNull = true;
-                            }
-                            if (Common.Utilities.isEmpty(data.UserName())) {
-                                isNull = true;
-                            }
-                            if (Common.Utilities.isEmpty(data.Currency())) {
-                                isNull = true;
-                            }
-                        });
-                        if (isNull) {
-                            app.message("添加行不允许为空");
-                            return false;
-                        }
+                        //var isNull = false;
+                        //$.each(self.BranchSetting.BranchSettingLines(), function (index, data) {
+                        //    if (Common.Utilities.isEmpty(data.Code())) {
+                        //        isNull = true;
+                        //    }
+                        //    if (Common.Utilities.isEmpty(data.BankName())) {
+                        //        isNull = true;
+                        //    }
+                        //    if (Common.Utilities.isEmpty(data.Account())) {
+                        //        isNull = true;
+                        //    }
+                        //    if (Common.Utilities.isEmpty(data.UserName())) {
+                        //        isNull = true;
+                        //    }
+                        //    if (Common.Utilities.isEmpty(data.Currency())) {
+                        //        isNull = true;
+                        //    }
+                        //});
+                        //if (isNull) {
+                        //    app.message("添加行不允许为空");
+                        //    return false;
+                        //}
                         var submitUrl = "api/BranchSetting/Add";
                         //if (self.BranchSetting.UIStatus() === "Modify") {
                         //    submitUrl = "api/BranchSetting/Update";
                         //}
+                        self.BranchSetting.Code(self.BranchSetting.DocEntry());
                         Common.Utilities.ajax(submitUrl, ko.toJSON(self.BranchSetting),
 
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
                                     Common.Utilities.InitNewObject(myModel.BranchSetting, response.data, self.BranchSetting);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
+
                                     if (options.Method === "Search") {
                                         //Common.Utilities.InitNewObject(myModel.BranchSetting, response.data, options.baseObject);
                                         app.loading(false);
@@ -310,7 +315,7 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                 };
 
                 //提交审批
-               
+
 
                 //添加事件
                 self.newEvent = function () {
@@ -483,7 +488,7 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                 }
 
 
-                
+
 
                 self.printEvent = function () {
                     try {

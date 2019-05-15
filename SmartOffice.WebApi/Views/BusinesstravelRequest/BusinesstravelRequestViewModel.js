@@ -425,6 +425,17 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             app.message("请选择报销类型");
                             return false;
                         }
+                        if (Common.Utilities.isEmpty(self.BusinesstravelRequest.Days())) {
+                            app.message("请输入出差天数");
+                            return false;
+                        }
+                        if (!Common.Utilities.isEmpty(self.BusinesstravelRequest.Days())) {
+                            console.log(parseFloat(self.BusinesstravelRequest.Days()).toString());
+                            if (parseFloat(self.BusinesstravelRequest.Days()).toString() === 'NaN') {
+                                app.message("请输入正确的出差天数,支持小数点后一位有效数字!eg:2.5");
+                                return false;
+                            }
+                        }
                         if (self.BusinesstravelRequest.ItemType() === "Share" || self.BusinesstravelRequest.ItemType() === "S") {
                             if (Common.Utilities.isEmpty(self.BusinesstravelRequest.FenTanType())) {
                                 app.message("请选择分摊类型");
@@ -582,6 +593,45 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 app.message("分摊总金额不等于报销总金额");
                                 return false;
                             }
+                        }
+                        //分拣长途费用、其他费用
+                        var _arrayT = [], _arrayO = [];
+                        ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestLines(), function (item, index) {
+                            if (item.DetailType() === 'T' || item.DetailType === '交通费用') {
+                                _arrayT.push(item);
+                            }
+                            if (item.DetailType() === 'O' || item.DetailType === '其他费用') {
+                                _arrayO.push(item);
+                            }
+                        });
+                        //验证长途费用一个表格是否有其他（费用名称）
+                        var firstName = "";
+                        ko.utils.arrayForEach(_arrayT, function (item, index) {
+                            if (index === 0) {
+                                firstName = item.ReimbursementTypeCode();
+                            }
+                            if (firstName !== item.ReimbursementTypeCode()) {
+                                app.message("长途交通费用明细不允许选择多种费用名称");
+                                isNull = true;
+                                return false;
+                            }
+                        });
+                        if (isNull) {
+                            return false;
+                        }
+                        //验证其他费用一个表格是否有其他（费用名称）
+                        ko.utils.arrayForEach(_arrayO, function (item, index) {
+                            if (index === 0) {
+                                firstName = item.ReimbursementTypeCode();
+                            }
+                            if (firstName !== item.ReimbursementTypeCode()) {
+                                app.message("其他费用明细不允许选择多种费用名称");
+                                isNull = true;
+                                return false;
+                            }
+                        });
+                        if (isNull) {
+                            return false;
                         }
                         //验证完毕检查是否有借款
                         if (!self.checkStatus.ischecked() && options.Method === "New") {
@@ -1813,7 +1863,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.InvCompanyId = ko.observable(entity.Code);
+                                    myself.InvCompanyId = ko.observable(entity.DocEntry);
                                     myself.InvCompanyName = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {

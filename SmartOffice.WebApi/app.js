@@ -386,7 +386,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                                     self.user.organization(data.OrganizationCode);
                                     self.user.organization(data.OrganizationName);
                                     self.user.userType(data.UserType);
-                                    app.user.isCFO(persistentData.IsCFO);
+                                    app.user.isCFO(data.IsCFO);
 
                                     //注册Platform
                                     self.register({

@@ -5,6 +5,7 @@ using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 
 namespace MagicBox.BusinessLogic
 {
@@ -33,6 +34,7 @@ namespace MagicBox.BusinessLogic
                         data = null
                     };
                 }
+                string errMessage = "";
                 string[] _array = Entity.BusinessType.Split(',');
                 string[] _arrayName = Entity.BusinessTypeName.Split(',');
                 parser.BeginTransaction();
@@ -42,6 +44,7 @@ namespace MagicBox.BusinessLogic
                 for (int i = 0; i < _array.Length; i++)
                 {
                     ApprovalTemplate _newAT = (ApprovalTemplate)Entity;
+                    Thread.Sleep(500);//睡眠500毫秒，也就是0.5秒
                     _newAT.Code = commonCode + DateTime.Now.ToString("yyyyMMddHHmmssfff");
                     _newAT.Name = "【" + _arrayName[i] + "】模板-" + commonName + DateTime.Now.ToString("yyyyMMddHHmmssfff");
                     _newAT.BusinessType = _array[i];
@@ -61,6 +64,8 @@ namespace MagicBox.BusinessLogic
                     var result = parser.Save<ApprovalTemplate>(_newAT);
                     if (!result.ResultFlag)
                     {
+                        errMessage = result.ResultMessage;
+                        Log.Logger.Writer(_newAT.BusinessType + "失败：" + result.ResultMessage);
                         flag = true;//有插入失败
                         break;
                     }
@@ -71,7 +76,7 @@ namespace MagicBox.BusinessLogic
                     return new WebApiResponse()
                     {
                         RecordCount = 0,
-                        data = null
+                        data = errMessage
                     };
                 }
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);

@@ -541,6 +541,22 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 return false;
                             }
                         }
+                        //验证明细表格是否有其他（费用名称）
+                        var firstName = "";
+                        ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestLines(), function (item, index) {
+                            if (index === 0) {
+                                firstName = item.ReimbursementTypeCode();
+                            }
+                            if (firstName !== item.ReimbursementTypeCode()) {
+                                app.message("费用明细不允许选择多种费用名称");
+                                isNull = true;
+                                return false;
+                            }
+                        });
+                        if (isNull) {
+                            return false;
+                        }
+
                         //验证完毕检查是否有借款
                         if (!self.checkStatus.ischecked() && options.Method === "New") {
                             try {
@@ -1772,7 +1788,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.InvCompanyId = ko.observable(entity.Code);
+                                    myself.InvCompanyId = ko.observable(entity.DocEntry);
                                     myself.InvCompanyName = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {

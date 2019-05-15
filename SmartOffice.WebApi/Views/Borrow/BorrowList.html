@@ -34,6 +34,7 @@
                                             <!--<th width="100">借款日期</th>-->
                                             <th width="80" data-field="Amount">借款金额</th>
                                             <th width="60" data-field="IsInspectAgain">是否复核</th>
+                                            <th width="70" data-field="FinalState">完结状态</th>
                                             <th width="80" data-field="Canceled">作废</th>
                                             <th width="80" data-field="DocStatus">单据状态</th>
                                             <th width="120" data-field="Remarks">备注</th>
@@ -58,6 +59,10 @@
                                             <td width="60">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:IsInspectAgain" />
+                                            </td>
+                                            <td width="70">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emFinalState,optionsText:'Name',optionsValue:'Code',value:FinalState" />
                                             </td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"

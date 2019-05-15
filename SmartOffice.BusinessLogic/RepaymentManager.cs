@@ -64,6 +64,7 @@ namespace SmartOffice.BusinessLogic
                     if (flag == 1)
                     {
                         (_Entity as RepaymentRequest).FinalState = Enumerator.emFinalState.Delete;
+                        (_Entity as RepaymentRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                     }
                     if (flag == 2)
                     {

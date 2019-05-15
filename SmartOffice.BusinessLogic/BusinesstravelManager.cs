@@ -61,6 +61,7 @@ namespace SmartOffice.BusinessLogic
                     if (flag == 1)
                     {
                         (_Entity as BusinesstravelRequest).FinalState = Enumerator.emFinalState.Delete;
+                        (_Entity as BusinesstravelRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                     }
                     if (flag == 2)
                     {

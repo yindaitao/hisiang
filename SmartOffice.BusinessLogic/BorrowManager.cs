@@ -73,6 +73,7 @@ namespace SmartOffice.BusinessLogic
                     if (flag == 1)
                     {
                         (_Entity as BorrowRequest).FinalState = Enumerator.emFinalState.Delete;
+                        (_Entity as BorrowRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                     }
                     if (flag == 2)
                     {

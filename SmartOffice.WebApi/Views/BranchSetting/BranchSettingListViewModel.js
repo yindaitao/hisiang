@@ -96,6 +96,9 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                         html: "Views/BranchSetting/BranchSetting.html",
                         Models: self.BranchSettingList,
                         baseObject: value,
+                        callback: function () {
+                            self.BranchSettingListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {
