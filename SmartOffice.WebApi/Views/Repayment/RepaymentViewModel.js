@@ -170,6 +170,10 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                         _uiStatus = item.UIStatus(); _status = item.Status();
                                     }
                                 }
+                                if (parseFloat(item.LastAmount()).toString() !== 'NaN' && parseFloat(item.Amount()).toString() !== 'NaN') {
+                                    item._LastAmount(parseFloat(parseFloat(item.LastAmount()) - parseFloat(item.Amount())).toFixed(2));
+                                }
+
                             });
                             //记录状态
                             //var uiStatus = self.Repayment.UIStatus();

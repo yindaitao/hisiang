@@ -96,6 +96,9 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
                         html: "Views/RepaymentRequest/RepaymentRequest.html",
                         Models: self.RepaymentRequestList,
                         baseObject: value,
+                        callback: function () {
+                            self.RepaymentRequestListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

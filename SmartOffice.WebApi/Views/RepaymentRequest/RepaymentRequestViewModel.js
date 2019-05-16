@@ -156,6 +156,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                 self.RepaymentRequest.UIStatus(_uiStatus);
                                 self.RepaymentRequest.Status(_status);
                             }
+
                         });
                     }
 
@@ -271,6 +272,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                         //if (self.RepaymentRequest.UIStatus() === "Modify") {
                         //    submitUrl = "api/RepaymentRequest/Update";
                         //}
+                        self.RepaymentRequest.Amount(self.sum.amountJK());
                         var submitUrl = "api/RepaymentRequest/Add";
                         if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                             submitUrl = "api/RepaymentRequest/ManagerAdd";
@@ -280,7 +282,11 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                     Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data, self.RepaymentRequest);
+                                    self.RepaymentRequest.UIStatus("Modify");
                                     if (options.Method === "Search") {
                                         //Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data, options.baseObject);
                                         app.loading(false);
