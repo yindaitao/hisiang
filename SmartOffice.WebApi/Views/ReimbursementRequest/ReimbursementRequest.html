@@ -204,6 +204,21 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-sm-1">
+                                                <label class="control-label">收款公司</label>
+                                            </div>
+                                            <div class="col-sm-11">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:ReimbursementRequest.PayToCompanyName,bindTitle:'收款公司',selectEvent:selectOrganizationNameEvent4PayTo.bind(null,null),
+                                                                           changedEvent:changeOrganizationNameEvent4PayTo"></my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="row" data-bind="visible:checkStatus.ischecked">
                                 <div class="row">
                                     <div class="col-md-6">

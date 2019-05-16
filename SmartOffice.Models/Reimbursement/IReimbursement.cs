@@ -45,17 +45,17 @@ namespace SmartOffice.Models
         /// 是否复核
         /// </summary>
         Enumerator.emIsRepaymentBorrow  IsInspectAgain { get; set; }
-
+        
         /// <summary>
         /// 复核人Id
         /// </summary>
-        System.Int32? InspectUserId { get; set; }
-
+        System.Int32?  InspectUserId { get; set; }
+        
         /// <summary>
         /// 复核人名称
         /// </summary>
-        System.String InspectUserName { get; set; }
-
+        System.String  InspectUserName { get; set; }
+        
         /// <summary>
         /// 最终状态
         /// </summary>
@@ -155,6 +155,16 @@ namespace SmartOffice.Models
         /// 所属公司
         /// </summary>
         System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 收款公司Id
+        /// </summary>
+        System.String  PayToCompanyId { get; set; }
+        
+        /// <summary>
+        /// 收款公司
+        /// </summary>
+        System.String  PayToCompanyName { get; set; }
         
         /// <summary>
         /// 所属部门Id

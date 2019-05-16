@@ -130,7 +130,17 @@ namespace SmartOffice.Models
         /// 所属公司
         /// </summary>
         System.String  InvCompanyName { get; set; }
-        
+
+        /// <summary>
+        /// 收款公司Id
+        /// </summary>
+        System.String PayToCompanyId { get; set; }
+
+        /// <summary>
+        /// 收款公司
+        /// </summary>
+        System.String PayToCompanyName { get; set; }
+
         /// <summary>
         /// 报销类型
         /// </summary>

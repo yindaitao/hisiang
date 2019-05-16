@@ -1774,6 +1774,97 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                     }
                 }
 
+
+                /////////////收款公司/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectOrganizationNameEvent4PayTo = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                            ];
+                            //if (conditions) {
+                            //    conds = conditions;
+                            //}
+                            var args = {
+                                url: "api/BranchSetting/GetRecords",
+                                isSingle: true,
+                                title: "所属公司",
+                                searchField: "名称",
+                                primaryKey: "PayToCompanyName",
+                                init: {
+                                    fields: [
+                                        { name: "PayToCompanyId", description: "公司编码", width: 80 },
+                                        { name: "PayToCompanyName", description: "公司名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.PayToCompanyId = ko.observable(entity.DocEntry);
+                                    myself.PayToCompanyName = ko.observable(entity.BranchName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    self.Reimbursement.PayToCompanyId(selectedData.PayToCompanyId);
+                                    self.Reimbursement.PayToCompanyName(selectedData.PayToCompanyName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.PayToCompanyId(null);
+                                    //    line.PayToCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeOrganizationNameEvent4PayTo = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/BranchSetting/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.PayToCompanyId(response.data[0].PayToCompanyId);
+                                    line.PayToCompanyName(response.data[0].PayToCompanyName);
+                                } else {
+                                    self.selectOrganizationNameEvent4PayTo(line, conditions);
+                                }
+                            } else {
+                                line.PayToCompanyId(null);
+                                line.PayToCompanyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+
                 /////////////分摊明细选择所属公司/////////////////////////////////////////////////////////
                 {
                     //获取执行人

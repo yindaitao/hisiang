@@ -90,6 +90,7 @@ namespace MagicBox.BusinessLogic
                                 newObj.BaseType = request.ObjectType;
                                 newObj.BaseEntry = request.DocEntry;
                                 newObj.InvCompanyId = request.InvCompanyId;
+                                newObj.PayToCompanyId = request.PayToCompanyId;
                                 newObj.CompanyId = request.CompanyId;
                                 newObj.InvOrganizationCode = request.InvOrganizationCode;
                                 newObj.InvDepartment = request.InvDepartment;
@@ -203,6 +204,7 @@ namespace MagicBox.BusinessLogic
                                 _newObj.BaseType = btr_request.ObjectType;
                                 _newObj.BaseEntry = btr_request.DocEntry;
                                 _newObj.InvCompanyId = btr_request.InvCompanyId;
+                                _newObj.PayToCompanyId = btr_request.PayToCompanyId;
                                 _newObj.CompanyId = btr_request.CompanyId;
                                 _newObj.InvOrganizationCode = btr_request.InvOrganizationCode;
                                 _newObj.InvDepartment = btr_request.InvDepartment;

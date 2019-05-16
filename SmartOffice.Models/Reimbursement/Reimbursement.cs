@@ -219,7 +219,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsInspectAgain"); }
             set { this.SetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsInspectAgain", value); }
         }
-
+        
         /// <summary>
         /// 复核人Id
         /// </summary>
@@ -229,7 +229,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("InspectUserId"); }
             set { this.SetPropertyValue<System.Int32?>("InspectUserId", value); }
         }
-
+        
         /// <summary>
         /// 复核人名称
         /// </summary>
@@ -239,7 +239,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InspectUserName"); }
             set { this.SetPropertyValue<System.String>("InspectUserName", value); }
         }
-
+        
         /// <summary>
         /// 取消
         /// </summary>
@@ -475,6 +475,26 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
             set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
+        }
+        
+        /// <summary>
+        /// 收款公司Id
+        /// </summary>
+        [PropertyMapping(FieldName = "PayToCompanyId", DbType = typeof(String))]
+        public System.String PayToCompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("PayToCompanyId"); }
+            set { this.SetPropertyValue<System.String>("PayToCompanyId", value); }
+        }
+        
+        /// <summary>
+        /// 收款公司
+        /// </summary>
+        [PropertyMapping(FieldName = "PayToCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "BranchSetting", ShowField = "BranchName", LeftField = "PayToCompanyId", RightField = "DocEntry")]
+        public System.String PayToCompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("PayToCompanyName"); }
+            set { this.SetPropertyValue<System.String>("PayToCompanyName", value); }
         }
         
         /// <summary>

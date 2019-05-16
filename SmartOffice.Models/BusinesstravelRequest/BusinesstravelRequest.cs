@@ -423,7 +423,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
             set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
         }
-        
+
+        /// <summary>
+        /// 收款公司Id
+        /// </summary>
+        [PropertyMapping(FieldName = "PayToCompanyId", DbType = typeof(String))]
+        public System.String PayToCompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("PayToCompanyId"); }
+            set { this.SetPropertyValue<System.String>("PayToCompanyId", value); }
+        }
+
+        /// <summary>
+        /// 收款公司
+        /// </summary>
+        [PropertyMapping(FieldName = "PayToCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "BranchSetting", ShowField = "BranchName", LeftField = "PayToCompanyId", RightField = "DocEntry")]
+        public System.String PayToCompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("PayToCompanyName"); }
+            set { this.SetPropertyValue<System.String>("PayToCompanyName", value); }
+        }
+
         /// <summary>
         /// 报销类型
         /// </summary>
