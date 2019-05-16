@@ -4,6 +4,12 @@ var myFileUploadViewModel = function (params) {
 
     self.modelId = params.element;
 
+    //文件多选单选
+    self.ismultiple = ko.observable(false);
+    if (params.ismultiple) {
+        self.ismultiple(true);
+    }
+
     //上传按钮标题
     self.myTitle = ko.observable(params.title);
 
@@ -49,7 +55,7 @@ var myFileUploadViewModel = function (params) {
             if (self.myUploadType() === '.pdf') {
                 $(input).attr({ 'accept': '.pdf' });
             }
-            
+
             //input框变化时
             input.change(function (event) {
                 try {
@@ -75,8 +81,9 @@ var myFileUploadViewModel = function (params) {
                     }
 
                     //把html加载到body上
-                    if (self.myAllwaysShow() == false) {
-                        $("#" + self.modelId).appendTo("body");
+                    if (self.myAllwaysShow() === false) {
+                        $("#" + self.modelId()).appendTo("body");
+                        //cfz  修改过  将self.modelId改为self.modelId(),解决多次上传弹出框加载异常问题
                     }
                 }
                 catch (e) {
@@ -154,7 +161,7 @@ var myFileUploadViewModel = function (params) {
                     if (flag) {
                         if (params.allSuccessCallback) params.allSuccessCallback();
                         self.isComplated(true);
-
+                        $("#" + self.modelId()).remove();
                         if (self.myAutoClosedUploadForm())
                             self.complated();
                     }

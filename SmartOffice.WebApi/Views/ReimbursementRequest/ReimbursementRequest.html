@@ -349,8 +349,8 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
-                                                                <my-upload id="HtmlStringTemplate-upload" data-bind="visible:($parent.ReimbursementRequest.Approve()!=='Yes'&&$parent.ReimbursementRequest.Canceled()!=='Yes')"
-                                                                           params="element:'HtmlStringTemplate-upload'
+                                                                <my-upload data-bind="visible:($parent.ReimbursementRequest.Approve()!=='Yes'&&$parent.ReimbursementRequest.Canceled()!=='Yes'),attr:{id:'HtmlStringTemplate-upload'+$index()}"
+                                                                           params="element:'HtmlStringTemplate-upload'+$index()
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
                                                                            ,autoClosedUploadForm:true

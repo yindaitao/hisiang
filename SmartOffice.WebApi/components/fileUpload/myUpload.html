@@ -3,7 +3,12 @@
             data-bind="click:selectedFilesEvent.bind($element,$element),text:myTitle()">
         请选择要上传的文件
     </button>
+    <!--ko if:ismultiple()===true-->
     <input type="file" multiple style="display:none" />
+    <!--/ko-->
+    <!--ko if:ismultiple()===false-->
+    <input type="file" style="display:none" />
+    <!--/ko-->
 </div>
 <div data-bind="if:fileList().length>0">
     <div class="upload-viewform-backdrop in">

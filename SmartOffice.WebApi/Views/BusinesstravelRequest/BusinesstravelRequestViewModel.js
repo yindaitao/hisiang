@@ -1380,9 +1380,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         self.uploadComplatedEvent = function (line, fileObject) {
                             try {
                                 var files = "";
-                                if (Common.Utilities.isEmpty(line.Imgs()) === false) {
-                                    files = line.Imgs();
-                                }
+                                //if (Common.Utilities.isEmpty(line.Imgs()) === false) {
+                                //    files = line.Imgs();
+                                //}
                                 line.Imgs(files + fileObject[0].filePath);
                                 line.ImgName(files + fileObject[0].rawFileName);
                             } catch (e) {

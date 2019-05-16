@@ -380,8 +380,8 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
-                                                                <my-upload id='HtmlStringTemplate-upload1' data-bind="visible:($parent.BusinesstravelRequest.Approve()!=='Yes'&&$parent.BusinesstravelRequest.Canceled()!=='Yes')"
-                                                                           params="element:'HtmlStringTemplate-upload1'
+                                                                <my-upload data-bind="visible:($parent.BusinesstravelRequest.Approve()!=='Yes'&&$parent.BusinesstravelRequest.Canceled()!=='Yes'),attr:{id:'HtmlStringTemplate-upload1'+$index()}"
+                                                                           params="element:'HtmlStringTemplate-upload1'+$index()
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
                                                                            ,autoClosedUploadForm:true
@@ -454,8 +454,8 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
-                                                                <my-upload id="HtmlStringTemplate-upload1" data-bind="visible:($parent.BusinesstravelRequest.Approve()!=='Yes'&&$parent.BusinesstravelRequest.Canceled()!=='Yes')"
-                                                                           params="element:'HtmlStringTemplate-upload1'
+                                                                <my-upload data-bind="visible:($parent.BusinesstravelRequest.Approve()!=='Yes'&&$parent.BusinesstravelRequest.Canceled()!=='Yes'),attr:{id:'HtmlStringTemplate-upload2'+$index()}"
+                                                                           params="element:'HtmlStringTemplate-upload2'+$index()
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
                                                                            ,autoClosedUploadForm:true
@@ -506,11 +506,11 @@
 
                                                             <td width="100">
                                                                 <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder2-'+($index()+1),
-                                                                        bindField:DocEntry,
-                                                                        bindTitle:'借款单据',
-                                                                        selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
-                                                                        changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
-                                        </my-inputselectbox>-->
+                                                                                                bindField:DocEntry,
+                                                                                                bindTitle:'借款单据',
+                                                                                                selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
+                                                                                                changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
+                                                                </my-inputselectbox>-->
                                                                 <label data-bind="text:BorrowDate"></label>
                                                             </td>
 
@@ -519,8 +519,8 @@
                                                                            changedEvent:$parent.changeBorrowRequestEvent,enable:!$parent.OrderEdit()"></my-inputselectbox>
                                                             </td>
                                                             <!--<td width="120">
-                                        <label data-bind="text:BorrowReason"></label>
-                                    </td>-->
+                                                                <label data-bind="text:BorrowReason"></label>
+                                                            </td>-->
                                                             <td width="120">
                                                                 <label data-bind="text:TotalAmount"></label>
                                                             </td>
@@ -582,16 +582,16 @@
                                                             <td width="100">
                                                                 <label data-bind="text:CompanyName"></label>
                                                                 <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'+$index,bindField:$data.CompanyName,bindTitle:'所属公司',selectEvent:$parent.selectOrganizationNameEvent1.bind($data,$data),
-                                        changedEvent:$parent.changeOrganizationNameEvent1"></my-inputselectbox>-->
+                                                                changedEvent:$parent.changeOrganizationNameEvent1"></my-inputselectbox>-->
                                                             </td>
                                                             <td width="120">
                                                                 <label data-bind="text:InvOrganizationName"></label>
                                                                 <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'+$index,
-                                                   bindField:$data.InvOrganizationName,
-                                                   bindTitle:'部门',
-                                                   selectEvent:$parent.selectOrganizationEvent1.bind($data,$data),
-                                                   changedEvent:$parent.selectOrganizationEvent1.bind($data,$data)">
-                                        </my-inputselectbox>-->
+                                                                           bindField:$data.InvOrganizationName,
+                                                                           bindTitle:'部门',
+                                                                           selectEvent:$parent.selectOrganizationEvent1.bind($data,$data),
+                                                                           changedEvent:$parent.selectOrganizationEvent1.bind($data,$data)">
+                                                                </my-inputselectbox>-->
                                                             </td>
                                                             <td width="120">
                                                                 <!--<label data-bind="text:UserName"></label>-->
@@ -660,57 +660,57 @@
                                         </div>
                                     </div>
                                     <!--<div class="row">
-                <div class="col-sm-6">
-                    <div class="row">
-                        <div class="col-sm-2">
-                            <label class="control-label">所属公司</label>
-                        </div>
-                        <div class="col-sm-10">
-                            <div class="input-class">
-                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:BusinesstravelRequest.CompanyName,valueUpdate:'afterkeydown'" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6">
-                    <div class="row">
-                        <div class="col-sm-2">
-                            <label class="control-label">所属部门</label>
-                        </div>
-                        <div class="col-sm-10">
-                            <div class="input-class">
-                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:BusinesstravelRequest.OrganizationName,valueUpdate:'afterkeydown'" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>-->
+                                        <div class="col-sm-6">
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">所属公司</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <div class="input-class">
+                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:BusinesstravelRequest.CompanyName,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="row">
+                                                <div class="col-sm-2">
+                                                    <label class="control-label">所属部门</label>
+                                                </div>
+                                                <div class="col-sm-10">
+                                                    <div class="input-class">
+                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:BusinesstravelRequest.OrganizationName,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>-->
                                 </div>
 
                                 <!--<div class="col-sm-2 col-sm-offset-1">
-            <div class="BusinesstravelRequestImage">
-                <img id="HtmlStringTemplate-Attachment" class="BusinesstravelRequestImage"
-                     data-bind="attr:{src:BusinesstravelRequest.Imgs},click:showAttaEvent.bind($element,$element)" />
-            </div>
-        </div>-->
+                                    <div class="BusinesstravelRequestImage">
+                                        <img id="HtmlStringTemplate-Attachment" class="BusinesstravelRequestImage"
+                                             data-bind="attr:{src:BusinesstravelRequest.Imgs},click:showAttaEvent.bind($element,$element)" />
+                                    </div>
+                                </div>-->
                                 <!--<div class="col-sm-1">-->
                                 <!--<div class="row">
-            <my-upload id="HtmlStringTemplate-upload"
-                       params="element:'HtmlStringTemplate-upload'
-                                ,title:'上传附件'
-                                ,autoClosedUploadForm:true
-                                ,successCallback:uploadComplated
-                                ,allwaysShow:true" style="display:inline-block">上传</my-upload>
-        </div>-->
+                                    <my-upload id="HtmlStringTemplate-upload"
+                                               params="element:'HtmlStringTemplate-upload'
+                                                        ,title:'上传附件'
+                                                        ,autoClosedUploadForm:true
+                                                        ,successCallback:uploadComplated
+                                                        ,allwaysShow:true" style="display:inline-block">上传</my-upload>
+                                </div>-->
                                 <!-- ko if:Common.Utilities.isEmpty(BusinesstravelRequest.Imgs())===false-->
                                 <!--<div class="row">
-            <div class="col-sm-6" data-bind="visible:BusinesstravelRequest.Imgs()">
-                <button type="button" class="btn btn-default btn-xs btn-block NoAuthorziation"
-                        data-bind="click:downloadAttachmentEvent">
-                    下载
-                </button>
-            </div>
-        </div>-->
+                                    <div class="col-sm-6" data-bind="visible:BusinesstravelRequest.Imgs()">
+                                        <button type="button" class="btn btn-default btn-xs btn-block NoAuthorziation"
+                                                data-bind="click:downloadAttachmentEvent">
+                                            下载
+                                        </button>
+                                    </div>
+                                </div>-->
                                 <!-- /ko -->
                                 <!--</div>-->
                             </div>
