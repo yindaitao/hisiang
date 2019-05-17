@@ -26,7 +26,7 @@ var myInputDateBoxViewModel = function (params) {
             elementId = self.myElementId();
         }
 
-        $('#' + elementId).datetimepicker({
+        var onlyday = {
             language: 'zh-CN',
             weekStart: 1,
             todayBtn: 1,
@@ -35,7 +35,13 @@ var myInputDateBoxViewModel = function (params) {
             startView: 2,
             minView: 2,
             forceParse: 0
-        });
+        };
+        if (params.showMinute) {
+            onlyday.format = 'yyyy-mm-dd hh:ii';
+            onlyday.maxView = 4;
+            onlyday.minView = 0;
+        }
+        $('#' + elementId).datetimepicker(onlyday);
     }
 
     //图标单击事件
@@ -47,8 +53,8 @@ var myInputDateBoxViewModel = function (params) {
         } else {
             elementId = self.myElementId();
         }
-
-        $('#' + elementId).datetimepicker({
+        var onlyday = {
+            
             language: 'zh-CN',
             weekStart: 1,
             todayBtn: 1,
@@ -57,7 +63,13 @@ var myInputDateBoxViewModel = function (params) {
             startView: 2,
             minView: 2,
             forceParse: 0
-        });
+        };
+        if (params.showMinute) {
+            onlyday.format= 'yyyy-mm-dd hh:ii';
+            onlyday.maxView = 4;
+            onlyday.minView = 0;
+        }
+        $('#' + elementId).datetimepicker(onlyday);
     }
 
 

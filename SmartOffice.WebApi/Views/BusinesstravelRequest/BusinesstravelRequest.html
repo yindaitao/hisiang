@@ -348,13 +348,13 @@
                                                             </td>
 
                                                             <td width="120">
-                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1-'+($index()+1),bindField:DocDateStart,bindTitle:'出发日期',enable:!$parent.OrderEdit()"></my-inputdatebox>
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1-'+($index()+1),bindField:DocDateStart,bindTitle:'出发日期',enable:!$parent.OrderEdit(),showMinute:true"></my-inputdatebox>
                                                             </td>
                                                             <td width="120">
                                                                 <input type="text" class="input-xs" data-bind="value:StartPlace,valueUpdate:'afterkeydown'">
                                                             </td>
                                                             <td width="120">
-                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1),bindField:DocDateArrive,bindTitle:'到达日期',enable:!$parent.OrderEdit()"></my-inputdatebox>
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1),bindField:DocDateArrive,bindTitle:'到达日期',enable:!$parent.OrderEdit(),showMinute:true"></my-inputdatebox>
                                                             </td>
                                                             <td width="120">
                                                                 <input type="text" class="input-xs" data-bind="value:ArrivePlace,valueUpdate:'afterkeydown'">
