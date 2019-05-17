@@ -95,6 +95,9 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
                         html: "Views/Repayment/Repayment.html",
                         Models: self.RepaymentList,
                         baseObject: value,
+                        callback: function () {
+                            self.RepaymentListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

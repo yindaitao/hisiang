@@ -81,6 +81,9 @@ define(['Enumerator', 'VatModel', 'VatViewModel'],
                         html: "Views/Vat/Vat.html",
                         Models: self.VatList,
                         baseObject: value,
+                        callback: function () {
+                            self.VatGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

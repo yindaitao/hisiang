@@ -155,6 +155,9 @@ define(['Enumerator', 'VatModel', 'ChooseFormList'],
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                     Common.Utilities.InitNewObject(myModel.Vat, response.data, self.Vat);
                                     if (options.Method === "Search") {
                                         Common.Utilities.InitNewObject(myModel.Vat, response.data, options.baseObject);
@@ -528,4 +531,5 @@ define(['Enumerator', 'VatModel', 'ChooseFormList'],
 
             }
             return VatViewModel;
-        } });
+        }
+    });

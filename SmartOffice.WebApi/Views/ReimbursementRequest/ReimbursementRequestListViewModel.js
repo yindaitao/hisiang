@@ -95,6 +95,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                         html: "Views/ReimbursementRequest/ReimbursementRequest.html",
                         Models: self.ReimbursementRequestList,
                         baseObject: value,
+                        callback: function () {
+                            self.ReimbursementRequestListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

@@ -45,7 +45,7 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ChooseFormList'],
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
-                                    
+
                                     CreateNewObject(myModel.ReimbursementType, "", self.ReimbursementType);
 
                                     flagData(true);
@@ -116,7 +116,7 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ChooseFormList'],
                 bindUIModel.DocStatus("Open");
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                
+
                 bindUIModel.OrganizationCode(app.user.organization());
             }
 
@@ -149,6 +149,9 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ChooseFormList'],
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                     Common.Utilities.InitNewObject(myModel.ReimbursementType, response.data, self.ReimbursementType);
                                     if (options.Method === "Search") {
                                         Common.Utilities.InitNewObject(myModel.ReimbursementType, response.data, options.baseObject);

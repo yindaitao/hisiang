@@ -94,6 +94,9 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                         html: "Views/BorrowRequest/BorrowRequest.html",
                         Models: self.BorrowRequestList,
                         baseObject: value,
+                        callback: function () {
+                            self.BorrowRequestListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

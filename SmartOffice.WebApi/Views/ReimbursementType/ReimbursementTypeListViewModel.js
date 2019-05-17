@@ -87,6 +87,9 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
                         html: "Views/ReimbursementType/ReimbursementType.html",
                         Models: self.ReimbursementTypeList,
                         baseObject: value,
+                        callback: function () {
+                            self.ReimbursementTypeGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

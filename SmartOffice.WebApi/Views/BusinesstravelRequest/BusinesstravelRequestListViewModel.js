@@ -99,6 +99,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'BusinesstravelRequestViewMo
                         html: "Views/BusinesstravelRequest/BusinesstravelRequest.html",
                         Models: self.BusinesstravelRequestList,
                         baseObject: value,
+                        callback: function () {
+                            self.BusinesstravelRequestListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

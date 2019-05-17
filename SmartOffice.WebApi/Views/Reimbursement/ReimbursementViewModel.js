@@ -781,6 +781,9 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
+                                if (options.callback) {
+                                    options.callback();
+                                }
                                 Common.Utilities.InitNewObject(myModel.Reimbursement, response.data, self.Reimbursement);
                                 if (options.Method === "Search") {
                                     //Common.Utilities.InitNewObject(myModel.Reimbursement, response.data, options.baseObject);
