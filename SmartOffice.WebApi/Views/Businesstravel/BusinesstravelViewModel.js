@@ -266,7 +266,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                             for (var i in self.Businesstravel.BusinesstravelLines()) {
                                 var line = self.Businesstravel.BusinesstravelLines()[i];
                                 if (line.DetailType() === "T" || line.DetailType() === "交通费用") {
-                                    self.sum.amountT((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
+                                    self.sum.amountT((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(line.Amount()) + Common.Convert.ToDouble(line.AllowanceAmount())).toFixed(2));
                                 }
                                 if (line.DetailType() === "O" || line.DetailType() === "其他费用") {
                                     self.sum.amountO((Common.Convert.ToDouble(self.sum.amountO()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
@@ -387,8 +387,8 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                 bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                bindUIModel.CostTypeName("差旅费");
-                bindUIModel.CostTypeCode("CLF");
+                bindUIModel.CostTypeName("差旅费用");
+                bindUIModel.CostTypeCode("DLFY");
 
             };
 
