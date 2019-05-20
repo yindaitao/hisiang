@@ -94,24 +94,29 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="费用类型" data-bind="value:Reimbursement.CostTypeName,valueUpdate:'afterkeydown'" />
+                                                    <!--<input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="费用类型" data-bind="value:Reimbursement.CostTypeName,valueUpdate:'afterkeydown'" />-->
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Reimbursement.CostTypeName,bindTitle:'费用类型',selectEvent:selectCostTypeNameEvent.bind(null,null),
+                                                                           changedEvent:changeCostTypeNameEvent,enable:ko.observable(false)"></my-inputselectbox>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6" data-bind="visible:sum.amountBL()>0">
+                                    <div class="col-md-6" data-bind="visible:isSelectVehicleManent()">
                                         <div class="row">
                                             <div class="col-sm-2">
-                                                <label class="control-label">支付方式</label>
+                                                <label class="control-label">费用车辆</label>
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <select id="_payType" class="form-control input-xs" disabled
-                                                            data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
+                                                    <!--<select id="_payType" class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:ReimbursementRequest.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />-->
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectboxcar',bindField:Reimbursement.VehicleManagementName,bindTitle:'请选择费用车辆',selectEvent:selectVehicleManagementEvent.bind(null,null),
+                                                                           changedEvent:changeVehicleManagementEvent,enable:ko.observable(false)"></my-inputselectbox>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+
                                 </div>
 
                             </div>
@@ -196,6 +201,34 @@
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-sm-2">
+                                                <label class="control-label">收款公司</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Reimbursement.PayToCompanyName,bindTitle:'收款公司',selectEvent:selectOrganizationNameEvent4PayTo.bind(null,null),
+                                                                           changedEvent:changeOrganizationNameEvent4PayTo,enable:ko.observable(false)"></my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6" data-bind="visible:sum.amountBL()>0">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">支付方式</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <select id="_payType" class="form-control input-xs" disabled
+                                                            data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
                                                 <label class="control-label">报销金额</label>
                                             </div>
                                             <div class="col-sm-10">
@@ -218,21 +251,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-sm-1">
-                                                <label class="control-label">收款公司</label>
-                                            </div>
-                                            <div class="col-sm-11">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Reimbursement.PayToCompanyName,bindTitle:'收款公司',selectEvent:selectOrganizationNameEvent4PayTo.bind(null,null),
-                                                                           changedEvent:changeOrganizationNameEvent4PayTo,enable:ko.observable(false)"></my-inputselectbox>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+
                             <div class="row" data-bind="visible:checkStatus.ischecked">
                                 <div class="row">
                                     <div class="col-md-6">

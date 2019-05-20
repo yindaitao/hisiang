@@ -232,7 +232,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Amount);
+            }, self.Amount);
+
+            //出差补贴金额
+            self.AllowanceAmount = ko.observable(entity.AllowanceAmount);
+            self.AllowanceAmount.subscribe(function (oldValue) {
+                //todo
+            }, self.AllowanceAmount, "beforeChange");
+            self.AllowanceAmount.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.AllowanceAmount);
 			
 			//单据张数
 			self.Count = ko.observable(entity.Count);

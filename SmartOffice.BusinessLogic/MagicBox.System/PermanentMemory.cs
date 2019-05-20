@@ -99,7 +99,7 @@ namespace MagicBox.BusinessLogic
                                 newObj.PayType = request.PayType;
                                 newObj.AccountNumber = request.AccountNumber;
                                 newObj.AcceptingUnit = request.AcceptingUnit;
-
+                                newObj.VehicleManagementCode = request.VehicleManagementCode;
                                 newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
                                 newObj.RepaymentAmount = request.RepaymentAmount;
                                 newObj.FenTanType = request.FenTanType;
@@ -253,6 +253,7 @@ namespace MagicBox.BusinessLogic
                                     newLine.VatRate = oldLine.VatRate;
                                     newLine.Currency = oldLine.Currency;
                                     newLine.ImgName = oldLine.ImgName;
+                                    newLine.AllowanceAmount = oldLine.AllowanceAmount;
 
                                 }
                                 foreach (var item in btr_request.BusinesstravelRequestRepaymentLines)//冲销明细
@@ -432,7 +433,7 @@ namespace MagicBox.BusinessLogic
                                 repayment.OrganizationCode = repaymentrequest.OrganizationCode;
                                 repayment.OrganizationName = repaymentrequest.OrganizationName;
                                 repayment.InvOrganizationCode = repaymentrequest.InvOrganizationCode;
-                                repayment.InvOrganizationName= repaymentrequest.InvOrganizationName;
+                                repayment.InvOrganizationName = repaymentrequest.InvOrganizationName;
                                 repayment.InvCompanyId = repaymentrequest.InvCompanyId;
                                 repayment.InvCompanyName = repaymentrequest.InvCompanyName;
                                 repayment.CompanyId = repaymentrequest.CompanyId;
@@ -453,7 +454,7 @@ namespace MagicBox.BusinessLogic
                                     newItem.Closed = item.Closed;
                                     newItem.Canceled = item.Canceled;
                                     newItem.Amount = item.Amount;
-                                    newItem.BorrowDate= item.BorrowDate;
+                                    newItem.BorrowDate = item.BorrowDate;
                                     newItem.BorrowReason = item.BorrowReason;
                                     newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
                                     newItem.LastAmount = item.LastAmount;

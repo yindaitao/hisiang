@@ -37,6 +37,11 @@ namespace SmartOffice.Models
         System.Decimal  Amount { get; set; }
         
         /// <summary>
+        /// 出差补贴金额
+        /// </summary>
+        System.Decimal  AllowanceAmount { get; set; }
+        
+        /// <summary>
         /// 单据张数
         /// </summary>
         System.Int32?  Count { get; set; }

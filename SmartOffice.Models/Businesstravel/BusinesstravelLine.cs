@@ -167,6 +167,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 出差补贴金额
+        /// </summary>
+        [PropertyMapping(FieldName = "AllowanceAmount", DbType = typeof(Decimal), DefaultValue = "0")]
+        public System.Decimal AllowanceAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("AllowanceAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("AllowanceAmount", value); }
+        }
+        
+        /// <summary>
         /// 单据张数
         /// </summary>
         [PropertyMapping(FieldName = "Count", DbType = typeof(Int32))]

@@ -185,7 +185,17 @@ namespace SmartOffice.Models
         /// 费用类型名称
         /// </summary>
         System.String  CostTypeName { get; set; }
-        
+
+        /// <summary>
+        /// 费用车辆Code
+        /// </summary>
+        System.String VehicleManagementCode { get; set; }
+
+        /// <summary>
+        /// 费用车辆名称
+        /// </summary>
+        System.String VehicleManagementName { get; set; }
+
         /// <summary>
         /// 所属部门
         /// </summary>

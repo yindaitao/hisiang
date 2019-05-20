@@ -45,6 +45,9 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
             //列表3【分摊明细】
             self.ReimbursementLineGridView3 = new MagicBox.GridView();
 
+            //标记是否选择费用车辆
+            self.isSelectVehicleManent = ko.observable(false);
+
             //标记是否完结
             self._FinalState = ko.observable("");
 
@@ -161,6 +164,9 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                                             Common.Utilities.InitNewObject(myModel.Reimbursement, response.data[0], self.Reimbursement);
                                             if (self.Reimbursement.IsRepaymentBorrow() === "Yes" || self.Reimbursement.IsRepaymentBorrow() === "Y") {
                                                 self.checkStatus.ischecked(true);
+                                            }
+                                            if (self.Reimbursement.CostTypeCode() === "QCFY") {
+                                                self.isSelectVehicleManent(true);
                                             }
                                         }
                                         flagData(true);
@@ -465,6 +471,16 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                     try {
                         app.loading(true);
                         //保存前验证
+                        if (Common.Utilities.isEmpty(self.Reimbursement.CostTypeCode())) {
+                            app.message("请选择费用类型");
+                            return false;
+                        }
+                        if (self.Reimbursement.CostTypeCode() === "QCFY") {
+                            if (Common.Utilities.isEmpty(self.Reimbursement.VehicleManagementCode())) {
+                                app.message("请选择费用车辆");
+                                return false;
+                            }
+                        }
                         if (Common.Utilities.isEmpty(self.Reimbursement.InvCompanyName())) {
                             app.message("请选择所属分公司");
                             return false;
@@ -1051,6 +1067,95 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                                 } else {
                                     line.CostTypeCode(null);
                                     line.CostTypeName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        }
+                    }
+
+                    /////////////费用车辆/////////////////////////////////////////////////////////
+                    {
+                        //获取执行人
+                        self.selectVehicleManagementEvent = function (line, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                                ];
+                                if (conditions.length > 0) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/VehicleManagement/GetRecords",
+                                    isSingle: true,
+                                    title: "请选择费用类型",
+                                    searchField: "名称",
+                                    primaryKey: "VehicleManagementName",
+                                    init: {
+                                        fields: [
+                                            { name: "Code", description: "费用车辆编码", width: 80 },
+                                            { name: "Name", description: "费用车辆名称", width: 250 }
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.Code = ko.observable(entity.Code);
+                                        myself.Name = ko.observable(entity.Name);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        self.Reimbursement.VehicleManagementCode(selectedData.Code);
+                                        self.Reimbursement.VehicleManagementName(selectedData.Name);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        //    line.InvCompanyId(null);
+                                        //    line.InvCompanyName(null);
+                                        //}
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //执行人的值改变时触发
+                        self.changeVehicleManagementEvent = function (line, value) {
+                            try {
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions,
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/VehicleManagement/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        self.Reimbursement.VehicleManagementCode(response.data[0].VehicleManagementCode);
+                                        self.Reimbursement.VehicleManagementName(response.data[0].VehicleManagementName);
+                                    } else {
+                                        self.selectVehicleManagementEvent(line, conditions);
+                                    }
+                                } else {
+                                    self.Reimbursement.VehicleManagementCode(null);
+                                    self.Reimbursement.VehicleManagementName(null);
                                     app.message("您输入的值不存在，请重新输入");
                                 }
                             }

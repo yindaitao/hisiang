@@ -485,7 +485,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CostTypeName"); }
             set { this.SetPropertyValue<System.String>("CostTypeName", value); }
         }
-        
+
+        /// <summary>
+        /// 费用车辆Code
+        /// </summary>
+        [PropertyMapping(FieldName = "VehicleManagementCode", DbType = typeof(String))]
+        public System.String VehicleManagementCode
+        {
+            get { return this.GetPropertyValue<System.String>("VehicleManagementCode"); }
+            set { this.SetPropertyValue<System.String>("VehicleManagementCode", value); }
+        }
+
+        /// <summary>
+        /// 费用车辆名称
+        /// </summary>
+        [PropertyMapping(FieldName = "VehicleManagementName", DbType = typeof(String), IsLink = true, LinkTable = "VehicleManagement", ShowField = "Name", LeftField = "VehicleManagementCode", RightField = "Code")]
+        public System.String VehicleManagementName
+        {
+            get { return this.GetPropertyValue<System.String>("VehicleManagementName"); }
+            set { this.SetPropertyValue<System.String>("VehicleManagementName", value); }
+        }
+
         /// <summary>
         /// 所属部门
         /// </summary>
