@@ -98,7 +98,7 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    if (self.CostTypeGridView.isSelected() == true) {
+                    if (self.CostTypeGridView.isSelected() === true) {
                         app.message("是否删除选中的行？", "YesNo", function (result) {
                             if (result) {
                                 var cacheArr = [];
@@ -106,7 +106,6 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                                     if (data.UIStatus() === "Original" || data.UIStatus() === "New") {
                                         //self.CostTypeGridView.deleteRow();
                                     } else {
-
                                         data.UIStatus("Delete");
                                         cacheArr.push(data);
                                     }

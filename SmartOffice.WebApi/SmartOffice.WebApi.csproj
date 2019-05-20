@@ -446,6 +446,7 @@
     <Content Include="Views\Models\RepaymentModel.js" />
     <Content Include="Views\Models\RepaymentRequestModel.js" />
     <Content Include="Views\Models\VatModel.js" />
+    <Content Include="Views\Models\VehicleManagementModel.js" />
     <Content Include="Views\RepaymentRequest\RepaymentRequest.css" />
     <Content Include="Views\RepaymentRequest\RepaymentRequest.html" />
     <Content Include="Views\RepaymentRequest\RepaymentRequestList.html" />
@@ -510,6 +511,11 @@
     <Content Include="Views\ReimbursementRequest\ReimbursementRequestList.html" />
     <Content Include="Views\ReimbursementRequest\ReimbursementRequestListViewModel.js" />
     <Content Include="Views\ReimbursementRequest\ReimbursementRequestViewModel.js" />
+    <Content Include="Views\VehicleManagement\VehicleManagement.css" />
+    <Content Include="Views\VehicleManagement\VehicleManagement.html" />
+    <Content Include="Views\VehicleManagement\VehicleManagementList.html" />
+    <Content Include="Views\VehicleManagement\VehicleManagementListViewModel.js" />
+    <Content Include="Views\VehicleManagement\VehicleManagementViewModel.js" />
     <Content Include="WeChat_Dev\common\airport.js" />
     <Content Include="WeChat_Dev\common\city.data.js" />
     <Content Include="WeChat_Dev\common\eosfont.css" />
@@ -853,6 +859,7 @@
     <Compile Include="Controllers\BorrowRequestController.cs" />
     <Compile Include="Controllers\BusinesstravelController.cs" />
     <Compile Include="Controllers\BusinesstravelRequestController.cs" />
+    <Compile Include="Controllers\VehicleManagementController.cs" />
     <Compile Include="Controllers\RepaymentController.cs" />
     <Compile Include="Controllers\RepaymentRequestController.cs" />
     <Compile Include="Controllers\VatController.cs" />

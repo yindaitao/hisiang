@@ -192,6 +192,8 @@
     <Compile Include="Repayment\RepaymentLines.cs" />
     <Compile Include="Vat\IVat.cs" />
     <Compile Include="Vat\Vat.cs" />
+    <Compile Include="VehicleManagement\IVehicleManagement.cs" />
+    <Compile Include="VehicleManagement\VehicleManagement.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

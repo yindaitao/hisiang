@@ -1,0 +1,25 @@
+﻿
+.VehicleManagementList {
+    width: 700px;
+}
+
+.VehicleManagementList-gridview {
+    height: 400px;
+}
+
+.VehicleManagement-frame {
+    width: 800px;
+}
+
+.VehicleManagementLines-gridview {
+    height: 150px;
+}
+
+.VehicleManagementStatements-gridview {
+    height: 150px;
+}
+
+.VehicleManagementImage {
+    height: 92px !important;
+    width: 92px !important;
+}

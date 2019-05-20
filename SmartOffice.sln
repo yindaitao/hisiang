@@ -86,6 +86,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataBase", "DataBase", "{9A
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml = DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml
 		Vat.xml = Vat.xml
+		VehicleManagement.xml = VehicleManagement.xml
 	EndProjectSection
 EndProject
 Global

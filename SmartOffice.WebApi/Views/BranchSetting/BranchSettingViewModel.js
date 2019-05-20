@@ -220,6 +220,7 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
+                        self.BranchSetting.Code(self.BranchSetting.DocEntry());
                         if (Common.Utilities.isEmpty(self.BranchSetting.Code())) {
                             app.message("请输入公司简码");
                             return false;
@@ -278,7 +279,6 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                         //if (self.BranchSetting.UIStatus() === "Modify") {
                         //    submitUrl = "api/BranchSetting/Update";
                         //}
-                        self.BranchSetting.Code(self.BranchSetting.DocEntry());
                         Common.Utilities.ajax(submitUrl, ko.toJSON(self.BranchSetting),
 
                             //执行成功

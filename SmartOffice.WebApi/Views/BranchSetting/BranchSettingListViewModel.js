@@ -29,14 +29,15 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
 
             //通用查询条件
             self.Conditions = [
-                //{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
-                //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
+                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                //{ FieldName: "CompanyId", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    
+
                     //gridView 初始化
                     self.BranchSettingListGridView.initializer({
                         objectName: "BranchSettingListGridView",
@@ -132,20 +133,28 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                         }
                     };
 
-                    Common.Utilities.ajax("/api/BranchSetting/GetBranchSettings", JSON.stringify(criteria), function (response) {
+                    Common.Utilities.ajax("/api/BranchSetting/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
 
                             var BranchSetting = response.data[0];
 
                             BranchSetting.Closed = "Yes";
                             BranchSetting.Canceled = "Yes";
+                            BranchSetting.DocStatus = "Close";
+                            BranchSetting.UIStatus = "Delete";
+                            ko.utils.arrayForEach(BranchSetting.BranchSettingLines, function (item, index) {
+                                item.Activated = "No";
+                                item.Canceled = "Yes";
+                                item.Closed = "Yes";
+                                item.UIStatus = "Delete";
+                            });
 
-                            Common.Utilities.ajax("/api/BranchSetting/Delete", ko.toJSON(BranchSetting), function (response) {
+                            Common.Utilities.ajax("/api/BranchSetting/Add", ko.toJSON(BranchSetting), function (response) {
                                 if (response.RecordCount >= 1) {
 
                                     //gridView 加载数据
                                     self.BranchSettingListGridView.dataLoading({
-                                        url: "api/BranchSetting/GetBranchSettings",
+                                        url: "api/BranchSetting/GetRecords",
                                         model: myBranchSettingModel.BranchSetting,
                                         models: self.BranchSettingList,
                                         data: {
@@ -163,6 +172,10 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                             }, function (e) {
                                 app.message(e);
                             });
+                        }
+                        else {
+                            app.message("删除失败");
+                            app.loading(false);
                         }
                     }, function (error) {
                         throw error;

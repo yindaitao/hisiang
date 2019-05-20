@@ -9,6 +9,22 @@ namespace SmartOffice
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
         /// <summary>
+        /// 车辆类型
+        /// </summary>
+        public enum emDTVehicleManagement
+        {
+
+            [Value("P")]
+            [Description("私有车辆")]
+            Private,
+
+            [Value("C")]
+            [Description("公有车辆")]
+            Common,
+
+        }
+
+        /// <summary>
         /// 是否冲借款
         /// </summary>
         public enum emIsRepaymentBorrow

@@ -102,7 +102,7 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    if (self.ReimbursementTypeGridView.isSelected() == true) {
+                    if (self.ReimbursementTypeGridView.isSelected() === true) {
                         app.message("是否删除选中的行？", "YesNo", function (result) {
                             if (result) {
                                 var cacheArr = [];
@@ -111,6 +111,7 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
                                         //self.ExpendTypeGridView.deleteRow();
                                     } else {
                                         data.UIStatus("Delete");
+                                        data.Activiced = "No";
                                         cacheArr.push(data);
                                     }
                                 });

@@ -4,6 +4,12 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
+    //车辆类型
+    emDTVehicleManagement: ko.observableArray([
+        { Code: "Private", Name: "私有车辆", },
+        { Code: "Common", Name: "公有车辆", },
+    ]),    
+
     //是否冲借款
     emIsRepaymentBorrow: ko.observableArray([
         { Code: "Yes", Name: "是", },
