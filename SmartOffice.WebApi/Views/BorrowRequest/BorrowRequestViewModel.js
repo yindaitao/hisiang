@@ -287,9 +287,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
+                                    
                                     Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data, self.BorrowRequest);
                                     if (options.Method === "Search") {
                                         //Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data, options.baseObject);
@@ -320,6 +318,9 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                                         self.OrderEdit(true);
                                     }
                                     app.message("保存成功！");
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                 }
                                 else {
                                     app.message(response.data);

@@ -827,9 +827,6 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
-                                if (options.callback) {
-                                    options.callback();
-                                }
                                 Common.Utilities.InitNewObject(myModel.Businesstravel, response.data, self.Businesstravel);
                                 if (options.Method === "Search") {
                                     //Common.Utilities.InitNewObject(myModel.Businesstravel, response.data, options.baseObject);
@@ -842,6 +839,9 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                     //self.newEvent();
                                 }
                                 app.message("保存成功！");
+                                if (options.callback) {
+                                    options.callback();
+                                }
                             }
                             else {
                                 app.message(response.data);

@@ -285,10 +285,6 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                             function (response) {
                                 if (response.RecordCount >= 1) {
                                     Common.Utilities.InitNewObject(myModel.BranchSetting, response.data, self.BranchSetting);
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
-
                                     if (options.Method === "Search") {
                                         //Common.Utilities.InitNewObject(myModel.BranchSetting, response.data, options.baseObject);
                                         app.loading(false);
@@ -299,6 +295,9 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                                         //self.newEvent();
                                     }
                                     app.message("保存成功！");
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                 }
                                 else {
                                     app.message(response.data);

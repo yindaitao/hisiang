@@ -337,9 +337,6 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
                                     Common.Utilities.InitNewObject(myModel.Borrow, response.data, self.Borrow);
                                     if (options.Method === "Search") {
                                         //Common.Utilities.InitNewObject(myModel.Borrow, response.data, options.baseObject);
@@ -347,7 +344,6 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                         self.isSave(false);
                                     }
                                     else {
-
                                         options.Models.splice(0, 0, new myModel.Borrow(response.data));
                                         self.isSave(false);
                                         //self.newEvent();
@@ -370,6 +366,9 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                     //    self.OrderEdit(true);
                                     //}
                                     app.message("保存成功！");
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                 }
                                 else {
                                     app.message(response.data);

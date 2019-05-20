@@ -282,9 +282,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
+
                                     Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data, self.RepaymentRequest);
                                     self.RepaymentRequest.UIStatus("Modify");
                                     if (options.Method === "Search") {
@@ -297,6 +295,9 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                         //self.newEvent();
                                     }
                                     app.message("保存成功！");
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                 }
                                 else {
                                     app.message(response.data);
