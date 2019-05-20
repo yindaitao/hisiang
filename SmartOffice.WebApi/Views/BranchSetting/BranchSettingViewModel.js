@@ -225,56 +225,16 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                             app.message("请输入公司简码");
                             return false;
                         }
-                        //if (Common.Utilities.isEmpty(self.BranchSetting.Name())) {
-                        //    app.message("请输入公司编码");
-                        //    return false;
-                        //}
                         if (Common.Utilities.isEmpty(self.BranchSetting.BranchName())) {
                             app.message("请输入公司名称");
                             return false;
                         }
-                        //if (Common.Utilities.isEmpty(self.BranchSetting.Phone())) {
-                        //    app.message("请输入公司电话");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.BranchSetting.TaxNumber())) {
-                        //    app.message("请输入公司税号");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.BranchSetting.RegisterAddress())) {
-                        //    app.message("请输入公司注册地址");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.BranchSetting.OfficeAddress())) {
-                        //    app.message("请输入公司办公地址");
-                        //    return false;
-                        //}
-                        //if (self.ReimbursementRequest.BranchSettingLines().length <= 0) {
-                        //    app.message("请添加公司明细");
-                        //    return false;
-                        //}
-                        //var isNull = false;
-                        //$.each(self.BranchSetting.BranchSettingLines(), function (index, data) {
-                        //    if (Common.Utilities.isEmpty(data.Code())) {
-                        //        isNull = true;
-                        //    }
-                        //    if (Common.Utilities.isEmpty(data.BankName())) {
-                        //        isNull = true;
-                        //    }
-                        //    if (Common.Utilities.isEmpty(data.Account())) {
-                        //        isNull = true;
-                        //    }
-                        //    if (Common.Utilities.isEmpty(data.UserName())) {
-                        //        isNull = true;
-                        //    }
-                        //    if (Common.Utilities.isEmpty(data.Currency())) {
-                        //        isNull = true;
-                        //    }
-                        //});
-                        //if (isNull) {
-                        //    app.message("添加行不允许为空");
-                        //    return false;
-                        //}
+                        if (options.Method === "Search") {
+                            //删除重组
+                            ko.utils.arrayForEach(DeleteDataList, function (item, index) {
+                                self.BranchSetting.BranchSettingLines().push(item);
+                            });
+                        }
                         var submitUrl = "api/BranchSetting/Add";
                         //if (self.BranchSetting.UIStatus() === "Modify") {
                         //    submitUrl = "api/BranchSetting/Update";
@@ -320,6 +280,7 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                 self.newEvent = function () {
                     try {
                         CreateNewObject(myModel.BranchSetting, "", self.BranchSetting);
+                        self.BranchSetting.UIStatus("Modify");
                     } catch (e) {
                         app.message(e);
                     }
@@ -348,6 +309,9 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                 //删除行
                 self.deleteLineEvent = function () {
                     try {
+                        var line = self.BranchSetting.BranchSettingLines()[self.BranchSettingLineGridView.selectedRowIndex];
+                        line.UIStatus("Delete");
+                        DeleteDataList.push(line);
                         self.BranchSettingLineGridView.deleteRow();
                         self.BranchSetting.UIStatus("Modify");
                     } catch (e) {
