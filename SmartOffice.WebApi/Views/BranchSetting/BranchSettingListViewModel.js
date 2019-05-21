@@ -201,6 +201,9 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                         Method: "New",//New And Search
                         Models: self.BranchSettingList,
                         baseObject: null,
+                        callback: function () {
+                            self.BranchSettingListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

@@ -188,6 +188,9 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
                         Method: "New",//New And Search
                         Models: self.RepaymentRequestList,
                         baseObject: null,
+                        callback: function () {
+                            self.RepaymentRequestListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

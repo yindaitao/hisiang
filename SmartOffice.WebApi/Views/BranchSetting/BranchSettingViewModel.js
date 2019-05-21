@@ -298,7 +298,7 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                             UIStatus: "New",
                             LineStatus: "Open"
                         });
-                        //self.BranchSetting.UIStatus("Modify");
+                        self.BranchSetting.UIStatus("Modify");
 
                     } catch (e) {
                         app.message(e);

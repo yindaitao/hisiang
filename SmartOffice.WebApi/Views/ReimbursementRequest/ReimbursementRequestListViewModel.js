@@ -187,6 +187,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                         Method: "New",//New And Search
                         Models: self.ReimbursementRequestList,
                         baseObject: null,
+                        callback: function () {
+                            self.ReimbursementRequestListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

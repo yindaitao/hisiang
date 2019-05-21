@@ -1093,7 +1093,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     init: {
                                         fields: [
                                             { name: "Code", description: "费用车辆编码", width: 80 },
-                                            { name: "Name", description: "费用车辆名称", width: 250 }
+                                            { name: "Name", description: "费用车辆名称", width: 250 },
+                                            { name: "PlateNumber", description: "车牌号", width: 250 }
                                         ]
                                     },
                                     model: function (entity) {
@@ -1101,6 +1102,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                         myself.Choosed = ko.observable(false);
                                         myself.Code = ko.observable(entity.Code);
                                         myself.Name = ko.observable(entity.Name);
+                                        myself.PlateNumber = ko.observable(entity.PlateNumber);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
@@ -1108,7 +1110,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     },
                                     selectedCallBack: function (selectedData) {
                                         self.ReimbursementRequest.VehicleManagementCode(selectedData.Code);
-                                        self.ReimbursementRequest.VehicleManagementName(selectedData.Name);
+                                        self.ReimbursementRequest.VehicleManagementName(selectedData.PlateNumber);
                                     },
                                     noSelectedValueCallBack: function () {
                                         //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1129,7 +1131,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 app.loading(true);
                                 var conditions = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
+                                    { FieldName: "PlateNumber", Operation: "CONTAIN", ConditionValue: value },
                                 ];
                                 //获取执行人
                                 var criteria = {
@@ -1142,8 +1144,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 var response = Common.Utilities.ajaxAsync("api/VehicleManagement/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
                                     if (response.RecordCount === 1) {
-                                        self.ReimbursementRequest.VehicleManagementCode(response.data[0].VehicleManagementCode);
-                                        self.ReimbursementRequest.VehicleManagementName(response.data[0].VehicleManagementName);
+                                        self.ReimbursementRequest.VehicleManagementCode(response.data[0].Code);
+                                        self.ReimbursementRequest.VehicleManagementName(response.data[0].PlateNumber);
                                     } else {
                                         self.selectVehicleManagementEvent(line, conditions);
                                     }

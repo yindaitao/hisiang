@@ -186,6 +186,9 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                         Method: "New",//New And Search
                         Models: self.BorrowRequestList,
                         baseObject: null,
+                        callback: function () {
+                            self.BorrowRequestListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

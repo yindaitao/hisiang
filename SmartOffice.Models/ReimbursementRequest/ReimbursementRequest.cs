@@ -499,7 +499,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 费用车辆名称
         /// </summary>
-        [PropertyMapping(FieldName = "VehicleManagementName", DbType = typeof(String), IsLink = true, LinkTable = "VehicleManagement", ShowField = "Name", LeftField = "VehicleManagementCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "VehicleManagementName", DbType = typeof(String), IsLink = true, LinkTable = "VehicleManagement", ShowField = "PlateNumber", LeftField = "VehicleManagementCode", RightField = "Code")]
         public System.String VehicleManagementName
         {
             get { return this.GetPropertyValue<System.String>("VehicleManagementName"); }
