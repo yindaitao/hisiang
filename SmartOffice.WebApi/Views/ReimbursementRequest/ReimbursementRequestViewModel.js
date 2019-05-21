@@ -535,8 +535,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         }
                         //验证明细内容-分摊明细
                         ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (data, index) {
-                            if (Common.Utilities.isEmpty(data.UserName())) {
-                                app.message("分摊明细,第" + (index + 1) + "行，请选择分摊人员");
+                            if (Common.Utilities.isEmpty(data.InvOrganizationCode())) {
+                                app.message("分摊明细,第" + (index + 1) + "行，请选择分摊部门");
                                 isNull = true;
                                 return false;
                             }
@@ -1315,6 +1315,21 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                                     };
                                                     Common.Utilities.ajax("api/User/GetUsers", JSON.stringify(_criteria), function (ret) {
                                                         if (ret.RecordCount > 0) {
+                                                            //请求分支机构
+                                                            var criteria = {
+                                                                type: "Search",
+                                                                Parameter: {
+                                                                    LoadChildren: "NoLoad",
+                                                                    Conditions: [{ FieldName: "Code", Operation: "EQUAL", ConditionValue: line.code(), Relationship: "AND" }],
+                                                                },
+                                                            };
+                                                            var _companyid = "", _companyname = "";
+                                                            var response = Common.Utilities.ajaxAsync("api/Organization/GetBranchCompanyEntity", criteria);
+                                                            if (response.RecordCount >= 1) {
+                                                                _companyid = response.data.Code;
+                                                                _companyname = response.data.Name;
+                                                            }
+                                                            //自动添加行
                                                             ko.utils.arrayForEach(ret.data, function (item, index) {
                                                                 self.ReimbursementRequestLineGridView3.addRow({
                                                                     DocEntry: self.ReimbursementRequest.DocEntry(),
@@ -1325,8 +1340,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                                                     Closed: "No",
                                                                     Count: 1,
                                                                     Amount: 0,
-                                                                    CompanyCode: item.CompanyId,
-                                                                    CompanyName: item.CompanyName,
+                                                                    CompanyCode: _companyid,
+                                                                    CompanyName: _companyname,
                                                                     InvOrganizationCode: item.OrganizationCode,
                                                                     InvOrganizationName: item.OrganizationName,
                                                                     UserId: item.UserId,
@@ -1348,6 +1363,79 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                             });
 
 
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //选择组织机构2
+                    self.selectOrganizationEvent2 = function (item, value) {
+                        try {
+                            app.loading(true);
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                    ],
+                                },
+                            };
+
+                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+                                        item.InvOrganizationCode(line.code());
+                                        item.InvOrganizationName(line.name());
+
+                                        var criteria = {
+                                            type: "Search",
+                                            Parameter: {
+                                                LoadChildren: "NoLoad",
+                                                Conditions: [{ FieldName: "Code", Operation: "EQUAL", ConditionValue: line.code(), Relationship: "AND" }],
+                                            },
+                                        };
+                                        var response = Common.Utilities.ajaxAsync("api/Organization/GetBranchCompanyEntity", criteria);
+                                        if (response.RecordCount >= 1) {
+                                            item.CompanyCode(response.data.Code);
+                                            item.CompanyName(response.data.Name);
+                                        } else {
+                                            item.CompanyCode("");
+                                            item.CompanyName("");
+                                        }
+                                        item.UserId("");
+                                        item.UserName("");
                                         thisSelf.closing();
                                     },
                                     cancel: function () {
@@ -2086,9 +2174,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 //{ FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" },
                             ];
-                            //if (conditions.length > 0) {
-                            //    conds = conditions;
-                            //}
+                            if (conditions.length > 0) {
+                                conds = conditions;
+                            }
                             var args = {
                                 url: "api/User/GetUsers",
                                 isSingle: true,
@@ -2097,35 +2185,50 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 primaryKey: "UserName",
                                 init: {
                                     fields: [
-                                        { name: "UserId", description: "人员编码", width: 80 },
+                                        { name: "UserCode", description: "人员编码", width: 80 },
                                         { name: "UserName", description: "人员名称", width: 100 },
-                                        { name: "InvOrganizationCode", description: "部门编码", width: 100 },
-                                        { name: "InvOrganizationName", description: "部门名称", width: 100 },
-                                        { name: "CompanyCode", description: "部门名称", width: 100 },
-                                        { name: "CompanyName", description: "部门名称", width: 100 }
+                                        { name: "OrganizationCode", description: "部门编码", width: 100 },
+                                        { name: "OrganizationName", description: "部门名称", width: 100 },
+                                        //{ name: "CompanyId", description: "公司编码", width: 100 },
+                                        //{ name: "CompanyName", description: "公司名称", width: 100 }
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.UserId = ko.observable(entity.UserId);
+                                    myself.UserCode = ko.observable(entity.UserCode);
                                     myself.UserName = ko.observable(entity.UserName);
-                                    myself.InvOrganizationCode = ko.observable(entity.OrganizationCode);
-                                    myself.InvOrganizationName = ko.observable(entity.OrganizationName);
-                                    myself.CompanyCode = ko.observable(entity.CompanyId);
-                                    myself.CompanyName = ko.observable(entity.CompanyName);
+                                    myself.OrganizationCode = ko.observable(entity.OrganizationCode);
+                                    myself.OrganizationName = ko.observable(entity.OrganizationName);
+                                    //myself.CompanyId = ko.observable(entity.CompanyId);
+                                    //myself.CompanyName = ko.observable(entity.CompanyName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    line.UserId(selectedData.UserId);
+                                    line.UserId(selectedData.UserCode);
                                     line.UserName(selectedData.UserName);
-                                    line.InvOrganizationCode(selectedData.InvOrganizationCode);
-                                    line.InvOrganizationName(selectedData.InvOrganizationName);
-                                    line.CompanyCode(selectedData.CompanyCode);
-                                    line.CompanyName(selectedData.CompanyName);
+                                    line.InvOrganizationCode(selectedData.OrganizationCode);
+                                    line.InvOrganizationName(selectedData.OrganizationName);
+                                    //line.CompanyCode(selectedData.CompanyId);
+                                    //line.CompanyName(selectedData.CompanyName);
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: [{ FieldName: "Code", Operation: "EQUAL", ConditionValue: selectedData.OrganizationCode, Relationship: "AND" }],
+                                        },
+                                    };
+                                    var response = Common.Utilities.ajaxAsync("api/Organization/GetBranchCompanyEntity", criteria);
+                                    if (response.RecordCount >= 1) {
+                                        line.CompanyCode(response.data.Code);
+                                        line.CompanyName(response.data.Name);
+                                    } else {
+                                        line.CompanyCode("");
+                                        line.CompanyName("");
+                                    }
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -2142,14 +2245,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
 
                     //执行人的值改变时触发
                     self.changeUserNameEvent = function (line, value) {
-                        app.message("请选择人员");
-                        line.UserId(null);
-                        line.UserName(null);
-                        line.InvOrganizationCode(null);
-                        line.InvOrganizationName(null);
-                        line.CompanyCode(null);
-                        line.CompanyName(null);
-                        return false;
                         try {
                             app.loading(true);
                             var conditions = [
@@ -2164,15 +2259,29 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("apiapi/User/GetUsers", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.UserId(response.data[0].UserId);
+                                    line.UserId(response.data[0].UserCode);
                                     line.UserName(response.data[0].UserName);
-                                    line.InvOrganizationCode(response.data[0].InvOrganizationCode);
-                                    line.InvOrganizationName(response.data[0].InvOrganizationName);
-                                    line.CompanyCode(response.data[0].CompanyCode);
-                                    line.CompanyName(response.data[0].CompanyName);
+                                    line.InvOrganizationCode(response.data[0].OrganizationCode);
+                                    line.InvOrganizationName(response.data[0].OrganizationName);
+
+                                    criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: [{ FieldName: "Code", Operation: "EQUAL", ConditionValue: response.data[0].OrganizationCode, Relationship: "AND" }],
+                                        },
+                                    };
+                                    var _response = Common.Utilities.ajaxAsync("api/Organization/GetBranchCompanyEntity", criteria);
+                                    if (_response.RecordCount >= 1) {
+                                        line.CompanyCode(_response.data.Code);
+                                        line.CompanyName(_response.data.Name);
+                                    } else {
+                                        line.CompanyCode("");
+                                        line.CompanyName("");
+                                    }
                                 } else {
                                     self.selectUserNameEvent(line, conditions)
                                 }
@@ -2181,8 +2290,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 line.UserName(null);
                                 line.InvOrganizationCode(null);
                                 line.InvOrganizationName(null);
-                                line.CompanyCode(null);
-                                line.CompanyName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

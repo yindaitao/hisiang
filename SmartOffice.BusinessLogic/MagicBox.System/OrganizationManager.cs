@@ -16,7 +16,55 @@ namespace MagicBox.BusinessLogic
     /// </summary>
     public class OrganizationManager : MasterData<IOrganization>
     {
-
+        /// <summary>
+        /// 得到组织架构的分支机构
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetBranchCompanyEntity(WebApiRequest request)
+        {
+            var childEntity = base.GetRecords(request);
+            if (childEntity == null || childEntity.RecordCount <= 0)
+            {
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = null
+                };
+            }
+            bool flag = false;
+            var parser = new BusinessObjectParser();
+            var aimEntity = (childEntity.data as IList<IOrganization>)[0];
+            while (aimEntity != null && aimEntity.OrganizationType != MagicBoxEnumerator.emOrganizationType.Branch)
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "Code";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = aimEntity.ParentId;
+                con.Relationship = Relationship.AND;
+                var result = parser.Search<Organization>(cri);
+                if (!result.ResultFlag)
+                {
+                    flag = true;
+                    throw new Exception("查询父节点错误:" + result.ResultMessage);
+                }
+                aimEntity = result.BusinessObjects.FirstOrDefault();
+            }
+            if (aimEntity == null)
+            {
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = null
+                };
+            }
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = aimEntity
+            };
+        }
         /// <summary>
         /// 
         /// </summary>

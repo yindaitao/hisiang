@@ -17,6 +17,20 @@ namespace MagicBox.Controllers
     public class OrganizationController : ApiControllerManager
     {
 
+        [HttpPost]
+        [Route("api/Organization/GetBranchCompanyEntity")]
+        public WebApiResponse GetBranchCompanyEntity(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new OrganizationManager();
+                return manager.GetBranchCompanyEntity(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
         /// <summary>
         /// 获取组织机构代码
         /// </summary>

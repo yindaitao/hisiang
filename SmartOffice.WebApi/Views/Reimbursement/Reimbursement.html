@@ -523,13 +523,9 @@
                                                                 changedEvent:$parent.changeOrganizationNameEvent1"></my-inputselectbox>-->
                                                             </td>
                                                             <td width="120">
-                                                                <label data-bind="text:InvOrganizationName"></label>
-                                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'+$index,
-                                                                           bindField:$data.InvOrganizationName,
-                                                                           bindTitle:'部门',
-                                                                           selectEvent:$parent.selectOrganizationEvent1.bind($data,$data),
-                                                                           changedEvent:$parent.selectOrganizationEvent1.bind($data,$data)">
-                                                                </my-inputselectbox>-->
+                                                                <!--<label data-bind="text:InvOrganizationName"></label>-->
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectboxorg',bindField:$data.InvOrganizationName,bindTitle:'选择部门',selectEvent:$parent.selectOrganizationEvent2.bind($data,$data),
+                                                                           changedEvent:$parent.changeOrganizationEvent2,enable:ko.observable(false)"></my-inputselectbox>
                                                             </td>
                                                             <td width="120">
                                                                 <!--<label data-bind="text:UserName"></label>-->

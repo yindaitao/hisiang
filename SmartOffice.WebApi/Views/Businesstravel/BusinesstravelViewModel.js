@@ -612,8 +612,8 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                         }
                         //验证明细内容-分摊明细
                         ko.utils.arrayForEach(self.Businesstravel.BusinesstravelDividingLines(), function (data, index) {
-                            if (Common.Utilities.isEmpty(data.UserName())) {
-                                app.message("分摊明细,第" + (index + 1) + "行，请选择分摊人员");
+                            if (Common.Utilities.isEmpty(data.InvOrganizationCode())) {
+                                app.message("分摊明细,第" + (index + 1) + "行，请选择分摊部门");
                                 isNull = true;
                                 return false;
                             }
@@ -1294,6 +1294,79 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                             });
 
 
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //选择组织机构2
+                    self.selectOrganizationEvent2 = function (item, value) {
+                        try {
+                            app.loading(true);
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                    ],
+                                },
+                            };
+
+                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+                                        item.InvOrganizationCode(line.code());
+                                        item.InvOrganizationName(line.name());
+
+                                        var criteria = {
+                                            type: "Search",
+                                            Parameter: {
+                                                LoadChildren: "NoLoad",
+                                                Conditions: [{ FieldName: "Code", Operation: "EQUAL", ConditionValue: line.code(), Relationship: "AND" }],
+                                            },
+                                        };
+                                        var response = Common.Utilities.ajaxAsync("api/Organization/GetBranchCompanyEntity", criteria);
+                                        if (response.RecordCount >= 1) {
+                                            item.CompanyCode(response.data.Code);
+                                            item.CompanyName(response.data.Name);
+                                        } else {
+                                            item.CompanyCode("");
+                                            item.CompanyName("");
+                                        }
+                                        item.UserId("");
+                                        item.UserName("");
                                         thisSelf.closing();
                                     },
                                     cancel: function () {
