@@ -59,14 +59,14 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SqlScript", "SqlScript", "{81D795EC-7BCF-400B-A7B7-5D60BB3731CC}"
 	ProjectSection(SolutionItems) = preProject
-		..\..\..\Users\Administrator\Documents\Cache File\aaaaaaa\P_PRINT_BUSINESSTRAVIL_BY_DOCENTRY.sql = ..\..\..\Users\Administrator\Documents\Cache File\aaaaaaa\P_PRINT_BUSINESSTRAVIL_BY_DOCENTRY.sql
+		SqlScript\P_PRINT_BUSINESSTRAVIL_BY_DOCENTRY.sql = SqlScript\P_PRINT_BUSINESSTRAVIL_BY_DOCENTRY.sql
 		SqlScript\User.sql = SqlScript\User.sql
 		SqlScript\V_Backlog.sql = SqlScript\V_Backlog.sql
 		SqlScript\V_FastReport.sql = SqlScript\V_FastReport.sql
 		SqlScript\V_PRINT_BUSINESSTRAVEL.sql = SqlScript\V_PRINT_BUSINESSTRAVEL.sql
-		..\..\..\Users\Administrator\Documents\Cache File\aaaaaaa\V_PRINT_BUSINESSTRAVEL_OTHER_LINES.sql = ..\..\..\Users\Administrator\Documents\Cache File\aaaaaaa\V_PRINT_BUSINESSTRAVEL_OTHER_LINES.sql
-		..\..\..\Users\Administrator\Documents\Cache File\aaaaaaa\V_PRINT_BUSINESSTRAVEL_TRAFFIC_LINES.sql = ..\..\..\Users\Administrator\Documents\Cache File\aaaaaaa\V_PRINT_BUSINESSTRAVEL_TRAFFIC_LINES.sql
-		..\..\..\Users\Administrator\Documents\Cache File\aaaaaaa\V_PRINT_REIMBURSEMENT.sql = ..\..\..\Users\Administrator\Documents\Cache File\aaaaaaa\V_PRINT_REIMBURSEMENT.sql
+		SqlScript\V_PRINT_BUSINESSTRAVEL_OTHER_LINES.sql = SqlScript\V_PRINT_BUSINESSTRAVEL_OTHER_LINES.sql
+		SqlScript\V_PRINT_BUSINESSTRAVEL_TRAFFIC_LINES.sql = SqlScript\V_PRINT_BUSINESSTRAVEL_TRAFFIC_LINES.sql
+		SqlScript\V_PRINT_REIMBURSEMENT.sql = SqlScript\V_PRINT_REIMBURSEMENT.sql
 		SqlScript\V_RepaymentBorrowDetailLine.sql = SqlScript\V_RepaymentBorrowDetailLine.sql
 	EndProjectSection
 EndProject
