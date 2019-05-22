@@ -194,6 +194,7 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
 
             //关闭
             self.closing = function (data, event) {
+                self.isSave(false);
                 var args = {
                     modelId: self.modelId
                 };

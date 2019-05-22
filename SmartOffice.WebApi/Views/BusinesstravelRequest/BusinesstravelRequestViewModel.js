@@ -620,19 +620,19 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             return false;
                         }
                         //验证其他费用一个表格是否有其他（费用名称）
-                        ko.utils.arrayForEach(_arrayO, function (item, index) {
-                            if (index === 0) {
-                                firstName = item.ReimbursementTypeCode();
-                            }
-                            if (firstName !== item.ReimbursementTypeCode()) {
-                                app.message("其他费用明细不允许选择多种费用名称");
-                                isNull = true;
-                                return false;
-                            }
-                        });
-                        if (isNull) {
-                            return false;
-                        }
+                        //ko.utils.arrayForEach(_arrayO, function (item, index) {
+                        //    if (index === 0) {
+                        //        firstName = item.ReimbursementTypeCode();
+                        //    }
+                        //    if (firstName !== item.ReimbursementTypeCode()) {
+                        //        app.message("其他费用明细不允许选择多种费用名称");
+                        //        isNull = true;
+                        //        return false;
+                        //    }
+                        //});
+                        //if (isNull) {
+                        //    return false;
+                        //}
                         //验证完毕检查是否有借款
                         if (!self.checkStatus.ischecked() && options.Method === "New") {
                             try {
