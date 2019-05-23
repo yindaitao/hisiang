@@ -444,13 +444,16 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                     //待办事项1
                     _task: ko.observable(0)
                 };
-                self.searchTaskCondition = [{ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" }];
+                self.searchTaskCondition = [];
                 if (app.user.userType() === "MA") {//是否是超级管理员
                     self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR" });
                 } else {
-                    if (app.user.isCFO() === "Yes") {//是否是财务总监（复核的动作）
-                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR", BracketOpenNum: "1" });
-                        self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND", BracketCloseNum: "1" });
+                    if (app.user.isCFO() === "Y" || app.user.isCFO() === "Yes") {//是否是财务总监（复核的动作）
+                        self.searchTaskCondition = [
+                            { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" },
+                            { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" },
+                            { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "N", BracketCloseNum: "2" }
+                        ];
                     }
                     else {
                         var _criteria = {
@@ -458,43 +461,48 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                             Parameter: {
                                 LoadChildren: "NoLoad",
                                 Conditions: [
-                                    { FieldName: "UserId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND" },
-                                    { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '304', Relationship: "AND", BracketOpenNum: "1" },
+                                    { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                    { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '304', Relationship: "OR", BracketOpenNum: "1" },
                                     { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '31', Relationship: "OR" },
                                     { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '36', Relationship: "OR" },
-                                    { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '38', Relationship: "OR", BracketCloseNum: "1" }
+                                    { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '38', BracketCloseNum: "1" }
                                 ]
                             }
                         };
                         var _response = Common.Utilities.ajaxAsync("api/Authorization/GetRecords", _criteria);
                         if (_response.RecordCount > 0) {
                             //有财务权限
+                            self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR" });
                             ko.utils.arrayForEach(_response.data, function (item, index) {
-                                if (item.AuthCode === "304") {
-                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR", BracketOpenNum: "1" });
+                                if (item.AuthorizationCode === "304") {
+                                    
+                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
                                     self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Businesstravel", Relationship: "AND", BracketCloseNum: "1" });
+                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Businesstravel", Relationship: "OR", BracketCloseNum: "1" });
                                 }
-                                if (item.AuthCode === "31") {
-                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR", BracketOpenNum: "1" });
+                                if (item.AuthorizationCode === "31") {
+                                    //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" });
+                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
                                     self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Reimbursement", Relationship: "AND", BracketCloseNum: "1" });
+                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Reimbursement", Relationship: "OR", BracketCloseNum: "1" });
                                 }
-                                if (item.AuthCode === "36") {
-                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR", BracketOpenNum: "1" });
+                                if (item.AuthorizationCode === "36") {
+                                    //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" });
+                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
                                     self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Borrow", Relationship: "AND", BracketCloseNum: "1" });
+                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Borrow", Relationship: "OR", BracketCloseNum: "1" });
                                 }
-                                if (item.AuthCode === "38") {
-                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR", BracketOpenNum: "1" });
+                                if (item.AuthorizationCode === "38") {
+                                    //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" });
+                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
                                     self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Repayment", Relationship: "AND", BracketCloseNum: "1" });
+                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Repayment", Relationship: "OR", BracketCloseNum: "1" });
                                 }
                             });
                             //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND" });
                             //self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
                         } else {
-                            //
+                            self.searchTaskCondition = [{ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" }];
                         }
                     }
                 }
@@ -509,7 +517,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                         Conditions: self.searchTaskCondition
                     }
                 };
-                var response = Common.Utilities.ajaxAsync("api/Backlog/GetRecords", criteria);
+                var response = Common.Utilities.ajaxAsync("api/Backlog/GetRecordsAll", criteria);
                 if (response.RecordCount >= 1) {
                     self.taskCount._task(response.RecordCount);
                 } else {
@@ -517,7 +525,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                 }
                 //定时刷新
                 self.interval = setInterval(function () {
-                    response = Common.Utilities.ajaxAsync("api/Backlog/GetRecords", criteria);
+                    response = Common.Utilities.ajaxAsync("api/Backlog/GetRecordsAll", criteria);
                     if (response.RecordCount >= 1) {
                         self.taskCount._task(response.RecordCount);
                     } else {
