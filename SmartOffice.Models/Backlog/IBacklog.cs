@@ -50,6 +50,21 @@ namespace SmartOffice.Models
         /// 部门名称
         /// </summary>
         System.String  OrganizationName { get; set; }
+
+        /// <summary>
+        /// 是否复核
+        /// </summary>
+        String IsInspectAgain { get; set; }
+
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        String FinalState { get; set; }
+
+        /// <summary>
+        /// 是否首席财务官
+        /// </summary>
+        String IsCFO { get; set; }
         
         #endregion
         #region Collection

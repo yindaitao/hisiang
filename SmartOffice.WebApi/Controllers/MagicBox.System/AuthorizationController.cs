@@ -17,6 +17,26 @@ namespace MagicBox.Controllers
     public class AuthorizationController : ApiControllerManager
     {
         /// <summary>
+        /// 获取权限记录
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Authorization/GetRecords")]
+        public WebApiResponse GetRecords(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new AuthorizationManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+        /// <summary>
         /// 获取树形组织结构
         /// </summary>
         /// <param name="request"></param>

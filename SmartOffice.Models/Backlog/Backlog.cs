@@ -115,6 +115,39 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否复核
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsInspectAgain", DbType = typeof(String), DefaultValue = "N")]
+        public String IsInspectAgain//Enumerator.emIsRepaymentBorrow
+        {
+            get { return this.GetPropertyValue<String>("IsInspectAgain"); }
+            set { this.SetPropertyValue<String>("IsInspectAgain", value); }
+        }
+        
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "FinalState", DbType = typeof(String), DefaultValue = "W")]
+        public String FinalState //Enumerator.emFinalState
+        {
+            get { return this.GetPropertyValue<String>("FinalState"); }
+            set { this.SetPropertyValue<String>("FinalState", value); }
+        }
+        
+        /// <summary>
+        /// 是否首席财务官
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsCFO", DbType = typeof(String), DefaultValue = "N")]
+        public String IsCFO//Enumerator.emYesOrNo
+        {
+            get { return this.GetPropertyValue<String>("IsCFO"); }
+            set { this.SetPropertyValue<String>("IsCFO", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -169,6 +202,7 @@ namespace SmartOffice.Models
         public Backlog()
         {
             
+            //this.ObjectType = "Backlog";
         }
     }
 }

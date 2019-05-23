@@ -208,6 +208,13 @@
     <Content Include="Images\logo-big-white.png" />
     <Content Include="Images\logo.png" />
     <Content Include="Images\Person.png" />
+    <Content Include="Platform\img\dispose.png" />
+    <Content Include="Platform\img\task-1.png" />
+    <Content Include="Platform\img\task-2.png" />
+    <Content Include="Platform\img\task-3.png" />
+    <Content Include="Platform\img\task-4.png" />
+    <Content Include="Platform\img\task-5.png" />
+    <Content Include="Platform\img\task-6.png" />
     <Content Include="index.html" />
     <Content Include="Login\login.css" />
     <Content Include="Login\Login.html" />

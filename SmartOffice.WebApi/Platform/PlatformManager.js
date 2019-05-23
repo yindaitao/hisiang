@@ -42,7 +42,29 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
             self.myName = "PlatformInfo";
 
             self.CompanyName = ko.observable("麦哲克");
-            
+
+            //待办事项提醒
+            self.MsgMenu = ko.observable({
+                Activated: "Yes",
+                Code: "5",
+                CreateDate: "2018-10-06T16:12:54.137",
+                Creator: null,
+                CreatorId: -1,
+                Icon: "eye",
+                MenuDataCode: "BacklogList",
+                MenuDataType: "Object",
+                MenuType: "System",
+                Name: "待办事项",
+                ObjectType: "MENU",
+                Parent: "-1",
+                Remarks: null,
+                UpdateDate: null,
+                Updator: null,
+                UpdatorId: null,
+                Version: 1,
+                VisOrder: 3
+            });
+
             //存储当前窗体
             var CurrentFormId = undefined;
 
@@ -62,6 +84,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
             {
                 //注消
                 self.logOff = function () {
+                    clearInterval(self.interval);
                     $.ajax("api/Account/Logout", {
                         type: "POST",
                     }).fail(function (error) {
@@ -107,6 +130,9 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                 }
             }
 
+
+
+
             //菜单处理
             {
                 //菜单
@@ -131,6 +157,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
 
                 //菜单点击事件
                 self.menuClickEvent = function (currentMenu) {
+
                     if (currentMenu.hasOwnProperty("ChildItems") && currentMenu.ChildItems().length <= 0) {
                         app.loading(true);
                         Common.Utilities.ajax("api/Menu/Get", currentMenu.Code, function (response) {
@@ -407,6 +434,97 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
 
             }
 
+            //首页提醒处理
+            {
+                //单机事件
+                self.openTaskEvent = function () {
+                    self.menuClickEvent(self.MsgMenu());
+                };
+                self.taskCount = {
+                    //待办事项1
+                    _task: ko.observable(0)
+                };
+                self.searchTaskCondition = [{ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" }];
+                if (app.user.userType() === "MA") {//是否是超级管理员
+                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR" });
+                } else {
+                    if (app.user.isCFO() === "Yes") {//是否是财务总监（复核的动作）
+                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR", BracketOpenNum: "1" });
+                        self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND", BracketCloseNum: "1" });
+                    }
+                    else {
+                        var _criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "UserId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND" },
+                                    { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '304', Relationship: "AND", BracketOpenNum: "1" },
+                                    { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '31', Relationship: "OR" },
+                                    { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '36', Relationship: "OR" },
+                                    { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '38', Relationship: "OR", BracketCloseNum: "1" }
+                                ]
+                            }
+                        };
+                        var _response = Common.Utilities.ajaxAsync("api/Authorization/GetRecords", _criteria);
+                        if (_response.RecordCount > 0) {
+                            //有财务权限
+                            ko.utils.arrayForEach(_response.data, function (item, index) {
+                                if (item.AuthCode === "304") {
+                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR", BracketOpenNum: "1" });
+                                    self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Businesstravel", Relationship: "AND", BracketCloseNum: "1" });
+                                }
+                                if (item.AuthCode === "31") {
+                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR", BracketOpenNum: "1" });
+                                    self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Reimbursement", Relationship: "AND", BracketCloseNum: "1" });
+                                }
+                                if (item.AuthCode === "36") {
+                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR", BracketOpenNum: "1" });
+                                    self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Borrow", Relationship: "AND", BracketCloseNum: "1" });
+                                }
+                                if (item.AuthCode === "38") {
+                                    self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR", BracketOpenNum: "1" });
+                                    self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                    self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Repayment", Relationship: "AND", BracketCloseNum: "1" });
+                                }
+                            });
+                            //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND" });
+                            //self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                        } else {
+                            //
+                        }
+                    }
+                }
+                if (Common.Utilities.isEmpty(app.user.userId())) {
+                    return false;
+                }
+                //获取待办事项1数量
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        LoadChildren: "NoLoad",
+                        Conditions: self.searchTaskCondition
+                    }
+                };
+                var response = Common.Utilities.ajaxAsync("api/Backlog/GetRecords", criteria);
+                if (response.RecordCount >= 1) {
+                    self.taskCount._task(response.RecordCount);
+                } else {
+                    self.taskCount._task(0);
+                }
+                //定时刷新
+                self.interval = setInterval(function () {
+                    response = Common.Utilities.ajaxAsync("api/Backlog/GetRecords", criteria);
+                    if (response.RecordCount >= 1) {
+                        self.taskCount._task(response.RecordCount);
+                    } else {
+                        self.taskCount._task(0);
+                    }
+                }, 2000);
+            }
 
             //加载Chat模块
             self.showChatEvent = function () {

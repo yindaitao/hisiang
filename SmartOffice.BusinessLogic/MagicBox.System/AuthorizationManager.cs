@@ -16,6 +16,26 @@ namespace MagicBox.BusinessLogic
     public class AuthorizationManager
     {
         /// <summary>
+        /// 获取权限记录
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecords(WebApiRequest request)
+        {
+            var cri = new Criteria();
+            var SearchCriteria = Newtonsoft.Json.JsonConvert.DeserializeObject<UICriteria>(request.Parameter.ToString());
+            //UI的检索条件转换成DI检索条件
+            MagicBoxSystemUtilities.CreateCriteria(cri, SearchCriteria);
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IAuthorization>(cri);
+            if (!result.ResultFlag) { throw new Exception("错误:" + result.ResultMessage); }
+            return new WebApiResponse()
+            {
+                RecordCount = result.BusinessObjects.Count,
+                data = result.BusinessObjects
+            };
+        }
+        /// <summary>
         /// 获取树形组织机构
         /// </summary>
         /// <param name="OUList"></param>
