@@ -93,6 +93,7 @@ define(['Enumerator', 'OrganizationModel'],
                 //bindUIModel.ParentId(result.data[0].Code);
                 //bindUIModel.Code("top-");
                 bindUIModel.UIStatus("New");
+                bindUIModel.CompanyId("seajet");
                 bindUIModel.Activated("Yes");
                 bindUIModel.OrganizationType("Branch");
                 bindUIModel.CreatorId(app.user.userId());

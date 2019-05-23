@@ -125,6 +125,7 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
+                bindUIModel.CompanyId("seajet");
                 bindUIModel.Activated("Yes");
                 bindUIModel.IsCFO("No");
                 bindUIModel.CreatorId(app.user.userId());
@@ -209,10 +210,10 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
                 //选择组织机构
                 self.selectOrganizationEvent = function () {
                     try {
-                        if (Common.Utilities.isEmpty(self.User.CompanyId())) {
-                            app.message("请选择公司");
-                            return;
-                        }
+                        //if (Common.Utilities.isEmpty(self.User.CompanyId())) {
+                        //    app.message("请选择公司");
+                        //    return;
+                        //}
                         app.loading(true);
                         var treeId = "#" + self.modelId + "-Organizationtree";
                         MagicBox.Tree.initializer(treeId);

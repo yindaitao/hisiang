@@ -51,7 +51,7 @@
                                 </div>
                             </div>
                             <!-- /ko -->
-                            <div class="row">
+                            <!--<div class="row">
                                 <div class="col-sm-2 col-sm-offset-1">
                                     <label class="control-label">公司</label>
                                 </div>
@@ -64,7 +64,7 @@
                                                                            enable:User.UIStatus()==='New'">
                                     </my-inputselectbox>
                                 </div>
-                            </div>
+                            </div>-->
                             <div class="row">
                                 <div class="col-sm-2 col-sm-offset-1">
                                     <label class="control-label">部门</label>
@@ -74,9 +74,9 @@
                                                                            bindField:User.OrganizationName,
                                                                            bindTitle:'部门',
                                                                            selectEvent:selectOrganizationEvent.bind(null,null),
-                                                                           changedEvent:selectOrganizationEvent.bind(null,null),
-                                                                           enable:User.UIStatus()==='New'">
+                                                                           changedEvent:selectOrganizationEvent.bind(null,null)">
                                     </my-inputselectbox>
+                                    <!--enable:User.UIStatus()==='New'-->
                                 </div>
                             </div>
                             <div class="row">
