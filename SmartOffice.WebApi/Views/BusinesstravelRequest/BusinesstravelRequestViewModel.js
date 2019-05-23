@@ -1847,7 +1847,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         try {
                             var conds = [
                                 { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                                //{ FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                             ];
                             //if (conditions) {
                             //    conds = conditions;
@@ -1860,23 +1860,25 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 primaryKey: "InvCompanyName",
                                 init: {
                                     fields: [
-                                        { name: "InvCompanyId", description: "公司编码", width: 80 },
-                                        { name: "InvCompanyName", description: "公司名称", width: 250 }
+                                        { name: "DocEntry", description: "公司编码", width: 80 },
+                                        { name: "BranchName", description: "公司名称", width: 250 },
+                                        { name: "Name", description: "公司名称", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.InvCompanyId = ko.observable(entity.DocEntry);
-                                    myself.InvCompanyName = ko.observable(entity.BranchName);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.BranchName = ko.observable(entity.BranchName);
+                                    myself.Name = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    self.BusinesstravelRequest.InvCompanyId(selectedData.InvCompanyId);
-                                    self.BusinesstravelRequest.InvCompanyName(selectedData.InvCompanyName);
+                                    self.BusinesstravelRequest.InvCompanyId(selectedData.DocEntry);
+                                    self.BusinesstravelRequest.InvCompanyName(selectedData.BranchName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1937,7 +1939,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         try {
                             var conds = [
                                 { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                                //{ FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                             ];
                             //if (conditions) {
                             //    conds = conditions;
@@ -1950,23 +1952,25 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 primaryKey: "PayToCompanyName",
                                 init: {
                                     fields: [
-                                        { name: "PayToCompanyId", description: "公司编码", width: 80 },
-                                        { name: "PayToCompanyName", description: "公司名称", width: 250 }
+                                        { name: "DocEntry", description: "公司编码", width: 80 },
+                                        { name: "BranchName", description: "公司名称", width: 250 },
+                                        { name: "Name", description: "公司名称", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.PayToCompanyId = ko.observable(entity.DocEntry);
-                                    myself.PayToCompanyName = ko.observable(entity.BranchName);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.BranchName = ko.observable(entity.BranchName);
+                                    myself.Name = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    self.BusinesstravelRequest.PayToCompanyId(selectedData.PayToCompanyId);
-                                    self.BusinesstravelRequest.PayToCompanyName(selectedData.PayToCompanyName);
+                                    self.BusinesstravelRequest.PayToCompanyId(selectedData.DocEntry);
+                                    self.BusinesstravelRequest.PayToCompanyName(selectedData.BranchName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
