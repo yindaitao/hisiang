@@ -56,30 +56,30 @@ var Enumerator = {
 
     //所属类型
     emDTCostType: ko.observableArray([
-        { Code: "Person", Name: "个人类型", },
-        { Code: "Share", Name: "分摊类型", },
-        { Code: "Other", Name: "其他类型", },
+        { Code: "Person", Name: "私人费用", },
+        { Code: "Share", Name: "分摊费用", },
+        { Code: "Other", Name: "部门费用", },
     ]),
 
     //支出类型
     emDTExpendType: ko.observableArray([
-        { Code: "Person", Name: "个人类别", },
-        { Code: "Share", Name: "分摊类别", },
-        { Code: "Other", Name: "其他类型", },
+        { Code: "Person", Name: "私人费用", },
+        { Code: "Share", Name: "分摊费用", },
+        { Code: "Other", Name: "部门费用", },
     ]),
 
     //报销类型
     emDTReimbursementType: ko.observableArray([
-        { Code: "Person", Name: "个人类别", },
-        { Code: "Share", Name: "分摊类别", },
-        { Code: "Other", Name: "其他类型", },
+        { Code: "Person", Name: "私人费用", },
+        { Code: "Share", Name: "分摊费用", },
+        { Code: "Other", Name: "部门费用", },
     ]),
 
     //报销类型
     emItemType: ko.observableArray([
-        { Code: "Person", Name: "个人类别", },
-        { Code: "Share", Name: "分摊类别", },
-        { Code: "Other", Name: "其他类型", },
+        { Code: "Person", Name: "私人费用", },
+        { Code: "Share", Name: "分摊费用", },
+        { Code: "Other", Name: "部门费用", },
     ]),
 
     //用户类型
