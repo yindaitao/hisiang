@@ -70,7 +70,12 @@ namespace SmartOffice.Models
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
-        
+
+        /// <summary>
+        /// 出差补贴金额
+        /// </summary>
+        System.Decimal AllowanceAmount { get; set; }
+
         /// <summary>
         /// 冲销总额
         /// </summary>

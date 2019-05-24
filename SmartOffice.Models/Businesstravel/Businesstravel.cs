@@ -333,7 +333,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
         }
-        
+
+
+        /// <summary>
+        /// 出差补贴金额
+        /// </summary>
+        [PropertyMapping(FieldName = "AllowanceAmount", DbType = typeof(Decimal), DefaultValue = "0")]
+        public System.Decimal AllowanceAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("AllowanceAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("AllowanceAmount", value); }
+        }
+
         /// <summary>
         /// 冲销总额
         /// </summary>
