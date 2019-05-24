@@ -123,7 +123,7 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                                 //line.UIStatus("Delete");
                                 Common.Utilities.ajax("api/VehicleManagement/Save", ko.toJSON(cacheArr), function (response) {
                                     self.VehicleManagementGridView.refresh();
-                                    app.message("删除成功！");
+                                    toastr.success('删除成功!');app.loading(false);
                                     app.loading(false);
                                 }, function (error) {
                                     app.message(error);
@@ -210,7 +210,7 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                         if (response.RecordCount > 0) {
                             self.VehicleManagementGridView.refresh();
                             app.loading(false);
-                            app.message("保存成功！");
+                            toastr.success('保存成功!');app.loading(false);
                         } else {
                             app.loading(false);
                             app.message("保存失败");

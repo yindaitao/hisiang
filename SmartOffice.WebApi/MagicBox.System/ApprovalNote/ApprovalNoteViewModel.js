@@ -113,7 +113,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
                                 options.Models.remove(options.baseObject);
                             }
                             //debugger;
-                            app.message("保存成功！");
+                            toastr.success('保存成功!');app.loading(false);
                         }
                         else {
                             throw response.data;

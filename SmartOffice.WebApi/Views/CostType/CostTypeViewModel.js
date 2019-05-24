@@ -157,7 +157,7 @@ define(['Enumerator', 'CostTypeModel', 'ChooseFormList'],
                                         options.Models.splice(0, 0, new myModel.CostType(response.data));
                                         self.newEvent();
                                     }
-                                    app.message("保存成功！");
+                                    toastr.success('保存成功!');app.loading(false);
                                 }
                                 else {
                                     app.message(response.data);

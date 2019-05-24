@@ -119,7 +119,7 @@ define(['Enumerator', 'VatModel', 'VatViewModel'],
                                 //line.UIStatus("Delete");
                                 Common.Utilities.ajax("api/Vat/Save", ko.toJSON(cacheArr), function (response) {
                                     self.VatGridView.refresh();
-                                    app.message("删除成功！");
+                                    toastr.success('删除成功!');app.loading(false);
                                     app.loading(false);
                                 }, function (error) {
                                     app.message(error);
@@ -183,7 +183,7 @@ define(['Enumerator', 'VatModel', 'VatViewModel'],
                         self.VatGridView.refresh();
 
                         app.loading(false);
-                        app.message("保存成功！");
+                        toastr.success('保存成功!');app.loading(false);
                     }, function (error) {
                         app.message(error);
                     });

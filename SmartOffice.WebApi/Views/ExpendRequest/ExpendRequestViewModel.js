@@ -223,7 +223,7 @@ define(['Enumerator', 'ExpendRequestModel', 'ChooseFormList'],
                                     if (self.ExpendRequest.FinalState() === "Finish") {
                                         self.OrderEdit(true);
                                     }
-                                    app.message("保存成功！");
+                                    toastr.success('保存成功!');app.loading(false);
                                 }
                                 else {
                                     app.message(response.data);

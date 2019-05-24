@@ -280,6 +280,8 @@
     <Content Include="MagicBox.System\ReportViewer\ReportViewer.js" />
     <Content Include="MagicBox.System\Report\html\Report.html" />
     <Content Include="MagicBox.System\Report\js\Report.js" />
+    <Content Include="Scripts\toastr\toastr.css" />
+    <Content Include="Scripts\toastr\toastr.min.js" />
     <Content Include="Scripts\zoomify\zoomify.css" />
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />

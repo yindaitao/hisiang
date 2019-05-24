@@ -181,7 +181,7 @@ define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
                                         self.isSave(false);
                                         //self.newEvent();
                                     }
-                                    app.message("保存成功！");
+                                    toastr.success('保存成功!');app.loading(false);
                                 }
                                 else {
                                     app.message(response.data);

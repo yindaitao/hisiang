@@ -254,7 +254,7 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                                         self.isSave(false);
                                         //self.newEvent();
                                     }
-                                    app.message("保存成功！");
+                                    toastr.success('保存成功!');app.loading(false);
                                     if (options.callback) {
                                         options.callback();
                                     }

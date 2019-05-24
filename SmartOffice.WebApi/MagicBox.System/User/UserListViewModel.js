@@ -132,7 +132,7 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                                             ]
                                         }
                                     });
-                                    app.message("删除成功！");
+                                    toastr.success('删除成功!');app.loading(false);
                                 }
                                 else {
                                     throw response.data;

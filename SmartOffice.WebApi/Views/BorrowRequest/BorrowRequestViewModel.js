@@ -317,7 +317,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                                     if (self.BorrowRequest.FinalState() === "Finish") {
                                         self.OrderEdit(true);
                                     }
-                                    app.message("保存成功！");
+                                    toastr.success('保存成功!');app.loading(false);
                                     if (options.callback) {
                                         options.callback();
                                     }

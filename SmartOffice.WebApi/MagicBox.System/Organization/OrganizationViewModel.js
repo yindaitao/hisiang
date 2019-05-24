@@ -120,7 +120,7 @@ define(['Enumerator', 'OrganizationModel'],
                             app.loading(true);
                             Common.Utilities.ajax("/api/Organization/Save", ko.toJSON(self.Organization), function (response) {
                                 if (response.RecordCount >= 1) {
-                                    app.message("操作功能！");
+                                    toastr.success('操作成功!');app.loading(false);
                                     options.Models.remove(options.baseObject);
                                     myModel.Status(false);
                                     self.closing();
@@ -150,7 +150,7 @@ define(['Enumerator', 'OrganizationModel'],
                             options.Models.push(new myModel.Organization(response.data));
                             self.newEvent();
                         }
-                        app.message("保存成功！");
+                        toastr.success('保存成功!');app.loading(false);
                     }
                     else {
                         throw response.data;

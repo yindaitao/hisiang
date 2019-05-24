@@ -116,7 +116,7 @@ define(['Enumerator', 'ExpendTypeModel', 'ExpendTypeViewModel'],
                                 //line.UIStatus("Delete");
                                 Common.Utilities.ajax("api/ExpendType/Save", ko.toJSON(cacheArr), function (response) {
                                     self.ExpendTypeGridView.refresh();
-                                    app.message("删除成功！");
+                                    toastr.success('删除成功!');app.loading(false);
                                     app.loading(false);
                                 }, function (error) {
                                     app.message(error);
@@ -180,7 +180,7 @@ define(['Enumerator', 'ExpendTypeModel', 'ExpendTypeViewModel'],
                         self.ExpendTypeGridView.refresh();
 
                         app.loading(false);
-                        app.message("保存成功！");
+                        toastr.success('保存成功!');app.loading(false);
                     }, function (error) {
                         app.message(error);
                     });

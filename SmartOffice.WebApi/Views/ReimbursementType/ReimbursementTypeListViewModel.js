@@ -119,7 +119,7 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
                                 //line.UIStatus("Delete");
                                 Common.Utilities.ajax("api/ReimbursementType/Save", ko.toJSON(cacheArr), function (response) {
                                     self.ReimbursementTypeGridView.refresh();
-                                    app.message("删除成功！");
+                                    toastr.success('删除成功!');app.loading(false);
                                     app.loading(false);
                                 }, function (error) {
                                     app.message(error);
@@ -181,7 +181,7 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
                         self.ReimbursementTypeGridView.refresh();
 
                         app.loading(false);
-                        app.message("保存成功！");
+                        toastr.success('保存成功!');app.loading(false);
                     }, function (error) {
                         app.message(error);
                     });

@@ -150,7 +150,7 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
                             app.loading(true);
                             Common.Utilities.ajax("/api/User/Save", ko.toJSON(self.User), function (response) {
                                 if (response.RecordCount >= 1) {
-                                    app.message("删除成功！");
+                                    toastr.success('删除成功!');app.loading(false);
                                     options.Models.remove(options.baseObject);
                                     myModel.Status(false);
                                     self.closing();
@@ -192,7 +192,7 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
                                 options.Models.push(new myModel.User(response.data));
                                 //self.newEvent();
                             }
-                            app.message("保存成功！");
+                            toastr.success('保存成功!');app.loading(false);
                         }
                         else {
                             throw response.data;

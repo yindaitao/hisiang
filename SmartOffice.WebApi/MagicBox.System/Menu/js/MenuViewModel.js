@@ -116,7 +116,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                             self.isDelete(false);
                             self.isAdd(false);
                             myModel.Status(false);
-                            app.message("保存成功！");
+                            toastr.success('保存成功!');app.loading(false);
                         }
                         else {
                             app.message(response.data);
@@ -150,7 +150,7 @@ define(['Enumerator', 'MenuModel', '/components/MagicBox/tree/js/tree.js'],
                                 children.remove(currentItem);
                                 self.isDelete(false);
                                 myModel.Status(false);
-                                app.message("保存成功！");
+                                toastr.success('保存成功!');app.loading(false);
                             }
                             else {
                                 app.message(response.data);

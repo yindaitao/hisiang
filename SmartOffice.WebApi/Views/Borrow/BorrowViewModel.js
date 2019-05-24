@@ -91,7 +91,7 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
                                             ]
                                         }
                                     };
@@ -142,7 +142,7 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                         data: {
                                             LoadChildren: "NoLoad",
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.BaseEntry(), Relationship: "AND" },
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" },
                                                 { FieldName: "BFinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" }
                                             ],
                                             Sorts: [
@@ -366,7 +366,7 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                     //if (self.Borrow.FinalState() === "Finish") {
                                     //    self.OrderEdit(true);
                                     //}
-                                    app.message("保存成功！");
+                                    toastr.success('保存成功!'); app.loading(false);
                                     if (options.callback) {
                                         options.callback();
                                     }
