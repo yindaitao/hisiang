@@ -135,7 +135,7 @@ namespace MagicBox.BusinessLogic
                                         default:
                                             break;
                                     }
-                                    PushWeiXinManager.SendApproveMessageToWx(parser, currentUserId, Convert.ToInt32(UniqueKey.PropertyValue.ToString()), stage.UserId, (diEntity as IField).ObjectType, "有一个单据申请需要您审批", requestType, templatejson);
+                                    PushWeiXinManager.SendApproveMessageToWx(parser, currentUserId, approveNote.DocEntry, stage.UserId, (diEntity as IField).ObjectType, "有一个单据申请需要您审批", requestType, templatejson);
                                     #endregion
 
                                     #region 微信推送消息-发起人

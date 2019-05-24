@@ -213,6 +213,11 @@
 							url: '/pages/task/tasklist/tasklist'
 						})
 						break;
+					case "approvalNote":
+						uni.navigateTo({
+							url: '/pages/ApprovalNote/ApprovalNote?data=513'
+						})
+						break;
 					case "histasklist":
 						uni.navigateTo({
 							url: '/pages/histask/histasklist/histasklist'
@@ -235,8 +240,7 @@
 				},
 				data: {},
 				success: resultM => {
-					if(!resultM||resultM.statusCode===401)
-					{
+					if (!resultM || resultM.statusCode === 401) {
 						uni.reLaunch({
 							url: '/pages/login/login'
 						});
@@ -258,6 +262,13 @@
 							});
 
 						});
+					});
+					_this.iconList.push({
+						id: 'approvalNote',
+						icon: 'edit',
+						color: 'cyan',
+						badge: 0,
+						name: '审批'
 					})
 				},
 				fail: resultM => {

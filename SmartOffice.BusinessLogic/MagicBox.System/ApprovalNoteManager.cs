@@ -243,7 +243,7 @@ group by BusinessType; ";
                                                     default:
                                                         break;
                                                 }
-                                                PushWeiXinManager.SendApproveMessageToWx(parser, Entity.CreatorId, Entity.DocEntry, stage.UserId, Entity.BusinessType, "有一个单据申请需要您审批", requestType, templatejson);
+                                                PushWeiXinManager.SendApproveMessageToWx(parser, Entity.CreatorId, approveNote.DocEntry, stage.UserId, Entity.BusinessType, "有一个单据申请需要您审批", requestType, templatejson);
                                             }
                                             catch (Exception exx)
                                             {
@@ -622,7 +622,7 @@ group by BusinessType; ";
                                                         default:
                                                             break;
                                                     }
-                                                    PushWeiXinManager.SendApproveMessageToWx(parser, Entity.CreatorId, Entity.DocEntry, stage.UserId, Entity.BusinessType, "有一个单据申请需要您审批", requestType, templatejson);
+                                                    PushWeiXinManager.SendApproveMessageToWx(parser, Entity.CreatorId, approveNote.DocEntry, stage.UserId, Entity.BusinessType, "有一个单据申请需要您审批", requestType, templatejson);
                                                 }
                                                 catch (Exception exx)
                                                 {
@@ -1338,7 +1338,7 @@ group by BusinessType; ";
                                                         default:
                                                             break;
                                                     }
-                                                    PushWeiXinManager.SendApproveMessageToWx(parser, Entity.CreatorId, Entity.DocEntry, stage.UserId, Entity.BusinessType, "有一个单据申请需要您审批", requestType, templatejson);
+                                                    PushWeiXinManager.SendApproveMessageToWx(parser, Entity.CreatorId, approveNote.DocEntry, stage.UserId, Entity.BusinessType, "有一个单据申请需要您审批", requestType, templatejson);
                                                 }
                                                 catch (Exception exx)
                                                 {
@@ -1719,7 +1719,7 @@ group by BusinessType; ";
                                                             default:
                                                                 break;
                                                         }
-                                                        PushWeiXinManager.SendApproveMessageToWx(parser, Entity.CreatorId, Entity.DocEntry, stage.UserId, Entity.BusinessType, "有一个单据申请需要您审批", requestType, templatejson);
+                                                        PushWeiXinManager.SendApproveMessageToWx(parser, Entity.CreatorId, approveNote.DocEntry, stage.UserId, Entity.BusinessType, "有一个单据申请需要您审批", requestType, templatejson);
                                                     }
                                                     catch (Exception exx)
                                                     {

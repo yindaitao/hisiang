@@ -38,7 +38,11 @@
 		{
 			"path": "pages/person/personpage",
 			"style": {}
-		}],
+		}    ,{
+            "path" : "pages/ApprovalNote/ApprovalNote",
+            "style" : {}
+        }
+    ],
 	"subPackages": [{
 			"root": "pages/histask",
 			"pages": [{
