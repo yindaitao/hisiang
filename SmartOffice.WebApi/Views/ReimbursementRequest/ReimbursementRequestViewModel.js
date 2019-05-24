@@ -1900,7 +1900,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     fields: [
                                         { name: "DocEntry", description: "公司编码", width: 80 },
                                         { name: "BranchName", description: "公司名称", width: 250 },
-                                        { name: "Name", description: "公司名称", width: 250 }
+                                        { name: "Name", description: "公司简称", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {
@@ -1992,7 +1992,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     fields: [
                                         { name: "DocEntry", description: "公司编码", width: 80 },
                                         { name: "BranchName", description: "公司名称", width: 250 },
-                                        { name: "Name", description: "公司名称", width: 250 }
+                                        { name: "Name", description: "公司简称", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {
