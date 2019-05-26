@@ -274,7 +274,9 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                 self.sum.amount((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(self.sum.amountO())).toFixed(2));
                                 _uiStatus = line.UIStatus(); _status = line.Status();
                             }
-
+                            if (parseFloat(self.Businesstravel.AllowanceAmount()).toString() !== 'NaN') {
+                                self.sum.amount(parseFloat(parseFloat(self.sum.amount()) + parseFloat(self.Businesstravel.AllowanceAmount())).toFixed(2));
+                            }
                             //分摊总金额合计
                             ko.utils.arrayForEach(self.Businesstravel.BusinesstravelDividingLines(), function (item, index) {
                                 self.sum.amountFT(parseFloat(parseFloat(item.Amount()) + parseFloat(self.sum.amountFT())).toFixed(2));

@@ -456,6 +456,16 @@
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:EditCount3">改数量</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:EditAmount3">改金额</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:EditDate3">改日期</button>
+                                                <div class="btn btn-xs btn-default" style="width:60px;padding:0px;margin:0px;">
+                                                    <my-upload id="HtmlStringTemplate-upload6"
+                                                               params="element:'HtmlStringTemplate-upload6'
+                                                                           ,title:'批量导入'
+                                                                           ,uploadOptions:{url:'api/ReimbursementRequest/PostFileCheckUserInfo'}
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,ismultiple:false
+                                                                           ,successCallback:uploadComplatedEvent1">
+                                                    </my-upload>
+                                                </div>
                                                 <input type="text" data-bind="value:EditText" />
                                                 <span>
                                                     <label class="control-label">(分摊总金额)合计</label>

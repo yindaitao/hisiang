@@ -1519,6 +1519,43 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             }
                         };
 
+                        //（批量上传）上传文件
+                        self.uploadComplatedEvent1 = function (result, fileObject) {
+                            try {
+                                if (result.RecordCount <= 0) {
+                                    toastr.error(result.data);
+                                    return false;
+                                }
+                                ko.utils.arrayForEach(result.data, function (item, index) {
+                                    try {
+                                        self.ReimbursementRequestLineGridView3.addRow({
+                                            DocEntry: self.ReimbursementRequest.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList)),
+                                            VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList)),
+                                            Canceled: "No",
+                                            Closed: "No",
+                                            Count: item.count,
+                                            Amount: item.Amount,
+                                            CompanyCode: item.companycode,
+                                            CompanyName: item.companyname,
+                                            InvOrganizationCode: item.OrganizationCode,
+                                            InvOrganizationName: item.Name,
+                                            UserId: item.UserId,
+                                            UserName: item.UserName,
+                                            DocDate: (new Date()).format("yyyy-MM-dd"),
+                                            UIStatus: "New",
+                                            LineStatus: "Open"
+                                        });
+                                        //self.ReimbursementRequest.UIStatus("Modify");
+                                    } catch (e) {
+                                        app.message(e);
+                                    }
+                                });
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
                     }
 
                     //上传附件操作

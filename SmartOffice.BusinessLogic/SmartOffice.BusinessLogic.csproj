@@ -83,6 +83,7 @@
     <Compile Include="Common\Common.cs" />
     <Compile Include="Common\DESEncrypt.cs" />
     <Compile Include="Common\DocumentData.cs" />
+    <Compile Include="Common\ImportExcel.cs" />
     <Compile Include="Common\JsonHelper.cs" />
     <Compile Include="Common\LogHelper.cs" />
     <Compile Include="Common\MasterData.cs" />

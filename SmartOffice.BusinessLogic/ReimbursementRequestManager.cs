@@ -8,6 +8,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MagicBox.Log;
+using System.Data;
+using SmartOffice.BusinessLogic.Common;
+using System.Text.RegularExpressions;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -35,6 +38,71 @@ namespace SmartOffice.BusinessLogic
                 Logger.Writer(ex);
             }
         }
+
+        public IList<IV_CheckUserInfoForDividing> GetFullUserInfo(string fullfilename)
+        {
+            int IsOk = 1;//导入状态
+
+            string IsXls = System.IO.Path.GetExtension(fullfilename).ToString().ToLower();//System.IO.Path.GetExtension获得文件的扩展名
+            if (IsXls != ".xls" && IsXls != ".xlsx")
+            {
+                IsOk = 0;
+            }
+            else
+            {
+                try
+                {
+                    IList<IV_CheckUserInfoForDividing> list = new List<IV_CheckUserInfoForDividing>();
+                    DataTable dt = ImportExcel.ExcelToDataTable("Sheet1", fullfilename);
+                    var Cri = new Criteria();
+                    var con = Cri.Conditions.New();
+                    var parser = new BusinessObjectParser();
+                    int i = 0;
+                    foreach (DataRow item in dt.Rows)
+                    {
+                        con.FieldName = "UserName";
+                        con.ConditionValue = item[0].ToString();
+                        con.Operation = emOperateSymbol.EQUAL;
+                        var result = parser.Search<V_CheckUserInfoForDividing>(Cri);
+                        if (!result.ResultFlag)
+                        {
+                            throw new Exception("错误:" + result.ResultMessage);
+                        }
+
+                        if (result.BusinessObjects.Count <= 0)
+                        {
+                            throw new Exception("第" + (i + 1) + "行，" + item[0] + "查无此人信息,请核对后重试");
+                        }
+                        Regex x = new Regex(@"^-?\d+\.\d+$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+                        if (!new Regex(@"^([\+ \-]?(([1-9]\d*)|(0)))([.]\d{2})?$").IsMatch(item[1].ToString()))//是浮点数
+                        {
+                            throw new Exception("第" + (i + 1) + "行，" + item[1] + "金额格式错误");
+                        }
+                        list.Add(new V_CheckUserInfoForDividing()
+                        {
+                            companycode = result.BusinessObjects.FirstOrDefault().companycode,
+                            companyname = result.BusinessObjects.FirstOrDefault().companyname,
+                            OrganizationCode = result.BusinessObjects.FirstOrDefault().OrganizationCode,
+                            Name = result.BusinessObjects.FirstOrDefault().Name,
+                            UserId = result.BusinessObjects.FirstOrDefault().UserId,
+                            UserName = result.BusinessObjects.FirstOrDefault().UserName,
+                            count = Convert.ToInt32(item[2].ToString()).ToString(),
+                            dtime = result.BusinessObjects.FirstOrDefault().dtime,
+                            Amount = Convert.ToDecimal(item[1].ToString())
+                        });
+                        i++;
+                    }
+                    return list;
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("异常:" + ex.Message);
+                }
+            }
+            return null;
+        }
+
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);

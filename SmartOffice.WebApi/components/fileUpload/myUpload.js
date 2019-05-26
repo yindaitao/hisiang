@@ -16,6 +16,11 @@ var myFileUploadViewModel = function (params) {
     //上传类型
     self.myUploadType = ko.observable(params.uploadType);
 
+    //上传路径
+    if (!Common.Utilities.isEmpty(params.uploadPath)) {
+        self.uploadPath = ko.observable(params.uploadPath);
+    }
+
     //自动关闭上传窗体
     self.myAutoClosedUploadForm = ko.observable(params.autoClosedUploadForm);
 
@@ -123,6 +128,9 @@ var myFileUploadViewModel = function (params) {
                 } else {
                     postURL = "api/Upload/PostFile";
                 }
+                //if (!Common.Utilities.isEmpty(self.uploadPath())) {
+                //    postURL = self.uploadPath();
+                //}
                 //自定义URL
                 if (params.uploadOptions && params.uploadOptions.url) {
                     postURL = params.uploadOptions.url;

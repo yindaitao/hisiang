@@ -256,7 +256,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 self.sum.amount((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(self.sum.amountO())).toFixed(2));
                                 _uiStatus = line.UIStatus(); _status = line.Status();
                             }
-
+                            if (parseFloat(self.BusinesstravelRequest.AllowanceAmount()).toString() !== 'NaN') {
+                                self.sum.amount(parseFloat(parseFloat(self.sum.amount()) + parseFloat(self.BusinesstravelRequest.AllowanceAmount())).toFixed(2));
+                            }
                             //分摊总金额合计
                             ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestDividingLines(), function (item, index) {
                                 self.sum.amountFT(parseFloat(parseFloat(item.Amount()) + parseFloat(self.sum.amountFT())).toFixed(2));
@@ -374,6 +376,14 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
 
             //事件处理
             {
+                //补贴金额失去焦点
+                self.AllowanceAmountblur = function () {
+                    self.sum.amount(parseFloat(parseFloat(self.sum.amount()) + parseFloat(self.BusinesstravelRequest.AllowanceAmount())).toFixed(2));
+                    if (parseFloat(self.BusinesstravelRequest.AllowanceAmount()).toString() !== 'NaN') {
+                        self.BusinesstravelRequest.AllowanceAmount(parseFloat(self.BusinesstravelRequest.AllowanceAmount()).toFixed(2));
+                    }
+                    self.BusinesstravelRequest.AllowanceAmount()
+                }
                 //图片展示
                 self.imgShowEvent = function (value) {
                     var args = {
@@ -855,7 +865,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     self.isSave(false);
                                     //self.newEvent();
                                 }
-                                toastr.success('保存成功!');app.loading(false);
+                                toastr.success('保存成功!'); app.loading(false);
                                 if (options.callback) {
                                     options.callback();
                                 }
@@ -1478,6 +1488,43 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 //}
                                 line.Imgs(files + fileObject[0].filePath);
                                 line.ImgName(files + fileObject[0].rawFileName);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //（批量上传）上传文件
+                        self.uploadComplatedEvent1 = function (result, fileObject) {
+                            try {
+                                if (result.RecordCount <= 0) {
+                                    toastr.error(result.data);
+                                    return false;
+                                }
+                                ko.utils.arrayForEach(result.data, function (item, index) {
+                                    try {
+                                        self.BusinesstravelRequestLineGridView3.addRow({
+                                            DocEntry: self.BusinesstravelRequest.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.BusinesstravelRequest.BusinesstravelRequestDividingLines().concat(DeleteDataList)),
+                                            VisOrder: Common.Utilities.GetNextLineNum(self.BusinesstravelRequest.BusinesstravelRequestDividingLines().concat(DeleteDataList)),
+                                            Canceled: "No",
+                                            Closed: "No",
+                                            Count: item.count,
+                                            Amount: item.Amount,
+                                            CompanyCode: item.companycode,
+                                            CompanyName: item.companyname,
+                                            InvOrganizationCode: item.OrganizationCode,
+                                            InvOrganizationName: item.Name,
+                                            UserId: item.UserId,
+                                            UserName: item.UserName,
+                                            DocDate: (new Date()).format("yyyy-MM-dd"),
+                                            UIStatus: "New",
+                                            LineStatus: "Open"
+                                        });
+                                        //self.BusinesstravelRequest.UIStatus("Modify");
+                                    } catch (e) {
+                                        app.message(e);
+                                    }
+                                });
                             } catch (e) {
                                 app.message(e);
                             }

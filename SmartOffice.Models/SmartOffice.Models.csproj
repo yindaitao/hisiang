@@ -93,6 +93,8 @@
     <Compile Include="Businesstravel\IBusinesstravelLines.cs" />
     <Compile Include="Businesstravel\IBusinesstravelRepaymentLine.cs" />
     <Compile Include="Businesstravel\IBusinesstravelRepaymentLines.cs" />
+    <Compile Include="CheckUserInfoForDividing\IV_CheckUserInfoForDividing.cs" />
+    <Compile Include="CheckUserInfoForDividing\V_CheckUserInfoForDividing.cs" />
     <Compile Include="Company\Company.cs" />
     <Compile Include="Company\ICompany.cs" />
     <Compile Include="CostType\CostType.cs" />

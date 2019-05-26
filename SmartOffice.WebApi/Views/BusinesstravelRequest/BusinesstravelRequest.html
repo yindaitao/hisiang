@@ -169,9 +169,17 @@
                                             <div class="col-sm-2">
                                                 <label class="control-label">出差天数</label>
                                             </div>
-                                            <div class="col-sm-10">
+                                            <div class="col-sm-2">
                                                 <div class="input-class">
                                                     <input type="text" class="form-control input-text input-xs" data-bind="value:BusinesstravelRequest.Days,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-2">
+                                                <label class="control-label">补贴金额</label>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="input-class">
+                                                    <input type="text" class="form-control input-text input-xs" data-bind="value:BusinesstravelRequest.AllowanceAmount,valueUpdate:'afterkeydown',event:{blur:AllowanceAmountblur}" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </div>
                                             </div>
                                         </div>
@@ -229,7 +237,7 @@
                                             </div>
                                             <div class="col-sm-11">
                                                 <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:BusinesstravelRequest.PayToCompanyName,bindTitle:'收款公司',selectEvent:selectOrganizationNameEvent4PayTo.bind(null,null),
-                               changedEvent:changeOrganizationNameEvent4PayTo"></my-inputselectbox>-->
+                                                changedEvent:changeOrganizationNameEvent4PayTo"></my-inputselectbox>-->
                                                 <input type="text" class="form-control input-text input-xs" data-bind="value:BusinesstravelRequest.Reasons,valueUpdate:'afterkeydown'">
                                             </div>
                                         </div>
@@ -326,7 +334,7 @@
                                                             <th width="120">交通工具</th>
                                                             <td width="50">币种</td>
                                                             <th width="80">金额</th>
-                                                            <th width="100">补贴金额</th>
+                                                            <!--<th width="100">补贴金额</th>-->
                                                             <th width="100">单据张数</th>
                                                             <th width="100">发票类型</th>
                                                             <th width="100">上传发票</th>
@@ -369,9 +377,9 @@
                                                             <td width="80">
                                                                 <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
-                                                            <td width="100">
+                                                            <!--<td width="100">
                                                                 <input type="text" class="input-xs" data-bind="value:AllowanceAmount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                                            </td>
+                                                            </td>-->
                                                             <td width="100">
                                                                 <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
@@ -560,7 +568,18 @@
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:EditCount3">改数量</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:EditAmount3">改金额</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:EditDate3">改日期</button>
+                                                <div class="btn btn-xs btn-default" style="width:60px;padding:0px;margin:0px;">
+                                                    <my-upload id="HtmlStringTemplate-upload5"
+                                                               params="element:'HtmlStringTemplate-upload5'
+                                                                           ,title:'批量导入'
+                                                                           ,uploadOptions:{url:'api/BusinesstravelRequest/PostFileCheckUserInfo'}
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,ismultiple:false
+                                                                           ,successCallback:uploadComplatedEvent1">
+                                                    </my-upload>
+                                                </div>
                                                 <input type="text" data-bind="value:EditText" />
+
                                                 <span>
                                                     <label class="control-label">(分摊总金额)合计</label>
                                                     <span style="color:red;" data-bind="text:sum.amountFT()"></span>
