@@ -19,7 +19,9 @@ _U.UserName AS InspectUserName,
 BT.InvCompanyId,
 BS.BranchName,
 BS.Name,
-BT.Remarks
+BT.Remarks,
+CAST(BT.AllowanceAmount AS decimal(18,2)) AS AllowanceAmount,
+CAST(BT.Days AS decimal(18,1))
 FROM Businesstravel BT
 LEFT JOIN Organization OT ON BT.InvOrganizationCode=OT.Code
 LEFT JOIN [User] U ON BT.CreatorId=U.UserId

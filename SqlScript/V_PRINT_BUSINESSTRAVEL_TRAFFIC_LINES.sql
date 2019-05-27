@@ -25,7 +25,9 @@ CASE BL.TrafficType
 END  AS TrafficType,
 BL.Count,
 CAST(BL.Amount AS decimal(18,2)) AS Amount,
-CONVERT(decimal(18,2),CONVERT(decimal(18,2),DATEDIFF(HOUR,BL.DocDateStart,BL.DocDateArrive))/24) AS SEDays,
-CAST(BL.AllowanceAmount AS decimal(18,2)) AS AllowanceAmount
+--CONVERT(decimal(18,2),CONVERT(decimal(18,2),DATEDIFF(HOUR,BL.DocDateStart,BL.DocDateArrive))/24) AS SEDays,
+'' AS SEDays,
+--CAST(BL.AllowanceAmount AS decimal(18,2)) AS AllowanceAmount
+'' AS AllowanceAmount
 FROM BusinesstravelLine BL
 WHERE BL.DetailType='T'
