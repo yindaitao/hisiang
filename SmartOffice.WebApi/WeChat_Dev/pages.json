@@ -38,12 +38,26 @@
 		{
 			"path": "pages/person/personpage",
 			"style": {}
-		}    ,{
-            "path" : "pages/ApprovalNote/ApprovalNote",
-            "style" : {}
-        }
-    ],
+		}
+	],
 	"subPackages": [{
+			"root": "pages/ApprovalNote",
+			"pages": [{
+				"path": "ApprovalNote",
+				"style": {
+					/* "enablePullDownRefresh": true */
+				}
+			}, {
+				"path": "ApprovalNoteBT",
+				"style": {}
+			}, {
+				"path": "ApprovalNoteBorrow",
+				"style": {}
+			}, {
+				"path": "ApprovalNoteRepayment",
+				"style": {}
+			}]
+		}, {
 			"root": "pages/histask",
 			"pages": [{
 				"path": "histasklist/histasklist",

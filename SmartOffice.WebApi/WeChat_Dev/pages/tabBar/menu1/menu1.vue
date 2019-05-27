@@ -218,6 +218,21 @@
 							url: '/pages/ApprovalNote/ApprovalNote?data=513'
 						})
 						break;
+					case "approvalNote1":
+						uni.navigateTo({
+							url: '/pages/ApprovalNote/ApprovalNoteBT?data=561'
+						})
+						break;
+					case "approvalNote2":
+						uni.navigateTo({
+							url: '/pages/ApprovalNote/ApprovalNoteBorrow?data=534'
+						})
+						break;
+					case "approvalNote3":
+						uni.navigateTo({
+							url: '/pages/ApprovalNote/ApprovalNoteRepayment?data=556'
+						})
+						break;
 					case "histasklist":
 						uni.navigateTo({
 							url: '/pages/histask/histasklist/histasklist'
@@ -268,8 +283,29 @@
 						icon: 'edit',
 						color: 'cyan',
 						badge: 0,
-						name: '审批'
-					})
+						name: '审批普通'
+					});
+					_this.iconList.push({
+						id: 'approvalNote1',
+						icon: 'edit',
+						color: 'cyan',
+						badge: 0,
+						name: '审批差旅'
+					});
+					_this.iconList.push({
+						id: 'approvalNote2',
+						icon: 'edit',
+						color: 'cyan',
+						badge: 0,
+						name: '审批借款'
+					});
+					_this.iconList.push({
+						id: 'approvalNote3',
+						icon: 'edit',
+						color: 'cyan',
+						badge: 0,
+						name: '审批还款'
+					});
 				},
 				fail: resultM => {
 					console.log("失败：" + resultM);

@@ -1,13 +1,13 @@
 <template>
 	<view>
 		<custom>审批:{{requestType}}</custom>
-		<view class="bg-white padding">
+		<view class="bg-white padding" v-if="itemApprovalNote.ApproveStatus==='Pending'">
 			<view class="cu-form-group">
 				<textarea data-placeholder="在此输入审批意见" maxlength="-1" :disabled="modalName!=null" placeholder-class='placeholder'
 				 :class="textareaAValue?'value':''" @input="textareaAInput"></textarea>
 			</view>
 		</view>
-		<view class="cu-bar bg-white solid-bottom solid-top">
+		<view class="cu-bar bg-white solid-bottom solid-top" v-if="itemApprovalNote.ApproveStatus==='Pending'">
 			<view class="action">
 				<text class="icon-title text-orange"></text> 审批操作
 			</view>
@@ -37,6 +37,7 @@
 					<view class="action">
 						<view class="cu-tag round bg-olive light">{{itemOption.Creator}}</view>
 						<view class="cu-tag round bg-orange light">{{itemOption.DocEntry}}</view>
+						<view class="cu-tag round bg-blue light">冲销借款:{{itemOption.IsRepaymentBorrow==='Yes'?'是':'否'}}</view>
 					</view>
 				</view>
 				<view class="cu-item">
@@ -64,6 +65,7 @@
 					</view>
 					<view class="action">
 						{{itemOption.CostTypeName}}
+						<view class="cu-tag round bg-blue light" v-if="itemOption.CostTypeCode==='QCFY'">{{itemOption.VehicleManagementName}}</view>
 					</view>
 				</view>
 				<view class="cu-item">
@@ -71,8 +73,15 @@
 						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
 						<text class="text-grey">报销类型</text>
 					</view>
-					<view class="action">
-						{{itemOption.CostTypeName}}
+					<view class="action" v-if="itemOption.ItemType==='Person'">
+						私人费用
+					</view>
+					<view class="action" v-if="itemOption.ItemType==='Share'">
+						分摊费用
+						<view class="cu-tag round bg-blue light">{{itemOption.FenTanType}}</view>
+					</view>
+					<view class="action" v-if="itemOption.ItemType==='Other'">
+						部门费用
 					</view>
 				</view>
 				<view class="cu-item">
@@ -84,6 +93,7 @@
 						{{itemOption.CompanyName}}
 					</view>
 				</view>
+				
 				<view class="cu-item">
 					<view class="content">
 						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
@@ -93,31 +103,40 @@
 						{{itemOption.Amount}}
 					</view>
 				</view>
-				<view class="cu-item">
+				<view class="cu-item" v-if="itemOption.IsRepaymentBorrow==='Yes'">
 					<view class="content">
 						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
 						<text class="text-grey">预借金额</text>
 					</view>
 					<view class="action">
-						{{itemOption.Amount}}
+						{{itemOption.BorrowAmount}}
 					</view>
 				</view>
-				<view class="cu-item">
+				<view class="cu-item" v-if="itemOption.IsRepaymentBorrow==='Yes'">
 					<view class="content">
 						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
 						<text class="text-grey">补领金额</text>
 					</view>
 					<view class="action">
-						{{itemOption.Amount}}
+						{{itemOption.ReceiveAmount}}
+					</view>
+				</view>
+				<view class="cu-item" v-if="itemOption.IsRepaymentBorrow==='Yes'">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">冲销总额</text>
+					</view>
+					<view class="action">
+						{{itemOption.RepaymentAmount}}
 					</view>
 				</view>
 				<view class="cu-item">
 					<view class="content">
 						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
-						<text class="text-grey">冲销金额</text>
+						<text class="text-grey">备注</text>
 					</view>
 					<view class="action">
-						{{itemOption.Amount}}
+						{{itemOption.Remarks}}
 					</view>
 				</view>
 			</view>
@@ -131,24 +150,9 @@
 				</view>
 			</view>
 			<view class="cu-list menu sm-border" v-if="isShow2">
-				<view class="cu-item">
-					<view class="content">
-						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
-						<text class="text-grey">申请人/单号</text>
-					</view>
-					<view class="action">
-						<view class="cu-tag round bg-olive light">{{itemOption.Creator}}</view>
-						<view class="cu-tag round bg-orange light">{{itemOption.DocEntry}}</view>
-					</view>
-				</view>
-				<view class="cu-item">
-					<view class="content">
-						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
-						<text class="text-grey">所属公司</text>
-					</view>
-					<view class="action">
-						{{itemOption.InvCompanyName}}
-					</view>
+				<view class="cu-item" v-for="(item,index) in itemOption.ReimbursementRequestLines" :value="index" :key="index">
+					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
+					{{item.ReimbursementTypeName}}/{{item.Amount}}(元)/{{item.VatName}}
 				</view>
 			</view>
 			<!-- 分摊明细 -->
@@ -161,24 +165,10 @@
 				</view>
 			</view>
 			<view class="cu-list menu sm-border" v-if="isShow3&&isShow3View">
-				<view class="cu-item">
-					<view class="content">
-						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
-						<text class="text-grey">申请人/单号</text>
-					</view>
-					<view class="action">
-						<view class="cu-tag round bg-olive light">{{itemOption.Creator}}</view>
-						<view class="cu-tag round bg-orange light">{{itemOption.DocEntry}}</view>
-					</view>
-				</view>
-				<view class="cu-item">
-					<view class="content">
-						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
-						<text class="text-grey">所属公司</text>
-					</view>
-					<view class="action">
-						{{itemOption.InvCompanyName}}
-					</view>
+				<view class="cu-item" v-for="(item,index) in itemOption.ReimbursementRequestDividingLines" :value="index" :key="index">
+					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
+					{{item.InvOrganizationName}}【部】/{{item.Amount}}
+					<view v-if="item.UserName!==null&&item.UserName!==''">/{{item.UserName}}</view>
 				</view>
 			</view>
 			<!-- 冲销明细 -->
@@ -191,24 +181,10 @@
 				</view>
 			</view>
 			<view class="cu-list menu sm-border" v-if="isShow4&&isShow4View">
-				<view class="cu-item">
-					<view class="content">
-						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
-						<text class="text-grey">申请人/单号</text>
-					</view>
-					<view class="action">
-						<view class="cu-tag round bg-olive light">{{itemOption.Creator}}</view>
-						<view class="cu-tag round bg-orange light">{{itemOption.DocEntry}}</view>
-					</view>
-				</view>
-				<view class="cu-item">
-					<view class="content">
-						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
-						<text class="text-grey">所属公司</text>
-					</view>
-					<view class="action">
-						{{itemOption.InvCompanyName}}
-					</view>
+				<view class="cu-item" v-for="(item,index) in itemOption.ReimbursementRequestRepaymentLines" :value="index" :key="index">
+					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
+					{{item.BorrowRequestDocEntry}}/本次冲销{{item.Amount}}(元)
+					<button class='cu-btn bg-green shadow'>查看借款</button>
 				</view>
 			</view>
 		</view>
@@ -265,7 +241,30 @@
 					title: '操作提示',
 					content: _content,
 					success: function(succ) {
-						if (succ.confirm) {}
+						if (succ.confirm) {
+							/* 开始提交审批 */
+							_this.itemApprovalNote.UIStatus = "Modify";
+							_this.itemApprovalNote.ApproveStatus = type;
+							_this.itemApprovalNote.ApprovalComments = _this.textareaAValue;
+							_this.itemApprovalNote.Approver = parseInt(uni.getStorageSync('JSUserInfo').UserId);
+							var _$this = _this;
+							_this.$mbservices.Request(_this.$webapi.submitApproveNote, 'POST', _this.itemApprovalNote, function(retsucc) {
+								if (retsucc.data.RecordCount == undefined || retsucc.data.RecordCount <= 0) {
+									uni.showToast({
+										title: '' + retsucc.data
+									})
+									return false;
+								}
+								uni.showToast({
+									title: '审批成功'
+								});
+							}, function(reterr) {
+								uni.showToast({
+									title: '审批失败:' + reterr.data
+								})
+							})
+							/* 结束提交审批 */
+						}
 					},
 				});
 			}
