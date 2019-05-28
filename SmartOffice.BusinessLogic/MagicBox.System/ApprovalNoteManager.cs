@@ -229,16 +229,20 @@ group by BusinessType; ";
                                                 switch (Entity.BusinessType)
                                                 {
                                                     case "ReimbursementRequest":
-                                                        requestType = "个人报销";
+                                                        requestType = "普通报销";
                                                         templatejson = "ReimbursementRequest.json";
+                                                        break;
+                                                    case "BusinesstravelRequest":
+                                                        requestType = "差旅费报销";
+                                                        templatejson = "BusinesstravelRequest.json";
                                                         break;
                                                     case "BorrowRequest":
                                                         requestType = "借款申请";
                                                         templatejson = "BorrowRequest.json";
                                                         break;
-                                                    case "ExpendRequest":
-                                                        requestType = "分摊报销";
-                                                        templatejson = "ExpendRequest.json";
+                                                    case "RepaymentRequest":
+                                                        requestType = "还款申请";
+                                                        templatejson = "RepaymentRequest.json";
                                                         break;
                                                     default:
                                                         break;
@@ -1162,8 +1166,14 @@ group by BusinessType; ";
                                     switch (Entity.BusinessType)
                                     {
                                         case "ReimbursementRequest":
-                                            requestType = "个人报销";
+                                            requestType = "普通报销";
                                             templatejson = "ReimbursementRequest.json";
+                                            //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
+                                            DetailPath = "costReim/detail/detail";
+                                            break;
+                                        case "BusinesstravelRequest":
+                                            requestType = "差旅费报销";
+                                            templatejson = "BusinesstravelRequest.json";
                                             //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
                                             DetailPath = "costReim/detail/detail";
                                             break;
@@ -1173,9 +1183,9 @@ group by BusinessType; ";
                                             //Amount = ((IExpendRequest)bo1).Amount.ToString();
                                             DetailPath = "ReseFund/rfdetail/rfdetail";
                                             break;
-                                        case "ExpendRequest":
-                                            requestType = "分摊报销";
-                                            templatejson = "ExpendRequest.json";
+                                        case "RepaymentRequest":
+                                            requestType = "还款申请";
+                                            templatejson = "RepaymentRequest.json";
                                             //Amount = (bo1 as IBorrowRequest).Amount.ToString();
                                             DetailPath = "costApp/cadetail/cadetail";
                                             break;
@@ -1380,21 +1390,27 @@ group by BusinessType; ";
                                                     switch (Entity.BusinessType)
                                                     {
                                                         case "ReimbursementRequest":
-                                                            requestType = "个人报销";
+                                                            requestType = "普通报销";
                                                             templatejson = "ReimbursementRequest.json";
-                                                            //Amount = ((IReimbursementRequest)bo).Amount.ToString();
+                                                            //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
+                                                            DetailPath = "costReim/detail/detail";
+                                                            break;
+                                                        case "BusinesstravelRequest":
+                                                            requestType = "差旅费报销";
+                                                            templatejson = "BusinesstravelRequest.json";
+                                                            //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
                                                             DetailPath = "costReim/detail/detail";
                                                             break;
                                                         case "BorrowRequest":
                                                             requestType = "借款申请";
                                                             templatejson = "BorrowRequest.json";
-                                                            //Amount = ((IExpendRequest)bo).Amount.ToString();
+                                                            //Amount = ((IExpendRequest)bo1).Amount.ToString();
                                                             DetailPath = "ReseFund/rfdetail/rfdetail";
                                                             break;
-                                                        case "ExpendRequest":
-                                                            requestType = "分摊报销";
-                                                            templatejson = "ExpendRequest.json";
-                                                            //Amount = ((IBorrowRequest)bo).Amount.ToString();
+                                                        case "RepaymentRequest":
+                                                            requestType = "还款申请";
+                                                            templatejson = "RepaymentRequest.json";
+                                                            //Amount = (bo1 as IBorrowRequest).Amount.ToString();
                                                             DetailPath = "costApp/cadetail/cadetail";
                                                             break;
                                                         default:
@@ -1512,8 +1528,14 @@ group by BusinessType; ";
                                                 switch (Entity.BusinessType)
                                                 {
                                                     case "ReimbursementRequest":
-                                                        requestType = "个人报销";
+                                                        requestType = "普通报销";
                                                         templatejson = "ReimbursementRequest.json";
+                                                        //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
+                                                        DetailPath = "costReim/detail/detail";
+                                                        break;
+                                                    case "BusinesstravelRequest":
+                                                        requestType = "差旅费报销";
+                                                        templatejson = "BusinesstravelRequest.json";
                                                         //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
                                                         DetailPath = "costReim/detail/detail";
                                                         break;
@@ -1523,9 +1545,9 @@ group by BusinessType; ";
                                                         //Amount = ((IExpendRequest)bo1).Amount.ToString();
                                                         DetailPath = "ReseFund/rfdetail/rfdetail";
                                                         break;
-                                                    case "ExpendRequest":
-                                                        requestType = "分摊报销";
-                                                        templatejson = "ExpendRequest.json";
+                                                    case "RepaymentRequest":
+                                                        requestType = "还款申请";
+                                                        templatejson = "RepaymentRequest.json";
                                                         //Amount = (bo1 as IBorrowRequest).Amount.ToString();
                                                         DetailPath = "costApp/cadetail/cadetail";
                                                         break;
@@ -1593,8 +1615,14 @@ group by BusinessType; ";
                                                 switch (Entity.BusinessType)
                                                 {
                                                     case "ReimbursementRequest":
-                                                        requestType = "个人报销";
+                                                        requestType = "普通报销";
                                                         templatejson = "ReimbursementRequest.json";
+                                                        //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
+                                                        DetailPath = "costReim/detail/detail";
+                                                        break;
+                                                    case "BusinesstravelRequest":
+                                                        requestType = "差旅费报销";
+                                                        templatejson = "BusinesstravelRequest.json";
                                                         //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
                                                         DetailPath = "costReim/detail/detail";
                                                         break;
@@ -1604,10 +1632,10 @@ group by BusinessType; ";
                                                         //Amount = ((IExpendRequest)bo1).Amount.ToString();
                                                         DetailPath = "ReseFund/rfdetail/rfdetail";
                                                         break;
-                                                    case "ExpendRequest":
-                                                        requestType = "分摊报销";
-                                                        templatejson = "ExpendRequest.json";
-                                                        //Amount = ((IBorrowRequest)bo1).Amount.ToString();
+                                                    case "RepaymentRequest":
+                                                        requestType = "还款申请";
+                                                        templatejson = "RepaymentRequest.json";
+                                                        //Amount = (bo1 as IBorrowRequest).Amount.ToString();
                                                         DetailPath = "costApp/cadetail/cadetail";
                                                         break;
                                                     default:
@@ -1761,21 +1789,27 @@ group by BusinessType; ";
                                                         switch (Entity.BusinessType)
                                                         {
                                                             case "ReimbursementRequest":
-                                                                requestType = "个人报销";
+                                                                requestType = "普通报销";
                                                                 templatejson = "ReimbursementRequest.json";
-                                                                //Amount = ((IReimbursementRequest)bo).Amount.ToString();
+                                                                //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
+                                                                DetailPath = "costReim/detail/detail";
+                                                                break;
+                                                            case "BusinesstravelRequest":
+                                                                requestType = "差旅费报销";
+                                                                templatejson = "BusinesstravelRequest.json";
+                                                                //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
                                                                 DetailPath = "costReim/detail/detail";
                                                                 break;
                                                             case "BorrowRequest":
                                                                 requestType = "借款申请";
                                                                 templatejson = "BorrowRequest.json";
-                                                                //Amount = ((IExpendRequest)bo).Amount.ToString();
+                                                                //Amount = ((IExpendRequest)bo1).Amount.ToString();
                                                                 DetailPath = "ReseFund/rfdetail/rfdetail";
                                                                 break;
-                                                            case "ExpendRequest":
-                                                                requestType = "分摊报销";
-                                                                templatejson = "ExpendRequest.json";
-                                                                //Amount = ((IBorrowRequest)bo).Amount.ToString();
+                                                            case "RepaymentRequest":
+                                                                requestType = "还款申请";
+                                                                templatejson = "RepaymentRequest.json";
+                                                                //Amount = (bo1 as IBorrowRequest).Amount.ToString();
                                                                 DetailPath = "costApp/cadetail/cadetail";
                                                                 break;
                                                             default:
@@ -1893,8 +1927,14 @@ group by BusinessType; ";
                                                     switch (Entity.BusinessType)
                                                     {
                                                         case "ReimbursementRequest":
-                                                            requestType = "个人报销";
+                                                            requestType = "普通报销";
                                                             templatejson = "ReimbursementRequest.json";
+                                                            //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
+                                                            DetailPath = "costReim/detail/detail";
+                                                            break;
+                                                        case "BusinesstravelRequest":
+                                                            requestType = "差旅费报销";
+                                                            templatejson = "BusinesstravelRequest.json";
                                                             //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
                                                             DetailPath = "costReim/detail/detail";
                                                             break;
@@ -1904,9 +1944,9 @@ group by BusinessType; ";
                                                             //Amount = ((IExpendRequest)bo1).Amount.ToString();
                                                             DetailPath = "ReseFund/rfdetail/rfdetail";
                                                             break;
-                                                        case "ExpendRequest":
-                                                            requestType = "分摊报销";
-                                                            templatejson = "ExpendRequest.json";
+                                                        case "RepaymentRequest":
+                                                            requestType = "还款申请";
+                                                            templatejson = "RepaymentRequest.json";
                                                             //Amount = (bo1 as IBorrowRequest).Amount.ToString();
                                                             DetailPath = "costApp/cadetail/cadetail";
                                                             break;
@@ -1974,8 +2014,14 @@ group by BusinessType; ";
                                                     switch (Entity.BusinessType)
                                                     {
                                                         case "ReimbursementRequest":
-                                                            requestType = "个人报销";
+                                                            requestType = "普通报销";
                                                             templatejson = "ReimbursementRequest.json";
+                                                            //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
+                                                            DetailPath = "costReim/detail/detail";
+                                                            break;
+                                                        case "BusinesstravelRequest":
+                                                            requestType = "差旅费报销";
+                                                            templatejson = "BusinesstravelRequest.json";
                                                             //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
                                                             DetailPath = "costReim/detail/detail";
                                                             break;
@@ -1985,10 +2031,10 @@ group by BusinessType; ";
                                                             //Amount = ((IExpendRequest)bo1).Amount.ToString();
                                                             DetailPath = "ReseFund/rfdetail/rfdetail";
                                                             break;
-                                                        case "ExpendRequest":
-                                                            requestType = "分摊报销";
-                                                            templatejson = "ExpendRequest.json";
-                                                            //Amount = ((IBorrowRequest)bo1).Amount.ToString();
+                                                        case "RepaymentRequest":
+                                                            requestType = "还款申请";
+                                                            templatejson = "RepaymentRequest.json";
+                                                            //Amount = (bo1 as IBorrowRequest).Amount.ToString();
                                                             DetailPath = "costApp/cadetail/cadetail";
                                                             break;
                                                         default:
@@ -2112,8 +2158,14 @@ group by BusinessType; ";
                                                     switch (Entity.BusinessType)
                                                     {
                                                         case "ReimbursementRequest":
-                                                            requestType = "个人报销";
+                                                            requestType = "普通报销";
                                                             templatejson = "ReimbursementRequest.json";
+                                                            //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
+                                                            DetailPath = "costReim/detail/detail";
+                                                            break;
+                                                        case "BusinesstravelRequest":
+                                                            requestType = "差旅费报销";
+                                                            templatejson = "BusinesstravelRequest.json";
                                                             //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
                                                             DetailPath = "costReim/detail/detail";
                                                             break;
@@ -2123,9 +2175,9 @@ group by BusinessType; ";
                                                             //Amount = ((IExpendRequest)bo1).Amount.ToString();
                                                             DetailPath = "ReseFund/rfdetail/rfdetail";
                                                             break;
-                                                        case "ExpendRequest":
-                                                            requestType = "分摊报销";
-                                                            templatejson = "ExpendRequest.json";
+                                                        case "RepaymentRequest":
+                                                            requestType = "还款申请";
+                                                            templatejson = "RepaymentRequest.json";
                                                             //Amount = (bo1 as IBorrowRequest).Amount.ToString();
                                                             DetailPath = "costApp/cadetail/cadetail";
                                                             break;
@@ -2257,8 +2309,14 @@ group by BusinessType; ";
                                         switch (Entity.BusinessType)
                                         {
                                             case "ReimbursementRequest":
-                                                requestType = "个人报销";
+                                                requestType = "普通报销";
                                                 templatejson = "ReimbursementRequest.json";
+                                                //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
+                                                DetailPath = "costReim/detail/detail";
+                                                break;
+                                            case "BusinesstravelRequest":
+                                                requestType = "差旅费报销";
+                                                templatejson = "BusinesstravelRequest.json";
                                                 //Amount = ((IReimbursementRequest)bo1).Amount.ToString();
                                                 DetailPath = "costReim/detail/detail";
                                                 break;
@@ -2268,9 +2326,9 @@ group by BusinessType; ";
                                                 //Amount = ((IExpendRequest)bo1).Amount.ToString();
                                                 DetailPath = "ReseFund/rfdetail/rfdetail";
                                                 break;
-                                            case "ExpendRequest":
-                                                requestType = "分摊报销";
-                                                templatejson = "ExpendRequest.json";
+                                            case "RepaymentRequest":
+                                                requestType = "还款申请";
+                                                templatejson = "RepaymentRequest.json";
                                                 //Amount = (bo1 as IBorrowRequest).Amount.ToString();
                                                 DetailPath = "costApp/cadetail/cadetail";
                                                 break;
