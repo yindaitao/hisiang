@@ -293,10 +293,10 @@
 		},
 		onLoad(e) {
 			try {
-				uni.showModal({
+				/* uni.showModal({
 					title: '看传值',
 					content: e.data
-				})
+				}) */
 				this.itemData = JSON.parse(e.data);
 				//获取
 			} catch (e) {
