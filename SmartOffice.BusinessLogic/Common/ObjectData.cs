@@ -113,7 +113,7 @@ namespace MagicBox.BusinessLogic
                                     switch ((diEntity as IField).ObjectType)
                                     {
                                         case "ReimbursementRequest":
-                                            requestType = "个人报销";
+                                            requestType = "普通报销";
                                             templatejson = "ReimbursementRequest.json";
                                             break;
                                         case "BorrowRequest":
@@ -126,7 +126,7 @@ namespace MagicBox.BusinessLogic
                                             break;
                                         case "BusinesstravelRequest":
                                             requestType = "差旅费报销";
-                                            templatejson = "ReimbursementRequest.json";
+                                            templatejson = "BusinesstravelRequest.json";
                                             break;
                                         case "RepaymentRequest":
                                             requestType = "还款申请";

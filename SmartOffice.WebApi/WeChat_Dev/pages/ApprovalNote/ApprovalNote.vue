@@ -93,7 +93,7 @@
 						{{itemOption.CompanyName}}
 					</view>
 				</view>
-				
+
 				<view class="cu-item">
 					<view class="content">
 						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
