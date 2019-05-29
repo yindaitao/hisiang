@@ -1,25 +1,25 @@
 ﻿
-.CompanyList {
-    width: 700px;
+.BacklogList {
+    width: 850px;
 }
 
-.CompanyList-gridview {
-    height: 400px;
+.BacklogList-gridview {
+    height: 500px;
 }
 
-.Company-frame {
-    width: 800px;
+.Backlog-frame {
+    width: 950px;
 }
 
-.CompanyLines-gridview {
+.BacklogLines-gridview {
     height: 150px;
 }
 
-.CompanyStatements-gridview {
+.BacklogStatements-gridview {
     height: 150px;
 }
 
-.CompanyImage {
+.BacklogImage {
     height: 92px !important;
     width: 92px !important;
 }

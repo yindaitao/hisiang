@@ -4,10 +4,18 @@ var myListFromToolbarViewModel = function (params) {
 
     self.modelId = params.element;
 
+    //加载枚举
+    $.getScript('/Common/Enumerator.js').done(function (succ) { }).fail(function (err) { });
+
+    //窗体ID
+    self.FormUuid = ko.observable(self.modelId.split('-')[0]);
 
     self.isNewButton = ko.observable(params.newEvent);
     self.myisSave = params.isSave;
     self.isSaveButton = ko.observable(params.isSave);//params.isSaveVisable === true ? true : false;
+
+    //下拉绑定枚举
+    self.DropDownOptions = ko.observable([]);
 
     //添加按钮
     self.myNewEvent = function () {
@@ -59,6 +67,40 @@ var myListFromToolbarViewModel = function (params) {
         self.myBindImportTitle = Common.Utilities.isEmpty(params.importTitle) === false ? params.importTitle : "导入";
     }
 
+    //枚举类型查询
+    {
+        //标记显示文本框还是下拉框
+        self.DropOrInput = ko.observable("Input");
+        self.FieldNameChange = function (option) {
+            var selectIndex = $('#' + 'selectBox' + params.element.split('-')[0]).get(0).selectedIndex;
+            var thisFormfields = getGridViewFields();
+            if (selectIndex === 0) {
+                self.DropOrInput("Input");
+                return false;
+            }
+            if (thisFormfields[selectIndex].emType === "Yes") {
+                self.DropOrInput("Drop");
+                self.DropDownOptions(Enumerator[thisFormfields[selectIndex].emName]());
+            }
+            else {
+                self.DropOrInput("Input");
+            }
+
+        };
+        self.emSelectedValue = ko.observable();
+        //枚举选项改变时触发
+        self.emSelectChange = function () {
+            console.log(self.emSelectedValue());
+            if (Common.Utilities.isEmpty(self.emSelectedValue())) {
+                return params.searchEvent(self.currentSearchField(), self.emSelectedValue());
+            }
+            else {
+                var _value = self.emSelectedValue().substr(0, 1);
+                return params.searchEvent(self.currentSearchField(), _value);
+            }
+        };
+    }
+
     //查询
     {
         self.isSearchButton = ko.observable(params.searchEvent);
@@ -70,7 +112,7 @@ var myListFromToolbarViewModel = function (params) {
         //
         self.currentSearchField = ko.observable();
         self.currentFieldValue = ko.observable();
-       
+
 
         //回车事件
         self.enterKey = function (data, e) {
@@ -94,13 +136,18 @@ var myListFromToolbarViewModel = function (params) {
         var getGridViewFields = function () {
 
             var tds = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr:first > th");
-            var fields = [{ Code: "", Name: "" }];
+            var fields = [{ Code: "", Name: "", emType: "", emName: "" }];
             var name;
-            for (var i = 0; i < tds.length; i++) {           
-                var name = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq("+ i +") > div").attr("data-field");
+            for (var i = 0; i < tds.length; i++) {
+                var name = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ") > div").attr("data-field");
+                var emtype = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ") > div").attr("data-emtype");
+                var emname = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ") > div").attr("data-emname");
                 var description = $("#" + params.element.split('-')[0] + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ")").text().trim();
                 if (description === "#" || description === '') continue;
-                fields.push({ Code: name, Name: description });
+
+                if (emtype === undefined || emtype === '' || emtype === null) { emtype = "No"; }
+                if (emname === undefined || emname === '' || emname === null) { emname = ""; }
+                fields.push({ Code: name, Name: description, emType: emtype, emName: emname });
             }
             return fields;
         }
@@ -110,7 +157,7 @@ var myListFromToolbarViewModel = function (params) {
 
         //高级查询
         self.myAdvancedSearchEvent = function () {
-            
+
             var htmlContent = Common.Utilities.getHtmlString("components/listFromToolbar/advancedSearch.html");
             //使用正则全部匹配
             var reg = new RegExp("HtmlStringTemplate", "g");
@@ -122,7 +169,7 @@ var myListFromToolbarViewModel = function (params) {
             var args = {
                 init: {
                     title: "高级查询",
-                    width:'800px',
+                    width: '800px',
                     data: {
                         conditions: ko.observableArray(),
                         fields: fields,
@@ -172,9 +219,9 @@ var myListFromToolbarViewModel = function (params) {
                                     BracketCloseNum: ko.observable(),
                                     Relationship: ko.observable('AND')
                                 }
-                            );                            
+                            );
                         }
-                        
+
                     }
                 },
                 bindEventHandle: {
@@ -237,5 +284,4 @@ var myListFromToolbarViewModel = function (params) {
     self.myGridSettingEvent = function () {
         return params.gridSettingEvent();
     }
-
 }

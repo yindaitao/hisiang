@@ -16,12 +16,20 @@
                         <div class="row">
                             <!--ko if:(Repayment.IsInspectAgain()==='No'||Repayment.IsInspectAgain()===''||Repayment.IsInspectAgain()===undefined)&&iscfo()&&Repayment.Canceled()!=='Yes'-->
                             <div class="col-sm-9">
-                                <input name="InspectAgainBox" type="checkbox" data-bind="checked:IsInspectAgainFlag,attr:{disabled:IsInspectAgainFlag}" />复核
+                                <!-- ko if:(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open'&&Repayment.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <!-- /ko -->
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                <div class="checkbox-custom checkbox-default">
+                                    <input id="InspectAgainBox" name="InspectAgainBox" type="checkbox" data-bind="checked:IsInspectAgainFlag,attr:{disabled:IsInspectAgainFlag}" /><label for="InspectAgainBox">复核</label>
+                                </div>
                             </div>
                             <!-- /ko -->
                             <!--ko if:(Repayment.IsInspectAgain()==='No'||Repayment.IsInspectAgain()===''||Repayment.IsInspectAgain()===undefined)&&!iscfo()&&Repayment.Canceled()!=='Yes'-->
                             <div class="col-sm-9">
-                                <input name="InspectAgainBox" disabled type="checkbox" />未复核
+                                <div class="checkbox-custom checkbox-default">
+                                    <input id="InspectAgainBox1" name="InspectAgainBox1" disabled type="checkbox" /><label for="InspectAgainBox1">未复核</label>
+                                </div>
                             </div>
                             <!-- /ko -->
                             <!--ko if:Repayment.Canceled()==='Yes'-->
@@ -29,15 +37,16 @@
                             <!--/ko-->
                             <!--ko if:Repayment.IsInspectAgain()==='Yes'-->
                             <div class="col-sm-9">
-                                <!-- ko if:(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open'&&Repayment.Canceled()==='No') -->
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <!-- /ko -->
+
                                 <!-- ko if:(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open'&&Repayment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!--ko if:Repayment.IsInspectAgain()==='Yes'-->
-                                &nbsp;&nbsp;<input name="" disabled type="checkbox" data-bind="checked:true" />已复核&nbsp;&nbsp;复核人:<label data-bind="text:Repayment.InspectUserName()"></label>
+                                &nbsp;&nbsp;
+                                <div class="checkbox-custom checkbox-default">
+                                    <input id="InspectAgainBox2" disabled type="checkbox" checked="checked" /><label for="InspectAgainBox2">已复核</label>&nbsp;&nbsp;复核人:<span data-bind="text:Repayment.InspectUserName()"></span>
+                                </div>
                                 <!--/ko-->
                             </div>
                             <!-- /ko -->
