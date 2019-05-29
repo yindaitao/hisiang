@@ -1,10 +1,10 @@
 {
   "touser": "{WeChatOpenId}",
-  "template_id": "F8NI2Bg4LycrAmTklkN0BhEk6WWc3CJ2XHnPCvymZV8",
+  "template_id": "gQsQfreehgCTWrrihEnov9k-2-hRGt9mpOUyHZ_ujqc",
   "url": "{url}",
   "miniprogram": {
     "appid": "{miniprogramAppId}",
-    "page": "pages/task/taskcadetail?data={DocEntry}"
+    "pagepath": "pages/task/taskdetail/taskcadetail?data={DocEntry}"
   },
   "data": {
     "first": {

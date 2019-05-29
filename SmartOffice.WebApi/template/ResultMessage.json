@@ -4,7 +4,7 @@
   "url": "{url}",
   "miniprogram": {
     "appid": "{miniprogramAppId}",
-    "page": "pages/{DetailPath}?data={DocEntry}"
+    "pagepath": "pagesSS/{DetailPath}?data={DocEntry}"
   },
   "data": {
     "first": {

@@ -4,7 +4,7 @@
   "url": "{url}",
   "miniprogram": {
     "appid": "{miniprogramAppId}",
-    "page": "pages/task/taskdetail?data={DocEntry}"
+    "pagepath": "pages/ApprovalNote/ApprovalNote?data={DocEntry}"
   },
   "data": {
     "first": {
