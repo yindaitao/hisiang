@@ -235,6 +235,21 @@ define([], function () {
                 }
             }, self.ApproveStatus);
 
+            //标记审批中
+            self._IsApproving = ko.observable(entity._IsApproving);
+            self._IsApproving.subscribe(function (oldValue) {
+                //todo
+            }, self._IsApproving, "beforeChange");
+            self._IsApproving.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self._IsApproving);
+
             //审批意见
             self.ApproveComments = ko.observable(entity.ApproveComments);
             self.ApproveComments.subscribe(function (oldValue) {

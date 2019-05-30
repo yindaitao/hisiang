@@ -240,6 +240,27 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 获取正在审批中的单据数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/ReimbursementRequest/GetIsApprovingReimbursementRequests")]
+        public WebApiResponse GetIsApprovingReimbursementRequests(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ReimbursementRequestManager();
+                return manager.GetRecordsIsApproving(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取数据
         /// </summary>
         /// <param name="request"></param>

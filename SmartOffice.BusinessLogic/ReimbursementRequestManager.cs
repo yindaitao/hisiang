@@ -116,6 +116,142 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 获取审批中的单据(一个单据当有一个审批人审批则进入审批中的状态)
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsIsApproving(WebApiRequest request, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            if (cri == null)
+            {
+                cri = new Criteria();
+            }
+            var con = cri.Conditions.New();
+            con.FieldName = "CreatorId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = currentUserId;
+            con.Relationship = Relationship.AND;
+            var con2 = cri.Conditions.New();
+            con2.FieldName = "ApproveStatus";
+            con2.Operation = emOperateSymbol.EQUAL;
+            con2.ConditionValue = "P";
+            con2.Relationship = Relationship.AND;
+            var con3 = cri.Conditions.New();
+            con3.FieldName = "Canceled";
+            con3.Operation = emOperateSymbol.EQUAL;
+            con3.ConditionValue = "N";
+            var con4 = cri.Conditions.New();
+            con4.FieldName = "Approve";
+            con4.Operation = emOperateSymbol.EQUAL;
+            con4.ConditionValue = "Y";
+            var results = parser.Search<ReimbursementRequest>(cri);
+            if (!results.ResultFlag)
+            {
+                throw new Exception("错误:" + results.ResultMessage.ToString());
+            }
+            if (results.BusinessObjects.Count <= 0)
+            {
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = null
+                };
+            }
+            var _cri = new Criteria();
+            var _criCon = _cri.Conditions.New();
+            _criCon.FieldName = "ApproveStatus";
+            _criCon.Operation = emOperateSymbol.EQUAL;
+            _criCon.ConditionValue = "A";
+            _criCon.Relationship = Relationship.AND;
+            int i = 0;
+            foreach (var item in results.BusinessObjects.ToList())
+            {
+                if (i == 0)
+                {
+                    var _con = _cri.Conditions.New();
+                    _con.FieldName = "BusinessOrderNo";
+                    _con.Operation = emOperateSymbol.EQUAL;
+                    _con.Relationship = Relationship.OR;
+                    _con.ConditionValue = item.DocEntry;
+                    _con.BracketOpenNum = 1;
+                }
+                else if (i == (results.BusinessObjects.Count - 1))
+                {
+                    var _con = _cri.Conditions.New();
+                    _con.FieldName = "BusinessOrderNo";
+                    _con.Operation = emOperateSymbol.EQUAL;
+                    _con.ConditionValue = item.DocEntry;
+                    _con.BracketCloseNum = 1;
+                }
+                else
+                {
+                    var _con = _cri.Conditions.New();
+                    _con.FieldName = "BusinessOrderNo";
+                    _con.Operation = emOperateSymbol.EQUAL;
+                    _con.Relationship = Relationship.OR;
+                    _con.ConditionValue = item.DocEntry;
+                }
+                i++;
+            }
+            var _results = parser.Search<MagicBox.Models.ApprovalNote>(_cri);
+            if (!_results.ResultFlag)
+            {
+                throw new Exception("错误:" + _results.ResultMessage);
+            }
+            if (_results.BusinessObjects.Count <= 0)
+            {
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = null
+                };
+            }
+            int j = 0;
+            foreach (var item in _results.BusinessObjects.ToList())
+            {
+                if (j == 0)
+                {
+                    var con7 = cri.Conditions.New();
+                    con7.FieldName = "DocEntry";
+                    con7.Operation = emOperateSymbol.EQUAL;
+                    con7.Relationship = Relationship.OR;
+                    con7.ConditionValue = item.BusinessOrderNo;
+                    con7.BracketOpenNum = 1;
+                }
+                else if (j == (_results.BusinessObjects.Count - 1))
+                {
+                    var con5 = cri.Conditions.New();
+                    con5.FieldName = "DocEntry";
+                    con5.Operation = emOperateSymbol.EQUAL;
+                    con5.ConditionValue = item.BusinessOrderNo;
+                    con5.BracketCloseNum = 1;
+                }
+                else
+                {
+                    var con6 = cri.Conditions.New();
+                    con6.FieldName = "DocEntry";
+                    con6.Operation = emOperateSymbol.EQUAL;
+                    con6.Relationship = Relationship.OR;
+                    con6.ConditionValue = item.BusinessOrderNo;
+                }
+            }
+            var __result = parser.Search<ReimbursementRequest>(cri);
+            if (!__result.ResultFlag)
+            {
+                throw new Exception("错误2:" + __result.ResultMessage);
+            }
+
+            return new WebApiResponse()
+            {
+                RecordCount = __result.BusinessObjects.Count,
+                data = __result.BusinessObjects
+            };
+        }
+
+        /// <summary>
         /// 添加单据
         /// </summary>
         /// <param name="diEntity"></param>
@@ -161,7 +297,8 @@ namespace SmartOffice.BusinessLogic
             entity.UpdateDate = DateTime.Now;
             var result = parser.Save<ReimbursementRequest>(entity);
             if (!result.ResultFlag) { throw new Exception("失败:" + result.ResultMessage); }
-            return new WebApiResponse() {
+            return new WebApiResponse()
+            {
                 RecordCount = 1,
                 data = entity
             };

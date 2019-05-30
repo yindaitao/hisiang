@@ -213,6 +213,17 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                                 conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
                             }
                             else if (fieldValue === 'S') {
+                                var _con1 = [];
+                                Common.Utilities.ajax("", JSON.stringify(_con1), function (succ) {
+                                    if (succ.RecordCount > 0) {
+                                        var _con2 = [{ FieldName: 'ApproveStatus', Operation: "EQUAL", ConditionValue: 'A', Relationship: "AND" }];
+                                        ko.utils.arrayForEach(succ.data, function (item, index) {
+                                            if (index === 0) {
+                                                _con2.push({ FieldName: 'ApproveStatus', Operation: "EQUAL", ConditionValue: 'A', Relationship: "AND" });
+                                            }
+                                        });
+                                    }
+                                }, function () { });
                                 conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'Y', Relationship: "AND" });
                                 conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
                                 conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });

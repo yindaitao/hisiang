@@ -20,7 +20,12 @@ namespace SmartOffice.Models
         /// 更新人名称
         /// </summary>
         System.String  Updator { get; set; }
-        
+
+        /// <summary>
+        /// 标记审批中
+        /// </summary>
+        Enumerator.emYesOrNo _IsApproving { get; set; }
+
         /// <summary>
         /// 出差事由
         /// </summary>

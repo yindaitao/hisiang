@@ -1214,7 +1214,6 @@ group by BusinessType; ";
                     #endregion
                     break;
                 case false:
-
                     var flag = Convert.ToInt32(parser.ExecuteScalar(approvalTemplate.QueryString.Replace("{key}", primaryValue))) > 0;
                     if (flag)
                     {

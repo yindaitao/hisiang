@@ -103,6 +103,7 @@ namespace MagicBox.BusinessLogic
                                 newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
                                 newObj.RepaymentAmount = request.RepaymentAmount;
                                 newObj.FenTanType = request.FenTanType;
+                                newObj._IsApproving = request._IsApproving;
                                 foreach (var oldLine in request.ReimbursementRequestLines)
                                 {
                                     var newLine = newObj.ReimbursementLines.New();
@@ -227,7 +228,7 @@ namespace MagicBox.BusinessLogic
                                 _newObj.ItemType = btr_request.ItemType;
                                 _newObj.InvDepartment = btr_request.InvDepartment;
                                 _newObj.Reasons = btr_request.Reasons;
-
+                                _newObj._IsApproving = btr_request._IsApproving;
                                 _newObj.IsRepaymentBorrow = btr_request.IsRepaymentBorrow;
                                 _newObj.RepaymentAmount = btr_request.RepaymentAmount;
                                 _newObj.FenTanType = btr_request.FenTanType;
@@ -391,6 +392,7 @@ namespace MagicBox.BusinessLogic
                                 borrow.BaseEntry = borrowrequest.DocEntry;
                                 borrow.OpenAmount = borrowrequest.OpenAmount;
                                 borrow.CloseAmount = borrowrequest.CloseAmount;
+                                borrow._IsApproving = borrowrequest._IsApproving;
                                 var result = parser.Save<Borrow>(borrow);
                                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                 break;
@@ -441,6 +443,7 @@ namespace MagicBox.BusinessLogic
                                 repayment.OrganizationName = repaymentrequest.OrganizationName;
                                 repayment.Remarks = repaymentrequest.Remarks;
                                 repayment.BaseEntry = repaymentrequest.DocEntry;
+                                repayment._IsApproving = repaymentrequest._IsApproving;
                                 foreach (var item in repaymentrequest.RepaymentRequestLines)//还款明细
                                 {
                                     var newItem = repayment.RepaymentLines.New();
