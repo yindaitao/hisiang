@@ -142,7 +142,7 @@ var Enumerator = {
         { Code: "Pending", Name: "待审核", },
         { Code: "Approved", Name: "已批准", },
         { Code: "Rejected", Name: "已拒绝", },
-        { Code: "Approving", Name: "审批中", },
+        { Code: "SApproving", Name: "审批中", },
         { Code: "Draftsaving", Name: "草    稿", },
     ]),
 
@@ -190,7 +190,7 @@ var Enumerator = {
         { Code: "Pending", Name: "待审核", },
         { Code: "Approved", Name: "已批准", },
         { Code: "Rejected", Name: "拒绝", },
-        { Code: "Approving", Name: "审批中", },
+        { Code: "SApproving", Name: "审批中", },
         { Code: "Draftsaving", Name: "草    稿", },
     ]),
 
@@ -265,7 +265,7 @@ var Enumerator = {
         { Code: "Pending", Name: "待审核", },
         { Code: "Approved", Name: "已批准", },
         { Code: "Rejected", Name: "已拒绝", },
-        { Code: "Approving", Name: "审批中", },
+        { Code: "SApproving", Name: "审批中", },
         { Code: "Draftsaving", Name: "草    稿", },
     ]),
 
@@ -349,7 +349,7 @@ var Enumerator = {
         { Code: "Pending", Name: "待审核", },
         { Code: "Approved", Name: "已批准", },
         { Code: "Rejected", Name: "拒绝", },
-        { Code: "Approving", Name: "审批中", },
+        { Code: "SApproving", Name: "审批中", },
         { Code: "Draftsaving", Name: "草    稿", },
     ]),
 

@@ -75,6 +75,7 @@ var myListFromToolbarViewModel = function (params) {
             var selectIndex = $('#' + 'selectBox' + params.element.split('-')[0]).get(0).selectedIndex;
             var thisFormfields = getGridViewFields();
             if (selectIndex === 0) {
+                self.currentFieldValue("");
                 self.DropOrInput("Input");
                 return false;
             }
@@ -83,6 +84,7 @@ var myListFromToolbarViewModel = function (params) {
                 self.DropDownOptions(Enumerator[thisFormfields[selectIndex].emName]());
             }
             else {
+                self.currentFieldValue("");
                 self.DropOrInput("Input");
             }
 
@@ -124,6 +126,12 @@ var myListFromToolbarViewModel = function (params) {
 
         //检索
         self.mySearchEvent = function () {
+            if (self.DropOrInput() === "Drop") {
+                self.currentFieldValue(self.emSelectedValue().substr(0, 1));
+            }
+            console.log(self.DropOrInput());
+            console.log(self.emSelectedValue());
+            console.log(self.currentSearchField());
             return params.searchEvent(self.currentSearchField(), self.currentFieldValue());
         }
     }
@@ -204,16 +212,25 @@ var myListFromToolbarViewModel = function (params) {
                     },
                     htmlContent: htmlContent,
                     initialize: function (thisSelf) {
-                        console.log(1)
                         for (var i = 0; i < this.data.fields.length; i++) {
                             if (i == 0) {
                                 continue;
                             }
+                            var thisFieldOptions = ko.observable([]);
+                            if (fields[i].emType === "Yes") {
+                                thisFieldOptions(Enumerator[fields[i].emName]());
+                            }
+                            console.log(thisFieldOptions());
                             thisSelf.conditions.push(
                                 {
                                     BracketOpenNum: ko.observable(),
+                                    Choosed: ko.observable(false),
                                     FieldName: ko.observable(fields[i].Code),
                                     FieldTitle: ko.observable(fields[i].Name),
+                                    FieldIsDropDown: ko.observable(fields[i].emType),
+                                    FieldDropDownOptions: ko.observable(fields[i].emName),
+                                    DropOptions: ko.observable(thisFieldOptions()),
+                                    FieldSelectValue: ko.observable(""),
                                     Operation: ko.observable(),
                                     ConditionValue: ko.observable(),
                                     BracketCloseNum: ko.observable(),
@@ -248,12 +265,35 @@ var myListFromToolbarViewModel = function (params) {
                         //if (Common.Utilities.isEmpty(cons)) {
                         //    cons = [];
                         //}
+                        //验证有没有选择关系
+                        var isNull = false;
+                        ko.utils.arrayForEach(thisSelf.conditions(), function (item, index) {
+                            if (item.Choosed()) {
+                                if (Common.Utilities.isEmpty(item.Relationship())) {
+                                    toastr.error(item.FieldTitle() + "请选择关系");
+                                    isNull = true;
+                                    return false;
+                                }
+                            }
+                        });
+                        if (isNull) {
+                            return false;
+                        }
                         var cons = [];
                         //拼查询条件
                         for (var i = 0; i < thisSelf.conditions().length; i++) {
-                            if (Common.Utilities.isEmpty(thisSelf.conditions()[i].ConditionValue()) === false) {//有值的再拼接
-                                //cons = Common.Utilities.ConnectConditions(cons, ko.toJS(thisSelf.conditions()[i]));
-                                cons.push(thisSelf.conditions()[i]);
+                            //if (Common.Utilities.isEmpty(thisSelf.conditions()[i].ConditionValue()) === false) {//有值的再拼接
+                            //    //cons = Common.Utilities.ConnectConditions(cons, ko.toJS(thisSelf.conditions()[i]));
+                            //    cons.push(thisSelf.conditions()[i]);
+                            //}
+                            if (thisSelf.conditions()[i].Choosed()) {
+                                //thisSelf.conditions()[i]
+                                cons.push({
+                                    FieldName: thisSelf.conditions()[i].FieldName(),
+                                    Operation: thisSelf.conditions()[i].Operation(),
+                                    ConditionValue: thisSelf.conditions()[i].FieldIsDropDown() === "Yes" ? thisSelf.conditions()[i].FieldSelectValue().substr(0, 1) : thisSelf.conditions()[i].ConditionValue(),
+                                    Relationship: thisSelf.conditions()[i].Relationship()
+                                });
                             }
                         }
                         params.advancedSearchEvent(ko.toJS(cons));
@@ -268,6 +308,9 @@ var myListFromToolbarViewModel = function (params) {
                             condition.BracketCloseNum(null);
                             condition.Relationship(null);
                         }
+                    },
+                    SelectChangeEvent: function () {
+
                     }
                 }
             };

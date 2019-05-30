@@ -1,56 +1,101 @@
 ﻿
-<div class="row" style="width:800px">
+<div class="row">
     <div class="col-sm-4 col-sm-offset-8">
         <button class="btn btn-danger" data-bind="click:eventHandle.searchEvent">查找</button>
         <button class="btn btn-danger" data-bind="click:eventHandle.resetEvent">重置</button>
     </div>
-    <div id="HtmlStringTemplate-gridview">
-        <table class="table table-bordered">
-            <thead>
-                <tr>
-                    <th width="20">#</th>
+</div>
+<hr />
+<div class="row" style="width:800px;height:500px;max-height:500px;">
+    <div id="HtmlStringTemplate-gridview" class=" MagicBox-GridView">
+        <div class="MagicBox-GridView-title">
+            <table>
+                <thead>
+                    <tr>
+                        <th width="20">
+                            <div class="cell-nowrap" style="width:20px;">#</div>
+                        </th>
+                        <th width="23">
+                            <div class="cell-nowrap" style="width:23px;"><input type="checkbox"></div>
+                        </th>
+                        <!--<th width="80">前括号</th>-->
+                        <th width="80">
+                            <div class="cell-nowrap" style="width:80px;">字段</div>
+                        </th>
+                        <th width="120">
+                            <div class="cell-nowrap" style="width:120px;">判断</div>
+                        </th>
+                        <th width="467">
+                            <div class="cell-nowrap" style="width:467px;">值</div>
+                        </th>
+                        <!--<th width="60">后括号</th>-->
+                        <th width="80">
+                            <div class="cell-nowrap" style="width:80px;">关系</div>
+                        </th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+        <div class="MagicBox-GridView-body">
+            <table>
+                <!--class="table table-bordered"-->
 
+                <tbody data-bind="foreach:conditions">
+                    <tr>
+                        <td width="20">
+                            <div class="cell-nowrap" style="width:20px;" data-bind="text:$index()+1"></div>
+                        </td>
+                        <td width="23">
+                            <div class="cell-nowrap" style="width:23px;">
+                                <input type="checkbox" data-bind="checked:Choosed">
+                            </div>
 
-                    <!--<th width="80">前括号</th>-->
-                    <th width="80">字段</th>
-                    <th width="20">判断</th>
-                    <th width="120">值</th>
-                    <!--<th width="60">后括号</th>-->
-                    <!--<th width="80">关系</th>-->
-                </tr>
-            </thead>
-            <tbody data-bind="foreach:conditions">
-                <tr>
-                    <td width="20" data-bind="text:$index()+1"></td>
+                        </td>
+                        <!--<td width="60">
+                            <select class="form-control input-sm" style="width:auto;"
+                                    data-bind="options:$parent.emBracketOpenNum,
+                        optionsText:'Name',optionsValue:'Code',
+                        value:BracketOpenNum"></select>-->
 
-                    <!--<td width="60">
-                        <select class="form-control input-sm" style="width:auto;"
-                                data-bind="options:$parent.emBracketOpenNum,
-                    optionsText:'Name',optionsValue:'Code',
-                    value:BracketOpenNum"></select>
-                    </td>-->
-                    <td width="80" data-bind="text:FieldTitle"></td>
-                    <td width="20">
-                        <select class="form-control input-sm" style="width:auto;"
-                                data-bind="options:$parent.emOperation,optionsText:'Name',optionsValue:'Code',value:Operation"></select>
-                    </td>
-                    <td width="120">
-                        <input type="text" placeholder="请输入要查的内容" class="form-control input-sm"
-                               data-bind="value:ConditionValue, valueUpdate: 'afterkeydown'">
-                    </td>
-                    <!--<td width="60">
-                        <select class="form-control input-sm" style="width:auto;"
-                                data-bind="options:$parent.emBracketCloseNum,
-                    optionsText:'Name',optionsValue:'Code',
-                    value:BracketCloseNum"></select>
-                    </td>-->
-                    <!--<td width="60">
-                        <select class="form-control input-sm" style="width:auto;"
-                                data-bind="options:$parent.emRelationship,optionsText:'Name',optionsValue:'Code',value:Relationship"></select>
-                    </td>-->
-                </tr>
-            </tbody>
-        </table>
+                        <td width="80">
+                            <div class="cell-nowrap" style="width:80px;" data-bind="text:FieldTitle"></div>
+                            <!--<input type="hidden" data-bind="value:FieldIsDropDown" />
+                            <input type="hidden" data-bind="value:FieldDropDownOptions" />-->
+                        </td>
+                        <td width="120">
+                            <div class="cell-nowrap" style="width:120px;">
+                                <select class="form-control input-xs"
+                                        data-bind="options:$parent.emOperation,optionsText:'Name',optionsValue:'Code',value:Operation"></select>
+                            </div>
+
+                        </td>
+                        <td width="477">
+                            <div class="cell-nowrap" style="width:467px;">
+                                <input type="text" placeholder="请输入要查的内容" class="form-control input-xs"
+                                       data-bind="value:ConditionValue, valueUpdate: 'afterkeydown',visible:!(FieldIsDropDown()==='Yes')">
+                                <select class="form-control input-xs"
+                                        data-bind="visible:(FieldIsDropDown()==='Yes'),options:DropOptions,optionsText:'Name',optionsValue:'Code',value:FieldSelectValue,event:{change:$parent.SelectChangeEvent}"></select>
+                            </div>
+
+                        </td>
+                        <!--<td width="60">
+                            <select class="form-control input-sm" style="width:auto;"
+                                    data-bind="options:$parent.emBracketCloseNum,
+                        optionsText:'Name',optionsValue:'Code',
+                        value:BracketCloseNum"></select>
+                        </td>-->
+                        <td width="80">
+                            <div class="cell-nowrap" style="width:80px;">
+                                <select class="form-control input-xs"
+                                        data-bind="options:$parent.emRelationship,optionsText:'Name',optionsValue:'Code',value:Relationship"></select>
+                            </div>
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
     </div>
 </div>
 

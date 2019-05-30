@@ -36,7 +36,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    
+
                     //gridView 初始化
                     self.RepaymentRequestListGridView.initializer({
                         objectName: "RepaymentRequestListGridView",
@@ -207,9 +207,31 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
                             app.message("请选择查询依据的字段名称");
                             return;
                         }
-                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                        if (columnName.Code === 'ApproveStatus') {
+                            if (fieldValue === 'D') {
+                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
+                            }
+                            else if (fieldValue === 'S') {
+                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'Y', Relationship: "AND" });
+                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
+                                conds.push({ FieldName: 'Closed', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'DocStatus', Operation: "CONTAIN", ConditionValue: 'O', Relationship: "AND" });
+                            }
+                            else {
+                                conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                            }
+                        } else {
+                            conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                        }
+                        //conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    ko.utils.arrayForEach(conds, function (item, index) {
+                        self.Conditions.push(item);
+                    });
+                    //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.RepaymentRequestListGridView.dataLoading({
                         url: "api/RepaymentRequest/GetRepaymentRequests",
@@ -218,9 +240,9 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: conds,
-                            //Sorts: [
-                            //    { FieldName: "DocEntry", type: "Descending" }
-                            //]
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
                         }
                     });
                     console.log(conds);

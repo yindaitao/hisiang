@@ -1,16 +1,18 @@
 ﻿<div id="HtmlStringTemplate">
     <!-- ko with:HtmlStringTemplate -->
     <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel" style="max-height:700px">
-        <div class="viewform-dialog">
-            <div class="viewform-content">
+        <div class="viewform-dialog" style="overflow:hidden;">
+            <div class="viewform-content" style="overflow:hidden;">
                 <!-- ko if:noTitle -->
                 <div class="viewform-header">
                     <button type="button" class="viewform-header-btn-close" aria-hidden="true" autofocus="autofocus" data-bind="click: closing,attr:{autofocus:'autofocus'}"><i class="glyphicon glyphicon-remove"></i></button>
                     <h4 class="viewform-title" id="HtmlStringTemplateFormTitle" data-bind="text:title">提示</h4>
                 </div>
                 <!-- /ko -->
-                <div class="viewform-body">
-                    <div class="MessageFrame" data-bind="style: { width: myWidth}">
+                
+                <div class="viewform-body" style="overflow:hidden;">
+                    <div class="row"></div>
+                    <div class="MessageFrame" style="overflow:hidden;" data-bind="style: { width: myWidth}">
                     </div>
                 </div>
             </div>
