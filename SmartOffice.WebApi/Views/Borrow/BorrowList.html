@@ -15,8 +15,8 @@
                     <div class="BorrowList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,searchEvent:searchEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
                                             ,exportEvent:exportEvent"></my-listfromtoolbar>
-                        <!--,advancedSearchEvent:advancedSearchEvent-->
                         <hr>
                         <div class="row">
                             <div id="HtmlStringTemplate-gridview" class="BorrowList-gridview">
@@ -25,8 +25,8 @@
                                         <tr>
                                             <th width="30">#</th>
                                             <!--<th width="23">
-        <input type="checkbox">
-    </th>-->
+                                                <input type="checkbox">
+                                            </th>-->
 
                                             <th width="80" data-field="DocEntry">单据编号</th>
                                             <th width="80" data-field="BaseEntry">申请单号</th>
@@ -47,8 +47,8 @@
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
                                             <!--<th width="23">
-        <input type="checkbox" data-bind="checked:Choosed">
-    </th>-->
+                                                <input type="checkbox" data-bind="checked:Choosed">
+                                            </th>-->
 
                                             <td width="80">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>

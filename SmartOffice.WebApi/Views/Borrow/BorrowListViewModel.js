@@ -196,15 +196,37 @@ define(['Enumerator', 'BorrowModel', 'BorrowViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    var conds = [];
+                    var conds = []; self.Conditions = [];
                     if (!Common.Utilities.isEmpty(fieldValue)) {
                         if (Common.Utilities.isEmpty(columnName.Code)) {
                             app.message("请选择查询依据的字段名称");
                             return;
                         }
-                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                        if (columnName.Code === 'ApproveStatus') {
+                            if (fieldValue === 'D') {
+                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
+                            }
+                            else if (fieldValue === 'S') {
+                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'Y', Relationship: "AND" });
+                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
+                                conds.push({ FieldName: 'Closed', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'DocStatus', Operation: "CONTAIN", ConditionValue: 'O', Relationship: "AND" });
+                            }
+                            else {
+                                conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                            }
+                        } else {
+                            conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                        }
+                        //conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    ko.utils.arrayForEach(conds, function (item, index) {
+                        self.Conditions.push(item);
+                    });
+                    //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.BorrowListGridView.dataLoading({
                         url: "api/Borrow/GetRecords",

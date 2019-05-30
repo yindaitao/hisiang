@@ -15,8 +15,8 @@
                     <div class="ReimbursementList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,searchEvent:searchEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
                                             ,exportEvent:exportEvent"></my-listfromtoolbar>
-                        <!--,advancedSearchEvent:advancedSearchEvent-->
                         <hr>
                         <div class="row">
                             <div id="HtmlStringTemplate-gridview" class="ReimbursementList-gridview">
@@ -85,7 +85,7 @@
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关闭</button>
                 </div>
             </div>
         </div>

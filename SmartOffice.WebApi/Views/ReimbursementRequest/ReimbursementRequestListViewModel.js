@@ -199,7 +199,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
 
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
-                console.log(columnName);
                 try {
                     var conds = []; self.Conditions = [];
                     if (!Common.Utilities.isEmpty(fieldValue)) {
@@ -254,7 +253,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
-                    console.log(cons);
                     //gridView 加载数据
                     self.ReimbursementRequestListGridView.dataLoading({
                         url: "api/ReimbursementRequest/GetReimbursementRequests",

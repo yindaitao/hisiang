@@ -92,7 +92,6 @@ var myListFromToolbarViewModel = function (params) {
         self.emSelectedValue = ko.observable();
         //枚举选项改变时触发
         self.emSelectChange = function () {
-            console.log(self.emSelectedValue());
             if (Common.Utilities.isEmpty(self.emSelectedValue())) {
                 return params.searchEvent(self.currentSearchField(), self.emSelectedValue());
             }
@@ -129,9 +128,6 @@ var myListFromToolbarViewModel = function (params) {
             if (self.DropOrInput() === "Drop") {
                 self.currentFieldValue(self.emSelectedValue().substr(0, 1));
             }
-            console.log(self.DropOrInput());
-            console.log(self.emSelectedValue());
-            console.log(self.currentSearchField());
             return params.searchEvent(self.currentSearchField(), self.currentFieldValue());
         }
     }
@@ -220,7 +216,6 @@ var myListFromToolbarViewModel = function (params) {
                             if (fields[i].emType === "Yes") {
                                 thisFieldOptions(Enumerator[fields[i].emName]());
                             }
-                            console.log(thisFieldOptions());
                             thisSelf.conditions.push(
                                 {
                                     BracketOpenNum: ko.observable(),
