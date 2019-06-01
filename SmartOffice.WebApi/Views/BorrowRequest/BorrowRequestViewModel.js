@@ -119,7 +119,12 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                                                 self.OrderEdit(false);
                                             }
 
-                                            
+                                            if (self.BorrowRequest.FinalState() === 'Finish' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                                self.isSave(false);
+                                                self.canEditData(false);
+                                                self.OrderEdit(true);
+                                            }
+
                                             //表格加载数据
                                             self.RepaymentBorrowDetailLineGridView.dataLoading({
                                                 url: "api/BorrowRequest/GetRepmentDetailRecords",

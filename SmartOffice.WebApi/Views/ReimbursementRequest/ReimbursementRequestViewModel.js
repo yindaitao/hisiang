@@ -119,6 +119,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 }
             });
 
+            //保存接着提交审核  验证是否借款使用
+            self.isOtherSave = ko.observable(false);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -153,6 +156,13 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                             }
                                             if (self.ReimbursementRequest.CostTypeCode() === "QCFY") {
                                                 self.isSelectVehicleManent(true);
+                                            }
+
+
+                                            if (self.ReimbursementRequest.FinalState() === 'Finish' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                                self.isSave(false);
+                                                self.canEditData(false);
+                                                self.OrderEdit(true);
                                             }
                                         }
                                         flagData(true);
@@ -216,7 +226,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                         && self.ReimbursementRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
                                     self.OrderEdit(true);
-                                    if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                    if (self.ReimbursementRequest.FinalState() === 'Waitting' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                                         self.OrderEdit(false);
                                     }
                                 } else {
@@ -407,6 +417,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 app.loading(true);
                                 self.ReimbursementRequest.Canceled("Yes");
                                 self.ReimbursementRequest.UIStatus("Modify");
+                                self.isOtherSave(true);
                                 self.saveEvent();
                             }
                         });
@@ -573,7 +584,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         }
 
                         //验证完毕检查是否有借款
-                        if (!self.checkStatus.ischecked() && options.Method === "New") {
+                        if (!self.checkStatus.ischecked() && options.Method === "New" && !self.isOtherSave()) {
                             try {
                                 var conds = [
                                     { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
@@ -725,6 +736,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         if (self.checkStatus.ischecked()) {
                             self.DoSave();
                         }
+                        if (self.isOtherSave()) {
+                            self.DoSave();
+                        }
                     } catch (e) {
                         app.message(e);
                     }
@@ -817,6 +831,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         self.OrderEdit(false);
                         self.ReimbursementRequest.Approve("Yes");
                         self.ReimbursementRequest.ApproveStatus("Pending");
+                        self.isOtherSave(true);
                         self.saveEvent(null, null, null);
                     } catch (e) {
                         app.message(e);

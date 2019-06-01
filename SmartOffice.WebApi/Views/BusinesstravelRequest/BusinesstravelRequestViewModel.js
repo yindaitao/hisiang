@@ -116,6 +116,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 }
             });
 
+            //保存接着提交审核  验证是否借款使用
+            self.isOtherSave = ko.observable(false);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -150,6 +153,12 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                             }
                                             if (self.isSave()) {
                                                 self.isSave(false);
+                                            }
+
+                                            if (self.BusinesstravelRequest.FinalState() === 'Finish' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                                self.isSave(false);
+                                                self.canEditData(false);
+                                                self.OrderEdit(true);
                                             }
                                         }
                                         flagData(true);
@@ -214,7 +223,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 ) {
 
                                     self.OrderEdit(true);
-                                    if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                    if (self.BusinesstravelRequest.FinalState() === 'Waitting' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                                         self.OrderEdit(false);
                                     }
                                 } else {
@@ -405,6 +414,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 app.loading(true);
                                 self.BusinesstravelRequest.Canceled("Yes");
                                 self.BusinesstravelRequest.UIStatus("Modify");
+                                self.isOtherSave(true);
                                 self.saveEvent();
                             }
                         });
@@ -644,7 +654,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         //    return false;
                         //}
                         //验证完毕检查是否有借款
-                        if (!self.checkStatus.ischecked() && options.Method === "New") {
+                        if (!self.checkStatus.ischecked() && options.Method === "New" && !self.isOtherSave()) {
                             try {
                                 var conds = [
                                     { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
@@ -796,6 +806,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         if (self.checkStatus.ischecked()) {
                             self.DoSave();
                         }
+                        if (self.isOtherSave()) {
+                            self.DoSave();
+                        }
                     } catch (e) {
                         app.message(e);
                     }
@@ -889,6 +902,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         self.OrderEdit(false);
                         self.BusinesstravelRequest.Approve("Yes");
                         self.BusinesstravelRequest.ApproveStatus("Pending");
+                        self.isOtherSave(true);
                         self.saveEvent(null, null, null);
                     } catch (e) {
                         app.message(e);

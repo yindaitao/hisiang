@@ -70,6 +70,11 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data[0], self.RepaymentRequest);
 
+                                            if (self.RepaymentRequest.FinalState() === 'Finish' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                                self.isSave(false);
+                                                self.canEditData(false);
+                                                self.OrderEdit(true);
+                                            }
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -107,7 +112,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                         && self.RepaymentRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
                                     self.OrderEdit(true);  //
-                                    if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                    if (self.RepaymentRequest.FinalState() === 'Waitting' &&!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                                         self.OrderEdit(false);
                                     }
 
