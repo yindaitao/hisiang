@@ -41,10 +41,10 @@
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!-- ko if:(BusinesstravelRequest.Approve()==="Yes"&&BusinesstravelRequest.FinalState()==='Waitting') -->
-                                <!-- ko if:BusinesstravelRequest.ApproveStatus()==="Pending" -->
+                                <!-- ko if:BusinesstravelRequest.Approve()==="Yes" &&BusinesstravelRequest.ApproveStatus()==='Pending'&&BusinesstravelRequest._IsApproving()!='Yes'-->
                                 <span class="label label-info label-tag-lg">待审核</span>
                                 <!-- /ko -->
-                                <!-- ko if:BusinesstravelRequest.Approve()==='Yes'&&(BusinesstravelRequest.Closed()==='No' && BusinesstravelRequest.DocStatus()==='Open') && (BusinesstravelRequest.ApproveStatus()==='Rejected'||BusinesstravelRequest.ApproveStatus()==='Approved') -->
+                                <!-- ko if:BusinesstravelRequest.Approve()==='Yes'&&BusinesstravelRequest.ApproveStatus()==='Pending'&&BusinesstravelRequest._IsApproving()==='Yes' -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
                                 <!-- ko if: BusinesstravelRequest.Approve()==='Yes' && BusinesstravelRequest.ApproveStatus()==='Rejected'&&(BusinesstravelRequest.Closed()==='No' && BusinesstravelRequest.DocStatus()==='Open') -->

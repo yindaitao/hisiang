@@ -72,6 +72,14 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                 try {
                     app.loading(false);
                     /*-------------------------------------------------------------*/
+                    //gridView 初始化
+                    self.RepaymentBorrowDetailLineGridView.initializer({
+                        objectName: "RepaymentBorrowDetailLineGridView",
+                        tableId: self.modelId + "-gridview",
+                        isNavigator: false,
+                        model: myDetailModel.RepaymentBorrowDetailLine,
+                        models: self.RepaymentBorrowDetailLines,
+                    });
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
@@ -115,6 +123,26 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                             } else {
                                                 self.OrderEdit(false);
                                             }
+
+                                            
+                                            //表格加载数据
+                                            self.RepaymentBorrowDetailLineGridView.dataLoading({
+                                                url: "api/Borrow/GetRepmentDetailRecords",
+                                                model: myDetailModel.RepaymentBorrowDetailLine,
+                                                models: self.RepaymentBorrowDetailLines,
+                                                data: {
+                                                    LoadChildren: "NoLoad",
+                                                    Conditions: [
+                                                        { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: self.Borrow.BaseEntry(), Relationship: "AND" },
+                                                        { FieldName: "BFinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" }
+                                                    ],
+                                                    Sorts: [
+                                                        { FieldName: "DocEntry", type: "Descending" }
+                                                    ]
+                                                },
+                                            });
+
+
                                             self.OrderEdit(true);
                                             if (self.Borrow.IsInspectAgain() === "Yes" || self.Borrow.IsInspectAgain() === "Y") {
                                                 self.IsInspectAgainFlag(true);
@@ -126,30 +154,7 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                     });
 
 
-                                    //gridView 初始化
-                                    self.RepaymentBorrowDetailLineGridView.initializer({
-                                        objectName: "RepaymentBorrowDetailLineGridView",
-                                        tableId: self.modelId + "-gridview",
-                                        isNavigator: false,
-                                        model: myDetailModel.RepaymentBorrowDetailLine,
-                                        models: self.RepaymentBorrowDetailLines,
-                                    });
-                                    //表格加载数据
-                                    self.RepaymentBorrowDetailLineGridView.dataLoading({
-                                        url: "api/Borrow/GetRepmentDetailRecords",
-                                        model: myDetailModel.RepaymentBorrowDetailLine,
-                                        models: self.RepaymentBorrowDetailLines,
-                                        data: {
-                                            LoadChildren: "NoLoad",
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" },
-                                                { FieldName: "BFinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" }
-                                            ],
-                                            Sorts: [
-                                                { FieldName: "DocEntry", type: "Descending" }
-                                            ]
-                                        },
-                                    });
+
                                 }
                                 break;
                         }

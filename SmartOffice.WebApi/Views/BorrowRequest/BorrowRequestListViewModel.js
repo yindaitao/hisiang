@@ -207,24 +207,32 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                         }
                         if (columnName.Code === 'ApproveStatus') {
                             if (fieldValue === 'D') {
-                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
+                                conds.push({ FieldName: 'Approve', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'Canceled', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'FinalState', Operation: "EQUAL", ConditionValue: 'W', Relationship: "AND" });
                             }
                             else if (fieldValue === 'S') {
-                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'Y', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
-                                conds.push({ FieldName: 'Closed', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'DocStatus', Operation: "CONTAIN", ConditionValue: 'O', Relationship: "AND" });
+                                conds.push({ FieldName: 'Approve', Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
+                                conds.push({ FieldName: 'Canceled', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'FinalState', Operation: "EQUAL", ConditionValue: 'W', Relationship: "AND" });
+                                conds.push({ FieldName: 'Closed', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'DocStatus', Operation: "EQUAL", ConditionValue: 'O', Relationship: "AND" });
+                                conds.push({ FieldName: '_IsApproving', Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
+                            }
+                            else if (fieldValue === 'P') {
+                                conds.push({ FieldName: 'Approve', Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
+                                conds.push({ FieldName: 'Canceled', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'FinalState', Operation: "EQUAL", ConditionValue: 'W', Relationship: "AND" });
+                                conds.push({ FieldName: 'Closed', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
+                                conds.push({ FieldName: 'DocStatus', Operation: "EQUAL", ConditionValue: 'O', Relationship: "AND" });
+                                conds.push({ FieldName: '_IsApproving', Operation: "NOT_EQUAL", ConditionValue: 'Y', Relationship: "AND" });
                             }
                             else {
-                                conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                                conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
                             }
                         } else {
-                            conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                            conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
                         }
-
                     }
                     ko.utils.arrayForEach(conds, function (item, index) {
                         self.Conditions.push(item);

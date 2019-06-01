@@ -837,7 +837,7 @@ MagicBox.GridView = function () {
                     if (!Common.Utilities.isEmpty(child.Approve)) {
                         var oladStatus = child.ApproveStatus;
                         if (child.Approve === "Yes") {
-                            if (child.ApproveStatus === "Pending" && child.Closed === "No" && child.DocStatus === "Open") {
+                            if (child.ApproveStatus === "Pending" && child.Closed === "No" && child.DocStatus === "Open" && child._IsApproving === "Yes") {
                                 child.ApproveStatus = "SApproving";
                             }
                             if (child.ApproveStatus === "Rejected") {

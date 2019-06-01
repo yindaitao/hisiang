@@ -40,10 +40,10 @@
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!-- ko if:(RepaymentRequest.Approve()==="Yes"&&RepaymentRequest.FinalState()==='Waitting') -->
-                                <!-- ko if:RepaymentRequest.ApproveStatus()==="Pending" -->
+                                <!-- ko if:RepaymentRequest.Approve()==='Yes'&&RepaymentRequest.ApproveStatus()==='Pending'&&RepaymentRequest._IsApproving()!=='Yes' -->
                                 <span class="label label-info label-tag-lg">待审核</span>
                                 <!-- /ko -->
-                                <!-- ko if:RepaymentRequest.Approve()==='Yes'&&(RepaymentRequest.Closed()==='No' && RepaymentRequest.DocStatus()==='Open') && (RepaymentRequest.ApproveStatus()==='Rejected'||RepaymentRequest.ApproveStatus()==='Approved') -->
+                                <!-- ko if:RepaymentRequest.Approve()==='Yes'&&RepaymentRequest.ApproveStatus()==='Pending'&&RepaymentRequest._IsApproving()==='Yes' -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
                                 <!-- ko if: RepaymentRequest.Approve()==='Yes' && RepaymentRequest.ApproveStatus()==='Rejected'&&(RepaymentRequest.Closed()==='No' && RepaymentRequest.DocStatus()==='Open') -->

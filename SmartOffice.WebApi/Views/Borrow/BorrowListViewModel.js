@@ -94,6 +94,7 @@ define(['Enumerator', 'BorrowModel', 'BorrowViewModel'],
                         html: "Views/Borrow/Borrow.html",
                         Models: self.BorrowList,
                         baseObject: value,
+                        BaseForm: 'Borrow',
                         callback: function () {
                             self.BorrowListGridView.refresh();
                         }
@@ -249,7 +250,7 @@ define(['Enumerator', 'BorrowModel', 'BorrowViewModel'],
             //advancedSearchEvent
             self.advancedSearchEvent = function (cons) {
                 try {
-                    
+
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.BorrowListGridView.dataLoading({

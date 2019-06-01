@@ -683,22 +683,22 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                 init: {
                                     fields: [
                                         { name: "BorrowDate", description: "借款日期", width: 80 },
-                                        { name: "BorrowRequestDocEntry", description: "借款单号", width: 100 },
+                                        { name: "DocEntry", description: "借款单号", width: 100 },
                                         { name: "BorrowReason", description: "借款用途", width: 100 },
-                                        { name: "TotalAmount", description: "借款金额", width: 100 },
-                                        { name: "RepaymentAmount", description: "已还金额", width: 100 },
-                                        { name: "LastAmount", description: "未还金额", width: 100 }
+                                        { name: "Amount", description: "借款金额", width: 100 },
+                                        { name: "CloseAmount", description: "已还金额", width: 100 },
+                                        { name: "OpenAmount", description: "未还金额", width: 100 }
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.BorrowDate = ko.observable(entity.CreateDate);
-                                    myself.BorrowRequestDocEntry = ko.observable(entity.DocEntry);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
                                     myself.BorrowReason = ko.observable(entity.Remarks);
-                                    myself.TotalAmount = ko.observable(entity.Amount);
-                                    myself.RepaymentAmount = ko.observable(entity.CloseAmount);
-                                    myself.LastAmount = ko.observable(entity.OpenAmount);
+                                    myself.Amount = ko.observable(entity.Amount);
+                                    myself.CloseAmount = ko.observable(entity.CloseAmount);
+                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -708,7 +708,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                     //验证是否已选
                                     var ReadySelect = false;
                                     ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
-                                        if (item.BorrowRequestDocEntry() === selectedData.BorrowRequestDocEntry) {
+                                        if (item.BorrowRequestDocEntry() === selectedData.DocEntry) {
                                             ReadySelect = true;
                                         }
                                     });
@@ -717,16 +717,16 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                         return false;
                                     }
                                     line.BorrowDate(selectedData.BorrowDate);
-                                    line.BorrowRequestDocEntry(selectedData.BorrowRequestDocEntry);
+                                    line.BorrowRequestDocEntry(selectedData.DocEntry);
                                     line.BorrowReason(selectedData.BorrowReason);
-                                    line.TotalAmount(selectedData.TotalAmount);
+                                    line.TotalAmount(selectedData.Amount);
                                     //self.sum.amountJK();
                                     self.sum.amountJK(0);
                                     ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
                                         self.sum.amountJK((parseFloat(item.Amount()) + parseFloat(self.sum.amountJK())).toFixed(2));
                                     });
-                                    line.RepaymentAmount(selectedData.RepaymentAmount);
-                                    line.LastAmount(selectedData.LastAmount);
+                                    line.RepaymentAmount(selectedData.CloseAmount);
+                                    line.LastAmount(selectedData.OpenAmount);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

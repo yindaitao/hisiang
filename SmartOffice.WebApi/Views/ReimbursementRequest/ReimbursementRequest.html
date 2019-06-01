@@ -40,11 +40,11 @@
                                 <!-- ko if:(ReimbursementRequest.Canceled()==='Yes'||ReimbursementRequest.FinalState()==='Delete')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:(ReimbursementRequest.Approve()==="Yes"&&ReimbursementRequest.FinalState()==='Waitting') -->
-                                <!-- ko if:ReimbursementRequest.ApproveStatus()==="Pending" -->
+                                <!-- ko if:(ReimbursementRequest.Approve()==='Yes'&&ReimbursementRequest.FinalState()==='Waitting') -->
+                                <!-- ko if:ReimbursementRequest.Approve()==='Yes'&&ReimbursementRequest.ApproveStatus()==='Pending'&&ReimbursementRequest._IsApproving()!='Yes' -->
                                 <span class="label label-info label-tag-lg">待审核</span>
                                 <!-- /ko -->
-                                <!-- ko if:ReimbursementRequest.Approve()==='Yes'&&(ReimbursementRequest.Closed()==='No' && ReimbursementRequest.DocStatus()==='Open') && (ReimbursementRequest.ApproveStatus()==='Rejected'||ReimbursementRequest.ApproveStatus()==='Approved') -->
+                                <!-- ko if:ReimbursementRequest.Approve()==='Yes'&&ReimbursementRequest.ApproveStatus()==='Pending'&&ReimbursementRequest._IsApproving()==='Yes' -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
                                 <!-- ko if: ReimbursementRequest.Approve()==='Yes' && ReimbursementRequest.ApproveStatus()==='Rejected'&&(ReimbursementRequest.Closed()==='No' && ReimbursementRequest.DocStatus()==='Open') -->

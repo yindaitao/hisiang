@@ -292,7 +292,8 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 BusinessObjectType: BorrowViewModel,
                                 html: "Views/Borrow/Borrow.html",
                                 Models: self.BacklogList,
-                                baseObject: value
+                                baseObject: value,
+                                BaseForm:"Backlog"
                             };
                             break;
                         case "BusinesstravelRequest":

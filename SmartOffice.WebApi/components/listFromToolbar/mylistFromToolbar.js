@@ -216,6 +216,9 @@ var myListFromToolbarViewModel = function (params) {
                             if (fields[i].emType === "Yes") {
                                 thisFieldOptions(Enumerator[fields[i].emName]());
                             }
+                            if (fields[i].Code === 'ApproveStatus') {
+                                continue;//屏蔽审批状态，其中有计算字段值
+                            }
                             thisSelf.conditions.push(
                                 {
                                     BracketOpenNum: ko.observable(),
@@ -276,6 +279,7 @@ var myListFromToolbarViewModel = function (params) {
                         }
                         var cons = [];
                         //拼查询条件
+                        var _arrSpprovalStatus = [];
                         for (var i = 0; i < thisSelf.conditions().length; i++) {
                             //if (Common.Utilities.isEmpty(thisSelf.conditions()[i].ConditionValue()) === false) {//有值的再拼接
                             //    //cons = Common.Utilities.ConnectConditions(cons, ko.toJS(thisSelf.conditions()[i]));

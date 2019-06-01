@@ -44,10 +44,10 @@
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!-- ko if:(BorrowRequest.Approve()==="Yes"&&BorrowRequest.FinalState()==='Waitting') -->
-                                <!-- ko if:BorrowRequest.ApproveStatus()==="Pending" -->
+                                <!-- ko if:BorrowRequest.Approve()==="Yes"&&BorrowRequest.ApproveStatus()==='Pending'&&BorrowRequest._IsApproving()!='Yes' -->
                                 <span class="label label-info label-tag-lg">待审核</span>
                                 <!-- /ko -->
-                                <!-- ko if:BorrowRequest.Approve()==='Yes'&&(BorrowRequest.Closed()==='No' && BorrowRequest.DocStatus()==='Open') && (BorrowRequest.ApproveStatus()==='Rejected'||BorrowRequest.ApproveStatus()==='Approved') -->
+                                <!-- ko if:BorrowRequest.Approve()==='Yes'&&BorrowRequest.ApproveStatus()==='Pending'&&BorrowRequest._IsApproving()==='Yes' -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
                                 <!-- ko if: BorrowRequest.Approve()==='Yes' && BorrowRequest.ApproveStatus()==='Rejected'&&(BorrowRequest.Closed()==='No' && BorrowRequest.DocStatus()==='Open') -->
