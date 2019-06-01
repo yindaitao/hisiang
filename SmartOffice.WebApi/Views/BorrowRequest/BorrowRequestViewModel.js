@@ -107,14 +107,15 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                                                 || self.BorrowRequest.DocStatus() === "Close"//单据已关闭
                                                 || (self.BorrowRequest.DocStatus() === "Open"
                                                     && self.BorrowRequest.Approve() === "Yes"
-                                                    && self.BorrowRequest.ApproveStatus() !== "Rejected")
+                                                    && self.BorrowRequest.ApproveStatus() !== "Rejected"
+                                                    && Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom !== "ApprovalNote")
                                                 || (self.BorrowRequest.UIStatus() !== "New"
                                                     && self.BorrowRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                             ) {
                                                 self.OrderEdit(true);  //
-                                                if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                                                    self.OrderEdit(false);
-                                                }
+                                                //if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                                //    self.OrderEdit(false);
+                                                //}
                                             } else {
                                                 self.OrderEdit(false);
                                             }
@@ -254,6 +255,11 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
 
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
+                    if (myself === 'approvalyes') {
+                        self.BorrowRequest.Approve('Yes');
+                    } else {
+                        self.BorrowRequest.Approve('No');
+                    }
                     try {
                         app.loading(true);
                         if (Common.Utilities.isEmpty(self.BorrowRequest.Amount())) {
@@ -352,7 +358,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                         self.BorrowRequest.Approve("Yes");
                         self.BorrowRequest.ApproveStatus("Pending");
                         self.BorrowRequest.UIStatus("Modify");
-                        self.saveEvent(null, null, null);
+                        self.saveEvent('approvalyes', null, null);
                     } catch (e) {
                         app.message(e);
                     }

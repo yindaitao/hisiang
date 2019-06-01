@@ -17,7 +17,7 @@
                             <!--<input data-bind="value:ReimbursementRequest.ApproveStatus()"/>-->
                             <!--ko if:ReimbursementRequest.Canceled()!=='Yes'-->
                             <div class="col-sm-9">
-                                <!-- ko if:ReimbursementRequest.Approve()!=="Yes"-->
+                                <!-- ko if:ReimbursementRequest.Approve()!=="Yes"||(ReimbursementRequest.Approve()==="Yes"&&ReimbursementRequest.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
@@ -41,16 +41,16 @@
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!-- ko if:(ReimbursementRequest.Approve()==='Yes'&&ReimbursementRequest.FinalState()==='Waitting') -->
-                                <!-- ko if:ReimbursementRequest.Approve()==='Yes'&&ReimbursementRequest.ApproveStatus()==='Pending'&&ReimbursementRequest._IsApproving()!='Yes' -->
+                                <!-- ko if:ReimbursementRequest.Approve()==='Yes'&&ReimbursementRequest.ApproveStatus()==='Pending'&&ReimbursementRequest._IsApproving()!='Yes'&&ReimbursementRequest.Canceled()==='No' -->
                                 <span class="label label-info label-tag-lg">待审核</span>
                                 <!-- /ko -->
-                                <!-- ko if:ReimbursementRequest.Approve()==='Yes'&&ReimbursementRequest.ApproveStatus()==='Pending'&&ReimbursementRequest._IsApproving()==='Yes' -->
+                                <!-- ko if:ReimbursementRequest.Approve()==='Yes'&&ReimbursementRequest.ApproveStatus()==='Pending'&&ReimbursementRequest._IsApproving()==='Yes'&&ReimbursementRequest.Canceled()==='No' -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <!-- /ko -->
-                                <!-- ko if: ReimbursementRequest.Approve()==='Yes' && ReimbursementRequest.ApproveStatus()==='Rejected'&&(ReimbursementRequest.Closed()==='No' && ReimbursementRequest.DocStatus()==='Open') -->
+                                <!-- ko if: ReimbursementRequest.Approve()==='Yes' && ReimbursementRequest.ApproveStatus()==='Rejected'&&(ReimbursementRequest.Closed()==='No' && ReimbursementRequest.DocStatus()==='Open')&&ReimbursementRequest.Canceled()==='No' -->
                                 <span class="label label-danger label-tag-lg">已拒绝</span>
                                 <!-- /ko -->
-                                <!-- ko if: (ReimbursementRequest.Closed()==='Yes' && ReimbursementRequest.DocStatus()==='Close')-->
+                                <!-- ko if: (ReimbursementRequest.Closed()==='Yes' && ReimbursementRequest.DocStatus()==='Close')&&ReimbursementRequest.Canceled()==='No'-->
                                 <span class="label label-success label-tag-lg">审批完成</span>
                                 <!-- /ko -->
                                 <!-- /ko -->

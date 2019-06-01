@@ -107,14 +107,15 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                     || self.RepaymentRequest.DocStatus() === "Close"//单据已关闭
                                     || (self.RepaymentRequest.DocStatus() === "Open"
                                         && self.RepaymentRequest.Approve() === "Yes"
-                                        && self.RepaymentRequest.ApproveStatus() !== "Rejected")
+                                        && self.RepaymentRequest.ApproveStatus() !== "Rejected"
+                                        && Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom !== "ApprovalNote")
                                     || (self.RepaymentRequest.UIStatus() !== "New"
                                         && self.RepaymentRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
                                     self.OrderEdit(true);  //
-                                    if (self.RepaymentRequest.FinalState() === 'Waitting' &&!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                                        self.OrderEdit(false);
-                                    }
+                                    //if (self.RepaymentRequest.FinalState() === 'Waitting' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                    //    self.OrderEdit(false);
+                                    //}
 
                                 } else {
                                     self.OrderEdit(false);
@@ -249,6 +250,11 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
 
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
+                    if (myself === 'approvalyes') {
+                        self.RepaymentRequest.Approve('Yes');
+                    } else {
+                        self.RepaymentRequest.Approve('No');
+                    }
                     try {
                         app.loading(true);
                         if (Common.Utilities.isEmpty(self.RepaymentRequest.RePayType())) {
@@ -299,7 +305,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                         self.isSave(false);
                                         //self.newEvent();
                                     }
-                                    toastr.success('保存成功!');app.loading(false);
+                                    toastr.success('保存成功!'); app.loading(false);
                                     if (options.callback) {
                                         options.callback();
                                     }
@@ -325,7 +331,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                         self.OrderEdit(false);
                         self.RepaymentRequest.Approve("Yes");
                         self.RepaymentRequest.ApproveStatus("Pending");
-                        self.saveEvent(null, null, null);
+                        self.saveEvent('approvalyes', null, null);
                     } catch (e) {
                         app.message(e);
                     }

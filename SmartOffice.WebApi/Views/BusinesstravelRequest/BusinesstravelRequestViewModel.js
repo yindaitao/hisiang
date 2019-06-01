@@ -154,7 +154,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                             if (self.isSave()) {
                                                 self.isSave(false);
                                             }
-
+                                            //控制完结后、审批人员不可修改单据
                                             if (self.BusinesstravelRequest.FinalState() === 'Finish' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                                                 self.isSave(false);
                                                 self.canEditData(false);
@@ -217,15 +217,16 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     || self.BusinesstravelRequest.DocStatus() === "Close"//单据已关闭
                                     || (self.BusinesstravelRequest.DocStatus() === "Open"
                                         && self.BusinesstravelRequest.Approve() === "Yes"
-                                        && self.BusinesstravelRequest.ApproveStatus() !== "Rejected")
+                                        && self.BusinesstravelRequest.ApproveStatus() !== "Rejected"
+                                        && Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom !== "ApprovalNote")
                                     || (self.BusinesstravelRequest.UIStatus() !== "New"
                                         && self.BusinesstravelRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
 
                                     self.OrderEdit(true);
-                                    if (self.BusinesstravelRequest.FinalState() === 'Waitting' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                                        self.OrderEdit(false);
-                                    }
+                                    //if (self.BusinesstravelRequest.FinalState() === 'Waitting' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+                                    //    self.OrderEdit(false);
+                                    //}
                                 } else {
                                     self.OrderEdit(false);
 
@@ -414,7 +415,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 app.loading(true);
                                 self.BusinesstravelRequest.Canceled("Yes");
                                 self.BusinesstravelRequest.UIStatus("Modify");
-                                self.isOtherSave(true);
                                 self.saveEvent();
                             }
                         });
@@ -430,6 +430,11 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
 
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
+                    if (myself === 'approvalyes') {
+                        self.BusinesstravelRequest.Approve('Yes');
+                    } else {
+                        self.BusinesstravelRequest.Approve('No');
+                    }
                     try {
                         app.loading(true);
                         //保存前验证
@@ -782,6 +787,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                                     return false;
                                                 }
                                                 else {
+                                                    self.isOtherSave(true);
                                                     self.DoSave();
                                                 }
                                             });
@@ -804,9 +810,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             self.DoSave();
                         }
                         if (self.checkStatus.ischecked()) {
-                            self.DoSave();
-                        }
-                        if (self.isOtherSave()) {
                             self.DoSave();
                         }
                     } catch (e) {
@@ -902,8 +905,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         self.OrderEdit(false);
                         self.BusinesstravelRequest.Approve("Yes");
                         self.BusinesstravelRequest.ApproveStatus("Pending");
-                        self.isOtherSave(true);
-                        self.saveEvent(null, null, null);
+                        self.saveEvent('approvalyes', null, null);
                     } catch (e) {
                         app.message(e);
                     }
