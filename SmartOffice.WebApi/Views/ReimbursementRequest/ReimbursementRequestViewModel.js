@@ -41,10 +41,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
 
             //标记审批阶段可以修改数据
             self.canEditData = ko.observable(false);
+            self.ApproveFlag = ko.observable(false);
             if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                 self.isSave(true);
                 self.canEditData(true);
                 self.OrderEdit(false);
+                self.ApproveFlag(options.ApproveFlag);
             }
 
             //标记是否选择费用车辆
@@ -157,16 +159,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                             if (self.ReimbursementRequest.CostTypeCode() === "QCFY") {
                                                 self.isSelectVehicleManent(true);
                                             }
-
-                                            //控制完结后、审批人员不可修改单据
-                                            if (self.ReimbursementRequest.FinalState() === 'Finish' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                                                self.isSave(false);
-                                                self.canEditData(false);
-                                                self.OrderEdit(true);
-                                            }
-                                            //if (self.ReimbursementRequest.Approve() === 'Yes' && self.ReimbursementRequest.ApproveStatus() === 'Rejected') {
-                                            //    self.ReimbursementRequest.Approve('No');
-                                            //}
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -225,15 +217,14 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     || self.ReimbursementRequest.FinalState() === 'Finish'//单据审批完成
                                     || (self.ReimbursementRequest.DocStatus() === "Open"
                                         && self.ReimbursementRequest.Approve() === "Yes"
-                                        && self.ReimbursementRequest.ApproveStatus() !== "Rejected"
-                                        && Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom !== "ApprovalNote")
+                                        && self.ReimbursementRequest.ApproveStatus() !== 'Rejected')
                                     || (self.ReimbursementRequest.UIStatus() !== "New"
                                         && self.ReimbursementRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                ) {
+                                    || self.ApproveFlag()) {
                                     self.OrderEdit(true);
-                                    //if (self.ReimbursementRequest.FinalState() === 'Waitting' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                                    //    self.OrderEdit(false);
-                                    //}
+                                    if (self.canEditData() && !self.ApproveFlag()) {
+                                        self.OrderEdit(false);
+                                    }
                                 } else {
                                     self.OrderEdit(false);
 
@@ -437,11 +428,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
 
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
-                    if (myself === 'approvalyes') {
-                        self.ReimbursementRequest.Approve('Yes');
-                    } else {
-                        self.ReimbursementRequest.Approve('No');
-                    }
                     try {
                         app.loading(true);
                         //保存前验证

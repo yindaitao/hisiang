@@ -318,16 +318,17 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-
-                                    //Common.Utilities.InitNewObject(myModel.Reimbursement, response.data, self.Reimbursement);
-                                    //if (options.Method === "Search") {
-                                    //    Common.Utilities.InitNewObject(myModel.Reimbursement, response.data, options.baseObject);
-                                    //}
-                                    //else {
-                                    //    options.Models.splice(0, 0, new myModel.Reimbursement(response.data));
-                                    //    self.newEvent();
-                                    //}
-                                    toastr.success('保存成功!');app.loading(false);
+                                    Common.Utilities.InitNewObject(myModel.Repayment, response.data, self.Repayment);
+                                    if (options.Method === "Search") {
+                                        //Common.Utilities.InitNewObject(myModel.Repayment, response.data, options.baseObject);
+                                        app.loading(false);
+                                        self.isSave(false);
+                                    }
+                                    else {
+                                        options.Models.splice(0, 0, new myModel.Repayment(response.data));
+                                        self.newEvent();
+                                    }
+                                    toastr.success('保存成功!'); app.loading(false);
                                     if (options.callback) {
                                         options.callback();
                                     }

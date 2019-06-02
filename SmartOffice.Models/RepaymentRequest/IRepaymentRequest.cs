@@ -29,7 +29,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 还款方式
         /// </summary>
-        Enumerator.emPayType  RePayType { get; set; }
+        Enumerator.emRePayType RePayType { get; set; }
         
         /// <summary>
         /// 最终状态

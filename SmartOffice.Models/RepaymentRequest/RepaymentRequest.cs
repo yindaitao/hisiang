@@ -183,10 +183,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "RePayType", DbType = typeof(String), DefaultValue = "B")]
-        public Enumerator.emPayType RePayType
+        public Enumerator.emRePayType RePayType
         {
-            get { return this.GetPropertyValue<Enumerator.emPayType>("RePayType"); }
-            set { this.SetPropertyValue<Enumerator.emPayType>("RePayType", value); }
+            get { return this.GetPropertyValue<Enumerator.emRePayType>("RePayType"); }
+            set { this.SetPropertyValue<Enumerator.emRePayType>("RePayType", value); }
         }
         
         /// <summary>

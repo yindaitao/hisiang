@@ -28,6 +28,9 @@ define(['Enumerator', 'ApprovalNoteModel'],
 
             self.approvalStage = ko.observableArray();
 
+            //标记是否已经审批过，传给原始单据Form,每个单据只要审批或者拒绝就不允许再修改
+            self.IsAfterApprove = ko.observable(false);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -55,14 +58,16 @@ define(['Enumerator', 'ApprovalNoteModel'],
 
                             var request = {
                                 templateId: self.ApprovalNote.Template(),
-                                businessType:self.ApprovalNote.BusinessType(),
+                                businessType: self.ApprovalNote.BusinessType(),
                                 businessOrderNo: self.ApprovalNote.BusinessOrderNo()
                             };
                             var result = Common.Utilities.ajaxAsync("api/ApprovalTemplate/GetApprovalStage", request);
 
                             ko.mapping.fromJS(result, {}, self.approvalStage);
 
-
+                            if (self.ApprovalNote.ApproveStatus() !== 'Pending') {
+                                self.IsAfterApprove(true);
+                            }
                         }
                         app.loading(false);
                     }, function (error) { throw error; });
@@ -113,7 +118,7 @@ define(['Enumerator', 'ApprovalNoteModel'],
                                 options.Models.remove(options.baseObject);
                             }
                             //debugger;
-                            toastr.success('保存成功!');app.loading(false);
+                            toastr.success('保存成功!'); app.loading(false);
                         }
                         else {
                             throw response.data;
@@ -169,7 +174,8 @@ define(['Enumerator', 'ApprovalNoteModel'],
                         html: busienssObjectHtml,// "MagicBox.System/ApprovalNote/ApprovalNote.html",
                         Models: null,
                         baseObject: bo,
-                        BaseFrom:"ApprovalNote"
+                        BaseFrom: "ApprovalNote",
+                        ApproveFlag: self.IsAfterApprove()
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

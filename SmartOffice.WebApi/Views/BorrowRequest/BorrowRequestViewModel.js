@@ -51,10 +51,12 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
 
             //标记审批阶段可以修改数据
             self.canEditData = ko.observable(false);
+            self.ApproveFlag = ko.observable(false);
             if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                 self.isSave(true);
                 self.canEditData(true);
                 self.OrderEdit(false);
+                self.ApproveFlag(options.ApproveFlag);
             }
 
 
@@ -107,23 +109,16 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                                                 || self.BorrowRequest.DocStatus() === "Close"//单据已关闭
                                                 || (self.BorrowRequest.DocStatus() === "Open"
                                                     && self.BorrowRequest.Approve() === "Yes"
-                                                    && self.BorrowRequest.ApproveStatus() !== "Rejected"
-                                                    && Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom !== "ApprovalNote")
+                                                    && self.BorrowRequest.ApproveStatus() !== "Rejected")
                                                 || (self.BorrowRequest.UIStatus() !== "New"
                                                     && self.BorrowRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                            ) {
+                                                || self.ApproveFlag()) {
                                                 self.OrderEdit(true);  //
-                                                //if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                                                //    self.OrderEdit(false);
-                                                //}
+                                                if (self.canEditData() && !self.ApproveFlag()) {
+                                                    self.OrderEdit(false);
+                                                }
                                             } else {
                                                 self.OrderEdit(false);
-                                            }
-
-                                            if (self.BorrowRequest.FinalState() === 'Finish' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                                                self.isSave(false);
-                                                self.canEditData(false);
-                                                self.OrderEdit(true);
                                             }
 
                                             //表格加载数据
@@ -255,11 +250,6 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
 
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
-                    if (myself === 'approvalyes') {
-                        self.BorrowRequest.Approve('Yes');
-                    } else {
-                        self.BorrowRequest.Approve('No');
-                    }
                     try {
                         app.loading(true);
                         if (Common.Utilities.isEmpty(self.BorrowRequest.Amount())) {

@@ -277,6 +277,10 @@ group by BusinessType; ";
                                     if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
                                     foreach (var note in approvalNoteSearchResult.BusinessObjects)
                                     {
+                                        if (note.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Pending)
+                                        {
+                                            continue;
+                                        }
                                         #region 处理同一审批阶段的其他审批记录单据
                                         note.ApprovalTime = DateTime.Now;
                                         note.Approver = Entity.Approver;
@@ -412,6 +416,10 @@ group by BusinessType; ";
                                     if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
                                     foreach (var note in approvalNoteSearchResult.BusinessObjects)
                                     {
+                                        if (note.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Pending)
+                                        {
+                                            continue;
+                                        }
                                         #region 处理同一审批阶段的其他审批记录单据
                                         note.ApprovalTime = DateTime.Now;
                                         note.Approver = Entity.Approver;
@@ -777,6 +785,10 @@ group by BusinessType; ";
                                         if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
                                         foreach (var note in approvalNoteSearchResult.BusinessObjects)
                                         {
+                                            if (note.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Pending)
+                                            {
+                                                continue;
+                                            }
                                             #region 处理同一审批阶段的其他审批记录单据
                                             note.ApprovalTime = DateTime.Now;
                                             note.Approver = Entity.Approver;
@@ -912,6 +924,10 @@ group by BusinessType; ";
                                         if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
                                         foreach (var note in approvalNoteSearchResult.BusinessObjects)
                                         {
+                                            if (note.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Pending)
+                                            {
+                                                continue;
+                                            }
                                             #region 处理同一审批阶段的其他审批记录单据
                                             note.ApprovalTime = DateTime.Now;
                                             note.Approver = Entity.Approver;
@@ -1275,6 +1291,10 @@ group by BusinessType; ";
                                         if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
                                         foreach (var note in approvalNoteSearchResult.BusinessObjects)
                                         {
+                                            if (note.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Pending)
+                                            {
+                                                continue;
+                                            }
                                             #region 处理同一审批阶段的其他审批记录单据
                                             note.ApprovalTime = DateTime.Now;
                                             note.Approver = Entity.Approver;
@@ -1410,6 +1430,10 @@ group by BusinessType; ";
                                         if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
                                         foreach (var note in approvalNoteSearchResult.BusinessObjects)
                                         {
+                                            if (note.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Pending)
+                                            {
+                                                continue;
+                                            }
                                             #region 处理同一审批阶段的其他审批记录单据
                                             note.ApprovalTime = DateTime.Now;
                                             note.Approver = Entity.Approver;

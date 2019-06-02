@@ -33,11 +33,14 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
             //列表
             self.RepaymentRequestLineGridView = new MagicBox.GridView();
 
+            //标记审批阶段可以修改数据
             self.canEditData = ko.observable(false);
+            self.ApproveFlag = ko.observable(false);
             if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                 self.isSave(true);
                 self.canEditData(true);
                 self.OrderEdit(false);
+                self.ApproveFlag(options.ApproveFlag);
             }
 
             //ViewModel初始化
@@ -69,12 +72,6 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                     Common.Utilities.ajax("api/RepaymentRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data[0], self.RepaymentRequest);
-
-                                            if (self.RepaymentRequest.FinalState() === 'Finish' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                                                self.isSave(false);
-                                                self.canEditData(false);
-                                                self.OrderEdit(true);
-                                            }
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -107,15 +104,14 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                     || self.RepaymentRequest.DocStatus() === "Close"//单据已关闭
                                     || (self.RepaymentRequest.DocStatus() === "Open"
                                         && self.RepaymentRequest.Approve() === "Yes"
-                                        && self.RepaymentRequest.ApproveStatus() !== "Rejected"
-                                        && Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom !== "ApprovalNote")
+                                        && self.RepaymentRequest.ApproveStatus() !== "Rejected")
                                     || (self.RepaymentRequest.UIStatus() !== "New"
                                         && self.RepaymentRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                ) {
+                                    || self.ApproveFlag()) {
                                     self.OrderEdit(true);  //
-                                    //if (self.RepaymentRequest.FinalState() === 'Waitting' && !Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                                    //    self.OrderEdit(false);
-                                    //}
+                                    if (self.canEditData() && !self.ApproveFlag()) {
+                                        self.OrderEdit(false);
+                                    }
 
                                 } else {
                                     self.OrderEdit(false);
@@ -250,11 +246,6 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
 
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
-                    if (myself === 'approvalyes') {
-                        self.RepaymentRequest.Approve('Yes');
-                    } else {
-                        self.RepaymentRequest.Approve('No');
-                    }
                     try {
                         app.loading(true);
                         if (Common.Utilities.isEmpty(self.RepaymentRequest.RePayType())) {
@@ -293,17 +284,15 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-
                                     Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data, self.RepaymentRequest);
-                                    self.RepaymentRequest.UIStatus("Modify");
+                                    //self.RepaymentRequest.UIStatus("Modify");
                                     if (options.Method === "Search") {
-                                        //Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data, options.baseObject);
                                         app.loading(false);
+                                        self.isSave(false);
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.RepaymentRequest(response.data));
                                         self.isSave(false);
-                                        //self.newEvent();
                                     }
                                     toastr.success('保存成功!'); app.loading(false);
                                     if (options.callback) {
@@ -330,6 +319,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                         app.loading(true);
                         self.OrderEdit(false);
                         self.RepaymentRequest.Approve("Yes");
+                        self.RepaymentRequest.UIStatus("Modify");
                         self.RepaymentRequest.ApproveStatus("Pending");
                         self.saveEvent('approvalyes', null, null);
                     } catch (e) {

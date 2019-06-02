@@ -151,7 +151,7 @@ namespace MagicBox
             Department,
 
         }
-        
+
         /// <summary>
         /// 消息类型
         /// </summary>
@@ -267,6 +267,38 @@ namespace MagicBox
             [Value("C")]
             [Description("现金支付")]
             现金支付,
+
+        }
+
+        /// <summary>
+        /// 还款方式
+        /// </summary>
+        public enum emRePayType
+        {
+
+            [Value("A")]
+            [Description("支付宝还款")]
+            支付宝转账,
+
+            [Value("W")]
+            [Description("微信还款")]
+            微信还款,
+
+            [Value("B")]
+            [Description("银行转账")]
+            银行转账,
+
+            [Value("C")]
+            [Description("现金还款")]
+            现金还款,
+
+            [Value("X")]
+            [Description("薪资抵扣")]
+            薪资抵扣,
+
+            [Value("J")]
+            [Description("奖金抵扣")]
+            奖金抵扣,
 
         }
     }
