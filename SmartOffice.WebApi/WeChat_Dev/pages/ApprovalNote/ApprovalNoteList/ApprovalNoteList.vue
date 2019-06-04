@@ -32,9 +32,9 @@
 		</view> -->
 
 		<swiper :current="TabCur" class="swiper-box" duration="300" @change="changeTab" :style="{'height':scrollBarHeight+'px'}">
-			<swiper-item v-for="(tab,index1) in newsitems" :key="index1" :style="{'height':scrollBarHeight+'px'}">
-				<scroll-view scroll-y @scrolltolower="loadMore()" :style="{'height':scrollBarHeight+'px'}">
-					<view class="cu-list menu">
+			<swiper-item v-for="(tab,index1) in newsitems" :key="index1">
+				<scroll-view scroll-y @scrolltolower="loadMore()">
+					<view class="cu-list menu" :style="{'height':scrollBarHeight+'px'}">
 						<view class="cu-item" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in tab.data" :key="index"
 						 :data-target="'move-box-' + index" @tap="goDetail(list)">
 							<view class="content padding-tb-sm">
@@ -42,6 +42,11 @@
 									<text class="icon-peoplefill text-blue margin-right-xs"></text> {{list.OriginatorName}}/{{list.BBusinessType}}</view>
 								<view class="text-gray text-sm">
 									<text class="icon-timefill margin-right-xs"></text> {{list.CreateDate}}</view>
+							</view>
+							<view class="action">
+								<view v-if="list.ApproveStatus==='Pending'" class="cu-tag round bg-olive light">{{list.AApproveStatus}}</view>
+								<view v-if="list.ApproveStatus==='Approved'" class="cu-tag round bg-blue light">{{list.AApproveStatus}}</view>
+								<view v-if="list.ApproveStatus==='Rejected'" class="cu-tag round bg-red light">{{list.AApproveStatus}}</view>
 							</view>
 						</view>
 					</view>
@@ -106,7 +111,7 @@
 					},
 					{
 						id: 3,
-						name: "以拒绝",
+						name: "已拒绝",
 						approvalstatus: "Rejected",
 						num: 0
 					}
@@ -126,6 +131,28 @@
 			}
 		},
 		methods: {
+			goDetail(item) {
+				if (item.BusinessType === 'ReimbursementRequest') {
+					uni.navigateTo({
+						url: "/pages/ApprovalNote/ApprovalNote?data=" + item.DocEntry
+					});
+				}
+				if (item.BusinessType === 'BusinesstravelRequest') {
+					uni.navigateTo({
+						url: "/pages/ApprovalNote/ApprovalNoteBT?data=" + item.DocEntry
+					});
+				}
+				if (item.BusinessType === 'BorrowRequest') {
+					uni.navigateTo({
+						url: "/pages/ApprovalNote/ApprovalNoteBorrow?data=" + item.DocEntry
+					});
+				}
+				if (item.BusinessType === 'RepaymentRequest') {
+					uni.navigateTo({
+						url: "/pages/ApprovalNote/ApprovalNoteRepayment?data=" + item.DocEntry
+					});
+				}
+			},
 			loadMore(e) {
 				this.newsitems[e].loadingType = 1;
 				setTimeout(() => {
@@ -147,6 +174,27 @@
 				let index = e.detail.current;
 				this.TabCur = index;
 				this.scrollLeft = (this.TabCur - 1) * 60;
+				if (this.TabCur === 0) {
+					this.getApprovalList({
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "P"
+					})
+				}
+				if (this.TabCur === 1) {
+					this.getApprovalList({
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "A"
+					})
+				}
+				if (this.TabCur === 2) {
+					this.getApprovalList({
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "R"
+					})
+				}
 				return false;
 				console.log("Index:" + index);
 				if (this.isClickChange) {
@@ -261,6 +309,7 @@
 				};
 				this.$mbservices.Request(this.$webapi.getApprovalNotesList, 'POST', ajaxJSON, (res) => {
 					console.log(res);
+					console.log("看下TabCur:" + this.TabCur);
 					if (res.data.RecordCount > 0) {
 						this.showList = [];
 						this.newsitems[this.TabCur].data = [];
@@ -291,6 +340,8 @@
 							this.newsitems[this.TabCur].data.push(item);
 						});
 						this.tabBars[this.TabCur].num = this.newsitems[this.TabCur].data.length;
+						console.log("看下新的集合");
+						console.log(this.newsitems);
 					}
 				}, (err) => {
 
