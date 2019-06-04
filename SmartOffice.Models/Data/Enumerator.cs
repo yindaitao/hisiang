@@ -170,12 +170,16 @@ namespace SmartOffice
         {
 
             [Value("P")]
-            [Description("个人类别")]
+            [Description("私人费用")]
             Person,
 
             [Value("S")]
-            [Description("分摊类别")]
+            [Description("分摊费用")]
             Share,
+
+            [Value("O")]
+            [Description("部门费用")]
+            Other,
 
         }
         /// <summary>
@@ -185,12 +189,16 @@ namespace SmartOffice
         {
 
             [Value("P")]
-            [Description("个人类别")]
+            [Description("私人费用")]
             Person,
 
             [Value("S")]
-            [Description("分摊类别")]
+            [Description("分摊费用")]
             Share,
+
+            [Value("O")]
+            [Description("部门费用")]
+            Other,
 
         }
         /// <summary>
@@ -270,12 +278,16 @@ namespace SmartOffice
         {
 
             [Value("P")]
-            [Description("个人类别")]
+            [Description("私人费用")]
             Person,
 
             [Value("S")]
-            [Description("分摊类别")]
+            [Description("分摊费用")]
             Share,
+
+            [Value("O")]
+            [Description("部门费用")]
+            Other,
 
         }
 

@@ -39,6 +39,7 @@
 			"path": "pages/person/personpage",
 			"style": {}
 		}
+
 	],
 	"subPackages": [{
 			"root": "pages/ApprovalNote",
@@ -55,6 +56,9 @@
 				"style": {}
 			}, {
 				"path": "ApprovalNoteRepayment",
+				"style": {}
+			}, {
+				"path": "ApprovalNoteList/ApprovalNoteList",
 				"style": {}
 			}]
 		}, {

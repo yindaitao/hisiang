@@ -348,30 +348,18 @@
                                                             <th width="80">金额</th>
                                                             <th width="100">单据张数</th>
                                                             <th width="100">发票类型</th>
-                                                            <!--<th width="200">备注</th>-->
-                                                            <!--<td width="100">test</td>-->
                                                             <th width="100">上传发票</th>
                                                             <th width="100">文件名称</th>
-
                                                         </tr>
                                                     </thead>
                                                     <tbody id="_tbody" data-bind="foreach:Reimbursement.ReimbursementLines">
                                                         <tr>
                                                             <th width="30" data-bind="text:$index()+1"></th>
-
                                                             <td width="100">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder-'+($index()+1),
-                                                                                                bindField:ReimbursementTypeName,
-                                                                                                bindTitle:'费用名称',
-                                                                                                enable:ko.observable(false),
-                                                                                                selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
-                                                                                                changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
-                                                                </my-inputselectbox>
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder-'+($index()+1),bindField:ReimbursementTypeName,bindTitle:'费用名称',enable:ko.observable(false),selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)"></my-inputselectbox>
                                                             </td>
-
                                                             <td width="120">
-                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),
-                                                       bindField:DocDate,bindTitle:'报销日期',enable:ko.observable(false)"></my-inputdatebox>
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1),bindField:DocDate,bindTitle:'报销日期',enable:ko.observable(false)"></my-inputdatebox>
                                                             </td>
                                                             <td width="50">
                                                                 <input disabled="disabled" data-bind="value:Currency" />
@@ -382,31 +370,11 @@
                                                             <td width="100">
                                                                 <input type="text" disabled class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
-                                                            <!--<td width="200">
-                                                                <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
-                                                            </td>-->
-                                                            <!--<td width="100">
-                                                                <input data-bind="value:Common.Utilities.isEmpty($data.Imgs())" />
-                                                            </td>-->
                                                             <td width="100">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder11-'+($index()+1),
-                                                                                                bindField:VatName,
-                                                                                                bindTitle:'发票类型',
-                                                                                                enable:ko.observable(false),
-                                                                                                selectEvent:$parent.selectedVatEvent.bind($data,$data),
-                                                                                                changedEvent:$parent.changeVatEvent.bind($data,$data)">
-                                                                </my-inputselectbox>
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder11-'+($index()+1),bindField:VatName,bindTitle:'发票类型',enable:ko.observable(false),selectEvent:$parent.selectedVatEvent.bind($data,$data),changedEvent:$parent.changeVatEvent.bind($data,$data)"></my-inputselectbox>
                                                             </td>
                                                             <td width="100">
-                                                                <my-upload id="HtmlStringTemplate-upload" data-bind="visible:ko.observable(false)"
-                                                                           params="element:'HtmlStringTemplate-upload'
-                                                                           ,title:'上传发票'
-                                                                           ,uploadType:'.pdf'
-                                                                           ,enable:ko.observable(false),
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
-                                                                </my-upload>
-                                                                <!--($parent.Reimbursement.Closed()!=='Yes'&&$parent.Reimbursement.DocStatus()!=='Close')-->
+                                                                <my-upload id="HtmlStringTemplate-upload" data-bind="visible:ko.observable(false)" params="element:'HtmlStringTemplate-upload',title:'上传发票',uploadType:'.pdf',enable:ko.observable(false),autoClosedUploadForm:true,successCallback:$parent.uploadComplatedEvent.bind($data,$data)"></my-upload>
                                                             </td>
                                                             <td width="100">
                                                                 <a data-bind="text:ImgName,attr:{href:Imgs()}" target="view_window"></a>

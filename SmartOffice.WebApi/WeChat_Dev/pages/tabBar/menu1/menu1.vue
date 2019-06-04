@@ -214,24 +214,29 @@
 							url: '/pages/task/tasklist/tasklist'
 						})
 						break;
+					case "approvallist":
+						uni.navigateTo({
+							url: '/pages/ApprovalNote/ApprovalNoteList/ApprovalNoteList'
+						})
+						break;
 					case "approvalNote":
 						uni.navigateTo({
-							url: '/pages/ApprovalNote/ApprovalNote?data=513'
+							url: '/pages/ApprovalNote/ApprovalNote?data=110'
 						})
 						break;
 					case "approvalNote1":
 						uni.navigateTo({
-							url: '/pages/ApprovalNote/ApprovalNoteBT?data=561'
+							url: '/pages/ApprovalNote/ApprovalNoteBT?data=100'
 						})
 						break;
 					case "approvalNote2":
 						uni.navigateTo({
-							url: '/pages/ApprovalNote/ApprovalNoteBorrow?data=534'
+							url: '/pages/ApprovalNote/ApprovalNoteBorrow?data=107'
 						})
 						break;
 					case "approvalNote3":
 						uni.navigateTo({
-							url: '/pages/ApprovalNote/ApprovalNoteRepayment?data=556'
+							url: '/pages/ApprovalNote/ApprovalNoteRepayment?data=125'
 						})
 						break;
 					case "histasklist":
