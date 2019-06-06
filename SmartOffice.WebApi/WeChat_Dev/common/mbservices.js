@@ -9,6 +9,15 @@ var isEmpty = function(value) {
 }
 module.exports = {
 	/**
+	 *判断是否是浮点型
+	 * */
+	"isFloat": function(value) {
+		if (parseFloat(value).toString() === 'NaN') {
+			return false;
+		}
+		return true;
+	},
+	/**
 	 *判断是否为空
 	 * */
 	"isEmpty": function(value) {

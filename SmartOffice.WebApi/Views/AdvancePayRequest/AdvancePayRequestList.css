@@ -1,0 +1,39 @@
+﻿
+.AdvancePayRequestList {
+    width: 850px;
+}
+
+.Auth-left-frame {
+    height: 400px;
+    border: 1px solid #999;
+    padding: 2px;
+    overflow: auto;
+}
+
+.Auth-right-frame {
+    height: 400px;
+    border: 1px solid #999;
+    padding: 2px;
+    overflow: auto;
+}
+
+.AdvancePayRequestList-gridview {
+    height: 500px;
+}
+
+.AdvancePayRequest-frame {
+    width: 950px;
+}
+
+.AdvancePayRequestLines-gridview {
+    height: 150px;
+}
+
+.AdvancePayRequestStatements-gridview {
+    height: 150px;
+}
+
+.AdvancePayRequestImage {
+    height: 92px !important;
+    width: 92px !important;
+}

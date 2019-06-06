@@ -149,42 +149,54 @@
 					<button class='cu-btn bg-gray icon' @click="showhide(2,$event)"><text :class="[isShow2?'icon-fold':'icon-unfold']"></text></button>
 				</view>
 			</view>
-			<view class="cu-list menu sm-border" v-if="isShow2">
+			<view class="cu-list menu sm-border margin-left-sm" v-if="isShow2">
 				<view class="cu-item" v-for="(item,index) in itemOption.ReimbursementRequestLines" :value="index" :key="index">
 					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
-					{{item.ReimbursementTypeName}}/{{item.Amount}}(元)/{{item.VatName}}
+					<view class="content">
+						<text>费用名称:{{item.ReimbursementTypeName}}</text><br />
+						<text>金额(CNY):</text><text class="text-blue">{{item.Amount}}</text><br />
+						<text>发票类型:{{item.VatName}}</text><br />
+						<text v-if="item.isHavePic">查看发票:</text><button v-if="item.isHavePic" class='cu-btn bg-green sm' @tap="openReceipt(item.Imgs)">查看</button>
+					</view>
 				</view>
 			</view>
 			<!-- 分摊明细 -->
 			<view class="cu-bar bg-white solid-bottom solid-top" v-if="isShow3View">
 				<view class="action">
-					<text class="icon-title text-orange"></text> 分摊明细
+					<text class="icon-title text-orange"></text> 分摊明细合计(CNY):{{itemOption.linesDDL}}
 				</view>
 				<view class="action">
 					<button class='cu-btn bg-gray icon' @click="showhide(3,$event)"><text :class="[isShow3?'icon-fold':'icon-unfold']"></text></button>
 				</view>
 			</view>
-			<view class="cu-list menu sm-border" v-if="isShow3&&isShow3View">
+			<view class="cu-list menu sm-border margin-left-sm" v-if="isShow3&&isShow3View">
 				<view class="cu-item" v-for="(item,index) in itemOption.ReimbursementRequestDividingLines" :value="index" :key="index">
 					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
-					{{item.InvOrganizationName}}【部】/{{item.Amount}}
-					<view v-if="item.UserName!==null&&item.UserName!==''">/{{item.UserName}}</view>
+					<view class="content">
+						<text>所属部门:{{item.InvOrganizationName}}</text><br />
+						<text>数量/金额:</text><text class="text-bold bg-gray padding-lr-xl radius">{{item.Count}}</text><text class="text-blue">{{item.Amount}}</text><br />
+						<view v-if="item.UserName!==null&&item.UserName!==''">分摊人员:{{item.UserName}}</view><br />
+					</view>
+
 				</view>
 			</view>
 			<!-- 冲销明细 -->
 			<view class="cu-bar bg-white solid-bottom solid-top" v-if="isShow4View">
 				<view class="action">
-					<text class="icon-title text-orange"></text> 冲销明细
+					<text class="icon-title text-orange"></text> 冲销明细合计(CNY):{{itemOption.linesRRL}}
 				</view>
 				<view class="action">
 					<button class='cu-btn bg-gray icon' @click="showhide(4,$event)"><text :class="[isShow4?'icon-fold':'icon-unfold']"></text></button>
 				</view>
 			</view>
-			<view class="cu-list menu sm-border" v-if="isShow4&&isShow4View">
+			<view class="cu-list menu sm-border margin-left-sm" v-if="isShow4&&isShow4View">
 				<view class="cu-item" v-for="(item,index) in itemOption.ReimbursementRequestRepaymentLines" :value="index" :key="index">
 					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
-					{{item.BorrowRequestDocEntry}}/本次冲销{{item.Amount}}(元)
-					<button class='cu-btn bg-green shadow'>查看借款</button>
+					<view class="content">
+						<text>借款单号:</text><text class="text-bold bg-gray radius padding-lr-xl">{{item.BorrowRequestDocEntry}}</text><br />
+						<text>本次冲销:</text><text class="text-blue">{{item.Amount}}(元)</text><br>
+					</view>
+					<view class="action"><button class='cu-btn bg-green shadow' @tap="showBorrowRequest(item.BorrowRequestDocEntry)">查看借款</button></view>
 				</view>
 			</view>
 		</view>
@@ -213,6 +225,24 @@
 			}
 		},
 		methods: {
+			showBorrowRequest(DocEntry) {
+				if (this.$mbservices.isEmpty(DocEntry)) {
+					return false;
+				}
+				uni.navigateTo({
+					url: '/pages/ApprovalNote/ApprovalNoteBorrow?data=' + DocEntry + '&flag=app'
+				})
+			},
+			openReceipt(url) {
+				if (this.$mbservices.isEmpty(url)) {
+					return false;
+				}
+				uni.navigateTo({
+					url: '/pages/ApprovalNote/ReceiptPage/ReceiptPage?data=' + JSON.stringify({
+						url: this.$webapi.webroot + '/' + url
+					})
+				})
+			},
 			showhide(type, e) {
 				switch (type) {
 					case 1:
@@ -345,9 +375,57 @@
 							if (_this.requestType === "普通报销申请") {
 								if (_this.itemOption.ReimbursementRequestDividingLines.length > 0) {
 									_this.isShow3View = true;
+									_this.itemOption.linesDDL = 0;
+									_this.itemOption.ReimbursementRequestDividingLines.forEach((_item_) => {
+										_this.itemOption.linesDDL += _this.$mbservices.isFloat(_item_.Amount) ? parseFloat(_item_.Amount) : 0;
+										_item_.Amount = _this.$mbservices.isFloat(_item_.Amount) ? parseFloat(_item_.Amount).toFixed(2) :
+											'0.00';
+									});
+									_this.itemOption.linesDDL = _this.$mbservices.isFloat(_this.itemOption.linesDDL) ? parseFloat(_this.itemOption
+										.linesDDL).toFixed(2) : '0.00'
 								}
 								if (_this.itemOption.ReimbursementRequestRepaymentLines.length > 0) {
 									_this.isShow4View = true;
+									_this.itemOption.linesRRL = 0;
+									_this.itemOption.ReimbursementRequestRepaymentLines.forEach((_item_) => {
+										_this.itemOption.linesRRL += _this.$mbservices.isFloat(_item_.Amount) ? parseFloat(_item_.Amount) : 0;
+										_item_.Amount = _this.$mbservices.isFloat(_item_.Amount) ? parseFloat(_item_.Amount).toFixed(2) :
+											'0.00';
+									});
+									_this.itemOption.linesRRL = _this.$mbservices.isFloat(_this.itemOption.linesRRL) ? parseFloat(_this.itemOption
+										.linesRRL).toFixed(2) : '0.00'
+								}
+
+								if (_this.itemOption.ReimbursementRequestLines.length > 0) {
+									_this.itemOption.ReimbursementRequestLines1 = [];
+									_this.itemOption.ReimbursementRequestLines2 = [];
+									_this.itemOption.lines1Sum = 0;
+									_this.itemOption.ReimbursementRequestLines.forEach((_item_) => {
+										_this.itemOption.lines1Sum += parseFloat(_item_.Amount);
+										_item_.Amount = parseFloat(_item_.Amount).toFixed(2);
+										_item_.isHavePic = false;
+										if (!_this.$mbservices.isEmpty(_item_.Imgs)) {
+											_item_.isHavePic = true;
+										}
+									});
+									_this.itemOption.lines1Sum = parseFloat(_this.itemOption.lines1Sum).toString() === 'NaN' ? '0.00' :
+										parseFloat(_this.itemOption.lines1Sum).toFixed(2);
+									_this.itemOption.lines2Sum = parseFloat(_this.itemOption.lines2Sum).toString() === 'NaN' ? '0.00' :
+										parseFloat(_this.itemOption.lines2Sum).toFixed(2);
+									_this.itemOption.Amount = parseFloat(_this.itemOption.Amount).toString() === 'NaN' ? '0.00' : parseFloat(
+										_this.itemOption.Amount).toFixed(2);
+									_this.itemOption.RepaymentAmount = parseFloat(_this.itemOption.RepaymentAmount).toString() === 'NaN' ?
+										'0.00' : parseFloat(
+											_this.itemOption.RepaymentAmount).toFixed(2);
+									_this.itemOption.BorrowAmount = parseFloat(_this.itemOption.BorrowAmount).toString() === 'NaN' ? '0.00' :
+										parseFloat(
+											_this.itemOption.BorrowAmount).toFixed(2);
+									_this.itemOption.ReceiveAmount = parseFloat(_this.itemOption.ReceiveAmount).toString() === 'NaN' ? '0.00' :
+										parseFloat(
+											_this.itemOption.ReceiveAmount).toFixed(2);
+									_this.itemOption.ReturnAmount = parseFloat(_this.itemOption.ReturnAmount).toString() === 'NaN' ? '0.00' :
+										parseFloat(
+											_this.itemOption.ReturnAmount).toFixed(2);
 								}
 							}
 							if (_this.requestType === "差旅费报销申请") {
@@ -360,7 +438,6 @@
 							}
 							if (_this.requestType === "借款申请") {}
 							if (_this.requestType === "还款申请") {}
-							console.log(JSON.stringify(_this.itemOption))
 						}
 					}, errItem => {
 

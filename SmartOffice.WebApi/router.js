@@ -19,7 +19,8 @@
         BusinesstravelRequestListViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestListViewModel",
         RepaymentRequestListViewModel: "Views/RepaymentRequest/RepaymentRequestListViewModel",
         RepaymentListViewModel: "Views/Repayment/RepaymentListViewModel",
-        VehicleManagementListViewModel: "Views/VehicleManagement/VehicleManagementListViewModel"
+        VehicleManagementListViewModel: "Views/VehicleManagement/VehicleManagementListViewModel",
+        AdvancePayRequestListViewModel: "Views/AdvancePayRequest/AdvancePayRequestListViewModel"
     }
 });
 define([
@@ -41,6 +42,7 @@ define([
     'RepaymentRequestListViewModel',
     'RepaymentListViewModel',
     'VehicleManagementListViewModel',
+    'AdvancePayRequestListViewModel',
     'Views/Common.js',
 ], function (
     CompanyListViewModel,
@@ -60,7 +62,8 @@ define([
     BusinesstravelRequestListViewModel,
     RepaymentRequestListViewModel,
     RepaymentListViewModel,
-    VehicleManagementListViewModel) {
+    VehicleManagementListViewModel,
+    AdvancePayRequestListViewModel) {
         return new function () {
             var self = this;
 
@@ -285,7 +288,18 @@ define([
                             }
                         });
                         break;
-
+                    case "AdvancePayRequestList":
+                        //预支申请
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/AdvancePayRequest/AdvancePayRequestList.html",
+                            factory: AdvancePayRequestListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
                     default:
                         app.message("正在建设中……");
                         return;

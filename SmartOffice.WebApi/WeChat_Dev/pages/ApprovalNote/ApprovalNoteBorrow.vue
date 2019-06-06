@@ -110,7 +110,7 @@
 						{{itemOption.BackDate}}
 					</view>
 				</view>
-				
+
 				<view class="cu-item" v-if="itemOption.IsRepaymentBorrow==='Yes'">
 					<view class="content">
 						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
@@ -149,18 +149,21 @@
 				</view>
 			</view>
 			<!-- 单据明细 -->
-			<view class="cu-bar bg-white solid-bottom solid-top" v-if="false">
+			<view class="cu-bar bg-white solid-bottom solid-top" v-if="isShow2View">
 				<view class="action">
-					<text class="icon-title text-orange"></text> 单据明细
+					<text class="icon-title text-orange"></text> 还(冲销)借款明细合计(CNY):{{itemOption.linesRRL}}
 				</view>
 				<view class="action">
 					<button class='cu-btn bg-gray icon' @click="showhide(2,$event)"><text :class="[isShow2?'icon-fold':'icon-unfold']"></text></button>
 				</view>
 			</view>
 			<view class="cu-list menu sm-border" v-if="isShow2">
-				<view class="cu-item" v-for="(item,index) in itemOption.BusinesstravelRequestLines" :value="index" :key="index">
+				<view class="cu-item" v-for="(item,index) in itemOption.BorrowRequestRepaymentLines" :value="index" :key="index">
 					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
-					{{item.ReimbursementTypeName}}/{{item.Amount}}/{{item.VatName}}
+					<view class="content">
+						<text>单号/类型:</text><text class="bg-gray radius padding-lr-xl">{{item.BDocEntry}}</text><text>{{item.BObjTypeName}}</text><br />
+						<text>还款金额:</text><text class="text">{{item.ARepaymentAmount}}</text>
+					</view>
 				</view>
 			</view>
 			<!-- 分摊明细 -->
@@ -215,7 +218,7 @@
 				isShow3: false,
 				isShow4: false,
 				isShow1View: true,
-				isShow2View: true,
+				isShow2View: false,
 				isShow3View: false,
 				isShow4View: false,
 			}
@@ -275,6 +278,90 @@
 						}
 					},
 				});
+			},
+			getBorrowRequestBySelfDocEntry(DocEntry) {
+				var _criteria = {
+					type: "Search",
+					Parameter: {
+						Conditions: [{
+							FieldName: "DocEntry",
+							Operation: "EQUAL",
+							ConditionValue: DocEntry
+						}]
+					}
+				};
+				var _this = this;
+				//请求数据
+				_this.$mbservices.Request(_this.$webapi.getItemBorrowRequest, 'POST', _criteria, item => {
+					if (item.data.RecordCount >= 1) {
+						_this.itemOption = item.data.data[0];
+						if (_this.requestType === "普通报销申请") {
+							if (_this.itemOption.ReimbursementRequestDividingLines.length > 0) {
+								_this.isShow3View = true;
+							}
+							if (_this.itemOption.ReimbursementRequestRepaymentLines.length > 0) {
+								_this.isShow4View = true;
+							}
+						}
+						if (_this.requestType === "差旅费报销申请") {
+							if (_this.itemOption.BusinesstravelRequestDividingLines.length > 0) {
+								_this.isShow3View = true;
+							}
+							if (_this.itemOption.BusinesstravelRequestRepaymentLines.length > 0) {
+								_this.isShow4View = true;
+							}
+						}
+						if (_this.itemOption.ObjectType === "BorrowRequest") {
+							_this.itemOption.BorrowRequestRepaymentLines = [];
+							var _ajaxData = {
+								type: "Search",
+								Parameter: {
+									Conditions: [{
+											FieldName: "DocEntry",
+											Operation: "EQUAL",
+											ConditionValue: _this.itemOption.DocEntry,
+											Relationship: "AND"
+										},
+										{
+											FieldName: "BFinalState",
+											Operation: "EQUAL",
+											ConditionValue: "F",
+											Relationship: "AND"
+										}
+									],
+									Sorts: [{
+										FieldName: "DocEntry",
+										type: "Descending"
+									}]
+								}
+							};
+							_this.$mbservices.Request(_this.$webapi.getBorrowRequestRepaymentDetail, 'POST', _ajaxData, _dres => {
+									if (_dres.data.RecordCount > 0) {
+										_this.itemOption.BorrowRequestRepaymentLines = _dres.data.data;
+										if (_this.itemOption.BorrowRequestRepaymentLines.length > 0) {
+											_this.isShow2 = true;
+											_this.isShow2View = true;
+											_this.itemOption.linesRRL = 0;
+											_this.itemOption.BorrowRequestRepaymentLines.forEach((_item_) => {
+												_this.itemOption.linesRRL += _this.$mbservices.isFloat(_item_.ARepaymentAmount) ? parseFloat(_item_
+														.ARepaymentAmount) :
+													0;
+												_item_.ARepaymentAmount = _this.$mbservices.isFloat(_item_.ARepaymentAmount) ? parseFloat(_item_.ARepaymentAmount)
+													.toFixed(2) :
+													'0.00';
+											});
+											_this.itemOption.linesRRL = _this.$mbservices.isFloat(_this.itemOption.linesRRL) ? parseFloat(_this.itemOption
+												.linesRRL).toFixed(2) : '0.00'
+										}
+									}
+								},
+								_derr => {});
+						}
+						if (_this.requestType === "还款申请") {}
+					}
+				}, errItem => {
+
+				})
 			}
 		},
 		onLoad(e) {
@@ -283,6 +370,11 @@
 					title: '看传值',
 					content: e.data
 				}) */
+				console.log(e)
+				if (!this.$mbservices.isEmpty(e.flag)) {
+					this.getBorrowRequestBySelfDocEntry(e.data);
+					return false;
+				}
 				this.itemData = JSON.parse(e.data);
 				//获取
 			} catch (e) {
@@ -290,7 +382,8 @@
 				uni.showToast({
 					title: '获取DocEntry失败',
 					icon: 'none'
-				})
+				});
+				return false;
 			}
 			//获取ApprovalNote
 			var criteria = {
@@ -331,7 +424,7 @@
 
 					if (_this.$mbservices.isEmpty(requestUrl)) {
 						uni.showToast({
-							title: '请求地址问题',
+							title: '请求地址有问题',
 							icon: 'none'
 						});
 						return false;
@@ -366,9 +459,53 @@
 									_this.isShow4View = true;
 								}
 							}
-							if (_this.requestType === "借款申请") {}
+							if (_this.requestType === "借款申请") {
+								_this.itemOption.BorrowRequestRepaymentLines = [];
+								var _ajaxData = {
+									type: "Search",
+									Parameter: {
+										Conditions: [{
+												FieldName: "DocEntry",
+												Operation: "EQUAL",
+												ConditionValue: _this.itemOption.DocEntry,
+												Relationship: "AND"
+											},
+											{
+												FieldName: "BFinalState",
+												Operation: "EQUAL",
+												ConditionValue: "F",
+												Relationship: "AND"
+											}
+										],
+										Sorts: [{
+											FieldName: "DocEntry",
+											type: "Descending"
+										}]
+									}
+								};
+								_this.$mbservices.Request(_this.$webapi.getBorrowRequestRepaymentDetail, 'POST', _ajaxData, _dres => {
+										if (_dres.data.RecordCount > 0) {
+											_this.itemOption.BorrowRequestRepaymentLines = _dres.data.data;
+											if (_this.itemOption.BorrowRequestRepaymentLines.length > 0) {
+												_this.isShow2 = true;
+												_this.isShow2View = true;
+												_this.itemOption.linesRRL = 0;
+												_this.itemOption.BorrowRequestRepaymentLines.forEach((_item_) => {
+													_this.itemOption.linesRRL += _this.$mbservices.isFloat(_item_.ARepaymentAmount) ? parseFloat(_item_
+															.ARepaymentAmount) :
+														0;
+													_item_.ARepaymentAmount = _this.$mbservices.isFloat(_item_.ARepaymentAmount) ? parseFloat(_item_.ARepaymentAmount)
+														.toFixed(2) :
+														'0.00';
+												});
+												_this.itemOption.linesRRL = _this.$mbservices.isFloat(_this.itemOption.linesRRL) ? parseFloat(_this.itemOption
+													.linesRRL).toFixed(2) : '0.00'
+											}
+										}
+									},
+									_derr => {});
+							}
 							if (_this.requestType === "还款申请") {}
-							console.log(JSON.stringify(_this.itemOption))
 						}
 					}, errItem => {
 

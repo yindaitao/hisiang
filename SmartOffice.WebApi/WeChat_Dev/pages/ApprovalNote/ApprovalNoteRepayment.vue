@@ -110,7 +110,7 @@
 						{{itemOption.RePayType}}
 					</view>
 				</view>
-				
+
 				<view class="cu-item" v-if="itemOption.IsRepaymentBorrow==='Yes'">
 					<view class="content">
 						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
@@ -151,16 +151,23 @@
 			<!-- 单据明细 -->
 			<view class="cu-bar bg-white solid-bottom solid-top">
 				<view class="action">
-					<text class="icon-title text-orange"></text> 单据明细
+					<text class="icon-title text-orange"></text> 还款明细合计(CNY):{{itemOption.linesRRL}}
 				</view>
 				<view class="action">
 					<button class='cu-btn bg-gray icon' @click="showhide(2,$event)"><text :class="[isShow2?'icon-fold':'icon-unfold']"></text></button>
 				</view>
 			</view>
-			<view class="cu-list menu sm-border" v-if="isShow2">
+			<view class="cu-list menu sm-border margin-left-sm" v-if="isShow2">
 				<view class="cu-item" v-for="(item,index) in itemOption.RepaymentRequestLines" :value="index" :key="index">
 					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
-					{{item.BorrowRequestDocEntry}}/本次还款{{item.Amount}}(元)/总借{{item.TotalAmount}}(元)
+					<view class="content">
+						<text>借款单号:</text><text class="text-bold bg-gray radius padding-lr-xl">{{item.BorrowRequestDocEntry}}</text><br />
+						<text>借款总额:{{item.TotalAmount}}(元)</text><br />
+						<text>已还金额:{{item.RepaymentAmount}}(元)</text><br />
+						<text>未还金额:{{item.LastAmount}}(元)</text><br />
+						<text>本次还款:</text><text class="text-blue">{{item.Amount}}(元)</text><br>
+					</view>
+					<view class="action"><button class='cu-btn bg-green shadow' @tap="showBorrowRequest(item.BorrowRequestDocEntry)">查看借款</button></view>
 				</view>
 			</view>
 			<!-- 分摊明细 -->
@@ -188,12 +195,13 @@
 					<button class='cu-btn bg-gray icon' @click="showhide(4,$event)"><text :class="[isShow4?'icon-fold':'icon-unfold']"></text></button>
 				</view>
 			</view>
-			<view class="cu-list menu sm-border" v-if="isShow4&&isShow4View">
-				<view class="cu-item" v-for="(item,index) in itemOption.BusinesstravelRequestRepaymentLines" :value="index" :key="index">
+			<view class="cu-list menu sm-border margin-left-sm" v-if="isShow4&&isShow4View">
+				<!-- <view class="cu-item" v-for="(item,index) in itemOption.RepaymentRequestLine" :value="index" :key="index">
 					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
 					{{item.BorrowRequestDocEntry}}/本次冲销{{item.Amount}}(元)
 					<button class='cu-btn bg-green shadow'>查看借款</button>
-				</view>
+				</view> -->
+
 			</view>
 		</view>
 	</view>
@@ -221,6 +229,14 @@
 			}
 		},
 		methods: {
+			showBorrowRequest(DocEntry) {
+				if (this.$mbservices.isEmpty(DocEntry)) {
+					return false;
+				}
+				uni.navigateTo({
+					url: '/pages/ApprovalNote/ApprovalNoteBorrow?data=' + DocEntry + '&flag=app'
+				})
+			},
 			showhide(type, e) {
 				switch (type) {
 					case 1:
@@ -370,9 +386,25 @@
 							if (_this.requestType === "还款申请") {
 								if (_this.itemOption.RepaymentRequestLines.length > 0) {
 									_this.isShow2View = true;
+									_this.itemOption.linesRRL = 0;
+									_this.itemOption.RepaymentRequestLines.forEach((_item_) => {
+										_this.itemOption.linesRRL += _this.$mbservices.isFloat(_item_.Amount) ? parseFloat(_item_.Amount) : 0;
+										_item_.Amount = _this.$mbservices.isFloat(_item_.Amount) ? parseFloat(_item_.Amount).toFixed(2) :
+											'0.00';
+										_item_.TotalAmount = _this.$mbservices.isFloat(_item_.TotalAmount) ? parseFloat(_item_.TotalAmount).toFixed(
+												2) :
+											'0.00';
+										_item_.RepaymentAmount = _this.$mbservices.isFloat(_item_.RepaymentAmount) ? parseFloat(_item_.RepaymentAmount)
+											.toFixed(2) :
+											'0.00';
+										_item_.LastAmount = _this.$mbservices.isFloat(_item_.LastAmount) ? parseFloat(_item_.LastAmount).toFixed(
+												2) :
+											'0.00';
+									});
+									_this.itemOption.linesRRL = _this.$mbservices.isFloat(_this.itemOption.linesRRL) ? parseFloat(_this.itemOption
+										.linesRRL).toFixed(2) : '0.00'
 								}
 							}
-							console.log(JSON.stringify(_this.itemOption))
 						}
 					}, errItem => {
 

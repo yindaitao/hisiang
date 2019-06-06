@@ -40,6 +40,7 @@
 			"style": {}
 		}
 
+
 	],
 	"subPackages": [{
 			"root": "pages/ApprovalNote",
@@ -60,6 +61,20 @@
 			}, {
 				"path": "ApprovalNoteList/ApprovalNoteList",
 				"style": {}
+			}, {
+				"path": "ReceiptPage/ReceiptPage",
+				"style": {
+					"app-plus": {
+						"navigationBarTitleText": "确认订单",
+						"titleNView": {
+							"autoBackButton": false,
+							"buttons": [{
+								"float": "left",
+								"type": "back"
+							}]
+						}
+					}
+				}
 			}]
 		}, {
 			"root": "pages/histask",
@@ -261,7 +276,7 @@
 	}, */
 	"globalStyle": {
 		"navigationBarBackgroundColor": "#39b54a",
-		"navigationBarTitleText": "ColorUi for UniApp",
+		"navigationBarTitleText": "SmartOffice",
 		"navigationStyle": "custom",
 		"navigationBarTextStyle": "white"
 	},

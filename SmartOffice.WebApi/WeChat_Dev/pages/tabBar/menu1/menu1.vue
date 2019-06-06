@@ -284,7 +284,7 @@
 
 						});
 					});
-					_this.iconList.push({
+					/* _this.iconList.push({
 						id: 'approvalNote',
 						icon: 'edit',
 						color: 'cyan',
@@ -311,7 +311,7 @@
 						color: 'cyan',
 						badge: 0,
 						name: '审批还款'
-					});
+					}); */
 				},
 				fail: resultM => {
 					console.log("失败：" + resultM);

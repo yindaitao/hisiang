@@ -12,36 +12,34 @@
 				</text>
 			</view>
 		</scroll-view>
-		<!-- <view v-if="TabCur===0" class="ul-swiper-box" style="margin-top: 2upx;">
-			<scroll-view scroll-y @scrolltolower="loadMore()" style="width: 100%;margin-bottom: 10px;" :style="{'height':scrollBarHeight+'px'}">
-				<view class="cu-list menu">
-					<view class="cu-item" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in showList" :key="index"
-					 :data-target="'move-box-' + index" @tap="goDetail(list)">
-						<view class="content padding-tb-sm">
-							<view>
-								<text class="icon-peoplefill text-blue margin-right-xs"></text> {{list.OriginatorName}}/{{list.BBusinessType}}</view>
-							<view class="text-gray text-sm">
-								<text class="icon-timefill margin-right-xs"></text> {{list.CreateDate}}</view>
-						</view>
-						<view class="action">
-							<view class="cu-tag round bg-olive light">{{list.AApproveStatus}}</view>
-						</view>
-					</view>
-				</view>
-			</scroll-view>
-		</view> -->
-
 		<swiper :current="TabCur" class="swiper-box" duration="300" @change="changeTab" :style="{'height':scrollBarHeight+'px'}">
 			<swiper-item v-for="(tab,index1) in newsitems" :key="index1">
-				<scroll-view scroll-y @scrolltolower="loadMore()">
-					<view class="cu-list menu" :style="{'height':scrollBarHeight+'px'}">
+				<scroll-view scroll-y @scrolltolower="loadMore(index1)" :style="{'height':scrollBarHeight+'px'}">
+					<view class="cu-list menu">
 						<view class="cu-item" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in tab.data" :key="index"
 						 :data-target="'move-box-' + index" @tap="goDetail(list)">
 							<view class="content padding-tb-sm">
 								<view>
-									<text class="icon-peoplefill text-blue margin-right-xs"></text> {{list.OriginatorName}}/{{list.BBusinessType}}</view>
+									<text class="icon-ellipse text-blue margin-right-xs"></text>
+									审批编号:<text class="text-pink">{{list.DocEntry}}</text>&nbsp;&nbsp;&nbsp;<label style="margin-left: 15px;">单据编号:</label><text
+									 class="text-brown">{{list.BusinessOrderNo}}</text>
+								</view>
+								<view>
+									<text class="icon-peoplefill text-blue margin-right-xs"></text>
+									申请人员:<text class="text-Abc" style="min-width: 80px;">{{list.OriginatorName}}</text>
+								</view>
+								<view>
+									<text class="icon-activityfill text-blue margin-right-xs"></text>
+									申请类型:
+									<text v-if="list.BusinessType==='BorrowRequest'" class="bg-gradual-green radius text-center shadow-blur padding-lr margin-left-sm text-ABC" style="min-width: 100px;">{{list.BBusinessType}}</text>
+									<text v-if="list.BusinessType==='BusinesstravelRequest'" class="bg-gradual-orange radius text-center shadow-blur padding-lr margin-left-sm text-ABC" style="min-width: 100px;">{{list.BBusinessType}}</text>
+									<text v-if="list.BusinessType==='ReimbursementRequest'" class="bg-gradual-purple radius text-center shadow-blur padding-lr margin-left-sm text-ABC" style="min-width: 100px;">{{list.BBusinessType}}</text>
+									<text v-if="list.BusinessType==='RepaymentRequest'" class="bg-gradual-blue radius text-center shadow-blur padding-lr margin-left-sm text-ABC" style="min-width: 100px;">{{list.BBusinessType}}</text>
+								</view>
 								<view class="text-gray text-sm">
-									<text class="icon-timefill margin-right-xs"></text> {{list.CreateDate}}</view>
+									<text class="icon-timefill margin-right-xs"></text>
+									创建时间:{{list.CreateDate}}
+								</view>
 							</view>
 							<view class="action">
 								<view v-if="list.ApproveStatus==='Pending'" class="cu-tag round bg-olive light">{{list.AApproveStatus}}</view>
@@ -50,53 +48,32 @@
 							</view>
 						</view>
 					</view>
+					<view class="uni-tab-bar-loading">
+						<uni-load-more :showIcon="tab.showIcon" :status="tab.status" :loadingType="tab.loadingType" :contentText="loadingText"></uni-load-more>
+					</view>
 				</scroll-view>
 			</swiper-item>
 		</swiper>
-
-		<!-- <view v-if="TabCur===1" class="ul-swiper-box" style="margin-top: 2upx;">
-			<scroll-view scroll-y @scrolltolower="loadMore()" style="width: 100%;margin-bottom: 10px;" :style="{'height':scrollBarHeight+'px'}">
-				<view class="cu-list menu">
-					<view class="cu-item" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in showList" :key="index"
-					 :data-target="'move-box-' + index" @tap="goDetail(list)">
-						<view class="content padding-tb-sm">
-							<view>
-								<text class="icon-peoplefill text-blue margin-right-xs"></text> {{list.OriginatorName}}/{{list.BBusinessType}}</view>
-							<view class="text-gray text-sm">
-								<text class="icon-timefill margin-right-xs"></text> {{list.CreateDate}}</view>
-						</view>
-						<view class="action">
-							<view class="cu-tag round bg-olive light">{{list.AApproveStatus}}</view>
-						</view>
-					</view>
-				</view>
-			</scroll-view>
-		</view>
-		<view v-if="TabCur===2" class="ul-swiper-box" style="margin-top: 2upx;">
-			<scroll-view scroll-y @scrolltolower="loadMore()" style="width: 100%;margin-bottom: 10px;" :style="{'height':scrollBarHeight+'px'}">
-				<view class="cu-list menu">
-					<view class="cu-item" :class="modalName=='move-box-'+ index?'move-cur':''" v-for="(list,index) in showList" :key="index"
-					 :data-target="'move-box-' + index" @tap="goDetail(list)">
-						<view class="content padding-tb-sm">
-							<view>
-								<text class="icon-peoplefill text-blue margin-right-xs"></text> {{list.OriginatorName}}/{{list.BBusinessType}}</view>
-							<view class="text-gray text-sm">
-								<text class="icon-timefill margin-right-xs"></text> {{list.CreateDate}}</view>
-						</view>
-						<view class="action">
-							<view class="cu-tag round bg-olive light">{{list.AApproveStatus}}</view>
-						</view>
-					</view>
-				</view>
-			</scroll-view>
-		</view> -->
 	</view>
 </template>
 
 <script>
+	import uniLoadMore from '@/components/uni-load-more/uni-load-more.vue';
 	export default {
+		components: {
+			uniLoadMore
+		},
 		data() {
 			return {
+				loadMoreOption: {
+					status: 'loading',
+					showIcon: true
+				},
+				loadingText: {
+					contentdown: "上拉显示更多",
+					contentrefresh: "正在加载...",
+					contentnomore: "没有更多数据了"
+				},
 				tabBars: [{
 						id: 1,
 						name: "待审核",
@@ -154,26 +131,43 @@
 				}
 			},
 			loadMore(e) {
-				this.newsitems[e].loadingType = 1;
+				if (this.newsitems[this.TabCur].loadingText === 'nomore') {
+					return false;
+				}
+				this.newsitems[e].loadingType = 0;
+				this.newsitems[e].showIcon = true;
+				this.newsitems[e].status = 'loading';
 				setTimeout(() => {
-					this.addData(e);
+					if (this.TabCur === 0) {
+						this.getApprovalList({
+							FieldName: "ApproveStatus",
+							Operation: "EQUAL",
+							ConditionValue: "P"
+						})
+					}
+					if (this.TabCur === 1) {
+						this.getApprovalList({
+							FieldName: "ApproveStatus",
+							Operation: "EQUAL",
+							ConditionValue: "A"
+						})
+					}
+					if (this.TabCur === 2) {
+						this.getApprovalList({
+							FieldName: "ApproveStatus",
+							Operation: "EQUAL",
+							ConditionValue: "R"
+						})
+					}
 				}, 1200);
 			},
-			addData(e) {
-				if (this.newsitems[e].data.length > 30) {
-					this.newsitems[e].loadingType = 2;
-					return;
-				}
-				for (let i = 1; i <= 10; i++) {
-					this.newsitems[e].data.push(this['data' + Math.floor(Math.random() * 5)]);
-				}
-				this.newsitems[e].loadingType = 1;
-			},
 			async changeTab(e) {
-
 				let index = e.detail.current;
 				this.TabCur = index;
 				this.scrollLeft = (this.TabCur - 1) * 60;
+				if (this.newsitems[this.TabCur].data.length > 0) {
+					return false;
+				}
 				if (this.TabCur === 0) {
 					this.getApprovalList({
 						FieldName: "ApproveStatus",
@@ -196,32 +190,6 @@
 					})
 				}
 				return false;
-				console.log("Index:" + index);
-				if (this.isClickChange) {
-					this.tabIndex = index;
-					this.isClickChange = false;
-					return;
-				}
-				let tabBar = await this.getElSize("_tabBar"),
-					tabBarScrollLeft = tabBar.scrollLeft;
-				let width = 0;
-				console.log("this.tabBars[i].id：");
-				console.log(this.getElSize('_tabBarItem' + this.tabBars[index].id));
-				for (let i = 0; i < index; i++) {
-					let result = await this.getElSize('_tabBarItem' + this.tabBars[i].id);
-					width += result.width;
-				}
-				let winWidth = uni.getSystemInfoSync().windowWidth,
-					nowElement = await this.getElSize('_tabBarItem' + this.tabBars[index].id),
-					nowWidth = nowElement.width;
-				if (width + nowWidth - tabBarScrollLeft > winWidth) {
-					this.scrollLeft = width + nowWidth - winWidth;
-				}
-				if (width < tabBarScrollLeft) {
-					this.scrollLeft = width;
-				}
-				this.isClickChange = false;
-				this.tabIndex = index; //一旦访问data就会出问题
 			},
 			getElSize(id) { //得到元素的size
 				return new Promise((res, rej) => {
@@ -237,17 +205,23 @@
 				if (this.tabIndex === index) {
 					return false;
 				} else {
-					let tabBar = await this.getElSize("_tabBar"),
+					/* let tabBar = await this.getElSize("_tabBar"),
 						tabBarScrollLeft = tabBar.scrollLeft; //点击的时候记录并设置scrollLeft
 					this.scrollLeft = tabBarScrollLeft;
 					this.isClickChange = true;
+					*/
 					this.tabIndex = index;
+					this.TabCur = e.currentTarget.dataset.id;
+					this.scrollLeft = (e.currentTarget.dataset.id - 1) * 60;
 				}
-				this.tabSelect(e);
+				//this.tabSelect(e);
 			},
 			tabSelect(e) {
 				this.TabCur = e.currentTarget.dataset.id;
 				this.scrollLeft = (e.currentTarget.dataset.id - 1) * 60;
+				if (this.newsitems[this.TabCur].data.length > 0) {
+					return false;
+				}
 				if (this.TabCur === 0) {
 					this.getApprovalList({
 						FieldName: "ApproveStatus",
@@ -291,11 +265,10 @@
 					} */
 				];
 				if (!this.$mbservices.isEmpty(params)) {
-					console.log("进来了-----------------------");
 					cons.push(params);
 				}
 				var ajaxJSON = {
-					pageIndex: this.pageIndex,
+					pageIndex: parseInt(this.newsitems[this.TabCur].pageIndex) + 1,
 					rowsPerPage: "10",
 					type: "Initialize",
 					Parameter: {
@@ -308,11 +281,13 @@
 					}
 				};
 				this.$mbservices.Request(this.$webapi.getApprovalNotesList, 'POST', ajaxJSON, (res) => {
-					console.log(res);
-					console.log("看下TabCur:" + this.TabCur);
 					if (res.data.RecordCount > 0) {
-						this.showList = [];
-						this.newsitems[this.TabCur].data = [];
+						if (this.newsitems[this.TabCur].data.length >= res.data.RecordCount) {
+							this.newsitems[this.TabCur].loadingText = 'nomore';
+							this.newsitems[this.TabCur].status = 'nomore';
+							this.newsitems[this.TabCur].showIcon = false;
+							return;
+						}
 						res.data.data.forEach((item) => {
 							if (item.ApproveStatus === 'Pending') {
 								item.AApproveStatus = "待审核";
@@ -340,24 +315,34 @@
 							this.newsitems[this.TabCur].data.push(item);
 						});
 						this.tabBars[this.TabCur].num = this.newsitems[this.TabCur].data.length;
-						console.log("看下新的集合");
-						console.log(this.newsitems);
+						this.newsitems[this.TabCur].pageIndex = parseInt(this.newsitems[this.TabCur].pageIndex) + 1;
+						this.newsitems[this.TabCur].showIcon = false;
+						if (this.newsitems[this.TabCur].data.length >= res.data.RecordCount) {
+							this.newsitems[this.TabCur].loadingText = 'nomore';
+							this.newsitems[this.TabCur].status = 'nomore';
+						} else {
+							this.newsitems[this.TabCur].status = 'more';
+						}
+
 					}
 				}, (err) => {
 
 				})
 			},
+
 			randomfn() {
 				let ary = [];
 				for (let i = 0, length = this.tabBars.length; i < length; i++) {
 					let aryItem = {
+						status: 'more',
+						showIcon: true,
+						pageIndex: 0,
 						loadingType: 0,
+						loadingText: "more",
 						data: []
 					};
-					/*  */
 					ary.push(aryItem);
 				}
-				console.log(ary);
 				return ary;
 			}
 		},

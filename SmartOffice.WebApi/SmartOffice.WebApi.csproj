@@ -176,6 +176,7 @@
     <Content Include="components\listFromToolbar\mylistFromToolbar.html" />
     <Content Include="components\listFromToolbar\mylistFromToolbar.js" />
     <Content Include="components\loading\img\loading.gif" />
+    <Content Include="components\magicbox-framework.css" />
     <Content Include="components\MagicBox\gridView\css\MagicBox-GridView.css" />
     <Content Include="components\MagicBox\gridView\js\MagicBox.GridView.js" />
     <Content Include="components\MagicBox\tree\css\tree.css" />
@@ -286,6 +287,9 @@
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
     <Content Include="Scripts\zoomify\zoomify.min.js" />
+    <Content Include="Views\AdvancePayRequest\AdvancePayRequestList.css" />
+    <Content Include="Views\AdvancePayRequest\AdvancePayRequestList.html" />
+    <Content Include="Views\AdvancePayRequest\AdvancePayRequestListViewModel.js" />
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
@@ -920,7 +924,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="components\MagicBox\gridView\img\" />
-    <Folder Include="Views\NewFolder2\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
