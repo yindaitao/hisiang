@@ -37,13 +37,14 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
-
-      <Field Name="PayType" Description="支付方式" DbType="char" PSize="1" SSize="" DefaultValue="B" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+      <Field Name="PayType" Description="支付方式" DbType="char" PSize="1" SSize="" DefaultValue="B" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emPayType" Description="支付方式">
-          <ValidValue Name="支付宝支付" Value="A" Description="支付宝支付"/>
-          <ValidValue Name="微信支付" Value="W" Description="微信支付"/>
-          <ValidValue Name="银行转账" Value="B" Description="银行转账"/>
-          <ValidValue Name="现金支付" Value="C" Description="现金支付"/>
+          <ValidValue Name="ToRequestUser" Value="A" Description="转账给申请人"/>
+          <ValidValue Name="ToThirdUser" Value="W" Description="转账给第三人(需备注)"/>
+          <ValidValue Name="BankToUser" Value="B" Description="银行转账(需备注)"/>
+          <ValidValue Name="MoneyToUser" Value="C" Description="现金支付给申请人"/>
+          <ValidValue Name="ToUserByInvonice" Value="D" Description="按发票汇款"/>
+          <ValidValue Name="ToBank" Value="E" Description="银行托收"/>
         </ValidDataType>
       </Field>
       <Field Name="AccountNumber" Description="账号" DbType="nvarchar" PSize="60" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

@@ -306,6 +306,9 @@
 					content: _content,
 					success: function(succ) {
 						if (succ.confirm) {
+							uni.showLoading({
+								title:'正在提交审批...'
+							})
 							/* 开始提交审批 */
 							_this.itemApprovalNote.UIStatus = "Modify";
 							_this.itemApprovalNote.ApproveStatus = type;
@@ -319,13 +322,16 @@
 									})
 									return false;
 								}
+								_this.$mbservices.setIsRefresh(true);
 								uni.showToast({
 									title: '审批成功'
 								});
+								uni.hideLoading();
 							}, function(reterr) {
 								uni.showToast({
 									title: '审批失败:' + reterr.data
-								})
+								});
+								uni.hideLoading();
 							})
 							/* 结束提交审批 */
 						}

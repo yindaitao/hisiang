@@ -253,20 +253,28 @@ namespace MagicBox
         {
 
             [Value("A")]
-            [Description("支付宝支付")]
-            支付宝支付,
+            [Description("转账给申请人")]
+            ToRequestUser,
 
             [Value("W")]
-            [Description("微信支付")]
-            微信支付,
+            [Description("转账给第三人(需备注)")]
+            ToThirdUser,
 
             [Value("B")]
-            [Description("银行转账")]
-            银行转账,
+            [Description("银行转账(需备注)")]
+            BankToUser,
 
             [Value("C")]
-            [Description("现金支付")]
-            现金支付,
+            [Description("现金支付给申请人")]
+            MoneyToUser,
+
+            [Value("D")]
+            [Description("按发票汇款")]
+            ToUserByInvonice,
+
+            [Value("E")]
+            [Description("银行托收")]
+            ToBank,
 
         }
 

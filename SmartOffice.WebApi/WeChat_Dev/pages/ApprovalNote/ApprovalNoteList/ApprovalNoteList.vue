@@ -2,6 +2,8 @@
 	<view>
 		<custom>我的审批列表</custom>
 		<scroll-view id="_tabBar" ref="_tabBar" scroll-x class="cu-bar bg-white nav text-center">
+			<button class="cu-btn icon bg-gray" style="position:absolute;left: 2px;" @tap="showModalSearch" data-target="DrawerModalR"><text
+				 class="icon-filter"><span></span></text></button>
 			<view class="cu-item" :class="index==TabCur?'text-blue cur':''" v-for="(item,index) in tabBars" :key="index" @tap="tapTab(index,$event)"
 			 :data-current="index" :data-id="index" :id="'_tabBarItem'+item.id" style="position: relative;">
 				<view class="cu-tag badge" style="position:absolute;top: 0px;right: -10px;">
@@ -11,6 +13,8 @@
 					{{item.name}}
 				</text>
 			</view>
+			<button class="cu-btn icon bg-gray" style="position:absolute;right: 2px;" @tap="showModalSearch" data-target="DrawerModalR"><text
+				 class="icon-refresh"><span></span></text></button>
 		</scroll-view>
 		<swiper :current="TabCur" class="swiper-box" duration="300" @change="changeTab" :style="{'height':scrollBarHeight+'px'}">
 			<swiper-item v-for="(tab,index1) in newsitems" :key="index1">
@@ -31,10 +35,14 @@
 								<view>
 									<text class="icon-activityfill text-blue margin-right-xs"></text>
 									申请类型:
-									<text v-if="list.BusinessType==='BorrowRequest'" class="bg-gradual-green radius text-center shadow-blur padding-lr margin-left-sm text-ABC" style="min-width: 100px;">{{list.BBusinessType}}</text>
-									<text v-if="list.BusinessType==='BusinesstravelRequest'" class="bg-gradual-orange radius text-center shadow-blur padding-lr margin-left-sm text-ABC" style="min-width: 100px;">{{list.BBusinessType}}</text>
-									<text v-if="list.BusinessType==='ReimbursementRequest'" class="bg-gradual-purple radius text-center shadow-blur padding-lr margin-left-sm text-ABC" style="min-width: 100px;">{{list.BBusinessType}}</text>
-									<text v-if="list.BusinessType==='RepaymentRequest'" class="bg-gradual-blue radius text-center shadow-blur padding-lr margin-left-sm text-ABC" style="min-width: 100px;">{{list.BBusinessType}}</text>
+									<text v-if="list.BusinessType==='BorrowRequest'" class="bg-gradual-green radius text-center shadow-blur padding-lr margin-left-sm text-ABC"
+									 style="min-width: 100px;">{{list.BBusinessType}}</text>
+									<text v-if="list.BusinessType==='BusinesstravelRequest'" class="bg-gradual-orange radius text-center shadow-blur padding-lr margin-left-sm text-ABC"
+									 style="min-width: 100px;">{{list.BBusinessType}}</text>
+									<text v-if="list.BusinessType==='ReimbursementRequest'" class="bg-gradual-purple radius text-center shadow-blur padding-lr margin-left-sm text-ABC"
+									 style="min-width: 100px;">{{list.BBusinessType}}</text>
+									<text v-if="list.BusinessType==='RepaymentRequest'" class="bg-gradual-blue radius text-center shadow-blur padding-lr margin-left-sm text-ABC"
+									 style="min-width: 100px;">{{list.BBusinessType}}</text>
 								</view>
 								<view class="text-gray text-sm">
 									<text class="icon-timefill margin-right-xs"></text>
@@ -54,6 +62,30 @@
 				</scroll-view>
 			</swiper-item>
 		</swiper>
+		<view class="cu-modal drawer-modal justify-end" :class="modalNameSearch=='DrawerModalR'?'show':''" @tap="hideModalSearch">
+			<view class="cu-dialog basis-xl" @tap.stop="" :style="[{top:CustomBar+'px',height:'calc(100vh - ' + CustomBar + 'px)'}]">
+				<view class="cu-bar bg-white">
+					<view class="action text-blue" @tap="hideModalSearch">取消</view>
+					<view class="action text-green" @tap="hideModalSearch">确定</view>
+				</view>
+				<view class="box">
+					<view class="cu-bar search">
+						<view class="search-form round bg-white">
+							<text class="icon-search"></text>
+							<input @focus="InputFocus" @blur="InputBlur" :adjust-position="false" type="text" placeholder="按姓名关键字查询" confirm-type="search"></input>
+						</view>
+					</view>
+				</view>
+				<view class="grid col-2 padding-sm">
+					<view v-for="(item,index) in checkbox" class="padding-xs" :key="index">
+						<button class="cu-btn orange lg block" :class="item.checked?'bg-orange':'line-orange'" @tap="ChooseCheckbox"
+						 :data-value="item.value"> {{item.name}}
+							<view class="cu-tag sm round" :class="item.checked?'bg-white text-orange':'bg-orange'" v-if="item.hot">HOT</view>
+						</button>
+					</view>
+				</view>
+			</view>
+		</view>
 	</view>
 </template>
 
@@ -65,6 +97,7 @@
 		},
 		data() {
 			return {
+				CustomBar: this.CustomBar,
 				loadMoreOption: {
 					status: 'loading',
 					showIcon: true
@@ -93,6 +126,27 @@
 						num: 0
 					}
 				],
+				checkbox: [{
+					value: 0,
+					name: '普通报销',
+					checked: false,
+					hot: false,
+				}, {
+					value: 1,
+					name: '差旅费报销',
+					checked: true,
+					hot: false,
+				}, {
+					value: 2,
+					name: '借款申请',
+					checked: true,
+					hot: false,
+				}, {
+					value: 3,
+					name: '还款申请',
+					checked: false,
+					hot: false,
+				}],
 				TabCur: 0,
 				tabIndex: 0,
 				pageIndex: 1,
@@ -103,11 +157,43 @@
 				newsitems: [],
 				scrollLeft: 0,
 				modalName: null,
+				modalNameSearch: null,
 				scrollBarHeight: 0,
-				isClickChange: false
+				isClickChange: false,
+				refreshRowCOunt: 0
+			}
+		},
+		onShow(e) {
+			if (this.$mbservices.getIsRefresh()) {
+				this.newsitems[this.TabCur].pageIndex = 0;
+				this.newsitems[this.TabCur].data = [];
+				if (this.TabCur === 0) {
+					this.getApprovalList({
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "P"
+					})
+				}
+				this.$mbservices.setIsRefresh(false);
 			}
 		},
 		methods: {
+			ChooseCheckbox(e) {
+				var items = this.checkbox,
+					values = e.currentTarget.dataset.value;
+				for (var i = 0, lenI = items.length; i < lenI; ++i) {
+					if (items[i].value == values) {
+						items[i].checked = !items[i].checked;
+						break
+					}
+				}
+			},
+			showModalSearch(e) {
+				this.modalNameSearch = e.currentTarget.dataset.target
+			},
+			hideModalSearch(e) {
+				this.modalNameSearch = null
+			},
 			goDetail(item) {
 				if (item.BusinessType === 'ReimbursementRequest') {
 					uni.navigateTo({
@@ -329,7 +415,156 @@
 
 				})
 			},
+			RefreshApprovalListA() {
+				var cons = [{
+						FieldName: "Canceled",
+						Operation: "EQUAL",
+						ConditionValue: "N",
+						Relationship: "AND"
+					},
+					{
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "A"
+					}
+				];
+				var ajaxJSON = {
+					pageIndex: 1,
+					rowsPerPage: parseInt(this.newsitems[1].pageIndex) * 10,
+					type: "Initialize",
+					Parameter: {
+						Sorts: [{
+							FieldName: "DocEntry",
+							type: "Descending"
+						}],
+						LoadChildren: "NoLoad",
+						Conditions: cons
+					}
+				};
+				this.$mbservices.Request(this.$webapi.getApprovalNotesList, 'POST', ajaxJSON, (res) => {
+					if (res.data.RecordCount > 0) {
+						if (this.newsitems[1].data.length >= res.data.RecordCount) {
+							this.newsitems[1].loadingText = 'nomore';
+							this.newsitems[1].status = 'nomore';
+							this.newsitems[1].showIcon = false;
+							return;
+						}
+						this.newsitems[1].data = [];
+						res.data.data.forEach((item) => {
+							if (item.ApproveStatus === 'Pending') {
+								item.AApproveStatus = "待审核";
+							}
+							if (item.ApproveStatus === 'Approved') {
+								item.AApproveStatus = "已批准";
+							}
+							if (item.ApproveStatus === 'Rejected') {
+								item.AApproveStatus = "已拒绝";
+							}
+							if (item.BusinessType === "ReimbursementRequest") {
+								item.BBusinessType = "普通报销"
+							}
+							if (item.BusinessType === "BusinesstravelRequest") {
+								item.BBusinessType = "差旅费报销"
+							}
+							if (item.BusinessType === "BorrowRequest") {
+								item.BBusinessType = "借款申请"
+							}
+							if (item.BusinessType === "RepaymentRequest") {
+								item.BBusinessType = "还款申请"
+							}
+							item.Amount = parseFloat(item.Amount).toString() === 'NaN' ? 0.00 : (item.Amount).toFixed(2);
+							//this.showList.push(item);
+							this.newsitems[1].data.push(item);
+						});
+						this.tabBars[1].num = this.newsitems[1].data.length;
+						this.newsitems[1].showIcon = false;
+						if (this.newsitems[1].data.length >= res.data.RecordCount) {
+							this.newsitems[1].loadingText = 'nomore';
+							this.newsitems[1].status = 'nomore';
+						} else {
+							this.newsitems[1].status = 'more';
+						}
 
+					}
+				}, (err) => {
+
+				})
+			},
+			RefreshApprovalListR() {
+				var cons = [{
+						FieldName: "Canceled",
+						Operation: "EQUAL",
+						ConditionValue: "N",
+						Relationship: "AND"
+					},
+					{
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "R"
+					}
+				];
+				var ajaxJSON = {
+					pageIndex: 1,
+					rowsPerPage: parseInt(this.newsitems[2].pageIndex) * 10,
+					type: "Initialize",
+					Parameter: {
+						Sorts: [{
+							FieldName: "DocEntry",
+							type: "Descending"
+						}],
+						LoadChildren: "NoLoad",
+						Conditions: cons
+					}
+				};
+				this.$mbservices.Request(this.$webapi.getApprovalNotesList, 'POST', ajaxJSON, (res) => {
+					if (res.data.RecordCount > 0) {
+						if (this.newsitems[2].data.length >= res.data.RecordCount) {
+							this.newsitems[2].loadingText = 'nomore';
+							this.newsitems[2].status = 'nomore';
+							this.newsitems[2].showIcon = false;
+							return;
+						}
+						this.newsitems[2].data = [];
+						res.data.data.forEach((item) => {
+							if (item.ApproveStatus === 'Pending') {
+								item.AApproveStatus = "待审核";
+							}
+							if (item.ApproveStatus === 'Approved') {
+								item.AApproveStatus = "已批准";
+							}
+							if (item.ApproveStatus === 'Rejected') {
+								item.AApproveStatus = "已拒绝";
+							}
+							if (item.BusinessType === "ReimbursementRequest") {
+								item.BBusinessType = "普通报销"
+							}
+							if (item.BusinessType === "BusinesstravelRequest") {
+								item.BBusinessType = "差旅费报销"
+							}
+							if (item.BusinessType === "BorrowRequest") {
+								item.BBusinessType = "借款申请"
+							}
+							if (item.BusinessType === "RepaymentRequest") {
+								item.BBusinessType = "还款申请"
+							}
+							item.Amount = parseFloat(item.Amount).toString() === 'NaN' ? 0.00 : (item.Amount).toFixed(2);
+							//this.showList.push(item);
+							this.newsitems[2].data.push(item);
+						});
+						this.tabBars[2].num = this.newsitems[2].data.length;
+						this.newsitems[2].showIcon = false;
+						if (this.newsitems[2].data.length >= res.data.RecordCount) {
+							this.newsitems[2].loadingText = 'nomore';
+							this.newsitems[2].status = 'nomore';
+						} else {
+							this.newsitems[2].status = 'more';
+						}
+
+					}
+				}, (err) => {
+
+				})
+			},
 			randomfn() {
 				let ary = [];
 				for (let i = 0, length = this.tabBars.length; i < length; i++) {

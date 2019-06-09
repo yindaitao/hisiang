@@ -145,13 +145,15 @@ var Enumerator = {
         { Code: "SApproving", Name: "审批中", },
         { Code: "Draftsaving", Name: "草    稿", },
     ]),
-
+    
     //支付方式
     emPayType: ko.observableArray([
-        { Code: "支付宝支付", Name: "支付宝支付", },
-        { Code: "微信支付", Name: "微信支付", },
-        { Code: "银行转账", Name: "银行转账", },
-        { Code: "现金支付", Name: "现金支付", },
+        { Code: "ToRequestUser", Name: "转账给申请人", },
+        { Code: "ToThirdUser", Name: "转账给第三人(需备注)", },
+        { Code: "BankToUser", Name: "银行转账(需备注)", },
+        { Code: "MoneyToUser", Name: "现金支付给申请人", },
+        { Code: "ToUserByInvonice", Name: "按发票汇款", },
+        { Code: "ToBank", Name: "银行托收", },
     ]),
     //还款方式
     emRePayType: ko.observableArray([
