@@ -48,6 +48,7 @@
           <ValidValue Name="MoneyToUser" Value="C" Description="现金支付给申请人"/>
           <ValidValue Name="ToUserByInvonice" Value="D" Description="按发票汇款"/>
           <ValidValue Name="ToBank" Value="E" Description="银行托收"/>
+          <ValidValue Name="RequestCheque" Value="F" Description="申请支票"/>
         </ValidDataType>
       </Field>
       <Field Name="AccountNumber" Description="账号" DbType="nvarchar" PSize="60" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

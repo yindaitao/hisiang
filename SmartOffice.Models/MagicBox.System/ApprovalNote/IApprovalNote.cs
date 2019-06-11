@@ -25,7 +25,12 @@ namespace MagicBox.Models
         /// 业务类型
         /// </summary>
         System.String  BusinessType { get; set; }
-        
+
+        /// <summary>
+        /// 业务类型名称
+        /// </summary>
+        System.String BusinessTypeName { get; set; }
+
         /// <summary>
         /// 业务类型
         /// </summary>

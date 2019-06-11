@@ -154,7 +154,17 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("AssemblyName"); }
             set { this.SetPropertyValue<System.String>("AssemblyName", value); }
         }
-        
+
+        /// <summary>
+        /// 业务类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "BusinessTypeName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessObject", ShowField = "ObjectName", LeftField = "BusinessType", RightField = "ObjectCode")]
+        public System.String BusinessTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("BusinessTypeName"); }
+            set { this.SetPropertyValue<System.String>("BusinessTypeName", value); }
+        }
+
         /// <summary>
         /// 单据主键字段
         /// </summary>

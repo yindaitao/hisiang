@@ -231,6 +231,9 @@ namespace SmartOffice
             [Description("银行托收")]
             ToBank,
 
+            [Value("F")]
+            [Description("申请支票")]
+            RequestCheque,
         }
 
         /// <summary>

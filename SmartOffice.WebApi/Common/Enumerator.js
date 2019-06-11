@@ -145,6 +145,12 @@ var Enumerator = {
         { Code: "SApproving", Name: "审批中", },
         { Code: "Draftsaving", Name: "草    稿", },
     ]),
+
+    emApproveStatus4Note: ko.observableArray([
+        { Code: "Pending", Name: "待审核", },
+        { Code: "Approved", Name: "已批准", },
+        { Code: "Rejected", Name: "已拒绝", },
+    ]),
     
     //支付方式
     emPayType: ko.observableArray([
@@ -154,6 +160,7 @@ var Enumerator = {
         { Code: "MoneyToUser", Name: "现金支付给申请人", },
         { Code: "ToUserByInvonice", Name: "按发票汇款", },
         { Code: "ToBank", Name: "银行托收", },
+        { Code: "RequestCheque", Name: "申请支票", },
     ]),
     //还款方式
     emRePayType: ko.observableArray([

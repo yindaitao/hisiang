@@ -27,6 +27,8 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
             //绑定对象到UI
             self.ApprovalNoteList = ko.observableArray();
 
+            self.Conditions = [];
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -51,12 +53,10 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
                         { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "P" }
                     ];
 
+                    self.Conditions = cons;
+
                     //gridView 加载数据
                     gridViewLoadData(cons);
-
-                    /*-------------------------------------------------------------*/
-                    //TODO
-
                 } catch (e) {
                     app.message(e);
                 }
@@ -106,7 +106,7 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
                 }
             }
 
-            //查找事件
+            //查找事件(复选框)
             self.searchEvent = function (columnName, fieldValue) {
                 try {
                     var fieldName = null;
@@ -130,9 +130,68 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
                 }
             }
 
-            //高级查询
-            self.advancedSearchEvent = function () {
+            //查找事件(组件)
+            self.serachEvent4Components = function (columnName, fieldValue) {
+                var conds = [];
+                if (!Common.Utilities.isEmpty(fieldValue)) {
+                    if (Common.Utilities.isEmpty(columnName.Code)) {
+                        app.message("请选择查询依据的字段名称");
+                        return;
+                    }
+                    conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                }
+                var lastCon = [];
+                ko.utils.arrayForEach(self.Conditions, function (item, index) {
+                    if (index === parseInt(self.Conditions.length - 1)) {
+                        item.Relationship = "AND";
+                    }
+                    lastCon.push(item);
+                });
+                ko.utils.arrayForEach(conds, function (item, index) {
+                    lastCon.push(item);
+                });
+                self.ApprovalNoteListGridView.dataLoading({
+                    url: "api/ApprovalNote/GetApprovalNotes",
+                    model: myApprovalNoteModel.ApprovalNote,
+                    models: self.ApprovalNoteList,
+                    data: {
+                        LoadChildren: "NoLoad",
+                        Conditions: lastCon,
+                        Sorts: [
+                            { FieldName: "DocEntry", type: "Descending" }
+                        ]
+                    }
+                });
+            };
 
+            //高级查询
+            self.advancedSearchEvent = function (cons) {
+                try {
+                    var lastCon = [];
+                    ko.utils.arrayForEach(self.Conditions, function (item, index) {
+                        if (index === parseInt(self.Conditions.length - 1)) {
+                            item.Relationship = "AND";
+                        }
+                        lastCon.push(item);
+                    });
+                    ko.utils.arrayForEach(cons, function (item, index) {
+                        lastCon.push(item);
+                    });
+                    self.ApprovalNoteListGridView.dataLoading({
+                        url: "api/ApprovalNote/GetApprovalNotes",
+                        model: myApprovalNoteModel.ApprovalNote,
+                        models: self.ApprovalNoteList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: lastCon,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
+                    });
+                } catch (e) {
+                    app.message(e.message);
+                }
             }
 
             //选择状态
@@ -174,7 +233,7 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
                     app.message(e);
                 }
             }
-            
+
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
             var gridViewLoadData = function (cons) {
@@ -186,7 +245,8 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
                     cons.push({ FieldName: "BusinessType", Operation: "EQUAL", ConditionValue: options.baseObject.ContractType() });
 
                 }
-                
+                //记录下条件
+                self.Conditions = cons;
                 //gridView 加载数据
                 self.ApprovalNoteListGridView.dataLoading({
                     url: "api/ApprovalNote/GetApprovalNotes",

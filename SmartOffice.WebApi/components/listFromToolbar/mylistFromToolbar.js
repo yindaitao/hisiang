@@ -22,6 +22,12 @@ var myListFromToolbarViewModel = function (params) {
         return params.newEvent();
     };
 
+    self.isResetWidth = ko.observable(false);
+    //是否重新调整宽度
+    if (params.resetWidth) {
+        self.isResetWidth(true);
+    }
+
     //保存
     self.mysaveEvent = params.saveEvent;
 

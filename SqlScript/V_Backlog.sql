@@ -60,7 +60,7 @@ select T0.ObjType BaseType,T0.DocEntry,T0.CreateDate,T0.Remarks,'' CreatorId,T0.
 UNION ALL
 
 --¥˝…Û≈˙œÓ
-select T0.ObjType BaseType,T0.DocEntry,T0.CreateDate,T0.Remarks,T0.CreatorId,U.OrganizationCode,'' IsInspectAgain,'' FinalState,'' isCFO,T0.BusinessOrderNo FirstDocEntry,0 AllAmount
+select T0.ObjType BaseType,T0.DocEntry,T0.CreateDate,T0.Remarks,T0.CreatorId,U.OrganizationCode,'' IsInspectAgain,'' FinalState,'' isCFO,T0.BusinessOrderNo FirstDocEntry,dbo.getAmountByBusinessOrderNo(T0.BusinessType,t0.BusinessOrderNo) AllAmount
 	from ApprovalNote T0 
 	left join [User] U on T0.Originator=U.UserId
 	where t0.Canceled = 'N' And ISNULL(T0.ApproveStatus,'N') = 'P' And T0.Closed = 'N' And T0.DocStatus = 'O'

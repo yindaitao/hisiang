@@ -233,6 +233,21 @@ define([], function () {
                 }
             }, self.AssemblyName);
 
+            //业务类型名称
+            self.BusinessTypeName = ko.observable(entity.BusinessTypeName);
+            self.BusinessTypeName.subscribe(function (oldValue) {
+                //todo
+            }, self.BusinessTypeName, "beforeChange");
+            self.BusinessTypeName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BusinessTypeName);
+
             //单据主键字段
             self.BusinessOrderKey = ko.observable(entity.BusinessOrderKey);
             self.BusinessOrderKey.subscribe(function (oldValue) {
