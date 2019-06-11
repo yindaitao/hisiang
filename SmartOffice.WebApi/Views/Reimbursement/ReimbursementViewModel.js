@@ -30,6 +30,9 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                 self.iscfo(true);
             }
 
+            //分摊页签显示隐藏
+            self.isShowDividing = ko.observable(false);
+
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
 
@@ -167,6 +170,10 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                                             }
                                             if (self.Reimbursement.CostTypeCode() === "QCFY") {
                                                 self.isSelectVehicleManent(true);
+                                            }
+
+                                            if (app.user.userType() === 'Manager' && self.Reimbursement.ItemType() === 'Share') {
+                                                self.isShowDividing(true);
                                             }
                                         }
                                         flagData(true);

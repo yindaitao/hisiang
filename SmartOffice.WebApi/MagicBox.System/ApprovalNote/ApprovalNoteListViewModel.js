@@ -130,6 +130,10 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
                 }
             }
 
+            //高级查询
+            self.advancedSearchEvent = function () {
+
+            }
 
             //选择状态
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

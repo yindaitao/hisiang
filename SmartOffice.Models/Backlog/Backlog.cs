@@ -146,7 +146,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<String>("IsCFO"); }
             set { this.SetPropertyValue<String>("IsCFO", value); }
         }
-        
+
+        /// <summary>
+        /// 申请单号
+        /// </summary>
+        [PropertyMapping(FieldName = "FirstDocEntry", DbType = typeof(String))]
+        public System.String FirstDocEntry
+        {
+            get { return this.GetPropertyValue<System.String>("FirstDocEntry"); }
+            set { this.SetPropertyValue<System.String>("FirstDocEntry", value); }
+        }
+
+        /// <summary>
+        /// 金额
+        /// </summary>
+        [PropertyMapping(FieldName = "AllAmount", DbType = typeof(Decimal))]
+        public System.Decimal AllAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("AllAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("AllAmount", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

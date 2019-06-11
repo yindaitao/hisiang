@@ -318,7 +318,7 @@
                                 <li id="Stages" data-bind="visible:checkStatus.ischecked">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo">冲销明细</a>
                                 </li>
-                                <li id="Terms" data-bind="visible:Reimbursement.ItemType()==='Share'||Reimbursement.ItemType()==='S'">
+                                <li id="Terms" data-bind="visible:isShowDividing">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                 </li>
                             </ul>
@@ -459,7 +459,7 @@
                                     </div>
                                 </div>
                                 <!--分摊明细-->
-                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" data-bind="visible:Reimbursement.ItemType()==='Share'||Reimbursement.ItemType()==='S'">
+                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" data-bind="visible:isShowDividing">
                                     <!---->
                                     <div class="panel-tab">
                                         <div class="row">

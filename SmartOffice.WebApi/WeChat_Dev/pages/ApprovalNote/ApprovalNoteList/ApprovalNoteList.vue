@@ -2,18 +2,15 @@
 	<view>
 		<custom>我的审批列表</custom>
 		<scroll-view id="_tabBar" ref="_tabBar" scroll-x class="cu-bar bg-white nav text-center">
-			<button class="cu-btn icon bg-gray" style="position:absolute;left: 2px;" @tap="showModalSearch" data-target="DrawerModalR"><text
+			<button class="cu-btn icon bg-gray" style="position: absolute;left: 2px;" @tap="showModalSearch" data-target="DrawerModalR"><text
 				 class="icon-filter"><span></span></text></button>
 			<view class="cu-item" :class="index==TabCur?'text-blue cur':''" v-for="(item,index) in tabBars" :key="index" @tap="tapTab(index,$event)"
-			 :data-current="index" :data-id="index" :id="'_tabBarItem'+item.id" style="position: relative;">
-				<view class="cu-tag badge" style="position:absolute;top: 0px;right: -10px;">
-					<block>{{item.num}}</block>
-				</view>
+			 :data-current="index" :data-id="index" :id="'_tabBarItem'+item.id">
 				<text>
 					{{item.name}}
 				</text>
 			</view>
-			<button class="cu-btn icon bg-gray" style="position:absolute;right: 2px;" @tap="showModalSearch" data-target="DrawerModalR"><text
+			<button class="cu-btn icon bg-gray" style="position: absolute;right: 2px;" @tap="doRefresh" data-target="DrawerModalR"><text
 				 class="icon-refresh"><span></span></text></button>
 		</scroll-view>
 		<swiper :current="TabCur" class="swiper-box" duration="300" @change="changeTab" :style="{'height':scrollBarHeight+'px'}">
@@ -64,15 +61,27 @@
 		</swiper>
 		<view class="cu-modal drawer-modal justify-end" :class="modalNameSearch=='DrawerModalR'?'show':''" @tap="hideModalSearch">
 			<view class="cu-dialog basis-xl" @tap.stop="" :style="[{top:CustomBar+'px',height:'calc(100vh - ' + CustomBar + 'px)'}]">
-				<view class="cu-bar bg-white">
-					<view class="action text-blue" @tap="hideModalSearch">取消</view>
-					<view class="action text-green" @tap="hideModalSearch">确定</view>
+				<view class="cu-bar bg-gray">
+					<view class="action">
+						<view class="text-blue" @tap="hideModalSearch">取消</view>
+						<view class="text-bold margin-left-sm" @tap="resetConditions">重置</view>
+					</view>
+					<view class="action text-green" @tap="doSearchApprovalList">确定</view>
 				</view>
 				<view class="box">
 					<view class="cu-bar search">
-						<view class="search-form round bg-white">
+						<view class="action" style="min-width: 60px;max-width: 60px;">
+							<picker @change="PickerChange" :value="index" :range="picker">
+								<view class="picker">
+									{{picker[index]}}
+								</view>
+							</picker>
+							<text class="icon-triangledownfill"></text>
+						</view>
+						<view class="search-form round bg-gray">
 							<text class="icon-search"></text>
-							<input @focus="InputFocus" @blur="InputBlur" :adjust-position="false" type="text" placeholder="按姓名关键字查询" confirm-type="search"></input>
+							<input @focus="InputFocus" @blur="InputBlur" @input="inputValues" :adjust-position="false" type="text"
+							 placeholder="请输入关键字" confirm-type="search" :value="KeyValues"></input>
 						</view>
 					</view>
 				</view>
@@ -86,17 +95,22 @@
 				</view>
 			</view>
 		</view>
+		<fabTag :content="pageNum"></fabTag>
 	</view>
 </template>
 
 <script>
 	import uniLoadMore from '@/components/uni-load-more/uni-load-more.vue';
+	import fabTag from '@/components/uni-fab-tag/uni-fab-tag.vue'
 	export default {
 		components: {
-			uniLoadMore
+			uniLoadMore,
+			fabTag
 		},
 		data() {
 			return {
+				index: 0,
+				picker: ['姓名', '审单号', '单据号'],
 				CustomBar: this.CustomBar,
 				loadMoreOption: {
 					status: 'loading',
@@ -134,12 +148,12 @@
 				}, {
 					value: 1,
 					name: '差旅费报销',
-					checked: true,
+					checked: false,
 					hot: false,
 				}, {
 					value: 2,
 					name: '借款申请',
-					checked: true,
+					checked: false,
 					hot: false,
 				}, {
 					value: 3,
@@ -147,10 +161,13 @@
 					checked: false,
 					hot: false,
 				}],
+				SearchConditions: [],
 				TabCur: 0,
 				tabIndex: 0,
 				pageIndex: 1,
+				pageNum: "0/0",
 				showList: [],
+				KeyValues: "",
 				showList4Approved: [],
 				showList4Pending: [],
 				showList4Rejected: [],
@@ -166,6 +183,9 @@
 		onShow(e) {
 			if (this.$mbservices.getIsRefresh()) {
 				this.newsitems[this.TabCur].pageIndex = 0;
+				this.newsitems[this.TabCur].status = "more";
+				this.newsitems[this.TabCur].loadingText = "more";
+				this.newsitems[this.TabCur].pageRecordCount = "0";
 				this.newsitems[this.TabCur].data = [];
 				if (this.TabCur === 0) {
 					this.getApprovalList({
@@ -178,6 +198,9 @@
 			}
 		},
 		methods: {
+			PickerChange(e) {
+				this.index = e.detail.value
+			},
 			ChooseCheckbox(e) {
 				var items = this.checkbox,
 					values = e.currentTarget.dataset.value;
@@ -193,6 +216,263 @@
 			},
 			hideModalSearch(e) {
 				this.modalNameSearch = null
+			},
+			resetConditions() {
+				this.KeyValues = '';
+				this.checkbox.forEach(item => {
+					item.checked = false;
+				});
+				this.newsitems[this.TabCur].SearchConditions = [];
+				//this.modalNameSearch = null;
+			},
+			inputValues(event) {
+				this.KeyValues = event.detail.value;
+			},
+			doSearchApprovalList() {
+				var cons = [];
+				//验证关键字
+				if (!this.$mbservices.isEmpty(this.KeyValues)) {
+					if (this.index > 0) {
+						if (!this.$mbservices.isInt(this.KeyValues)) {
+							uni.showToast({
+								title: '请输入数字类型',
+								icon: 'none'
+							})
+							return false;
+						}
+					}
+					if (parseInt(this.index) === 0) {
+						cons.push({
+							FieldName: "OriginatorName",
+							Operation: "EQUAL",
+							ConditionValue: this.KeyValues,
+							Relationship: "AND"
+						})
+					}
+					if (parseInt(this.index) === 1) {
+						cons.push({
+							FieldName: "DocEntry",
+							Operation: "EQUAL",
+							ConditionValue: this.KeyValues,
+							Relationship: "AND"
+						})
+					}
+					if (parseInt(this.index) === 2) {
+						cons.push({
+							FieldName: "BusinessOrderNo",
+							Operation: "EQUAL",
+							ConditionValue: this.KeyValues,
+							Relationship: "AND"
+						})
+					}
+				}
+				var CheckedArray = [];
+				this.checkbox.forEach(item => {
+					if (item.checked) {
+						CheckedArray.push(item);
+					}
+				})
+				//验证分类
+				CheckedArray.forEach((item, index) => {
+					if (index === 0 && CheckedArray.length !== 1) {
+						if (item.value === 0) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "ReimbursementRequest",
+								Relationship: "OR",
+								BracketOpenNum: "1"
+							})
+						}
+						if (item.value === 1) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "BusinesstravelRequest",
+								Relationship: "OR",
+								BracketOpenNum: "1"
+							})
+						}
+						if (item.value === 2) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "BorrowRequest",
+								Relationship: "OR",
+								BracketOpenNum: "1"
+							})
+						}
+						if (item.value === 3) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "RepaymentRequest",
+								Relationship: "OR",
+								BracketOpenNum: "1"
+							})
+						}
+					} else if (index === 0 && CheckedArray.length === 1) {
+						if (item.value === 0) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "ReimbursementRequest",
+								Relationship: "AND"
+							})
+						}
+						if (item.value === 1) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "BusinesstravelRequest",
+								Relationship: "AND"
+							})
+						}
+						if (item.value === 2) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "BorrowRequest",
+								Relationship: "AND"
+							})
+						}
+						if (item.value === 3) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "RepaymentRequest",
+								Relationship: "AND"
+							})
+						}
+					} else if (index === (CheckedArray.length - 1) && CheckedArray.length !== 1) {
+						if (item.value === 0) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "ReimbursementRequest",
+								Relationship: "AND",
+								BracketCloseNum: "1"
+							})
+						}
+						if (item.value === 1) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "BusinesstravelRequest",
+								Relationship: "AND",
+								BracketCloseNum: "1"
+							})
+						}
+						if (item.value === 2) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "BorrowRequest",
+								Relationship: "AND",
+								BracketCloseNum: "1"
+							})
+						}
+						if (item.value === 3) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "RepaymentRequest",
+								Relationship: "AND",
+								BracketCloseNum: "1"
+							})
+						}
+					} else {
+						if (item.value === 0) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "ReimbursementRequest",
+								Relationship: "OR"
+							})
+						}
+						if (item.value === 1) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "BusinesstravelRequest",
+								Relationship: "OR"
+							})
+						}
+						if (item.value === 2) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "BorrowRequest",
+								Relationship: "OR"
+							})
+						}
+						if (item.value === 3) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "RepaymentRequest",
+								Relationship: "OR"
+							})
+						}
+					}
+				});
+				//Tab页
+				if (this.TabCur === 0) {
+					cons.push({
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "P"
+					})
+				}
+				if (this.TabCur === 1) {
+					cons.push({
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "A"
+					})
+				}
+				if (this.TabCur === 2) {
+					cons.push({
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "R"
+					})
+				}
+				this.newsitems[this.TabCur].status = "loading";
+				this.newsitems[this.TabCur].loadingText = "loading";
+				this.newsitems[this.TabCur].pageIndex = 0;
+				this.newsitems[this.TabCur].SearchConditions = cons;
+				this.newsitems[this.TabCur].data = [];
+				this.getApprovalList();
+				this.modalNameSearch = null;
+			},
+			doRefresh() {
+				this.newsitems[this.TabCur].data = [];
+				this.newsitems[this.TabCur].SearchConditions = [];
+				this.newsitems[this.TabCur].pageIndex = 0;
+				this.newsitems[this.TabCur].status = 'loading';
+				this.newsitems[this.TabCur].loadingText === 'loading';
+				if (this.TabCur === 0) {
+					this.getApprovalList({
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "P"
+					})
+				}
+				if (this.TabCur === 1) {
+					this.getApprovalList({
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "A"
+					})
+				}
+				if (this.TabCur === 2) {
+					this.getApprovalList({
+						FieldName: "ApproveStatus",
+						Operation: "EQUAL",
+						ConditionValue: "R"
+					})
+				}
 			},
 			goDetail(item) {
 				if (item.BusinessType === 'ReimbursementRequest') {
@@ -217,7 +497,7 @@
 				}
 			},
 			loadMore(e) {
-				if (this.newsitems[this.TabCur].loadingText === 'nomore') {
+				if (this.newsitems[this.TabCur].status === 'nomore') {
 					return false;
 				}
 				this.newsitems[e].loadingType = 0;
@@ -251,7 +531,14 @@
 				let index = e.detail.current;
 				this.TabCur = index;
 				this.scrollLeft = (this.TabCur - 1) * 60;
+				this.pageNum = this.newsitems[this.TabCur].data.length + '/' + this.newsitems[this.TabCur].pageRecordCount;
 				if (this.newsitems[this.TabCur].data.length > 0) {
+					return false;
+				}
+				this.newsitems[this.TabCur].status = "loading";
+				this.newsitems[this.TabCur].loadingText = "loading";
+				if (this.newsitems[this.TabCur].SearchConditions.length > 0) {
+					this.getApprovalList();
 					return false;
 				}
 				if (this.TabCur === 0) {
@@ -291,65 +578,21 @@
 				if (this.tabIndex === index) {
 					return false;
 				} else {
-					/* let tabBar = await this.getElSize("_tabBar"),
-						tabBarScrollLeft = tabBar.scrollLeft; //点击的时候记录并设置scrollLeft
-					this.scrollLeft = tabBarScrollLeft;
-					this.isClickChange = true;
-					*/
 					this.tabIndex = index;
 					this.TabCur = e.currentTarget.dataset.id;
 					this.scrollLeft = (e.currentTarget.dataset.id - 1) * 60;
-				}
-				//this.tabSelect(e);
-			},
-			tabSelect(e) {
-				this.TabCur = e.currentTarget.dataset.id;
-				this.scrollLeft = (e.currentTarget.dataset.id - 1) * 60;
-				if (this.newsitems[this.TabCur].data.length > 0) {
-					return false;
-				}
-				if (this.TabCur === 0) {
-					this.getApprovalList({
-						FieldName: "ApproveStatus",
-						Operation: "EQUAL",
-						ConditionValue: "P"
-					})
-				}
-				if (this.TabCur === 1) {
-					this.getApprovalList({
-						FieldName: "ApproveStatus",
-						Operation: "EQUAL",
-						ConditionValue: "A"
-					})
-				}
-				if (this.TabCur === 2) {
-					this.getApprovalList({
-						FieldName: "ApproveStatus",
-						Operation: "EQUAL",
-						ConditionValue: "R"
-					})
+					//this.newsitems[this.TabCur].status = "loading";
+					//this.newsitems[this.TabCur].loadingText = "loading";
+					//this.pageNum = this.newsitems[this.TabCur].data.length + '/' + this.newsitems[this.TabCur].pageRecordCount;
 				}
 			},
 			getApprovalList(params) {
 				var cons = [{
-						FieldName: "Canceled",
-						Operation: "EQUAL",
-						ConditionValue: "N",
-						Relationship: "AND"
-					},
-					/* {
-						FieldName: "Closed",
-						Operation: "EQUAL",
-						ConditionValue: "N",
-						Relationship: "AND"
-					},
-					{
-						FieldName: "DocStatus",
-						Operation: "EQUAL",
-						ConditionValue: "O",
-						Relationship: "AND"
-					} */
-				];
+					FieldName: "Canceled",
+					Operation: "EQUAL",
+					ConditionValue: "N",
+					Relationship: "AND"
+				}];
 				if (!this.$mbservices.isEmpty(params)) {
 					cons.push(params);
 				}
@@ -363,7 +606,8 @@
 							type: "Descending"
 						}],
 						LoadChildren: "NoLoad",
-						Conditions: cons
+						Conditions: this.newsitems[this.TabCur].SearchConditions.length > 0 ? this.newsitems[this.TabCur].SearchConditions :
+							cons
 					}
 				};
 				this.$mbservices.Request(this.$webapi.getApprovalNotesList, 'POST', ajaxJSON, (res) => {
@@ -409,157 +653,8 @@
 						} else {
 							this.newsitems[this.TabCur].status = 'more';
 						}
-
-					}
-				}, (err) => {
-
-				})
-			},
-			RefreshApprovalListA() {
-				var cons = [{
-						FieldName: "Canceled",
-						Operation: "EQUAL",
-						ConditionValue: "N",
-						Relationship: "AND"
-					},
-					{
-						FieldName: "ApproveStatus",
-						Operation: "EQUAL",
-						ConditionValue: "A"
-					}
-				];
-				var ajaxJSON = {
-					pageIndex: 1,
-					rowsPerPage: parseInt(this.newsitems[1].pageIndex) * 10,
-					type: "Initialize",
-					Parameter: {
-						Sorts: [{
-							FieldName: "DocEntry",
-							type: "Descending"
-						}],
-						LoadChildren: "NoLoad",
-						Conditions: cons
-					}
-				};
-				this.$mbservices.Request(this.$webapi.getApprovalNotesList, 'POST', ajaxJSON, (res) => {
-					if (res.data.RecordCount > 0) {
-						if (this.newsitems[1].data.length >= res.data.RecordCount) {
-							this.newsitems[1].loadingText = 'nomore';
-							this.newsitems[1].status = 'nomore';
-							this.newsitems[1].showIcon = false;
-							return;
-						}
-						this.newsitems[1].data = [];
-						res.data.data.forEach((item) => {
-							if (item.ApproveStatus === 'Pending') {
-								item.AApproveStatus = "待审核";
-							}
-							if (item.ApproveStatus === 'Approved') {
-								item.AApproveStatus = "已批准";
-							}
-							if (item.ApproveStatus === 'Rejected') {
-								item.AApproveStatus = "已拒绝";
-							}
-							if (item.BusinessType === "ReimbursementRequest") {
-								item.BBusinessType = "普通报销"
-							}
-							if (item.BusinessType === "BusinesstravelRequest") {
-								item.BBusinessType = "差旅费报销"
-							}
-							if (item.BusinessType === "BorrowRequest") {
-								item.BBusinessType = "借款申请"
-							}
-							if (item.BusinessType === "RepaymentRequest") {
-								item.BBusinessType = "还款申请"
-							}
-							item.Amount = parseFloat(item.Amount).toString() === 'NaN' ? 0.00 : (item.Amount).toFixed(2);
-							//this.showList.push(item);
-							this.newsitems[1].data.push(item);
-						});
-						this.tabBars[1].num = this.newsitems[1].data.length;
-						this.newsitems[1].showIcon = false;
-						if (this.newsitems[1].data.length >= res.data.RecordCount) {
-							this.newsitems[1].loadingText = 'nomore';
-							this.newsitems[1].status = 'nomore';
-						} else {
-							this.newsitems[1].status = 'more';
-						}
-
-					}
-				}, (err) => {
-
-				})
-			},
-			RefreshApprovalListR() {
-				var cons = [{
-						FieldName: "Canceled",
-						Operation: "EQUAL",
-						ConditionValue: "N",
-						Relationship: "AND"
-					},
-					{
-						FieldName: "ApproveStatus",
-						Operation: "EQUAL",
-						ConditionValue: "R"
-					}
-				];
-				var ajaxJSON = {
-					pageIndex: 1,
-					rowsPerPage: parseInt(this.newsitems[2].pageIndex) * 10,
-					type: "Initialize",
-					Parameter: {
-						Sorts: [{
-							FieldName: "DocEntry",
-							type: "Descending"
-						}],
-						LoadChildren: "NoLoad",
-						Conditions: cons
-					}
-				};
-				this.$mbservices.Request(this.$webapi.getApprovalNotesList, 'POST', ajaxJSON, (res) => {
-					if (res.data.RecordCount > 0) {
-						if (this.newsitems[2].data.length >= res.data.RecordCount) {
-							this.newsitems[2].loadingText = 'nomore';
-							this.newsitems[2].status = 'nomore';
-							this.newsitems[2].showIcon = false;
-							return;
-						}
-						this.newsitems[2].data = [];
-						res.data.data.forEach((item) => {
-							if (item.ApproveStatus === 'Pending') {
-								item.AApproveStatus = "待审核";
-							}
-							if (item.ApproveStatus === 'Approved') {
-								item.AApproveStatus = "已批准";
-							}
-							if (item.ApproveStatus === 'Rejected') {
-								item.AApproveStatus = "已拒绝";
-							}
-							if (item.BusinessType === "ReimbursementRequest") {
-								item.BBusinessType = "普通报销"
-							}
-							if (item.BusinessType === "BusinesstravelRequest") {
-								item.BBusinessType = "差旅费报销"
-							}
-							if (item.BusinessType === "BorrowRequest") {
-								item.BBusinessType = "借款申请"
-							}
-							if (item.BusinessType === "RepaymentRequest") {
-								item.BBusinessType = "还款申请"
-							}
-							item.Amount = parseFloat(item.Amount).toString() === 'NaN' ? 0.00 : (item.Amount).toFixed(2);
-							//this.showList.push(item);
-							this.newsitems[2].data.push(item);
-						});
-						this.tabBars[2].num = this.newsitems[2].data.length;
-						this.newsitems[2].showIcon = false;
-						if (this.newsitems[2].data.length >= res.data.RecordCount) {
-							this.newsitems[2].loadingText = 'nomore';
-							this.newsitems[2].status = 'nomore';
-						} else {
-							this.newsitems[2].status = 'more';
-						}
-
+						this.pageNum = this.newsitems[this.TabCur].data.length + '/' + res.data.RecordCount;
+						this.newsitems[this.TabCur].pageRecordCount = res.data.RecordCount + "";
 					}
 				}, (err) => {
 
@@ -572,8 +667,10 @@
 						status: 'more',
 						showIcon: true,
 						pageIndex: 0,
+						pageRecordCount: "0",
 						loadingType: 0,
 						loadingText: "more",
+						SearchConditions: [],
 						data: []
 					};
 					ary.push(aryItem);

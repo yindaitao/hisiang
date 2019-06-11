@@ -219,7 +219,37 @@ define([], function () {
 					}
 				}
 			}, self.IsCFO);
-					
+
+            //申请单号
+            self.FirstDocEntry = ko.observable(entity.FirstDocEntry);
+            self.FirstDocEntry.subscribe(function (oldValue) {
+                //todo
+            }, self.FirstDocEntry, "beforeChange");
+            self.FirstDocEntry.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.FirstDocEntry);
+
+            //金额
+            self.AllAmount = ko.observable(entity.AllAmount);
+            self.AllAmount.subscribe(function (oldValue) {
+                //todo
+            }, self.AllAmount, "beforeChange");
+            self.AllAmount.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.AllAmount);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

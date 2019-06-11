@@ -62,7 +62,6 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                                     Common.Utilities.ajax("api/BranchSetting/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.BranchSetting, response.data[0], self.BranchSetting);
-
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -245,6 +244,7 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                             function (response) {
                                 if (response.RecordCount >= 1) {
                                     Common.Utilities.InitNewObject(myModel.BranchSetting, response.data, self.BranchSetting);
+                                    self.BranchSetting.UIStatus("Modify");
                                     if (options.Method === "Search") {
                                         //Common.Utilities.InitNewObject(myModel.BranchSetting, response.data, options.baseObject);
                                         app.loading(false);

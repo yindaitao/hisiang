@@ -18,6 +18,16 @@ module.exports = {
 		return true;
 	},
 	/**
+	 * 验证是否是Int类型
+	 **/
+	"isInt": function(value) {
+		console.log(parseInt(value).toString());
+		if (parseInt(value).toString() === 'NaN') {
+			return false;
+		}
+		return true;
+	},
+	/**
 	 *判断是否为空
 	 * */
 	"isEmpty": function(value) {

@@ -56,6 +56,7 @@ namespace MagicBox.BusinessLogic
                     if (approveTempResult.BusinessObjects.Count() > 0)
                     {
                         var approvalTemp = approveTempResult.BusinessObjects.Where(key => key.ApprovalTemplateOriginators.Where(ckey => ckey.UserId == (diEntity as IFields).CreatorId).Count() > 0).FirstOrDefault();
+                        if (approvalTemp == null) { throw new Exception("错误:无可用模板，请联系管理员"); }
                         if (approvalTemp.Activated == Core.Data.Enumerator.emYesOrNo.No) { throw new Exception("模板处于关闭状态，请稍后再试!或联系管理员..."); }
                         if (approvalTemp != null)
                         {

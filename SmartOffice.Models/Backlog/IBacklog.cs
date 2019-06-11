@@ -65,10 +65,20 @@ namespace SmartOffice.Models
         /// 是否首席财务官
         /// </summary>
         String IsCFO { get; set; }
-        
+
+        /// <summary>
+        /// 申请单号
+        /// </summary>
+        System.String FirstDocEntry { get; set; }
+
+        /// <summary>
+        /// 金额
+        /// </summary>
+        System.Decimal AllAmount { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

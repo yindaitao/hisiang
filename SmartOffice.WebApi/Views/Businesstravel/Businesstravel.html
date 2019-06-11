@@ -46,7 +46,7 @@
                                 <!--ko if:Businesstravel.IsInspectAgain()==='Yes'-->
                                 &nbsp;&nbsp;
                                 <div class="checkbox-custom checkbox-default">
-                                    <input id="InspectAgainBox2" disabled type="checkbox" checked="checked"/><label for="InspectAgainBox2">已复核</label>&nbsp;&nbsp;复核人:<span data-bind="text:Businesstravel.InspectUserName()"></span>
+                                    <input id="InspectAgainBox2" disabled type="checkbox" checked="checked" /><label for="InspectAgainBox2">已复核</label>&nbsp;&nbsp;复核人:<span data-bind="text:Businesstravel.InspectUserName()"></span>
                                 </div>
                                 <!--/ko-->
                             </div>
@@ -308,7 +308,7 @@
                                 <li id="Stages" data-bind="visible:checkStatus.ischecked">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo">冲销明细</a>
                                 </li>
-                                <li id="Terms" data-bind="visible:Businesstravel.ItemType()==='Share'||Businesstravel.ItemType()==='S'">
+                                <li id="Terms" data-bind="visible:isShowDividing">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                 </li>
                             </ul>
@@ -561,7 +561,7 @@
                                     </div>
                                 </div>
                                 <!--分摊明细-->
-                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" data-bind="visible:Businesstravel.ItemType()==='Share'||Businesstravel.ItemType()==='S'">
+                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" data-bind="visible:isShowDividing">
                                     <!---->
                                     <div class="panel-tab">
                                         <div class="row" data-bind="allDisable:DetailEdit">

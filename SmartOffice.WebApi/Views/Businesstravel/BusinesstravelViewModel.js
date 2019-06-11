@@ -30,6 +30,9 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                 self.iscfo(true);
             }
 
+            //分摊页签显示隐藏
+            self.isShowDividing = ko.observable(false);
+
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
 
@@ -163,6 +166,10 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                             Common.Utilities.InitNewObject(myModel.Businesstravel, response.data[0], self.Businesstravel);
                                             if (self.Businesstravel.IsRepaymentBorrow() === "Yes" || self.Businesstravel.IsRepaymentBorrow() === "Y") {
                                                 self.checkStatus.ischecked(true);
+                                            }
+
+                                            if (app.user.userType() === 'Manager' && self.Businesstravel.ItemType() === 'Share') {
+                                                self.isShowDividing(true);
                                             }
                                         }
                                         flagData(true);
@@ -841,7 +848,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                     self.isSave(false);
                                     //self.newEvent();
                                 }
-                                toastr.success('保存成功!');app.loading(false);
+                                toastr.success('保存成功!'); app.loading(false);
                                 if (options.callback) {
                                     options.callback();
                                 }
