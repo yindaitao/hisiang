@@ -15,6 +15,8 @@ namespace MagicBox.BusinessLogic
     public abstract class MasterData<IDI> : ObjectData<IDI>
         where IDI : IBusinessObjectBase
     {
+        
+
 
         /// <summary>
         /// 

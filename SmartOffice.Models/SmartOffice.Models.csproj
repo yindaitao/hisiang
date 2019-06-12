@@ -99,6 +99,10 @@
     <Compile Include="Company\ICompany.cs" />
     <Compile Include="CostType\CostType.cs" />
     <Compile Include="CostType\ICostType.cs" />
+    <Compile Include="DataDictionary\Base_DataDictionary.cs" />
+    <Compile Include="DataDictionary\Base_DataDictionaryDetail.cs" />
+    <Compile Include="DataDictionary\IBase_DataDictionary.cs" />
+    <Compile Include="DataDictionary\IBase_DataDictionaryDetail.cs" />
     <Compile Include="Data\Enumerator.cs" />
     <Compile Include="ExpendRequest\ExpendRequest.cs" />
     <Compile Include="ExpendRequest\IExpendRequest.cs" />

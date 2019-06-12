@@ -112,5 +112,13 @@ select * from [User] where Organization in (select DISTINCT   code from org)";
             //if (_entityBorrow == null) { throw new Exception("查询借款对象为Null"); }
         }
 
+
+        public static List<Base_DataDictionary> GetDataDictionaryList()
+        {
+            var _cri = new Criteria();
+            _cri.QueryString = "select * from Base_DataDictionary ORDER BY SortCode ASC";
+            var parser = new BusinessObjectParser();
+            return parser.Search<Base_DataDictionary>(_cri).BusinessObjects.ToList();
+        }
     }
 }

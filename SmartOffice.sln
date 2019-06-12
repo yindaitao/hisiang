@@ -92,10 +92,14 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataBase", "DataBase", "{9ABCC6C3-92ED-4395-A685-4A319813D95D}"
 	ProjectSection(SolutionItems) = preProject
+		DataStructures\MagicBox.System\DataDictionary\Base_DataDictionary.xml = DataStructures\MagicBox.System\DataDictionary\Base_DataDictionary.xml
+		DataStructures\MagicBox.System\DataDictionary\Base_DataDictionaryDetail.xml = DataStructures\MagicBox.System\DataDictionary\Base_DataDictionaryDetail.xml
 		DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml = DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml
 		Vat.xml = Vat.xml
 		VehicleManagement.xml = VehicleManagement.xml
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.Utilities", "SmartOffice.Utilities\SmartOffice.Utilities.csproj", "{4D703E97-8F0D-4473-ADBC-D534625C3BAF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -119,6 +123,10 @@ Global
 		{4007074F-8534-4141-A308-614B74357484}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4007074F-8534-4141-A308-614B74357484}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4007074F-8534-4141-A308-614B74357484}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4D703E97-8F0D-4473-ADBC-D534625C3BAF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D703E97-8F0D-4473-ADBC-D534625C3BAF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D703E97-8F0D-4473-ADBC-D534625C3BAF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D703E97-8F0D-4473-ADBC-D534625C3BAF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

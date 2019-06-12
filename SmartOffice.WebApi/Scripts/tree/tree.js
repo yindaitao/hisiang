@@ -28,7 +28,7 @@
                  * @description {Config} cbiconpath  
                  * {String} Checkbox image path.
                  */
-                cbiconpath: RootPath() + "/Content/Scripts/tree/Images/icons/",
+            cbiconpath: window.location.href + "/Scripts/tree/Images/icons/",
                 icons: ["checkbox_0.gif", "checkbox_1.gif", "checkbox_1.gif"],
                 /**
                  * @description {Config} showcheck  

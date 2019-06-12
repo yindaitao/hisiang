@@ -90,7 +90,7 @@
 						<text class="text-grey">收款公司</text>
 					</view>
 					<view class="action">
-						{{itemOption.CompanyName}}
+						{{itemOption.PayToCompanyName}}
 					</view>
 				</view>
 

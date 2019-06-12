@@ -1,0 +1,48 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <!--<i class="max-max glyphicon glyphicon-unchecked"></i>-->
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">基础数据维护</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="DataDictionaryList">
+                        <div class="row">
+                            <div class="col-lg-4">
+                                <div class="Auth-left-frame">
+                                    <div class="row">
+                                        <button class="btn btn-default" data-bind="click:openCategoryForm">添加</button>
+                                        <button class="btn btn-default">编辑</button>
+                                        <button class="btn btn-default">删除</button>
+                                    </div><hr />
+                                    <div id="ItemsTree"></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-8">
+                                <div class="Auth-right-frame">
+                                    <div class="row">
+                                        <button class="btn btn-default">添加</button>
+                                        <button class="btn btn-default">删除</button>
+                                    </div><hr />
+                                    <div class="row">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

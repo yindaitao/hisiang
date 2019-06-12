@@ -42,3 +42,9 @@
     overflow: auto;
     background: #fff;
 }
+
+
+input.icontree {
+    background: url(../Images/scroll_pane_tree.png) no-repeat right 4px;
+    cursor: pointer;
+}
