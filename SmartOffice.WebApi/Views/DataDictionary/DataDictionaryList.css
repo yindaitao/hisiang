@@ -22,7 +22,7 @@
 }
 
 .DataDictionaryList-gridview {
-    height: 600px;
+    height: 545px;
 }
 
 .DataDictionary-frame {
@@ -30,6 +30,10 @@
 }
 
 .DataDictionaryForm-frame {
+    width: 400px;
+}
+
+.DataDictionaryDetailForm-frame {
     width: 400px;
 }
 

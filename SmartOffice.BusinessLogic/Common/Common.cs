@@ -120,5 +120,47 @@ select * from [User] where Organization in (select DISTINCT   code from org)";
             var parser = new BusinessObjectParser();
             return parser.Search<Base_DataDictionary>(_cri).BusinessObjects.ToList();
         }
+
+        public static int GetMaxNum(string TableName)
+        {
+            var _cri = new Criteria();
+            _cri.QueryString = "  select MAX(SortCode) from " + TableName;
+            var parser = new BusinessObjectParser();
+            DataTable tab = parser.Search(_cri);
+            if (tab == null || tab.Rows.Count <= 0)
+            {
+                return 1;
+            }
+            if (string.IsNullOrEmpty(tab.Rows[0][0].ToString()))
+            {
+                return 1;
+            }
+            return Convert.ToInt32(tab.Rows[0][0].ToString()) + 1;
+        }
+
+        public static bool DeleteItem(string TableName, string PrimaryFieldName, string PrimaryFieldValue)
+        {
+            string QueryString = "DELETE FROM " + TableName + " WHERE " + PrimaryFieldName + "='" + PrimaryFieldValue + "'";
+            var parser = new BusinessObjectParser();
+            object i = parser.ExecuteScalar(QueryString);
+            if (string.IsNullOrEmpty(i.ToString()))
+            {
+                return false;
+            }
+            try
+            {
+                int count = Convert.ToInt32(i);
+                if (count > 0)
+                {
+                    return true;
+                }
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+            return false;
+        }
+
     }
 }

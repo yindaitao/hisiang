@@ -99,6 +99,7 @@
     <Compile Include="Common\OpenXMl\XMLRead.cs" />
     <Compile Include="BorrowRequestManager.cs" />
     <Compile Include="BorrowManager.cs" />
+    <Compile Include="DataDictionaryDetailManager.cs" />
     <Compile Include="DataDictionaryManager.cs" />
     <Compile Include="VehicleManagementManager.cs" />
     <Compile Include="RepaymentManager.cs" />

@@ -30,7 +30,7 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
-        /// 获取数据（报销类型）
+        /// 获取数据
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
@@ -43,6 +43,27 @@ namespace SmartOffice.Controllers
             {
                 var manager = new DataDictionaryManager();
                 return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 删除数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/DataDictionary/DeleteItem")]
+        public WebApiResponse DeleteItem(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new DataDictionaryManager();
+                return manager.DeleteItem(request);
             }
             catch (Exception ex)
             {

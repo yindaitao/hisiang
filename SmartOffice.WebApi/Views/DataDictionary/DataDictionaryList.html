@@ -18,8 +18,8 @@
                                 <div class="Auth-left-frame">
                                     <div class="row">
                                         <button class="btn btn-default" data-bind="click:openCategoryForm">添加</button>
-                                        <button class="btn btn-default">编辑</button>
-                                        <button class="btn btn-default">删除</button>
+                                        <button class="btn btn-default" data-bind="click:editCategoryForm">编辑</button>
+                                        <button class="btn btn-default" data-bind="click:deleteItem">删除</button>
                                     </div><hr />
                                     <div id="ItemsTree"></div>
                                 </div>
@@ -27,11 +27,42 @@
                             <div class="col-lg-8">
                                 <div class="Auth-right-frame">
                                     <div class="row">
-                                        <button class="btn btn-default">添加</button>
-                                        <button class="btn btn-default">删除</button>
+                                        <button class="btn btn-default" data-bind="click:DetailOpenForm">添加</button>
+                                        <button class="btn btn-default" data-bind="click:DetailDeleteItem">删除</button>
                                     </div><hr />
                                     <div class="row">
-
+                                        <div id="HtmlStringTemplate-gridview" class="DataDictionaryList-gridview">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th width="30">#</th>
+                                                        <th width="100" data-field="FullName">项目名称</th>
+                                                        <th width="100" data-field="Code">项目值</th>
+                                                        <th width="50" data-field="Activated">有效</th>
+                                                        <th width="100" data-field="Creator">创建用户</th>
+                                                        <th width="100" data-field="CreateDate">创建时间</th>
+                                                        <th width="100" data-field="Updator">修改用户</th>
+                                                        <th width="120" data-field="UpdateDate">修改时间</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody data-bind="foreach:DataDictionaryDetailList">
+                                                    <tr>
+                                                        <td width="30" data-bind="text:$index()+1"></td>
+                                                        <td width="100">
+                                                            <a href="#" data-bind="text:FullName,click:$parent.showDetail"></a>
+                                                        </td>
+                                                        <td width="100" data-bind="text:Code"></td>
+                                                        <td width="50">
+                                                            <select disabled class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
+                                                        </td>
+                                                        <td width="100" data-bind="text:Creator"></td>
+                                                        <td width="100" data-bind="text:CreateDate"></td>
+                                                        <td width="100" data-bind="text:Updator"></td>
+                                                        <td width="120" data-bind="text:UpdateDate"></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

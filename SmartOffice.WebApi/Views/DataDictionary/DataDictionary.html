@@ -35,22 +35,22 @@
                         <div class="row">
                             <div class="col-sm-2">显示顺序</div>
                             <div class="col-sm-10">
-                                <input class="form-control input-text input-xs" disabled type="text" placeholder="显示顺序" data-bind="value:DataDictionary.SortCode,valueUpdate:'afterkeydown'" />
+                                <input class="form-control input-text input-xs" type="text" placeholder="显示顺序" data-bind="value:DataDictionary.SortCode,valueUpdate:'afterkeydown'" />
                             </div>
                         </div>
-                        <div class="row">
+                        <!--<div class="row">
                             <div class="col-sm-2">选项</div>
                             <div class="col-sm-10">
                                 <span class="item">
-                                    <input type="checkbox" name="isTree" checked="checked" id="isTree" />
-                                    <label for="isTree">树型</label>
+                                    <input type="checkbox" name="isTree" id="isTree" />
+                                    <label for="isTree">树型结构</label>
                                 </span>
                                 <span class="item">
                                     <input type="checkbox" name="Enabled" checked="checked" id="Enabled" />
                                     <label for="Enabled">有效</label>
                                 </span>
                             </div>
-                        </div>
+                        </div>-->
                         <div class="row">
                             <div class="col-sm-2">备注</div>
                             <div class="col-sm-10">
@@ -62,7 +62,7 @@
                     </div>
                 </div>
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: saveEvent">保 存</button>
+                    <button type="button" class="btn btn-default" data-bind="click: validateData">保 存</button>
                     <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
                 </div>
             </div>

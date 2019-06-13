@@ -7,17 +7,17 @@
  */
 /*==================制作新皮肤从这里开始复制==================*/
 /*基本重置*/
-* {
+/** {
 	padding:0px;
 	margin:0px;
 	font-size:9pt;
-}
-body{ 
+}*/
+/*body{ 
     margin:0px;
 	padding:0px;
 	font-family:微软雅黑,宋体,Arial,Helvetica,Verdana,sans-serif;
 	color:#000000;
-}/*IE6 BUG*/
+}*//*IE6 BUG*/
 .ui_lock_scroll{ *overflow:hidden; }
 .ui_lock_scroll body{ overflow:hidden; }
 

@@ -1,4 +1,5 @@
 ﻿using MagicBox.BusinessLogic;
+using MagicBox.Common.WebApi;
 using MagicBox.Core;
 using SmartOffice.Models;
 using System;
@@ -24,22 +25,41 @@ namespace SmartOffice.BusinessLogic
         {
             try
             {
-                var parser = new BusinessObjectParser();
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "ObjectCode";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = ObjCode;
-                var result = parser.Search<IBusinessObject>(cri);
-                if (result.ResultFlag == false)
+                return MagicBox.BusinessLogic.Common.GetMaxNum("Base_DataDictionary");
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        /// <summary>
+        /// 删除一条数据
+        /// </summary>
+        /// <returns></returns>
+        public WebApiResponse DeleteItem(WebApiRequest request)
+        {
+            try
+            {
+                var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                if (string.IsNullOrEmpty(cri.Conditions[0].ConditionValue.ToString()))
                 {
-                    throw (new Exception(result.ResultMessage));
+                    throw new Exception("错误:删除时数据异常");
                 }
-                var obj = result.BusinessObjects.FirstOrDefault();
-                int? autoKey = -1;
-                if (obj != null)
-                    autoKey = obj.AutoKey;
-                return (int)autoKey;
+                var flag = MagicBox.BusinessLogic.Common.DeleteItem("Base_DataDictionary", "DataDictionaryId", cri.Conditions[0].ConditionValue.ToString());
+                if (!flag)
+                {
+                    return new WebApiResponse()
+                    {
+                        RecordCount = 0,
+                        data = false
+                    };
+                }
+                return new WebApiResponse()
+                {
+                    RecordCount = 1,
+                    data = true
+                };
             }
             catch (Exception ex)
             {

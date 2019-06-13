@@ -999,6 +999,7 @@
     <Compile Include="Controllers\BusinesstravelController.cs" />
     <Compile Include="Controllers\BusinesstravelRequestController.cs" />
     <Compile Include="Controllers\DataDictionaryController.cs" />
+    <Compile Include="Controllers\DataDictionaryDetailController.cs" />
     <Compile Include="Controllers\VehicleManagementController.cs" />
     <Compile Include="Controllers\RepaymentController.cs" />
     <Compile Include="Controllers\RepaymentRequestController.cs" />

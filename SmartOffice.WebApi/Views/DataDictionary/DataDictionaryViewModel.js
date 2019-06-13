@@ -52,14 +52,54 @@ define(['Enumerator', 'DataDictionaryModel'],
                 switch (options.Method) {
                     case "New":
                         CreateNewObject(myModel.Base_DataDictionary, "", self.DataDictionary);
+                        if (Common.Utilities.isEmpty(options.baseObject)) {
+                            $("#ParentId").val("1809a8f0-7f9a-4213-89f6-3ce92e0b34b4");
+                            $('#ParentName').val("根目录");
+                            self.DataDictionary.ParentId("1809a8f0-7f9a-4213-89f6-3ce92e0b34b4");
+                        }
+                        break;
+                    case "Search":
+                        console.log(options.baseObject);
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                Conditions: [
+                                    { FieldName: "DataDictionaryId", Operation: "EQUAL", ConditionValue: options.baseObject }
+                                ]
+                            }
+                        };
+                        Common.Utilities.ajax("api/DataDictionary/GetRecords", JSON.stringify(criteria), function (response) {
+                            if (response.RecordCount >= 1) {
+                                Common.Utilities.InitNewObject(myModel.Base_DataDictionary, response.data[0], self.DataDictionary);
+                                var _criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        Conditions: [
+                                            { FieldName: "DataDictionaryId", Operation: "EQUAL", ConditionValue: self.DataDictionary.ParentId() }
+                                        ]
+                                    }
+                                };
+                                Common.Utilities.ajax("api/DataDictionary/GetRecords", JSON.stringify(_criteria), function (res) {
+                                    if (res.RecordCount >= 1) {
+                                        $("#ParentId").val(res.data[0].DataDictionaryId);
+                                        $('#ParentName').val(res.data[0].FullName);
+                                    } else {
+                                        $("#ParentId").val("");
+                                        $('#ParentName').val("");
+                                    }
+                                }, function (error) {
+                                    throw error;
+                                });
+                            }
+                        }, function (error) {
+                            throw error;
+                        });
                         break;
                 }
             };
 
             self.comboBoxTreeClick = function () {
                 var objId = "ParentName";
-                console.log("看下objId");
-                console.log(objId);
                 self.comboBoxTree("ParentName", "160px");
                 var itemtree = {
                     onnodeclick: function (item) {
@@ -69,8 +109,6 @@ define(['Enumerator', 'DataDictionaryModel'],
                 };
                 Common.Utilities.ajax("api/DataDictionary/TreeJson", JSON.stringify({}), function (response) {
                     if (response.RecordCount >= 1) {
-                        console.log("返回值");
-                        console.log(response.data);
                         var root = {
                             "id": "0",
                             "text": "根目录",
@@ -79,7 +117,7 @@ define(['Enumerator', 'DataDictionaryModel'],
                             "hasChildren": true
                         };
                         root["ChildNodes"] = JSON.parse(response.data);
-                        itemtree.data = [root];
+                        itemtree.data = JSON.parse(response.data);
                         $("#comboBoxTree" + objId).treeview(itemtree);
                     }
                 }, function (error) {
@@ -121,18 +159,54 @@ define(['Enumerator', 'DataDictionaryModel'],
                 };
             };
 
+            //明细-保存前验证
+            self.validateData = function () {
+                if (self.DataDictionary.UIStatus() === "New") {
+                    var _criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "Code", Operation: "EQUAL", ConditionValue: self.DataDictionary.Code(), RelationShip: "AND" },
+                                { FieldName: "ParentId", Operation: "EQUAL", ConditionValue: $("#ParentId").val() }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/DataDictionary/GetRecords", JSON.stringify(_criteria), function (res) {
+                        if (res.RecordCount >= 1) {
+                            toastr.warning("已有该分类编码,请使用其他编码"); return false;
+                        } else {
+                            self.saveEvent();
+                        }
+                    }, function (error) {
+                        throw error;
+                    });
+                } else {
+                    self.saveEvent();
+                }
+            };
+
             //保存
             self.saveEvent = function () {
                 try {
-                    app.loading(true);
+
                     self.DataDictionary.ParentId($("#ParentId").val());
                     if (Common.Utilities.isEmpty(self.DataDictionary.ParentId())) {
                         self.DataDictionary.ParentId(0);
                     }
+
+                    if (Common.Utilities.isEmpty(self.DataDictionary.FullName())) {
+                        toastr.warning("分类名称不允许为空"); return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.DataDictionary.Code())) {
+                        toastr.warning("分类编码不允许为空"); return false;
+                    }
+                    app.loading(true);
                     Common.Utilities.ajax("api/DataDictionary/Save", ko.toJSON(self.DataDictionary),
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
+                                Common.Utilities.InitNewObject(myModel.Base_DataDictionary, response.data, self.DataDictionary);
+                                self.DataDictionary.UIStatus("Modify");
                                 if (options.callback) {
                                     options.callback();
                                 }
