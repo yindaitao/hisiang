@@ -30,6 +30,56 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 通过分类Code 得到参数集合
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsByCategory(WebApiRequest request)
+        {
+            try
+            {
+                var parser = new BusinessObjectParser();
+                var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                var _result = parser.Search<IBase_DataDictionary>(cri);
+                if (!_result.ResultFlag)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = null };
+                }
+                var _EntityDataDictionary = _result.BusinessObjects.FirstOrDefault();
+                if (_EntityDataDictionary == null)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = null };
+                }
+                var _cri = new Criteria();
+                var con = _cri.Conditions.New();
+                con.FieldName = "DataDictionaryId";
+                con.ConditionValue = _EntityDataDictionary.DataDictionaryId;
+                con.Operation = emOperateSymbol.EQUAL;
+                con.Relationship = Relationship.AND;
+
+                var con1 = _cri.Conditions.New();
+                con1.FieldName = "Activated";
+                con1.ConditionValue = "Y";
+                con1.Operation = emOperateSymbol.EQUAL;
+
+                var result = parser.Search<IBase_DataDictionaryDetail>(_cri);
+                if (!result.ResultFlag)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = null };
+                }
+                return new WebApiResponse()
+                {
+                    RecordCount = result.BusinessObjects.Count,
+                    data = result.BusinessObjects.ToList()
+                };
+            }
+            catch (Exception exx)
+            {
+                throw new Exception("异常:" + exx.Message.ToString());
+            }
+        }
+
+        /// <summary>
         /// 删除一条数据
         /// </summary>
         /// <returns></returns>

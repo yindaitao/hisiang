@@ -1,0 +1,465 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">预支报销申请</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="AdvancePayRequest-frame">
+                        <div class="row">
+                            <!--<input data-bind="value:AdvancePayRequest.ApproveStatus()"/>-->
+                            <!--ko if:AdvancePayRequest.Canceled()!=='Yes'-->
+                            <div class="col-sm-9">
+                                <!-- ko if:AdvancePayRequest.Approve()!=="Yes"||(AdvancePayRequest.Approve()==="Yes"&&AdvancePayRequest.ApproveStatus()==='Rejected'&&ApproveFlag()===false&&canEditData()===false) -->
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave()&&!canEditData()" disabled="">保 存</button>
+                                <!-- /ko -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,visible:(ApproveFlag()===false&&canEditData()===true)">保 存</button>
+                            </div>
+                            <!-- /ko -->
+                            <!--ko if:AdvancePayRequest.Canceled()==='Yes'-->
+                            <div class="col-sm-9"></div>
+                            <!-- /ko -->
+                            <div class="col-sm-1">
+                                <!-- ko if:(AdvancePayRequest.Canceled()==='Yes'||AdvancePayRequest.FinalState()==='Delete')-->
+                                <span class="label label-danger label-tag-lg">已作废</span>
+                                <!-- /ko -->
+                                <!-- ko if:(AdvancePayRequest.Approve()==="Yes"&&AdvancePayRequest.FinalState()==='Waitting') -->
+                                <!-- ko if:AdvancePayRequest.Approve()==="Yes" &&AdvancePayRequest.ApproveStatus()==='Pending'&&AdvancePayRequest._IsApproving()!='Yes'-->
+                                <span class="label label-info label-tag-lg">待审核</span>
+                                <!-- /ko -->
+                                <!-- ko if:AdvancePayRequest.Approve()==='Yes'&&AdvancePayRequest.ApproveStatus()==='Pending'&&AdvancePayRequest._IsApproving()==='Yes' -->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <!-- /ko -->
+                                <!-- ko if: AdvancePayRequest.Approve()==='Yes' && AdvancePayRequest.ApproveStatus()==='Rejected'&&(AdvancePayRequest.Closed()==='No' && AdvancePayRequest.DocStatus()==='Open') -->
+                                <span class="label label-danger label-tag-lg">已拒绝</span>
+                                <!-- /ko -->
+                                <!-- ko if: (AdvancePayRequest.Closed()==='Yes' && AdvancePayRequest.DocStatus()==='Close')-->
+                                <span class="label label-success label-tag-lg">审批完成</span>
+                                <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if:AdvancePayRequest.FinalState()==='Finish' -->
+                                <span class="label label-success label-tag-lg">已结案</span>
+                                <!-- /ko -->
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row" data-bind="allDisable:OrderEdit">
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">单据号</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:AdvancePayRequest.DocEntry,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">预支日期</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="预支日期" data-bind="value:AdvancePayRequest.DocDate,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">费用类型</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="费用类型" data-bind="value:AdvancePayRequest.CostTypeName,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">支付方式</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <select id="_payType" class="form-control input-xs"
+                                                            data-bind="options:BaseDataDictionaryDetail(),optionsText:'FullName',optionsValue:'Code',value:AdvancePayRequest.AdvancePayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">所属公司</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:AdvancePayRequest.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
+                                                                           changedEvent:changeOrganizationNameEvent"></my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">所属部门</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                                                           bindField:AdvancePayRequest.InvOrganizationName,
+                                                                           bindTitle:'部门',
+                                                                           selectEvent:selectOrganizationEvent.bind(null,null),
+                                                                           changedEvent:selectOrganizationEvent.bind(null,null)">
+                                                </my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">发票类型</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="input-class">
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder1',
+                                                                                                bindField:AdvancePayRequest.VatName,
+                                                                                                bindTitle:'发票类型',
+                                                                                                enable:!OrderEdit(),
+                                                                                                selectEvent:selectedVatEvent,
+                                                                                                changedEvent:changeVatEvent">
+                                                    </my-inputselectbox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">使用范围</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <div class="checkbox-custom checkbox-default">
+                                                    <input id="Common" type="checkbox" data-bind="checked:AdvanceUseLimitArr()[0].checked,click:CheckBoxClick.bind(AdvanceUseLimitArr()[0].Code)" /><label for="Common">公用</label>
+                                                </div>
+                                                <div class="checkbox-custom checkbox-default">
+                                                    <input id="SomeOrganization" type="checkbox" data-bind="checked:AdvanceUseLimitArr()[1].checked,click:CheckBoxClick.bind(AdvanceUseLimitArr()[1].Code)" /><label for="SomeOrganization">指定部门</label>
+                                                </div>
+                                                <div class="checkbox-custom checkbox-default">
+                                                    <input id="SomePeople" type="checkbox" data-bind="checked:AdvanceUseLimitArr()[2].checked,click:CheckBoxClick.bind(AdvanceUseLimitArr()[2].Code)" /><label for="SomePeople">指定人员</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">预支说明</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input type="text" class="form-control input-text input-xs" placeholder="预支说明" data-bind="value:AdvancePayRequest.Instructions,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">上传票据</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <my-upload id="HtmlStringTemplate-upload2" data-bind="visible:Common.Utilities.isEmpty(AdvancePayRequest.ImgName())"
+                                                           params="element:'HtmlStringTemplate-upload2'
+                                                                           ,title:'上传票据'
+                                                                           ,uploadType:'.pdf'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,successCallback:uploadComplatedEvent">
+                                                </my-upload>
+                                                &nbsp;&nbsp;
+                                                <a data-bind="text:AdvancePayRequest.ImgName,attr:{href:AdvancePayRequest.Imgs()}" target="view_window"></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                <li id="ApprovalTemplate" class="active">
+                                    <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">预支明细</a>
+                                </li>
+                                <li id="Terms" data-bind="visible:!AdvanceUseLimitArr()[0].checked()">
+                                    <a href="#HtmlStringTemplate-Terms-tabinfo">指定消耗范围</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <!--预支明细-->
+                                <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active">
+                                    <div class="panel-tab">
+                                        <div class="row">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                                <span>
+                                                    <label class="control-label">按金额消耗合计(CNY)</label>
+                                                    <span style="color:red;" data-bind="text:sum.amountT()"></span>
+                                                </span>
+                                            </div>
+                                            <hr />
+                                            <div id="HtmlStringTemplate-gridview" class="AdvancePayRequestLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="150">项目名称</th>
+                                                            <th width="80">币种</th>
+                                                            <th width="80">单价</th>
+                                                            <th width="50">数量</th>
+                                                            <th width="120">花费金额</th>
+                                                            <th width="120">可消耗金额</th>
+                                                            <th width="120">剩余可消耗金额</th>
+                                                            <td width="160">备注</td>
+                                                            <th width="120">查看使用记录</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:AdvancePayRequest.AdvancePayRequestLines">
+                                                        <tr data-bind="visible:$data.DetailType()==='A'||$data.DetailType()==='ByAmount'">
+                                                            <th width="30" data-bind="text:$index()+1"></th>
+                                                            <td width="150">
+                                                                <input type="text" class="input-xs" data-bind="value:ItemName,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="80">
+                                                                <input disabled="disabled" data-bind="value:Currency" />
+                                                            </td>
+                                                            <td width="80">
+                                                                <input type="text" class="input-xs" data-bind="value:UnitPrice,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="50">
+                                                                <input type="text" disabled="disabled" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs" data-bind="value:TotalAmount,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs" data-bind="value:OpenTotalAmount,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="160">
+                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="120">
+                                                                <button>查看使用记录</button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <hr />
+                                        <!--<label>其他费用</label>-->
+                                        <div class="row">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent1">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent1">删除行</button>
+                                                <span>
+                                                    <label class="control-label">按数量消耗合计(CNY)</label>
+                                                    <span style="color:red;" data-bind="text:sum.amountO()"></span>
+                                                </span>
+                                            </div>
+                                            <hr />
+                                            <div id="HtmlStringTemplate-gridview1" class="AdvancePayRequestLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="150">项目名称</th>
+                                                            <th width="80">币种</th>
+                                                            <th width="80">单价</th>
+                                                            <th width="50">数量</th>
+                                                            <th width="120">花费金额</th>
+                                                            <th width="120">可消耗数量</th>
+                                                            <th width="120">剩余可消耗数量</th>
+                                                            <td width="160">备注</td>
+                                                            <th width="120">查看使用记录</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:AdvancePayRequest.AdvancePayRequestLines">
+                                                        <tr data-bind="visible:$data.DetailType()==='C'||$data.DetailType()==='ByCount'">
+                                                            <th width="30" data-bind="text:$index()+1"></th>
+                                                            <td width="150">
+                                                                <input type="text" class="input-xs" data-bind="value:ItemName,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="80">
+                                                                <input disabled="disabled" data-bind="value:Currency" />
+                                                            </td>
+                                                            <td width="80">
+                                                                <input type="text" class="input-xs" data-bind="value:UnitPrice,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="50">
+                                                                <input type="text" disabled="disabled" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs" data-bind="value:TotalCount,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs" data-bind="value:OpenTotalCount,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="160">
+                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="120">
+                                                                <button>查看使用记录</button>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--指定消耗范围-->
+                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" data-bind="visible:!AdvanceUseLimitArr()[0].checked()">
+                                    <!---->
+                                    <div class="panel-tab">
+                                        <div class="row">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent3">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent3">删除行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent1">按部门</button>
+                                                <div class="btn btn-xs btn-default" style="width:60px;padding:0px;margin:0px;">
+                                                    <my-upload id="HtmlStringTemplate-upload5"
+                                                               params="element:'HtmlStringTemplate-upload5'
+                                                                           ,title:'批量导入'
+                                                                           ,uploadOptions:{url:'api/AdvancePayRequest/PostFileCheckUserInfo'}
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,ismultiple:false
+                                                                           ,successCallback:uploadComplatedEvent1">
+                                                    </my-upload>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div id="HtmlStringTemplate-gridview3" class="AdvancePayRequestLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="100">公司</th>
+                                                            <th width="120">部门</th>
+                                                            <th width="120">姓名</th>
+                                                            <th width="160">备注</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:AdvancePayRequest.AdvancePayRequestOriginators">
+                                                        <tr>
+                                                            <th width="30" data-bind="text:$index()+1"></th>
+
+                                                            <td width="100">
+                                                                <label data-bind="text:CompanyName"></label>
+                                                            </td>
+                                                            <td width="120">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectboxorg',bindField:$data.InvOrganizationName,bindTitle:'选择部门',selectEvent:$parent.selectOrganizationEvent2.bind($data,$data),
+                                                                           changedEvent:$parent.changeOrganizationEvent2,enable:!$parent.OrderEdit()"></my-inputselectbox>
+                                                            </td>
+                                                            <td width="120">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox3',bindField:$data.UserName,bindTitle:'选择人员',selectEvent:$parent.selectUserNameEvent.bind($data,$data),
+                                                                           changedEvent:$parent.changeUserNameEvent.bind($data,$data),enable:!$parent.OrderEdit()"></my-inputselectbox>
+                                                            </td>
+                                                            <td width="160">
+                                                                <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <textarea class="form-control input-xs" rows="2" data-bind="value:AdvancePayRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">创建人</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:AdvancePayRequest.Creator,disable:true">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">创建时间</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:AdvancePayRequest.CreateDate,disable:true">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">修改人</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:AdvancePayRequest.Updator,disable:true">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">修改时间</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:AdvancePayRequest.UpdateDate,disable:true">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

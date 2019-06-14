@@ -409,6 +409,42 @@ namespace SmartOffice
             其他工具,
 
         }
+
+        /// <summary>
+        /// 明细分类
+        /// </summary>
+        public enum emAdvancePayDetailType
+        {
+
+            [Value("C")]
+            [Description("按数量消耗")]
+            ByCount,
+
+            [Value("A")]
+            [Description("按金额消耗")]
+            ByAmount,
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public enum emAdvanceUseLimitType
+        {
+
+            [Value("C")]
+            [Description("公用")]
+            Common,
+
+            [Value("O")]
+            [Description("指定部门")]
+            SomeOrganization,
+
+            [Value("P")]
+            [Description("指定人员")]
+            SomePeople,
+
+        }
     }
 }
 

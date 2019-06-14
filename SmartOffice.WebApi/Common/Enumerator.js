@@ -674,4 +674,17 @@ var Enumerator = {
         { Code: "Sys", Name: "系统", },
         { Code: "Business", Name: "业务", },
     ]),
+
+    //指定使用范围
+    emAdvanceUseLimitType: ko.observableArray([
+        { Code: "Common", Name: "公用", },
+        { Code: "SomeOrganization", Name: "指定部门", },
+        { Code: "SomePeople", Name: "指定人员", },
+    ]),
+
+    //明细分类
+    emAdvancePayDetailType: ko.observableArray([
+        { Code: "ByCount", Name: "按数量消耗", },
+        { Code: "ByAmount", Name: "按金额消耗", },
+    ]),
 }

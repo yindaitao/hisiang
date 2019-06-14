@@ -49,6 +49,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AdvancePayRequest\AdvancePayRequest.cs" />
+    <Compile Include="AdvancePayRequest\AdvancePayRequestLine.cs" />
+    <Compile Include="AdvancePayRequest\AdvancePayRequestLines.cs" />
+    <Compile Include="AdvancePayRequest\AdvancePayRequestOriginator.cs" />
+    <Compile Include="AdvancePayRequest\AdvancePayRequestOriginators.cs" />
+    <Compile Include="AdvancePayRequest\IAdvancePayRequest.cs" />
+    <Compile Include="AdvancePayRequest\IAdvancePayRequestLine.cs" />
+    <Compile Include="AdvancePayRequest\IAdvancePayRequestLines.cs" />
+    <Compile Include="AdvancePayRequest\IAdvancePayRequestOriginator.cs" />
+    <Compile Include="AdvancePayRequest\IAdvancePayRequestOriginators.cs" />
     <Compile Include="Backlog\Backlog.cs" />
     <Compile Include="Backlog\IBacklog.cs" />
     <Compile Include="BorrowRequest\BorrowRequest.cs" />
@@ -204,6 +214,8 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="AdvancePay\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

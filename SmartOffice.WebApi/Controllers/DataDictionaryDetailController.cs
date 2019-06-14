@@ -51,6 +51,27 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 获取数据(通过Category)
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/DataDictionaryDetail/GetRecordsByCategory")]
+        public WebApiResponse GetRecordsByCategory(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new DataDictionaryDetailManager();
+                return manager.GetRecordsByCategory(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 删除数据
         /// </summary>
         /// <param name="request"></param>

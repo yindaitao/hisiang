@@ -404,9 +404,11 @@
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
     <Content Include="Scripts\zoomify\zoomify.min.js" />
-    <Content Include="Views\AdvancePayRequest\AdvancePayRequestList.css" />
+    <Content Include="Views\AdvancePayRequest\AdvancePayRequest.css" />
+    <Content Include="Views\AdvancePayRequest\AdvancePayRequest.html" />
     <Content Include="Views\AdvancePayRequest\AdvancePayRequestList.html" />
     <Content Include="Views\AdvancePayRequest\AdvancePayRequestListViewModel.js" />
+    <Content Include="Views\AdvancePayRequest\AdvancePayRequestViewModel.js" />
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
@@ -579,6 +581,7 @@
     <Content Include="Views\DataDictionary\DataDictionaryList.html" />
     <Content Include="Views\DataDictionary\DataDictionaryListViewModel.js" />
     <Content Include="Views\DataDictionary\DataDictionaryViewModel.js" />
+    <Content Include="Views\Models\AdvancePayRequestModel.js" />
     <Content Include="Views\Models\Base_DataDictionaryDetailModel.js" />
     <Content Include="Views\Models\Base_DataDictionaryModel.js" />
     <Content Include="Views\Models\RepaymentBorrowDetailLineModel.js" />
@@ -993,6 +996,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ApplicationOAuthProvider.cs" />
+    <Compile Include="Controllers\AdvancePayRequestController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\BorrowController.cs" />
     <Compile Include="Controllers\BorrowRequestController.cs" />
@@ -1056,7 +1060,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="App_Start\" />
     <Folder Include="components\MagicBox\gridView\img\" />
   </ItemGroup>
   <PropertyGroup>
