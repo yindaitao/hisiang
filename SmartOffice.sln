@@ -96,7 +96,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataBase", "DataBase", "{9A
 		DataStructures\MagicBox.System\DataDictionary\Base_DataDictionary.xml = DataStructures\MagicBox.System\DataDictionary\Base_DataDictionary.xml
 		DataStructures\MagicBox.System\DataDictionary\Base_DataDictionaryDetail.xml = DataStructures\MagicBox.System\DataDictionary\Base_DataDictionaryDetail.xml
 		DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml = DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml
-		Vat.xml = Vat.xml
+		DataStructures\MagicBox.System\DataDictionary\Vat.xml = DataStructures\MagicBox.System\DataDictionary\Vat.xml
 		DataStructures\MagicBox.System\DataDictionary\VehicleManagement.xml = DataStructures\MagicBox.System\DataDictionary\VehicleManagement.xml
 	EndProjectSection
 EndProject
