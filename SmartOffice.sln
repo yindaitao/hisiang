@@ -28,6 +28,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dlls", "Dlls", "{0F3C4D88-A
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStructures", "{11E37FE2-FA62-4165-BBDA-071C890B8390}"
 	ProjectSection(SolutionItems) = preProject
+		DataStructures\AdvancePay.xml = DataStructures\AdvancePay.xml
 		DataStructures\AdvancePayRequest.xml = DataStructures\AdvancePayRequest.xml
 		DataStructures\Backlog.xml = DataStructures\Backlog.xml
 		DataStructures\Borrow.xml = DataStructures\Borrow.xml
@@ -96,7 +97,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataBase", "DataBase", "{9A
 		DataStructures\MagicBox.System\DataDictionary\Base_DataDictionaryDetail.xml = DataStructures\MagicBox.System\DataDictionary\Base_DataDictionaryDetail.xml
 		DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml = DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml
 		Vat.xml = Vat.xml
-		VehicleManagement.xml = VehicleManagement.xml
+		DataStructures\MagicBox.System\DataDictionary\VehicleManagement.xml = DataStructures\MagicBox.System\DataDictionary\VehicleManagement.xml
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.Utilities", "SmartOffice.Utilities\SmartOffice.Utilities.csproj", "{4D703E97-8F0D-4473-ADBC-D534625C3BAF}"

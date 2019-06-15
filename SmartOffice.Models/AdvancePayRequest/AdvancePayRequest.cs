@@ -549,6 +549,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 税率
+        /// </summary>
+        [PropertyMapping(FieldName = "VatRate", DbType = typeof(Decimal))]
+        public System.Decimal VatRate
+        {
+            get { return this.GetPropertyValue<System.Decimal>("VatRate"); }
+            set { this.SetPropertyValue<System.Decimal>("VatRate", value); }
+        }
+        
+        /// <summary>
         /// 付费的客户公司Id
         /// </summary>
         [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]

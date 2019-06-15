@@ -134,6 +134,10 @@ namespace MagicBox.BusinessLogic
                                             requestType = "还款申请";
                                             templatejson = "RepaymentRequest.json";
                                             break;
+                                        case "AdvancePayRequest":
+                                            requestType = "预支报销申请";
+                                            templatejson = "AdvancePayRequest.json";
+                                            break;
                                         default:
                                             break;
                                     }

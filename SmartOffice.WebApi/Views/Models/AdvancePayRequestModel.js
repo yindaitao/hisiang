@@ -1401,6 +1401,21 @@ define([], function () {
 				}
 			}, self.VatName);
 			
+			//税率
+			self.VatRate = ko.observable(entity.VatRate);
+			self.VatRate.subscribe(function (oldValue) {
+				//todo
+			}, self.VatRate, "beforeChange");
+			self.VatRate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VatRate);
+			
 			//付费的客户公司Id
 			self.CompanyId = ko.observable(entity.CompanyId);
 			self.CompanyId.subscribe(function (oldValue) {

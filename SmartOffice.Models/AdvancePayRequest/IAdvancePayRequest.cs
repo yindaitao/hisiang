@@ -207,6 +207,11 @@ namespace SmartOffice.Models
         System.String  VatName { get; set; }
         
         /// <summary>
+        /// 税率
+        /// </summary>
+        System.Decimal  VatRate { get; set; }
+        
+        /// <summary>
         /// 付费的客户公司Id
         /// </summary>
         System.String  CompanyId { get; set; }
