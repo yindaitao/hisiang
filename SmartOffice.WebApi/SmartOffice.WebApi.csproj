@@ -409,6 +409,11 @@
     <Content Include="Views\AdvancePayRequest\AdvancePayRequestList.html" />
     <Content Include="Views\AdvancePayRequest\AdvancePayRequestListViewModel.js" />
     <Content Include="Views\AdvancePayRequest\AdvancePayRequestViewModel.js" />
+    <Content Include="Views\AdvancePay\AdvancePay.css" />
+    <Content Include="Views\AdvancePay\AdvancePay.html" />
+    <Content Include="Views\AdvancePay\AdvancePayList.html" />
+    <Content Include="Views\AdvancePay\AdvancePayListViewModel.js" />
+    <Content Include="Views\AdvancePay\AdvancePayViewModel.js" />
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
@@ -581,6 +586,7 @@
     <Content Include="Views\DataDictionary\DataDictionaryList.html" />
     <Content Include="Views\DataDictionary\DataDictionaryListViewModel.js" />
     <Content Include="Views\DataDictionary\DataDictionaryViewModel.js" />
+    <Content Include="Views\Models\AdvancePayModel.js" />
     <Content Include="Views\Models\AdvancePayRequestModel.js" />
     <Content Include="Views\Models\Base_DataDictionaryDetailModel.js" />
     <Content Include="Views\Models\Base_DataDictionaryModel.js" />
@@ -996,6 +1002,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ApplicationOAuthProvider.cs" />
+    <Compile Include="Controllers\AdvancePayController.cs" />
     <Compile Include="Controllers\AdvancePayRequestController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\BorrowController.cs" />

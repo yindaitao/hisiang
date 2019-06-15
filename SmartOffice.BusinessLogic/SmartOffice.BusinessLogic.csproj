@@ -77,6 +77,7 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AdvancePayManager.cs" />
     <Compile Include="AdvancePayRequestManager.cs" />
     <Compile Include="BacklogManager.cs" />
     <Compile Include="BusinesstravelManager.cs" />

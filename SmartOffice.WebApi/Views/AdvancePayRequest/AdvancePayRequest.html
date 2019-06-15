@@ -167,6 +167,21 @@
                             </div>
                             <div class="row">
                                 <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-sm-1">
+                                                <label class="control-label">收款公司</label>
+                                            </div>
+                                            <div class="col-sm-11">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:AdvancePayRequest.PayToCompanyName,bindTitle:'收款公司',selectEvent:selectOrganizationNameEvent4PayTo.bind(null,null),
+                                                                           changedEvent:changeOrganizationNameEvent4PayTo"></my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
                                     <div class="col-md-6">
                                         <div class="row">
                                             <div class="col-sm-2">
@@ -212,15 +227,17 @@
                                             <div class="col-sm-1">
                                                 <label class="control-label">上传票据</label>
                                             </div>
-                                            <div class="col-sm-11">
-                                                <my-upload id="HtmlStringTemplate-upload21" data-bind="visible:Common.Utilities.isEmpty(AdvancePayRequest.ImgName())"
+                                            <div class="col-sm-1">
+                                                <my-upload id="HtmlStringTemplate-upload21" data-bind="visible:!OrderEdit()"
                                                            params="element:'HtmlStringTemplate-upload21'
                                                                            ,title:'上传票据'
                                                                            ,uploadType:'.pdf'
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:uploadComplatedEvent">
+                                                    <!--Common.Utilities.isEmpty(AdvancePayRequest.ImgName())-->
                                                 </my-upload>
-                                                &nbsp;&nbsp;
+                                            </div>
+                                            <div class="col-sm-10">
                                                 <a data-bind="text:AdvancePayRequest.ImgName,attr:{href:AdvancePayRequest.Imgs()}" target="view_window"></a>
                                             </div>
                                         </div>

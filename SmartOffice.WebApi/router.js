@@ -21,6 +21,7 @@
         RepaymentListViewModel: "Views/Repayment/RepaymentListViewModel",
         VehicleManagementListViewModel: "Views/VehicleManagement/VehicleManagementListViewModel",
         AdvancePayRequestListViewModel: "Views/AdvancePayRequest/AdvancePayRequestListViewModel",
+        AdvancePayListViewModel: "Views/AdvancePay/AdvancePayListViewModel",
         DataDictionaryListViewModel: "Views/DataDictionary/DataDictionaryListViewModel"
     }
 });
@@ -44,6 +45,7 @@ define([
     'RepaymentListViewModel',
     'VehicleManagementListViewModel',
     'AdvancePayRequestListViewModel',
+    'AdvancePayListViewModel',
     'DataDictionaryListViewModel',
     'Views/Common.js',
 ], function (
@@ -66,6 +68,7 @@ define([
     RepaymentListViewModel,
     VehicleManagementListViewModel,
     AdvancePayRequestListViewModel,
+    AdvancePayListViewModel,
     DataDictionaryListViewModel) {
         return new function () {
             var self = this;
@@ -298,6 +301,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/AdvancePayRequest/AdvancePayRequestList.html",
                             factory: AdvancePayRequestListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "AdvancePayList":
+                        //预支单（财务）
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/AdvancePay/AdvancePayList.html",
+                            factory: AdvancePayListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

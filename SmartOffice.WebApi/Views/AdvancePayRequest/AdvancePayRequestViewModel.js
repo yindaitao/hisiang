@@ -339,6 +339,19 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         //保存前验证
+                        if (Common.Utilities.isEmpty(self.AdvancePayRequest.DocDate())) {
+                            app.message("请选择预支日期");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.AdvancePayRequest.CostTypeCode())) {
+                            app.message("请选择预费用类型");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.AdvancePayRequest.AdvancePayType())) {
+                            app.message("请选择预支付方式");
+                            return false;
+                        }
+
                         if (Common.Utilities.isEmpty(self.AdvancePayRequest.InvCompanyId())) {
                             app.message("请选择所属分公司");
                             return false;
@@ -347,9 +360,19 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                             app.message("请选择所属部门");
                             return false;
                         }
+                        if (Common.Utilities.isEmpty(self.AdvancePayRequest.VatCode())) {
+                            app.message("请选择发票类型");
+                            return false;
+                        }
                         if (self.AdvancePayRequest.AdvancePayRequestLines().length <= 0) {
                             app.message("请添加预支报销明细");
                             return false;
+                        }
+                        if (self.AdvancePayRequest.AdvanceUseLimitType() !== "Common") {
+                            if (self.AdvancePayRequest.AdvancePayRequestOriginators().length <= 0) {
+                                app.message("请指定消耗部门或者人员");
+                                return false;
+                            }
                         }
                         //验证明细内容-报销明细
                         var isNull = false;
