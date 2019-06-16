@@ -207,13 +207,13 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="checkbox-custom checkbox-default">
-                                                    <input id="Common" type="checkbox" data-bind="checked:AdvanceUseLimitArr()[0].checked(),click:CheckBoxClick.bind($data,AdvanceUseLimitArr()[0].Code.toString())" /><label for="Common">公用</label>
+                                                    <input id="Common" type="checkbox" data-bind="click:CheckBoxClick.bind($data,AdvanceUseLimitArr()[0].Code.toString()),checked:AdvanceUseLimitArr()[0].checked(),event:{change:checkOnChange}" /><label for="Common">公用</label>
                                                 </div>
                                                 <div class="checkbox-custom checkbox-default">
-                                                    <input id="SomeOrganization" type="checkbox" data-bind="checked:AdvanceUseLimitArr()[1].checked(),click:CheckBoxClick.bind($data,AdvanceUseLimitArr()[1].Code.toString())" /><label for="SomeOrganization">指定部门</label>
+                                                    <input id="SomeOrganization" type="checkbox" data-bind="click:CheckBoxClick.bind($data,AdvanceUseLimitArr()[1].Code.toString()),checked:AdvanceUseLimitArr()[1].checked(),event:{change:checkOnChange}" /><label for="SomeOrganization">指定部门</label>
                                                 </div>
                                                 <div class="checkbox-custom checkbox-default">
-                                                    <input id="SomePeople" type="checkbox" data-bind="checked:AdvanceUseLimitArr()[2].checked(),click:CheckBoxClick.bind($data,AdvanceUseLimitArr()[2].Code.toString())" /><label for="SomePeople">指定人员</label>
+                                                    <input id="SomePeople" type="checkbox" data-bind="click:CheckBoxClick.bind($data,AdvanceUseLimitArr()[2].Code.toString()),checked:AdvanceUseLimitArr()[2].checked(),event:{change:checkOnChange}" /><label for="SomePeople">指定人员</label>
                                                 </div>
                                             </div>
                                         </div>

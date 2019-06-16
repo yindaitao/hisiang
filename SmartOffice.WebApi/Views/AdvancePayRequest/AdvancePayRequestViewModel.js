@@ -59,6 +59,10 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                 { Code: 'SomeOrganization', Name: '指定部门', checked: ko.observable(false) },
                 { Code: 'SomePeople', Name: '指定人员', checked: ko.observable(false) }
             ]);
+            self.checkOnChange = function (_$data, value) {
+                value.target.checked = true;
+                return true;
+            };
             self.CheckBoxClick = function (_$data, value) {
                 ko.utils.arrayForEach(self.AdvanceUseLimitArr(), function (item, index) {
                     if (_$data === item.Code) {
@@ -505,6 +509,13 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                         }
                     });
 
+                    //公用删除指定
+                    if (self.AdvanceUseLimitArr()[0].checked() && self.AdvancePayRequest.AdvancePayRequestOriginators().length > 0) {
+                        console.log("YYYTTTRREEWWQQQQ");
+                        ko.utils.arrayForEach(self.AdvancePayRequest.AdvancePayRequestOriginators(), function (item, index) {
+                            item.UIStatus("Delete");
+                        });
+                    }
 
 
                     //主表金额重新赋值

@@ -205,7 +205,7 @@
     </Table>
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="AdvancePayRequest" ObjectName="预支申请" TableName="AdvancePayRequest" NameSpace="AdvancePayRequest" IsLog="Yes">
+    <Object ObjectType="Document" ObjectCode="AdvancePayRequest" ObjectName="预支申请" TableName="AdvancePayRequest" NameSpace="AdvancePayRequest" IsLog="Yes" IsApprove="Yes">
       <ChildTables>
         <ChildTable ParentTableName="AdvancePayRequest" ChildTableName="AdvancePayRequestOriginator">
           <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>

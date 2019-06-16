@@ -117,48 +117,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 是否复核
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsInspectAgain", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emIsRepaymentBorrow IsInspectAgain
-        {
-            get { return this.GetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsInspectAgain"); }
-            set { this.SetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsInspectAgain", value); }
-        }
-        
-        /// <summary>
-        /// 复核人Id
-        /// </summary>
-        [PropertyMapping(FieldName = "InspectUserId", DbType = typeof(Int32))]
-        public System.Int32? InspectUserId
-        {
-            get { return this.GetPropertyValue<System.Int32?>("InspectUserId"); }
-            set { this.SetPropertyValue<System.Int32?>("InspectUserId", value); }
-        }
-        
-        /// <summary>
-        /// 复核人名称
-        /// </summary>
-        [PropertyMapping(FieldName = "InspectUserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "InspectUserId", RightField = "UserId")]
-        public System.String InspectUserName
-        {
-            get { return this.GetPropertyValue<System.String>("InspectUserName"); }
-            set { this.SetPropertyValue<System.String>("InspectUserName", value); }
-        }
-        
-        /// <summary>
-        /// 最终状态
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "FinalState", DbType = typeof(String), DefaultValue = "W")]
-        public Enumerator.emFinalState FinalState
-        {
-            get { return this.GetPropertyValue<Enumerator.emFinalState>("FinalState"); }
-            set { this.SetPropertyValue<Enumerator.emFinalState>("FinalState", value); }
-        }
-        
-        /// <summary>
         /// 明细分类
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

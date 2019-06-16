@@ -30,6 +30,32 @@ define(['Enumerator', 'AdvancePayModel', 'ChooseFormList', 'ImageListShow'],
             //收款核销
             self.AdvancePay = new myModel.AdvancePay({});
 
+            //是否有复核权限
+            self.iscfo = ko.observable(false);
+            if (app.user.isCFO() === "Yes" || app.user.userType() === "Manager") {
+                self.iscfo(true);
+            }
+
+            //用户类型
+            self.UserType = app.user.userType();
+
+            //是否复核
+            self.IsInspectAgainFlag = ko.observable(false);
+            self.IsInspectAgainFlag.subscribe(function (val) {
+                if (self.AdvancePay.IsInspectAgain() === "No" || self.AdvancePay.IsInspectAgain() === "N") {
+                    if (val) {
+                        app.message("确定复核?", "YesNo", function (result) {
+                            if (result) {
+                                self.DoInspectAgain();
+                            }
+                            else {
+                                self.IsInspectAgainFlag(false);
+                            }
+                        });
+                    }
+                }
+            });
+
             //列表
             self.AdvancePayLineGridView = new MagicBox.GridView();
             //列表1【报销明细】
@@ -321,6 +347,10 @@ define(['Enumerator', 'AdvancePayModel', 'ChooseFormList', 'ImageListShow'],
                             if (result) {
                                 app.loading(true);
                                 self.AdvancePay.Canceled("Yes");
+                                self.AdvancePay.ApproveStatus("Rejected");
+                                self.AdvancePay.FinalState("Finish");
+                                self.AdvancePay.UpdatorId(app.user.userId());
+                                self.AdvancePay.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.AdvancePay.UIStatus("Modify");
                                 self.saveEvent();
                             }
@@ -328,6 +358,38 @@ define(['Enumerator', 'AdvancePayModel', 'ChooseFormList', 'ImageListShow'],
                     } catch (e) {
                         app.message(e);
                     }
+                };
+
+                //完结事件(完结处理)
+                self.finalEvent = function () {
+                    try {
+                        app.message("确认要完结此数据？", "YesNo", function (result) {
+                            if (result) {
+                                app.loading(true);
+                                self.AdvancePay.Canceled("No");
+                                self.AdvancePay.Closed("Yes");
+                                self.AdvancePay.DocStatus("Close");
+                                self.AdvancePay.ApproveStatus("Approved");
+                                self.AdvancePay.FinalState("Finish");
+                                self.AdvancePay.UIStatus("Modify");
+                                self.AdvancePay.UpdatorId(app.user.userId());
+                                self.AdvancePay.UpdateDate(new Date().format("yyyy-MM-dd"));
+                                self.saveEvent();
+                            }
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //复核处理
+                self.DoInspectAgain = function () {
+                    app.loading(true);
+                    self.AdvancePay.IsInspectAgain("Yes");
+                    self.AdvancePay.InspectUserId(app.user.userId());
+                    self.AdvancePay.InspectUserName(app.user.userName());
+                    self.AdvancePay.UIStatus("Modify");
+                    self.saveEvent();
                 };
 
                 //被删除行的集合
@@ -509,10 +571,7 @@ define(['Enumerator', 'AdvancePayModel', 'ChooseFormList', 'ImageListShow'],
 
                     //主表金额重新赋值
                     self.AdvancePay.Amount(self.sum.amount());//预支报销总金额
-                    var submitUrl = "api/AdvancePay/Add";
-                    if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                        submitUrl = "api/AdvancePay/ManagerAdd";
-                    }
+                    var submitUrl = "api/AdvancePay/Save";
                     app.loading(true);
                     Common.Utilities.ajax(submitUrl, ko.toJSON(self.AdvancePay),
                         //执行成功

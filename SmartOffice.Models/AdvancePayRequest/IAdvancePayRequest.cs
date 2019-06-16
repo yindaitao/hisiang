@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 预支申请
     /// </summary>
-    public interface IAdvancePayRequest : IBusinessObjectBase , IDocument
+    public interface IAdvancePayRequest : IBusinessObjectBase , IDocument, IApprove
     {
         #region properties
         
@@ -20,21 +20,6 @@ namespace SmartOffice.Models
         /// 更新人名称
         /// </summary>
         System.String  Updator { get; set; }
-        
-        /// <summary>
-        /// 审批
-        /// </summary>
-        Enumerator.emYesOrNo  Approve { get; set; }
-        
-        /// <summary>
-        /// 审批状态
-        /// </summary>
-        Enumerator.emApproveStatus?  ApproveStatus { get; set; }
-        
-        /// <summary>
-        /// 审批意见
-        /// </summary>
-        System.String  ApproveComments { get; set; }
         
         /// <summary>
         /// 标记审批中

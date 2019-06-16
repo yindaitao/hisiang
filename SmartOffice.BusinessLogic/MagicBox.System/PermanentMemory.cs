@@ -482,6 +482,130 @@ namespace MagicBox.BusinessLogic
                         }
                         #endregion
                         break;
+                    case "AdvancePayRequest"://预支
+                        #region 还款
+                        switch ((bo as IApprove).ApproveStatus)
+                        {
+                            //审批通过后
+                            case Core.Data.Enumerator.emApproveStatus.Approved:
+                                //保存还款单
+                                IAdvancePayRequest AdvancePayrequest = (bo as IAdvancePayRequest);
+                                AdvancePayrequest.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                AdvancePayrequest.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                var ret = parser.Save<IAdvancePayRequest>(AdvancePayrequest);
+                                if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                AdvancePay AdvancePay = new AdvancePay();
+                                AdvancePay.DocNum = AdvancePayrequest.DocNum;
+                                AdvancePay.Amount = AdvancePayrequest.Amount;
+                                AdvancePay.BaseType = AdvancePayrequest.ObjectType;
+                                AdvancePay.CreateDate = AdvancePayrequest.CreateDate;
+                                AdvancePay.Creator = AdvancePayrequest.Creator;
+                                AdvancePay.CreatorId = AdvancePayrequest.CreatorId;
+                                AdvancePay.DocDate = AdvancePayrequest.DocDate;
+                                AdvancePay.PayType = AdvancePayrequest.PayType;
+                                AdvancePay.AdvancePayType = AdvancePayrequest.AdvancePayType;
+                                AdvancePay.AdvancePayTypeName = AdvancePayrequest.AdvancePayTypeName;
+
+                                AdvancePay.AccountNumber = AdvancePayrequest.AccountNumber;
+                                AdvancePay.AcceptingUnit = AdvancePayrequest.AcceptingUnit;
+                                AdvancePay.FinalState = AdvancePayrequest.FinalState;
+                                AdvancePay.ImgName = AdvancePayrequest.ImgName;
+                                AdvancePay.Imgs = AdvancePayrequest.Imgs;
+                                AdvancePay.AdvancePayDate = AdvancePayrequest.AdvancePayDate;
+                                AdvancePay.CostTypeCode = AdvancePayrequest.CostTypeCode;
+                                AdvancePay.CostTypeName = AdvancePayrequest.CostTypeName;
+                                AdvancePay.PayToCompanyId = AdvancePayrequest.PayToCompanyId;
+                                AdvancePay.PayToCompanyName = AdvancePayrequest.PayToCompanyName;
+                                AdvancePay.ItemStatus = AdvancePayrequest.ItemStatus;
+                                AdvancePay.OpenAmount = AdvancePayrequest.OpenAmount;
+                                AdvancePay.CloseAmount = AdvancePayrequest.CloseAmount;
+                                AdvancePay.OpenCount = AdvancePayrequest.OpenCount;
+                                AdvancePay.CloseCount = AdvancePayrequest.CloseCount;
+                                AdvancePay.isPay = AdvancePayrequest.isPay;
+                                AdvancePay.Instructions = AdvancePayrequest.Instructions;
+                                AdvancePay.AdvanceUseLimitType = AdvancePayrequest.AdvanceUseLimitType;
+                                AdvancePay.AdvanceUseLimit = AdvancePayrequest.AdvanceUseLimit;
+                                AdvancePay.AdvanceUseLimitName = AdvancePayrequest.AdvanceUseLimitName;
+                                AdvancePay.VatCode = AdvancePayrequest.VatCode;
+                                AdvancePay.VatName = AdvancePayrequest.VatName;
+                                AdvancePay.VatRate = AdvancePayrequest.VatRate;
+
+                                AdvancePay.OrganizationCode = AdvancePayrequest.OrganizationCode;
+                                AdvancePay.OrganizationName = AdvancePayrequest.OrganizationName;
+                                AdvancePay.InvOrganizationCode = AdvancePayrequest.InvOrganizationCode;
+                                AdvancePay.InvOrganizationName = AdvancePayrequest.InvOrganizationName;
+                                AdvancePay.InvCompanyId = AdvancePayrequest.InvCompanyId;
+                                AdvancePay.InvCompanyName = AdvancePayrequest.InvCompanyName;
+                                AdvancePay.CompanyId = AdvancePayrequest.CompanyId;
+                                AdvancePay.OrganizationCode = AdvancePayrequest.OrganizationCode;
+                                AdvancePay.OrganizationName = AdvancePayrequest.OrganizationName;
+                                AdvancePay.Remarks = AdvancePayrequest.Remarks;
+                                AdvancePay.BaseEntry = AdvancePayrequest.DocEntry;
+                                AdvancePay._IsApproving = AdvancePayrequest._IsApproving;
+                                foreach (var item in AdvancePayrequest.AdvancePayRequestLines)//还款明细
+                                {
+                                    var newItem = AdvancePay.AdvancePayLines.New();
+                                    newItem.DocEntry = item.DocEntry;
+                                    newItem.LineNum = item.LineNum;
+                                    newItem.Version = item.Version;
+                                    newItem.Remarks = item.Remarks;
+                                    newItem.LineStatus = item.LineStatus;
+                                    newItem.Closed = item.Closed;
+                                    newItem.Canceled = item.Canceled;
+                                    newItem.Amount = item.Amount;
+                                    newItem.DetailType = item.DetailType;
+                                    newItem.Currency = item.Currency;
+                                    newItem.UnitPrice = item.UnitPrice;
+                                    newItem.Amount = item.Amount;
+                                    newItem.TotalAmount = item.TotalAmount;
+                                    newItem.OpenTotalAmount = item.OpenTotalAmount;
+
+                                    newItem.Count = item.Count;
+                                    newItem.TotalCount = item.TotalCount;
+                                    newItem.OpenTotalCount = item.OpenTotalCount;
+                                    newItem.ItemName = item.ItemName;
+                                }
+
+                                foreach (var item in AdvancePayrequest.AdvancePayRequestOriginators)//还款明细
+                                {
+                                    var newItem = AdvancePay.AdvancePayOriginators.New();
+                                    newItem.DocEntry = item.DocEntry;
+                                    newItem.LineNum = item.LineNum;
+                                    newItem.Version = item.Version;
+                                    newItem.Remarks = item.Remarks;
+                                    newItem.LineStatus = item.LineStatus;
+                                    newItem.Closed = item.Closed;
+                                    newItem.Canceled = item.Canceled;
+                                    newItem.Amount = item.Amount;
+                                    newItem.CompanyCode = item.CompanyCode;
+                                    newItem.CompanyName = item.CompanyName;
+                                    newItem.OrganizationCode = item.OrganizationCode;
+                                    newItem.Amount = item.Amount;
+                                    newItem.OrganizationName = item.OrganizationName;
+                                    newItem.UserId = item.UserId;
+
+                                    newItem.UserName = item.UserName;
+                                    newItem.Amount = item.Amount;
+                                    newItem.OpenCount = item.OpenCount;
+                                }
+
+                                var result = parser.Save<AdvancePay>(AdvancePay);
+                                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                                break;
+                            case Core.Data.Enumerator.emApproveStatus.Pending:
+                                break;
+                            //拒绝
+                            case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                var request1 = (bo as IAdvancePayRequest);
+                                request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
+                                var result1 = parser.Save<IAdvancePayRequest>(request1);
+                                if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
+                                break;
+                            default:
+                                break;
+                        }
+                        #endregion
+                        break;
                     default:
                         break;
                 }
