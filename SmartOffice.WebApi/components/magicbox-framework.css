@@ -48,3 +48,24 @@ input.icontree {
     background: url(../Images/scroll_pane_tree.png) no-repeat right 4px;
     cursor: pointer;
 }
+
+
+.topline {
+    border-top: 1px solid #ccc;
+}
+
+.leftline {
+    border-left: 1px solid #ccc;
+}
+
+.rightline {
+    border-right: 1px solid #ccc;
+}
+
+.bottomline {
+    border-bottom: 1px solid #ccc;
+}
+
+.border {
+    border: 1px solid #ccc;
+}

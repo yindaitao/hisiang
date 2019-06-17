@@ -22,6 +22,7 @@
         VehicleManagementListViewModel: "Views/VehicleManagement/VehicleManagementListViewModel",
         AdvancePayRequestListViewModel: "Views/AdvancePayRequest/AdvancePayRequestListViewModel",
         AdvancePayListViewModel: "Views/AdvancePay/AdvancePayListViewModel",
+        test4devrListViewModel: "Views/test4devr/test4devrListViewModel",
         DataDictionaryListViewModel: "Views/DataDictionary/DataDictionaryListViewModel"
     }
 });
@@ -46,6 +47,7 @@ define([
     'VehicleManagementListViewModel',
     'AdvancePayRequestListViewModel',
     'AdvancePayListViewModel',
+    'test4devrListViewModel',
     'DataDictionaryListViewModel',
     'Views/Common.js',
 ], function (
@@ -69,6 +71,7 @@ define([
     VehicleManagementListViewModel,
     AdvancePayRequestListViewModel,
     AdvancePayListViewModel,
+    test4devrListViewModel,
     DataDictionaryListViewModel) {
         return new function () {
             var self = this;
@@ -325,6 +328,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/DataDictionary/DataDictionaryList.html",
                             factory: DataDictionaryListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "test4devr":
+                        //测试页面
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/test4devr/test4devrList.html",
+                            factory: test4devrListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }
