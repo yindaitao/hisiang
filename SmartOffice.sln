@@ -30,6 +30,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\AdvancePay.xml = DataStructures\AdvancePay.xml
 		DataStructures\AdvancePayRequest.xml = DataStructures\AdvancePayRequest.xml
+		DataStructures\AdvPayRqtUseLog.xml = DataStructures\AdvPayRqtUseLog.xml
 		DataStructures\Backlog.xml = DataStructures\Backlog.xml
 		DataStructures\Borrow.xml = DataStructures\Borrow.xml
 		DataStructures\BorrowRequest.xml = DataStructures\BorrowRequest.xml

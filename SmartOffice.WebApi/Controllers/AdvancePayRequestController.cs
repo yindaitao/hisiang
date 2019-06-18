@@ -263,6 +263,21 @@ namespace SmartOffice.WebApi.Controllers
         }
 
 
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/AdvancePayRequest/GetAdvancePayRequestLines")]
+        public WebApiResponse GetAdvancePayRequestLines(WebApiRequest request)
+        {
+            var manager = new AdvancePayRequestManager();
+            return new WebApiResponse() { RecordCount = 0, data = null };
+        }
+
+
         private string urlconvertor(string imagesurl1)
         {
             string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录

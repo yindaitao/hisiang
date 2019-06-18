@@ -437,6 +437,11 @@
     <Content Include="Views\AdvancePay\AdvancePayList.html" />
     <Content Include="Views\AdvancePay\AdvancePayListViewModel.js" />
     <Content Include="Views\AdvancePay\AdvancePayViewModel.js" />
+    <Content Include="Views\AdvPayRqtUseLog\AdvPayRqtUseLog.css" />
+    <Content Include="Views\AdvPayRqtUseLog\AdvPayRqtUseLog.html" />
+    <Content Include="Views\AdvPayRqtUseLog\AdvPayRqtUseLogList.html" />
+    <Content Include="Views\AdvPayRqtUseLog\AdvPayRqtUseLogListViewModel.js" />
+    <Content Include="Views\AdvPayRqtUseLog\AdvPayRqtUseLogViewModel.js" />
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
@@ -611,6 +616,7 @@
     <Content Include="Views\DataDictionary\DataDictionaryViewModel.js" />
     <Content Include="Views\Models\AdvancePayModel.js" />
     <Content Include="Views\Models\AdvancePayRequestModel.js" />
+    <Content Include="Views\Models\AdvPayRqtUseLogModel.js" />
     <Content Include="Views\Models\Base_DataDictionaryDetailModel.js" />
     <Content Include="Views\Models\Base_DataDictionaryModel.js" />
     <Content Include="Views\Models\RepaymentBorrowDetailLineModel.js" />

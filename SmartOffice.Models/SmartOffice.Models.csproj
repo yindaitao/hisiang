@@ -69,6 +69,8 @@
     <Compile Include="AdvancePay\IAdvancePayLines.cs" />
     <Compile Include="AdvancePay\IAdvancePayOriginator.cs" />
     <Compile Include="AdvancePay\IAdvancePayOriginators.cs" />
+    <Compile Include="AdvPayRqtUseLog\AdvPayRqtUseLog.cs" />
+    <Compile Include="AdvPayRqtUseLog\IAdvPayRqtUseLog.cs" />
     <Compile Include="Backlog\Backlog.cs" />
     <Compile Include="Backlog\IBacklog.cs" />
     <Compile Include="BorrowRequest\BorrowRequest.cs" />

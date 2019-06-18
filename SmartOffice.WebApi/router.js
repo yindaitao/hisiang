@@ -23,7 +23,8 @@
         AdvancePayRequestListViewModel: "Views/AdvancePayRequest/AdvancePayRequestListViewModel",
         AdvancePayListViewModel: "Views/AdvancePay/AdvancePayListViewModel",
         test4devrListViewModel: "Views/test4devr/test4devrListViewModel",
-        DataDictionaryListViewModel: "Views/DataDictionary/DataDictionaryListViewModel"
+        DataDictionaryListViewModel: "Views/DataDictionary/DataDictionaryListViewModel",
+        AdvPayRqtUseLogListViewModel: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogListViewModel"
     }
 });
 define([
@@ -49,7 +50,8 @@ define([
     'AdvancePayListViewModel',
     'test4devrListViewModel',
     'DataDictionaryListViewModel',
-    'Views/Common.js',
+    'AdvPayRqtUseLogListViewModel',
+    'Views/Common.js'
 ], function (
     CompanyListViewModel,
     ReimbursementRequestListViewModel,
@@ -72,7 +74,8 @@ define([
     AdvancePayRequestListViewModel,
     AdvancePayListViewModel,
     test4devrListViewModel,
-    DataDictionaryListViewModel) {
+    DataDictionaryListViewModel,
+    AdvPayRqtUseLogListViewModel) {
         return new function () {
             var self = this;
 
@@ -340,6 +343,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/test4devr/test4devrList.html",
                             factory: test4devrListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "AdvPayRqtUseLogList":
+                        //测试页面
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogList.html",
+                            factory: AdvPayRqtUseLogListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

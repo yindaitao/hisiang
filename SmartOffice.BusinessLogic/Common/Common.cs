@@ -40,23 +40,42 @@ namespace MagicBox.BusinessLogic
         {
             var cri = new Criteria();
             cri.QueryString = @"with org (Code,[Name],Parent)
-as(
-select Code,[Name],Parent from Organization where Parent=(select Organization from [User] where UserId='{0}') or Code=(select Organization from [User] where UserId='{0}')
-union all
-select o.Code,o.Name,o.Parent from Organization as o
-join org on o.Parent=org.Code
-)
-select * from [User] where Organization in (select DISTINCT   code from org)";
+                                as(
+                                    select Code,[Name],Parent from Organization where Parent=(select Organization from [User] where UserId='{0}') or Code=(select Organization from [User] where UserId='{0}')
+                                    union all
+                                    select o.Code,o.Name,o.Parent from Organization as o
+                                    join org on o.Parent=org.Code
+                                )
+                                select * from [User] where Organization in (select DISTINCT   code from org)";
             cri.QueryString = string.Format(cri.QueryString, CurrentUserId.ToString());
-
             var parser = new BusinessObjectParser();
             DataTable dt = parser.Search(cri);
             string[] ary = Array.ConvertAll<System.Data.DataRow, string>(dt.Rows.Cast<DataRow>().ToArray(), r => r["UserId"].ToString());
             return ary;
-            //string result = "'"+string.Join("','",ary)+"'";
-            //return result;
         }
 
+        /// <summary>
+        /// 获取组织架构下所有用户
+        /// </summary>
+        /// <param name="Code"></param>
+        /// <returns></returns>
+        public static DataTable GetOrganizationUserByOrgCode(string Code)
+        {
+            var cri = new Criteria();
+            StringBuilder sqlStr = new StringBuilder();
+            sqlStr.Append("with org (Code,[Name],Parent)");
+            sqlStr.Append("as (");
+            sqlStr.Append("select Code,[Name],ParentId from Organization where ParentId=(select Code from Organization where Code='" + Code + "') or Code=(select Code from Organization where Code='" + Code + "')");
+            sqlStr.Append("union all");
+            sqlStr.Append("select o.Code,o.Name,o.ParentId from Organization as o");
+            sqlStr.Append("join org on o.ParentId=org.Code");
+            sqlStr.Append(")");
+            sqlStr.Append("select * from [User] where OrganizationCode in (select DISTINCT   code from org)");
+            cri.QueryString = sqlStr.ToString();
+            var parser = new BusinessObjectParser();
+            DataTable dt = parser.Search(cri);
+            return dt;
+        }
 
         /// <summary>
         /// 获取模板

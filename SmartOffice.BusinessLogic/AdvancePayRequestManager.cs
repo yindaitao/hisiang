@@ -242,5 +242,77 @@ namespace SmartOffice.BusinessLogic
                 data = "successfully"
             };
         }
+
+        /// <summary>
+        /// 查询有权消耗的公用资源
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetAdvancePayRequestLines(WebApiRequest request, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            //主表初筛
+            var cri = new Criteria();
+            cri.LoadChildren = emLoadChildren.Load;
+            var con = cri.Conditions.New();
+            con.FieldName = "Canceled";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "N";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "Closed";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "Y";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "DocStatus";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "C";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "FinalState";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "F";
+            var result = parser.Search<AdvancePayRequest>(cri);
+            if (result.ResultFlag)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
+            var lstMain = result.BusinessObjects.ToList();
+            if (lstMain == null || lstMain.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
+            List<AdvancePayRequestLine> lstapLines = new List<AdvancePayRequestLine>();
+            foreach (var item in lstMain)
+            {
+                if (item.AdvanceUseLimit == "Common")
+                {
+                    foreach (var itemAPP in item.AdvancePayRequestLines)
+                    {
+                        lstapLines.Add(itemAPP);
+                    }
+                }
+                else
+                {
+                    //验证当前账号是否有权消耗
+                    if (item.AdvanceUseLimit == "SomeOrganization")
+                    {
+                        //所有子部门及部门下所有用户
+                        cri = new Criteria();
+                        con = cri.Conditions.New();
+
+
+                    }
+                    if (item.AdvanceUseLimit == "SomePeople")
+                    {
+
+                    }
+                }
+            }
+            var _cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            return new WebApiResponse() { RecordCount = 0, data = null };
+        }
     }
 }
