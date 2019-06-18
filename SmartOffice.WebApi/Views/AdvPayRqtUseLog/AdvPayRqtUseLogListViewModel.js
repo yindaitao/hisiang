@@ -50,95 +50,93 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                             ]
                         }
                     };
-                    Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(criteria), function (response) {
-                        if (response.RecordCount >= 1) {
-                            console.log(response.data);
-                            var jqgriddata = {
-                                total: response.RecordCount,
-                                page: 1,
-                                records: response.RecordCount,
-                                costtime: 100,
-                                rows: response.data
-                            };
-                            self.dataCollections = jqgriddata;
-                            $("#" + self.modelId + "-gridTable").jqGrid("clearGridData", true).trigger("reloadGrid");
-                            $("#" + self.modelId + "-gridTable").jqGrid('setGridParam', {
-                                datatype: "jsonstring",
-                                datastr: JSON.stringify(jqgriddata)
-                            }).trigger("reloadGrid");
-                            $("#" + self.modelId + "-gridTable").jqGrid('setGridWidth', 850, false);
-                            app.loading(false);
-                        }
-                        //flagData(true);
-                    }, function (error) {
-                        throw error;
-                    });
+
+                    //$("#" + self.modelId + "-gridTable").jqGrid("clearGridData", true).trigger("reloadGrid");
+                    //$("#" + self.modelId + "-gridTable").jqGrid('setGridParam', {
+                    //    datatype: "jsonstring",
+                    //    datastr: JSON.stringify(jqgriddata)
+                    //}).trigger("reloadGrid");
                     $("#" + self.modelId + "-gridTable").jqGrid({
-                        //url: window.location.href + 'api/ReimbursementRequest/GetRecords?' + JSON.stringify(criteria),
-                        data: {},//jqgriddata,
+                        url: window.location.href + 'api/AdvancePayRequest/GetAdvancePayRequestLines',
+                        postData: {
+                            LoadChildren: "NoLoad",
+                            Conditions: [],
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        },
+                        mtype: "POST",
                         datatype: "json",
                         height: $(window).height() - 550,
                         autowidth: true,
                         colModel: [
-                            { label: "数据库表名", name: "AcceptingUnit", index: "AcceptingUnit", width: 300 },
+                            { label: "主键", name: "DocEntry", index: "DocEntry", width: 150, hidden: true },
+                            { label: "行号", name: "LineNum", index: "LineNum", width: 150, hidden: true },
+                            { label: "项目名称", name: "ItemName", index: "ItemName", width: 150 },
                             {
-                                label: "记录数", name: "Amount", index: "Amount", width: 120, align: "center",
+                                label: "消耗类型", name: "DetailType", index: "DetailType", width: 120, align: "center",
                                 formatter: function (cellvalue, options, rowObject) {
-                                    return cellvalue + "条";
+                                    if (cellvalue === "ByCount") {
+                                        return "<span style='color:blue;padding:2px;'>按数量消耗</span>";
+                                    }
+                                    if (cellvalue === "ByAmount") {
+                                        return "<span style='color:red;padding:2px;'>按金额消耗</span>";
+                                    }
                                 }
                             },
-                            { label: "使用大小", name: "CompanyName", index: "CompanyName", width: 120, align: "center" },
-                            { label: "索引所使使用大小", name: "CostTypeName", index: "CostTypeName", width: 120, align: "center" },
-                            { label: "未用的空间量", name: "InvOrganizationName", index: "InvOrganizationName", width: 120, align: "center" },
-                            { label: "说明", name: "PayToCompanyName", index: "PayToCompanyName", width: 500 }
+                            { label: "花费金额", name: "Amount", index: "Amount", width: 120, align: "right" },
+                            { label: "单价", name: "UnitPrice", index: "UnitPrice", width: 80, align: "right" },
+                            { label: "数量", name: "Count", index: "Count", width: 80, align: "right" },
+                            { label: "可用金额", name: "TotalAmount", index: "TotalAmount", width: 100, align: "right", hidden: false },
+                            { label: "剩余可用金额", name: "OpenTotalAmount", index: "OpenTotalAmount", width: 100, align: "right", hidden: false },
+                            { label: "可用数量", name: "TotalCount", index: "TotalCount", width: 100, align: "right", hidden: false },
+                            { label: "剩余可用数量", name: "OpenTotalCount", index: "OpenTotalCount", width: 100, align: "right", hidden: false }
                         ],
                         loadonce: true,
                         viewrecords: true,
                         pager: "#" + self.modelId + "-gridPager",
-                        rowNum: "1000",
+                        rowNum: "30",
                         shrinkToFit: false,
                         subGrid: true,
                         subGridRowExpanded: function (subgrid_id, row_id) {
                             //var tableName = GetJqGridValue("#gridTable", row_id, "name");
                             var subgrid_table_id = subgrid_id + "_t";
-                            var tabhtml = '<ul id="HtmlStringTemplate-tabs" class="nav nav-tabs"><li id = "ApprovalTemplate" class="active" ><a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">费用明细</a></li ><li id="Stages"><a href="#HtmlStringTemplate-Stages-tabinfo">冲销明细</a></li><li id="Terms"><a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a></li></ul >';
-                            tabhtml = tabhtml + '<div class="tab-content"><div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active"><div class="panel-tab">';
-                            _tabhtmlEnd = '</div></div></div>';
-                            $("#" + subgrid_id).html(tabhtml + "<table id='" + subgrid_table_id + "'></table>" + _tabhtmlEnd);
-                            var rowsdata = self.dataCollections.rows[parseInt(row_id - 1)].ReimbursementRequestLines;
-                            var subgriddata = {
-                                total: 5,
-                                page: 1,
-                                records: 5,
-                                costtime: 100,
-                                rows: self.dataCollections.rows[parseInt(row_id - 1)].ReimbursementRequestLines
-                            };
-                            var rows_data = { "rows": [{ "number": 1, "column": "ProvinceCityId", "datatype": "varchar", "length": 50, "identity": "", "key": "√", "isnullable": "", "default": "", "remark": "省市区主键" }, { "number": 2, "column": "ParentId", "datatype": "varchar", "length": 50, "identity": "", "key": "", "isnullable": "√", "default": "", "remark": "父级主键" }, { "number": 3, "column": "Category", "datatype": "varchar", "length": 50, "identity": "", "key": "", "isnullable": "√", "default": "", "remark": "公司" }, { "number": 4, "column": "Code", "datatype": "varchar", "length": 50, "identity": "", "key": "", "isnullable": "√", "default": "", "remark": "编码" }, { "number": 5, "column": "FullName", "datatype": "varchar", "length": 50, "identity": "", "key": "", "isnullable": "√", "default": "", "remark": "名称" }, { "number": 6, "column": "Enabled", "datatype": "int", "length": 10, "identity": "", "key": "", "isnullable": "√", "default": "((1))", "remark": "有效" }, { "number": 7, "column": "SortCode", "datatype": "int", "length": 10, "identity": "", "key": "", "isnullable": "√", "default": "", "remark": "排序码" }, { "number": 8, "column": "DeleteMark", "datatype": "int", "length": 10, "identity": "", "key": "", "isnullable": "√", "default": "((0))", "remark": "删除标记" }, { "number": 9, "column": "CreateDate", "datatype": "datetime", "length": 23, "identity": "", "key": "", "isnullable": "√", "default": "(getdate())", "remark": "创建时间" }, { "number": 10, "column": "CreateUserId", "datatype": "varchar", "length": 50, "identity": "", "key": "", "isnullable": "√", "default": "", "remark": "创建用户主键" }, { "number": 11, "column": "CreateUserName", "datatype": "varchar", "length": 50, "identity": "", "key": "", "isnullable": "√", "default": "", "remark": "创建用户" }, { "number": 12, "column": "ModifyDate", "datatype": "datetime", "length": 23, "identity": "", "key": "", "isnullable": "√", "default": "", "remark": "修改时间" }, { "number": 13, "column": "ModifyUserId", "datatype": "varchar", "length": 50, "identity": "", "key": "", "isnullable": "√", "default": "", "remark": "修改用户主键" }, { "number": 14, "column": "ModifyUserName", "datatype": "varchar", "length": 50, "identity": "", "key": "", "isnullable": "√", "default": "", "remark": "修改用户" }] };
+                            //var tabhtml = '<ul id="HtmlStringTemplate-tabs" class="nav nav-tabs"><li id = "ApprovalTemplate" class="active" ><a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">费用明细</a></li ><li id="Stages"><a href="#HtmlStringTemplate-Stages-tabinfo">冲销明细</a></li><li id="Terms"><a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a></li></ul >';
+                            //tabhtml = tabhtml + '<div class="tab-content"><div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active"><div class="panel-tab">';
+                            //_tabhtmlEnd = '</div></div></div>';
+                            $("#" + subgrid_id).html("<table id='" + subgrid_table_id + "'></table>");
                             $("#" + subgrid_table_id).jqGrid({
-                                //url: "",
-                                data: rows_data,
-                                datatype: "jsonstring",
+                                url: window.location.href + 'api/AdvPayRqtUseLog/GetAdvPayRqtUseLogList4JQGrid',
+                                postData: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [],
+                                    Sorts: [
+                                        { FieldName: "DocEntry", type: "Descending" }
+                                    ]
+                                },
+                                mtype: "POST",
+                                datatype: "json",
                                 colModel: [
-                                    { label: "列名", name: "VatName", index: "VatName", width: 300, sortable: false },
-                                    { label: "数据类型", name: "ReimbursementTypeName", index: "ReimbursementTypeName", width: 120, align: "center", sortable: false },
-                                    { label: "长度", name: "DocDate", index: "DocDate", width: 57, align: "center", sortable: false },
-                                    { label: "允许空", name: "Currency", index: "Currency", width: 58, align: "center", sortable: false },
-                                    { label: "标识", name: "VatRate", index: "VatRate", width: 58, align: "center", sortable: false },
-                                    { label: "主键", name: "ObjectType", index: "ObjectType", width: 57, align: "center", sortable: false },
-                                    { label: "默认值", name: "Amount", index: "Amount", width: 120, align: "center", sortable: false },
-                                    { label: "说明", name: "Remarks", index: "Remarks", width: 400, sortable: false }
+                                    { label: "使用人公司", name: "InvCompanyName", index: "InvCompanyName", width: 150, align: "center", sortable: false },
+                                    { label: "使用人部门", name: "InvOrganizationName", index: "InvOrganizationName", width: 120, align: "center", sortable: false },
+                                    { label: "使用人姓名", name: "UseUserName", index: "UseUserName", width: 100, sortable: false },
+                                    { label: "使用金额", name: "Amount", index: "Amount", width: 80, align: "center", sortable: false },
+                                    { label: "使用数量", name: "Count", index: "Count", width: 80, align: "center", sortable: false },
+                                    { label: "使用日期", name: "DocDate", index: "DocDate", width: 120, align: "center", sortable: false },
+                                    { label: "收款公司", name: "PayToCompanyName", index: "PayToCompanyName", width: 120, align: "center", sortable: false },
+                                    { label: "说明", name: "Remarks", index: "Remarks", width: 200, sortable: false }
                                 ],
                                 autowidth: true,
                                 rowNum: "all"
                             });
-                            $("#" + subgrid_table_id).jqGrid("clearGridData", true).trigger("reloadGrid");
-                            $("#" + subgrid_table_id).jqGrid('setGridParam', {
-                                datatype: "jsonstring",
-                                datastr: JSON.stringify(subgriddata)
-                            }).trigger("reloadGrid");
+                            //$("#" + subgrid_table_id).jqGrid("clearGridData", true).trigger("reloadGrid");
+                            //$("#" + subgrid_table_id).jqGrid('setGridParam', {
+                            //    datatype: "jsonstring",
+                            //    datastr: JSON.stringify(subgriddata)
+                            //}).trigger("reloadGrid");
                         }
                     });
-                    $("#" + self.modelId + "-gridTable").jqGrid('setGridWidth', 850, false);
+                    $("#" + self.modelId + "-gridTable").jqGrid('setGridWidth', 1050, false);
                 } catch (e) {
                     app.message(e);
                 }
@@ -248,6 +246,12 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
             //添加事件
             self.newEvent = function () {
                 try {
+                    var DocEntry = Common.JqGrid.GetJqGridRowValue("#" + self.modelId + "-gridTable", "DocEntry");
+                    var LineNum = Common.JqGrid.GetJqGridRowValue("#" + self.modelId + "-gridTable", "LineNum");
+                    if (Common.Utilities.isEmpty(DocEntry)) {
+                        toastr.warning("请先选择一条数据"); return false;
+                    }
+                    var SelRowObj = Common.JqGrid.GetSingleSelectJqGridRow("#" + self.modelId + "-gridTable");
                     var args = {
                         app: app,
                         BusinessObjectName: "AdvPayRqtUseLog",
@@ -255,9 +259,9 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                         html: "Views/AdvPayRqtUseLog/AdvPayRqtUseLog.html",
                         Method: "New",//New And Search
                         Models: self.AdvPayRqtUseLogList,
-                        baseObject: null,
+                        baseObject: SelRowObj,
                         callback: function () {
-                            self.AdvPayRqtUseLogListGridView.refresh();
+                            $("#" + self.modelId + "-gridTable").trigger("reloadGrid");
                         }
                     };
                     Common.Utilities.show(args);

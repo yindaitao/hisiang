@@ -2020,21 +2020,21 @@
                                     dataType: dt,
                                     data: $.isFunction(ts.p.serializeGridData) ? ts.p.serializeGridData.call(ts, ts.p.postData) : ts.p.postData,
                                     success: function (data, st, xhr) {
-                                        if (data == null) { endReq(); }
-                                        if (data != null && data.costtime != null) {
-                                            ts.p.costtime = data.costtime;//加载的时候 查询耗时
+                                        if (data.data == null) { endReq(); }
+                                        if (data.data != null && data.data.costtime != null) {
+                                            ts.p.costtime = data.data.costtime;//加载的时候 查询耗时
                                         }
                                         if ($.isFunction(ts.p.beforeProcessing)) {
-                                            if (ts.p.beforeProcessing.call(ts, data, st, xhr) === false) {
+                                            if (ts.p.beforeProcessing.call(ts, data.data, st, xhr) === false) {
                                                 endReq();
                                                 return;
                                             }
                                         }
-                                        if (dt === "xml") { addXmlData(data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
-                                        else { addJSONData(data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
-                                        $(ts).triggerHandler("jqGridLoadComplete", [data]);
-                                        if (lc) { lc.call(ts, data); }
-                                        $(ts).triggerHandler("jqGridAfterLoadComplete", [data]);
+                                        if (dt === "xml") { addXmlData(data.data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
+                                        else { addJSONData(data.data, ts.grid.bDiv, rcnt, npage > 1, adjust); }
+                                        $(ts).triggerHandler("jqGridLoadComplete", [data.data]);
+                                        if (lc) { lc.call(ts, data.data); }
+                                        $(ts).triggerHandler("jqGridAfterLoadComplete", [data.data]);
                                         if (pvis) { ts.grid.populateVisible(); }
                                         if (ts.p.loadonce || ts.p.treeGrid) { ts.p.datatype = "local"; }
                                         data = null;

@@ -677,7 +677,7 @@ Common.Utilities = new function () {
     }
 
     //生成GUID
-    self.newGuid = function() {
+    self.newGuid = function () {
         var s = [];
         var hexDigits = "0123456789abcdef";
         for (var i = 0; i < 36; i++) {
@@ -821,3 +821,42 @@ Common.Validate = new function () {
         }
     };
 }
+
+
+Common.JqGrid = new function () {
+    var self = this;
+
+    /**获取表格选择行**/
+    self.GetJqGridRowIndx = function (jgrid) {
+        return $(jgrid).jqGrid('getGridParam', 'selrow');
+    };
+
+    /**获取JqGrid表格列值 jgrid：ID，code：列字段**/
+    self.GetJqGridRowValue = function (jgrid, code) {
+        var KeyValue = "";
+        var selectedRowIds = $(jgrid).jqGrid("getGridParam", "selarrrow");
+        if (selectedRowIds.length >= 1) {//selectedRowIds !== "" ||
+            var len = selectedRowIds.length;
+            for (var i = 0; i < len; i++) {
+                var rowData = $(jgrid).jqGrid('getRowData', selectedRowIds[i]);
+                KeyValue += rowData[code] + ",";
+            }
+            KeyValue = KeyValue.substr(0, KeyValue.length - 1);
+        } else {
+            var _rowData = $(jgrid).jqGrid('getRowData', $(jgrid).jqGrid('getGridParam', 'selrow'));
+            KeyValue = _rowData[code];
+        }
+        return KeyValue;
+    };
+
+    /**获取JqGrid表格列值 jgrid：ID，code：列字段**/
+    self.GetSingleSelectJqGridRow = function (jgrid) {
+        return $(jgrid).jqGrid('getRowData', $(jgrid).jqGrid('getGridParam', 'selrow'));
+    };
+
+    /**获取JqGrid表格列值 jgrid：ID，RowIndx:行ID,code：列字段**/
+    self.GetJqGridValue = function (jgrid, RowIndx, code) {
+        var __rowData = $(jgrid).jqGrid('getRowData', RowIndx);
+        return __rowData[code];
+    };
+};

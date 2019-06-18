@@ -1036,6 +1036,7 @@
     <Compile Include="ApplicationOAuthProvider.cs" />
     <Compile Include="Controllers\AdvancePayController.cs" />
     <Compile Include="Controllers\AdvancePayRequestController.cs" />
+    <Compile Include="Controllers\AdvPayRqtUseLogController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\BorrowController.cs" />
     <Compile Include="Controllers\BorrowRequestController.cs" />

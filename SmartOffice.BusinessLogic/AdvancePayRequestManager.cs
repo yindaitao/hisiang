@@ -7,6 +7,7 @@ using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -251,68 +252,197 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse GetAdvancePayRequestLines(WebApiRequest request, int currentUserId)
         {
-            var parser = new BusinessObjectParser();
-            //主表初筛
-            var cri = new Criteria();
-            cri.LoadChildren = emLoadChildren.Load;
-            var con = cri.Conditions.New();
-            con.FieldName = "Canceled";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "N";
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "Closed";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "Y";
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "DocStatus";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "C";
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "FinalState";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "F";
-            var result = parser.Search<AdvancePayRequest>(cri);
-            if (result.ResultFlag)
+            try
             {
-                return new WebApiResponse() { RecordCount = 0, data = null };
-            }
-            var lstMain = result.BusinessObjects.ToList();
-            if (lstMain == null || lstMain.Count <= 0)
-            {
-                return new WebApiResponse() { RecordCount = 0, data = null };
-            }
-            List<AdvancePayRequestLine> lstapLines = new List<AdvancePayRequestLine>();
-            foreach (var item in lstMain)
-            {
-                if (item.AdvanceUseLimit == "Common")
+                Stopwatch watch = CommonHelper.TimerStart();
+                var parser = new BusinessObjectParser();
+                //主表初筛
+                var cri = new Criteria();
+                cri.LoadChildren = emLoadChildren.Load;
+                var con = cri.Conditions.New();
+                con.FieldName = "Canceled";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "N";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Closed";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "Y";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "DocStatus";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "C";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "FinalState";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "F";
+                var result = parser.Search<AdvancePayRequest>(cri);
+                if (!result.ResultFlag)
                 {
-                    foreach (var itemAPP in item.AdvancePayRequestLines)
+                    throw new Exception("错误:" + result.ResultMessage.ToString());
+                }
+                var lstMain = result.BusinessObjects.ToList();
+                if (lstMain == null || lstMain.Count <= 0)
+                {
+                    return new WebApiResponse() { RecordCount = 0, data = null };
+                }
+                List<AdvancePayRequestLine> lstapLines = new List<AdvancePayRequestLine>();
+                foreach (var item in lstMain)
+                {
+                    switch (item.CreatorId == currentUserId)
                     {
-                        lstapLines.Add(itemAPP);
+                        case true:
+                            #region 当前用户添加
+                            foreach (var itemAPP in item.AdvancePayRequestLines)
+                            {
+                                lstapLines.Add(itemAPP);
+                            }
+                            #endregion
+                            break;
+                        case false:
+                            #region 非当前用户添加
+                            if (item.AdvanceUseLimit == "Common")
+                            {
+                                foreach (var itemAPP in item.AdvancePayRequestLines)
+                                {
+                                    lstapLines.Add(itemAPP);
+                                }
+                            }
+                            else
+                            {
+                                //验证当前账号是否有权消耗
+                                if (item.AdvanceUseLimit == "SomeOrganization")
+                                {
+                                    //所有子部门及部门下所有用户
+                                    cri = new Criteria();
+                                    con = cri.Conditions.New();
+                                    bool belongOrg = false; DataTable _tab = null;
+                                    foreach (var itemOrger in item.AdvancePayRequestOriginators)
+                                    {
+                                        _tab = MagicBox.BusinessLogic.Common.GetOrganizationUserByOrgCode(itemOrger.OrganizationCode);
+                                        if (_tab == null)
+                                        {
+                                            break;
+                                        }
+                                        if (_tab.Rows.Count <= 0)
+                                        {
+                                            break;
+                                        }
+                                        var findThisItem = _tab.AsEnumerable().Where(c => c.Field<int>("UserId") == currentUserId).Count() > 0;
+                                        if (findThisItem)
+                                        {
+                                            belongOrg = true; break;
+                                        }
+                                    }
+                                    if (belongOrg)
+                                    {
+                                        foreach (var itemAPP in item.AdvancePayRequestLines)
+                                        {
+                                            lstapLines.Add(itemAPP);
+                                        }
+                                    }
+                                }
+                                if (item.AdvanceUseLimit == "SomePeople")
+                                {
+                                    var findThisItem = item.AdvancePayRequestOriginators.Where(c => c.UserId == currentUserId).Count() > 0;
+                                    if (findThisItem)
+                                    {
+                                        foreach (var itemAPP in item.AdvancePayRequestLines)
+                                        {
+                                            lstapLines.Add(itemAPP);
+                                        }
+                                    }
+                                }
+                            }
+                            #endregion
+                            break;
+                        default:
+                            break;
                     }
                 }
-                else
+                var _cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                if (_cri == null)
                 {
-                    //验证当前账号是否有权消耗
-                    if (item.AdvanceUseLimit == "SomeOrganization")
-                    {
-                        //所有子部门及部门下所有用户
-                        cri = new Criteria();
-                        con = cri.Conditions.New();
-
-
-                    }
-                    if (item.AdvanceUseLimit == "SomePeople")
-                    {
-
-                    }
+                    _cri = new Criteria();
                 }
+                if (_cri.Conditions.Count > 0)
+                {
+                    _cri.Conditions[_cri.Conditions.Count - 1].Relationship = Relationship.AND;
+                }
+                int i = 0;
+                foreach (var itemOld in lstapLines)
+                {
+                    if (i == 0)
+                    {
+                        con = _cri.Conditions.New();
+                        con.FieldName = "DocEntry";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.BracketOpenNum = 2;
+                        con.ConditionValue = itemOld.DocEntry;
+                        con.Relationship = Relationship.AND;
+                        con = _cri.Conditions.New();
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.BracketCloseNum = 1;
+                        con.FieldName = "LineNum";
+                        con.ConditionValue = itemOld.LineNum;
+                        con.Relationship = Relationship.OR;
+                    }
+                    else if (i == (lstapLines.Count - 1))
+                    {
+                        con = _cri.Conditions.New();
+                        con.FieldName = "DocEntry";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.BracketOpenNum = 1;
+                        con.ConditionValue = itemOld.DocEntry;
+                        con.Relationship = Relationship.AND;
+                        con = _cri.Conditions.New();
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.BracketCloseNum = 2;
+                        con.FieldName = "LineNum";
+                        con.ConditionValue = itemOld.LineNum;
+                    }
+                    else
+                    {
+                        con = _cri.Conditions.New();
+                        con.FieldName = "DocEntry";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.BracketOpenNum = 1;
+                        con.ConditionValue = itemOld.DocEntry;
+                        con.Relationship = Relationship.AND;
+                        con = _cri.Conditions.New();
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.BracketCloseNum = 1;
+                        con.FieldName = "LineNum";
+                        con.ConditionValue = itemOld.LineNum;
+                        con.Relationship = Relationship.OR;
+                    }
+                    i++;
+                }
+                _cri.PageIndex = request.pageIndex;
+                _cri.RowsPerPage = request.rowsPerPage;
+
+                var _result = parser.Search<IAdvancePayRequestLine>(_cri);
+                if (!_result.ResultFlag)
+                {
+                    throw new Exception("错误:" + _result.ResultMessage.ToString());
+                }
+                var _totalCount = parser.SearchCounter<IAdvancePayRequestLine>(_cri);
+                var JsonData = new
+                {
+                    total = _totalCount,
+                    page = request.pageIndex,
+                    records = _result.BusinessObjects.ToList().Count,
+                    costtime = CommonHelper.TimerEnd(watch),
+                    rows = _result.BusinessObjects.ToList(),
+                };
+                return new WebApiResponse() { RecordCount = _totalCount, data = JsonData };
             }
-            var _cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            return new WebApiResponse() { RecordCount = 0, data = null };
+            catch (Exception exx)
+            {
+                throw new Exception("异常:" + exx.Message.ToString());
+            }
         }
     }
 }

@@ -126,6 +126,7 @@
     <Compile Include="DataDictionary\IBase_DataDictionary.cs" />
     <Compile Include="DataDictionary\IBase_DataDictionaryDetail.cs" />
     <Compile Include="Data\Enumerator.cs" />
+    <Compile Include="Data\JqGridParam.cs" />
     <Compile Include="ExpendRequest\ExpendRequest.cs" />
     <Compile Include="ExpendRequest\IExpendRequest.cs" />
     <Compile Include="ExpendType\ExpendType.cs" />

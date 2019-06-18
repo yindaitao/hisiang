@@ -274,7 +274,7 @@ namespace SmartOffice.WebApi.Controllers
         public WebApiResponse GetAdvancePayRequestLines(WebApiRequest request)
         {
             var manager = new AdvancePayRequestManager();
-            return new WebApiResponse() { RecordCount = 0, data = null };
+            return manager.GetAdvancePayRequestLines(request, CurrentUserId);
         }
 
 
