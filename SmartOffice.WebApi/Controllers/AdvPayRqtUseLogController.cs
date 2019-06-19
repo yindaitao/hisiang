@@ -179,7 +179,7 @@ namespace SmartOffice.WebApi.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/AdvPayRqtUseLog/Add")]
-        public WebApiResponse Add(AdvPayRqtUseLog Entity)
+        public WebApiResponse Add(IList<AdvPayRqtUseLog> Entity)
         {
             try
             {

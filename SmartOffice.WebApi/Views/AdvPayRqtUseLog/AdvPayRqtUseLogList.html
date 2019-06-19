@@ -13,11 +13,32 @@
                 </div>
                 <div class="viewform-body" style="overflow:hidden;">
                     <div class="AdvPayRqtUseLogList" style="overflow:hidden;">
-                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-                                            ,newEvent:newEvent
-                                            ,searchEvent:searchEvent
-                                            ,advancedSearchEvent:advancedSearchEvent
-                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
+                        <!--<my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                        ,newEvent:newEvent
+                        ,searchEvent:searchEvent
+                        ,advancedSearchEvent:advancedSearchEvent
+                        ,exportEvent:exportEvent"></my-listfromtoolbar>-->
+                        <dov class="row">
+                            <div class="col-sm-5">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-default  btn-sm margin-right-10" data-bind="click:refreshEvent">刷新</button>
+                                    <button type="button" class="btn btn-default  btn-sm margin-right-10" data-bind="click:newEvent">添加</button>
+                                </div>
+                            </div>
+                            <div class="col-sm-8">
+                                <div class="input-group">
+                                    <!--<div class="input-group-btn">
+                                        <select class="form-control input-sm" style="width:auto;"
+                                                data-bind="options:searchFields,optionsText:'Name',value:currentSearchField,event:{change:FieldNameChange},attr:{id:'selectBox'+FormUuid()}"></select>
+                                    </div>
+                                    <input id="inputKeyValues" type="text" placeholder="请输入要查的内容" class="form-control input-sm" data-bind="value:currentFieldValue,event:{keypress:enterKey}, valueUpdate: 'afterkeydown',visible:DropOrInput()==='Input'">
+                                    <select class="form-control input-sm" data-bind="visible:!(DropOrInput()==='Input'),options:DropDownOptions,optionsText:'Name',optionsValue:'Code',value:emSelectedValue,event:{change:emSelectChange},attr:{id:'emSelectBox'+FormUuid()}"></select>
+                                    <span class="input-group-btn">
+                                        <button type="button" class="btn btn-default  btn-sm" data-bind="click:mySearchEvent">查找</button>
+                                    </span>-->
+                                </div>
+                            </div>
+                        </dov>
                         <hr />
                         <div class="row topline" style="overflow:hidden;">
                             <table id="HtmlStringTemplate-gridTable"></table>

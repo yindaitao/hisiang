@@ -34,7 +34,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 使用人Id
         /// </summary>
-        System.Int32  UseUserId { get; set; }
+        System.Int32?  UseUserId { get; set; }
         
         /// <summary>
         /// 使用人名称
@@ -44,7 +44,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 使用日期
         /// </summary>
-        System.DateTime  DocDate { get; set; }
+        System.DateTime?  DocDate { get; set; }
         
         /// <summary>
         /// 部门编码

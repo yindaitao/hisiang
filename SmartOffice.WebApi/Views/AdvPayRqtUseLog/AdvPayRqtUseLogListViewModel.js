@@ -59,11 +59,16 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                     $("#" + self.modelId + "-gridTable").jqGrid({
                         url: window.location.href + 'api/AdvancePayRequest/GetAdvancePayRequestLines',
                         postData: {
-                            LoadChildren: "NoLoad",
-                            Conditions: [],
-                            Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
-                            ]
+                            type: "Initialize",
+                            rowsPerPage: 30,
+                            pageIndex: 1,
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [],
+                                Sorts: [
+                                    { FieldName: "DocEntry", type: "Descending" }
+                                ]
+                            }
                         },
                         mtype: "POST",
                         datatype: "json",
@@ -73,6 +78,17 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                             { label: "主键", name: "DocEntry", index: "DocEntry", width: 150, hidden: true },
                             { label: "行号", name: "LineNum", index: "LineNum", width: 150, hidden: true },
                             { label: "项目名称", name: "ItemName", index: "ItemName", width: 150 },
+                            {
+                                label: "单据状态", name: "LineStatus", index: "LineStatus", width: 80, align: "center",
+                                formatter: function (cellvalue, options, rowObject) {
+                                    if (cellvalue === "Close") {
+                                        return "已清";
+                                    }
+                                    if (cellvalue === "Open") {
+                                        return "未清";
+                                    }
+                                }
+                            },
                             {
                                 label: "消耗类型", name: "DetailType", index: "DetailType", width: 120, align: "center",
                                 formatter: function (cellvalue, options, rowObject) {
@@ -105,14 +121,28 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                             //tabhtml = tabhtml + '<div class="tab-content"><div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active"><div class="panel-tab">';
                             //_tabhtmlEnd = '</div></div></div>';
                             $("#" + subgrid_id).html("<table id='" + subgrid_table_id + "'></table>");
+                            var DocEntry = Common.JqGrid.GetJqGridValue("#" + self.modelId + "-gridTable", row_id, "DocEntry");
+                            var LineNum = Common.JqGrid.GetJqGridValue("#" + self.modelId + "-gridTable", row_id, "LineNum");
+                            if (Common.Utilities.isEmpty(DocEntry)) {
+                                toastr.warning("请选中一行重试"); return false;
+                            }
+                            console.log(DocEntry + "-----" + LineNum);
                             $("#" + subgrid_table_id).jqGrid({
                                 url: window.location.href + 'api/AdvPayRqtUseLog/GetAdvPayRqtUseLogList4JQGrid',
                                 postData: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: [],
-                                    Sorts: [
-                                        { FieldName: "DocEntry", type: "Descending" }
-                                    ]
+                                    type: "Initialize",
+                                    rowsPerPage: 30,
+                                    pageIndex: 1,
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: [
+                                            { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: DocEntry, Relationship: "AND" },
+                                            { FieldName: "BaseLineNum", Operation: "EQUAL", ConditionValue: LineNum }
+                                        ],
+                                        Sorts: [
+                                            { FieldName: "DocEntry", type: "Descending" }
+                                        ]
+                                    }
                                 },
                                 mtype: "POST",
                                 datatype: "json",
@@ -123,7 +153,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                                     { label: "使用金额", name: "Amount", index: "Amount", width: 80, align: "center", sortable: false },
                                     { label: "使用数量", name: "Count", index: "Count", width: 80, align: "center", sortable: false },
                                     { label: "使用日期", name: "DocDate", index: "DocDate", width: 120, align: "center", sortable: false },
-                                    { label: "收款公司", name: "PayToCompanyName", index: "PayToCompanyName", width: 120, align: "center", sortable: false },
+                                    //{ label: "收款公司", name: "PayToCompanyName", index: "PayToCompanyName", width: 120, align: "center", sortable: false },
                                     { label: "说明", name: "Remarks", index: "Remarks", width: 200, sortable: false }
                                 ],
                                 autowidth: true,
@@ -172,6 +202,10 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                     app.message(e);
                 }
             }
+
+            self.refreshEvent = function () {
+                $("#" + self.modelId + "-gridTable").trigger("reloadGrid");
+            };
 
             /*=========================================================*/
 
@@ -241,7 +275,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
             }
 
             //保存事件
-            self.saveEvent = function () { }
+            self.saveEvent = function () { };
 
             //添加事件
             self.newEvent = function () {

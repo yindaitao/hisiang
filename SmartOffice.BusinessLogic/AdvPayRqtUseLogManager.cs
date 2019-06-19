@@ -119,10 +119,131 @@ namespace SmartOffice.BusinessLogic
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public new WebApiResponse Save(AdvPayRqtUseLog entity, int currentUserId)
+        public WebApiResponse Save(IList<AdvPayRqtUseLog> EntityList, int currentUserId)
         {
-            var result = base.Save(entity, currentUserId);
-            return result;
+            var parser = new BusinessObjectParser();
+            try
+            {
+                if (EntityList.Count <= 0)
+                {
+                    throw new Exception("错误:没有要保存的数据");
+                }
+                if (string.IsNullOrEmpty(EntityList[0].BaseEntry.ToString()))
+                {
+                    throw new Exception("错误:数据异常,请查证后再次提交保存");
+                }
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = EntityList[0].BaseEntry;
+                var retRequest = parser.Search<AdvancePayRequest>(cri);
+                if (!retRequest.ResultFlag)
+                {
+                    throw new Exception("错误:" + retRequest.ResultMessage.ToString());
+                }
+                var RequestEntity = retRequest.BusinessObjects.FirstOrDefault();
+
+                if (RequestEntity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                {
+                    throw new Exception("主数据已被删除");
+                }
+                if (RequestEntity.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.No || RequestEntity.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Open || RequestEntity.FinalState != Enumerator.emFinalState.Finish)
+                {
+                    throw new Exception("主数据目前状态不允许填写消耗");
+                }
+                cri = new Criteria();
+                con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = EntityList[0].BaseEntry;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "LineNum";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = EntityList[0].BaseLineNum;
+
+                var retLine = parser.Search<AdvancePayRequestLine>(cri);
+                if (!retLine.ResultFlag)
+                {
+                    throw new Exception("错误:" + retLine.ResultMessage.ToString());
+                }
+                var RequestLineEntity = retLine.BusinessObjects.FirstOrDefault();
+                if (RequestLineEntity.LineStatus == MagicBox.Core.Data.Enumerator.emLineStatus.Close)
+                {
+                    throw new Exception("单据已清");
+                }
+                if (RequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByAmount && RequestLineEntity.OpenTotalAmount <= 0)
+                {
+                    throw new Exception(RequestLineEntity.ItemName + "金额已用完");
+                }
+                if (RequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByCount && RequestLineEntity.OpenTotalCount <= 0)
+                {
+                    throw new Exception(RequestLineEntity.ItemName + "数量已用完");
+                }
+                //计算总金额
+                decimal total = 0;
+                foreach (var Entity in EntityList)
+                {
+                    if (RequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByAmount)
+                    {
+                        total += Entity.Amount;
+                    }
+                    if (RequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByCount)
+                    {
+                        total += Entity.Count;
+                    }
+                }
+                if (RequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByAmount && total > RequestLineEntity.OpenTotalAmount)
+                {
+                    throw new Exception("剩余可消耗金额不足");
+                }
+                if (RequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByCount && total > RequestLineEntity.OpenTotalCount)
+                {
+                    throw new Exception("剩余可消耗数量不足");
+                }
+                parser.BeginTransaction();
+                foreach (var Entity in EntityList)
+                {
+                    var result = parser.Save<IAdvPayRqtUseLog>(Entity);
+                    if (!result.ResultFlag) throw new Exception(result.ResultMessage.ToString());
+                }
+                //更新line
+                RequestLineEntity.UIStatus = Enumerator.emUIStatus.Modify;
+                if (RequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByAmount)
+                {
+                    RequestLineEntity.OpenTotalAmount = RequestLineEntity.OpenTotalAmount - total;
+
+                    if (RequestLineEntity.OpenTotalAmount == 0)
+                    {
+                        RequestLineEntity.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Close;
+                    }
+                }
+                if (RequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByCount)
+                {
+                    RequestLineEntity.OpenTotalCount = RequestLineEntity.OpenTotalCount - total;
+                    if (RequestLineEntity.OpenTotalCount == 0)
+                    {
+                        RequestLineEntity.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Close;
+                    }
+                }
+                var retModifyLine = parser.Save<AdvancePayRequestLine>(RequestLineEntity);
+                if (!retModifyLine.ResultFlag)
+                {
+                    throw new Exception("错误:" + retModifyLine.ResultMessage.ToString());
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = EntityList.Count,
+                    data = EntityList
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
         }
 
         /// <summary>

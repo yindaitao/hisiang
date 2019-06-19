@@ -192,10 +192,10 @@ namespace SmartOffice.Models
         /// 使用人Id
         /// </summary>
         [PropertyMapping(FieldName = "UseUserId", DbType = typeof(Int32))]
-        public System.Int32 UseUserId
+        public System.Int32? UseUserId
         {
-            get { return this.GetPropertyValue<System.Int32>("UseUserId"); }
-            set { this.SetPropertyValue<System.Int32>("UseUserId", value); }
+            get { return this.GetPropertyValue<System.Int32?>("UseUserId"); }
+            set { this.SetPropertyValue<System.Int32?>("UseUserId", value); }
         }
         
         /// <summary>
@@ -213,10 +213,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "DocDate", DbType = typeof(DateTime))]
-        public System.DateTime DocDate
+        public System.DateTime? DocDate
         {
-            get { return this.GetPropertyValue<System.DateTime>("DocDate"); }
-            set { this.SetPropertyValue<System.DateTime>("DocDate", value); }
+            get { return this.GetPropertyValue<System.DateTime?>("DocDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("DocDate", value); }
         }
         
         /// <summary>
@@ -272,7 +272,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 所属公司
         /// </summary>
-        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "BranchSetting", ShowField = "BranchName", LeftField = "InvCompanyId", RightField = "DocEntry")]
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvCompanyId", RightField = "Code")]
         public System.String InvCompanyName
         {
             get { return this.GetPropertyValue<System.String>("InvCompanyName"); }

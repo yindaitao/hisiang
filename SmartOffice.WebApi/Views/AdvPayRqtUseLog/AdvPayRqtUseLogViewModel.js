@@ -4,11 +4,12 @@
     paths: {
         Enumerator: "Common/Enumerator",
         AdvPayRqtUseLogModel: "Views/Models/AdvPayRqtUseLogModel",
+        AdvancePayRequestModel: "Views/Models/AdvancePayRequestModel",
         //ImageShowFormViewModel: 'Views/AdvPayRqtUseLog/ImageShowFormViewModel'
     },
 });
-define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow'],
-    function (Enumerator, AdvPayRqtUseLogModel, ChooseFormList, ImageListShow) {
+define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayRequestModel'],
+    function (Enumerator, AdvPayRqtUseLogModel, ChooseFormList, AdvancePayRequestModel) {
         var AdvPayRqtUseLogViewModel = function (app, options) {
             var self = this;
 
@@ -21,8 +22,14 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
             //业务Model
             var myModel = new AdvPayRqtUseLogModel();
 
+            //业务Model1
+            var myModel1 = new AdvancePayRequestModel();
+
             //有需要保存的数据
             self.isSave = myModel.Status;
+
+            //绑定对象到UI
+            self.AdvPayRqtUseLogList = ko.observableArray();
 
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
@@ -30,134 +37,42 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
             //收款核销
             self.AdvPayRqtUseLog = new myModel.AdvPayRqtUseLog({});
 
+            self.AdvancePayRequestLine = {
+                DocEntry: ko.observable(),
+                LineNum: ko.observable(),
+                ItemName: ko.observable(),
+                DetailType: ko.observable(),
+                OpenTotalAmount: ko.observable(),
+                OpenTotalCount: ko.observable()
+            };
+            self.AdvancePayRequestLine.DocEntry(options.baseObject.DocEntry);
+            self.AdvancePayRequestLine.LineNum(options.baseObject.LineNum);
+            self.AdvancePayRequestLine.ItemName(options.baseObject.ItemName);
+            self.AdvancePayRequestLine.DetailType(options.baseObject.DetailType);
+            self.AdvancePayRequestLine.OpenTotalAmount(options.baseObject.OpenTotalAmount);
+            self.AdvancePayRequestLine.OpenTotalCount(options.baseObject.OpenTotalCount);
+
+            self.useType = ko.observable();
+            if (self.AdvancePayRequestLine.DetailType().toString().search("金额") !== -1) { self.useType("ByAmount"); }
+            if (self.AdvancePayRequestLine.DetailType().toString().search("数量") !== -1) { self.useType("ByCount"); }
+
             //列表
             self.AdvPayRqtUseLogLineGridView = new MagicBox.GridView();
-            //列表1【报销明细】
-            self.AdvPayRqtUseLogLineGridView1 = new MagicBox.GridView();
-            //列表2【冲销明细】
-            self.AdvPayRqtUseLogLineGridView2 = new MagicBox.GridView();
-            //列表3【指定消耗范围】
-            self.AdvPayRqtUseLogLineGridView3 = new MagicBox.GridView();
-
-            //标记审批阶段可以修改数据
-            self.canEditData = ko.observable(false);
-            self.ApproveFlag = ko.observable(false);
-            if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                self.isSave(true);
-                self.canEditData(true);
-                self.OrderEdit(false);
-                self.ApproveFlag(options.ApproveFlag);
-            }
-
-            //标记是否完结
-            self._FinalState = ko.observable("");
-
-            //使用范围
-            self.AdvanceUseLimitArr = ko.observableArray();
-            self.AdvanceUseLimitArr([
-                { Code: 'Common', Name: '公共', checked: ko.observable(true) },
-                { Code: 'SomeOrganization', Name: '指定部门', checked: ko.observable(false) },
-                { Code: 'SomePeople', Name: '指定人员', checked: ko.observable(false) }
-            ]);
-            self.checkOnChange = function (_$data, value) {
-                value.target.checked = true;
-                return true;
-            };
-            self.CheckBoxClick = function (_$data, value) {
-                ko.utils.arrayForEach(self.AdvanceUseLimitArr(), function (item, index) {
-                    if (_$data === item.Code) {
-                        item.checked(true);
-                        self.AdvPayRqtUseLog.AdvanceUseLimitType(item.Code);
-                    }
-                    else {
-                        item.checked(false);
-                    }
-                });
-                if (self.AdvanceUseLimitArr()[0].checked() && !$("#ApprovalTemplate").hasClass('active')) {
-                    $("#ApprovalTemplate").addClass('active');
-                    $("#Terms").removeClass('active');
-                    $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('active in');
-                    $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
-                }
-                return true;
-            };
 
             //保存接着提交审核  验证是否借款使用
             self.isOtherSave = ko.observable(false);
 
-            //请求基础数据
-            {
-                self.BaseDataDictionaryDetail = ko.observableArray([]);
-                var criteriaDataBase = {
-                    type: "Search",
-                    Parameter: {
-                        Conditions: [
-                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: "AdvancePayType" }
-                        ]
-                    }
-                };
-                Common.Utilities.ajax("api/DataDictionaryDetail/GetRecordsByCategory", JSON.stringify(criteriaDataBase), function (response) {
-                    if (response.RecordCount >= 1) {
-                        self.BaseDataDictionaryDetail(response.data);
-                        console.log(self.BaseDataDictionaryDetail());
-                    }
-                }, function (error) {
-                    throw error;
-                });
-            };
-
 
             //ViewModel初始化
             self.initialize = function () {
+                app.loading(false);
                 try {
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
 
-                        switch (options.Method) {
-                            case "New"://创建新订单
-                                {
-                                    CreateNewObject(myModel.AdvPayRqtUseLog, "", self.AdvPayRqtUseLog);
-
-                                    flagData(true);
-                                }
-                                break;
-                            case "Search"://根据单据号加载
-                                {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/AdvPayRqtUseLog/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.AdvPayRqtUseLog, response.data[0], self.AdvPayRqtUseLog);
-                                            console.log(self.AdvPayRqtUseLog);
-                                            ko.utils.arrayForEach(self.AdvanceUseLimitArr(), function (item, index) {
-                                                if (self.AdvPayRqtUseLog.AdvanceUseLimitType() === item.Code) {
-                                                    item.checked(true);
-                                                    console.log("可进来");
-                                                } else {
-                                                    item.checked(false);
-                                                }
-                                            });
-                                            if (self.isSave()) {
-                                                self.isSave(false);
-                                            }
-                                        }
-                                        app.loading(false);
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
-                                }
-                                break;
-                        }
-
+                        //Common.Utilities.InitNewObject(myModel.AdvPayRqtUseLog, options.baseObject, self.AdvPayRqtUseLog);
                     }
 
                     //gridView 初始化
@@ -165,56 +80,29 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                         //gridView 初始化
                         self.AdvPayRqtUseLogLineGridView.initializer({
                             objectName: "AdvPayRqtUseLogLineGridView",
-                            tableId: self.modelId + "-gridview",
-                            isNavigator: false,
-                            model: myModel.AdvPayRqtUseLogLine,
-                            models: self.AdvPayRqtUseLog.AdvPayRqtUseLogLines,
+                            tableId: self.modelId + "-gridview"
                         });
 
-                        //gridView1 初始化【报销明细】
-                        self.AdvPayRqtUseLogLineGridView1.initializer({
-                            objectName: "AdvPayRqtUseLogLineGridView1",
-                            tableId: self.modelId + "-gridview1",
-                            isNavigator: false,
-                            model: myModel.AdvPayRqtUseLogLine,
-                            models: self.AdvPayRqtUseLog.AdvPayRqtUseLogLines,
+                        //gridView 加载数据
+                        self.AdvPayRqtUseLogLineGridView.dataLoading({
+                            url: "api/AdvPayRqtUseLog/GetRecords",
+                            model: myModel.AdvPayRqtUseLog,
+                            models: self.AdvPayRqtUseLogList,
+                            data: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.AdvancePayRequestLine.DocEntry(), Relationship: "AND" },
+                                    { FieldName: "BaseLineNum", Operation: "EQUAL", ConditionValue: self.AdvancePayRequestLine.LineNum() }
+                                ],
+                                Sorts: [
+                                    { FieldName: "DocEntry", type: "Descending" }
+                                ]
+                            },
                         });
 
-                        //gridView3 初始化【指定消耗范围】
-                        self.AdvPayRqtUseLogLineGridView3.initializer({
-                            objectName: "AdvPayRqtUseLogLineGridView3",
-                            tableId: self.modelId + "-gridview3",
-                            isNavigator: false,
-                            model: myModel.AdvPayRqtUseLogOriginator,
-                            models: self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators,
-                        });
 
                         //gridView 加载数据状态
                         ko.computed(function () {
-                            var State = self.AdvPayRqtUseLogLineGridView.loading();
-                            if (flagData() === true && State === false) {
-                                if (self.AdvPayRqtUseLog.Canceled() === "Yes"//单据已取消
-                                    || self.AdvPayRqtUseLog.DocStatus() === "Close"//单据已关闭
-                                    || (self.AdvPayRqtUseLog.DocStatus() === "Open"
-                                        && self.AdvPayRqtUseLog.Approve() === "Yes"
-                                        && self.AdvPayRqtUseLog.ApproveStatus() !== "Rejected")
-                                    || (self.AdvPayRqtUseLog.UIStatus() !== "New"
-                                        && self.AdvPayRqtUseLog.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                    || self.ApproveFlag()) {
-
-                                    self.OrderEdit(true);
-                                    if (self.canEditData() && !self.ApproveFlag()) {
-                                        self.OrderEdit(false);
-                                    }
-                                } else {
-                                    self.OrderEdit(false);
-
-                                }
-                                app.loading(false);
-                            }
-                            else {
-                                app.loading(true);
-                            }
                         });
                     }
 
@@ -229,17 +117,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                             self.sum.amountA(0);
                             self.sum.amountC(0);
                             var _uiStatus = ""; var _status = "";
-                            for (var i in self.AdvPayRqtUseLog.AdvPayRqtUseLogLines()) {
-                                var line = self.AdvPayRqtUseLog.AdvPayRqtUseLogLines()[i];
-                                if (line.DetailType() === "ByAmount" || line.DetailType() === "A") {
-                                    self.sum.amountA((Common.Convert.ToDouble(self.sum.amountA()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
-                                }
-                                if (line.DetailType() === "ByCount" || line.DetailType() === "C") {
-                                    self.sum.amountC((Common.Convert.ToDouble(self.sum.amountC()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
-                                }
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amountA()) + Common.Convert.ToDouble(self.sum.amountC())).toFixed(2));
-                                _uiStatus = line.UIStatus(); _status = line.Status();
-                            }
+
                         });
                     }
 
@@ -343,145 +221,91 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         //保存前验证
-                        if (Common.Utilities.isEmpty(self.AdvPayRqtUseLog.DocDate())) {
-                            app.message("请选择预支日期");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.AdvPayRqtUseLog.CostTypeCode())) {
-                            app.message("请选择预费用类型");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.AdvPayRqtUseLog.AdvancePayType())) {
-                            app.message("请选择预支付方式");
-                            return false;
-                        }
-
-                        if (Common.Utilities.isEmpty(self.AdvPayRqtUseLog.InvCompanyId())) {
-                            app.message("请选择所属分公司");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.AdvPayRqtUseLog.InvOrganizationCode())) {
-                            app.message("请选择所属部门");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.AdvPayRqtUseLog.VatCode())) {
-                            app.message("请选择发票类型");
-                            return false;
-                        }
-                        if (self.AdvPayRqtUseLog.AdvPayRqtUseLogLines().length <= 0) {
-                            app.message("请添加预支报销明细");
-                            return false;
-                        }
-                        if (self.AdvPayRqtUseLog.AdvanceUseLimitType() !== "Common") {
-                            if (self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators().length <= 0) {
-                                app.message("请指定消耗部门或者人员");
-                                return false;
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "Load",
+                                Conditions: [
+                                    { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: self.AdvancePayRequestLine.DocEntry() }
+                                ]
                             }
-                        }
-                        //验证明细内容-报销明细
-                        var isNull = false;
-                        $.each(self.AdvPayRqtUseLog.AdvPayRqtUseLogLines(), function (index, data) {
-                            if (data.DetailType() === "ByAmount" || data.DetailType() === "A") {
-                                if (Common.Utilities.isEmpty(data.ItemName())) {
-                                    app.message("按金额消耗,第" + (index + 1) + "行，请填写项目名称");
-                                    isNull = true;
+                        };
+                        Common.Utilities.ajax("api/AdvancePayRequest/GetRecords", JSON.stringify(criteria), function (response) {
+                            if (response.RecordCount >= 1) {
+                                //TODO
+                                var isNull = false;
+                                switch (response.data[0].AdvanceUseLimitType) {
+                                    case "Common":
+                                        ko.utils.arrayForEach(self.AdvPayRqtUseLogList(), function (item, index) {
+                                            if (item.UIStatus() === "New") {
+                                                if (Common.Utilities.isEmpty(item.UseUserId()) && Common.Utilities.isEmpty(item.InvOrganizationCode())) {
+                                                    isNull = true;
+                                                    toastr.warning("第" + (index + 1) + "行，请选择部门或者人员"); return false;
+                                                }
+                                            }
+                                        });
+                                        if (isNull) {
+                                            return false;
+                                        }
+                                        break;
+                                    case "SomeOrganization":
+                                        ko.utils.arrayForEach(self.AdvPayRqtUseLogList(), function (item, index) {
+                                            if (item.UIStatus() === "New") {
+                                                if (Common.Utilities.isEmpty(item.InvOrganizationCode())) {
+                                                    isNull = true;
+                                                    toastr.warning("第" + (index + 1) + "行，请选择部门"); return false;
+                                                }
+                                            }
+                                        });
+                                        if (isNull) {
+                                            return false;
+                                        }
+                                        break;
+                                    case "SomePeople":
+                                        ko.utils.arrayForEach(self.AdvPayRqtUseLogList(), function (item, index) {
+                                            if (item.UIStatus() === "New") {
+                                                if (Common.Utilities.isEmpty(item.UseUserId())) {
+                                                    isNull = true;
+                                                    toastr.warning("第" + (index + 1) + "行，请选择人员"); return false;
+                                                }
+                                            }
+                                        });
+                                        if (isNull) {
+                                            return false;
+                                        }
+                                        break;
+                                    default:
+                                }
+                                //验证金额
+                                ko.utils.arrayForEach(self.AdvPayRqtUseLogList(), function (item, index) {
+                                    if (item.UIStatus() === "New") {
+                                        if (self.useType() === "ByAmount" && (parseFloat(item.Amount()) <= 0 || parseFloat(item.Amount()).toString() === 'NaN')) {
+                                            isNull = true; toastr.warning("第" + (index + 1) + "行，请输入正确的金额"); return false;
+                                        }
+                                    }
+                                });
+                                if (isNull) {
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(data.Amount())) {
-                                    app.message("按金额消耗,第" + (index + 1) + "行，请填写花费金额");
-                                    isNull = true;
+                                //验证数量
+                                ko.utils.arrayForEach(self.AdvPayRqtUseLogList(), function (item, index) {
+                                    if (item.UIStatus() === "New") {
+                                        if (self.useType() === "ByCount" && (parseFloat(item.Count()) <= 0 || parseFloat(item.Count()).toString() === 'NaN')) {
+                                            isNull = true; toastr.warning("第" + (index + 1) + "行，请输入正确的数量"); return false;
+                                        }
+                                    }
+                                });
+                                if (isNull) {
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(data.TotalAmount())) {
-                                    app.message("按金额消耗,第" + (index + 1) + "行，请填写可消耗金额");
-                                    isNull = true;
-                                    return false;
-                                }
+                                //保存
+                                self.DoSave();
+                            } else {
+                                toastr.warning("获取预支申请单失败"); return false;
                             }
-                            if (data.DetailType() === "ByCount" || data.DetailType() === "C") {
-                                if (Common.Utilities.isEmpty(data.ItemName())) {
-                                    app.message("按数量消耗,第" + (index + 1) + "行，请填写项目名称");
-                                    isNull = true;
-                                    return false;
-                                }
-                                if (Common.Utilities.isEmpty(data.UnitPrice())) {
-                                    app.message("按数量消耗,第" + (index + 1) + "行，请填写单价");
-                                    isNull = true;
-                                    return false;
-                                }
-                                if (Common.Utilities.isEmpty(data.Count())) {
-                                    app.message("按数量消耗,第" + (index + 1) + "行，请填写数量");
-                                    isNull = true;
-                                    return false;
-                                }
-                                if (Common.Utilities.isEmpty(data.Amount())) {
-                                    app.message("按数量消耗,第" + (index + 1) + "行，请填写花费金额");
-                                    isNull = true;
-                                    return false;
-                                }
-                                if (Common.Utilities.isEmpty(data.TotalCount())) {
-                                    app.message("按数量消耗,第" + (index + 1) + "行，请填写可消耗数量");
-                                    isNull = true;
-                                    return false;
-                                }
-                            }
+                        }, function (error) {
+                            throw error;
                         });
-                        if (isNull) {
-                            return false;
-                        }
-                        //验证明细内容-指定消耗范围
-                        ko.utils.arrayForEach(self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators(), function (data, index) {
-                            if (Common.Utilities.isEmpty(data.OrganizationCode())) {
-                                app.message("指定消耗范围,第" + (index + 1) + "行，请选择部门");
-                                isNull = true;
-                                return false;
-                            }
-                        });
-                        if (isNull) {
-                            return false;
-                        }
-                        //分拣长途费用、按数量消耗
-                        var _arrayT = [], _arrayO = [];
-                        //ko.utils.arrayForEach(self.AdvPayRqtUseLog.AdvPayRqtUseLogLines(), function (item, index) {
-                        //    if (item.DetailType() === 'T' || item.DetailType === '交通费用') {
-                        //        _arrayT.push(item);
-                        //    }
-                        //    if (item.DetailType() === 'O' || item.DetailType === '按数量消耗') {
-                        //        _arrayO.push(item);
-                        //    }
-                        //});
-                        //验证长途费用一个表格是否有其他（费用名称）
-                        var firstName = "";
-                        //ko.utils.arrayForEach(_arrayT, function (item, index) {
-                        //    if (index === 0) {
-                        //        firstName = item.ReimbursementTypeCode();
-                        //    }
-                        //    if (firstName !== item.ReimbursementTypeCode()) {
-                        //        app.message("按金额消耗明细不允许选择多种费用名称");
-                        //        isNull = true;
-                        //        return false;
-                        //    }
-                        //});
-                        //if (isNull) {
-                        //    return false;
-                        //}
-                        //验证按数量消耗一个表格是否有其他（费用名称）
-                        //ko.utils.arrayForEach(_arrayO, function (item, index) {
-                        //    if (index === 0) {
-                        //        firstName = item.ReimbursementTypeCode();
-                        //    }
-                        //    if (firstName !== item.ReimbursementTypeCode()) {
-                        //        app.message("按数量消耗明细不允许选择多种费用名称");
-                        //        isNull = true;
-                        //        return false;
-                        //    }
-                        //});
-                        //if (isNull) {
-                        //    return false;
-                        //}
-                        //验证完毕检查是否有借款
-
-                        self.DoSave();
                     } catch (e) {
                         app.message(e);
                     }
@@ -489,62 +313,34 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
 
                 //执行保存
                 self.DoSave = function () {
-                    //继续保存-开始
-
-                    if (options.Method === "Search") {
-                        //删除重组
-                        ko.utils.arrayForEach(DeleteDataList3, function (item, index) {
-                            self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators().push(item);
-                        });
-                        //报销删除重组
-                        ko.utils.arrayForEach(DeleteDataList, function (item, index) {
-                            self.AdvPayRqtUseLog.AdvPayRqtUseLogLines().push(item);
-                        });
-                    }
-
-                    //指定可用范围
-                    ko.utils.arrayForEach(self.AdvanceUseLimitArr(), function (item, index) {
-                        if (item.checked()) {
-                            self.AdvPayRqtUseLog.AdvanceUseLimitType(item.Code);
-                        }
-                    });
-
-                    //公用删除指定
-                    if (self.AdvanceUseLimitArr()[0].checked() && self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators().length > 0) {
-                        console.log("YYYTTTRREEWWQQQQ");
-                        ko.utils.arrayForEach(self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators(), function (item, index) {
-                            item.UIStatus("Delete");
-                        });
-                    }
-
-
                     //主表金额重新赋值
-                    self.AdvPayRqtUseLog.Amount(self.sum.amount());//预支报销总金额
+
+
+
+                    var handleDataList = [];
+
+                    for (var i in self.AdvPayRqtUseLogList()) {
+                        var line = self.AdvPayRqtUseLogList()[i];
+                        if (line.UIStatus() === "New") {
+                            handleDataList.push(line);
+                        }
+                    }
+
                     var submitUrl = "api/AdvPayRqtUseLog/Add";
                     if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                         submitUrl = "api/AdvPayRqtUseLog/ManagerAdd";
                     }
                     app.loading(true);
-                    Common.Utilities.ajax(submitUrl, ko.toJSON(self.AdvPayRqtUseLog),
+                    Common.Utilities.ajax(submitUrl, ko.toJSON(handleDataList),
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
-
-                                Common.Utilities.InitNewObject(myModel.AdvPayRqtUseLog, response.data, self.AdvPayRqtUseLog);
-                                if (options.Method === "Search") {
-                                    //Common.Utilities.InitNewObject(myModel.AdvPayRqtUseLog, response.data, options.baseObject);
-                                    app.loading(false);
-                                    self.isSave(false);
-                                }
-                                else {
-                                    options.Models.splice(0, 0, new myModel.AdvPayRqtUseLog(response.data));
-                                    self.isSave(false);
-                                    //self.newEvent();
-                                }
                                 toastr.success('保存成功!'); app.loading(false);
+                                self.AdvPayRqtUseLogLineGridView.refresh();
                                 if (options.callback) {
                                     options.callback();
                                 }
+                                self.isSave(false);
                             }
                             else {
                                 app.message(response.data);
@@ -574,7 +370,20 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                 //添加事件
                 self.newEvent = function () {
                     try {
-                        CreateNewObject(myModel.AdvPayRqtUseLog, "", self.AdvPayRqtUseLog);
+                        self.AdvPayRqtUseLogLineGridView.addRow({
+                            DocEntry: Common.Utilities.GetMaxDocEntry("AdvPayRqtUseLog"),
+                            DocNum: 1,
+                            BaseEntry: self.AdvancePayRequestLine.DocEntry(),
+                            BaseLineNum: self.AdvancePayRequestLine.LineNum(),
+                            CreatorId: app.user.userId(),
+                            Creator: app.user.userName(),
+                            CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                            Amount: 0.00,
+                            Count: 1,
+                            UIStatus: "New",
+                            LineStatus: "Open"
+                        });
+                        self.isSave(true);
                     } catch (e) {
                         app.message(e);
                     }
@@ -583,102 +392,57 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                 //添加行(交通费)
                 self.newLineEvent = function () {
                     try {
-                        self.AdvPayRqtUseLogLineGridView.addRow({
-                            DocEntry: self.AdvPayRqtUseLog.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.AdvPayRqtUseLog.AdvPayRqtUseLogLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.AdvPayRqtUseLog.AdvPayRqtUseLogLines().concat(DeleteDataList)),
-                            DetailType: "ByAmount",
-                            Currency: "CNY",
-                            Amount: 0.00,
-                            Count: 1,
-                            UIStatus: "New",
-                            LineStatus: "Open"
-                        });
-                        //self.AdvPayRqtUseLog.UIStatus("Modify");
-
+                        //TODO
                     } catch (e) {
                         app.message(e);
                     }
                 };
-
-                //添加行(其他费)
-                self.newLineEvent1 = function () {
-                    try {
-                        self.AdvPayRqtUseLogLineGridView1.addRow({
-                            DocEntry: self.AdvPayRqtUseLog.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.AdvPayRqtUseLog.AdvPayRqtUseLogLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.AdvPayRqtUseLog.AdvPayRqtUseLogLines().concat(DeleteDataList)),
-                            DetailType: "ByCount",
-                            Amount: 0,
-                            Currency: "CNY",
-                            UIStatus: "New",
-                            LineStatus: "Open"
-                        });
-                        //self.AdvPayRqtUseLog.UIStatus("Modify");
-
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-
-                //添加行(指定消耗范围)
-                self.newLineEvent3 = function () {
-                    try {
-                        self.AdvPayRqtUseLogLineGridView3.addRow({
-                            DocEntry: self.AdvPayRqtUseLog.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators().concat(DeleteDataList)),
-                            Canceled: "No",
-                            Closed: "No",
-                            UserId: "",
-                            Count: 1,
-                            Amount: 0,
-                            UIStatus: "New",
-                            LineStatus: "Open"
-                        });
-                        //self.AdvPayRqtUseLog.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
                 //删除行(交通费)
-                self.deleteLineEvent = function () {
+                self.deleteEvent = function () {
                     try {
-                        var line = self.AdvPayRqtUseLog.AdvPayRqtUseLogLines()[self.AdvPayRqtUseLogLineGridView.selectedRowIndex];
-                        line.UIStatus("Delete");
-                        DeleteDataList.push(line);
-                        self.AdvPayRqtUseLogLineGridView.deleteRow();
-                        //self.AdvPayRqtUseLog.UIStatus("Modify");
+                        if (self.AdvPayRqtUseLogLineGridView.isSelected() === true) {
+                            var line = self.AdvPayRqtUseLogList()[self.AdvPayRqtUseLogLineGridView.selectedRowIndex];
+                            if (line.UIStatus() === "New") {
+                                line.UIStatus("Delete");
+                                self.AdvPayRqtUseLogLineGridView.deleteRow();
+                            }
+                            else {
+                                toastr.warning("已保存的数据不允许删除或联系管理员删除");
+                            }
+                        } else {
+                            toastr.warning("请先选中一行删除"); return false;
+                        }
                     } catch (e) {
                         app.message(e);
                     }
                 };
 
-                //删除行(其他费)
-                self.deleteLineEvent1 = function () {
+                //查询事件
+                self.searchEvent = function (columnName, fieldValue) {
                     try {
-                        var line = self.AdvPayRqtUseLog.AdvPayRqtUseLogLines()[self.AdvPayRqtUseLogLineGridView1.selectedRowIndex];
-                        line.UIStatus("Delete");
-                        DeleteDataList.push(line);
-                        self.AdvPayRqtUseLogLineGridView1.deleteRow();
-                        //self.AdvPayRqtUseLog.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-
-                //删除行(指定消耗范围)
-                self.deleteLineEvent3 = function () {
-                    try {
-
-                        var line = self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators()[self.AdvPayRqtUseLogLineGridView3.selectedRowIndex];
-                        line.UIStatus("Delete");
-                        DeleteDataList3.push(line);
-                        self.AdvPayRqtUseLogLineGridView3.deleteRow();
-                        //self.AdvPayRqtUseLog.UIStatus("Modify");
+                        var conds = [
+                            { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.AdvancePayRequestLine.DocEntry(), Relationship: "AND" },
+                            { FieldName: "BaseLineNum", Operation: "EQUAL", ConditionValue: self.AdvancePayRequestLine.LineNum(), Relationship: "AND" }];
+                        if (!Common.Utilities.isEmpty(fieldValue)) {
+                            if (Common.Utilities.isEmpty(columnName.Code)) {
+                                app.message("请选择查询依据的字段名称");
+                                return;
+                            }
+                            conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue });
+                        }
+                        //gridView 加载数据
+                        self.AdvPayRqtUseLogLineGridView.dataLoading({
+                            url: "api/AdvPayRqtUseLog/GetRecords",
+                            model: myModel.AdvPayRqtUseLog,
+                            models: self.AdvPayRqtUseLogList,
+                            data: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds,
+                                Sorts: [
+                                    { FieldName: "DocEntry", type: "Descending" }
+                                ]
+                            },
+                        });
                     } catch (e) {
                         app.message(e);
                     }
@@ -949,27 +713,6 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                                                                 _companyid = response.data.Code;
                                                                 _companyname = response.data.Name;
                                                             }
-                                                            //自动添加行
-                                                            ko.utils.arrayForEach(ret.data, function (item, index) {
-                                                                self.AdvPayRqtUseLogLineGridView3.addRow({
-                                                                    DocEntry: self.AdvPayRqtUseLog.DocEntry(),
-                                                                    LineNum: Common.Utilities.GetNextLineNum(self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators().concat(DeleteDataList)),
-                                                                    VisOrder: Common.Utilities.GetNextLineNum(self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators().concat(DeleteDataList)),
-                                                                    Canceled: "No",
-                                                                    Closed: "No",
-                                                                    Count: 1,
-                                                                    Amount: 0,
-                                                                    CompanyCode: _companyid,
-                                                                    CompanyName: _companyname,
-                                                                    OrganizationCode: item.OrganizationCode,
-                                                                    OrganizationName: item.OrganizationName,
-                                                                    UserId: item.UserId,
-                                                                    UserName: item.UserName,
-                                                                    UIStatus: "New",
-                                                                    LineStatus: "Open"
-                                                                });
-                                                            });
-                                                            //self.AdvPayRqtUseLog.UIStatus("Modify");
                                                         }
                                                     }, function (err) {
 
@@ -1034,8 +777,8 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                                         var thisSelf = this;
                                         var element = $(treeId + ".tree .selectedItem");
                                         var line = ko.dataFor(element[0]);
-                                        item.OrganizationCode(line.code());
-                                        item.OrganizationName(line.name());
+                                        item.InvOrganizationCode(line.code());
+                                        item.InvOrganizationName(line.name());
 
                                         var criteria = {
                                             type: "Search",
@@ -1046,14 +789,14 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                                         };
                                         var response = Common.Utilities.ajaxAsync("api/Organization/GetBranchCompanyEntity", criteria);
                                         if (response.RecordCount >= 1) {
-                                            item.CompanyCode(response.data.Code);
-                                            item.CompanyName(response.data.Name);
+                                            item.InvCompanyId(response.data.Code);
+                                            item.InvCompanyName(response.data.Name);
                                         } else {
-                                            item.CompanyCode("");
-                                            item.CompanyName("");
+                                            item.InvCompanyId("");
+                                            item.InvCompanyName("");
                                         }
-                                        item.UserId("");
-                                        item.UserName("");
+                                        item.UseUserId("");
+                                        item.UseUserName("");
                                         thisSelf.closing();
                                     },
                                     cancel: function () {
@@ -1143,24 +886,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                                 }
                                 ko.utils.arrayForEach(result.data, function (item, index) {
                                     try {
-                                        self.AdvPayRqtUseLogLineGridView3.addRow({
-                                            DocEntry: self.AdvPayRqtUseLog.DocEntry(),
-                                            LineNum: Common.Utilities.GetNextLineNum(self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators().concat(DeleteDataList)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators().concat(DeleteDataList)),
-                                            Canceled: "No",
-                                            Closed: "No",
-                                            Count: item.count,
-                                            Amount: item.Amount,
-                                            CompanyCode: item.companycode,
-                                            CompanyName: item.companyname,
-                                            OrganizationCode: item.OrganizationCode,
-                                            OrganizationName: item.Name,
-                                            UserId: item.UserId,
-                                            UserName: item.UserName,
-                                            UIStatus: "New",
-                                            LineStatus: "Open"
-                                        });
-                                        //self.AdvPayRqtUseLog.UIStatus("Modify");
+                                        //TODO
                                     } catch (e) {
                                         app.message(e);
                                     }
@@ -1823,7 +1549,8 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                                 primaryKey: "UserName",
                                 init: {
                                     fields: [
-                                        { name: "UserCode", description: "人员编码", width: 80 },
+                                        { name: "UserId", description: "人员编码", width: 80 },
+                                        { name: "UserCode", description: "人员账号", width: 80 },
                                         { name: "UserName", description: "人员名称", width: 100 },
                                         { name: "OrganizationCode", description: "部门编码", width: 100 },
                                         { name: "OrganizationName", description: "部门名称", width: 100 },
@@ -1834,6 +1561,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
                                     myself.UserCode = ko.observable(entity.UserCode);
                                     myself.UserName = ko.observable(entity.UserName);
                                     myself.OrganizationCode = ko.observable(entity.OrganizationCode);
@@ -1846,10 +1574,10 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    line.UserId(selectedData.UserCode);
-                                    line.UserName(selectedData.UserName);
-                                    line.OrganizationCode(selectedData.OrganizationCode);
-                                    line.OrganizationName(selectedData.OrganizationName);
+                                    line.UseUserId(selectedData.UserId);
+                                    line.UseUserName(selectedData.UserName);
+                                    line.InvOrganizationCode(selectedData.OrganizationCode);
+                                    line.InvOrganizationName(selectedData.OrganizationName);
                                     //line.CompanyCode(selectedData.CompanyId);
                                     //line.CompanyName(selectedData.CompanyName);
                                     var criteria = {
@@ -1861,11 +1589,11 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                                     };
                                     var response = Common.Utilities.ajaxAsync("api/Organization/GetBranchCompanyEntity", criteria);
                                     if (response.RecordCount >= 1) {
-                                        line.CompanyCode(response.data.Code);
-                                        line.CompanyName(response.data.Name);
+                                        line.InvCompanyId(response.data.Code);
+                                        line.InvCompanyName(response.data.Name);
                                     } else {
-                                        line.CompanyCode("");
-                                        line.CompanyName("");
+                                        line.InvCompanyId("");
+                                        line.InvCompanyName("");
                                     }
                                 },
                                 noSelectedValueCallBack: function () {
@@ -1900,8 +1628,8 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                             var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.UserId(response.data[0].UserCode);
-                                    line.UserName(response.data[0].UserName);
+                                    line.UseUserId(response.data[0].UserId);
+                                    line.UseUserName(response.data[0].UserName);
                                     line.InvOrganizationCode(response.data[0].OrganizationCode);
                                     line.InvOrganizationName(response.data[0].OrganizationName);
 
@@ -1914,18 +1642,18 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                                     };
                                     var _response = Common.Utilities.ajaxAsync("api/Organization/GetBranchCompanyEntity", criteria);
                                     if (_response.RecordCount >= 1) {
-                                        line.CompanyCode(_response.data.Code);
-                                        line.CompanyName(_response.data.Name);
+                                        line.InvCompanyId(_response.data.Code);
+                                        line.InvCompanyName(_response.data.Name);
                                     } else {
-                                        line.CompanyCode("");
-                                        line.CompanyName("");
+                                        line.InvCompanyId("");
+                                        line.InvCompanyName("");
                                     }
                                 } else {
                                     self.selectUserNameEvent(line, conditions)
                                 }
                             } else {
-                                line.UserId(null);
-                                line.UserName(null);
+                                line.UseUserId(null);
+                                line.UseUserName(null);
                                 line.InvOrganizationCode(null);
                                 line.InvOrganizationName(null);
                                 app.message("您输入的值不存在，请重新输入");
@@ -1939,37 +1667,6 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'ImageListShow']
                     }
                 }
             }
-
-            //报销功能按钮
-            {
-                self.EditText = ko.observable(0);
-                self.EditCount3 = function () {
-                    if (Common.Validate.isDouble(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators(), function (item, index) {
-                        item.Count(self.EditText());
-                    });
-                };
-                self.EditAmount3 = function () {
-                    if (Common.Validate.isDouble(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators(), function (item, index) {
-                        item.Amount(self.EditText());
-                    });
-                    self.sum.amountFT((parseFloat(self.EditText()) * self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators().length).toFixed(2));
-                };
-                self.EditDate3 = function () {
-                    if (Common.Validate.IsDate(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.AdvPayRqtUseLog.AdvPayRqtUseLogOriginators(), function (item, index) {
-                        item.DocDate(self.EditText());
-                    });
-                };
-            }
-
         };
         return AdvPayRqtUseLogViewModel;
     });

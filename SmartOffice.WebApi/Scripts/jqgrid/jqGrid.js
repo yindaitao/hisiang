@@ -2018,7 +2018,9 @@
                                     url: ts.p.url,
                                     type: ts.p.mtype,
                                     dataType: dt,
-                                    data: $.isFunction(ts.p.serializeGridData) ? ts.p.serializeGridData.call(ts, ts.p.postData) : ts.p.postData,
+                                    async: true,
+                                    contentType: 'application/json',
+                                    data: $.isFunction(ts.p.serializeGridData) ? ts.p.serializeGridData.call(ts, ts.p.postData) : JSON.stringify(ts.p.postData),
                                     success: function (data, st, xhr) {
                                         if (data.data == null) { endReq(); }
                                         if (data.data != null && data.data.costtime != null) {

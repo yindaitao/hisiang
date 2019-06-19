@@ -511,7 +511,6 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
 
                     //公用删除指定
                     if (self.AdvanceUseLimitArr()[0].checked() && self.AdvancePayRequest.AdvancePayRequestOriginators().length > 0) {
-                        console.log("YYYTTTRREEWWQQQQ");
                         ko.utils.arrayForEach(self.AdvancePayRequest.AdvancePayRequestOriginators(), function (item, index) {
                             item.UIStatus("Delete");
                         });
