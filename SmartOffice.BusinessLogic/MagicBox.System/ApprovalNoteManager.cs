@@ -356,11 +356,15 @@ group by BusinessType; ";
                                                 templatejson = "RepaymentRequest.json";
                                                 DetailPath = "costRepayment/crdetail/crdetail";
                                                 break;
+                                            case "AdvancePayRequest":
+                                                requestType = "预支报销申请";
+                                                templatejson = "AdvancePayRequest.json";
+                                                break;
                                             default:
                                                 break;
                                         }
                                         MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "-" + requestType + "【" + Entity.Creator + "】已同意您的请求！";
-                                        PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                                        PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Entity.BusinessOrderNo, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, templatejson, MessAge);
                                     }
                                     catch (Exception exx)
                                     {
@@ -492,11 +496,15 @@ group by BusinessType; ";
                                                 templatejson = "RepaymentRequest.json";
                                                 DetailPath = "costRepayment/crdetail/crdetail";
                                                 break;
+                                            case "AdvancePayRequest":
+                                                requestType = "预支报销申请";
+                                                templatejson = "AdvancePayRequest.json";
+                                                break;
                                             default:
                                                 break;
                                         }
                                         MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "-" + requestType + "已审批完成！";
-                                        PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                                        PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Entity.BusinessOrderNo, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, templatejson, MessAge);
                                     }
                                     catch (Exception exx)
                                     {
@@ -591,11 +599,15 @@ group by BusinessType; ";
                                             templatejson = "RepaymentRequest.json";
                                             DetailPath = "costRepayment/crdetail/crdetail";
                                             break;
+                                        case "AdvancePayRequest":
+                                            requestType = "预支报销申请";
+                                            templatejson = "AdvancePayRequest.json";
+                                            break;
                                         default:
                                             break;
                                     }
                                     MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "-" + requestType + "【" + Entity.Creator + "】已拒绝您的请求！";
-                                    PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                                    PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Entity.BusinessOrderNo, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, templatejson, MessAge);
                                 }
                                 catch (Exception exx)
                                 {
@@ -720,6 +732,10 @@ group by BusinessType; ";
                                                             case "RepaymentRequest":
                                                                 requestType = "还款申请";
                                                                 templatejson = "RepaymentRequest.json";
+                                                                break;
+                                                            case "AdvancePayRequest":
+                                                                requestType = "预支报销申请";
+                                                                templatejson = "AdvancePayRequest.json";
                                                                 break;
                                                             default:
                                                                 break;
@@ -864,11 +880,15 @@ group by BusinessType; ";
                                                     templatejson = "RepaymentRequest.json";
                                                     DetailPath = "costRepayment/crdetail/crdetail";
                                                     break;
+                                                case "AdvancePayRequest":
+                                                    requestType = "预支报销申请";
+                                                    templatejson = "AdvancePayRequest.json";
+                                                    break;
                                                 default:
                                                     break;
                                             }
                                             MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "-" + requestType + "【" + Entity.Creator + "】已同意您的请求！";
-                                            PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                                            PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Entity.BusinessOrderNo, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, templatejson, MessAge);
                                         }
                                         catch (Exception exx)
                                         {
@@ -1000,11 +1020,15 @@ group by BusinessType; ";
                                                     templatejson = "RepaymentRequest.json";
                                                     DetailPath = "costRepayment/crdetail/crdetail";
                                                     break;
+                                                case "AdvancePayRequest":
+                                                    requestType = "预支报销申请";
+                                                    templatejson = "AdvancePayRequest.json";
+                                                    break;
                                                 default:
                                                     break;
                                             }
                                             MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "-" + requestType + "已审批完成！";
-                                            PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                                            PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Entity.BusinessOrderNo, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, templatejson, MessAge);
                                         }
                                         catch (Exception exx)
                                         {
@@ -1099,11 +1123,15 @@ group by BusinessType; ";
                                                 templatejson = "RepaymentRequest.json";
                                                 DetailPath = "costRepayment/crdetail/crdetail";
                                                 break;
+                                            case "AdvancePayRequest":
+                                                requestType = "预支报销申请";
+                                                templatejson = "AdvancePayRequest.json";
+                                                break;
                                             default:
                                                 break;
                                         }
                                         MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "-" + requestType + "【" + Entity.Creator + "】已拒绝您的请求！";
-                                        PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                                        PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Entity.BusinessOrderNo, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, templatejson, MessAge);
                                     }
                                     catch (Exception exx)
                                     {
@@ -1374,11 +1402,15 @@ group by BusinessType; ";
                                                     templatejson = "RepaymentRequest.json";
                                                     DetailPath = "costRepayment/crdetail/crdetail";
                                                     break;
+                                                case "AdvancePayRequest":
+                                                    requestType = "预支报销申请";
+                                                    templatejson = "AdvancePayRequest.json";
+                                                    break;
                                                 default:
                                                     break;
                                             }
                                             MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "-" + requestType + "【" + Entity.Creator + "】已同意您的请求！";
-                                            PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                                            PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Entity.BusinessOrderNo, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, templatejson, MessAge);
                                         }
                                         catch (Exception exx)
                                         {
@@ -1510,11 +1542,15 @@ group by BusinessType; ";
                                                     templatejson = "RepaymentRequest.json";
                                                     DetailPath = "costRepayment/crdetail/crdetail";
                                                     break;
+                                                case "AdvancePayRequest":
+                                                    requestType = "预支报销申请";
+                                                    templatejson = "AdvancePayRequest.json";
+                                                    break;
                                                 default:
                                                     break;
                                             }
                                             MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "-" + requestType + "已审批完成！";
-                                            PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                                            PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Entity.BusinessOrderNo, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, templatejson, MessAge);
                                         }
                                         catch (Exception exx)
                                         {
@@ -1609,11 +1645,15 @@ group by BusinessType; ";
                                                 templatejson = "RepaymentRequest.json";
                                                 DetailPath = "costRepayment/crdetail/crdetail";
                                                 break;
+                                            case "AdvancePayRequest":
+                                                requestType = "预支报销申请";
+                                                templatejson = "AdvancePayRequest.json";
+                                                break;
                                             default:
                                                 break;
                                         }
                                         MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "-" + requestType + "【" + Entity.Creator + "】已拒绝您的请求！";
-                                        PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, "", MessAge);
+                                        PushWeiXinManager.SendApproveResultMessageToWx(parser, Entity.DocEntry,Entity.BusinessOrderNo, Amount, "审批通过", Entity.ApprovalComments, Convert.ToInt32(Entity.Originator), DetailPath, requestType, templatejson, MessAge);
                                     }
                                     catch (Exception exx)
                                     {

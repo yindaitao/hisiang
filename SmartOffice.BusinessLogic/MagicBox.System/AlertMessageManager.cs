@@ -275,7 +275,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="RequestType">单据类型[eg:个人报销、分摊报销、借款申请]</param>
         /// <param name="templatejson">模板名称</param>
         /// <param name="Message">提醒信息</param>
-        public static void SendApproveResultMessageToWx(BusinessObjectParser parser, int TargetEntry, string Amount, string ApproveStatus, string ApproveContents, int ToUser, string DetailPath, string RequestType, string templatejson, string Message)
+        public static void SendApproveResultMessageToWx(BusinessObjectParser parser, int TargetEntry, string BusinessOrderNo, string Amount, string ApproveStatus, string ApproveContents, int ToUser, string DetailPath, string RequestType, string templatejson, string Message)
         {
             #region
             /// <summary>
@@ -298,15 +298,15 @@ namespace MagicBox.BusinessLogic
             #endregion
             //string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
             //string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
-            var template = Common.GetTemplate("ResultMessage.json");
+            var template = Common.GetTemplate(templatejson);
             var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
                 .Replace("{url}", "http://oa.magicdata.net.cn")
                 .Replace("{miniprogramAppId}", appId_miniProgram)
-                .Replace("{DetailPath}", DetailPath)
-                .Replace("{DocEntry}", TargetEntry.ToString())
+                //.Replace("{DetailPath}", DetailPath)
+                .Replace("{DocEntry}", "审批单号:" + TargetEntry.ToString())
                 .Replace("{first}", Message)//"您好，你有一个申请(XXX步)已完成审批"
                 .Replace("{keyword1}", RequestType)
-                .Replace("{keyword2}", "申请单号:" + TargetEntry.ToString())
+                .Replace("{keyword2}", "申请单号:" + BusinessOrderNo.ToString())
                 .Replace("{keyword3}", ApproveStatus)
                 .Replace("{keyword4}", ApproveContents)
                 .Replace("{keyword5}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
