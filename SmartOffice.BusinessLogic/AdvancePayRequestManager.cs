@@ -362,6 +362,10 @@ namespace SmartOffice.BusinessLogic
                             break;
                     }
                 }
+                if (lstapLines.Count <= 0)
+                {
+                    throw new Exception("查无数据信息");
+                }
                 var _cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
                 if (_cri == null)
                 {

@@ -34,6 +34,12 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
 
+            //是否是管理员
+            self.isManager = ko.observable(false);
+            if (app.user.userType() === "Manager") {
+                self.isManager(true);
+            }
+
             //收款核销
             self.AdvPayRqtUseLog = new myModel.AdvPayRqtUseLog({});
 
@@ -43,7 +49,8 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                 ItemName: ko.observable(),
                 DetailType: ko.observable(),
                 OpenTotalAmount: ko.observable(),
-                OpenTotalCount: ko.observable()
+                OpenTotalCount: ko.observable(),
+                LineStatus: ko.observable()
             };
             self.AdvancePayRequestLine.DocEntry(options.baseObject.DocEntry);
             self.AdvancePayRequestLine.LineNum(options.baseObject.LineNum);
@@ -51,6 +58,13 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
             self.AdvancePayRequestLine.DetailType(options.baseObject.DetailType);
             self.AdvancePayRequestLine.OpenTotalAmount(options.baseObject.OpenTotalAmount);
             self.AdvancePayRequestLine.OpenTotalCount(options.baseObject.OpenTotalCount);
+            self.AdvancePayRequestLine.LineStatus(options.baseObject.LineStatus);
+
+            //已清状态不允许添加
+            self.canSave = ko.observable(true);
+            if (self.AdvancePayRequestLine.LineStatus() === "已清") {
+                self.canSave(false);
+            }
 
             self.useType = ko.observable();
             if (self.AdvancePayRequestLine.DetailType().toString().search("金额") !== -1) { self.useType("ByAmount"); }
@@ -220,6 +234,10 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
+                        if (!self.canSave()) {
+                            toastr.warning("已清数据不允许再添加使用记录"); return false;
+                        }
+
                         //保存前验证
                         var criteria = {
                             type: "Search",
@@ -254,6 +272,18 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                                                 if (Common.Utilities.isEmpty(item.InvOrganizationCode())) {
                                                     isNull = true;
                                                     toastr.warning("第" + (index + 1) + "行，请选择部门"); return false;
+                                                } else {
+                                                    var isInAuthors = false;
+                                                    ko.utils.arrayForEach(response.data[0].AdvancePayRequestOriginators, function (_item, _index) {
+                                                        if (item.InvOrganizationCode() === _item.OrganizationCode) {
+                                                            isInAuthors = true;
+                                                        }
+                                                    });
+                                                    if (!isInAuthors) {
+                                                        toastr.warning("选定部门没有使用权限");
+                                                        isNull = true;
+                                                        return false;
+                                                    }
                                                 }
                                             }
                                         });
@@ -267,6 +297,19 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                                                 if (Common.Utilities.isEmpty(item.UseUserId())) {
                                                     isNull = true;
                                                     toastr.warning("第" + (index + 1) + "行，请选择人员"); return false;
+                                                }
+                                                else {
+                                                    var isInAuthors = false;
+                                                    ko.utils.arrayForEach(response.data[0].AdvancePayRequestOriginators, function (_item, _index) {
+                                                        if (item.UseUserId() === _item.UserId) {
+                                                            isInAuthors = true;
+                                                        }
+                                                    });
+                                                    if (!isInAuthors) {
+                                                        toastr.warning("选定人员没有使用权限");
+                                                        isNull = true;
+                                                        return false;
+                                                    }
                                                 }
                                             }
                                         });
@@ -325,6 +368,15 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                             handleDataList.push(line);
                         }
                     }
+                    var total = 0;
+                    ko.utils.arrayForEach(handleDataList, function (item, index) {
+                        if (self.useType() === "ByAmount") {
+                            total = total + parseFloat(item.Amount()).toFixed(2);
+                        }
+                        if (self.useType() === "ByCount") {
+                            total = total + parseFloat(item.Count()).toFixed(2);
+                        }
+                    });
 
                     var submitUrl = "api/AdvPayRqtUseLog/Add";
                     if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
@@ -335,12 +387,14 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
+                                self.isSave(false);
+                                self.AdvancePayRequestLine.OpenTotalAmount(parseFloat(parseFloat(self.AdvancePayRequestLine.OpenTotalAmount()) - parseFloat(total)).toFixed(2));
+                                self.AdvancePayRequestLine.OpenTotalCount(parseInt(parseInt(self.AdvancePayRequestLine.OpenTotalCount()) - parseInt(total)));
                                 toastr.success('保存成功!'); app.loading(false);
                                 self.AdvPayRqtUseLogLineGridView.refresh();
                                 if (options.callback) {
                                     options.callback();
                                 }
-                                self.isSave(false);
                             }
                             else {
                                 app.message(response.data);
@@ -370,6 +424,9 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                 //添加事件
                 self.newEvent = function () {
                     try {
+                        if (!self.canSave()) {
+                            toastr.warning("已清数据不允许再添加使用记录"); return false;
+                        }
                         self.AdvPayRqtUseLogLineGridView.addRow({
                             DocEntry: Common.Utilities.GetMaxDocEntry("AdvPayRqtUseLog"),
                             DocNum: 1,
@@ -397,6 +454,47 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                         app.message(e);
                     }
                 };
+                //管理员删除
+                self.maDeleteEvent = function () {
+                    try {
+                        if (self.AdvPayRqtUseLogLineGridView.isSelected() === true) {
+                            var line = self.AdvPayRqtUseLogList()[self.AdvPayRqtUseLogLineGridView.selectedRowIndex];
+                            if (line.UIStatus() === "Original") {
+                                line.UIStatus("Delete");
+                                app.loading(true);
+                                Common.Utilities.ajax('api/AdvPayRqtUseLog/Delete', ko.toJSON(line),
+                                    //执行成功
+                                    function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            self.AdvancePayRequestLine.OpenTotalAmount(parseFloat(parseFloat(self.AdvancePayRequestLine.OpenTotalAmount()) + parseFloat(line.Amount())).toFixed(2));
+                                            self.AdvancePayRequestLine.OpenTotalCount(parseInt(parseInt(self.AdvancePayRequestLine.OpenTotalCount()) + parseInt(line.Count())));
+                                            toastr.success('保存成功!');
+                                            self.isSave(false);
+                                            self.AdvPayRqtUseLogLineGridView.refresh();
+                                        }
+                                        else {
+                                            app.message(response.data);
+                                        }
+                                        app.loading(false);
+                                    },
+                                    //执行错误
+                                    function (e) {
+                                        app.loading(false);
+                                        app.message(e);
+                                    }
+                                );
+                            }
+                            else {
+                                toastr.warning("请选择已保存的数据删除");
+                            }
+                        } else {
+                            toastr.warning("请先选中一行删除"); return false;
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //删除行(交通费)
                 self.deleteEvent = function () {
                     try {

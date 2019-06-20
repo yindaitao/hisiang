@@ -4,11 +4,12 @@
     paths: {
         Enumerator: "Common/Enumerator",
         AdvancePayModel: "Views/Models/AdvancePayModel",
+        AdvPayRqtUseLogViewModel: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogViewModel"
         //ImageShowFormViewModel: 'Views/AdvancePay/ImageShowFormViewModel'
     },
 });
-define(['Enumerator', 'AdvancePayModel', 'ChooseFormList', 'ImageListShow'],
-    function (Enumerator, AdvancePayModel, ChooseFormList, ImageListShow) {
+define(['Enumerator', 'AdvancePayModel', 'ChooseFormList', 'AdvPayRqtUseLogViewModel'],
+    function (Enumerator, AdvancePayModel, ChooseFormList, AdvPayRqtUseLogViewModel) {
         var AdvancePayViewModel = function (app, options) {
             var self = this;
 
@@ -26,6 +27,9 @@ define(['Enumerator', 'AdvancePayModel', 'ChooseFormList', 'ImageListShow'],
 
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
+
+            //对象集合
+            self.AdvPayRqtUseLogList = ko.observableArray();
 
             //收款核销
             self.AdvancePay = new myModel.AdvancePay({});
@@ -614,6 +618,36 @@ define(['Enumerator', 'AdvancePayModel', 'ChooseFormList', 'ImageListShow'],
                         self.AdvancePay.Approve("Yes");
                         self.AdvancePay.ApproveStatus("Pending");
                         self.saveEvent('approvalyes', null, null);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //查看使用记录
+                self.showUseLogDetail = function (line) {
+                    try {
+                        var SelRowObj = {
+                            DocEntry: self.AdvancePay.BaseEntry(),
+                            LineNum: line.LineNum(),
+                            ItemName: line.ItemName(),
+                            DetailType: line.DetailType() === "ByAmount" ? '按金额消耗' : '按数量消耗',
+                            OpenTotalAmount: line.OpenTotalAmount(),
+                            OpenTotalCount: line.OpenTotalCount(),
+                            LineStatus: line.LineStatus() === 'Open' ? '未清' : '已清'
+                        };
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "AdvPayRqtUseLog",
+                            BusinessObjectType: AdvPayRqtUseLogViewModel,
+                            html: "Views/AdvPayRqtUseLog/AdvPayRqtUseLog.html",
+                            Method: "New",//New And Search
+                            Models: self.AdvPayRqtUseLogList,
+                            baseObject: SelRowObj,
+                            callback: function () {
+                                self.refreshJqGrid();
+                            }
+                        };
+                        Common.Utilities.show(args);
                     } catch (e) {
                         app.message(e);
                     }

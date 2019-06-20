@@ -4,11 +4,12 @@
     paths: {
         Enumerator: "Common/Enumerator",
         AdvancePayRequestModel: "Views/Models/AdvancePayRequestModel",
+        AdvPayRqtUseLogViewModel: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogViewModel"
         //ImageShowFormViewModel: 'Views/AdvancePayRequest/ImageShowFormViewModel'
     },
 });
-define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow'],
-    function (Enumerator, AdvancePayRequestModel, ChooseFormList, ImageListShow) {
+define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow', 'AdvPayRqtUseLogViewModel'],
+    function (Enumerator, AdvancePayRequestModel, ChooseFormList, ImageListShow, AdvPayRqtUseLogViewModel) {
         var AdvancePayRequestViewModel = function (app, options) {
             var self = this;
 
@@ -26,6 +27,9 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
 
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
+
+            //对象集合
+            self.AdvPayRqtUseLogList = ko.observableArray();
 
             //收款核销
             self.AdvancePayRequest = new myModel.AdvancePayRequest({});
@@ -68,6 +72,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                     if (_$data === item.Code) {
                         item.checked(true);
                         self.AdvancePayRequest.AdvanceUseLimitType(item.Code);
+                        self.AdvancePayRequest.AdvanceUseLimit(item.Code);
                     }
                     else {
                         item.checked(false);
@@ -136,11 +141,10 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                     Common.Utilities.ajax("api/AdvancePayRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.AdvancePayRequest, response.data[0], self.AdvancePayRequest);
-                                            console.log(self.AdvancePayRequest);
                                             ko.utils.arrayForEach(self.AdvanceUseLimitArr(), function (item, index) {
                                                 if (self.AdvancePayRequest.AdvanceUseLimitType() === item.Code) {
                                                     item.checked(true);
-                                                    console.log("可进来");
+                                                    self.AdvancePayRequest.AdvanceUseLimit(item.Code);
                                                 } else {
                                                     item.checked(false);
                                                 }
@@ -289,6 +293,8 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                 bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
+                bindUIModel.AdvanceUseLimit("Common");
+                bindUIModel.AdvanceUseLimitType("Common");
             };
 
             //事件处理
@@ -678,6 +684,36 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                         DeleteDataList3.push(line);
                         self.AdvancePayRequestLineGridView3.deleteRow();
                         //self.AdvancePayRequest.UIStatus("Modify");
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //查看使用记录
+                self.showUseLogDetail = function (line) {
+                    try {
+                        var SelRowObj = {
+                            DocEntry: line.DocEntry(),
+                            LineNum: line.LineNum(),
+                            ItemName: line.ItemName(),
+                            DetailType: line.DetailType() === "ByAmount" ? '按金额消耗' : '按数量消耗',
+                            OpenTotalAmount: line.OpenTotalAmount(),
+                            OpenTotalCount: line.OpenTotalCount(),
+                            LineStatus: line.LineStatus() === 'Open' ? '未清' : '已清'
+                        };
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "AdvPayRqtUseLog",
+                            BusinessObjectType: AdvPayRqtUseLogViewModel,
+                            html: "Views/AdvPayRqtUseLog/AdvPayRqtUseLog.html",
+                            Method: "New",//New And Search
+                            Models: self.AdvPayRqtUseLogList,
+                            baseObject: SelRowObj,
+                            callback: function () {
+                                self.refreshJqGrid();
+                            }
+                        };
+                        Common.Utilities.show(args);
                     } catch (e) {
                         app.message(e);
                     }
@@ -1822,7 +1858,8 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                 primaryKey: "UserName",
                                 init: {
                                     fields: [
-                                        { name: "UserCode", description: "人员编码", width: 80 },
+                                        { name: "UserId", description: "人员编码", width: 80 },
+                                        { name: "UserCode", description: "账号", width: 80 },
                                         { name: "UserName", description: "人员名称", width: 100 },
                                         { name: "OrganizationCode", description: "部门编码", width: 100 },
                                         { name: "OrganizationName", description: "部门名称", width: 100 },
@@ -1833,6 +1870,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
                                     myself.UserCode = ko.observable(entity.UserCode);
                                     myself.UserName = ko.observable(entity.UserName);
                                     myself.OrganizationCode = ko.observable(entity.OrganizationCode);
@@ -1845,7 +1883,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    line.UserId(selectedData.UserCode);
+                                    line.UserId(selectedData.UserId);
                                     line.UserName(selectedData.UserName);
                                     line.OrganizationCode(selectedData.OrganizationCode);
                                     line.OrganizationName(selectedData.OrganizationName);
@@ -1899,7 +1937,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                             var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.UserId(response.data[0].UserCode);
+                                    line.UserId(response.data[0].UserId);
                                     line.UserName(response.data[0].UserName);
                                     line.InvOrganizationCode(response.data[0].OrganizationCode);
                                     line.InvOrganizationName(response.data[0].OrganizationName);

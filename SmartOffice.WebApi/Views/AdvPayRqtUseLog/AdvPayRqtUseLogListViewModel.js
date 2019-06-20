@@ -126,7 +126,6 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                             if (Common.Utilities.isEmpty(DocEntry)) {
                                 toastr.warning("请选中一行重试"); return false;
                             }
-                            console.log(DocEntry + "-----" + LineNum);
                             $("#" + subgrid_table_id).jqGrid({
                                 url: window.location.href + 'api/AdvPayRqtUseLog/GetAdvPayRqtUseLogList4JQGrid',
                                 postData: {
@@ -201,10 +200,27 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             self.refreshEvent = function () {
-                $("#" + self.modelId + "-gridTable").trigger("reloadGrid");
+                $("#" + self.modelId + "-gridTable").jqGrid("clearGridData", true).trigger("reloadGrid");
+                $("#" + self.modelId + "-gridTable").jqGrid('setGridParam', {
+                    url: window.location.href + 'api/AdvancePayRequest/GetAdvancePayRequestLines',
+                    postData: {
+                        type: "Initialize",
+                        rowsPerPage: 30,
+                        pageIndex: 1,
+                        Parameter: {
+                            LoadChildren: "NoLoad",
+                            Conditions: [],
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
+                    },
+                    mtype: "POST",
+                    datatype: "json",
+                }).trigger("reloadGrid");
             };
 
             /*=========================================================*/
@@ -295,7 +311,24 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                         Models: self.AdvPayRqtUseLogList,
                         baseObject: SelRowObj,
                         callback: function () {
-                            $("#" + self.modelId + "-gridTable").trigger("reloadGrid");
+                            $("#" + self.modelId + "-gridTable").jqGrid("clearGridData", true).trigger("reloadGrid");
+                            $("#" + self.modelId + "-gridTable").jqGrid('setGridParam', {
+                                url: window.location.href + 'api/AdvancePayRequest/GetAdvancePayRequestLines',
+                                postData: {
+                                    type: "Initialize",
+                                    rowsPerPage: 30,
+                                    pageIndex: 1,
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: [],
+                                        Sorts: [
+                                            { FieldName: "DocEntry", type: "Descending" }
+                                        ]
+                                    }
+                                },
+                                mtype: "POST",
+                                datatype: "json",
+                            }).trigger("reloadGrid");
                         }
                     };
                     Common.Utilities.show(args);

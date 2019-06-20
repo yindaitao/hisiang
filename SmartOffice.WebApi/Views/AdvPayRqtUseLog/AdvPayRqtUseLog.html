@@ -72,13 +72,23 @@
                             </div>
                             <div class="row" data-bind="visible:useType()==='ByAmount'">
                                 <div class="row">
-                                    <div class="col-md-12">
+                                    <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-sm-1">
-                                                <label class="control-label">余可消耗金额</label>
+                                            <div class="col-sm-2">
+                                                <label class="control-label">可用金额</label>
                                             </div>
-                                            <div class="col-sm-11">
-                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="余可消耗金额" data-bind="value:AdvancePayRequestLine.OpenTotalAmount,valueUpdate:'afterkeydown'" />
+                                            <div class="col-sm-10">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="可用金额" data-bind="value:AdvancePayRequestLine.OpenTotalAmount,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">单据状态</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据状态" data-bind="value:AdvancePayRequestLine.LineStatus,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
@@ -86,13 +96,23 @@
                             </div>
                             <div class="row" data-bind="visible:useType()==='ByCount'">
                                 <div class="row">
-                                    <div class="col-md-12">
+                                    <div class="col-md-6">
                                         <div class="row">
-                                            <div class="col-sm-1">
-                                                <label class="control-label">余可消耗数量</label>
+                                            <div class="col-sm-2">
+                                                <label class="control-label">可用数量</label>
                                             </div>
-                                            <div class="col-sm-11">
-                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="余可消耗数量" data-bind="value:AdvancePayRequestLine.OpenTotalCount,valueUpdate:'afterkeydown'" />
+                                            <div class="col-sm-10">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="可用数量" data-bind="value:AdvancePayRequestLine.OpenTotalCount,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="row">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">单据状态</label>
+                                            </div>
+                                            <div class="col-sm-10">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据状态" data-bind="value:AdvancePayRequestLine.LineStatus,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
@@ -120,8 +140,19 @@
                                                 <span style="color:red;" data-bind="text:sum.amountA()"></span>
                                             </span>-->
                                             <!--</div>-->
-                                            <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar',newEvent:newEvent,deleteEvent:deleteEvent,searchEvent:searchEvent,isSave:isSave,saveEvent:saveEvent"></my-listfromtoolbar>
-                                            
+                                            <div class="row">
+                                                <div class="col-sm-4">
+                                                    <div class="row">
+                                                        <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent">添加</button>
+                                                        <button type="button" class="btn btn-default  btn-sm" data-bind="click:deleteEvent">删除</button>
+                                                        <button type="button" class="btn btn-default  btn-sm" data-bind="click:maDeleteEvent,visible:isManager()">(管理员)作废</button>
+                                                        <button type="button" class="btn btn-default  btn-sm" data-bind="click:saveEvent,enable:isSave">保存</button>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar',searchEvent:searchEvent,resetWidth:ko.observable(true)"></my-listfromtoolbar>
+                                                </div>
+                                            </div>
                                             <hr />
                                             <div id="HtmlStringTemplate-gridview" class="AdvPayRqtUseLogLines-gridview">
                                                 <table>

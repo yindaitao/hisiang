@@ -278,6 +278,7 @@
                                                         <tr>
                                                             <th width="30">#</th>
                                                             <th width="150">项目名称</th>
+                                                            <th width="80">状态</th>
                                                             <th width="80">币种</th>
                                                             <th width="80">单价</th>
                                                             <th width="50">数量</th>
@@ -293,6 +294,9 @@
                                                             <th width="30" data-bind="text:$index()+1"></th>
                                                             <td width="150">
                                                                 <input type="text" disabled class="input-xs" data-bind="value:ItemName,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="80">
+                                                                <input disabled="disabled" data-bind="value:LineStatus()==='Open'?'未清':'已清'" />
                                                             </td>
                                                             <td width="80">
                                                                 <input disabled="disabled" data-bind="value:Currency" />
@@ -316,7 +320,7 @@
                                                                 <input type="text" disabled class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
                                                             </td>
                                                             <td width="120">
-                                                                <a href="javascript:void(0)">查看使用记录</a>
+                                                                <a href="javascript:void(0)" data-bind="click:$parent.showUseLogDetail.bind($data)">查看使用记录</a>
                                                             </td>
                                                         </tr>
                                                     </tbody>
@@ -332,6 +336,7 @@
                                                         <tr>
                                                             <th width="30">#</th>
                                                             <th width="150">项目名称</th>
+                                                            <th width="80">状态</th>
                                                             <th width="80">币种</th>
                                                             <th width="80">单价</th>
                                                             <th width="50">数量</th>
@@ -347,6 +352,9 @@
                                                             <th width="30" data-bind="text:$index()+1"></th>
                                                             <td width="150">
                                                                 <input type="text" disabled class="input-xs" data-bind="value:ItemName,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="80">
+                                                                <input disabled="disabled" data-bind="value:LineStatus()==='Open'?'未清':'已清'" />
                                                             </td>
                                                             <td width="80">
                                                                 <input disabled="disabled" data-bind="value:Currency" />
@@ -370,7 +378,7 @@
                                                                 <input type="text" disabled class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
                                                             </td>
                                                             <td width="120">
-                                                                <a href="javascript:void(0)">查看使用记录</a>
+                                                                <a href="javascript:void(0)" data-bind="click:$parent.showUseLogDetail.bind($data)">查看使用记录</a>
                                                             </td>
                                                         </tr>
                                                     </tbody>

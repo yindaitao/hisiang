@@ -66,11 +66,11 @@ namespace MagicBox.BusinessLogic
             sqlStr.Append("with org (Code,[Name],Parent)");
             sqlStr.Append("as (");
             sqlStr.Append("select Code,[Name],ParentId from Organization where ParentId=(select Code from Organization where Code='" + Code + "') or Code=(select Code from Organization where Code='" + Code + "')");
-            sqlStr.Append("union all");
-            sqlStr.Append("select o.Code,o.Name,o.ParentId from Organization as o");
-            sqlStr.Append("join org on o.ParentId=org.Code");
-            sqlStr.Append(")");
-            sqlStr.Append("select * from [User] where OrganizationCode in (select DISTINCT   code from org)");
+            sqlStr.Append(" union all ");
+            sqlStr.Append(" select o.Code,o.Name,o.ParentId from Organization as o ");
+            sqlStr.Append(" join org on o.ParentId=org.Code");
+            sqlStr.Append(") ");
+            sqlStr.Append(" select * from [User] where OrganizationCode in (select DISTINCT   code from org) ");
             cri.QueryString = sqlStr.ToString();
             var parser = new BusinessObjectParser();
             DataTable dt = parser.Search(cri);

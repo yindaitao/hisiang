@@ -132,6 +132,7 @@ namespace SmartOffice.BusinessLogic
                 {
                     throw new Exception("错误:数据异常,请查证后再次提交保存");
                 }
+                #region 申请单据信息
                 var cri = new Criteria();
                 var con = cri.Conditions.New();
                 con.FieldName = "DocEntry";
@@ -152,6 +153,52 @@ namespace SmartOffice.BusinessLogic
                 {
                     throw new Exception("主数据目前状态不允许填写消耗");
                 }
+                #endregion
+
+                #region 财务单据信息
+                cri = new Criteria();
+                con = cri.Conditions.New();
+                con.FieldName = "BaseEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = EntityList[0].BaseEntry;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Canceled";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "N";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Closed";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "Y";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "DocStatus";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "C";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "FinalState";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "F";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "IsInspectAgain";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "Y";
+                var _retCWRequestResult = parser.Search<AdvancePay>(cri);
+                if (!_retCWRequestResult.ResultFlag)
+                {
+                    throw new Exception("错误:" + _retCWRequestResult.ResultMessage.ToString());
+                }
+                var _cwRequestEntity = _retCWRequestResult.BusinessObjects.FirstOrDefault();
+                if (string.IsNullOrEmpty(_cwRequestEntity.DocEntry.ToString()))
+                {
+                    throw new Exception("错误:财务单据异常");
+                }
+                #endregion
+
+                #region 申请单据明细
                 cri = new Criteria();
                 con = cri.Conditions.New();
                 con.FieldName = "DocEntry";
@@ -181,6 +228,40 @@ namespace SmartOffice.BusinessLogic
                 {
                     throw new Exception(RequestLineEntity.ItemName + "数量已用完");
                 }
+                #endregion
+
+                #region 财务单据明细
+                cri = new Criteria();
+                con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = _cwRequestEntity.DocEntry;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "LineNum";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = EntityList[0].BaseLineNum;
+
+                var _retLine = parser.Search<AdvancePayLine>(cri);
+                if (!_retLine.ResultFlag)
+                {
+                    throw new Exception("错误:" + _retLine.ResultMessage.ToString());
+                }
+                var _cwRequestLineEntity = _retLine.BusinessObjects.FirstOrDefault();
+                if (_cwRequestLineEntity.LineStatus == MagicBox.Core.Data.Enumerator.emLineStatus.Close)
+                {
+                    throw new Exception("单据已清");
+                }
+                if (_cwRequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByAmount && _cwRequestLineEntity.OpenTotalAmount <= 0)
+                {
+                    throw new Exception(_cwRequestLineEntity.ItemName + "金额已用完");
+                }
+                if (_cwRequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByCount && _cwRequestLineEntity.OpenTotalCount <= 0)
+                {
+                    throw new Exception(_cwRequestLineEntity.ItemName + "数量已用完");
+                }
+                #endregion
+
                 //计算总金额
                 decimal total = 0;
                 foreach (var Entity in EntityList)
@@ -208,7 +289,11 @@ namespace SmartOffice.BusinessLogic
                     var result = parser.Save<IAdvPayRqtUseLog>(Entity);
                     if (!result.ResultFlag) throw new Exception(result.ResultMessage.ToString());
                 }
+
+                
+
                 //更新line
+                #region 申请单据明细更新line
                 RequestLineEntity.UIStatus = Enumerator.emUIStatus.Modify;
                 if (RequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByAmount)
                 {
@@ -232,6 +317,33 @@ namespace SmartOffice.BusinessLogic
                 {
                     throw new Exception("错误:" + retModifyLine.ResultMessage.ToString());
                 }
+                #endregion
+
+                #region 财务单据明细更新line
+                _cwRequestLineEntity.UIStatus = Enumerator.emUIStatus.Modify;
+                if (_cwRequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByAmount)
+                {
+                    _cwRequestLineEntity.OpenTotalAmount = _cwRequestLineEntity.OpenTotalAmount - total;
+
+                    if (_cwRequestLineEntity.OpenTotalAmount == 0)
+                    {
+                        _cwRequestLineEntity.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Close;
+                    }
+                }
+                if (_cwRequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByCount)
+                {
+                    _cwRequestLineEntity.OpenTotalCount = _cwRequestLineEntity.OpenTotalCount - total;
+                    if (_cwRequestLineEntity.OpenTotalCount == 0)
+                    {
+                        _cwRequestLineEntity.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Close;
+                    }
+                }
+                var _retModifyLine = parser.Save<AdvancePayLine>(_cwRequestLineEntity);
+                if (!_retModifyLine.ResultFlag)
+                {
+                    throw new Exception("错误:" + _retModifyLine.ResultMessage.ToString());
+                }
+                #endregion
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 return new WebApiResponse
                 {
@@ -339,18 +451,188 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse Delete(AdvPayRqtUseLog entity)
         {
-            entity.Delete();
             var parser = new BusinessObjectParser();
-            var result = parser.Save<IAdvPayRqtUseLog>(entity);
-            if (result.ResultFlag == false)
+            try
             {
-                throw new Exception(result.ResultMessage);
+                if (string.IsNullOrEmpty(entity.BaseEntry.ToString()))
+                {
+                    throw new Exception("错误:数据异常,请查证后再次提交保存");
+                }
+                #region 申请单据信息
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.BaseEntry;
+                var retRequest = parser.Search<AdvancePayRequest>(cri);
+                if (!retRequest.ResultFlag)
+                {
+                    throw new Exception("错误:" + retRequest.ResultMessage.ToString());
+                }
+                var RequestEntity = retRequest.BusinessObjects.FirstOrDefault();
+
+                if (RequestEntity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                {
+                    throw new Exception("主数据已被删除");
+                }
+                if (RequestEntity.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.No || RequestEntity.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Open || RequestEntity.FinalState != Enumerator.emFinalState.Finish)
+                {
+                    throw new Exception("主数据目前状态不允许填写消耗");
+                }
+                #endregion
+
+                #region 财务单据信息
+                cri = new Criteria();
+                con = cri.Conditions.New();
+                con.FieldName = "BaseEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.BaseEntry;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Canceled";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "N";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "Closed";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "Y";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "DocStatus";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "C";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "FinalState";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "F";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "IsInspectAgain";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "Y";
+                var _retCWRequestResult = parser.Search<AdvancePay>(cri);
+                if (!_retCWRequestResult.ResultFlag)
+                {
+                    throw new Exception("错误:" + _retCWRequestResult.ResultMessage.ToString());
+                }
+                var _cwRequestEntity = _retCWRequestResult.BusinessObjects.FirstOrDefault();
+                if (string.IsNullOrEmpty(_cwRequestEntity.DocEntry.ToString()))
+                {
+                    throw new Exception("错误:财务单据异常");
+                }
+                #endregion
+
+                #region 申请单据明细
+                cri = new Criteria();
+                con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.BaseEntry;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "LineNum";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.BaseLineNum;
+
+                var retLine = parser.Search<AdvancePayRequestLine>(cri);
+                if (!retLine.ResultFlag)
+                {
+                    throw new Exception("错误:" + retLine.ResultMessage.ToString());
+                }
+                var RequestLineEntity = retLine.BusinessObjects.FirstOrDefault();
+                #endregion
+
+                #region 财务单据明细
+                cri = new Criteria();
+                con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = _cwRequestEntity.DocEntry;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "LineNum";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.BaseLineNum;
+
+                var _retLine = parser.Search<AdvancePayLine>(cri);
+                if (!_retLine.ResultFlag)
+                {
+                    throw new Exception("错误:" + _retLine.ResultMessage.ToString());
+                }
+                var _cwRequestLineEntity = _retLine.BusinessObjects.FirstOrDefault();
+                #endregion
+
+                parser.BeginTransaction();
+
+                var result = parser.Save<IAdvPayRqtUseLog>(entity);
+                if (!result.ResultFlag) throw new Exception(result.ResultMessage.ToString());
+
+                //更新line
+                #region 申请单据明细更新line
+                RequestLineEntity.UIStatus = Enumerator.emUIStatus.Modify;
+                if (RequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByAmount)
+                {
+                    RequestLineEntity.OpenTotalAmount = RequestLineEntity.OpenTotalAmount + entity.Amount;
+
+                    if (RequestLineEntity.OpenTotalAmount > 0)
+                    {
+                        RequestLineEntity.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Open;
+                    }
+                }
+                if (RequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByCount)
+                {
+                    RequestLineEntity.OpenTotalCount = RequestLineEntity.OpenTotalCount + entity.Count;
+                    if (RequestLineEntity.OpenTotalCount > 0)
+                    {
+                        RequestLineEntity.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Open;
+                    }
+                }
+                var retModifyLine = parser.Save<AdvancePayRequestLine>(RequestLineEntity);
+                if (!retModifyLine.ResultFlag)
+                {
+                    throw new Exception("错误:" + retModifyLine.ResultMessage.ToString());
+                }
+                #endregion
+
+                #region 财务单据明细更新line
+                _cwRequestLineEntity.UIStatus = Enumerator.emUIStatus.Modify;
+                if (_cwRequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByAmount)
+                {
+                    _cwRequestLineEntity.OpenTotalAmount = _cwRequestLineEntity.OpenTotalAmount + entity.Amount;
+
+                    if (_cwRequestLineEntity.OpenTotalAmount > 0)
+                    {
+                        _cwRequestLineEntity.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Open;
+                    }
+                }
+                if (_cwRequestLineEntity.DetailType == Enumerator.emAdvancePayDetailType.ByCount)
+                {
+                    _cwRequestLineEntity.OpenTotalCount = _cwRequestLineEntity.OpenTotalCount + entity.Count;
+                    if (_cwRequestLineEntity.OpenTotalCount > 0)
+                    {
+                        _cwRequestLineEntity.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Open;
+                    }
+                }
+                var _retModifyLine = parser.Save<AdvancePayLine>(_cwRequestLineEntity);
+                if (!_retModifyLine.ResultFlag)
+                {
+                    throw new Exception("错误:" + _retModifyLine.ResultMessage.ToString());
+                }
+                #endregion
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = entity
+                };
             }
-            return new WebApiResponse
+            catch (Exception ex)
             {
-                RecordCount = 1,
-                data = "successfully"
-            };
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
         }
     }
 }
