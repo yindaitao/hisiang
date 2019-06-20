@@ -7,6 +7,10 @@
         ExpendRequestViewModel: "Views/ExpendRequest/ExpendRequestViewModel",
         ReimbursementRequestViewModel: "Views/ReimbursementRequest/ReimbursementRequestViewModel",
         ReimbursementViewModel: "Views/Reimbursement/ReimbursementViewModel",
+
+        AdvancePayRequestViewModel: "Views/AdvancePayRequest/AdvancePayRequestViewModel",
+        AdvancePayViewModel: "Views/AdvancePay/AdvancePayViewModel",
+
         BusinesstravelRequestViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestViewModel",
         BusinesstravelViewModel: "Views/Businesstravel/BusinesstravelViewModel",
         BorrowRequestViewModel: "Views/BorrowRequest/BorrowRequestViewModel",
@@ -24,11 +28,14 @@
         RepaymentRequestModel: "Views/Models/RepaymentRequestModel",
         RepaymentModel: "Views/Models/RepaymentModel",
         ExpendRequestModel: "Views/Models/ExpendRequestModel",
-        BorrowRequestModel: "Views/Models/BorrowRequestModel"
+        BorrowRequestModel: "Views/Models/BorrowRequestModel",
+
+
+
     }
 });
-define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRequestViewModel', 'BorrowRequestViewModel', 'ReimbursementRequestModel', 'ExpendRequestModel', 'BorrowRequestModel', 'ReimbursementViewModel', 'BusinesstravelRequestViewModel', 'BorrowViewModel', 'RepaymentRequestViewModel', 'RepaymentViewModel', 'ApprovalNoteViewModel', 'BusinesstravelViewModel'],
-    function (Enumerator, BacklogModel, ExpendRequestViewModel, ReimbursementRequestViewModel, BorrowRequestViewModel, ReimbursementRequestModel, ExpendRequestModel, BorrowRequestModel, ReimbursementViewModel, BusinesstravelRequestViewModel, BorrowViewModel, RepaymentRequestViewModel, RepaymentViewModel, ApprovalNoteViewModel, BusinesstravelViewModel) {
+define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRequestViewModel', 'BorrowRequestViewModel', 'ReimbursementRequestModel', 'ExpendRequestModel', 'BorrowRequestModel', 'ReimbursementViewModel', 'BusinesstravelRequestViewModel', 'BorrowViewModel', 'RepaymentRequestViewModel', 'RepaymentViewModel', 'ApprovalNoteViewModel', 'BusinesstravelViewModel', 'AdvancePayRequestViewModel','AdvancePayViewModel'],
+    function (Enumerator, BacklogModel, ExpendRequestViewModel, ReimbursementRequestViewModel, BorrowRequestViewModel, ReimbursementRequestModel, ExpendRequestModel, BorrowRequestModel, ReimbursementViewModel, BusinesstravelRequestViewModel, BorrowViewModel, RepaymentRequestViewModel, RepaymentViewModel, ApprovalNoteViewModel, BusinesstravelViewModel, AdvancePayRequestViewModel, AdvancePayViewModel) {
         var BacklogListViewModel = function (app, options) {
             var self = this;
 
@@ -347,6 +354,28 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 BusinessObjectName: "ApprovalNote",
                                 BusinessObjectType: ApprovalNoteViewModel,
                                 html: "MagicBox.System/ApprovalNote/ApprovalNote.html",
+                                Models: self.BacklogList,
+                                baseObject: value
+                            };
+                            break;
+                        case "AdvancePayRequest":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "AdvancePayRequest",
+                                BusinessObjectType: AdvancePayRequestViewModel,
+                                html: "Views/AdvancePayRequest/AdvancePayRequest.html",
+                                Models: self.BacklogList,
+                                baseObject: value
+                            };
+                            break;
+                        case "AdvancePay":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "AdvancePay",
+                                BusinessObjectType: AdvancePayViewModel,
+                                html: "Views/AdvancePay/AdvancePay.html",
                                 Models: self.BacklogList,
                                 baseObject: value
                             };
