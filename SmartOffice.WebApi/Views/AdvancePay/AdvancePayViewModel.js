@@ -581,19 +581,17 @@ define(['Enumerator', 'AdvancePayModel', 'ChooseFormList', 'AdvPayRqtUseLogViewM
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
-
                                 Common.Utilities.InitNewObject(myModel.AdvancePay, response.data, self.AdvancePay);
+
                                 if (options.Method === "Search") {
-                                    //Common.Utilities.InitNewObject(myModel.AdvancePay, response.data, options.baseObject);
-                                    app.loading(false);
                                     self.isSave(false);
                                 }
                                 else {
                                     options.Models.splice(0, 0, new myModel.AdvancePay(response.data));
                                     self.isSave(false);
-                                    //self.newEvent();
                                 }
-                                toastr.success('保存成功!'); app.loading(false);
+                                toastr.success('保存成功!');
+                                app.loading(false);
                                 if (options.callback) {
                                     options.callback();
                                 }

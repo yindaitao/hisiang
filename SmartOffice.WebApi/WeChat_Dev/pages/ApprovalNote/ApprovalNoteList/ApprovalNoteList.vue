@@ -40,6 +40,8 @@
 									 style="min-width: 100px;">{{list.BBusinessType}}</text>
 									<text v-if="list.BusinessType==='RepaymentRequest'" class="bg-gradual-blue radius text-center shadow-blur padding-lr margin-left-sm text-ABC"
 									 style="min-width: 100px;">{{list.BBusinessType}}</text>
+									 <text v-if="list.BusinessType==='AdvancePayRequest'" class="bg-gradual-red radius text-center shadow-blur padding-lr margin-left-sm text-ABC"
+									  style="min-width: 100px;">{{list.BBusinessType}}</text>
 								</view>
 								<view class="text-gray text-sm">
 									<text class="icon-timefill margin-right-xs"></text>
@@ -158,6 +160,11 @@
 				}, {
 					value: 3,
 					name: '还款申请',
+					checked: false,
+					hot: false,
+				}, {
+					value: 4,
+					name: '预支报销',
 					checked: false,
 					hot: false,
 				}],
@@ -495,6 +502,11 @@
 						url: "/pages/ApprovalNote/ApprovalNoteRepayment?data=" + item.DocEntry
 					});
 				}
+				if (item.BusinessType === 'AdvancePayRequest') {
+					uni.navigateTo({
+						url: "/pages/ApprovalNote/ApprovalNoteApr?data=" + item.DocEntry
+					});
+				}
 			},
 			loadMore(e) {
 				if (this.newsitems[this.TabCur].status === 'nomore') {
@@ -639,6 +651,9 @@
 							}
 							if (item.BusinessType === "RepaymentRequest") {
 								item.BBusinessType = "还款申请"
+							}
+							if (item.BusinessType === "AdvancePayRequest") {
+								item.BBusinessType = "预支报销申请"
 							}
 							item.Amount = parseFloat(item.Amount).toString() === 'NaN' ? 0.00 : (item.Amount).toFixed(2);
 							//this.showList.push(item);

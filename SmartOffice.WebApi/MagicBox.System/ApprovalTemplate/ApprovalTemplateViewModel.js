@@ -332,10 +332,9 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                             primaryKey: "UserId",
                             init: {
                                 fields: [
-
-                                    { name: "UserId", description: "用户编码", width: 80 },
-                                    { name: "UserName", description: "用户名称", width: 250 },
+                                    { name: "UserName", description: "用户名称", width: 150 },
                                     { name: "OrganizationName", description: "组织机构", width: 250 },
+                                    { name: "UserId", description: "用户编码", width: 80 },
                                 ]
                             },
                             model: function (User) {

@@ -378,22 +378,7 @@ namespace SmartOffice.BusinessLogic
                 int i = 0;
                 foreach (var itemOld in lstapLines)
                 {
-                    if (i == 0)
-                    {
-                        con = _cri.Conditions.New();
-                        con.FieldName = "DocEntry";
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.BracketOpenNum = 2;
-                        con.ConditionValue = itemOld.DocEntry;
-                        con.Relationship = Relationship.AND;
-                        con = _cri.Conditions.New();
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.BracketCloseNum = 1;
-                        con.FieldName = "LineNum";
-                        con.ConditionValue = itemOld.LineNum;
-                        con.Relationship = Relationship.OR;
-                    }
-                    else if (i == (lstapLines.Count - 1))
+                    if (lstapLines.Count == 1)
                     {
                         con = _cri.Conditions.New();
                         con.FieldName = "DocEntry";
@@ -403,24 +388,57 @@ namespace SmartOffice.BusinessLogic
                         con.Relationship = Relationship.AND;
                         con = _cri.Conditions.New();
                         con.Operation = emOperateSymbol.EQUAL;
-                        con.BracketCloseNum = 2;
+                        con.BracketCloseNum = 1;
                         con.FieldName = "LineNum";
                         con.ConditionValue = itemOld.LineNum;
+                        break;
                     }
                     else
                     {
-                        con = _cri.Conditions.New();
-                        con.FieldName = "DocEntry";
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.BracketOpenNum = 1;
-                        con.ConditionValue = itemOld.DocEntry;
-                        con.Relationship = Relationship.AND;
-                        con = _cri.Conditions.New();
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.BracketCloseNum = 1;
-                        con.FieldName = "LineNum";
-                        con.ConditionValue = itemOld.LineNum;
-                        con.Relationship = Relationship.OR;
+                        if (i == 0)
+                        {
+                            con = _cri.Conditions.New();
+                            con.FieldName = "DocEntry";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.BracketOpenNum = 2;
+                            con.ConditionValue = itemOld.DocEntry;
+                            con.Relationship = Relationship.AND;
+                            con = _cri.Conditions.New();
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.BracketCloseNum = 1;
+                            con.FieldName = "LineNum";
+                            con.ConditionValue = itemOld.LineNum;
+                            con.Relationship = Relationship.OR;
+                        }
+                        else if (i == (lstapLines.Count - 1))
+                        {
+                            con = _cri.Conditions.New();
+                            con.FieldName = "DocEntry";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.BracketOpenNum = 1;
+                            con.ConditionValue = itemOld.DocEntry;
+                            con.Relationship = Relationship.AND;
+                            con = _cri.Conditions.New();
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.BracketCloseNum = 2;
+                            con.FieldName = "LineNum";
+                            con.ConditionValue = itemOld.LineNum;
+                        }
+                        else
+                        {
+                            con = _cri.Conditions.New();
+                            con.FieldName = "DocEntry";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.BracketOpenNum = 1;
+                            con.ConditionValue = itemOld.DocEntry;
+                            con.Relationship = Relationship.AND;
+                            con = _cri.Conditions.New();
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.BracketCloseNum = 1;
+                            con.FieldName = "LineNum";
+                            con.ConditionValue = itemOld.LineNum;
+                            con.Relationship = Relationship.OR;
+                        }
                     }
                     i++;
                 }

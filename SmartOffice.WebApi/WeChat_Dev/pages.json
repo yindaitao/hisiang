@@ -41,6 +41,7 @@
 		}
 
 
+
 	],
 	"subPackages": [{
 			"root": "pages/ApprovalNote",
@@ -75,6 +76,9 @@
 						}
 					}
 				}
+			}, {
+				"path": "ApprovalNoteApr",
+				"style": {}
 			}]
 		}, {
 			"root": "pages/histask",

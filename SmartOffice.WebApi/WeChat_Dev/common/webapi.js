@@ -1,4 +1,4 @@
-var websiteUrl = "https://so.magicdata.co";
+var websiteUrl = "http://localhost:60201";
 /* http://localhost:60201 */
 /* http://oa.magicbox.net.cn */
 /* http://192.168.0.109:8080 */
@@ -77,6 +77,8 @@ module.exports = {
 	getBusinesstravelRequestItemDetail: websiteUrl + '/api/BusinesstravelRequest/GetBusinesstravelRequestDetail',
 	/* 还款申请、详情 */
 	getRepaymentRequestItemDetail: websiteUrl + '/api/RepaymentRequest/GetRepaymentRequestDetail',
+	/* 预支申请、详情 */
+	getAdvancePayRequestItemDetail: websiteUrl + '/api/AdvancePayRequest/GetAdvancePayRequestDetail',
 	/* 获取我的审核列表 */
 	getApprovalNotesList: websiteUrl + '/api/ApprovalNote/GetApprovalNotes'
 }
