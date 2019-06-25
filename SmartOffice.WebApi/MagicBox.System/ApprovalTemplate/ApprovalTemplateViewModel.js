@@ -328,7 +328,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                             url: "api/User/GetUsers",
                             isSingle: true,
                             title: "请选择用户",
-                            searchField: "用户编码",
+                            searchField: "名称",
                             primaryKey: "UserId",
                             init: {
                                 fields: [
@@ -340,9 +340,9 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                             model: function (User) {
                                 var myself = this;
                                 myself.Choosed = ko.observable(false);
-                                myself.UserId = ko.observable(User.UserId);
                                 myself.UserName = ko.observable(User.UserName);
                                 myself.OrganizationName = ko.observable(User.OrganizationName);
+                                myself.UserId = ko.observable(User.UserId);
                             },
                             searchCriteria: {
                                 LoadChildren: "NoLoad",

@@ -1776,9 +1776,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 //{ FieldName: "DataType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" }
                             ];
-                            //if (conditions) {
-                            //    conds = conditions;
-                            //}
+                            if (conditions.length > 0) {
+                                conds = conditions;
+                            }
                             var args = {
                                 url: "api/Vat/GetRecords",
                                 isSingle: true,
@@ -1787,31 +1787,32 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 primaryKey: "VatName",
                                 init: {
                                     fields: [
-                                        { name: "VatCode", description: "代码", width: 80 },
-                                        { name: "VatName", description: "名称", width: 250 },
-                                        { name: "VatRate", description: "税率", width: 100 }
+                                        { name: "Name", description: "名称", width: 250 },
+                                        { name: "Rate", description: "税率", width: 100 },
+                                        { name: "Code", description: "代码", width: 80 },
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.VatCode = ko.observable(entity.Code);
-                                    myself.VatName = ko.observable(entity.Name);
-                                    myself.VatRate = ko.observable(entity.Rate);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                    myself.Rate = ko.observable(entity.Rate);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    line.VatCode(selectedData.VatCode);
-                                    line.VatName(selectedData.VatName);
-                                    line.VatRate(selectedData.VatRate);
+                                    line.VatCode(selectedData.Code);
+                                    line.VatName(selectedData.Name);
+                                    line.VatRate(selectedData.Rate);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        line.ReimbursementTypeCode(null);
-                                        line.ReimbursementTypeName(null);
+                                        line.VatCode(null);
+                                        line.VatName(null);
+                                        line.VatRate(null);
                                     }
                                 }
                             };
@@ -1827,7 +1828,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "ReimbursementTypeName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
                             ];
                             //获取执行人
                             var criteria = {
@@ -1837,17 +1838,19 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Vat/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
-                                    line.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
+                                    line.VatCode(response.data[0].Code);
+                                    line.VatName(response.data[0].Name);
+                                    line.VatRate(response.data[0].Rate);
                                 } else {
-                                    self.selectedReimbursementTypeNameEvent(line, conditions)
+                                    self.selectedVatEvent(line, conditions)
                                 }
                             } else {
-                                line.ReimbursementTypeCode(null);
-                                line.ReimbursementTypeName(null);
+                                line.VatCode(null);
+                                line.VatName(null);
+                                line.VatRate(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -1916,9 +1919,9 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 primaryKey: "InvCompanyName",
                                 init: {
                                     fields: [
-                                        { name: "DocEntry", description: "公司编码", width: 80 },
+                                        { name: "Name", description: "公司简称", width: 250 },
                                         { name: "BranchName", description: "公司名称", width: 250 },
-                                        { name: "Name", description: "公司简称", width: 250 }
+                                        { name: "DocEntry", description: "公司编码", width: 80 },
                                     ]
                                 },
                                 model: function (entity) {
@@ -2003,14 +2006,14 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             var args = {
                                 url: "api/BranchSetting/GetRecords",
                                 isSingle: true,
-                                title: "所属公司",
+                                title: "收款公司",
                                 searchField: "名称",
                                 primaryKey: "PayToCompanyName",
                                 init: {
                                     fields: [
-                                        { name: "DocEntry", description: "公司编码", width: 80 },
+                                        { name: "Name", description: "公司简称", width: 250 },
                                         { name: "BranchName", description: "公司名称", width: 250 },
-                                        { name: "Name", description: "公司简称", width: 250 }
+                                        { name: "DocEntry", description: "公司编码", width: 80 },
                                     ]
                                 },
                                 model: function (entity) {
@@ -2100,8 +2103,8 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 primaryKey: "InvCompanyName",
                                 init: {
                                     fields: [
+                                        { name: "InvCompanyName", description: "公司名称", width: 250 },
                                         { name: "InvCompanyId", description: "公司编码", width: 80 },
-                                        { name: "InvCompanyName", description: "公司名称", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {
@@ -2207,10 +2210,11 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 primaryKey: "UserName",
                                 init: {
                                     fields: [
-                                        { name: "UserCode", description: "人员编码", width: 80 },
+
                                         { name: "UserName", description: "人员名称", width: 100 },
-                                        { name: "OrganizationCode", description: "部门编码", width: 100 },
                                         { name: "OrganizationName", description: "部门名称", width: 100 },
+                                        { name: "OrganizationCode", description: "部门编码", width: 100 },
+                                        { name: "UserCode", description: "人员编码", width: 80 },
                                         //{ name: "CompanyCode", description: "部门名称", width: 100 },
                                         //{ name: "CompanyName", description: "部门名称", width: 100 }
                                     ]

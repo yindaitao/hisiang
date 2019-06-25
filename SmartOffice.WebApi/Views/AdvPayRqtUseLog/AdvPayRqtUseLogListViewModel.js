@@ -57,7 +57,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                     //    datastr: JSON.stringify(jqgriddata)
                     //}).trigger("reloadGrid");
                     $("#" + self.modelId + "-gridTable").jqGrid({
-                        url: window.location.href + 'api/AdvancePayRequest/GetAdvancePayRequestLines',
+                        url: window.location.protocol + '//' + window.location.host + '/api/AdvancePayRequest/GetAdvancePayRequestLines',
                         postData: {
                             type: "Initialize",
                             rowsPerPage: 30,
@@ -127,7 +127,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                                 toastr.warning("请选中一行重试"); return false;
                             }
                             $("#" + subgrid_table_id).jqGrid({
-                                url: window.location.href + 'api/AdvPayRqtUseLog/GetAdvPayRqtUseLogList4JQGrid',
+                                url: window.location.protocol + '//' + window.location.host + '/api/AdvPayRqtUseLog/GetAdvPayRqtUseLogList4JQGrid',
                                 postData: {
                                     type: "Initialize",
                                     rowsPerPage: 30,
@@ -205,7 +205,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
             self.refreshEvent = function () {
                 $("#" + self.modelId + "-gridTable").jqGrid("clearGridData", true).trigger("reloadGrid");
                 $("#" + self.modelId + "-gridTable").jqGrid('setGridParam', {
-                    url: window.location.href + 'api/AdvancePayRequest/GetAdvancePayRequestLines',
+                    url: window.location.protocol + '//' + window.location.host + '/api/AdvancePayRequest/GetAdvancePayRequestLines',
                     postData: {
                         type: "Initialize",
                         rowsPerPage: 30,
@@ -313,7 +313,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                         callback: function () {
                             $("#" + self.modelId + "-gridTable").jqGrid("clearGridData", true).trigger("reloadGrid");
                             $("#" + self.modelId + "-gridTable").jqGrid('setGridParam', {
-                                url: window.location.href + 'api/AdvancePayRequest/GetAdvancePayRequestLines',
+                                url: window.location.protocol + '//' + window.location.host + '/api/AdvancePayRequest/GetAdvancePayRequestLines',
                                 postData: {
                                     type: "Initialize",
                                     rowsPerPage: 30,

@@ -17,10 +17,10 @@ define(function () {
 
         //窗体标题
         self.title = ko.observable(options.title ? options.title : "列表");
-        
+
         //多选，还是单选
         self.isSingle = ko.observable(options.isSingle ? options.isSingle : false);
-        
+
         //grid
         self.GridView = new MagicBox.GridView();
 

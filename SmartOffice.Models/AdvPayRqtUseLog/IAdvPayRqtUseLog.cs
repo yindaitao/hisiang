@@ -136,6 +136,16 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  CompanyName { get; set; }
         
+        /// <summary>
+        /// 费用车辆Code
+        /// </summary>
+        System.String  VehicleManagementCode { get; set; }
+        
+        /// <summary>
+        /// 费用车辆名称
+        /// </summary>
+        System.String  VehicleManagementName { get; set; }
+        
         #endregion
         #region Collection
 		

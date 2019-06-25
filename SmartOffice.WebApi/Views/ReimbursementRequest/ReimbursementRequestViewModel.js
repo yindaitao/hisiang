@@ -1097,14 +1097,14 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 var args = {
                                     url: "api/VehicleManagement/GetRecords",
                                     isSingle: true,
-                                    title: "请选择费用类型",
+                                    title: "请选择费用车辆",
                                     searchField: "名称",
                                     primaryKey: "VehicleManagementName",
                                     init: {
                                         fields: [
-                                            { name: "Code", description: "费用车辆编码", width: 80 },
                                             { name: "Name", description: "费用车辆名称", width: 250 },
-                                            { name: "PlateNumber", description: "车牌号", width: 250 }
+                                            { name: "PlateNumber", description: "车牌号", width: 250 },
+                                            { name: "Code", description: "费用车辆编码", width: 80 },
                                         ]
                                     },
                                     model: function (entity) {
@@ -1814,31 +1814,32 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 primaryKey: "VatName",
                                 init: {
                                     fields: [
-                                        { name: "VatCode", description: "代码", width: 80 },
-                                        { name: "VatName", description: "名称", width: 250 },
-                                        { name: "VatRate", description: "税率", width: 100 }
+                                        { name: "Name", description: "名称", width: 250 },
+                                        { name: "Rate", description: "税率", width: 100 },
+                                        { name: "Code", description: "代码", width: 80 },
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.VatCode = ko.observable(entity.Code);
-                                    myself.VatName = ko.observable(entity.Name);
-                                    myself.VatRate = ko.observable(entity.Rate);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                    myself.Rate = ko.observable(entity.Rate);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    line.VatCode(selectedData.VatCode);
-                                    line.VatName(selectedData.VatName);
-                                    line.VatRate(selectedData.VatRate);
+                                    line.VatCode(selectedData.Code);
+                                    line.VatName(selectedData.Name);
+                                    line.VatRate(selectedData.Rate);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        line.ReimbursementTypeCode(null);
-                                        line.ReimbursementTypeName(null);
+                                        line.VatCode(null);
+                                        line.VatName(null);
+                                        line.VatRate(null);
                                     }
                                 }
                             };
@@ -1945,9 +1946,9 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 primaryKey: "InvCompanyName",
                                 init: {
                                     fields: [
-                                        { name: "DocEntry", description: "公司编码", width: 80 },
+                                        { name: "Name", description: "公司简称", width: 250 },
                                         { name: "BranchName", description: "公司名称", width: 250 },
-                                        { name: "Name", description: "公司简称", width: 250 }
+                                        { name: "DocEntry", description: "公司编码", width: 80 },
                                     ]
                                 },
                                 model: function (entity) {
@@ -2032,14 +2033,14 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             var args = {
                                 url: "api/BranchSetting/GetRecords",
                                 isSingle: true,
-                                title: "所属公司",
+                                title: "收款公司",
                                 searchField: "名称",
                                 primaryKey: "PayToCompanyName",
                                 init: {
                                     fields: [
-                                        { name: "DocEntry", description: "公司编码", width: 80 },
+                                        { name: "Name", description: "公司简称", width: 250 },
                                         { name: "BranchName", description: "公司名称", width: 250 },
-                                        { name: "Name", description: "公司简称", width: 250 }
+                                        { name: "DocEntry", description: "公司编码", width: 80 },
                                     ]
                                 },
                                 model: function (entity) {
@@ -2236,10 +2237,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 primaryKey: "UserName",
                                 init: {
                                     fields: [
-                                        { name: "UserCode", description: "人员编码", width: 80 },
                                         { name: "UserName", description: "人员名称", width: 100 },
-                                        { name: "OrganizationCode", description: "部门编码", width: 100 },
                                         { name: "OrganizationName", description: "部门名称", width: 100 },
+                                        { name: "OrganizationCode", description: "部门编码", width: 100 },
+                                        { name: "UserCode", description: "人员编码", width: 80 },
                                         //{ name: "CompanyId", description: "公司编码", width: 100 },
                                         //{ name: "CompanyName", description: "公司名称", width: 100 }
                                     ]

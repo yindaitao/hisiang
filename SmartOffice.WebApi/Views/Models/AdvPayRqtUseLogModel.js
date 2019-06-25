@@ -594,6 +594,36 @@ define([], function () {
 					}
 				}
 			}, self.CompanyName);
+			
+			//费用车辆Code
+			self.VehicleManagementCode = ko.observable(entity.VehicleManagementCode);
+			self.VehicleManagementCode.subscribe(function (oldValue) {
+				//todo
+			}, self.VehicleManagementCode, "beforeChange");
+			self.VehicleManagementCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VehicleManagementCode);
+			
+			//费用车辆名称
+			self.VehicleManagementName = ko.observable(entity.VehicleManagementName);
+			self.VehicleManagementName.subscribe(function (oldValue) {
+				//todo
+			}, self.VehicleManagementName, "beforeChange");
+			self.VehicleManagementName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VehicleManagementName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

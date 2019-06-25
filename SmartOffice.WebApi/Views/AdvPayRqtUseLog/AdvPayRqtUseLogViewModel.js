@@ -435,6 +435,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                             CreatorId: app.user.userId(),
                             Creator: app.user.userName(),
                             CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                            DocDate: (new Date()).format("yyyy-MM-dd"),
                             Amount: 0.00,
                             Count: 1,
                             UIStatus: "New",
@@ -634,6 +635,97 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                                 } else {
                                     line.CostTypeCode(null);
                                     line.CostTypeName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        }
+                    }
+
+                    /////////////费用车辆/////////////////////////////////////////////////////////
+                    {
+                        //获取执行人
+                        self.selectVehicleManagementEvent = function (line, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                                ];
+                                if (conditions.length > 0) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/VehicleManagement/GetRecords",
+                                    isSingle: true,
+                                    title: "请选择费用车辆",
+                                    searchField: "名称",
+                                    primaryKey: "VehicleManagementName",
+                                    init: {
+                                        fields: [
+                                            { name: "Name", description: "费用车辆名称", width: 250 },
+                                            { name: "PlateNumber", description: "车牌号", width: 250 },
+                                            { name: "Code", description: "费用车辆编码", width: 80 },
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.Code = ko.observable(entity.Code);
+                                        myself.Name = ko.observable(entity.Name);
+                                        myself.PlateNumber = ko.observable(entity.PlateNumber);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        line.VehicleManagementCode(selectedData.Code);
+                                        line.VehicleManagementName(selectedData.PlateNumber);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        //    line.InvCompanyId(null);
+                                        //    line.InvCompanyName(null);
+                                        //}
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //执行人的值改变时触发
+                        self.changeVehicleManagementEvent = function (line, value) {
+                            try {
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "PlateNumber", Operation: "CONTAIN", ConditionValue: value },
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions,
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/VehicleManagement/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        line.VehicleManagementCode(response.data[0].Code);
+                                        line.VehicleManagementName(response.data[0].PlateNumber);
+                                    } else {
+                                        self.selectVehicleManagementEvent(line, conditions);
+                                    }
+                                } else {
+                                    line.VehicleManagementCode(null);
+                                    line.VehicleManagementName(null);
                                     app.message("您输入的值不存在，请重新输入");
                                 }
                             }
@@ -1647,11 +1739,11 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                                 primaryKey: "UserName",
                                 init: {
                                     fields: [
-                                        { name: "UserId", description: "人员编码", width: 80 },
-                                        { name: "UserCode", description: "人员账号", width: 80 },
                                         { name: "UserName", description: "人员名称", width: 100 },
-                                        { name: "OrganizationCode", description: "部门编码", width: 100 },
+                                        { name: "UserCode", description: "人员账号", width: 80 },
                                         { name: "OrganizationName", description: "部门名称", width: 100 },
+                                        { name: "OrganizationCode", description: "部门编码", width: 100 },
+                                        { name: "UserId", description: "人员编码", width: 80 },
                                         //{ name: "CompanyCode", description: "部门名称", width: 100 },
                                         //{ name: "CompanyName", description: "部门名称", width: 100 }
                                     ]

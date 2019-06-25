@@ -154,7 +154,7 @@ define(['Enumerator', 'ApprovalStageModel'],
                             app.loading(true);
                             Common.Utilities.ajax("/api/ApprovalStage/Save", ko.toJSON(self.ApprovalStage), function (response) {
                                 if (response.RecordCount >= 1) {
-                                    toastr.success('操作成功!');app.loading(false);
+                                    toastr.success('操作成功!'); app.loading(false);
                                     options.Models.remove(options.baseObject);
                                     myModel.Status(false);
                                     self.closing();
@@ -184,9 +184,9 @@ define(['Enumerator', 'ApprovalStageModel'],
                             }
                             else {
                                 options.Models.push(new myModel.ApprovalStage(response.data));
-                               // self.newEvent();
+                                // self.newEvent();
                             }
-                            toastr.success('保存成功!');app.loading(false);
+                            toastr.success('保存成功!'); app.loading(false);
                         }
                         else {
                             throw response.data;
@@ -305,13 +305,13 @@ define(['Enumerator', 'ApprovalStageModel'],
                             url: "api/User/GetUsers",
                             isSingle: true,
                             title: "请选择用户",
-                            searchField: "用户编码",
+                            searchField: "名称",
                             primaryKey: "UserId",
                             init: {
                                 fields: [
-                                    { name: "UserId", description: "用户编码", width: 80 },
                                     { name: "UserName", description: "用户名称", width: 250 },
-                                    { name: "OrganizationName", description: "组织机构", width: 250 }
+                                    { name: "OrganizationName", description: "组织机构", width: 250 },
+                                    { name: "UserId", description: "用户编码", width: 80 },
                                 ]
                             },
                             model: function (User) {
