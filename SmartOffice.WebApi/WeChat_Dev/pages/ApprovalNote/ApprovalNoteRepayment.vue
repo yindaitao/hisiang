@@ -1,13 +1,13 @@
 <template>
 	<view>
 		<custom>审批:{{requestType}}</custom>
-		<view class="bg-white padding" v-if="itemApprovalNote.ApproveStatus==='Pending'">
+		<view class="bg-white padding" v-if="itemApprovalNote.ApproveStatus==='Pending'&&thisUserId===itemApprovalNote.CreatorId+''">
 			<view class="cu-form-group">
 				<textarea data-placeholder="在此输入审批意见" maxlength="-1" :disabled="modalName!=null" placeholder-class='placeholder'
 				 :class="textareaAValue?'value':''" @input="textareaAInput"></textarea>
 			</view>
 		</view>
-		<view class="cu-bar bg-white solid-bottom solid-top" v-if="itemApprovalNote.ApproveStatus==='Pending'">
+		<view class="cu-bar bg-white solid-bottom solid-top" v-if="itemApprovalNote.ApproveStatus==='Pending'&&thisUserId===itemApprovalNote.CreatorId+''">
 			<view class="action">
 				<text class="icon-title text-orange"></text> 审批操作
 			</view>
@@ -226,6 +226,7 @@
 				isShow2View: true,
 				isShow3View: false,
 				isShow4View: false,
+				thisUserId: ""
 			}
 		},
 		methods: {
@@ -267,7 +268,7 @@
 					success: function(succ) {
 						if (succ.confirm) {
 							uni.showLoading({
-								title:'正在提交审批...'
+								title: '正在提交审批...'
 							})
 							/* 开始提交审批 */
 							_this.itemApprovalNote.UIStatus = "Modify";
@@ -358,6 +359,7 @@
 						});
 						return false;
 					}
+					_this.thisUserId = uni.getStorageSync('JSUserInfo').UserId;
 					var _criteria = {
 						type: "Search",
 						Parameter: {

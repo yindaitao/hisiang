@@ -318,6 +318,15 @@
 								BracketOpenNum: "1"
 							})
 						}
+						if (item.value === 4) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "AdvancePayRequest",
+								Relationship: "OR",
+								BracketOpenNum: "1"
+							})
+						}
 					} else if (index === 0 && CheckedArray.length === 1) {
 						if (item.value === 0) {
 							cons.push({
@@ -348,6 +357,14 @@
 								FieldName: "BusinessType",
 								Operation: "EQUAL",
 								ConditionValue: "RepaymentRequest",
+								Relationship: "AND"
+							})
+						}
+						if (item.value === 4) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "AdvancePayRequest",
 								Relationship: "AND"
 							})
 						}
@@ -388,6 +405,15 @@
 								BracketCloseNum: "1"
 							})
 						}
+						if (item.value === 4) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "AdvancePayRequest",
+								Relationship: "AND",
+								BracketCloseNum: "1"
+							})
+						}
 					} else {
 						if (item.value === 0) {
 							cons.push({
@@ -418,6 +444,14 @@
 								FieldName: "BusinessType",
 								Operation: "EQUAL",
 								ConditionValue: "RepaymentRequest",
+								Relationship: "OR"
+							})
+						}
+						if (item.value === 4) {
+							cons.push({
+								FieldName: "BusinessType",
+								Operation: "EQUAL",
+								ConditionValue: "AdvancePayRequest",
 								Relationship: "OR"
 							})
 						}
