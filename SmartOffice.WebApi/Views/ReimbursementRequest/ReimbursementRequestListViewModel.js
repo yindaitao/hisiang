@@ -107,6 +107,36 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
 
             /*=========================================================*/
 
+            //作废重审
+            self.approvalAgainEvent = function () {
+                console.log(self.ReimbursementRequestListGridView.selectedRowIndex);
+                if (Common.Utilities.isEmpty(self.ReimbursementRequestListGridView.selectedRowIndex)) {
+                    toastr.warning("请选择一条数据"); return false;
+                }
+                if (self.ReimbursementRequestList()[self.ReimbursementRequestListGridView.selectedRowIndex].FinalState() !== 'Delete' || self.ReimbursementRequestList()[self.ReimbursementRequestListGridView.selectedRowIndex].Canceled() !== 'Yes') {
+                    toastr.warning("请选择已被财务作废的数据"); return false;
+                }
+
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "SearchNew",
+                        BusinessObjectName: "ReimbursementRequest",
+                        BusinessObjectType: ReimbursementRequestViewModel,
+                        html: "Views/ReimbursementRequest/ReimbursementRequest.html",
+                        Models: self.ReimbursementRequestList,
+                        baseObject: self.ReimbursementRequestList()[self.ReimbursementRequestListGridView.selectedRowIndex],
+                        callback: function () {
+                            self.ReimbursementRequestListGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
             //删除事件
             self.deleteEvent = function () {
                 try {

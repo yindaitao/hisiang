@@ -104,6 +104,8 @@ namespace MagicBox.BusinessLogic
                                 newObj.RepaymentAmount = request.RepaymentAmount;
                                 newObj.FenTanType = request.FenTanType;
                                 newObj._IsApproving = request._IsApproving;
+                                newObj.ApprovalCount = request.ApprovalCount;
+                                newObj.OriginalDocEntry = request.OriginalDocEntry;
                                 foreach (var oldLine in request.ReimbursementRequestLines)
                                 {
                                     var newLine = newObj.ReimbursementLines.New();

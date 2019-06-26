@@ -166,6 +166,59 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     });
                                 }
                                 break;
+                            case "SearchNew"://根据单据号加载
+                                {
+                                    var _criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                                            ]
+                                        }
+                                    };
+                                    Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(_criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
+                                            self.ReimbursementRequest.Approve("No");
+                                            self.ReimbursementRequest.ApproveStatus(null);
+                                            self.ReimbursementRequest.Canceled("No");
+                                            self.ReimbursementRequest.Closed("No");
+                                            self.ReimbursementRequest.DocStatus("Open");
+                                            self.ReimbursementRequest._IsApproving("No");
+                                            self.ReimbursementRequest.FinalState("Waitting");
+                                            self.ReimbursementRequest.UIStatus("New");
+                                            self.ReimbursementRequest.ApprovalCount(parseInt(self.ReimbursementRequest.ApprovalCount()) + 1);
+                                            self.ReimbursementRequest.OriginalDocEntry(self.ReimbursementRequest.DocEntry());
+                                            self.ReimbursementRequest.DocEntry(Common.Utilities.GetMaxDocEntry("ReimbursementRequest"));
+                                            self.ReimbursementRequest.DocNum(self.ReimbursementRequest.DocEntry());
+
+                                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (item, index) {
+                                                item.DocEntry(self.ReimbursementRequest.DocEntry());
+                                                item.UIStatus("New");
+                                            });
+                                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (item, index) {
+                                                item.DocEntry(self.ReimbursementRequest.DocEntry());
+                                                item.UIStatus("New");
+                                            });
+                                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestLines(), function (item, index) {
+                                                item.DocEntry(self.ReimbursementRequest.DocEntry());
+                                                item.UIStatus("New");
+                                            });
+
+
+                                            if (self.ReimbursementRequest.IsRepaymentBorrow() === "Yes" || self.ReimbursementRequest.IsRepaymentBorrow() === "Y") {
+                                                self.checkStatus.ischecked(true);
+                                            }
+                                            if (self.ReimbursementRequest.CostTypeCode() === "QCFY") {
+                                                self.isSelectVehicleManent(true);
+                                            }
+                                        }
+                                        flagData(true);
+                                    }, function (error) {
+                                        throw error;
+                                    });
+                                }
+                                break;
                         }
 
                     }
@@ -709,10 +762,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                                 else {
                                                     self.isOtherSave(true);
                                                     self.DoSave();
+                                                    return true;
                                                 }
                                             });
                                         } else {
                                             self.DoSave();
+                                            return true;
                                         }
                                     },
                                     function (err) {
@@ -728,12 +783,19 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         }
                         if (!self.checkStatus.ischecked() && options.Method === "Search") {
                             self.DoSave();
+                            return true;
+                        }
+                        if (!self.checkStatus.ischecked() && options.Method === "SearchNew") {
+                            self.DoSave();
+                            return true;
                         }
                         if (self.checkStatus.ischecked()) {
                             self.DoSave();
+                            return true;
                         }
                         if (self.isOtherSave()) {
                             self.DoSave();
+                            return true;
                         }
                     } catch (e) {
                         app.message(e);

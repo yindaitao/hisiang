@@ -73,6 +73,16 @@ var myListFromToolbarViewModel = function (params) {
         self.myBindImportTitle = Common.Utilities.isEmpty(params.importTitle) === false ? params.importTitle : "导入";
     }
 
+    //作废重审
+    {
+        self.isApprovalAgain = ko.observable(params.approvalAgainEvent);
+        //事件
+        self.myApprovalAgainEvent = function () {
+            return params.approvalAgainEvent();
+        };
+        self.myApprovalAgainTitle = Common.Utilities.isEmpty(params.approvalAgainTitle) === false ? params.approvalAgainTitle : "作废重审";
+    }
+
     //枚举类型查询
     {
         //标记显示文本框还是下拉框
