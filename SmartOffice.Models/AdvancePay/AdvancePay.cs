@@ -628,7 +628,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
-        
+
+        /// <summary>
+        /// 审批次数
+        /// </summary>
+        [PropertyMapping(FieldName = "ApprovalCount", DbType = typeof(Int32), DefaultValue = "1")]
+        public System.Int32 ApprovalCount
+        {
+            get { return this.GetPropertyValue<System.Int32>("ApprovalCount"); }
+            set { this.SetPropertyValue<System.Int32>("ApprovalCount", value); }
+        }
+
+        /// <summary>
+        /// 原始单据编号
+        /// </summary>
+        [PropertyMapping(FieldName = "OriginalDocEntry", DbType = typeof(Int32))]
+        public System.Int32? OriginalDocEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("OriginalDocEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("OriginalDocEntry", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

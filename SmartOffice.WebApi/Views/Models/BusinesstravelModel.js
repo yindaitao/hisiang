@@ -1730,7 +1730,37 @@ define([], function () {
 					}
 				}
 			}, self.CompanyName);
-			
+
+            //审批次数
+            self.ApprovalCount = ko.observable(entity.ApprovalCount);
+            self.ApprovalCount.subscribe(function (oldValue) {
+                //todo
+            }, self.ApprovalCount, "beforeChange");
+            self.ApprovalCount.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ApprovalCount);
+
+            //原始单据编号
+            self.OriginalDocEntry = ko.observable(entity.OriginalDocEntry);
+            self.OriginalDocEntry.subscribe(function (oldValue) {
+                //todo
+            }, self.OriginalDocEntry, "beforeChange");
+            self.OriginalDocEntry.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.OriginalDocEntry);
+
 			//所属公司Id
 			self.InvCompanyId = ko.observable(entity.InvCompanyId);
 			self.InvCompanyId.subscribe(function (oldValue) {

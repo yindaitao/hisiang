@@ -163,6 +163,56 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     });
                                 }
                                 break;
+                            case "SearchNew"://根据单据号加载
+                                {
+                                    var _criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                                            ]
+                                        }
+                                    };
+                                    Common.Utilities.ajax("api/BusinesstravelRequest/GetRecords", JSON.stringify(_criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.BusinesstravelRequest, response.data[0], self.BusinesstravelRequest);
+                                            self.BusinesstravelRequest.Approve("No");
+                                            self.BusinesstravelRequest.ApproveStatus(null);
+                                            self.BusinesstravelRequest.Canceled("No");
+                                            self.BusinesstravelRequest.Closed("No");
+                                            self.BusinesstravelRequest.DocStatus("Open");
+                                            self.BusinesstravelRequest._IsApproving("No");
+                                            self.BusinesstravelRequest.FinalState("Waitting");
+                                            self.BusinesstravelRequest.UIStatus("New");
+                                            self.BusinesstravelRequest.ApprovalCount(parseInt(self.BusinesstravelRequest.ApprovalCount()) + 1);
+                                            self.BusinesstravelRequest.OriginalDocEntry(self.BusinesstravelRequest.DocEntry());
+                                            self.BusinesstravelRequest.DocEntry(Common.Utilities.GetMaxDocEntry("BusinesstravelRequest"));
+                                            self.BusinesstravelRequest.DocNum(self.BusinesstravelRequest.DocEntry());
+
+                                            ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestDividingLines(), function (item, index) {
+                                                item.DocEntry(self.BusinesstravelRequest.DocEntry());
+                                                item.UIStatus("New");
+                                            });
+                                            ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestLines(), function (item, index) {
+                                                item.DocEntry(self.BusinesstravelRequest.DocEntry());
+                                                item.UIStatus("New");
+                                            });
+                                            ko.utils.arrayForEach(self.BusinesstravelRequest.BusinesstravelRequestRepaymentLines(), function (item, index) {
+                                                item.DocEntry(self.BusinesstravelRequest.DocEntry());
+                                                item.UIStatus("New");
+                                            });
+
+                                            if (self.BusinesstravelRequest.IsRepaymentBorrow() === "Yes" || self.BusinesstravelRequest.IsRepaymentBorrow() === "Y") {
+                                                self.checkStatus.ischecked(true);
+                                            }
+                                            self.isSave(true);
+                                        }
+                                        flagData(true);
+                                    }, function (error) {
+                                        throw error;
+                                    });
+                                }
+                                break;
                         }
 
                     }
@@ -778,11 +828,12 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                                 }
                                                 else {
                                                     self.isOtherSave(true);
-                                                    self.DoSave();
+                                                    self.DoSave(); return true;
                                                 }
                                             });
                                         } else {
                                             self.DoSave();
+                                            return true;
                                         }
                                     },
                                     function (err) {
@@ -798,12 +849,19 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         }
                         if (!self.checkStatus.ischecked() && options.Method === "Search") {
                             self.DoSave();
+                            return true;
+                        }
+                        if (!self.checkStatus.ischecked() && options.Method === "SearchNew") {
+                            self.DoSave();
+                            return true;
                         }
                         if (self.checkStatus.ischecked()) {
                             self.DoSave();
+                            return true;
                         }
                         if (self.isOtherSave()) {
                             self.DoSave();
+                            return true;
                         }
                     } catch (e) {
                         app.message(e);

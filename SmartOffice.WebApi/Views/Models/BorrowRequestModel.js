@@ -625,6 +625,36 @@ define([], function () {
                 }
             }, self.CompanyName);
 
+            //审批次数
+            self.ApprovalCount = ko.observable(entity.ApprovalCount);
+            self.ApprovalCount.subscribe(function (oldValue) {
+                //todo
+            }, self.ApprovalCount, "beforeChange");
+            self.ApprovalCount.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ApprovalCount);
+
+            //原始单据编号
+            self.OriginalDocEntry = ko.observable(entity.OriginalDocEntry);
+            self.OriginalDocEntry.subscribe(function (oldValue) {
+                //todo
+            }, self.OriginalDocEntry, "beforeChange");
+            self.OriginalDocEntry.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.OriginalDocEntry);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

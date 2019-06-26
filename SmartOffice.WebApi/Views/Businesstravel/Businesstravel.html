@@ -64,6 +64,11 @@
                                 <!-- /ko -->
                                 <!-- /ko -->
                             </div>
+                            <!--ko if:Businesstravel.ApprovalCount()>=2 -->
+                            <div class="col-sm-2">
+                                <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:Businesstravel.ApprovalCount()"></span>次审批</span>
+                            </div>
+                            <!-- /ko -->
                         </div>
                         <hr>
                         <div class="row">

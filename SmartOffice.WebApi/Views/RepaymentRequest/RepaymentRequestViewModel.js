@@ -79,6 +79,43 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                     });
                                 }
                                 break;
+                            case "SearchNew"://根据单据号加载
+                                {
+                                    var _criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                                            ]
+                                        }
+                                    };
+                                    Common.Utilities.ajax("api/RepaymentRequest/GetRecords", JSON.stringify(_criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data[0], self.RepaymentRequest);
+                                            self.RepaymentRequest.Approve("No");
+                                            self.RepaymentRequest.ApproveStatus(null);
+                                            self.RepaymentRequest.Canceled("No");
+                                            self.RepaymentRequest.Closed("No");
+                                            self.RepaymentRequest.DocStatus("Open");
+                                            self.RepaymentRequest._IsApproving("No");
+                                            self.RepaymentRequest.FinalState("Waitting");
+                                            self.RepaymentRequest.UIStatus("New");
+                                            self.RepaymentRequest.ApprovalCount(parseInt(self.RepaymentRequest.ApprovalCount()) + 1);
+                                            self.RepaymentRequest.OriginalDocEntry(self.RepaymentRequest.DocEntry());
+                                            self.RepaymentRequest.DocEntry(Common.Utilities.GetMaxDocEntry("RepaymentRequest"));
+                                            self.RepaymentRequest.DocNum(self.RepaymentRequest.DocEntry());
+
+                                            ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
+                                                item.DocEntry(self.RepaymentRequest.DocEntry());
+                                                item.UIStatus("New");
+                                            });
+                                        }
+                                        flagData(true);
+                                    }, function (error) {
+                                        throw error;
+                                    });
+                                }
+                                break;
                         }
 
                     }

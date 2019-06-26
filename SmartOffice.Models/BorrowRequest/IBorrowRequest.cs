@@ -130,10 +130,20 @@ namespace SmartOffice.Models
         /// 付费的客户公司
         /// </summary>
         System.String  CompanyName { get; set; }
-        
+
+        /// <summary>
+        /// 审批次数
+        /// </summary>
+        System.Int32 ApprovalCount { get; set; }
+
+        /// <summary>
+        /// 原始单据编号
+        /// </summary>
+        System.Int32? OriginalDocEntry { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

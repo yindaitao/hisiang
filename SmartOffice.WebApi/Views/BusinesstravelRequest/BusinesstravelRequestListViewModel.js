@@ -111,6 +111,35 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'BusinesstravelRequestViewMo
 
             /*=========================================================*/
 
+            //作废重审
+            self.approvalAgainEvent = function () {
+                if (Common.Utilities.isEmpty(self.BusinesstravelRequestListGridView.selectedRowIndex)) {
+                    toastr.warning("请选择一条数据"); return false;
+                }
+                if (self.BusinesstravelRequestList()[self.BusinesstravelRequestListGridView.selectedRowIndex].FinalState() !== 'Delete' || self.BusinesstravelRequestList()[self.BusinesstravelRequestListGridView.selectedRowIndex].Canceled() !== 'Yes') {
+                    toastr.warning("请选择已被财务作废的数据"); return false;
+                }
+
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "SearchNew",
+                        BusinessObjectName: "BusinesstravelRequest",
+                        BusinessObjectType: BusinesstravelRequestViewModel,
+                        html: "Views/BusinesstravelRequest/BusinesstravelRequest.html",
+                        Models: self.BusinesstravelRequestList,
+                        baseObject: self.BusinesstravelRequestList()[self.BusinesstravelRequestListGridView.selectedRowIndex],
+                        callback: function () {
+                            self.BusinesstravelRequestListGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
             //删除事件
             self.deleteEvent = function () {
                 try {

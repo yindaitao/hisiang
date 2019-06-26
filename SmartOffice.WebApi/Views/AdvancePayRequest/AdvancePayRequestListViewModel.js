@@ -110,6 +110,35 @@ define(['Enumerator', 'AdvancePayRequestModel', 'AdvancePayRequestViewModel'],
             }
 
             /*=========================================================*/
+            //作废重审
+            self.approvalAgainEvent = function () {
+                if (Common.Utilities.isEmpty(self.AdvancePayRequestListGridView.selectedRowIndex)) {
+                    toastr.warning("请选择一条数据"); return false;
+                }
+                if (self.AdvancePayRequestList()[self.AdvancePayRequestListGridView.selectedRowIndex].FinalState() !== 'Delete' || self.AdvancePayRequestList()[self.AdvancePayRequestListGridView.selectedRowIndex].Canceled() !== 'Yes') {
+                    toastr.warning("请选择已被财务作废的数据"); return false;
+                }
+
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "SearchNew",
+                        BusinessObjectName: "AdvancePayRequest",
+                        BusinessObjectType: AdvancePayRequestViewModel,
+                        html: "Views/AdvancePayRequest/AdvancePayRequest.html",
+                        Models: self.AdvancePayRequestList,
+                        baseObject: self.AdvancePayRequestList()[self.AdvancePayRequestListGridView.selectedRowIndex],
+                        callback: function () {
+                            self.AdvancePayRequestListGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
 
             //删除事件
             self.deleteEvent = function () {

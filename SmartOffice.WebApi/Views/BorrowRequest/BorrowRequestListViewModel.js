@@ -106,6 +106,35 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
 
             /*=========================================================*/
 
+            //作废重审
+            self.approvalAgainEvent = function () {
+                if (Common.Utilities.isEmpty(self.BorrowRequestListGridView.selectedRowIndex)) {
+                    toastr.warning("请选择一条数据"); return false;
+                }
+                if (self.BorrowRequestList()[self.BorrowRequestListGridView.selectedRowIndex].FinalState() !== 'Delete' || self.BorrowRequestList()[self.BorrowRequestListGridView.selectedRowIndex].Canceled() !== 'Yes') {
+                    toastr.warning("请选择已被财务作废的数据"); return false;
+                }
+
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "SearchNew",
+                        BusinessObjectName: "BorrowRequest",
+                        BusinessObjectType: BorrowRequestViewModel,
+                        html: "Views/BorrowRequest/BorrowRequest.html",
+                        Models: self.BorrowRequestList,
+                        baseObject: self.BorrowRequestList()[self.BorrowRequestListGridView.selectedRowIndex],
+                        callback: function () {
+                            self.BorrowRequestListGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
             //删除事件
             self.deleteEvent = function () {
                 try {

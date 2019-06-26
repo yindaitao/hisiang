@@ -152,6 +152,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'AdvPayRqtUseLogViewModel'],
                                     { label: "使用金额", name: "Amount", index: "Amount", width: 80, align: "center", sortable: false },
                                     { label: "使用数量", name: "Count", index: "Count", width: 80, align: "center", sortable: false },
                                     { label: "使用日期", name: "DocDate", index: "DocDate", width: 120, align: "center", sortable: false },
+                                    { label: "费用车辆", name: "VehicleManagementName", index: "VehicleManagementName", width: 120, align: "center", sortable: false },
                                     //{ label: "收款公司", name: "PayToCompanyName", index: "PayToCompanyName", width: 120, align: "center", sortable: false },
                                     { label: "说明", name: "Remarks", index: "Remarks", width: 200, sortable: false }
                                 ],

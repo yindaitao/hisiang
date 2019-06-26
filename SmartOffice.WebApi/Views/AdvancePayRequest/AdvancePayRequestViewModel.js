@@ -160,6 +160,58 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                     });
                                 }
                                 break;
+                            case "SearchNew"://根据单据号加载
+                                {
+                                    var _criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                                            ]
+                                        }
+                                    };
+                                    Common.Utilities.ajax("api/AdvancePayRequest/GetRecords", JSON.stringify(_criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.AdvancePayRequest, response.data[0], self.AdvancePayRequest);
+                                            self.AdvancePayRequest.Approve("No");
+                                            self.AdvancePayRequest.ApproveStatus(null);
+                                            self.AdvancePayRequest.Canceled("No");
+                                            self.AdvancePayRequest.Closed("No");
+                                            self.AdvancePayRequest.DocStatus("Open");
+                                            self.AdvancePayRequest._IsApproving("No");
+                                            self.AdvancePayRequest.FinalState("Waitting");
+                                            self.AdvancePayRequest.UIStatus("New");
+                                            self.AdvancePayRequest.ApprovalCount(parseInt(self.AdvancePayRequest.ApprovalCount()) + 1);
+                                            self.AdvancePayRequest.OriginalDocEntry(self.AdvancePayRequest.DocEntry());
+                                            self.AdvancePayRequest.DocEntry(Common.Utilities.GetMaxDocEntry("AdvancePayRequest"));
+                                            self.AdvancePayRequest.DocNum(self.AdvancePayRequest.DocEntry());
+
+                                            ko.utils.arrayForEach(self.AdvancePayRequest.AdvancePayRequestLines(), function (item, index) {
+                                                item.DocEntry(self.AdvancePayRequest.DocEntry());
+                                                item.UIStatus("New");
+                                            });
+                                            ko.utils.arrayForEach(self.AdvancePayRequest.AdvancePayRequestOriginators(), function (item, index) {
+                                                item.DocEntry(self.AdvancePayRequest.DocEntry());
+                                                item.UIStatus("New");
+                                            });
+                                            ko.utils.arrayForEach(self.AdvanceUseLimitArr(), function (item, index) {
+                                                if (self.AdvancePayRequest.AdvanceUseLimitType() === item.Code) {
+                                                    item.checked(true);
+                                                    self.AdvancePayRequest.AdvanceUseLimit(item.Code);
+                                                } else {
+                                                    item.checked(false);
+                                                }
+                                            });
+                                            if (self.isSave()) {
+                                                self.isSave(false);
+                                            }
+                                        }
+                                        flagData(true);
+                                    }, function (error) {
+                                        throw error;
+                                    });
+                                }
+                                break;
                         }
 
                     }

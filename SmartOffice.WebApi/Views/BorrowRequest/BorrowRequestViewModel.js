@@ -142,9 +142,74 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                                     }, function (error) {
                                         throw error;
                                     });
+                                }
+                                break;
+                            case "SearchNew"://根据单据号加载
+                                {
+                                    var _criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                                            ]
+                                        }
+                                    };
+                                    Common.Utilities.ajax("api/BorrowRequest/GetRecords", JSON.stringify(_criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data[0], self.BorrowRequest);
+                                            self.BorrowRequest.Approve("No");
+                                            self.BorrowRequest.ApproveStatus(null);
+                                            self.BorrowRequest.Canceled("No");
+                                            self.BorrowRequest.Closed("No");
+                                            self.BorrowRequest.DocStatus("Open");
+                                            self.BorrowRequest._IsApproving("No");
+                                            self.BorrowRequest.FinalState("Waitting");
+                                            self.BorrowRequest.UIStatus("New");
+                                            self.BorrowRequest.ApprovalCount(parseInt(self.BorrowRequest.ApprovalCount()) + 1);
+                                            self.BorrowRequest.OriginalDocEntry(self.BorrowRequest.DocEntry());
+                                            self.BorrowRequest.DocEntry(Common.Utilities.GetMaxDocEntry("BorrowRequest"));
+                                            self.BorrowRequest.DocNum(self.BorrowRequest.DocEntry());
 
 
+                                            //可用不可用状态控制
+                                            if (self.BorrowRequest.Canceled() === "Yes"//单据已取消
+                                                || self.BorrowRequest.DocStatus() === "Close"//单据已关闭
+                                                || (self.BorrowRequest.DocStatus() === "Open"
+                                                    && self.BorrowRequest.Approve() === "Yes"
+                                                    && self.BorrowRequest.ApproveStatus() !== "Rejected")
+                                                || (self.BorrowRequest.UIStatus() !== "New"
+                                                    && self.BorrowRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                                                || self.ApproveFlag()) {
+                                                self.OrderEdit(true);  //
+                                                if (self.canEditData() && !self.ApproveFlag()) {
+                                                    self.OrderEdit(false);
+                                                }
+                                            } else {
+                                                self.OrderEdit(false);
+                                            }
 
+                                            //表格加载数据
+                                            self.RepaymentBorrowDetailLineGridView.dataLoading({
+                                                url: "api/BorrowRequest/GetRepmentDetailRecords",
+                                                model: myDetailModel.RepaymentBorrowDetailLine,
+                                                models: self.RepaymentBorrowDetailLines,
+                                                data: {
+                                                    LoadChildren: "NoLoad",
+                                                    Conditions: [
+                                                        { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: self.BorrowRequest.DocEntry(), Relationship: "AND" },
+                                                        { FieldName: "BFinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" }
+                                                    ],
+                                                    Sorts: [
+                                                        { FieldName: "DocEntry", type: "Descending" }
+                                                    ]
+                                                },
+                                            });
+                                            
+                                        }
+                                        flagData(true);
+                                    }, function (error) {
+                                        throw error;
+                                    });
                                 }
                                 break;
                         }

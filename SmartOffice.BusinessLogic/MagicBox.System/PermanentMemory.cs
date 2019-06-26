@@ -234,7 +234,9 @@ namespace MagicBox.BusinessLogic
                                 _newObj.IsRepaymentBorrow = btr_request.IsRepaymentBorrow;
                                 _newObj.RepaymentAmount = btr_request.RepaymentAmount;
                                 _newObj.FenTanType = btr_request.FenTanType;
-
+                                _newObj.ApprovalCount = btr_request.ApprovalCount;
+                                _newObj.OriginalDocEntry = btr_request.OriginalDocEntry;
+                                _newObj.AllowanceAmount = btr_request.AllowanceAmount;
                                 foreach (var oldLine in btr_request.BusinesstravelRequestLines)//报销明细
                                 {
                                     var newLine = _newObj.BusinesstravelLines.New();
@@ -395,6 +397,8 @@ namespace MagicBox.BusinessLogic
                                 borrow.OpenAmount = borrowrequest.OpenAmount;
                                 borrow.CloseAmount = borrowrequest.CloseAmount;
                                 borrow._IsApproving = borrowrequest._IsApproving;
+                                borrow.ApprovalCount = borrowrequest.ApprovalCount;
+                                borrow.OriginalDocEntry = borrowrequest.OriginalDocEntry;
                                 var result = parser.Save<Borrow>(borrow);
                                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                 break;
@@ -446,6 +450,8 @@ namespace MagicBox.BusinessLogic
                                 repayment.Remarks = repaymentrequest.Remarks;
                                 repayment.BaseEntry = repaymentrequest.DocEntry;
                                 repayment._IsApproving = repaymentrequest._IsApproving;
+                                repayment.ApprovalCount = repaymentrequest.ApprovalCount;
+                                repayment.OriginalDocEntry = repaymentrequest.OriginalDocEntry;
                                 foreach (var item in repaymentrequest.RepaymentRequestLines)//还款明细
                                 {
                                     var newItem = repayment.RepaymentLines.New();
@@ -544,6 +550,8 @@ namespace MagicBox.BusinessLogic
                                 AdvancePay.Remarks = AdvancePayrequest.Remarks;
                                 AdvancePay.BaseEntry = AdvancePayrequest.DocEntry;
                                 AdvancePay._IsApproving = AdvancePayrequest._IsApproving;
+                                AdvancePay.ApprovalCount = AdvancePayrequest.ApprovalCount;
+                                AdvancePay.OriginalDocEntry = AdvancePayrequest.OriginalDocEntry;
                                 foreach (var item in AdvancePayrequest.AdvancePayRequestLines)//还款明细
                                 {
                                     var newItem = AdvancePay.AdvancePayLines.New();
