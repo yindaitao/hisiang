@@ -566,7 +566,7 @@
                                     </div>
                                 </div>
                                 <!--分摊明细-->
-                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" data-bind="visible:isShowDividing">
+                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" >
                                     <!---->
                                     <div class="panel-tab">
                                         <div class="row" data-bind="allDisable:DetailEdit">
@@ -583,8 +583,8 @@
                                                     <span style="color:red;" data-bind="text:sum.amountFT()"></span>
                                                 </span>
                                             </div>
-                                            <hr />
-                                            <div id="HtmlStringTemplate-gridview3" class="BusinesstravelLines-gridview">
+                                            <hr data-bind="visible:isShowDividing()&&isManager()"/>
+                                            <div id="HtmlStringTemplate-gridview3" class="BusinesstravelLines-gridview" data-bind="visible:isShowDividing()&&isManager()">
                                                 <table>
                                                     <thead>
                                                         <tr>

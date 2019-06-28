@@ -30,6 +30,12 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                 self.iscfo(true);
             }
 
+            //是否是超管
+            self.isManager = ko.observable(false);
+            if (app.user.userType() === "Manager") {
+                self.isManager(true);
+            }
+
             //分摊页签显示隐藏
             self.isShowDividing = ko.observable(false);
 
@@ -172,7 +178,7 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                                                 self.isSelectVehicleManent(true);
                                             }
 
-                                            if (app.user.userType() === 'Manager' && self.Reimbursement.ItemType() === 'Share') {
+                                            if (self.Reimbursement.ItemType() === 'Share') {
                                                 self.isShowDividing(true);
                                             }
                                         }

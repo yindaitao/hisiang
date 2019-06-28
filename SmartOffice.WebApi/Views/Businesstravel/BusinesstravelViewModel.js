@@ -30,6 +30,12 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                 self.iscfo(true);
             }
 
+            //是否是超管
+            self.isManager = ko.observable(false);
+            if (app.user.userType() === "Manager") {
+                self.isManager(true);
+            }
+
             //分摊页签显示隐藏
             self.isShowDividing = ko.observable(false);
 
@@ -168,7 +174,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                                 self.checkStatus.ischecked(true);
                                             }
 
-                                            if (app.user.userType() === 'Manager' && self.Businesstravel.ItemType() === 'Share') {
+                                            if (self.Businesstravel.ItemType() === 'Share') {
                                                 self.isShowDividing(true);
                                             }
                                         }
