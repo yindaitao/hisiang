@@ -67,6 +67,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SqlScript", "SqlScript", "{
 		SqlScript\User.sql = SqlScript\User.sql
 		SqlScript\V_Backlog.sql = SqlScript\V_Backlog.sql
 		SqlScript\V_FastReport.sql = SqlScript\V_FastReport.sql
+		SqlScript\V_PRINT_ADVANCEPAY.sql = SqlScript\V_PRINT_ADVANCEPAY.sql
 		SqlScript\V_PRINT_BORROW.sql = SqlScript\V_PRINT_BORROW.sql
 		SqlScript\V_PRINT_BUSINESSTRAVEL.sql = SqlScript\V_PRINT_BUSINESSTRAVEL.sql
 		SqlScript\V_PRINT_BUSINESSTRAVEL_OTHER_LINES.sql = SqlScript\V_PRINT_BUSINESSTRAVEL_OTHER_LINES.sql
