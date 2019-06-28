@@ -2272,7 +2272,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                         { name: "UserName", description: "人员名称", width: 100 },
                                         { name: "OrganizationName", description: "部门名称", width: 100 },
                                         { name: "OrganizationCode", description: "部门编码", width: 100 },
-                                        { name: "UserCode", description: "人员编码", width: 80 },
+                                        { name: "UserId", description: "人员编码", width: 80 },
                                         //{ name: "CompanyCode", description: "部门名称", width: 100 },
                                         //{ name: "CompanyName", description: "部门名称", width: 100 }
                                     ]
@@ -2280,7 +2280,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.UserCode = ko.observable(entity.UserCode);
+                                    myself.UserId = ko.observable(entity.UserId);
                                     myself.UserName = ko.observable(entity.UserName);
                                     myself.OrganizationCode = ko.observable(entity.OrganizationCode);
                                     myself.OrganizationName = ko.observable(entity.OrganizationName);
@@ -2292,7 +2292,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    line.UserId(selectedData.UserCode);
+                                    line.UserId(selectedData.UserId);
                                     line.UserName(selectedData.UserName);
                                     line.InvOrganizationCode(selectedData.OrganizationCode);
                                     line.InvOrganizationName(selectedData.OrganizationName);
@@ -2346,7 +2346,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                             var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.UserId(response.data[0].UserCode);
+                                    line.UserId(response.data[0].UserId);
                                     line.UserName(response.data[0].UserName);
                                     line.InvOrganizationCode(response.data[0].OrganizationCode);
                                     line.InvOrganizationName(response.data[0].OrganizationName);
