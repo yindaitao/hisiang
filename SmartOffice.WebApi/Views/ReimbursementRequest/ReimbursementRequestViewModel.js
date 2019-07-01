@@ -342,7 +342,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                 else {
                                     if (parseFloat(item.Amount()).toString() === 'NaN') {
                                         item.Amount(0);
-                                        item._LastAmount(parseFloat(item.LastAmount()).toFixed(2));
+                                        item._LastAmount(parseFloat(item.TotalAmount()).toFixed(2));
                                     }
                                     else {
                                         self.sum.amountCX(parseFloat(parseFloat(item.Amount()) + parseFloat(self.sum.amountCX())).toFixed(2));//冲销总金额

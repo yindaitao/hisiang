@@ -308,19 +308,20 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                     else {
                                         self.sum.amountCX(parseFloat(parseFloat(item.Amount()) + parseFloat(self.sum.amountCX())).toFixed(2));//冲销总金额
                                         self.sum.amountJK(parseFloat(parseFloat(item.TotalAmount()) + parseFloat(self.sum.amountJK())).toFixed(2));//借款总金额
-                                        item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));//单条明细剩余
+                                        item._LastAmount(parseFloat(parseFloat(item.LastAmount()) - parseFloat(item.Amount())).toFixed(2));//单条明细剩余
                                     }
                                 }
+                                self.sum.amountSY(parseFloat(parseFloat(self.sum.amountSY()) + parseFloat(item._LastAmount())).toFixed(2));
                             });
                             //计算剩余借款或者补领金额
                             if ((self.sum.amount() - self.sum.amountCX()) > 0) {
                                 self.sum.amountBL(parseFloat(self.sum.amount() - self.sum.amountCX()).toFixed(2));
                                 self.sum.amountSY(0);
-                                self.sum.amountSY(parseFloat(parseFloat(self.sum.amountJK()) - parseFloat(self.sum.amountCX())).toFixed(2));//剩余借款总金额
+                                //self.sum.amountSY(parseFloat(parseFloat(self.sum.amountJK()) - parseFloat(self.sum.amountCX())).toFixed(2));//剩余借款总金额
                             }
                             if ((self.sum.amount() - self.sum.amountCX()) <= 0) {
-                                self.sum.amountBL(0);
-                                self.sum.amountSY(parseFloat(self.sum.amountCX() - self.sum.amount()).toFixed(2));
+                                //self.sum.amountBL(0);
+                                //self.sum.amountSY(parseFloat(self.sum.amountCX() - self.sum.amount()).toFixed(2));
                             }
                             //记录状态
                             if (options.Method === "New") {
@@ -801,43 +802,6 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
 
                 //执行保存
                 self.DoSave = function () {
-                    //继续保存-开始
-
-                    //分摊删除重组
-                    ko.utils.arrayForEach(DeleteDataList3, function (item, index) {
-                        self.Businesstravel.BusinesstravelDividingLines().push(item);
-                    });
-                    //冲销删除重组
-                    ko.utils.arrayForEach(DeleteDataList2, function (item, index) {
-                        self.Businesstravel.BusinesstravelRepaymentLines().push(item);
-                    });
-                    //报销删除重组
-                    ko.utils.arrayForEach(DeleteDataList, function (item, index) {
-                        self.Businesstravel.BusinesstravelLines().push(item);
-                    });
-
-                    //冲销必填字段赋值
-                    ko.utils.arrayForEach(self.Businesstravel.BusinesstravelRepaymentLines(), function (data, index) {
-                        data.Amount(data.RepaymentAmount());
-                        data.LastAmount(data._LastAmount());
-                    });
-                    //是否冲销重新赋值
-                    self.Businesstravel.IsRepaymentBorrow("No");
-                    if (self.checkStatus.ischecked()) {
-                        self.Businesstravel.IsRepaymentBorrow("Yes");
-                    }
-                    if (!self.checkStatus.ischecked()) {
-                        ko.utils.arrayForEach(self.Businesstravel.BusinesstravelRepaymentLines(), function (data, index) {
-                            data.UIStatus = "Delete";
-                        });
-                    }
-                    //主表金额重新赋值
-                    self.Businesstravel.Amount(self.sum.amount());//报销总金额
-                    self.Businesstravel.RepaymentAmount(self.sum.amountCX());//冲销总金额
-                    self.Businesstravel.RepaymentAmount(self.sum.amountCX());//预借总金额
-                    self.Businesstravel.BorrowAmount(self.sum.amountJK());//预借总金额
-                    self.Businesstravel.ReceiveAmount(self.sum.amountBL());//补领总金额
-                    self.Businesstravel.ReturnAmount(self.sum.amountSY());//剩余未还金额
                     var submitUrl = "api/Businesstravel/Save";
                     Common.Utilities.ajax(submitUrl, ko.toJSON(self.Businesstravel),
                         //执行成功

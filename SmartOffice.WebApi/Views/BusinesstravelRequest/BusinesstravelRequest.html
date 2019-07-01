@@ -503,7 +503,6 @@
                                                             <th width="30">#</th>
                                                             <th width="100">借款日期</th>
                                                             <th width="120">借款单据</th>
-                                                            <!--<th width="120">借款用途</th>-->
                                                             <th width="120">借款总额</th>
                                                             <th width="120">已还金额</th>
                                                             <th width="120">未还金额</th>
@@ -516,12 +515,6 @@
                                                             <th width="30" data-bind="text:$index()+1"></th>
 
                                                             <td width="100">
-                                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder2-'+($index()+1),
-                                                                                                bindField:DocEntry,
-                                                                                                bindTitle:'借款单据',
-                                                                                                selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
-                                                                                                changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
-                                                                </my-inputselectbox>-->
                                                                 <label data-bind="text:BorrowDate"></label>
                                                             </td>
 
@@ -529,9 +522,6 @@
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox3',bindField:$data.BorrowRequestDocEntry,bindTitle:'选择借款单',selectEvent:$parent.selectBorrowRequestEvent.bind($data,$data),
                                                                            changedEvent:$parent.changeBorrowRequestEvent,enable:!$parent.OrderEdit()"></my-inputselectbox>
                                                             </td>
-                                                            <!--<td width="120">
-                                                                <label data-bind="text:BorrowReason"></label>
-                                                            </td>-->
                                                             <td width="120">
                                                                 <label data-bind="text:TotalAmount"></label>
                                                             </td>
