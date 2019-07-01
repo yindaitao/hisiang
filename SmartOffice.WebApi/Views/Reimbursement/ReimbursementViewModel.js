@@ -770,42 +770,42 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                 self.DoSave = function () {
                     //继续保存-开始
 
-                    if (options.Method === "Search") {
-                        //分摊删除重组
-                        ko.utils.arrayForEach(DeleteDataList3, function (item, index) {
-                            self.Reimbursement.ReimbursementDividingLines().push(item);
-                        });
-                        //冲销删除重组
-                        ko.utils.arrayForEach(DeleteDataList2, function (item, index) {
-                            self.Reimbursement.ReimbursementRepaymentLines().push(item);
-                        });
-                        //报销删除重组
-                        ko.utils.arrayForEach(DeleteDataList, function (item, index) {
-                            self.Reimbursement.ReimbursementLines().push(item);
-                        });
-                    }
+                    //if (options.Method === "Search") {
+                    //    //分摊删除重组
+                    //    ko.utils.arrayForEach(DeleteDataList3, function (item, index) {
+                    //        self.Reimbursement.ReimbursementDividingLines().push(item);
+                    //    });
+                    //    //冲销删除重组
+                    //    ko.utils.arrayForEach(DeleteDataList2, function (item, index) {
+                    //        self.Reimbursement.ReimbursementRepaymentLines().push(item);
+                    //    });
+                    //    //报销删除重组
+                    //    ko.utils.arrayForEach(DeleteDataList, function (item, index) {
+                    //        self.Reimbursement.ReimbursementLines().push(item);
+                    //    });
+                    //}
 
                     //冲销必填字段赋值
-                    ko.utils.arrayForEach(self.Reimbursement.ReimbursementRepaymentLines(), function (data, index) {
-                        data.LastAmount(data._LastAmount());
-                    });
+                    //ko.utils.arrayForEach(self.Reimbursement.ReimbursementRepaymentLines(), function (data, index) {
+                    //    data.LastAmount(data._LastAmount());
+                    //});
                     //是否冲销重新赋值
-                    self.Reimbursement.IsRepaymentBorrow("No");
-                    if (self.checkStatus.ischecked()) {
-                        self.Reimbursement.IsRepaymentBorrow("Yes");
-                    }
-                    if (!self.checkStatus.ischecked()) {
-                        ko.utils.arrayForEach(self.Reimbursement.ReimbursementRepaymentLines(), function (data, index) {
-                            data.UIStatus = "Delete";
-                        });
-                    }
+                    //self.Reimbursement.IsRepaymentBorrow("No");
+                    //if (self.checkStatus.ischecked()) {
+                    //    self.Reimbursement.IsRepaymentBorrow("Yes");
+                    //}
+                    //if (!self.checkStatus.ischecked()) {
+                    //    ko.utils.arrayForEach(self.Reimbursement.ReimbursementRepaymentLines(), function (data, index) {
+                    //        data.UIStatus = "Delete";
+                    //    });
+                    //}
                     //主表金额重新赋值
-                    self.Reimbursement.Amount(self.sum.amount());//报销总金额
-                    self.Reimbursement.RepaymentAmount(self.sum.amountCX());//冲销总金额
-                    self.Reimbursement.RepaymentAmount(self.sum.amountCX());//预借总金额
-                    self.Reimbursement.BorrowAmount(self.sum.amountJK());//预借总金额
-                    self.Reimbursement.ReceiveAmount(self.sum.amountBL());//补领总金额
-                    self.Reimbursement.ReturnAmount(self.sum.amountSY());//剩余未还金额
+                    //self.Reimbursement.Amount(self.sum.amount());//报销总金额
+                    //self.Reimbursement.RepaymentAmount(self.sum.amountCX());//冲销总金额
+                    //self.Reimbursement.RepaymentAmount(self.sum.amountCX());//预借总金额
+                    //self.Reimbursement.BorrowAmount(self.sum.amountJK());//预借总金额
+                    //self.Reimbursement.ReceiveAmount(self.sum.amountBL());//补领总金额
+                    //self.Reimbursement.ReturnAmount(self.sum.amountSY());//剩余未还金额
                     var submitUrl = "api/Reimbursement/Save";
                     Common.Utilities.ajax(submitUrl, ko.toJSON(self.Reimbursement),
                         //执行成功
