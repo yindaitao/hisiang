@@ -307,10 +307,11 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                             app.message("请添加要核销的借款信息");
                             return false;
                         }
-                        //var submitUrl = "api/RepaymentRequest/Add";
-                        //if (self.RepaymentRequest.UIStatus() === "Modify") {
-                        //    submitUrl = "api/RepaymentRequest/Update";
-                        //}
+                        //删除重组
+                        ko.utils.arrayForEach(DeleteDataList, function (item, index) {
+                            self.RepaymentRequest.RepaymentRequestLines().push(item);
+                        });
+
                         self.RepaymentRequest.Amount(self.sum.amountJK());
                         var submitUrl = "api/RepaymentRequest/Add";
                         if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
@@ -394,6 +395,10 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                 //删除行
                 self.deleteLineEvent = function () {
                     try {
+                        var line = self.RepaymentRequest.RepaymentRequestLines()[self.RepaymentRequestLineGridView.selectedRowIndex];
+                        line.UIStatus("Delete");
+                        DeleteDataList.push(line);
+
                         self.RepaymentRequestLineGridView.deleteRow();
                         self.RepaymentRequest.UIStatus("Modify");
                     } catch (e) {
@@ -705,77 +710,79 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                     //获取执行人
                     self.selectBorrowRequestEvent = function (line, conditions) {
                         try {
-                            var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
-                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
-                                { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                            ];
-                            var args = {
-                                url: "api/BorrowRequest/GetRecords",
-                                isSingle: true,
-                                title: "选择借款单",
-                                searchField: "名称",
-                                primaryKey: "BorrowRequestDocEntry",
-                                init: {
-                                    fields: [
-                                        { name: "BorrowDate", description: "借款日期", width: 80 },
-                                        { name: "DocEntry", description: "借款单号", width: 100 },
-                                        { name: "BorrowReason", description: "借款用途", width: 100 },
-                                        { name: "Amount", description: "借款金额", width: 100 },
-                                        { name: "CloseAmount", description: "已还金额", width: 100 },
-                                        { name: "OpenAmount", description: "未还金额", width: 100 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.BorrowDate = ko.observable(entity.CreateDate);
-                                    myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.BorrowReason = ko.observable(entity.Remarks);
-                                    myself.Amount = ko.observable(entity.Amount);
-                                    myself.CloseAmount = ko.observable(entity.CloseAmount);
-                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    //验证是否已选
-                                    var ReadySelect = false;
-                                    ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
-                                        if (item.BorrowRequestDocEntry() === selectedData.DocEntry) {
-                                            ReadySelect = true;
+                            Common.Utilities.ajax("api/Borrow/CanRepaymentBorrow", {}, function (res) {
+                                if (res.RecordCount >= 1) {
+                                    var conds = [];
+                                    ko.utils.arrayForEach(res.data, function (item, index) {
+                                        conds.push({ FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: item.DocEntry, Relationship: "OR" });
+                                    });
+                                    var args = {
+                                        url: "api/BorrowRequest/GetRecords",
+                                        isSingle: true,
+                                        title: "选择借款单",
+                                        searchField: "名称",
+                                        primaryKey: "BorrowRequestDocEntry",
+                                        init: {
+                                            fields: [
+                                                { name: "BorrowDate", description: "借款日期", width: 80 },
+                                                { name: "DocEntry", description: "借款单号", width: 100 },
+                                                { name: "BorrowReason", description: "借款用途", width: 100 },
+                                                { name: "Amount", description: "借款金额", width: 100 },
+                                                { name: "CloseAmount", description: "已还金额", width: 100 },
+                                                { name: "OpenAmount", description: "未还金额", width: 100 }
+                                            ]
+                                        },
+                                        model: function (entity) {
+                                            var myself = this;
+                                            myself.Choosed = ko.observable(false);
+                                            myself.BorrowDate = ko.observable(entity.CreateDate);
+                                            myself.DocEntry = ko.observable(entity.DocEntry);
+                                            myself.BorrowReason = ko.observable(entity.Remarks);
+                                            myself.Amount = ko.observable(entity.Amount);
+                                            myself.CloseAmount = ko.observable(entity.CloseAmount);
+                                            myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                        },
+                                        searchCriteria: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: conds
+                                        },
+                                        selectedCallBack: function (selectedData) {
+                                            //验证是否已选
+                                            var ReadySelect = false;
+                                            ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
+                                                if (item.BorrowRequestDocEntry() === selectedData.DocEntry) {
+                                                    ReadySelect = true;
+                                                }
+                                            });
+                                            if (ReadySelect) {
+                                                app.message("已选择该借款单据");
+                                                return false;
+                                            }
+                                            line.BorrowDate(selectedData.BorrowDate);
+                                            line.BorrowRequestDocEntry(selectedData.DocEntry);
+                                            line.BorrowReason(selectedData.BorrowReason);
+                                            line.TotalAmount(selectedData.Amount);
+                                            //self.sum.amountJK();
+                                            self.sum.amountJK(0);
+                                            ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
+                                                self.sum.amountJK((parseFloat(item.Amount()) + parseFloat(self.sum.amountJK())).toFixed(2));
+                                            });
+                                            line.RepaymentAmount(selectedData.CloseAmount);
+                                            line.LastAmount(selectedData.OpenAmount);
+                                        },
+                                        noSelectedValueCallBack: function () {
+                                            //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            //    line.InvCompanyId(null);
+                                            //    line.InvCompanyName(null);
+                                            //}
                                         }
-                                    });
-                                    if (ReadySelect) {
-                                        app.message("已选择该借款单据");
-                                        return false;
-                                    }
-                                    line.BorrowDate(selectedData.BorrowDate);
-                                    line.BorrowRequestDocEntry(selectedData.DocEntry);
-                                    line.BorrowReason(selectedData.BorrowReason);
-                                    line.TotalAmount(selectedData.Amount);
-                                    //self.sum.amountJK();
-                                    self.sum.amountJK(0);
-                                    ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
-                                        self.sum.amountJK((parseFloat(item.Amount()) + parseFloat(self.sum.amountJK())).toFixed(2));
-                                    });
-                                    line.RepaymentAmount(selectedData.CloseAmount);
-                                    line.LastAmount(selectedData.OpenAmount);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
+                                    };
+                                    Common.ChooseFormList.show(app, args);
                                 }
-                            };
-                            Common.ChooseFormList.show(app, args);
+                                else { toastr.warning("当前没有可冲销借款<br/>或其他【报销冲销、还款申请】正在处理中...<br/>不允许重复冲销"); }
+                            }, function (err) {
+                                toastr.warning("查询数据异常:" + err.data);
+                            });
                         } catch (e) {
                             app.message(e);
                         }
@@ -887,6 +894,22 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                 } catch (e) {
                     app.message(e);
                 }
+            }
+
+            //失去焦点计算
+            {
+                self.BlurRepaymentAmount = function (line) {
+                    if (parseFloat(line.Amount()).toString() === 'NaN') {
+                        toastr.error("请输入正确的本次冲销金额");
+                        line.Amount(0);
+                        return true;
+                    }
+                    if (parseFloat(line.Amount()) > parseFloat(line.LastAmount())) {
+                        toastr.error("冲销金额不得大于未清金额");
+                        line.Amount(0);
+                        return true;
+                    }
+                };
             }
         };
         return RepaymentRequestViewModel;

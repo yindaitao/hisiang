@@ -130,6 +130,27 @@ namespace SmartOffice.Controllers
             }
         }
 
+        /// <summary>
+        /// 验证是否可冲销借款
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Borrow/CanRepaymentBorrow")]
+        public WebApiResponse CanRepaymentBorrow(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BorrowManager();
+                return manager.CanRepaymentBorrow(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
 
     }
 }

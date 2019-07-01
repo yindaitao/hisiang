@@ -65,7 +65,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         $("#ApprovalTemplate").addClass('active');
                         $("#Stages").removeClass('active');
                         $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
-                        $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                        $("#" + self.modelId + "-Stages-tabinfo").removeClass('active in');
                     }
                     return false;
                 }
@@ -77,6 +77,14 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                     return false;
                 }
+
+                //编辑不做验证
+                if (options.Method === "Search" || options.Method === "SearchNew") {
+                    if (self.ReimbursementRequest.IsRepaymentBorrow() === "Yes") {
+                        return false;
+                    }
+                }
+
 
                 //先查询有没有借款申请
                 try {
@@ -95,7 +103,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             Conditions: conds
                         }
                     };
-                    Common.Utilities.ajax("api/BorrowRequest/GetRecords",
+                    Common.Utilities.ajax("api/Borrow/CanRepaymentBorrow",
                         JSON.stringify(criteria),
                         function (res) {
                             if (res.RecordCount >= 1) {
@@ -105,7 +113,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             else {
                                 self.checkStatus.ischecked(false);
                                 //self.ReimbursementRequest.IsRepaymentBorrow("N");
-                                app.message("您当前没有借款");
+                                //app.message("您当前没有可冲销借款");
+                                toastr.warning("当前没有可冲销借款<br/>或其他【报销冲销、还款申请】正在处理中...<br/>不允许重复冲销");
                                 //return false;
                             }
                         },
@@ -314,14 +323,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             var _uiStatus = ""; var _status = "";
                             for (var i in self.ReimbursementRequest.ReimbursementRequestLines()) {
                                 var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
-                                //if (line.DetailType() === "T" || line.DetailType() === "交通费用") {
-                                //    self.sum.amountT((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
-                                //}
-                                //if (line.DetailType() === "O" || line.DetailType() === "其他费用") {
-                                //    self.sum.amountO((Common.Convert.ToDouble(self.sum.amountO()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
-                                //}
                                 self.sum.amountT((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(line.Amount())).toFixed(2));
-                                //self.sum.amount((Common.Convert.ToDouble(self.sum.amountT()) + Common.Convert.ToDouble(self.sum.amountO())).toFixed(2));
                                 self.sum.amount((Common.Convert.ToDouble(self.sum.amountT())).toFixed(2));
                                 _uiStatus = line.UIStatus(); _status = line.Status();
                             }
@@ -330,6 +332,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (item, index) {
                                 self.sum.amountFT(parseFloat(parseFloat(item.Amount()) + parseFloat(self.sum.amountFT())).toFixed(2));
                             });
+
                             //冲销总金额合计
                             ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (item, index) {
                                 if (Common.Utilities.isEmpty(item.TotalAmount())) {
@@ -347,16 +350,15 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                         item._LastAmount(parseFloat(parseFloat(item.LastAmount()) - parseFloat(item.Amount())).toFixed(2));//单条明细剩余
                                     }
                                 }
+                                self.sum.amountSY(parseFloat(parseFloat(self.sum.amountSY()) + parseFloat(item._LastAmount())).toFixed(2));
                             });
                             //计算剩余借款或者补领金额
                             if ((self.sum.amount() - self.sum.amountCX()) > 0) {
                                 self.sum.amountBL(parseFloat(self.sum.amount() - self.sum.amountCX()).toFixed(2));
                                 self.sum.amountSY(0);
-                                //self.sum.amountSY(parseFloat(parseFloat(self.sum.amountJK()) - parseFloat(self.sum.amountCX())).toFixed(2));//剩余借款总金额
                             }
                             if ((self.sum.amount() - self.sum.amountCX()) <= 0) {
-                                //self.sum.amountBL(0);
-                                //self.sum.amountSY(parseFloat(self.sum.amountCX() - self.sum.amount()).toFixed(2));
+                                //ToDo
                             }
                             //记录状态
                             if (options.Method === "New") {
@@ -390,20 +392,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
             self.sum.amountCX.subscribe(function (val) {
                 if (self.sum.amountCX() <= 0) { return false; }
                 if (self.sum.amountCX() - self.sum.amount() > 0) {
-                    app.message("冲销总金额不得大于报销总金额");
+                    toastr.error("冲销总金额不得大于报销总金额");
                     self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[self.ReimbursementRequestLineGridView2.selectedRowIndex].Amount(0);
                     self.sum.amountCX(0);
                     return false;
                 }
-                //if (self.sum.amount() - self.sum.amountCX() > 0) {
-                //    var line = self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[self.ReimbursementRequestLineGridView2.selectedRowIndex];//.TotalAmount();
-                //    if (line !== undefined && self.sum.amountCX() - parseFloat(self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[self.ReimbursementRequestLineGridView2.selectedRowIndex].TotalAmount()).toFixed(2) > 0) {
-                //        app.message("冲销总金额不得大于借款总金额");
-                //        self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[self.ReimbursementRequestLineGridView2.selectedRowIndex].Amount(0);
-                //        self.sum.amountCX(0);
-                //        return false;
-                //    }
-                //}
+
             });
 
             //关闭
@@ -649,7 +643,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                         Conditions: conds
                                     }
                                 };
-                                Common.Utilities.ajax("api/BorrowRequest/GetRecords",
+                                Common.Utilities.ajax("api/Borrow/CanRepaymentBorrow",
                                     JSON.stringify(criteria),
                                     function (res) {
                                         if (res.RecordCount >= 1) {
@@ -679,15 +673,18 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                                     //self.selectBorrowRequestEvent(self.ReimbursementRequestLineGridView2()[0], null);
                                                     //弹出选择借款-开始
                                                     try {
-                                                        conds = [
-                                                            { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                                            { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
-                                                            { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                                            { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                                            { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
-                                                            { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                                            { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                                                        ];
+                                                        conds = [];
+                                                        ko.utils.arrayForEach(res.data, function (item, index) {
+                                                            conds.push({ FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: item.DocEntry, Relationship: "OR" });
+                                                        });
+                                                        //    { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                                        //    { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
+                                                        //    { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                        //    { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
+                                                        //    { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                                                        //    { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                                        //    { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                                                        //];
                                                         //if (conditions) {
                                                         //    conds = conditions;
                                                         //}
@@ -1607,7 +1604,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                             Canceled: "No",
                                             Closed: "No",
                                             Count: item.count,
-                                            Amount: item.Amount,
+                                            Amount: parseFloat(item.Amount).toFixed(2),
                                             CompanyCode: item.companycode,
                                             CompanyName: item.companyname,
                                             InvOrganizationCode: item.OrganizationCode,
@@ -2421,85 +2418,87 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     //获取执行人
                     self.selectBorrowRequestEvent = function (line, conditions) {
                         try {
-                            var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
-                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
-                                { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                            ];
-                            //if (conditions) {
-                            //    conds = conditions;
-                            //}
-                            var args = {
-                                url: "api/BorrowRequest/GetRecords",
-                                isSingle: true,
-                                title: "选择借款单",
-                                searchField: "名称",
-                                primaryKey: "BorrowRequestDocEntry",
-                                init: {
-                                    fields: [
-                                        { name: "BorrowDate", description: "借款日期", width: 80 },
-                                        { name: "BorrowRequestDocEntry", description: "借款单号", width: 100 },
-                                        { name: "BorrowReason", description: "借款用途", width: 100 },
-                                        { name: "TotalAmount", description: "借款金额", width: 100 },
-                                        { name: "RepaymentAmount", description: "已还金额", width: 100 },
-                                        { name: "LastAmount", description: "未还金额", width: 100 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.BorrowDate = ko.observable(entity.CreateDate);
-                                    myself.BorrowRequestDocEntry = ko.observable(entity.DocEntry);
-                                    myself.BorrowReason = ko.observable(entity.Remarks);
-                                    myself.TotalAmount = ko.observable(entity.Amount);
-                                    myself.RepaymentAmount = ko.observable(entity.CloseAmount);
-                                    myself.LastAmount = ko.observable(entity.OpenAmount);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    //验证是否填写报销明细
-                                    if (self.ReimbursementRequest.ReimbursementRequestLines().length <= 0) {
-                                        app.message("请先填写报销明细");
-                                        return false;
-                                    }
-                                    //验证是否已选
-                                    var ReadySelect = false;
-                                    ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (item, index) {
-                                        if (item.BorrowRequestDocEntry() === selectedData.BorrowRequestDocEntry) {
-                                            ReadySelect = true;
+                            Common.Utilities.ajax("api/Borrow/CanRepaymentBorrow", {}, function (res) {
+                                if (res.RecordCount >= 1) {
+                                    var conds = [];
+                                    ko.utils.arrayForEach(res.data, function (item, index) {
+                                        conds.push({ FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: item.DocEntry, Relationship: "OR" });
+                                    });
+
+                                    var args = {
+                                        url: "api/BorrowRequest/GetRecords",
+                                        isSingle: true,
+                                        title: "选择借款单",
+                                        searchField: "名称",
+                                        primaryKey: "BorrowRequestDocEntry",
+                                        init: {
+                                            fields: [
+                                                { name: "BorrowDate", description: "借款日期", width: 80 },
+                                                { name: "BorrowRequestDocEntry", description: "借款单号", width: 100 },
+                                                { name: "BorrowReason", description: "借款用途", width: 100 },
+                                                { name: "TotalAmount", description: "借款金额", width: 100 },
+                                                { name: "RepaymentAmount", description: "已还金额", width: 100 },
+                                                { name: "LastAmount", description: "未还金额", width: 100 }
+                                            ]
+                                        },
+                                        model: function (entity) {
+                                            var myself = this;
+                                            myself.Choosed = ko.observable(false);
+                                            myself.BorrowDate = ko.observable(entity.CreateDate);
+                                            myself.BorrowRequestDocEntry = ko.observable(entity.DocEntry);
+                                            myself.BorrowReason = ko.observable(entity.Remarks);
+                                            myself.TotalAmount = ko.observable(entity.Amount);
+                                            myself.RepaymentAmount = ko.observable(entity.CloseAmount);
+                                            myself.LastAmount = ko.observable(entity.OpenAmount);
+                                        },
+                                        searchCriteria: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: conds
+                                        },
+                                        selectedCallBack: function (selectedData) {
+                                            //验证是否填写报销明细
+                                            if (self.ReimbursementRequest.ReimbursementRequestLines().length <= 0) {
+                                                app.message("请先填写报销明细");
+                                                return false;
+                                            }
+                                            //验证是否已选
+                                            var ReadySelect = false;
+                                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (item, index) {
+                                                if (item.BorrowRequestDocEntry() === selectedData.BorrowRequestDocEntry) {
+                                                    ReadySelect = true;
+                                                }
+                                            });
+                                            if (ReadySelect) {
+                                                app.message("已选择该借款单据");
+                                                return false;
+                                            }
+                                            line.BorrowDate(selectedData.BorrowDate);
+                                            line.BorrowRequestDocEntry(selectedData.BorrowRequestDocEntry);
+                                            line.BorrowReason(selectedData.BorrowReason);
+                                            line.TotalAmount(selectedData.TotalAmount);
+                                            //self.sum.amountJK();
+                                            self.sum.amountJK(0);
+                                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (item, index) {
+                                                self.sum.amountJK((parseFloat(item.TotalAmount()) + parseFloat(self.sum.amountJK())).toFixed(2));
+                                            });
+                                            line.RepaymentAmount(selectedData.RepaymentAmount);
+                                            line.LastAmount(selectedData.LastAmount);
+                                        },
+                                        noSelectedValueCallBack: function () {
+                                            //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            //    line.InvCompanyId(null);
+                                            //    line.InvCompanyName(null);
+                                            //}
                                         }
-                                    });
-                                    if (ReadySelect) {
-                                        app.message("已选择该借款单据");
-                                        return false;
-                                    }
-                                    line.BorrowDate(selectedData.BorrowDate);
-                                    line.BorrowRequestDocEntry(selectedData.BorrowRequestDocEntry);
-                                    line.BorrowReason(selectedData.BorrowReason);
-                                    line.TotalAmount(selectedData.TotalAmount);
-                                    //self.sum.amountJK();
-                                    self.sum.amountJK(0);
-                                    ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (item, index) {
-                                        self.sum.amountJK((parseFloat(item.TotalAmount()) + parseFloat(self.sum.amountJK())).toFixed(2));
-                                    });
-                                    line.RepaymentAmount(selectedData.RepaymentAmount);
-                                    line.LastAmount(selectedData.LastAmount);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
+                                    };
+                                    Common.ChooseFormList.show(app, args);
                                 }
-                            };
-                            Common.ChooseFormList.show(app, args);
+                                else {
+                                    toastr.warning("当前没有可冲销借款<br/>或其他【报销冲销、还款申请】正在处理中...<br/>不允许重复冲销");
+                                }
+                            }, function (err) {
+                                toastr.warning("查询数据异常:" + err.data);
+                            });
                         } catch (e) {
                             app.message(e);
                         }
@@ -2578,6 +2577,22 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 };
             }
 
+
+            //失去焦点计算
+            {
+                self.BlurRepaymentAmount = function (line) {
+                    if (parseFloat(line.Amount()).toString() === 'NaN') {
+                        toastr.error("请输入正确的本次冲销金额");
+                        line.Amount(0);
+                        return true;
+                    }
+                    if (parseFloat(line.Amount()) > parseFloat(line.LastAmount())) {
+                        toastr.error("冲销金额不得大于未清金额");
+                        line.Amount(0);
+                        return true;
+                    }
+                };
+            }
         };
         return ReimbursementRequestViewModel;
     });

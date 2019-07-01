@@ -60,6 +60,10 @@ namespace SmartOffice.BusinessLogic
                     int i = 0;
                     foreach (DataRow item in dt.Rows)
                     {
+                        if (item == null || string.IsNullOrEmpty(item[0].ToString()))
+                        {
+                            continue;
+                        }
                         con.FieldName = "UserName";
                         con.ConditionValue = item[0].ToString();
                         con.Operation = emOperateSymbol.EQUAL;
@@ -75,10 +79,20 @@ namespace SmartOffice.BusinessLogic
                         }
                         Regex x = new Regex(@"^-?\d+\.\d+$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
-                        if (!new Regex(@"^([\+ \-]?(([1-9]\d*)|(0)))([.]\d{2})?$").IsMatch(item[1].ToString()))//是浮点数
+                        //if (!new Regex(@"^([\+ \-]?(([1-9]\d*)|(0)))([.]\d{2})?$").IsMatch(item[1].ToString())&& !new Regex(@"^([\+ \-]?(([1-9]\d*)|(0)))([.]\d{1})?$").IsMatch(item[1].ToString()))//是浮点数//^([\+ \-]?(([1-9]\d*)|(0)))([.]\d{2})?$
+                        //{
+                        //    throw new Exception("第" + (i + 1) + "行，" + item[1] + "金额格式错误");
+                        //}
+                        try
+                        {
+                            item[1] = String.Format("{0:N2}", Convert.ToDecimal(item[1].ToString()).ToString());
+                        }
+                        catch (Exception)
                         {
                             throw new Exception("第" + (i + 1) + "行，" + item[1] + "金额格式错误");
                         }
+
+
                         list.Add(new V_CheckUserInfoForDividing()
                         {
                             companycode = result.BusinessObjects.FirstOrDefault().companycode,

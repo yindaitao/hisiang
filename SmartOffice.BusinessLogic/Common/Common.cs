@@ -157,6 +157,13 @@ namespace MagicBox.BusinessLogic
             return Convert.ToInt32(tab.Rows[0][0].ToString()) + 1;
         }
 
+        /// <summary>
+        /// 删除数据
+        /// </summary>
+        /// <param name="TableName">表名</param>
+        /// <param name="PrimaryFieldName">字段名</param>
+        /// <param name="PrimaryFieldValue">字段值</param>
+        /// <returns></returns>
         public static bool DeleteItem(string TableName, string PrimaryFieldName, string PrimaryFieldValue)
         {
             string QueryString = "DELETE FROM " + TableName + " WHERE " + PrimaryFieldName + "='" + PrimaryFieldValue + "'";
@@ -179,6 +186,36 @@ namespace MagicBox.BusinessLogic
                 return false;
             }
             return false;
+        }
+
+        public static DataTable GetDataByViewName(string ViewName, string PrimaryFieldName, object PrimaryFieldValue, string FieldDataType)
+        {
+            try
+            {
+                var cri = new Criteria();
+                cri.QueryString = "SELECT * FROM " + ViewName;
+                if (!string.IsNullOrEmpty(PrimaryFieldName) && !string.IsNullOrEmpty(PrimaryFieldValue.ToString()))
+                {
+                    string str = "";
+                    if (FieldDataType == "Int32")
+                    {
+                        str = "=" + Convert.ToInt32(PrimaryFieldValue);
+                    }
+                    else if (FieldDataType == "String")
+                    {
+                        str = "='" + PrimaryFieldValue.ToString() + "'";
+                    }
+                    cri.QueryString += " WHERE " + PrimaryFieldName + str;
+                }
+                var parser = new BusinessObjectParser();
+                DataTable result = parser.Search(cri);
+                return result;
+            }
+            catch (Exception exx)
+            {
+                return null;
+            }
+            return null;
         }
 
     }

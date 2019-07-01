@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -15,6 +16,12 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class BorrowManager : DocumentData<Borrow>
     {
+        /// <summary>
+        /// 查询记录
+        /// </summary>
+        /// <param name="request">参数</param>
+        /// <param name="currentUserId">当前用户Id</param>
+        /// <returns>WebApiResponse</returns>
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
@@ -27,6 +34,11 @@ namespace SmartOffice.BusinessLogic
             return response;
         }
 
+        /// <summary>
+        /// 获取冲销明细记录
+        /// </summary>
+        /// <param name="request">参数</param>
+        /// <returns>WebApiResponse</returns>
         public WebApiResponse GetRepmentDetailRecords(WebApiRequest request)
         {
             var parser = new BusinessObjectParser();
@@ -94,6 +106,97 @@ namespace SmartOffice.BusinessLogic
                 RecordCount = 1,
                 data = Entity
             };
+        }
+
+
+        public WebApiResponse CanRepaymentBorrow(WebApiRequest request, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "CreatorId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = currentUserId;
+                con.Relationship = Relationship.AND;
+
+                con = cri.Conditions.New();
+                con.FieldName = "Canceled";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "N";
+                con.Relationship = Relationship.AND;
+
+                con = cri.Conditions.New();
+                con.FieldName = "Closed";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "Y";
+                con.Relationship = Relationship.AND;
+
+                con = cri.Conditions.New();
+                con.FieldName = "DocStatus";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "C";
+                con.Relationship = Relationship.AND;
+
+                con = cri.Conditions.New();
+                con.FieldName = "ApproveStatus";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "A";
+                con.Relationship = Relationship.AND;
+
+                con = cri.Conditions.New();
+                con.FieldName = "FinalState";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "F";
+                con.Relationship = Relationship.AND;
+
+                con = cri.Conditions.New();
+                con.FieldName = "ItemStatus";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "O";
+                con.Relationship = Relationship.AND;
+
+                var result = parser.Search<IBorrowRequest>(cri);
+                if (!result.ResultFlag)
+                {
+                    throw new Exception("错误:" + result.ResultMessage);
+                }
+                var borrowReqList = result.BusinessObjects.ToList();//已完结、未还清的借款
+
+                DataTable _IsBackingData = MagicBox.BusinessLogic.Common.GetDataByViewName("V_GET_ISBACKING", "CreatorId", currentUserId, "Int32");
+
+                List<BorrowRequest> _canUseList = new List<BorrowRequest>();
+                foreach (BorrowRequest item in borrowReqList)
+                {
+                    if (_IsBackingData == null || _IsBackingData.Rows.Count <= 0)
+                    {
+                        _canUseList.Add(item); continue;
+                    }
+                    else
+                    {
+                        var isbackinghave = _IsBackingData.AsEnumerable().Where(c => Convert.ToInt32(c.Field<string>("BorrowRequestDocEntry")) == item.DocEntry).ToList().Count > 0;
+                        if (isbackinghave)
+                        {
+                            continue;
+                        }
+                        else
+                        {
+                            _canUseList.Add(item);
+                        }
+                    }
+                }
+                return new WebApiResponse()
+                {
+                    RecordCount = _canUseList.Count,
+                    data = _canUseList
+                };
+
+            }
+            catch (Exception exx)
+            {
+                throw new Exception("异常:" + exx.Message.ToString());
+            }
         }
     }
 }
