@@ -22,7 +22,7 @@
 			<view class="cu-tag round bg-blue light">旅行</view> -->
 			<view class="cu-bar bg-white solid-bottom solid-top">
 				<view class="action">
-					<text class="icon-title text-orange"></text> 单据信息
+					<text class="icon-title text-orange"></text> 单据信息<text class="cu-tag round bg-orange text-white shadow" v-if="itemOption.ApprovalCount>1">财务作废{{itemOption.ApprovalCount}}次审批</text>
 				</view>
 				<view class="action">
 					<button class='cu-btn bg-gray icon' @click="showhide(1,$event)"><text :class="[isShow1?'icon-fold':'icon-unfold']"></text></button>
