@@ -134,8 +134,31 @@ define(['Enumerator', 'ApprovalNoteModel'],
             //同意事件
             self.approvedEvent = function () {
                 try {
-                    self.ApprovalNote.ApproveStatus("Approved");
-                    saveEvent();
+                    //验证状态
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: self.ApprovalNote.DocEntry() }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("/api/ApprovalNote/GetApprovalNotes", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            if (response.data[0].ApproveStatus !== 'Pending') {
+                                Common.Utilities.InitNewObject(myModel.ApprovalNote, response.data, self.ApprovalNote);
+                                toastr.warning("该审批已经处理完成");
+                            }
+                            else {
+                                self.ApprovalNote.ApproveStatus("Approved");
+                                saveEvent();
+                            }
+                        } else {
+                            toastr.error("单据验证异常");
+                        }
+                    }, function () {
+                        toastr.warning("单据验证异常");
+                    });
                     //self.closing();
 
                 } catch (e) {
@@ -146,8 +169,31 @@ define(['Enumerator', 'ApprovalNoteModel'],
             //拒绝事件
             self.rejectedEvent = function () {
                 try {
-                    self.ApprovalNote.ApproveStatus("Rejected");
-                    saveEvent();
+                    //验证状态
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: self.ApprovalNote.DocEntry() }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("/api/ApprovalNote/GetApprovalNotes", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            if (response.data[0].ApproveStatus !== 'Pending') {
+                                Common.Utilities.InitNewObject(myModel.ApprovalNote, response.data, self.ApprovalNote);
+                                toastr.warning("该审批已经处理完成");
+                            }
+                            else {
+                                self.ApprovalNote.ApproveStatus("Rejected");
+                                saveEvent();
+                            }
+                        } else {
+                            toastr.error("单据验证异常");
+                        }
+                    }, function () {
+                        toastr.warning("单据验证异常");
+                    });
                     //self.closing();
                 } catch (e) {
                     app.message(e);
