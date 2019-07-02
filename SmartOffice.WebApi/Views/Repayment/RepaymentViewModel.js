@@ -57,6 +57,31 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                 }
             });
 
+            //请求基础数据
+            {
+                self.BaseDataDictionaryDetail = ko.observableArray([]);
+                var criteriaDataBase = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: "RepaymentPayType" }
+                        ]
+                    },
+                    Sort: [
+                        { FieldName: "SortCode", type: "Descending" }
+                    ]
+                };
+                Common.Utilities.ajax("api/DataDictionaryDetail/GetRecordsByCategory", JSON.stringify(criteriaDataBase), function (response) {
+                    if (response.RecordCount >= 1) {
+                        self.BaseDataDictionaryDetail(response.data);
+                        console.log(self.BaseDataDictionaryDetail());
+                    }
+                }, function (error) {
+                    throw error;
+                });
+            };
+
+
             //ViewModel初始化
             self.initialize = function () {
                 try {

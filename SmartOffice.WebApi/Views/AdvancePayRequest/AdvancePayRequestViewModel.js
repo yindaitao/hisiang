@@ -104,7 +104,6 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                 Common.Utilities.ajax("api/DataDictionaryDetail/GetRecordsByCategory", JSON.stringify(criteriaDataBase), function (response) {
                     if (response.RecordCount >= 1) {
                         self.BaseDataDictionaryDetail(response.data);
-                        console.log(self.BaseDataDictionaryDetail());
                     }
                 }, function (error) {
                     throw error;

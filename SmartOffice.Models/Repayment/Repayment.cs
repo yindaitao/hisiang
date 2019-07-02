@@ -188,18 +188,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ApproveComments"); }
             set { this.SetPropertyValue<System.String>("ApproveComments", value); }
         }
-        
+
         /// <summary>
         /// 还款方式
         /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "RePayType", DbType = typeof(String), DefaultValue = "B")]
-        public Enumerator.emRePayType RePayType
+        public System.String RePayType
         {
-            get { return this.GetPropertyValue<Enumerator.emRePayType>("RePayType"); }
-            set { this.SetPropertyValue<Enumerator.emRePayType>("RePayType", value); }
+            get { return this.GetPropertyValue<System.String>("RePayType"); }
+            set { this.SetPropertyValue<System.String>("RePayType", value); }
         }
-        
+
+        /// <summary>
+        /// 还款方式名称
+        /// </summary>
+        [PropertyMapping(FieldName = "RePayTypeName", DbType = typeof(String), IsLink = true, LinkTable = "Base_DataDictionaryDetail", ShowField = "FullName", LeftField = "RePayType", RightField = "Code")]
+        public System.String RePayTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("RePayTypeName"); }
+            set { this.SetPropertyValue<System.String>("RePayTypeName", value); }
+        }
+
         /// <summary>
         /// 取消
         /// </summary>

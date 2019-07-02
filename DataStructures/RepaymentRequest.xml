@@ -37,17 +37,8 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
-      <Field Name="RePayType" Description="还款方式" DbType="char" PSize="1" SSize="" DefaultValue="B" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emPayType" Description="还款方式">
-          <ValidValue Name="支付宝还款" Value="A" Description="支付宝还款"/>
-          <ValidValue Name="微信还款" Value="W" Description="微信还款"/>
-          <ValidValue Name="银行转账" Value="B" Description="银行转账"/>
-          <ValidValue Name="现金还款" Value="C" Description="现金还款"/>
-          <ValidValue Name="薪资抵扣" Value="X" Description="薪资抵扣"/>
-          <ValidValue Name="奖金抵扣" Value="J" Description="奖金抵扣"/>
-        </ValidDataType>
-      </Field>
-
+      <Field Name="RePayType" Description="还款方式" DbType="char" PSize="1" SSize="" DefaultValue="B" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"></Field>
+      <Field Name="RePayTypeName" Description="还款方式名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Base_DataDictionaryDetail" ShowField="FullName" LeftField="RePayType"  RightField="Code"/>
       <Field Name="Canceled" Description="取消" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Canceled" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>

@@ -30,12 +30,17 @@ namespace SmartOffice.Models
         /// 最终状态
         /// </summary>
         Enumerator.emFinalState  FinalState { get; set; }
-        
+
         /// <summary>
         /// 还款方式
         /// </summary>
-        Enumerator.emRePayType RePayType { get; set; }
-        
+        System.String RePayType { get; set; }
+
+        /// <summary>
+        /// 还款方式名称
+        /// </summary>
+        System.String RePayTypeName { get; set; }
+
         /// <summary>
         /// 部门编码
         /// </summary>
