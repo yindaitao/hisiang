@@ -183,21 +183,31 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                     _uiStatus = item.UIStatus(); _status = item.Status();
                                 }
                                 else {
-                                    self.sum.amountJK(parseFloat(item.RepaymentAmount()).toFixed(2));
+
+                                    if (parseFloat(item.Amount()).toString() === 'NaN') {
+                                        item.Amount(0);
+                                        item._LastAmount(parseFloat(item.LastAmount()).toFixed(2));
+                                    }
+                                    else {
+                                        self.sum.amountJK(parseFloat(parseFloat(item.Amount()) + parseFloat(self.sum.amountJK())).toFixed(2));//借款总金额
+                                        item._LastAmount(parseFloat(parseFloat(item.LastAmount()) - parseFloat(item.Amount())).toFixed(2));//单条明细剩余
+                                    }
+
+                                    //self.sum.amountJK(parseFloat(item.RepaymentAmount()).toFixed(2));
                                     //self.Repayment.Amount(parseFloat(item.RepaymentAmount()).toFixed(2));//还款金额
                                     //item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
                                     //item.LastAmount(item._LastAmount());
-                                    if (self.Repayment.UIStatus() !== "Original") {
-                                        self.Repayment.Amount(self.sum.amountJK());//还款金额
-                                        var LastAmount = parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2) === "NaN" ? 0 : parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2);
-                                        item._LastAmount(LastAmount);
-                                        item.LastAmount(item._LastAmount());
-                                        _uiStatus = item.UIStatus(); _status = item.Status();
-                                    }
+                                    //if (self.Repayment.UIStatus() !== "Original") {
+                                    //    //self.Repayment.Amount(self.sum.amountJK());//还款金额
+                                    //    var LastAmount = parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2) === "NaN" ? 0 : parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2);
+                                    //    item._LastAmount(LastAmount);
+                                    //    item.LastAmount(item._LastAmount());
+                                    //    _uiStatus = item.UIStatus(); _status = item.Status();
+                                    //}
                                 }
-                                if (parseFloat(item.LastAmount()).toString() !== 'NaN' && parseFloat(item.Amount()).toString() !== 'NaN') {
-                                    item._LastAmount(parseFloat(parseFloat(item.LastAmount()) - parseFloat(item.Amount())).toFixed(2));
-                                }
+                                //if (parseFloat(item.LastAmount()).toString() !== 'NaN' && parseFloat(item.Amount()).toString() !== 'NaN') {
+                                //    item._LastAmount(parseFloat(parseFloat(item.LastAmount()) - parseFloat(item.Amount())).toFixed(2));
+                                //}
 
                             });
                             //记录状态

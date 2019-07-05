@@ -114,7 +114,9 @@ namespace MagicBox.Providers
                 claims.Add(new Claim("CompanyId", user.CompanyId == null ? "" : user.CompanyId));
                 claims.Add(new Claim("CompanyName", user.CompanyName == null ? "" : user.CompanyName));
                 claims.Add(new Claim("OrganizationCode", user.OrganizationCode == null ? "" : user.OrganizationCode));
+                claims.Add(new Claim("Organization", user.OrganizationCode == null ? "" : user.OrganizationCode));
                 claims.Add(new Claim("UserType", user.UserType.ToString()));
+                claims.Add(new Claim("BranchId", ""));
                 claims.Add(new Claim("IsCFO", user.IsCFO.ToString()));
 
                 //Bearer授权
@@ -133,6 +135,7 @@ namespace MagicBox.Providers
                         { "CompanyId", user.CompanyId.ToString() },
                         { "CompanyName",user.CompanyName.ToString() },
                         { "OrganizationCode", user.OrganizationCode.ToString() },
+                        { "Organization", user.OrganizationCode.ToString() },
                         { "OrganizationName", user.OrganizationName.ToString() },
                         { "UserType", user.UserType.ToString() },
                         { "IsCFO",user.IsCFO.ToString()}
