@@ -619,11 +619,11 @@ var Enumerator = {
     ]),
 
     //参数类型
-    emParameterType: ko.observableArray([
-        { Code: "AnyValue", Name: "任何值", },
-        { Code: "Numeric", Name: "数值", },
-        { Code: "Datatime", Name: "日期", },
-    ]),
+    //emParameterType: ko.observableArray([
+    //    { Code: "AnyValue", Name: "任何值", },
+    //    { Code: "Numeric", Name: "数值", },
+    //    { Code: "Datatime", Name: "日期", },
+    //]),
 
     //可选值类型
     emSelectValueType: ko.observableArray([

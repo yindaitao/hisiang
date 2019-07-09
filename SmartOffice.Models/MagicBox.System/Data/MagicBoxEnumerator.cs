@@ -214,6 +214,14 @@ namespace MagicBox
             [Description("日期")]
             Datatime,
 
+            [Value("S")]
+            [Description("序列")]
+            Sequence,
+
+            [Value("R")]
+            [Description("参考值")]
+            Reference,
+
         }
 
         /// <summary>

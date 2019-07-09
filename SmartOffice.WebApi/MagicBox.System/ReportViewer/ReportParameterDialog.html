@@ -16,8 +16,10 @@
             <!-- ko if: $data.ParameterType() == 'Datatime' -->
             <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox'+$index(),
                                                        bindField:$data.ParameterValue"></my-inputdatebox>
-            <!--<my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
-                                               bindField:$data.ParameterValue"></my-inputdatebox>-->
+            <!-- /ko -->
+            <!-- ko if: $data.ParameterType() == 'Sequence'&&$data.SelectValueType()==="Sequence" -->
+            <input class="form-control input-xs" type="text" data-bind="value:$data.SelectValue()" />
+            <select class="form-control input-xs" data-bind="options:$data.SelectValue(),optionsText:'Name',optionsValue:'Code',value:$data.ParametersValue,optionsCaption:'请选择'"></select>
             <!-- /ko -->
         </div>
     </div>
@@ -30,3 +32,8 @@
     <button class="btn btn-default" data-bind="click:eventHandle.Resetting">重置</button>
     <button class="btn btn-default btn-right" data-bind="click:eventHandle.cancel">取消</button>
 </div>
+
+
+
+<!--<my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+            bindField:$data.ParameterValue"></my-inputdatebox>-->
