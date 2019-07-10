@@ -86,9 +86,9 @@
       </Field>
       <Field Name="ItemType" Description="报销类型" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emItemType" Description="报销类型">
-          <ValidValue Name="Person" Value="P" Description="个人类别"/>
-          <ValidValue Name="Share" Value="S" Description="分摊类别"/>
-          <ValidValue Name="Other" Value="O" Description="其他类别"/>
+          <ValidValue Name="Person" Value="P" Description="私人费用"/>
+          <ValidValue Name="Share" Value="S" Description="分摊费用"/>
+          <ValidValue Name="Other" Value="O" Description="部门费用"/>
         </ValidDataType>
       </Field>
       <Field Name="FenTanType" Description="分摊类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">

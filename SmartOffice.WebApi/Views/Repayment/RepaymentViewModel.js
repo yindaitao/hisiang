@@ -214,11 +214,11 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                             //var uiStatus = self.Repayment.UIStatus();
                             //var status = self.Repayment.Status();
                             //回写状态 更新的单据再次打开，保存状态为true，需修复
-                            if (self.Repayment.UIStatus() !== "Original") {
-                                self.Repayment.UIStatus(_uiStatus);
-                                self.Repayment.Status(_status);
-                                self.isSave = myModel.Status;
-                            }
+                            //if (self.Repayment.UIStatus() !== "Original") {
+                            //    self.Repayment.UIStatus(_uiStatus);
+                            //    self.Repayment.Status(_status);
+                            //    self.isSave = myModel.Status;
+                            //}
                         });
                     }
 

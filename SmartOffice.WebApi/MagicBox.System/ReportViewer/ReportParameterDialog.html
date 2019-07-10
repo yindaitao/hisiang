@@ -18,8 +18,7 @@
                                                        bindField:$data.ParameterValue"></my-inputdatebox>
             <!-- /ko -->
             <!-- ko if: $data.ParameterType() == 'Sequence'&&$data.SelectValueType()==="Sequence" -->
-            <input class="form-control input-xs" type="text" data-bind="value:$data.SelectValue()" />
-            <select class="form-control input-xs" data-bind="options:$data.SelectValue(),optionsText:'Name',optionsValue:'Code',value:$data.ParametersValue,optionsCaption:'请选择'"></select>
+            <select class="form-control input-xs" data-bind="options:$data.SelectValue,optionsText:'Name',optionsValue:'Code',value:$data.ParameterValue,optionsCaption:'请选择'"></select>
             <!-- /ko -->
         </div>
     </div>

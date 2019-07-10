@@ -38,9 +38,6 @@ define(['Enumerator', 'ReportModel'],
 
             self.results = ko.observableArray();
 
-            self.test = ko.observable('[{ Code: "支付宝还款", Name: "支付宝还款", },{ Code: "微信还款", Name: "微信还款", },{ Code: "银行转账", Name: "银行转账", },{ Code: "现金还款", Name: "现金还款", },{ Code: "薪资抵扣", Name: "薪资抵扣", },{ Code: "奖金抵扣", Name: "奖金抵扣", }]');
-
-
             //获取
             var getReport = function () {
 
@@ -74,27 +71,11 @@ define(['Enumerator', 'ReportModel'],
                             htmlContent = htmlContent.replace(reg, newString);
 
                             //序列参数字符串转集合
-                            console.log("11111111111111");
                             ko.utils.arrayForEach(reportParameters(), function (item, index) {
-                                console.log(222);
                                 if (item.ParameterType() === "Sequence" && item.SelectValueType() === "Sequence") {
                                     let _SelectValue = item.SelectValue();
-                                    console.log("看下+++++++++++++++++++++++++++");
-                                    //console.log();
-                                    //item.SelectValue = ko.observableArray(JSON.parse(JSON.stringify(item.SelectValue())));
-                                    //item.SelectValue = JSON.parse(_SelectValue);
-                                    var _cache = [];
-                                    console.log(JSON.parse("'" + item.SelectValue() + "'"));
-                                    ko.utils.arrayForEach(JSON.parse(JSON.stringify(item.SelectValue())), function (_item, _index) {
-                                        _cache.push(_item);
-                                    })
                                     item.SelectValue = ko.observableArray([]);
-
-                                    ko.utils.arrayForEach(_cache, function (_item, _index) {
-                                        item.SelectValue.push(_item);
-                                    })
-                                    console.log("看下---------------------------");
-                                    console.log(item.SelectValue());
+                                    item.SelectValue(JSON.parse(_SelectValue));
                                 }
                             });
 
@@ -477,7 +458,6 @@ define(['Enumerator', 'ReportModel'],
             var reportRunning = function (reportParameters) {
                 //显示查询窗体
                 self.showViewer(true);
-
                 //报表没有参数
                 var args = {
                     url: "api/ReportViewer/ReportRunning",
