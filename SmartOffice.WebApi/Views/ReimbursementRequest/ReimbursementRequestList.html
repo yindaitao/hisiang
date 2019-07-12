@@ -31,6 +31,7 @@
                                             </th>-->
                                             <th width="70" data-field="DocEntry">申请单号</th>
                                             <th width="80" data-field="CostTypeName">费用类型</th>
+                                            <th width="80" data-field="ItemType" data-emtype="Yes" data-emname="emItemType">报销类型</th>
                                             <th width="80" data-field="Amount">报销金额</th>
                                             <th width="70" data-field="ApproveStatus" data-emtype="Yes" data-emname="emApproveStatus">审批状态</th>
                                             <th width="70" data-field="FinalState" data-emtype="Yes" data-emname="emFinalState">完结状态</th>
@@ -55,6 +56,10 @@
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>
                                             <td width="80" data-bind="text:CostTypeName"></td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emItemType,optionsText:'Name',optionsValue:'Code',value:ItemType" />
+                                            </td>
                                             <td width="80" data-bind="text:Amount"></td>
                                             <td width="70">
                                                 <select disabled class="form-control input-xs"
