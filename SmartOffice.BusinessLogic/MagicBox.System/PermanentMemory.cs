@@ -654,6 +654,44 @@ namespace MagicBox.BusinessLogic
             }
         }
 
+        /// <summary>
+        /// 获取模板
+        /// </summary>
+        /// <param name="BusinessType"></param>
+        /// <returns></returns>
+        public static Tuple<string, string> messageTemplate(string BusinessType)
+        {
+            string requestType = string.Empty;
+            string templatejson = string.Empty;
+            switch (BusinessType)
+            {
+                case "ReimbursementRequest":
+                    requestType = "普通报销";
+                    templatejson = "ReimbursementRequest.json";
+                    break;
+                case "BorrowRequest":
+                    requestType = "借款申请";
+                    templatejson = "BorrowRequest.json";
+                    break;
+                case "ExpendRequest":
+                    requestType = "分摊报销";
+                    templatejson = "ExpendRequest.json";
+                    break;
+                case "BusinesstravelRequest":
+                    requestType = "差旅费报销";
+                    templatejson = "BusinesstravelRequest.json";
+                    break;
+                case "RepaymentRequest":
+                    requestType = "还款申请";
+                    templatejson = "RepaymentRequest.json";
+                    break;
+                case "AdvancePayRequest":
+                    requestType = "预支报销申请";
+                    templatejson = "AdvancePayRequest.json";
+                    break;
+            }
+            return Tuple.Create(requestType, templatejson);
+        }
 
     }
 }

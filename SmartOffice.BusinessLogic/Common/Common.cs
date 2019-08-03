@@ -78,22 +78,6 @@ namespace MagicBox.BusinessLogic
         }
 
         /// <summary>
-        /// 获取模板
-        /// </summary>
-        /// <param name="templateFile"></param>
-        /// <returns></returns>
-        public static string GetTemplate(string templateFile)
-        {
-            var tempfile = AppDomain.CurrentDomain.BaseDirectory + "\\template\\" + templateFile;
-            var template = string.Empty;
-            using (var sr = new System.IO.StreamReader(tempfile))
-            {
-                template = sr.ReadToEnd();
-            }
-            return template;
-        }
-
-        /// <summary>
         /// 获取借款申请信息
         /// </summary>
         /// <param name="templateFile"></param>

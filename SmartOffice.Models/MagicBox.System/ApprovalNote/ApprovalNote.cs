@@ -189,10 +189,10 @@ namespace MagicBox.Models
         /// 发起人
         /// </summary>
         [PropertyMapping(FieldName = "Originator", DbType = typeof(Int32))]
-        public System.Int32? Originator
+        public System.Int32 Originator
         {
-            get { return this.GetPropertyValue<System.Int32?>("Originator"); }
-            set { this.SetPropertyValue<System.Int32?>("Originator", value); }
+            get { return this.GetPropertyValue<System.Int32>("Originator"); }
+            set { this.SetPropertyValue<System.Int32>("Originator", value); }
         }
 
         /// <summary>
@@ -239,10 +239,10 @@ namespace MagicBox.Models
         /// 审批人
         /// </summary>
         [PropertyMapping(FieldName = "Approver", DbType = typeof(Int32))]
-        public System.Int32? Approver
+        public System.Int32 Approver
         {
-            get { return this.GetPropertyValue<System.Int32?>("Approver"); }
-            set { this.SetPropertyValue<System.Int32?>("Approver", value); }
+            get { return this.GetPropertyValue<System.Int32>("Approver"); }
+            set { this.SetPropertyValue<System.Int32>("Approver", value); }
         }
 
         /// <summary>
@@ -363,13 +363,13 @@ namespace MagicBox.Models
         }
 
         /// <summary>
-        /// 审批内容
+        /// 申请审批内容
         /// </summary>
-        [PropertyMapping(FieldName = "ApprovalContent", DbType = typeof(String))]
-        public System.String ApprovalContent
+        [PropertyMapping(FieldName = "RequestContent", DbType = typeof(String))]
+        public System.String RequestContent
         {
-            get { return this.GetPropertyValue<System.String>("ApprovalContent"); }
-            set { this.SetPropertyValue<System.String>("ApprovalContent", value); }
+            get { return this.GetPropertyValue<System.String>("RequestContent"); }
+            set { this.SetPropertyValue<System.String>("RequestContent", value); }
         }
 
         /// <summary>

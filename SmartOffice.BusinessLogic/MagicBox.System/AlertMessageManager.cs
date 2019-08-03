@@ -1,5 +1,4 @@
 ﻿using MagicBox.Core;
-using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -209,64 +208,13 @@ namespace MagicBox.BusinessLogic
 
     public class PushWeiXinManager
     {
-        public static void SendApproveMessageToWx(BusinessObjectParser parser, int OriginatorId, int TargetEntry, int ToUser, string ObjectType, string message, string RequestType, string templatejson)
-        {
-            #region
-            /// <summary>
-            /// 公众号Id
-            /// </summary>
-            var appId = System.Configuration.ConfigurationManager.AppSettings["appId_OfficialAccounts"];
-            /// <summary>
-            /// 公众号
-            /// </summary>
-            var appSecret = System.Configuration.ConfigurationManager.AppSettings["appSecret_OfficialAccounts"];
-
-            /// <summary>
-            /// 小程序
-            /// </summary>
-            var appId_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appId_MiniProgram"];
-            /// <summary>
-            /// 小程序
-            /// </summary>
-            var appSecret_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appSecret_MiniProgram"];
-            #endregion
-            string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
-
-            var template = Common.GetTemplate(templatejson);
-            var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
-                .Replace("{url}", "http://oa.magicdata.net.cn")
-                .Replace("{miniprogramAppId}", appId_miniProgram)
-                .Replace("{DocEntry}", TargetEntry.ToString())
-                .Replace("{first}", message)
-                .Replace("{keyword1}", RequestType)
-                .Replace("{keyword2}", TargetEntry.ToString())
-                .Replace("{keyword3}", Originator)
-                .Replace("{keyword4}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
-                .Replace("{remark}", "");
-
-            var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(appId, appSecret);
-            var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
-            LogHelper.Write(wechatResult);
-        }
         /// <summary>
-        /// 微信推送发起人消息
+        /// 获取微信的配置信息
         /// </summary>
-        /// <param name="parser">BusinessObjectParser对象</param>
-        /// <param name="TargetEntry">单据编号</param>
-        /// <param name="Amount">金额</param>
-        /// <param name="ApproveStatus">审批状态</param>
-        /// <param name="ApproveContents">审批意见</param>
-        /// <param name="ToUser">推送目标用户ID</param>
-        /// <param name="DetailPath">小程序打开路径[eg:costReim/detail/detail、costApp/cadetail/cadetail、ReseFund/rfdetail/rfdetail]</param>
-        /// <param name="RequestType">单据类型[eg:个人报销、分摊报销、借款申请]</param>
-        /// <param name="templatejson">模板名称</param>
-        /// <param name="Message">提醒信息</param>
-        public static void SendApproveResultMessageToWx(BusinessObjectParser parser,
-            int TargetEntry, string BusinessOrderNo, string Amount, string ApproveStatus,
-            string ApproveContents, int ToUser, string DetailPath, string RequestType,
-            string templatejson, string Message, string Remark = null)
+        /// <returns></returns>
+        private static Tuple<string, string, string, string, string> GetWechatConfig()
         {
-            #region
+            #region 小程序，公众号配置信息
             /// <summary>
             /// 公众号Id
             /// </summary>
@@ -284,24 +232,105 @@ namespace MagicBox.BusinessLogic
             /// 小程序
             /// </summary>
             var appSecret_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appSecret_MiniProgram"];
-            #endregion
 
-            var template = Common.GetTemplate(templatejson);
-            var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
-                .Replace("{url}", "http://oa.magicdata.net.cn")
-                .Replace("{miniprogramAppId}", appId_miniProgram)
-                .Replace("{DocEntry}", "审批单号:" + TargetEntry.ToString())
-                .Replace("{first}", Message)//"您好，你有一个申请(XXX步)已完成审批"
+            //微信使用的服务地址
+            var WechatUrl = System.Configuration.ConfigurationManager.AppSettings["url"];
+
+            #endregion
+            return Tuple.Create(appId, appSecret, appId_miniProgram, appSecret_miniProgram, WechatUrl);
+        }
+
+        /// <summary>
+        /// 获取模板
+        /// </summary>
+        /// <param name="templateFile"></param>
+        /// <returns></returns>
+        private static string GetTemplate(string templateFile)
+        {
+            var tempfile = AppDomain.CurrentDomain.BaseDirectory + "\\template\\" + templateFile;
+            var template = string.Empty;
+            using (var sr = new System.IO.StreamReader(tempfile))
+            {
+                template = sr.ReadToEnd();
+            }
+            return template;
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sendUser">发送人</param>
+        /// <param name="TargetEntry">审批记录号</param>
+        /// <param name="RequestOrderNo">请求单据号</param>
+        /// <param name="ToUser">发送人</param>
+        /// <param name="subject">标题</param>
+        /// <param name="RequestType">申请类型</param>
+        /// <param name="templatejson">模板</param>
+        /// <param name="Remark">备注信息</param>
+        public static void SendApproveMessageToWx(string sendUser, int TargetEntry, string RequestOrderNo, int ToUser,
+            string subject, string RequestType, string templatejson, string Remark = null)
+        {
+            var tuple = GetWechatConfig();
+            if (string.IsNullOrEmpty(templatejson))
+            {
+                templatejson = "Request.json";
+            }
+            var template = GetTemplate(templatejson);
+            var user = UserManager.GetUser(ToUser, null);
+            var json = template.Replace("{WeChatOpenId}", user.WechatOpenID)
+                .Replace("{url}", tuple.Item5)
+                .Replace("{miniprogramAppId}", tuple.Item3)
+                .Replace("{DocEntry}", TargetEntry.ToString())
+                .Replace("{first}", subject)
                 .Replace("{keyword1}", RequestType)
-                .Replace("{keyword2}", "申请单号:" + BusinessOrderNo)
-                .Replace("{keyword3}", ApproveStatus)
-                .Replace("{keyword4}", ApproveContents)
+                .Replace("{keyword2}", RequestOrderNo)
+                .Replace("{keyword3}", sendUser)
+                .Replace("{keyword4}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
+                .Replace("{remark}", "\\r\\n" + Remark + "\\r\\n");
+
+            var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(tuple.Item1, tuple.Item2);
+            var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
+            Logger.Writer(wechatResult);
+        }
+
+        /// <summary>
+        /// 推送审批结果消息
+        /// </summary>
+        /// <param name="TargetEntry">审批记录号</param>
+        /// <param name="RequestOrderNo">申请单据号</param>
+        /// <param name="Status">审批状态</param>
+        /// <param name="RequestContents">申请内容</param>
+        /// <param name="approveComments">审批意见</param>
+        /// <param name="ToUser"></param>
+        /// <param name="RequestType"></param>
+        /// <param name="templatejson"></param>
+        /// <param name="subject"></param>
+        /// <param name="Remark"></param>
+        public static void SendApproveResultMessageToWx(
+            int TargetEntry, string RequestOrderNo,
+            string Status,
+            string RequestContents, string approveComments,
+            int ToUser, string RequestType,
+            string templatejson, string subject, string Remark = null)
+        {
+            var tuple = GetWechatConfig();
+            var template = GetTemplate(templatejson);
+            var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
+                .Replace("{url}", tuple.Item5)
+                .Replace("{miniprogramAppId}", tuple.Item3)
+                .Replace("{DocEntry}", TargetEntry.ToString())
+                .Replace("{first}", subject)//"您好，你有一个申请(XXX步)已完成审批"
+                .Replace("{keyword1}", RequestType + " - " + RequestOrderNo)//申请类型
+                .Replace("{keyword2}", RequestContents)//申请备注
+                .Replace("{keyword3}", Status)//审批结果
+                .Replace("{keyword4}", approveComments + "\\r\\n\\r\\n\\r\\n\\r\\n")//审批备注
                 .Replace("{keyword5}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
                 .Replace("{remark}", Remark);
 
-            var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(appId, appSecret);
+            var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(tuple.Item1, tuple.Item2);
             var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
-            LogHelper.Write(wechatResult);
+            Logger.Writer(wechatResult);
         }
     }
 }

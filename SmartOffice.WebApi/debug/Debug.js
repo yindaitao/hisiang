@@ -5,7 +5,7 @@ define(
             var self = this;
             self.myName = "Debug";
             self.modelId = options.modelId;
-            self.URL = ko.observable("");
+            self.URL = ko.observable("api/ApprovalNote/ApporveFlow");
             self.Method = ko.observable("POST");
             self.contentType = ko.observable("application/json");
             self.JSONDATA = ko.observable("");

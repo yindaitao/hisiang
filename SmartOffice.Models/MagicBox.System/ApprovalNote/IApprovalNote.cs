@@ -49,7 +49,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 发起人
         /// </summary>
-        System.Int32?  Originator { get; set; }
+        System.Int32  Originator { get; set; }
         
         /// <summary>
         /// 模板
@@ -64,7 +64,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 审批人
         /// </summary>
-        System.Int32?  Approver { get; set; }
+        System.Int32  Approver { get; set; }
 
         /// <summary>
         /// 审批状态
@@ -109,7 +109,7 @@ namespace MagicBox.Models
         /// <summary>
         /// 审批内容
         /// </summary>
-        System.String ApprovalContent { get; set; }
+        System.String RequestContent { get; set; }
 
         /// <summary>
         /// 参数1

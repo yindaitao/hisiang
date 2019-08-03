@@ -287,7 +287,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public new WebApiResponse ManagerSave(ReimbursementRequest entity, int currentUserId)
+        public WebApiResponse ManagerSave(ReimbursementRequest entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
 

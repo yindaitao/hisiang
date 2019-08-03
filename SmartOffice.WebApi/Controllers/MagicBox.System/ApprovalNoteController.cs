@@ -91,12 +91,12 @@ namespace MagicBox.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("api/ApprovalNote/AddApproveFlow")]
-        public WebApiResponse NewApproveNote(ApprovalNote Entity)
+        public WebApiResponse NewApproveNote(FlowEntity entity)
         {
             try
             {
                 var manager = new ApprovalNoteManager();
-                return manager.NewApproveNote(Entity);
+                return manager.NewApproveNote(entity);
             }
             catch (Exception ex)
             {
@@ -110,21 +110,16 @@ namespace MagicBox.Controllers
         {
             try
             {
-                var entity = new ApprovalNote();
-                entity.CreatorId = 28;
-                entity.Creator = "vincent";
-                entity.CreateDate = DateTime.Now;
-                entity.Originator = 13;
-                entity.OriginatorName = "vincent";
+                var entity = new FlowEntity();
+                entity.Creator = 13;//发起人
 
-                entity.Template = "FRP-Payment";//审批模板
-                entity.ref1 = 90000.ToString();
-                entity.ApproveType = MagicBoxEnumerator.emApproveType.External;
-                entity.ApprovalStage = "001";//审批阶段
-                entity.ApproveStatus = MagicBox.MagicBoxEnumerator.emApproveStatus.Pending;
+                entity.BusinessType = "FRP-Payment";//业务单据类型 - 付款申请
+                entity.BusinessOrderNo = "12872";
+                entity.ref1 = 90000.ToString();//付款金额
+                entity.RequestContent = "付 马士基 海运费";//审批备注
+                entity.ContentType = MagicBoxEnumerator.emContentType.Text;
 
-                NewApproveNote(entity);
-                return new WebApiResponse();
+                return NewApproveNote(entity);
             }
             catch (Exception ex)
             {
