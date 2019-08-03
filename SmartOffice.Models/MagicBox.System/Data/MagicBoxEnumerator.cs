@@ -254,71 +254,43 @@ namespace MagicBox
             Woman,
 
         }
+
         /// <summary>
-        /// 支付方式
+        /// 审批单据类型
         /// </summary>
-        public enum emPayType
+        public enum emApproveType
         {
 
-            [Value("A")]
-            [Description("转账给申请人")]
-            ToRequestUser,
+            [Value("1")]
+            [Description("内部单据")]
+            Internal,
 
-            [Value("W")]
-            [Description("转账给第三人(需备注)")]
-            ToThirdUser,
-
-            [Value("B")]
-            [Description("银行转账(需备注)")]
-            BankToUser,
-
-            [Value("C")]
-            [Description("现金支付给申请人")]
-            MoneyToUser,
-
-            [Value("D")]
-            [Description("按发票汇款")]
-            ToUserByInvonice,
-
-            [Value("E")]
-            [Description("银行托收")]
-            ToBank,
-
-            [Value("F")]
-            [Description("申请支票")]
-            RequestCheque,
+            [Value("2")]
+            [Description("外部单据")]
+            External,
 
         }
-
         /// <summary>
-        /// 还款方式
+        /// 内容类型
         /// </summary>
-        public enum emRePayType
+        public enum emContentType
         {
 
-            [Value("A")]
-            [Description("支付宝还款")]
-            支付宝转账,
+            [Value("1")]
+            [Description("文本")]
+            Text,
 
-            [Value("W")]
-            [Description("微信还款")]
-            微信还款,
+            [Value("2")]
+            [Description("HTML片段")]
+            HTML,
 
-            [Value("B")]
-            [Description("银行转账")]
-            银行转账,
+            [Value("3")]
+            [Description("HTML链接片段")]
+            HTMLLink,
 
-            [Value("C")]
-            [Description("现金还款")]
-            现金还款,
-
-            [Value("X")]
-            [Description("薪资抵扣")]
-            薪资抵扣,
-
-            [Value("J")]
-            [Description("奖金抵扣")]
-            奖金抵扣,
+            [Value("4")]
+            [Description("链接")]
+            Link,
 
         }
     }

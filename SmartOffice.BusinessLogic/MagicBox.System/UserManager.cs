@@ -234,6 +234,7 @@ namespace MagicBox.BusinessLogic
                     }
                     #endregion
                     var result = parser.Save<IUser>(Entity);
+                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                     parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                     return new WebApiResponse { data = Entity, RecordCount = 1 };
                 }

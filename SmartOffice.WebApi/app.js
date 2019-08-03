@@ -150,9 +150,11 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     //记录模块对象的参数
                     self[options.modelId].args = options;
 
-                    //*********************************************************//
-                    //*    模块打开 data  modelId     模块Id
-                    //*********************************************************/
+                    /*********************************************************
+                        模块打开
+                            data
+                                modelId     模块Id
+                    *********************************************************/
                     self["navigateTo" + options.modelType] = function (data) {
                         try {
                             self.loading(true);
@@ -243,9 +245,12 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                         }
                     };
 
-                    //*********************************************************//
-                    //    模块关闭 data modelId     模块Id isOutright  完全的，彻底地把窗体关闭
-                    //*********************************************************//
+                    /*********************************************************
+                        模块关闭
+                            data
+                                modelId     模块Id
+                                isOutright  完全的，彻底地把窗体关闭
+                    *********************************************************/
                     self[options.modelType + "Close"] = function (data) {
                         try {
                             /*************************************
@@ -460,124 +465,91 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                 //WebSocket对象
                 self.socket = null;
 
-                //Web socket 连接状态
-                self.socketStatus = ko.observable(false);
+                //用于生成uuid
+                var S4 = function () {
+                    return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
+                };
 
+                var guid = function () {
+                    return (S4() + S4() + S4() + S4() + S4() + S4() + S4() + S4());
+                };
+                self.socketStatus = ko.observable(false);
                 //连接服务器
-                self.ConnectWebSocketServer = function () {
-                    if (self.socketStatus() === false) {
-                        $.ajax("api/WebSocket/WebSocketURL", {
-                            type: "GET"
-                        }).done(function (response) {
-                            var address;
-                            if (response.address === "localhost")
-                                address = window.location.hostname;
-                            else
-                                address = response.address;
-                            //连接服务器
-                            self.socket = new WebSocket("ws://" + address + ":" + response.port);
-                            self.socket.onopen = self.SocketOpenFunction;
-                            self.socket.onmessage = self.SocketMessageFunction;
-                            self.socket.onerror = self.socketErrorFunction;
-                            self.socket.onclose = self.socketCloseFunction;
-                        }).fail(function (error) {
-                            self.message(error);
-                        });
+                self.ConnectWebSocketServer = function (userId, userName) {
+                    var query = userId + guid() + "-" + userId + "-" + userName;
+                    try {
+                        self.socket = new WebSocket('ws://' + window.location.hostname + ':' + window.location.port + "/Handler.ashx?query=" + query);
                     }
+                    catch (e) {
+                        alert("浏览器不支持，请使用【Chrome - 谷歌浏览器】！");
+                    }
+                    self.socket.onopen = function () {
+                        self.socketStatus(true);
+                        console.log("已连接");
+                    };
+                    self.socket.onmessage = function (evt) {
+                        console.log(evt.data);
+                        try {
+                            var message = evt.data;
+                            if (Common.Utilities.isEmpty(message)) return;
+
+                            if (message.split(':')[0] === "IM") {
+                                var chatCount = app["ChatCount"];
+                                for (var i = 1; i <= chatCount; i++) {
+                                    var chatMessage = app["Chat" + i]().messageShowPlatform();
+                                    var content = "";
+                                    if (Common.Utilities.isEmpty(chatMessage) === false) {
+                                        content = chatMessage;
+                                    }
+                                    content = content + "<div class='row'><div class='col-sm-8 chat-session'>   " + message.split(':')[1] + "</div><div class='col-sm-4 text-right'>" + (new Date()).format("yyyy-MM-dd HH:mm:ss.fff") + "</div></div>"
+                                        + "<div class='row'><div class='col-sm-12'>" + message.split(':')[2] + "</div></div>";
+                                    app["Chat" + i]().messageShowPlatform(content);
+
+                                }
+                            } else {
+                                var modelId = self.newGuid("ApproveMessage");
+                                self.register({
+                                    modelId: modelId,
+                                    modelType: "ApproveMessage",
+                                    htmlURL: "MagicBox.System/ApproveMessage/ApproveMessage.html",
+                                    factory: ApproveMessage,
+                                    initialize: function (mySelf) {
+                                        mySelf.initialize();
+                                    }
+                                });
+                                var options = {
+                                    modelId: modelId,
+                                    content: message
+                                };
+                                self.navigateToApproveMessage(options);
+                            }
+
+                        }
+                        catch (e) {
+                            self.message(e);
+                        }
+                    };
+                    self.socket.onerror = function (evt) {
+                        self.socketStatus(false);
+                        console.log(JSON.stringify(evt));
+                    };
+                    self.socket.onclose = function () {
+                        self.socketStatus(false);
+                        console.log("连接已关闭");
+                        self.navigateToLoggedOff();
+                    };
                 };
 
                 //发送信息
-                self.sendMessage = function (message) {
-                    if (self.socketStatus()) {
-                        if (self.socket.readyState === self.socket.OPEN) {
-                            message = "IM:" + message;
-                            self.socket.send(message);
-                        }
+                self.sendMessage = function (toUser, message) {
+                    if (self.socket.readyState === self.socket.OPEN) {
+                        message = toUser + "|" + message;
+                        self.socket.send(message);
                     }
+
                 };
 
-                //关闭服务器连接
-                self.closeWebSocket = function () {
-                    if (self.socketStatus()) {
-                        if (self.socket.readyState === self.socket.OPEN) {
-                            self.socket.close();
-                        }
-                    }
-                };
-
-                //WebSocket Open Events 
-                self.SocketOpenFunction = function (data) {
-                    try {
-                        //登陆系统
-                        self.socket.send("LG:" + self.user.userId() + ":" + self.user.userName());
-                        self.socketStatus(true);
-                    }
-                    catch (e) {
-                        self.message(e);
-                    }
-                };
-
-                //消息处理模块
-                self.SocketMessageFunction = function (response) {
-                    try {
-                        var message = response.data;
-                        if (Common.Utilities.isEmpty(message)) return;
-
-                        if (message.substr(0, 3) === "IM:") {
-                            var chatCount = app["ChatCount"];
-                            for (var i = 1; i <= chatCount; i++) {
-                                var chatMessage = app["Chat" + i]().messageShowPlatform();
-                                var content = "";
-                                if (Common.Utilities.isEmpty(chatMessage) === false) {
-                                    content = chatMessage;
-                                }
-                                content = content + "<div class='row'><div class='col-sm-8 chat-session'>   " + message.split(':')[1] + "</div><div class='col-sm-4 text-right'>" + (new Date()).format("yyyy-MM-dd HH:mm:ss.fff") + "</div></div>"
-                                    + "<div class='row'><div class='col-sm-12'>" + message.split(':')[2] + "</div></div>";
-                                app["Chat" + i]().messageShowPlatform(content);
-
-                            }
-                        } else {
-                            var modelId = self.newGuid("ApproveMessage");
-                            self.register({
-                                modelId: modelId,
-                                modelType: "ApproveMessage",
-                                htmlURL: "MagicBox.System/ApproveMessage/ApproveMessage.html",
-                                factory: ApproveMessage,
-                                initialize: function (mySelf) {
-                                    mySelf.initialize();
-                                }
-                            });
-                            var options = {
-                                modelId: modelId,
-                                content: message
-                            };
-                            self.navigateToApproveMessage(options);
-                        }
-
-                    }
-                    catch (e) {
-                        self.message(e);
-                    }
-                };
-
-                self.socketErrorFunction = function (error) {
-                    try {
-                        self.socketStatus(false);
-                        self.message(error.data);
-                    }
-                    catch (e) {
-                        self.message(e);
-                    }
-                };
-
-                //服务器端断开连接
-                self.socketCloseFunction = function (data) {
-                    self.socketStatus(false);
-                    if (data.type !== "close") {
-                        self.navigateToLoggedOff();
-                    }
-                };
             }
             /*===============================================================================================*/
-        };
+        }
     });

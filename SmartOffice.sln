@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.28307.489
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29102.190
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.BusinessLogic", "SmartOffice.BusinessLogic\SmartOffice.BusinessLogic.csproj", "{C9C39B16-E192-4894-9392-3EBDCEA99E03}"
 EndProject
@@ -95,11 +95,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataBase", "DataBase", "{9ABCC6C3-92ED-4395-A685-4A319813D95D}"
 	ProjectSection(SolutionItems) = preProject
-		DataStructures\MagicBox.System\DataDictionary\Base_DataDictionary.xml = DataStructures\MagicBox.System\DataDictionary\Base_DataDictionary.xml
-		DataStructures\MagicBox.System\DataDictionary\Base_DataDictionaryDetail.xml = DataStructures\MagicBox.System\DataDictionary\Base_DataDictionaryDetail.xml
-		DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml = DataStructures\MagicBox.System\DataDictionary\BranchSetting.xml
-		DataStructures\MagicBox.System\DataDictionary\Vat.xml = DataStructures\MagicBox.System\DataDictionary\Vat.xml
-		DataStructures\MagicBox.System\DataDictionary\VehicleManagement.xml = DataStructures\MagicBox.System\DataDictionary\VehicleManagement.xml
+		DataStructures\DataDictionary\Base_DataDictionary.xml = DataStructures\DataDictionary\Base_DataDictionary.xml
+		DataStructures\DataDictionary\Base_DataDictionaryDetail.xml = DataStructures\DataDictionary\Base_DataDictionaryDetail.xml
+		DataStructures\DataDictionary\BranchSetting - 副本.xml = DataStructures\DataDictionary\BranchSetting - 副本.xml
+		DataStructures\DataDictionary\BranchSetting.xml = DataStructures\DataDictionary\BranchSetting.xml
+		DataStructures\DataDictionary\Vat.xml = DataStructures\DataDictionary\Vat.xml
+		DataStructures\DataDictionary\VehicleManagement.xml = DataStructures\DataDictionary\VehicleManagement.xml
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.Utilities", "SmartOffice.Utilities\SmartOffice.Utilities.csproj", "{4D703E97-8F0D-4473-ADBC-D534625C3BAF}"

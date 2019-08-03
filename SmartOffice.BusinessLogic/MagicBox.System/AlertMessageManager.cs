@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MagicBox.Models;
 using SmartOffice.BusinessLogic.Common;
+using MagicBox.Log;
 
 namespace MagicBox.BusinessLogic
 {
@@ -13,14 +14,6 @@ namespace MagicBox.BusinessLogic
     /// </summary>
     public static class MessageManager
     {
-        public static void WebSocketStart()
-        {
-            //启动Web Socket服务
-            MagicBox.WebSocket.WebSocketServer.Start();
-
-            MagicBox.WebSocket.WebSocketServer.Listenning += WebSocketServer_Listenning;
-
-        }
 
         /// <summary>
         /// 按指定的警报记录发送信息
@@ -39,10 +32,10 @@ namespace MagicBox.BusinessLogic
             foreach (var am in result.BusinessObjects)
             {
                 #region 推送站内消息
-                var ws = MagicBox.WebSocket.WebSocketServer.workWebSockets.Where(key => key.UserId == am.To).FirstOrDefault();
+                var ws = MagicBox.WebSocket.WebSocketUsers.Users.Where(key => key.userId == am.To.ToString()).FirstOrDefault();
                 if (ws != null)
                 {
-                    ws.Send(am.Content);
+                    ws.sendAsync(am.Content);
                 }
                 #endregion
                 #region 推送小程序消息
@@ -58,36 +51,17 @@ namespace MagicBox.BusinessLogic
         public static object GetOnlineUser(int currentUserId)
         {
             var OnlineUserList = new List<Object>();
-            var websockets = MagicBox.WebSocket.WebSocketServer.workWebSockets.Where(key => key.UserId != currentUserId);
+            var websockets = MagicBox.WebSocket.WebSocketUsers.Users.Where(key => key.userId != currentUserId.ToString());
             foreach (var websocket in websockets)
             {
                 var OnlineUser = new
                 {
-                    UserId = websocket.UserId,
-                    UserName = websocket.UserName
+                    UserId = websocket.userId,
+                    UserName = websocket.userName
                 };
                 if (OnlineUserList.Contains(OnlineUser) == false) OnlineUserList.Add(OnlineUser);
             }
             return OnlineUserList;
-        }
-
-        /// <summary>
-        /// 获取WebSocket地址
-        /// </summary>
-        /// <returns></returns>
-        public static object GetWebSocketUrl()
-        {
-            var wsUrl = MagicBox.WebSocket.WebSocketServer.WebSocketURL;
-            if (wsUrl == null) return "";
-            if (wsUrl.Split(':')[0] == "0.0.0.0")
-            {
-                wsUrl = "localhost:" + wsUrl.Split(':')[1];
-            }
-            return new
-            {
-                address = wsUrl.Split(':')[0],
-                port = wsUrl.Split(':')[1]
-            };
         }
 
         /// <summary>
@@ -115,12 +89,6 @@ namespace MagicBox.BusinessLogic
             var parser = new BusinessObjectParser();
             return parser.SearchCounter<IAlertMessage>(cri);
         }
-
-
-        private static void WebSocketServer_Listenning(WebSocket.workSocketHandler socket, string message)
-        {
-            Console.Write(message);
-        }
     }
 
     public class AlertMessageManager
@@ -133,11 +101,15 @@ namespace MagicBox.BusinessLogic
         /// <param name="TargetEntry"></param>
         /// <param name="ToUser"></param>
         /// <param name="ObjectType"></param>
-        public static void SendApproveMessage(BusinessObjectParser parser, int OriginatorId, int TargetEntry, int ToUser, string ObjectType)
+        public static void SendApproveMessage(BusinessObjectParser parser, int OriginatorId, int? TargetEntry, int ToUser, string ObjectType)
         {
             var Subject = "审批";
             string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
-            string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
+            string BusinessObject = "审批请求";
+            if (string.IsNullOrEmpty(ObjectType) == false)
+            {
+                BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
+            }
             string approveContent = "【" + Originator
                 + "】新建一条【"
                 + BusinessObject + "】；审批单据编码：<a class=\"businessObjectEvent\" data-bo=\""
@@ -161,24 +133,31 @@ namespace MagicBox.BusinessLogic
         /// <param name="message"></param>
         public static void SendMessage(BusinessObjectParser parser, int? TargetEntry, int? FromUser, int ToUser, string Subject, string message)
         {
-            #region write alert message quanue
-            var am = new AlertMessage();
-            am.TargetEntry = TargetEntry;
-            am.From = FromUser;
-            am.To = ToUser;
-            am.Subject = Subject;
-            am.Content = message;
-            am.isRead = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-            am.MessageType = MagicBoxEnumerator.emMessageType.System;
-            am.MessageDate = DateTime.Now;
-            am.CreatorId = -1;
-            am.CreateDate = DateTime.Now;
-            var amSaveResult = parser.Save<IAlertMessage>(am);
-            if (amSaveResult.ResultFlag == false) throw new Exception(amSaveResult.ResultMessage);
-            #endregion
+            try
+            {
+                #region write alert message quanue
+                var am = new AlertMessage();
+                am.TargetEntry = TargetEntry;
+                am.From = FromUser;
+                am.To = ToUser;
+                am.Subject = Subject;
+                am.Content = message;
+                am.isRead = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                am.MessageType = MagicBoxEnumerator.emMessageType.System;
+                am.MessageDate = DateTime.Now;
+                am.CreatorId = -1;
+                am.CreateDate = DateTime.Now;
+                var amSaveResult = parser.Save<IAlertMessage>(am);
+                if (amSaveResult.ResultFlag == false) throw new Exception(amSaveResult.ResultMessage);
+                #endregion
 
-            //推送弹出消息
-            MessageManager.SendMessage(am.DocEntry, parser);
+                //推送弹出消息
+                MessageManager.SendMessage(am.DocEntry, parser);
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
         }
 
         /// <summary>
@@ -189,34 +168,41 @@ namespace MagicBox.BusinessLogic
         /// <param name="toUser"></param>
         public static void CloseAlertMessage(BusinessObjectParser parser, int TargetEntry, int toUser)
         {
-            var cri = new Criteria();
-            var con = cri.Conditions.New();
-            con.FieldName = "MessageType";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "S";
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "isRead";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "N";
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "TargetEntry";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = TargetEntry;
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "To";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = toUser;
-
-            var result = parser.Search<IAlertMessage>(cri);
-            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-            foreach (var am in result.BusinessObjects)
+            try
             {
-                am.isRead = Core.Data.Enumerator.emYesOrNo.Yes;
-                var saveResult = parser.Save<IAlertMessage>(am);
-                if (saveResult.ResultFlag == false) throw new Exception(result.ResultMessage);
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "MessageType";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "S";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "isRead";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "N";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "TargetEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = TargetEntry;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "To";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = toUser;
+
+                var result = parser.Search<IAlertMessage>(cri);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                foreach (var am in result.BusinessObjects)
+                {
+                    am.isRead = Core.Data.Enumerator.emYesOrNo.Yes;
+                    var saveResult = parser.Save<IAlertMessage>(am);
+                    if (saveResult.ResultFlag == false) throw new Exception(result.ResultMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
             }
         }
     }
@@ -245,7 +231,7 @@ namespace MagicBox.BusinessLogic
             var appSecret_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appSecret_MiniProgram"];
             #endregion
             string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
-            string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
+
             var template = Common.GetTemplate(templatejson);
             var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
                 .Replace("{url}", "http://oa.magicdata.net.cn")
@@ -275,7 +261,10 @@ namespace MagicBox.BusinessLogic
         /// <param name="RequestType">单据类型[eg:个人报销、分摊报销、借款申请]</param>
         /// <param name="templatejson">模板名称</param>
         /// <param name="Message">提醒信息</param>
-        public static void SendApproveResultMessageToWx(BusinessObjectParser parser, int TargetEntry, string BusinessOrderNo, string Amount, string ApproveStatus, string ApproveContents, int ToUser, string DetailPath, string RequestType, string templatejson, string Message)
+        public static void SendApproveResultMessageToWx(BusinessObjectParser parser,
+            int TargetEntry, string BusinessOrderNo, string Amount, string ApproveStatus,
+            string ApproveContents, int ToUser, string DetailPath, string RequestType,
+            string templatejson, string Message, string Remark = null)
         {
             #region
             /// <summary>
@@ -296,21 +285,19 @@ namespace MagicBox.BusinessLogic
             /// </summary>
             var appSecret_miniProgram = System.Configuration.ConfigurationManager.AppSettings["appSecret_MiniProgram"];
             #endregion
-            //string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
-            //string BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
+
             var template = Common.GetTemplate(templatejson);
             var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
                 .Replace("{url}", "http://oa.magicdata.net.cn")
                 .Replace("{miniprogramAppId}", appId_miniProgram)
-                //.Replace("{DetailPath}", DetailPath)
                 .Replace("{DocEntry}", "审批单号:" + TargetEntry.ToString())
                 .Replace("{first}", Message)//"您好，你有一个申请(XXX步)已完成审批"
                 .Replace("{keyword1}", RequestType)
-                .Replace("{keyword2}", "申请单号:" + BusinessOrderNo.ToString())
+                .Replace("{keyword2}", "申请单号:" + BusinessOrderNo)
                 .Replace("{keyword3}", ApproveStatus)
                 .Replace("{keyword4}", ApproveContents)
                 .Replace("{keyword5}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
-                .Replace("{remark}", "");
+                .Replace("{remark}", Remark);
 
             var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(appId, appSecret);
             var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);

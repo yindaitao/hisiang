@@ -15,24 +15,6 @@ namespace MagicBox.Controllers
     [Authorize]
     public class WebSocketController : ApiControllerManager
     {
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        [Zip]
-        [HttpGet]
-        [Route("api/WebSocket/WebSocketURL")]
-        public object GetWebSocketURL()
-        {
-            try
-            {
-                return MessageManager.GetWebSocketUrl();
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
 
         /// <summary>
         /// 

@@ -534,6 +534,126 @@ define([], function () {
                 }
             }, self.DocStatus);
 
+            //审批单据类型
+            self.ApproveType = ko.observable(entity.ApproveType);
+            self.ApproveType.subscribe(function (oldValue) {
+                //todo
+            }, self.ApproveType, "beforeChange");
+            self.ApproveType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ApproveType);
+
+            //内容类型
+            self.ContentType = ko.observable(entity.ContentType);
+            self.ContentType.subscribe(function (oldValue) {
+                //todo
+            }, self.ContentType, "beforeChange");
+            self.ContentType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ContentType);
+
+            //审批内容
+            self.ApprovalContent = ko.observable(entity.ApprovalContent);
+            self.ApprovalContent.subscribe(function (oldValue) {
+                //todo
+            }, self.ApprovalContent, "beforeChange");
+            self.ApprovalContent.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ApprovalContent);
+
+            //ref1
+            self.ref1 = ko.observable(entity.ref1);
+            self.ref1.subscribe(function (oldValue) {
+                //todo
+            }, self.ref1, "beforeChange");
+            self.ref1.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ref1);
+
+            //ref2
+            self.ref2 = ko.observable(entity.ref2);
+            self.ref2.subscribe(function (oldValue) {
+                //todo
+            }, self.ref2, "beforeChange");
+            self.ref2.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ref2);
+
+            //ref3
+            self.ref3 = ko.observable(entity.ref3);
+            self.ref3.subscribe(function (oldValue) {
+                //todo
+            }, self.ref3, "beforeChange");
+            self.ref3.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ref3);
+
+            //ref4
+            self.ref4 = ko.observable(entity.ref4);
+            self.ref4.subscribe(function (oldValue) {
+                //todo
+            }, self.ref4, "beforeChange");
+            self.ref4.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ref4);
+
+            //ref5
+            self.ref5 = ko.observable(entity.ref5);
+            self.ref5.subscribe(function (oldValue) {
+                //todo
+            }, self.ref5, "beforeChange");
+            self.ref5.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ref5);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

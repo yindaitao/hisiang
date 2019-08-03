@@ -46,11 +46,11 @@ namespace MagicBox.Controllers
         public string GetRecordsT()
         {
             try
-            {                
+            {
                 var manager = new ApprovalNoteManager();
-                System.Data.DataTable dt= manager.GetRecordsone(CurrentUserId);
-                
-              string vv=  Newtonsoft.Json.JsonConvert.SerializeObject(dt);
+                System.Data.DataTable dt = manager.GetRecordsone(CurrentUserId);
+
+                string vv = Newtonsoft.Json.JsonConvert.SerializeObject(dt);
                 return vv;
             }
             catch (Exception ex)
@@ -77,6 +77,54 @@ namespace MagicBox.Controllers
                 MagicBox.BusinessLogic.PermanentMemory.Instance(manager);
 
                 return manager.Save(Entity);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 添加审批记录
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/ApprovalNote/AddApproveFlow")]
+        public WebApiResponse NewApproveNote(ApprovalNote Entity)
+        {
+            try
+            {
+                var manager = new ApprovalNoteManager();
+                return manager.NewApproveNote(Entity);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        [HttpGet]
+        [Route("api/ApprovalNote/ApporveFlow")]
+        public WebApiResponse testApporveFlow()
+        {
+            try
+            {
+                var entity = new ApprovalNote();
+                entity.CreatorId = 28;
+                entity.Creator = "vincent";
+                entity.CreateDate = DateTime.Now;
+                entity.Originator = 13;
+                entity.OriginatorName = "vincent";
+
+                entity.Template = "FRP-Payment";//审批模板
+                entity.ref1 = 90000.ToString();
+                entity.ApproveType = MagicBoxEnumerator.emApproveType.External;
+                entity.ApprovalStage = "001";//审批阶段
+                entity.ApproveStatus = MagicBox.MagicBoxEnumerator.emApproveStatus.Pending;
+
+                NewApproveNote(entity);
+                return new WebApiResponse();
             }
             catch (Exception ex)
             {

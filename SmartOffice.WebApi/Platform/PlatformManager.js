@@ -424,7 +424,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                     /*
                         WebSocket配置信息
                     */
-                    app.ConnectWebSocketServer();
+                    app.ConnectWebSocketServer(app.user.userId(), app.user.userName());
                     /*================================================================================*/
 
 

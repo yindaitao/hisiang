@@ -14,7 +14,7 @@ namespace MagicBox.BusinessLogic
         public ApproveNotice()
         {
             var manager = new ApprovalNoteManager();
-            manager.ApproveNoticeEvent += Manager_ApproveNoticeEvent1;
+            manager.ApproveNoticeInteralEvent += Manager_ApproveNoticeEvent1;
         }
 
         private void Manager_ApproveNoticeEvent1(BusinessObjectParser parser, object uiEntity)

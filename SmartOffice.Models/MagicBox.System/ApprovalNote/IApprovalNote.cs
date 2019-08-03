@@ -95,10 +95,50 @@ namespace MagicBox.Models
         /// 业务对象模板路径
         /// </summary>
         System.String  BusienssObjectHtml { get; set; }
-        
+
+        /// <summary>
+        /// 审批单据类型
+        /// </summary>
+        MagicBoxEnumerator.emApproveType ApproveType { get; set; }
+
+        /// <summary>
+        /// 内容类型
+        /// </summary>
+        MagicBoxEnumerator.emContentType? ContentType { get; set; }
+
+        /// <summary>
+        /// 审批内容
+        /// </summary>
+        System.String ApprovalContent { get; set; }
+
+        /// <summary>
+        /// 参数1
+        /// </summary>
+        System.String ref1 { get; set; }
+
+        /// <summary>
+        /// 参数2
+        /// </summary>
+        System.String ref2 { get; set; }
+
+        /// <summary>
+        /// 参数3
+        /// </summary>
+        System.String ref3 { get; set; }
+
+        /// <summary>
+        /// 参数4
+        /// </summary>
+        System.String ref4 { get; set; }
+
+        /// <summary>
+        /// 参数5
+        /// </summary>
+        System.String ref5 { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

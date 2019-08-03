@@ -78,7 +78,9 @@ define([],
                 var args = {
                     modelId: self.modelId,
                 };
-                app.ApproveMessageClose(args);
+                if (app.ApproveMessageClose !== undefined) {
+                    app.ApproveMessageClose(args);
+                }
             }
 
             self.onMessage = function () {

@@ -80,14 +80,13 @@ define(['Enumerator'],
             //发送消息
             self.sendMessageEvent = function () {
                 //给在线
-                var message = "UserId:" + self.sendToUser.UserId() + ";IM:" + self.sendToUserName()+":" + self.message();
-                app.sendMessage(message);
+                app.sendMessage(self.sendToUser.UserId(), self.message());
                 var content = "";
                 if (Common.Utilities.isEmpty(self.messageShowPlatform()) === false) {
                     content = self.messageShowPlatform();
                 }
                 content = content + "<div class='row'><div class='col-sm-8 chat-session'>   " + self.sendToUserName() + "</div><div class='col-sm-4 text-right'>" + (new Date()).format("yyyy-MM-dd HH:mm:ss.fff") + "</div></div>"
-                    + "<div class='row'><div class='col-sm-12'>" + self.message() + "</div></div>"
+                    + "<div class='row'><div class='col-sm-12'>" + self.message() + "</div></div>";
                 self.messageShowPlatform(content);
                 self.message(null);
             }
