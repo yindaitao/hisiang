@@ -1664,8 +1664,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            objType: self.BusinesstravelRequest.ObjectType(),
-                            FieldValue: self.BusinesstravelRequest.DocEntry()
+                            approveNoteEntry: self.BusinesstravelRequest.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

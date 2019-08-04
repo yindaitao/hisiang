@@ -436,8 +436,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel', 'C
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            objType: self.BorrowRequest.ObjectType(),
-                            FieldValue: self.BorrowRequest.DocEntry()
+                            approveNoteEntry: self.BorrowRequest.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

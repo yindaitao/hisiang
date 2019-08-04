@@ -77,7 +77,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ApprovalStageManager();
-                return manager.GetApprovalStage(requst.templateId, requst.businessType, requst.businessOrderNo);
+                return manager.GetApprovalStage(requst.approveNoteEntry);
             }
             catch (Exception ex)
             {
@@ -87,9 +87,7 @@ namespace MagicBox.Controllers
 
         public class approvalRequest
         {
-            public string templateId { get; set; }
-            public string businessType { get; set; }
-            public int businessOrderNo { get; set; }
+            public int? approveNoteEntry { get; set; }
         }
     }
 }

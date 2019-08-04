@@ -435,8 +435,7 @@ define(['Enumerator', 'ExpendModel', 'ChooseFormList'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            objType: self.Expend.ObjectType(),
-                            FieldValue: self.Expend.DocEntry()
+                            approveNoteEntry: self.Expend.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

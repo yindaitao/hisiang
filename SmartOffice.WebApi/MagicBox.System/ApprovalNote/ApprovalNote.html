@@ -25,7 +25,7 @@
                                             <div class="mt-step-content font-grey-cascade">发起人</div>
                                         </div>
                                         <!-- /ko -->
-                                        <!-- ko if:$index() > 0 && $data.stageUserList().length > 0 && Common.Utilities.isEmpty($data.ApproveDatetime()) ===false -->
+                                        <!-- ko if:$index() > 0 && $data.stageUserList().length > 0 && Common.Utilities.isEmpty($data.ApproveDatetime()) === false -->
                                         <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col done col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
                                             <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
@@ -46,8 +46,14 @@
                                             <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
                                         </div>
                                         <!-- /ko -->
-                                        <!-- ko if:$index()===$parent.approvalStage().length-1 -->
+                                        <!-- ko if:$index()===$parent.approvalStage().length-1 && $data.ApproveStatus()!=="Approved" -->
                                         <div class="" data-bind="attr:{class:'mt-step-col last col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                                            <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                                            <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+                                        </div>
+                                        <!-- /ko -->
+                                        <!-- ko if:$index()===$parent.approvalStage().length-1 && $data.ApproveStatus()==="Approved" -->
+                                        <div class="" data-bind="attr:{class:'mt-step-col done last col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
                                             <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
                                             <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
                                         </div>

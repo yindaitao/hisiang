@@ -564,12 +564,12 @@ define([], function () {
                 }
             }, self.ContentType);
 
-            //审批内容
-            self.ApprovalContent = ko.observable(entity.ApprovalContent);
-            self.ApprovalContent.subscribe(function (oldValue) {
+            //申请审批内容
+            self.RequestContent = ko.observable(entity.RequestContent);
+            self.RequestContent.subscribe(function (oldValue) {
                 //todo
-            }, self.ApprovalContent, "beforeChange");
-            self.ApprovalContent.subscribe(function (newValue) {
+            }, self.RequestContent, "beforeChange");
+            self.RequestContent.subscribe(function (newValue) {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
@@ -577,7 +577,7 @@ define([], function () {
                         myModel.Status(true);
                     }
                 }
-            }, self.ApprovalContent);
+            }, self.RequestContent);
 
             //ref1
             self.ref1 = ko.observable(entity.ref1);

@@ -420,10 +420,9 @@ define(['Enumerator', 'ExpendTypeModel', 'ChooseFormList'],
                 //    //审批过程
                 //    self.approveProcessEvent = function () {
                 //        try {
-                //            var criteria = {
-                //                objType: self.ExpendType.ObjectType(),
-                //                FieldValue: self.ExpendType.DocEntry()
-                //            };
+                //var criteria = {
+                //    approveNoteEntry: self.ExpendType.ApproveNoteEntry()
+                //};
                 //            Common.BusinessLogic.approveFlow(criteria);
                 //        } catch (e) {
                 //            app.message(e);

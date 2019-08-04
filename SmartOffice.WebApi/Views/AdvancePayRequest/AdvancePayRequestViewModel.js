@@ -1323,8 +1323,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            objType: self.AdvancePayRequest.ObjectType(),
-                            FieldValue: self.AdvancePayRequest.DocEntry()
+                            approveNoteEntry: self.AdvancePayRequest.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

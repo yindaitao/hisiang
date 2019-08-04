@@ -412,10 +412,9 @@ define(['Enumerator', 'CostTypeModel', 'ChooseFormList'],
                 //    //审批过程
                 //    self.approveProcessEvent = function () {
                 //        try {
-                //            var criteria = {
-                //                objType: self.CostType.ObjectType(),
-                //                FieldValue: self.CostType.DocEntry()
-                //            };
+                //var criteria = {
+                //    approveNoteEntry: self.CostType.ApproveNoteEntry()
+                //};
                 //            Common.BusinessLogic.approveFlow(criteria);
                 //        } catch (e) {
                 //            app.message(e);

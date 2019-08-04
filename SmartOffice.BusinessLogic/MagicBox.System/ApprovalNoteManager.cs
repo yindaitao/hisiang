@@ -205,14 +205,14 @@ group by BusinessType; ";
                                 }
                                 else
                                 {
-                                    var sql = _NextStageEntity.QueryString.Replace("{ref1}", Entity.ref1).Replace("{ref2}", Entity.ref2).Replace("{ref3}", Entity.ref3).Replace("{ref4}", Entity.ref4).Replace("{ref5}", Entity.ref5);
-                                    #region 系统内单据
-                                    if (Entity.ApproveType == MagicBoxEnumerator.emApproveType.Internal)
-                                    {
-                                        var primaryValue = Entity.BusinessOrderNo.ToString();
-                                        sql = sql.Replace("{key}", primaryValue);
-                                    }
-                                    #endregion                                    
+                                    var sql = _NextStageEntity.QueryString
+                                        .Replace("{ref1}", Entity.ref1)
+                                        .Replace("{ref2}", Entity.ref2)
+                                        .Replace("{ref3}", Entity.ref3)
+                                        .Replace("{ref4}", Entity.ref4)
+                                        .Replace("{ref5}", Entity.ref5)
+                                        .Replace("{key}", Entity.BusinessOrderNo)
+                                        ;
                                     if (Convert.ToInt32(parser.ExecuteScalar(sql)) > 0)
                                     {
                                         isNextStage = NextStage(parser, Entity, itemNextStage.StageCode, _NextStageEntity);
@@ -226,35 +226,38 @@ group by BusinessType; ";
                         {
                             #region 回写审批中、更新Note
                             #region 回写审批中
-                            var _ANAss = typeof(ApprovalNote).Assembly;
-                            var _AimRequestObj = _ANAss.CreateInstance(Entity.AssemblyName);
-
-                            cri = new Criteria();
-                            var con = cri.Conditions.New();
-                            con.PropertyName = Entity.BusinessOrderKey;
-                            con.Operation = emOperateSymbol.EQUAL;
-                            con.ConditionValue = Entity.BusinessOrderNo;
-
-                            var _AimBoSearchResult = parser.Search(_AimRequestObj.GetType(), cri);
-                            if (_AimBoSearchResult.ResultFlag == false) throw new Exception(_AimBoSearchResult.ResultMessage);
-                            var _AimRequestEntity = _AimBoSearchResult.BusinessObjects.FirstOrDefault();
-                            foreach (PropertyInfo item in _AimRequestEntity.GetType().GetProperties())
+                            if (Entity.ApproveType == MagicBoxEnumerator.emApproveType.Internal)
                             {
-                                if (item.Name == "_IsApproving")
+                                var _ANAss = typeof(ApprovalNote).Assembly;
+                                var _AimRequestObj = _ANAss.CreateInstance(Entity.AssemblyName);
+
+                                cri = new Criteria();
+                                var cond = cri.Conditions.New();
+                                cond.PropertyName = Entity.BusinessOrderKey;
+                                cond.Operation = emOperateSymbol.EQUAL;
+                                cond.ConditionValue = Entity.BusinessOrderNo;
+
+                                var _AimBoSearchResult = parser.Search(_AimRequestObj.GetType(), cri);
+                                if (_AimBoSearchResult.ResultFlag == false) throw new Exception(_AimBoSearchResult.ResultMessage);
+                                var _AimRequestEntity = _AimBoSearchResult.BusinessObjects.FirstOrDefault();
+                                foreach (PropertyInfo item in _AimRequestEntity.GetType().GetProperties())
                                 {
-                                    item.SetValue(_AimRequestEntity, MagicBox.MagicBoxEnumerator.emYesOrNo.Yes);
+                                    if (item.Name == "_IsApproving")
+                                    {
+                                        item.SetValue(_AimRequestEntity, MagicBox.MagicBoxEnumerator.emYesOrNo.Yes);
+                                    }
                                 }
-                            }
                             //设置业务订单的状态为已更改
                             (_AimRequestEntity as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
-                            //保存业务对象
-                            var _boSaveResult = parser.Save(_AimRequestObj.GetType(), _AimRequestEntity);
-                            if (_boSaveResult.ResultFlag == false) throw new Exception(_boSaveResult.ResultMessage);
+                                //保存业务对象
+                                var _boSaveResult = parser.Save(_AimRequestObj.GetType(), _AimRequestEntity);
+                                if (_boSaveResult.ResultFlag == false) throw new Exception(_boSaveResult.ResultMessage);
+                            }
                             #endregion
 
                             #region 更新Note
                             cri = new Criteria();
-                            con = cri.Conditions.New();
+                            var con = cri.Conditions.New();
                             con.FieldName = "BusinessType";
                             con.Operation = emOperateSymbol.EQUAL;
                             con.ConditionValue = Entity.BusinessType;
@@ -302,29 +305,23 @@ group by BusinessType; ";
 
                             #region 推送发起人结果
                             #region 给发起人推送消息(后台)
-                            try
+
+                            var content = "您提交的申请单" + Entity.BusinessOrderNo + "【" + Entity.Creator + "】";
+                            switch (Entity.ApproveStatus)
                             {
-                                var content = "您提交的申请单" + Entity.BusinessOrderNo + "【" + Entity.Creator + "】";
-                                switch (Entity.ApproveStatus)
-                                {
-                                    case Core.Data.Enumerator.emApproveStatus.Approved:
-                                        content += "已同意您的请求！";
-                                        break;
-                                    case Core.Data.Enumerator.emApproveStatus.Rejected:
-                                        content += "拒绝了您的申请！";
-                                        break;
-                                }
-                                AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator, "审批提醒", content);
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    content += "已同意您的请求！";
+                                    break;
+                                case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                    content += "拒绝了您的申请！";
+                                    break;
                             }
-                            catch (Exception exx)
-                            {
-                                Logger.Writer(exx);
-                            }
+                            AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator, "审批提醒", content);
+
                             #endregion
 
                             #region 给发起人推送微信消息
-
-                            var MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "-{requestType}【" + Entity.Creator + "】已同意您的请求！";
+                            var MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "【" + Entity.Creator + "】已同意您的请求！";
                             SendMessageToWechat(Entity, MessAge);
 
                             #endregion
@@ -497,7 +494,7 @@ group by BusinessType; ";
                         #endregion
 
                         #region 给发起人推送微信消息                               
-                        var MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "-{requestType}【" + Entity.Creator + "】已拒绝您的请求！";
+                        var MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "【" + Entity.Creator + "】已拒绝您的请求！";
                         SendMessageToWechat(Entity, MessAge);
                         #endregion
                         #endregion
@@ -542,6 +539,7 @@ group by BusinessType; ";
                 approveNote.ApprovalStage = StageCode;// itemNextStage.StageCode;//审批阶段
                 approveNote.ApproveStatus = MagicBoxEnumerator.emApproveStatus.Pending;
                 approveNote.Originator = Entity.Originator;
+                approveNote.RequestContent = Entity.RequestContent;
                 //补充
                 approveNote.BusinessObjectName = Entity.BusinessObjectName;
                 approveNote.BusinessObjectType = Entity.BusinessObjectType;
@@ -673,7 +671,14 @@ group by BusinessType; ";
                     if (string.IsNullOrEmpty(approvalTemp.QueryString) == false)
                     {
                         //替换SQL占位符
-                        sql = approvalTemp.QueryString.Replace("{ref1}", Entity.ref1).Replace("{ref2}", Entity.ref2).Replace("{ref3}", Entity.ref3).Replace("{ref4}", Entity.ref4).Replace("{ref5}", Entity.ref5); ;
+                        sql = approvalTemp.QueryString
+                            .Replace("{ref1}", Entity.ref1)//参考值
+                            .Replace("{ref2}", Entity.ref2)//参考值
+                            .Replace("{ref3}", Entity.ref3)//参考值
+                            .Replace("{ref4}", Entity.ref4)//参考值
+                            .Replace("{ref5}", Entity.ref5)//参考值
+                            .Replace("{key}", Entity.BusinessOrderNo)//业务单据号
+                            ;
                     }
                     if (string.IsNullOrEmpty(approvalTemp.QueryString) || (string.IsNullOrEmpty(approvalTemp.QueryString) == false && Convert.ToInt32(parser.ExecuteScalar(sql)) > 0))
                     {
@@ -701,7 +706,14 @@ group by BusinessType; ";
                             if (string.IsNullOrEmpty(approveStage.QueryString) == false)
                             {
                                 //替换SQL占位符
-                                sql = approveStage.QueryString.Replace("{ref1}", Entity.ref1).Replace("{ref2}", Entity.ref2).Replace("{ref3}", Entity.ref3).Replace("{ref4}", Entity.ref4).Replace("{ref5}", Entity.ref5);
+                                sql = approveStage.QueryString
+                                     .Replace("{ref1}", Entity.ref1)//参考值
+                                     .Replace("{ref2}", Entity.ref2)//参考值
+                                     .Replace("{ref3}", Entity.ref3)//参考值
+                                     .Replace("{ref4}", Entity.ref4)//参考值
+                                     .Replace("{ref5}", Entity.ref5)//参考值
+                                     .Replace("{key}", Entity.BusinessOrderNo)//业务单据号
+                                    ;
                             }
                             if (string.IsNullOrEmpty(approveStage.QueryString) == false && Convert.ToInt32(parser.ExecuteScalar(sql)) <= 0)
                             {

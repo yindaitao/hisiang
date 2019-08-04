@@ -566,11 +566,10 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                 //审批过程
                 self.approveProcessEvent = function () {
                     try {
-                        var request = {
-                            businessType: self.Repayment.ObjectType(),
-                            businessOrderNo: self.Repayment.DocEntry()
+                        var criteria = {
+                            approveNoteEntry: self.Repayment.ApproveNoteEntry()
                         };
-                        Common.BusinessLogic.approveFlow(request);
+                        Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {
                         app.message(e);
                     }

@@ -1153,8 +1153,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            objType: self.AdvPayRqtUseLog.ObjectType(),
-                            FieldValue: self.AdvPayRqtUseLog.DocEntry()
+                            approveNoteEntry: self.AdvPayRqtUseLog.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

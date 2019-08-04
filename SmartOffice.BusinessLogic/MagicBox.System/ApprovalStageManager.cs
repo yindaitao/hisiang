@@ -14,11 +14,13 @@ namespace MagicBox.BusinessLogic
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="objType"></param>
+        /// <param name="templateId"></param>
+        /// <param name="bussinessType"></param>
         /// <param name="businessOrderNo"></param>
         /// <returns></returns>
-        public IList<Stage> GetApprovalStage(string templateId, string bussinessType, int businessOrderNo)
+        public IList<Stage> GetApprovalStage(int? ApproveNoteEntry)
         {
+            if (ApproveNoteEntry == null) throw new Exception("审批流程不存在！");
             var stageList = new List<Stage>();
             stageList.Add(new Stage
             {
@@ -26,25 +28,21 @@ namespace MagicBox.BusinessLogic
             });
 
             var parser = new BusinessObjectParser();
-            if (string.IsNullOrEmpty(templateId))
-            {
-                var crii = new Criteria();
-                var coni = crii.Conditions.New();
-                coni.FieldName = "BusinessType";
-                coni.Operation = emOperateSymbol.EQUAL;
-                coni.ConditionValue = bussinessType;
-                coni.Relationship = Relationship.AND;
-                coni = crii.Conditions.New();
-                coni.FieldName = "BusinessOrderNo";
-                coni.Operation = emOperateSymbol.EQUAL;
-                coni.ConditionValue = businessOrderNo;
 
-                var resulti = parser.Search<IApprovalNote>(crii);
-                if (resulti.ResultFlag == false) throw new Exception(resulti.ResultMessage);
-                var appNote = resulti.BusinessObjects.FirstOrDefault();
-                if (appNote == null) throw new Exception("无法找到对应的审批流程！");
-                templateId = appNote.Template;
-            }
+            var crii = new Criteria();
+            var coni = crii.Conditions.New();
+            coni.FieldName = "DocEntry";
+            coni.Operation = emOperateSymbol.EQUAL;
+            coni.ConditionValue = ApproveNoteEntry;
+
+            var resulti = parser.Search<IApprovalNote>(crii);
+            if (resulti.ResultFlag == false) throw new Exception(resulti.ResultMessage);
+            var appNote = resulti.BusinessObjects.FirstOrDefault();
+            if (appNote == null) throw new Exception("无法找到对应的审批流程！");
+            var templateId = appNote.Template;
+            var bussinessType = appNote.BusinessType;
+            var businessOrderNo = appNote.BusinessOrderNo;
+
 
             #region
             var cri = new Criteria();
@@ -78,8 +76,6 @@ namespace MagicBox.BusinessLogic
                 //判断审批阶段是否已处理或正在处理
                 foreach (var stageLine in stage.ApprovalStageLines)
                 {
-                    var userId = stageLine.UserId;
-                    var userName = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", userId).UserName;
                     #region 审批记录
                     cri = new Criteria();
                     con = cri.Conditions.New();
@@ -104,23 +100,11 @@ namespace MagicBox.BusinessLogic
 
                     con.Relationship = Relationship.AND;
 
-                    /**
-                     *cfz 审核节点人员查看流程时  First节点 出现Null  值
-                     */
-                    //con = cri.Conditions.New();
-                    //con.FieldName = "DocStatus";
-                    //con.Operation = emOperateSymbol.EQUAL;
-                    //con.ConditionValue = "O";
-                    //con.Relationship = Relationship.AND;
-                    //con = cri.Conditions.New();
-                    //con.FieldName = "Closed";
-                    //con.Operation = emOperateSymbol.EQUAL;
-                    //con.ConditionValue = "N";
-
                     var approvalNoteSearchResult = parser.Search<IApprovalNote>(cri);
                     if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
                     #endregion
-                    var approvalNote = approvalNoteSearchResult.BusinessObjects.FirstOrDefault();
+                    //获取最后一个审批记录
+                    var approvalNote = approvalNoteSearchResult.BusinessObjects.LastOrDefault();
                     if (approvalNote == null) break;
                     //获取审批的发起人
                     if (approvalTemplate.ApprovalTemplateStages.FirstOrDefault().StageCode == line.StageCode)
@@ -138,6 +122,8 @@ namespace MagicBox.BusinessLogic
                     stageObj.ApproveConmments = approveComments;
                     stageObj.ApproveDatetime = approveDatetime;
 
+                    var userId = stageLine.UserId;
+                    var userName = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", userId).UserName;
                     stageObj.stageUserList.Add(new StageUser
                     {
                         UserId = userId,
@@ -150,11 +136,13 @@ namespace MagicBox.BusinessLogic
                 #endregion
             }
             #endregion
+            var allApprove = stageList.Where(key => key.Code != "First" && key.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Approved).Count();
             //结束
             stageList.Add(new Stage
             {
                 Code = "Finish",
-                Name = "完成"
+                Name = "完成",
+                ApproveStatus = allApprove == 0 ? Core.Data.Enumerator.emApproveStatus.Approved : Core.Data.Enumerator.emApproveStatus.Pending
             });
             return stageList;
         }
@@ -183,6 +171,7 @@ namespace MagicBox.BusinessLogic
             public int UserId { get; set; }
             public string UserName { get; set; }
 
+            [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
             public MagicBoxEnumerator.emApproveStatus ApproveStatus { get; set; }
 
             public string ApproveComments { get; set; }

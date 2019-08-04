@@ -416,8 +416,7 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ChooseFormList'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            objType: self.ReimbursementType.ObjectType(),
-                            FieldValue: self.ReimbursementType.DocEntry()
+                            approveNoteEntry: self.ReimbursementType.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {

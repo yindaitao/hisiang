@@ -416,8 +416,7 @@ define(['Enumerator', 'VehicleManagementModel', 'ChooseFormList'],
                 self.approveProcessEvent = function () {
                     try {
                         var criteria = {
-                            objType: self.VehicleManagement.ObjectType(),
-                            FieldValue: self.VehicleManagement.DocEntry()
+                            approveNoteEntry: self.VehicleManagement.ApproveNoteEntry()
                         };
                         Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {
