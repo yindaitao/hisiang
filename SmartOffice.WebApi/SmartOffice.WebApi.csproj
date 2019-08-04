@@ -723,11 +723,14 @@
     <Content Include="WeChat_Dev\pages\department\deplist\index.css" />
     <Content Include="WeChat_Dev\pages\users\ulist\index.css" />
     <Content Include="WeChat_Dev\static\60x60.png" />
+    <Content Include="WeChat_Dev\static\addoffline.png" />
+    <Content Include="WeChat_Dev\static\addonline.png" />
     <Content Include="WeChat_Dev\static\api.png" />
     <Content Include="WeChat_Dev\static\apiHL.png" />
     <Content Include="WeChat_Dev\static\apiIndex.png" />
     <Content Include="WeChat_Dev\static\app-plus\location%403x.png" />
     <Content Include="WeChat_Dev\static\app-plus\uni%402x.png" />
+    <Content Include="WeChat_Dev\static\BasicsBg.png" />
     <Content Include="WeChat_Dev\static\c1.png" />
     <Content Include="WeChat_Dev\static\c2.png" />
     <Content Include="WeChat_Dev\static\c3.png" />
@@ -739,8 +742,12 @@
     <Content Include="WeChat_Dev\static\c9.png" />
     <Content Include="WeChat_Dev\static\compass.png" />
     <Content Include="WeChat_Dev\static\component.png" />
+    <Content Include="WeChat_Dev\static\componentBg.png" />
     <Content Include="WeChat_Dev\static\componentHL.png" />
     <Content Include="WeChat_Dev\static\componentIndex.png" />
+    <Content Include="WeChat_Dev\static\deleteoff.png" />
+    <Content Include="WeChat_Dev\static\deleteon.png" />
+    <Content Include="WeChat_Dev\static\duigou.png" />
     <Content Include="WeChat_Dev\static\dulin-setting\account.png" />
     <Content Include="WeChat_Dev\static\dulin-setting\cust.png" />
     <Content Include="WeChat_Dev\static\dulin-setting\head.jpg" />
@@ -748,8 +755,14 @@
     <Content Include="WeChat_Dev\static\dulin-setting\right-arrow.png" />
     <Content Include="WeChat_Dev\static\dulin-setting\set-top-bg.png" />
     <Content Include="WeChat_Dev\static\dulin-setting\set-top-hr.png" />
+    <Content Include="WeChat_Dev\static\extui.png" />
+    <Content Include="WeChat_Dev\static\extuiHL.png" />
+    <Content Include="WeChat_Dev\static\extuiIndex.png" />
+    <Content Include="WeChat_Dev\static\felame.png" />
     <Content Include="WeChat_Dev\static\font\iconfont.css" />
     <Content Include="WeChat_Dev\static\location.png" />
+    <Content Include="WeChat_Dev\static\logo.png" />
+    <Content Include="WeChat_Dev\static\man.png" />
     <Content Include="WeChat_Dev\static\menu.png" />
     <Content Include="WeChat_Dev\static\mime.png" />
     <Content Include="WeChat_Dev\static\mimeHL.png" />
@@ -758,9 +771,19 @@
     <Content Include="WeChat_Dev\static\play.png" />
     <Content Include="WeChat_Dev\static\plus.png" />
     <Content Include="WeChat_Dev\static\record.png" />
+    <Content Include="WeChat_Dev\static\selectoff.png" />
+    <Content Include="WeChat_Dev\static\selecton.png" />
     <Content Include="WeChat_Dev\static\shuijiao.jpg" />
     <Content Include="WeChat_Dev\static\sp.png" />
     <Content Include="WeChat_Dev\static\stop.png" />
+    <Content Include="WeChat_Dev\static\tabbar\about.png" />
+    <Content Include="WeChat_Dev\static\tabbar\about_cur.png" />
+    <Content Include="WeChat_Dev\static\tabbar\basics.png" />
+    <Content Include="WeChat_Dev\static\tabbar\basics_cur.png" />
+    <Content Include="WeChat_Dev\static\tabbar\component.png" />
+    <Content Include="WeChat_Dev\static\tabbar\component_cur.png" />
+    <Content Include="WeChat_Dev\static\tabbar\plugin.png" />
+    <Content Include="WeChat_Dev\static\tabbar\plugin_cur.png" />
     <Content Include="WeChat_Dev\static\template.png" />
     <Content Include="WeChat_Dev\static\templateHL.png" />
     <Content Include="WeChat_Dev\static\templateIndex.png" />
@@ -969,6 +992,44 @@
     <Content Include="WeChat_Dev\static\uni.ttf" />
     <Content Include="WeChat_Dev\uni.scss" />
     <Content Include="WeChat_Dev\pages\tabBar\menu1\menu1.vue" />
+    <Content Include="WeChat_Dev\pages\ApprovalNote\ApprovalNote.vue" />
+    <Content Include="WeChat_Dev\pages\ApprovalNote\ApprovalNoteApr.vue" />
+    <Content Include="WeChat_Dev\pages\ApprovalNote\ApprovalNoteBorrow.vue" />
+    <Content Include="WeChat_Dev\pages\ApprovalNote\ApprovalNoteBT.vue" />
+    <Content Include="WeChat_Dev\pages\ApprovalNote\ApprovalNoteList\ApprovalNoteList.vue" />
+    <Content Include="WeChat_Dev\pages\ApprovalNote\ApprovalNoteRepayment.vue" />
+    <Content Include="WeChat_Dev\pages\ApprovalNote\ReceiptPage\ReceiptPage.vue" />
+    <Content Include="WeChat_Dev\pages\task\taskdetail\taskcadetail.vue" />
+    <Content Include="WeChat_Dev\pages\task\taskdetail\taskdetail.vue" />
+    <Content Include="WeChat_Dev\pages\task\taskdetail\taskrfdetail.vue" />
+    <Content Include="WeChat_Dev\pages\task\tasklist\tasklist.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\badge\badge.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\calendar\calendar.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\card\card.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\collapse\collapse.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\count-down\count-down.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\drawer\drawer.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\grid\grid.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\icon\icon.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\list\list.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\load-more\load-more.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\nav-bar\nav-bar.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\notice-bar\notice-bar.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\number-box\number-box.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\pagination\pagination.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\popup\popup.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\rate\rate.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\segmented-control\segmented-control.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\steps\steps.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\swipe-action\swipe-action.vue" />
+    <Content Include="WeChat_Dev\pages\extUI\tag\tag.vue" />
+    <Content Include="WeChat_Dev\pages\histask\histaskdetail\histaskcadetail.vue" />
+    <Content Include="WeChat_Dev\pages\histask\histaskdetail\histaskdetail.vue" />
+    <Content Include="WeChat_Dev\pages\histask\histaskdetail\histaskrfdetail.vue" />
+    <Content Include="WeChat_Dev\pages\histask\histasklist\histasklist.vue" />
+    <Content Include="WeChat_Dev\pages\demo\steps\steps.vue" />
+    <Content Include="WeChat_Dev\pages\demo\testColorUI\testColorUI.vue" />
+    <Content Include="WeChat_Dev\pages\demo\testlogin\testlogin.vue" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Platform\css\components.css" />
@@ -1111,6 +1172,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="components\MagicBox\gridView\img\" />
+    <Folder Include="WeChat_Dev\pages\index\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

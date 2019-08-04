@@ -665,24 +665,25 @@ group by BusinessType; ";
             if (approveTempResult.ResultFlag == false) throw new Exception(approveTempResult.ResultMessage);
             if (approveTempResult.BusinessObjects.Count() > 0)
             {
-                var approvalTemp = approveTempResult.BusinessObjects.Where(key => key.ApprovalTemplateOriginators.Where(ckey => ckey.UserId == Entity.Creator).Count() > 0).FirstOrDefault();
-                if (approvalTemp == null) { throw new Exception("错误:无可用模板，请联系管理员"); }
-                if (approvalTemp.Activated == Core.Data.Enumerator.emYesOrNo.No) { throw new Exception("模板处于关闭状态，请稍后再试!或联系管理员..."); }
-                if (approvalTemp != null)
+                bool isRun = false;//判断是否进入审批流程标志
+                foreach (var approvalTemp in approveTempResult.BusinessObjects.Where(key => key.ApprovalTemplateOriginators.Where(ckey => ckey.UserId == Entity.Creator).Count() > 0))
                 {
-                    foreach (var stage in approvalTemp.ApprovalTemplateStages.OrderBy(key => key.LineNum))
+                    isRun = true;
+                    var sql = string.Empty;
+                    if (string.IsNullOrEmpty(approvalTemp.QueryString) == false)
                     {
-                        //进入审核流程
-                        //1、没有设置审批条件，默认全部需要审批
-                        //2、审核条件值大于0时进行审批流程
-                        var sql = string.Empty;
-                        if (string.IsNullOrEmpty(approvalTemp.QueryString) == false)
+                        //替换SQL占位符
+                        sql = approvalTemp.QueryString.Replace("{ref1}", Entity.ref1).Replace("{ref2}", Entity.ref2).Replace("{ref3}", Entity.ref3).Replace("{ref4}", Entity.ref4).Replace("{ref5}", Entity.ref5); ;
+                    }
+                    if (string.IsNullOrEmpty(approvalTemp.QueryString) || (string.IsNullOrEmpty(approvalTemp.QueryString) == false && Convert.ToInt32(parser.ExecuteScalar(sql)) > 0))
+                    {
+                        if (approvalTemp.Activated == Core.Data.Enumerator.emYesOrNo.No) { throw new Exception("模板处于关闭状态，请稍后再试!或联系管理员..."); }
+                        foreach (var stage in approvalTemp.ApprovalTemplateStages.OrderBy(key => key.LineNum))
                         {
-                            //替换SQL占位符
-                            sql = approvalTemp.QueryString.Replace("{ref1}", Entity.ref1).Replace("{ref2}", Entity.ref2).Replace("{ref3}", Entity.ref3).Replace("{ref4}", Entity.ref4).Replace("{ref5}", Entity.ref5); ;
-                        }
-                        if (string.IsNullOrEmpty(approvalTemp.QueryString) || (string.IsNullOrEmpty(approvalTemp.QueryString) == false && Convert.ToInt32(parser.ExecuteScalar(sql)) > 0))
-                        {
+                            //进入审核流程
+                            //1、没有设置审批条件，默认全部需要审批
+                            //2、审核条件值大于0时进行审批流程
+
                             //同步阶段
                             var approveStageCode = stage.StageCode;
 
@@ -695,6 +696,19 @@ group by BusinessType; ";
                             var approveStageResult = parser.Search<IApprovalStage>(criStage);
                             if (approveStageResult.ResultFlag == false) throw new Exception(approveStageResult.ResultMessage);
                             var approveStage = approveStageResult.BusinessObjects.FirstOrDefault();
+                            #region 判断是否走此审批步骤
+                            sql = string.Empty;
+                            if (string.IsNullOrEmpty(approveStage.QueryString) == false)
+                            {
+                                //替换SQL占位符
+                                sql = approveStage.QueryString.Replace("{ref1}", Entity.ref1).Replace("{ref2}", Entity.ref2).Replace("{ref3}", Entity.ref3).Replace("{ref4}", Entity.ref4).Replace("{ref5}", Entity.ref5);
+                            }
+                            if (string.IsNullOrEmpty(approveStage.QueryString) == false && Convert.ToInt32(parser.ExecuteScalar(sql)) <= 0)
+                            {
+                                continue;
+                            }
+                            #endregion
+                            #region 执行审批步骤
                             try
                             {
                                 parser.BeginTransaction();
@@ -755,14 +769,19 @@ group by BusinessType; ";
                                 throw ex;
                             }
                             #endregion
+                            #endregion
 
                             break;//满足条件后，则不需要进入下一个流程
+
 
                         }
                     }
                 }
+                if (isRun == false)
+                {
+                    throw new Exception("错误:无可用模板，请联系管理员");
+                }
             }
-
             #endregion
 
         }
