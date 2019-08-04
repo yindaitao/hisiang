@@ -126,5 +126,29 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+
+        [HttpGet]
+        [Route("api/ApprovalNote/ApporveFlow2")]
+        public WebApiResponse testApporveFlow2()
+        {
+            try
+            {
+                var entity = new FlowEntity();
+                entity.Creator = 13;//发起人
+
+                entity.BusinessType = "FRP-Payment";//业务单据类型 - 付款申请
+                entity.BusinessOrderNo = "12873";
+                entity.ref1 = 110000.ToString();//付款金额
+                entity.RequestContent = "付 马士基 运费";//审批备注
+                entity.ContentType = MagicBoxEnumerator.emContentType.Text;
+
+                return NewApproveNote(entity);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }
