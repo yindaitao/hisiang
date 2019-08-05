@@ -131,8 +131,22 @@ group by BusinessType; ";
                     break;
                 case false:
                     #region 模板存在判断条件
-                    var primaryValue = Entity.BusinessOrderNo.ToString();
-                    var flag = Convert.ToInt32(parser.ExecuteScalar(approvalTemplate.QueryString.Replace("{key}", primaryValue))) > 0;
+
+                    var sql = string.Empty;
+                    if (string.IsNullOrEmpty(approvalTemplate.QueryString) == false)
+                    {
+                        //替换SQL占位符
+                        sql = approvalTemplate.QueryString
+                            .Replace("{ref1}", Entity.ref1)//参考值
+                            .Replace("{ref2}", Entity.ref2)//参考值
+                            .Replace("{ref3}", Entity.ref3)//参考值
+                            .Replace("{ref4}", Entity.ref4)//参考值
+                            .Replace("{ref5}", Entity.ref5)//参考值
+                            .Replace("{key}", Entity.BusinessOrderNo)//业务单据号
+                            ;
+                    }
+
+                    var flag = Convert.ToInt32(parser.ExecuteScalar(sql)) > 0;
                     if (flag)
                     {
                         #region 添加条件
