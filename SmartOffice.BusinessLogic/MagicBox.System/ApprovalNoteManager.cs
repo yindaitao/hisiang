@@ -528,6 +528,7 @@ group by BusinessType; ";
                 //写入审核记录
                 #region  Save Next ApproveNote
                 var approveNote = new ApprovalNote();
+                approveNote.ApproveType = Entity.ApproveType;
                 approveNote.Approver = stage.UserId;
                 approveNote.CreatorId = approveNote.Approver;
                 approveNote.CreateDate = DateTime.Now;
@@ -539,11 +540,18 @@ group by BusinessType; ";
                 approveNote.ApprovalStage = StageCode;// itemNextStage.StageCode;//审批阶段
                 approveNote.ApproveStatus = MagicBoxEnumerator.emApproveStatus.Pending;
                 approveNote.Originator = Entity.Originator;
+                approveNote.ContentType = Entity.ContentType;
                 approveNote.RequestContent = Entity.RequestContent;
                 //补充
                 approveNote.BusinessObjectName = Entity.BusinessObjectName;
                 approveNote.BusinessObjectType = Entity.BusinessObjectType;
                 approveNote.BusienssObjectHtml = Entity.BusienssObjectHtml;
+
+                approveNote.ref1 = Entity.ref1;
+                approveNote.ref2 = Entity.ref2;
+                approveNote.ref3 = Entity.ref3;
+                approveNote.ref4 = Entity.ref4;
+                approveNote.ref5 = Entity.ref5;
 
                 var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
                 if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
