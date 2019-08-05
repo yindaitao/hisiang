@@ -88,7 +88,6 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                     $.ajax("api/Account/Logout", {
                         type: "POST",
                     }).fail(function (error) {
-                        app.closeWebSocket();
                         app.navigateToLoggedOff();//注销系统
                     });
                 };

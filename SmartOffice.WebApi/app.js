@@ -448,6 +448,8 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     self.loading(true);
                     //关闭Platform
                     self.PlatformClose();
+                    //
+                    self.socket.close();
                     //注册
                     LoginRegister();
                     //加载登陆页面
@@ -536,7 +538,9 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     self.socket.onclose = function () {
                         self.socketStatus(false);
                         console.log("连接已关闭");
-                        self.navigateToLoggedOff();
+                        if (self.hasOwnProperty("Login") === false) {
+                            self.navigateToLoggedOff();
+                        }
                     };
                 };
 
