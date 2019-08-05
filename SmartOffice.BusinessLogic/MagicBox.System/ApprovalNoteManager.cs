@@ -181,6 +181,12 @@ group by BusinessType; ";
         }
 
         #region approve handle
+        /// <summary>
+        /// 审批流程处理
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="Entity"></param>
+        /// <param name="approvalTemplate"></param>
         private void ApproveHandle(BusinessObjectParser parser, ApprovalNote Entity, IApprovalTemplate approvalTemplate)
         {
             string message = string.Empty;
@@ -857,27 +863,54 @@ group by BusinessType; ";
 
     }
 
+    /// <summary>
+    /// 审批流实体
+    /// </summary>
     public class FlowEntity
     {
+        /// <summary>
+        /// 发起人
+        /// </summary>
         public int Creator { get; set; }
+
+        /// <summary>
+        /// 业务类型
+        /// </summary>
         public string BusinessType { get; set; }
+
+        /// <summary>
+        /// 业务单据号
+        /// </summary>
         public string BusinessOrderNo { get; set; }
 
+        #region 内部单据使用
+        /// <summary>
+        /// 
+        /// </summary>
         public string AssemblyName { get; set; }
-
-        public string BusinessOrderKey { get; set; }
 
         /// <summary>
         /// 
         /// </summary>
+        public string BusinessOrderKey { get; set; }
+        #endregion
+
+        /// <summary>
+        /// 业务单据来源
+        /// 内部、外部
+        /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         internal MagicBoxEnumerator.emApproveType SourceType { get; set; }
+
         /// <summary>
-        /// /
+        /// 审批单据内容的展现形式
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         public MagicBoxEnumerator.emContentType ContentType { get; set; }
 
+        /// <summary>
+        /// 审批结果备注
+        /// </summary>
         public string ApprovalComments { get; set; }
 
         /// <summary>
@@ -885,6 +918,9 @@ group by BusinessType; ";
         /// </summary>
         public string RequestContent { get; set; }
 
+        /// <summary>
+        /// 参考值
+        /// </summary>
         public string ref1 { get; set; }
         public string ref2 { get; set; }
         public string ref3 { get; set; }
