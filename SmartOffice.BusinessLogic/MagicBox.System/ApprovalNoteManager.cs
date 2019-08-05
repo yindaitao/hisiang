@@ -305,25 +305,25 @@ group by BusinessType; ";
 
                             #region 推送发起人结果
                             #region 给发起人推送消息(后台)
-
+                            var status = string.Empty;
                             var content = "您提交的申请单" + Entity.BusinessOrderNo + "【" + Entity.Creator + "】";
                             switch (Entity.ApproveStatus)
                             {
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    status = "审批通过";
                                     content += "已同意您的请求！";
                                     break;
                                 case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                    status = "被拒绝";
                                     content += "拒绝了您的申请！";
                                     break;
                             }
                             AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator, "审批提醒", content);
-
                             #endregion
 
                             #region 给发起人推送微信消息
-                            var MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "【" + Entity.Creator + "】已同意您的请求！";
-                            SendMessageToWechat(Entity, MessAge);
-
+                            var MessAge = "您提交的申请单" + Entity.BusinessOrderNo + ",【" + Entity.Creator + "】已同意您的请求！";
+                            SendMessageToWechat(Entity, MessAge, status);
                             #endregion
                             #endregion
                         }
@@ -428,7 +428,7 @@ group by BusinessType; ";
 
                             #region 给发起人推送微信消息
                             var MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "已审批完成！";
-                            SendMessageToWechat(Entity, MessAge);
+                            SendMessageToWechat(Entity, MessAge, "审批通过");
                             #endregion
                             #endregion
                         }
@@ -447,28 +447,41 @@ group by BusinessType; ";
                     parser.BeginTransaction();
                     try
                     {
-                        #region 回写拒绝、更新Note
-                        #region 回写拒绝
-                        var _Rass = typeof(ApprovalNote).Assembly;
-                        var _RnewObj = _Rass.CreateInstance(Entity.AssemblyName);
+                        #region 回写拒绝、更新审批记录
+                        #region 系统内单据流程
+                        if (Entity.ApproveType == MagicBoxEnumerator.emApproveType.Internal)
+                        {
+                            var _Rass = typeof(ApprovalNote).Assembly;
+                            var _RnewObj = _Rass.CreateInstance(Entity.AssemblyName);
 
-                        cri = new Criteria();
-                        var con = cri.Conditions.New();
-                        con.PropertyName = Entity.BusinessOrderKey;
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = Entity.BusinessOrderNo;
+                            cri = new Criteria();
+                            var con = cri.Conditions.New();
+                            con.PropertyName = Entity.BusinessOrderKey;
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = Entity.BusinessOrderNo;
 
-                        var _boSearchResult = parser.Search(_RnewObj.GetType(), cri);
-                        if (_boSearchResult.ResultFlag == false) throw new Exception(_boSearchResult.ResultMessage);
-                        var _bo = _boSearchResult.BusinessObjects.FirstOrDefault();
-                        (_bo as IApprove).ApproveStatus = Entity.ApproveStatus;
-                        (_bo as IApprove).ApproveComments = Entity.ApprovalComments;
-                        (_bo as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
-                        var _RboSaveResult = parser.Save(_RnewObj.GetType(), _bo);
-                        if (_RboSaveResult.ResultFlag == false) throw new Exception(_RboSaveResult.ResultMessage);
+                            var _boSearchResult = parser.Search(_RnewObj.GetType(), cri);
+                            if (_boSearchResult.ResultFlag == false) throw new Exception(_boSearchResult.ResultMessage);
+                            var _bo = _boSearchResult.BusinessObjects.FirstOrDefault();
+                            (_bo as IApprove).ApproveStatus = Entity.ApproveStatus;
+                            (_bo as IApprove).ApproveComments = Entity.ApprovalComments;
+                            (_bo as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
+                            var _RboSaveResult = parser.Save(_RnewObj.GetType(), _bo);
+                            if (_RboSaveResult.ResultFlag == false) throw new Exception(_RboSaveResult.ResultMessage);
+
+
+                            ApproveNoticeInteralEvent?.Invoke(parser, _bo);
+                        }
+                        #endregion
+                        #region 系统外单据流程
+                        if (Entity.ApproveType == MagicBoxEnumerator.emApproveType.External)
+                        {
+                            //调用一个回写方法
+                            ApproveNoticeExternalEvent.Invoke(MagicBoxEnumerator.emApproveStatus.Rejected, Entity);
+                        }
                         #endregion
 
-                        #region 更新Note
+                        #region 更新审批记录
                         Entity.UIStatus = MagicBoxEnumerator.emUIStatus.Modify;
                         var _RResult = parser.Save<IApprovalNote>(Entity);
                         if (!_RResult.ResultFlag)
@@ -480,22 +493,25 @@ group by BusinessType; ";
 
                         #region 推送发起人结果
                         #region 给发起人推送消息(后台)
-                        var _content = "您提交的申请单" + Entity.BusinessOrderNo + "【" + Entity.Creator + "】";
+                        var status = string.Empty;
+                        var _content = "您提交的申请单" + Entity.BusinessOrderNo + ",【" + Entity.Creator + "】";
                         switch (Entity.ApproveStatus)
                         {
                             case Core.Data.Enumerator.emApproveStatus.Approved:
+                                status = "审批通过";
                                 _content += "已同意您的请求！";
                                 break;
                             case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                status = "被拒绝";
                                 _content += "拒绝了您的申请！";
                                 break;
                         }
                         AlertMessageManager.SendMessage(parser, null, Entity.Approver, Entity.Originator, "审批提醒", _content);
                         #endregion
 
-                        #region 给发起人推送微信消息                               
-                        var MessAge = "您提交的申请单" + Entity.BusinessOrderNo + "【" + Entity.Creator + "】已拒绝您的请求！";
-                        SendMessageToWechat(Entity, MessAge);
+                        #region 给发起人推送微信消息
+                        var subject = "您提交的申请单" + Entity.BusinessOrderNo + "【" + Entity.Creator + "】已拒绝您的请求！";
+                        SendMessageToWechat(Entity, subject, status);
                         #endregion
                         #endregion
                         parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
@@ -619,7 +635,7 @@ group by BusinessType; ";
         /// </summary>
         /// <param name="approveNote"></param>
         /// <param name="subject"></param>
-        private void SendMessageToWechat(ApprovalNote approveNote, string subject)
+        private void SendMessageToWechat(ApprovalNote approveNote, string subject, string status)
         {
             try
             {
@@ -637,7 +653,7 @@ group by BusinessType; ";
                     templatejson = "ResultMessage.json";
                 }
                 PushWeiXinManager.SendApproveResultMessageToWx(approveNote.DocEntry, approveNote.BusinessOrderNo
-                    , "审批通过", approveNote.RequestContent, approveNote.ApprovalComments,
+                    , status, approveNote.RequestContent, approveNote.ApprovalComments,
                     approveNote.Originator, businessType, templatejson, subject);
 
             }
