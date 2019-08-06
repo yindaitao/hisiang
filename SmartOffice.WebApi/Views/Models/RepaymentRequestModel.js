@@ -535,6 +535,21 @@ define([], function () {
                 }
             }, self.ApproveComments);
 
+            //审批流水号
+            self.ApproveNoteEntry = ko.observable(entity.ApproveNoteEntry);
+            self.ApproveNoteEntry.subscribe(function (oldValue) {
+                //todo
+            }, self.ApproveNoteEntry, "beforeChange");
+            self.ApproveNoteEntry.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ApproveNoteEntry);
+
             //还款方式
             self.RePayType = ko.observable(entity.RePayType);
             self.RePayType.subscribe(function (oldValue) {

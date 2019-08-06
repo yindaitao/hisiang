@@ -570,9 +570,14 @@ group by BusinessType; ";
                 approveNote.CreateDate = DateTime.Now;
                 approveNote.Template = Entity.Template;//审批模板
                 approveNote.BusinessType = Entity.BusinessType;
+                approveNote.BusinessOrderNo = Entity.BusinessOrderNo;
+                #region 内部单据专用
                 approveNote.AssemblyName = Entity.AssemblyName;
                 approveNote.BusinessOrderKey = Entity.BusinessOrderKey;
-                approveNote.BusinessOrderNo = Entity.BusinessOrderNo;
+                approveNote.BusinessObjectName = Entity.BusinessObjectName;
+                approveNote.BusinessObjectType = Entity.BusinessObjectType;
+                approveNote.BusienssObjectHtml = Entity.BusienssObjectHtml;
+                #endregion
                 approveNote.ApprovalStage = StageCode;// itemNextStage.StageCode;//审批阶段
                 approveNote.ApproveStatus = MagicBoxEnumerator.emApproveStatus.Pending;
                 approveNote.Originator = Entity.Originator;
@@ -689,9 +694,9 @@ group by BusinessType; ";
         /// <param name="parser"></param>
         /// <param name="Entity"></param>
         /// <param name="sendUserId"></param>
-        public static void CreateApproveFlow(BusinessObjectParser parser, FlowEntity Entity, int sendUserId)
+        public static int CreateApproveFlow(BusinessObjectParser parser, FlowEntity Entity, int sendUserId)
         {
-
+            int approveNoteEntry = -1;//审批记录单据号
             #region 根据单据类型获取审批模板
             var cri = new Criteria();
             var con = cri.Conditions.New();
@@ -778,7 +783,13 @@ group by BusinessType; ";
                                     approveNote.RequestContent = Entity.RequestContent;
                                     approveNote.BusinessType = Entity.BusinessType;
                                     approveNote.BusinessOrderNo = Entity.BusinessOrderNo;
-
+                                    #region 内部单据专用
+                                    approveNote.AssemblyName = Entity.AssemblyName;
+                                    approveNote.BusinessOrderKey = Entity.BusinessOrderKey;
+                                    approveNote.BusinessObjectName = Entity.BusinessObjectName;
+                                    approveNote.BusinessObjectType = Entity.BusinessObjectType;
+                                    approveNote.BusienssObjectHtml = Entity.BusienssObjectHtml;
+                                    #endregion
                                     approveNote.Approver = handlePerson.UserId;//审批人
                                     approveNote.CreatorId = approveNote.Approver;
 
@@ -803,6 +814,7 @@ group by BusinessType; ";
                                     con.ConditionValue = approveNote.DocEntry;
                                     var searchResult = parser.Search<IApprovalNote>(cri);
                                     approveNote = searchResult.BusinessObjects.FirstOrDefault() as ApprovalNote;
+                                    approveNoteEntry = approveNote.DocEntry;
                                     #endregion
 
                                     #region write alert message quanue
@@ -839,7 +851,7 @@ group by BusinessType; ";
                 }
             }
             #endregion
-
+            return approveNoteEntry;
         }
 
         #endregion
@@ -853,10 +865,10 @@ group by BusinessType; ";
         {
             var parser = new BusinessObjectParser();
             Entity.SourceType = MagicBoxEnumerator.emApproveType.External;
-            CreateApproveFlow(parser, Entity, Entity.Creator);
+            var approveOrderEntry = CreateApproveFlow(parser, Entity, Entity.Creator);
             return new WebApiResponse
             {
-                data = Entity,
+                data = approveOrderEntry,
                 RecordCount = 1
             };
         }
@@ -887,12 +899,12 @@ group by BusinessType; ";
         /// <summary>
         /// 
         /// </summary>
-        public string AssemblyName { get; set; }
+        internal string AssemblyName { get; set; }
+        internal string BusinessOrderKey { get; set; }
+        internal string BusinessObjectName { get; set; }
+        internal string BusinessObjectType { get; set; }
+        internal string BusienssObjectHtml { get; set; }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        public string BusinessOrderKey { get; set; }
         #endregion
 
         /// <summary>

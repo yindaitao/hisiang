@@ -21,7 +21,7 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += BusinesstravelRequestManager_ApproveObjectEvent;
         }
 
-        private void BusinesstravelRequestManager_ApproveObjectEvent(BusinesstravelRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
+        private void BusinesstravelRequestManager_ApproveObjectEvent(BusinesstravelRequest diEntity, FlowEntity approveNote)
         {
             try
             {

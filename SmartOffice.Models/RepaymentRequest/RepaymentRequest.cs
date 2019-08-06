@@ -179,6 +179,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 审批流水号
+        /// </summary>
+        [PropertyMapping(FieldName = "ApproveNoteEntry", DbType = typeof(int))]
+        public System.Int32? ApproveNoteEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("ApproveNoteEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("ApproveNoteEntry", value); }
+        }
+
+        /// <summary>
         /// 还款方式
         /// </summary>
         [PropertyMapping(FieldName = "RePayType", DbType = typeof(String), DefaultValue = "B")]

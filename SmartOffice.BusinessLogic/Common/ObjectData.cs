@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace MagicBox.BusinessLogic
 {
 
-    public delegate void ApproveObject<IDI>(IDI diEntity, IApprovalNote approveNote) where IDI : IBusinessObjectBase;
+    public delegate void ApproveObject<IDI>(IDI diEntity, FlowEntity flowEntity) where IDI : IBusinessObjectBase;
 
     public class ObjectData<IDI> : BusinessObject<IDI>
         where IDI : IBusinessObjectBase
@@ -38,7 +38,9 @@ namespace MagicBox.BusinessLogic
                 #endregion
 
                 //审批字段为否，则不进行审批
-                if ((diEntity is IApprove) && ((diEntity as IApprove).Approve == Core.Data.Enumerator.emYesOrNo.Yes) && (diEntity as IDocument).Canceled != Core.Data.Enumerator.emYesOrNo.Yes)
+                if ((diEntity is IApprove)
+                    && ((diEntity as IApprove).Approve == Core.Data.Enumerator.emYesOrNo.Yes)
+                    && (diEntity as IDocument).Canceled != Core.Data.Enumerator.emYesOrNo.Yes)
                 {
                     #region approve handle
                     (diEntity as IApprove).Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
@@ -53,13 +55,15 @@ namespace MagicBox.BusinessLogic
                     flowEntity.BusinessOrderKey = UniqueKey.FieldName;
                     flowEntity.BusinessOrderNo = UniqueKey.PropertyValue.ToString();
 
-                    ApprovalNoteManager.CreateApproveFlow(parser, flowEntity, currentUserId);
+                    ApproveObjectEvent.Invoke(diEntity, flowEntity);
 
+                    var approveOrderEntry = ApprovalNoteManager.CreateApproveFlow(parser, flowEntity, currentUserId);
 
                     #endregion
 
                     #region seconed save 审批之后保存
                     //需要审批添加审核条件后，再进行保存 不需要审批空保存一边 监听时操作方便
+                    (diEntity as IApprove).ApproveNoteEntry = approveOrderEntry;
                     diEntity.Status = emBusinessObjectStatus.Update;
                     var businessObjectResult = parser.Save<IDI>(diEntity);
                     if (businessObjectResult.ResultFlag == false)

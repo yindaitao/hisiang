@@ -22,7 +22,7 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += AdvancePayRequestManager_ApproveObjectEvent;
         }
 
-        private void AdvancePayRequestManager_ApproveObjectEvent(AdvancePayRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
+        private void AdvancePayRequestManager_ApproveObjectEvent(AdvancePayRequest diEntity, FlowEntity approveNote)
         {
             try
             {

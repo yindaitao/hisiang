@@ -22,7 +22,7 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += AdvPayRqtUseLogManager_ApproveObjectEvent;
         }
 
-        private void AdvPayRqtUseLogManager_ApproveObjectEvent(AdvPayRqtUseLog diEntity, MagicBox.Models.IApprovalNote approveNote)
+        private void AdvPayRqtUseLogManager_ApproveObjectEvent(AdvPayRqtUseLog diEntity, FlowEntity approveNote)
         {
             try
             {

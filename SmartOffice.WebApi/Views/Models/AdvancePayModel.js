@@ -890,7 +890,22 @@ define([], function () {
 					}
 				}
 			}, self.ApproveComments);
-			
+
+            //审批流水号
+            self.ApproveNoteEntry = ko.observable(entity.ApproveNoteEntry);
+            self.ApproveNoteEntry.subscribe(function (oldValue) {
+                //todo
+            }, self.ApproveNoteEntry, "beforeChange");
+            self.ApproveNoteEntry.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ApproveNoteEntry);
+
 			//标记审批中
 			self._IsApproving = ko.observable(entity._IsApproving);
 			self._IsApproving.subscribe(function (oldValue) {

@@ -24,7 +24,7 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += ReimbursementRequestManager_ApproveObjectEvent;
         }
 
-        private void ReimbursementRequestManager_ApproveObjectEvent(ReimbursementRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
+        private void ReimbursementRequestManager_ApproveObjectEvent(ReimbursementRequest diEntity, FlowEntity approveNote)
         {
             try
             {

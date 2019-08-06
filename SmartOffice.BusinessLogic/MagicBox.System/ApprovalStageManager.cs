@@ -12,15 +12,12 @@ namespace MagicBox.BusinessLogic
     public class ApprovalStageManager : MasterData<IApprovalStage>
     {
         /// <summary>
-        /// 
+        /// 获取审批阶段
         /// </summary>
-        /// <param name="templateId"></param>
-        /// <param name="bussinessType"></param>
-        /// <param name="businessOrderNo"></param>
+        /// <param name="ApproveNoteEntry">第一条审批记录</param>
         /// <returns></returns>
         public IList<Stage> GetApprovalStage(int? ApproveNoteEntry)
         {
-            if (ApproveNoteEntry == null) throw new Exception("审批流程不存在！");
             var stageList = new List<Stage>();
             stageList.Add(new Stage
             {
@@ -33,7 +30,7 @@ namespace MagicBox.BusinessLogic
             var coni = crii.Conditions.New();
             coni.FieldName = "DocEntry";
             coni.Operation = emOperateSymbol.EQUAL;
-            coni.ConditionValue = ApproveNoteEntry;
+            coni.ConditionValue = ApproveNoteEntry ?? throw new Exception("审批流程不存在！");
 
             var resulti = parser.Search<IApprovalNote>(crii);
             if (resulti.ResultFlag == false) throw new Exception(resulti.ResultMessage);

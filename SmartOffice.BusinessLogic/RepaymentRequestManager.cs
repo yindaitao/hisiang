@@ -22,7 +22,7 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += RepaymentRequestManager_ApproveObjectEvent;
         }
 
-        private void RepaymentRequestManager_ApproveObjectEvent(RepaymentRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
+        private void RepaymentRequestManager_ApproveObjectEvent(RepaymentRequest diEntity, FlowEntity approveNote)
         {
             try
             {

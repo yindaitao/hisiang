@@ -21,7 +21,7 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += ExpendRequestManager_ApproveObjectEvent;
         }
 
-        private void ExpendRequestManager_ApproveObjectEvent(IExpendRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
+        private void ExpendRequestManager_ApproveObjectEvent(IExpendRequest diEntity, FlowEntity approveNote)
         {
             try
             {

@@ -21,13 +21,13 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += BorrowRequestManager_ApproveObjectEvent;
         }
 
-        private void BorrowRequestManager_ApproveObjectEvent(IBorrowRequest diEntity, MagicBox.Models.IApprovalNote approveNote)
+        private void BorrowRequestManager_ApproveObjectEvent(IBorrowRequest diEntity, FlowEntity flowEntity)
         {
             try
             {
-                approveNote.BusinessObjectName = "BorrowRequest";
-                approveNote.BusinessObjectType = "BorrowRequestViewModel";
-                approveNote.BusienssObjectHtml = "Views/BorrowRequest/BorrowRequest.html";
+                flowEntity.BusinessObjectName = "BorrowRequest";
+                flowEntity.BusinessObjectType = "BorrowRequestViewModel";
+                flowEntity.BusienssObjectHtml = "Views/BorrowRequest/BorrowRequest.html";
 
             }
             catch (Exception ex)

@@ -21,7 +21,7 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += BranchSettingManager_ApproveObjectEvent;
         }
 
-        private void BranchSettingManager_ApproveObjectEvent(BranchSetting diEntity, MagicBox.Models.IApprovalNote approveNote)
+        private void BranchSettingManager_ApproveObjectEvent(BranchSetting diEntity, FlowEntity approveNote)
         {
             try
             {
