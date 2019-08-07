@@ -21,7 +21,7 @@ namespace MagicBox.BusinessLogic
             var stageList = new List<Stage>();
 
             var parser = new BusinessObjectParser();
-
+            #region 审批记录
             var crii = new Criteria();
             var coni = crii.Conditions.New();
             coni.FieldName = "DocEntry";
@@ -32,6 +32,26 @@ namespace MagicBox.BusinessLogic
             if (resulti.ResultFlag == false) throw new Exception(resulti.ResultMessage);
             var appNote = resulti.BusinessObjects.FirstOrDefault();
             if (appNote == null) throw new Exception("无法找到对应的审批流程！");
+            #endregion
+            #region 获取单据状态 
+            var cria = new Criteria();
+            var conapl = cria.Conditions.New();
+            conapl.FieldName = "ApprovalNoteEntry";
+            conapl.Operation = emOperateSymbol.EQUAL;
+            conapl.ConditionValue = ApproveNoteEntry;
+            var aolresult = parser.Search<IApprovalOrderLine>(cria);
+            if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
+            var aol = aolresult.BusinessObjects.FirstOrDefault();
+            cria = new Criteria();
+            conapl = cria.Conditions.New();
+            conapl.FieldName = "DocEntry";
+            conapl.Operation = emOperateSymbol.EQUAL;
+            conapl.ConditionValue = aol.DocEntry;
+            var aoresult = parser.Search<IApprovalOrder>(cria);
+            if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
+            var ao = aoresult.BusinessObjects.FirstOrDefault();
+            #endregion
+
             var templateId = appNote.Template;
             var bussinessType = appNote.BusinessType;
             var businessOrderNo = appNote.BusinessOrderNo;
@@ -40,7 +60,7 @@ namespace MagicBox.BusinessLogic
             stageList.Add(new Stage
             {
                 Code = "First",
-                Name = appNote.Creator,
+                Name = ao.OriginatorName,
                 ApproveStatus = Core.Data.Enumerator.emApproveStatus.Approved
             });
 
@@ -75,29 +95,15 @@ namespace MagicBox.BusinessLogic
                 //判断审批阶段是否已处理或正在处理
                 foreach (var stageLine in stage.ApprovalStageLines)
                 {
+                    var aoline = ao.ApprovalOrderLines.Where(key => key.ApprovalStage == stageLine.Code).FirstOrDefault();
+                    if (aoline == null) break;
+
                     #region 审批记录
                     cri = new Criteria();
                     con = cri.Conditions.New();
-                    con.FieldName = "Template";
+                    con.FieldName = "DocEntry";
                     con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = templateId;
-                    con.Relationship = Relationship.AND;
-                    con = cri.Conditions.New();
-                    con.FieldName = "BusinessType";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = bussinessType;
-                    con.Relationship = Relationship.AND;
-                    con = cri.Conditions.New();
-                    con.FieldName = "BusinessOrderNo";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = businessOrderNo;
-                    con.Relationship = Relationship.AND;
-                    con = cri.Conditions.New();
-                    con.FieldName = "ApprovalStage";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = line.StageCode;
-
-                    con.Relationship = Relationship.AND;
+                    con.ConditionValue = aol.ApprovalNoteEntry;
 
                     var approvalNoteSearchResult = parser.Search<IApprovalNote>(cri);
                     if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
@@ -141,7 +147,21 @@ namespace MagicBox.BusinessLogic
                 #endregion
             }
             #endregion
-            var allApprove = stageList.Where(key => key.Code != "First" && key.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Approved).Count();
+            if (ao.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Approved)
+            {
+                foreach (var stage in stageList.Where(key => key.ApproveStatus == null))
+                {
+                    stage.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Approved;
+                }
+            }
+            if (ao.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Rejected)
+            {
+                foreach (var stage in stageList.Where(key => key.ApproveStatus == null))
+                {
+                    stage.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Rejected;
+                }
+            }
+            var allApprove = stageList.Where(key => key.Code != "First" && key.ApproveStatus == Core.Data.Enumerator.emApproveStatus.Pending).Count();
 
             Core.Data.Enumerator.emApproveStatus? status = null;
             if (allApprove == 0)

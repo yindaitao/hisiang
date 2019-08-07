@@ -50,7 +50,12 @@ namespace MagicBox.Models
         /// 发起人
         /// </summary>
         System.Int32  Originator { get; set; }
-        
+
+        /// <summary>
+        /// 发起人
+        /// </summary>
+        System.String OriginatorName { get; set; }
+
         /// <summary>
         /// 模板
         /// </summary>
@@ -65,6 +70,11 @@ namespace MagicBox.Models
         /// 审批人
         /// </summary>
         System.Int32  Approver { get; set; }
+
+        /// <summary>
+        /// 审批人
+        /// </summary>
+        System.String ApproverName { get; set; }
 
         /// <summary>
         /// 审批状态

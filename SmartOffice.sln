@@ -82,6 +82,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\MagicBox.System\AlertMessage.xml = DataStructures\MagicBox.System\AlertMessage.xml
 		DataStructures\MagicBox.System\ApprovalNote.xml = DataStructures\MagicBox.System\ApprovalNote.xml
+		DataStructures\MagicBox.System\ApprovalOrder.xml = DataStructures\MagicBox.System\ApprovalOrder.xml
 		DataStructures\MagicBox.System\ApprovalStage.xml = DataStructures\MagicBox.System\ApprovalStage.xml
 		DataStructures\MagicBox.System\ApprovalTemplate.xml = DataStructures\MagicBox.System\ApprovalTemplate.xml
 		DataStructures\MagicBox.System\Authorization.xml = DataStructures\MagicBox.System\Authorization.xml

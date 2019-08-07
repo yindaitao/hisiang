@@ -27,6 +27,14 @@
                 <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveDatetime"></div>
             </div>
             <!-- /ko -->
+            <!-- ko if:$index() > 0 && $index() !== $parent.approvalStage().length-1 && $data.ApproveStatus() === "Rejected" -->
+            <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col error col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
+                <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>
+                <div class="mt-step-title uppercase font-grey-cascade" data-bind="text:Name">Setup</div>
+                <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveConmments"></div>
+                <div class="mt-step-content font-grey-cascade" data-bind="text:ApproveDatetime"></div>
+            </div>
+            <!-- /ko -->
             <!-- ko if:$index() > 0 && $index() !== $parent.approvalStage().length-1 && Common.Utilities.isEmpty($data.ApproveStatus()) -->
             <div class="mt-step-col first done" data-bind="attr:{class:'mt-step-col col-md-'+ Math.floor(12 / parseInt($parent.approvalStage().length))}">
                 <div class="mt-step-number bg-white" data-bind="text:$index()+1"></div>

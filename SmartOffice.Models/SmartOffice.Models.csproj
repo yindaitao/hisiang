@@ -141,6 +141,12 @@
     <Compile Include="MagicBox.System\AlertMessage\IAlertMessage.cs" />
     <Compile Include="MagicBox.System\ApprovalNote\ApprovalNote.cs" />
     <Compile Include="MagicBox.System\ApprovalNote\IApprovalNote.cs" />
+    <Compile Include="MagicBox.System\ApprovalOrder\ApprovalOrder.cs" />
+    <Compile Include="MagicBox.System\ApprovalOrder\ApprovalOrderLine.cs" />
+    <Compile Include="MagicBox.System\ApprovalOrder\ApprovalOrderLines.cs" />
+    <Compile Include="MagicBox.System\ApprovalOrder\IApprovalOrder.cs" />
+    <Compile Include="MagicBox.System\ApprovalOrder\IApprovalOrderLine.cs" />
+    <Compile Include="MagicBox.System\ApprovalOrder\IApprovalOrderLines.cs" />
     <Compile Include="MagicBox.System\ApprovalStage\ApprovalStage.cs" />
     <Compile Include="MagicBox.System\ApprovalStage\ApprovalStageLine.cs" />
     <Compile Include="MagicBox.System\ApprovalStage\ApprovalStageLines.cs" />

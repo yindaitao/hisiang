@@ -246,6 +246,16 @@ namespace MagicBox.Models
         }
 
         /// <summary>
+        /// 更新人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ApproverName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "Approver", RightField = "UserId")]
+        public System.String ApproverName
+        {
+            get { return this.GetPropertyValue<System.String>("ApproverName"); }
+            set { this.SetPropertyValue<System.String>("ApproverName", value); }
+        }
+
+        /// <summary>
         /// 审批状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
