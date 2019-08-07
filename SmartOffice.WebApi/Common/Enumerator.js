@@ -161,6 +161,8 @@ var Enumerator = {
         { Code: "ToUserByInvonice", Name: "按发票汇款", },
         { Code: "ToBank", Name: "银行托收", },
         { Code: "RequestCheque", Name: "申请支票", },
+        { Code: "OtherMoneyPay", Name: "其他现金支付", },
+        { Code: "OtherBankPay", Name: "其他银行汇款", },
     ]),
     //还款方式
     emRePayType: ko.observableArray([

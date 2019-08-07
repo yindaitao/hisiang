@@ -269,6 +269,14 @@ namespace MagicBox
             [Description("外部单据")]
             External,
 
+            [Value("G")]
+            [Description("其他现金支付")]
+            OtherMoneyPay,
+
+            [Value("H")]
+            [Description("其他银行汇款")]
+            OtherBankPay,
+
         }
         /// <summary>
         /// 内容类型

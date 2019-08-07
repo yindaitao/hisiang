@@ -234,6 +234,14 @@ namespace SmartOffice
             [Value("F")]
             [Description("申请支票")]
             RequestCheque,
+
+            [Value("G")]
+            [Description("其他现金支付")]
+            OtherMoneyPay,
+
+            [Value("H")]
+            [Description("其他银行汇款")]
+            OtherBankPay,
         }
 
         /// <summary>
