@@ -19,10 +19,6 @@ namespace MagicBox.BusinessLogic
         public IList<Stage> GetApprovalStage(int? ApproveNoteEntry)
         {
             var stageList = new List<Stage>();
-            stageList.Add(new Stage
-            {
-                Code = "First"
-            });
 
             var parser = new BusinessObjectParser();
 
@@ -40,6 +36,13 @@ namespace MagicBox.BusinessLogic
             var bussinessType = appNote.BusinessType;
             var businessOrderNo = appNote.BusinessOrderNo;
 
+            //第一个步骤
+            stageList.Add(new Stage
+            {
+                Code = "First",
+                Name = appNote.Creator,
+                ApproveStatus = Core.Data.Enumerator.emApproveStatus.Approved
+            });
 
             #region
             var cri = new Criteria();
@@ -69,7 +72,6 @@ namespace MagicBox.BusinessLogic
                     Code = line.StageCode,
                     Name = stage.Name,
                 };
-                stageList.Add(stageObj);
                 //判断审批阶段是否已处理或正在处理
                 foreach (var stageLine in stage.ApprovalStageLines)
                 {
@@ -114,7 +116,10 @@ namespace MagicBox.BusinessLogic
                     var approveStatus = approvalNote.ApproveStatus;
                     var approveComments = approvalNote.ApprovalComments;
                     var approveDatetime = approvalNote.ApprovalTime;
-
+                    foreach (var item in stageList)
+                    {
+                        item.ApproveStatus = Core.Data.Enumerator.emApproveStatus.Approved;
+                    }
                     stageObj.ApproveStatus = approveStatus;
                     stageObj.ApproveConmments = approveComments;
                     stageObj.ApproveDatetime = approveDatetime;
@@ -130,16 +135,25 @@ namespace MagicBox.BusinessLogic
                         ApproveDatetime = approveDatetime
                     });
                 }
+
+                stageList.Add(stageObj);
+
                 #endregion
             }
             #endregion
             var allApprove = stageList.Where(key => key.Code != "First" && key.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Approved).Count();
+
+            Core.Data.Enumerator.emApproveStatus? status = null;
+            if (allApprove == 0)
+            {
+                status = Core.Data.Enumerator.emApproveStatus.Approved;
+            }
             //结束
             stageList.Add(new Stage
             {
                 Code = "Finish",
                 Name = "完成",
-                ApproveStatus = allApprove == 0 ? Core.Data.Enumerator.emApproveStatus.Approved : Core.Data.Enumerator.emApproveStatus.Pending
+                ApproveStatus = status
             });
             return stageList;
         }
@@ -158,7 +172,8 @@ namespace MagicBox.BusinessLogic
             public IList<StageUser> stageUserList { get { return _stageUserList; } }
             public DateTime? ApproveDatetime { get; set; }
 
-            public MagicBoxEnumerator.emApproveStatus ApproveStatus { get; set; }
+            [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+            public MagicBoxEnumerator.emApproveStatus? ApproveStatus { get; set; }
 
             public string ApproveConmments { get; set; }
         }
@@ -169,7 +184,7 @@ namespace MagicBox.BusinessLogic
             public string UserName { get; set; }
 
             [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-            public MagicBoxEnumerator.emApproveStatus ApproveStatus { get; set; }
+            public MagicBoxEnumerator.emApproveStatus? ApproveStatus { get; set; }
 
             public string ApproveComments { get; set; }
             public DateTime? ApproveDatetime { get; set; }
