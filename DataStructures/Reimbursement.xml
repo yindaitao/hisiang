@@ -139,6 +139,7 @@
       <Field Name="VehicleManagementCode" Description="费用车辆Code" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="VehicleManagementName" Description="费用车辆名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="VehicleManagement" ShowField="Name" LeftField="VehicleManagementCode"  RightField="Code"/>
       <Field Name="InvDepartment" Description="所属部门" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="VoucherNo" Description="凭证号" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
     </Table>
     <!--报销明细子表-->
     <Table Name="ReimbursementLine" Description="费用报销明细" Type="DocumentLine"  ClassName="ReimbursementLine" CollectionClassName="ReimbursementLines">

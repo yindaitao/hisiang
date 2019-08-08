@@ -256,6 +256,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.Int32? OriginalDocEntry { get; set; }
 
+        /// <summary>
+        /// 凭证号
+        /// </summary>
+        System.String VoucherNo { get; set; }
+
         #endregion
         #region Collection
 

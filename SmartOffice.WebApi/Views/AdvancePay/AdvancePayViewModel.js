@@ -369,6 +369,11 @@ define(['Enumerator', 'AdvancePayModel', 'ChooseFormList', 'AdvPayRqtUseLogViewM
                     try {
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
+                                //完结前验证
+                                if (Common.Utilities.isEmpty(self.AdvancePay.VoucherNo())) {
+                                    app.message("凭证号不能为空！");
+                                    return false;
+                                }
                                 app.loading(true);
                                 self.AdvancePay.Canceled("No");
                                 self.AdvancePay.Closed("Yes");

@@ -150,10 +150,15 @@ namespace SmartOffice.Models
         /// 复核人名称
         /// </summary>
         System.String  InspectUserName { get; set; }
-        
+
+        /// <summary>
+        /// 凭证号
+        /// </summary>
+        System.String VoucherNo { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 还款明细行集合
         /// </summary>

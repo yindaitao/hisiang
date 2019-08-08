@@ -448,6 +448,11 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                     try {
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
+                                //完结前验证
+                                if (Common.Utilities.isEmpty(self.Reimbursement.VoucherNo())) {
+                                    app.message("凭证号不能为空！");
+                                    return false;
+                                }
                                 app.loading(true);
                                 self.Reimbursement.Canceled("No");
                                 self.Reimbursement.Closed("Yes");
