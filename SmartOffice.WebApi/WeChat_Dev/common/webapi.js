@@ -1,4 +1,4 @@
-var websiteUrl = "https://so.magicdata.co";
+var websiteUrl = "http://203.100.82.47:11274";//https://so.magicdata.co";
 /* http://localhost:60201 */
 /* http://oa.magicbox.net.cn */
 /* http://192.168.0.109:8080 */
