@@ -16,9 +16,9 @@
                         <div class="row">
                             <!-- ko if:ApprovalNote.ApproveType()==="External" -->
                             <div class="row">
-                                <div data-bind="html:ApprovalNote.RequestContent"></div>
-                                <hr />
+                                <textarea class="form-control" rows="5" data-bind="text:ApprovalNote.RequestContent"></textarea>
                             </div>
+                            <hr />
                             <!-- /ko -->
                             <div class="row">
                                 <div class="mt-element-step">
