@@ -650,8 +650,43 @@ namespace MagicBox.BusinessLogic
             {
                 case "FRP-Payment":
 
+                    var frpUrl = System.Configuration.ConfigurationManager.AppSettings["frpUrl"];
+                    var frpUser = System.Configuration.ConfigurationManager.AppSettings["frpUser"];
+                    var frpPwd = System.Configuration.ConfigurationManager.AppSettings["frpPwd"];
+
+                    MagicBox.Common.WebApi.WebApiMethod.WebApiURL = frpUrl;
+                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUser, frpPwd))
+                    {
+                        var obj = new
+                        {
+                            DocSerialNo = entity.BusinessOrderNo,
+                            ApproveStatus = entity.ApproveStatus.ToString()
+                        };
+                        var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod("api/PaymentRequest/Approve", json, "application/json", true);
+                        try
+                        {
+                            var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                            if (result.RecordCount <= 0)
+                            {
+                                throw new Exception(result.data.ToString());
+                            }
+                        }
+                        catch
+                        {
+                            throw new Exception(resultJson);
+                        }
+                    }
+
                     break;
             }
+        }
+
+        internal class resultClass
+        {
+
+            public int RecordCount { get; set; }
+            public object data { get; set; }
         }
 
         /// <summary>
