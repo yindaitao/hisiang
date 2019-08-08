@@ -139,10 +139,7 @@
 				})
 			},
 			getStages: async function() {
-				var ajaxJSON = {
-					objType: "BorrowRequest",
-					FieldValue: this.itemData.DocEntry
-				};
+                var ajaxJSON = {approveNoteEntry: this.itemData.DocEntry};
 				var _this = this;
 				this.$mbservices.Request(this.$webapi.getStages, 'POST', ajaxJSON, function(succ) {
 					_this.numList = succ.data;

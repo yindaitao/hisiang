@@ -308,10 +308,7 @@
 				}, er => {})
 			},
 			getStages: async function() {
-				var ajaxJSON = {
-					objType: "ReimbursementRequest",
-					FieldValue: this.itemData.BusinessOrderNo
-				};
+                var ajaxJSON = {approveNoteEntry: this.itemData.BusinessOrderNo};
 				var _this = this;
 				_this.numList = [];
 				this.$mbservices.Request(this.$webapi.getStages, 'POST', ajaxJSON, function(succ) {
