@@ -18,9 +18,12 @@
                 class="cu-list menu sm-border"
                 v-if="isOrder"
             >
-                <view class="cu-item">
-                    <view class="action">
-                        {{appNote.RequestContent}}
+                <view class="bg-white padding">
+                    <view class="cu-form-group">
+                        <text
+                            maxlength="-1"
+                            disabled="disabled"
+                        >{{appNote.RequestContent}}</text>
                     </view>
                 </view>
             </view>
@@ -75,9 +78,7 @@
                     <text class="icon-title text-orange"></text> 审批操作
                 </view>
             </view>
-            <view
-                class="bg-white padding"
-            >
+            <view class="bg-white padding">
                 <view class="cu-form-group">
                     <textarea
                         data-placeholder="在此输入审批意见"
@@ -89,9 +90,7 @@
                     ></textarea>
                 </view>
             </view>
-            <view
-                class="cu-bar bg-white solid-bottom solid-top"
-            >
+            <view class="cu-bar bg-white solid-bottom solid-top">
                 <view class="action">
 
                 </view>
@@ -166,7 +165,9 @@ export default {
                                     uni.showToast({
                                         title: "" + retsucc.data
                                     });
-                                    _this.getApprovalStages(retsucc.data.DocEntry);
+                                    _this.getApprovalStages(
+                                        retsucc.data.DocEntry
+                                    );
                                     return false;
                                 }
                                 _this.$mbservices.setIsRefresh(true);
@@ -228,7 +229,7 @@ export default {
                 },
                 errItem => {}
             );
-           _this.getApprovalStages(DocEntry);
+            _this.getApprovalStages(DocEntry);
         }
     },
     onLoad(e) {
