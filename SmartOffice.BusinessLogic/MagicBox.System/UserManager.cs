@@ -54,7 +54,7 @@ namespace MagicBox.BusinessLogic
         /// <returns></returns>
         public IUser Login(int userId)
         {
-            return  GetUser(userId);
+            return GetUser(userId);
         }
         /// <summary>
         /// 
@@ -146,21 +146,27 @@ namespace MagicBox.BusinessLogic
         /// <param name="openId"></param>
         public void WeChatBinding(int userId, string openId)
         {
-            var cri = new Criteria();
-            var con = cri.Conditions.New();
-            con.FieldName = "UserId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = userId;
-            var parser = new BusinessObjectParser();
-            var result = parser.Search<IUser>(cri);
-            if (result.ResultFlag)
+            try
             {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "UserId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = userId;
+                var parser = new BusinessObjectParser();
+                var result = parser.Search<IUser>(cri);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 var user = result.BusinessObjects.FirstOrDefault();
                 if (user != null)
                 {
                     user.WechatOpenID = openId;
-                    parser.Save<IUser>(user);
+                    var saveResult = parser.Save<IUser>(user);
+                    if (saveResult.ResultFlag == false) throw new Exception(saveResult.ResultMessage);
                 }
+            }
+            catch (Exception ex)
+            {
+                MagicBox.Log.Logger.Writer(ex);
             }
         }
 

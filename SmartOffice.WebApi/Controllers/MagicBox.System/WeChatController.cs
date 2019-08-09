@@ -351,6 +351,9 @@ namespace MagicBox.Controllers
                     {
                         //订阅、关注
                         case "subscribe":
+                            Logger.Writer("=======================================================================");
+                            Logger.Writer(entity.EventKey);
+                            Logger.Writer("=======================================================================");
                             if (string.IsNullOrEmpty(entity.EventKey))
                             {
                                 #region 不还参数的关注
@@ -419,6 +422,7 @@ namespace MagicBox.Controllers
                 if (int.TryParse(str, out userId) == false) return;
                 var openId = entity.FromUserName;
                 var manager = new UserManager();
+                Logger.Writer("openId:" + openId);
                 manager.WeChatBinding(Convert.ToInt32(userId), openId);
             }
         }

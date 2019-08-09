@@ -585,8 +585,8 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                         var intvalue = -1;
                                         intvalue = setInterval(function () {
                                             try {
-                                                $.ajax("api/User/GetOpenId", app.user.userId(), function (result) {
-                                                    if (isEmpty(result) === false) {
+                                                Common.Utilities.ajax("api/User/GetOpenId", app.user.userId(), function (result) {
+                                                    if (Common.Utilities.isEmpty(result) === false) {
                                                         clearInterval(intvalue);
                                                         _self.closing();
                                                     }
