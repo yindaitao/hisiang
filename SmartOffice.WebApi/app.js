@@ -480,7 +480,11 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                 self.ConnectWebSocketServer = function (userId, userName) {
                     var query = userId + guid() + "-" + userId + "-" + userName;
                     try {
-                        self.socket = new WebSocket('ws://' + window.location.hostname + ':' + window.location.port + "/Handler.ashx?query=" + query);
+                        var protocal = "ws://";
+                        if (location.protocol === "https:") {
+                            protocal = "wss://";
+                        }
+                        self.socket = new WebSocket(protocal + window.location.hostname + ':' + window.location.port + "/Handler.ashx?query=" + query);
                     }
                     catch (e) {
                         alert("浏览器不支持，请使用【Chrome - 谷歌浏览器】！");
