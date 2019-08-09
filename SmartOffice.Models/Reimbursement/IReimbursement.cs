@@ -215,10 +215,15 @@ namespace SmartOffice.Models
         /// 所属部门
         /// </summary>
         System.String  InvDepartment { get; set; }
-        
+
+        /// <summary>
+        /// 凭证号
+        /// </summary>
+        System.String VoucherNo { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 费用报销明细集合
         /// </summary>

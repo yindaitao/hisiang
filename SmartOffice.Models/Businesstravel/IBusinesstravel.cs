@@ -222,10 +222,15 @@ namespace SmartOffice.Models
         /// 所属部门
         /// </summary>
         System.String  InvDepartment { get; set; }
-        
+
+        /// <summary>
+        /// 凭证号
+        /// </summary>
+        System.String VoucherNo { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 差旅费申请明细集合
         /// </summary>

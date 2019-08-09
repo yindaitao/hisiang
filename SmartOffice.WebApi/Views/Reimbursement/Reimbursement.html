@@ -68,6 +68,16 @@
                                 <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:Reimbursement.ApprovalCount()"></span>次审批</span>
                             </div>
                             <!-- /ko -->
+                            <div class="col-sm-2">
+                                <div class="col-sm-3">
+                                    <label class="control-label">凭证号</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:Reimbursement.VoucherNo,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <hr>
                         <div class="row" data-bind="allDisable:OrderEdit">

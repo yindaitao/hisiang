@@ -296,6 +296,11 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                     try {
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
+                                //完结前验证
+                                if (Common.Utilities.isEmpty(self.Repayment.VoucherNo())) {
+                                    app.message("凭证号不能为空！");
+                                    return false;
+                                }
                                 app.loading(true);
                                 self.Repayment.Canceled("No");
                                 self.Repayment.Closed("Yes");

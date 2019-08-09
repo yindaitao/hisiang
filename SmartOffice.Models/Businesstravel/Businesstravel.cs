@@ -618,7 +618,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvDepartment"); }
             set { this.SetPropertyValue<System.String>("InvDepartment", value); }
         }
-        
+
+        /// <summary>
+        /// 凭证号
+        /// </summary>
+        [PropertyMapping(FieldName = "VoucherNo", DbType = typeof(String))]
+        public System.String VoucherNo
+        {
+            get { return this.GetPropertyValue<System.String>("VoucherNo"); }
+            set { this.SetPropertyValue<System.String>("VoucherNo", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

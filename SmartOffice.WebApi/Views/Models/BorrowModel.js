@@ -745,6 +745,21 @@ define([], function () {
                 }
             }, self.OriginalDocEntry);
 
+		    //凭证号
+            self.VoucherNo = ko.observable(entity.VoucherNo);
+            self.VoucherNo.subscribe(function (oldValue) {
+                //todo
+            }, self.VoucherNo, "beforeChange");
+            self.VoucherNo.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.VoucherNo);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

@@ -650,6 +650,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 凭证号
+        /// </summary>
+        [PropertyMapping(FieldName = "VoucherNo", DbType = typeof(String))]
+        public System.String VoucherNo
+        {
+            get { return this.GetPropertyValue<System.String>("VoucherNo"); }
+            set { this.SetPropertyValue<System.String>("VoucherNo", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
