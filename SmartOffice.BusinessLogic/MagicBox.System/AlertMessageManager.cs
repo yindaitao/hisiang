@@ -218,11 +218,11 @@ namespace MagicBox.BusinessLogic
             /// <summary>
             /// 公众号Id
             /// </summary>
-            var appId = System.Configuration.ConfigurationManager.AppSettings["appId_OfficialAccounts"];
+            var appId = System.Configuration.ConfigurationManager.AppSettings["appId"];
             /// <summary>
             /// 公众号
             /// </summary>
-            var appSecret = System.Configuration.ConfigurationManager.AppSettings["appSecret_OfficialAccounts"];
+            var appSecret = System.Configuration.ConfigurationManager.AppSettings["appSecret"];
 
             /// <summary>
             /// 小程序

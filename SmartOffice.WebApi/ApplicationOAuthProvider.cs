@@ -78,8 +78,8 @@ namespace MagicBox.Providers
                     {
                         //公众号
                         case emWeChat.OfficialAccounts:
-                            appId = ConfigurationManager.AppSettings["appId_OfficialAccounts"];
-                            appSecret = ConfigurationManager.AppSettings["appSecret_OfficialAccounts"];
+                            appId = ConfigurationManager.AppSettings["appId"];
+                            appSecret = ConfigurationManager.AppSettings["appSecret"];
                             var url = string.Format("https://api.weixin.qq.com/sns/jscode2session?appid={0}&secret={1}&js_code={2}&grant_type=authorization_code", appId, appSecret, code);
                             var json = GetMethod(url);
                             var obj = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);

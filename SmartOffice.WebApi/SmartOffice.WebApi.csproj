@@ -311,6 +311,7 @@
     <Content Include="MagicBox.System\ReportViewer\ReportViewer.js" />
     <Content Include="MagicBox.System\Report\html\Report.html" />
     <Content Include="MagicBox.System\Report\js\Report.js" />
+    <Content Include="Platform\QRCode.html" />
     <Content Include="Scripts\jqgrid\css\jqgrid.css" />
     <Content Include="Scripts\jqgrid\grid.locale-cn.js" />
     <Content Include="Scripts\jqgrid\images\pagination_icons.png" />
@@ -567,9 +568,6 @@
     <Content Include="Content\fonts\glyphicons-halflings-regular.woff" />
     <Content Include="Content\fonts\glyphicons-halflings-regular.woff2" />
     <Content Include="Content\_bootstrap-datetimepicker.less" />
-    <Content Include="PersonalProfile\PersonalProfile.css" />
-    <Content Include="PersonalProfile\PersonalProfile.html" />
-    <Content Include="PersonalProfile\PersonalProfile.js" />
     <Content Include="Platform\selfPage.js" />
     <Content Include="plugins\font-awesome\fonts\fontawesome-webfont.eot" />
     <Content Include="plugins\font-awesome\fonts\fontawesome-webfont.ttf" />
@@ -1143,7 +1141,7 @@
     <Compile Include="Controllers\ReimbursementController.cs" />
     <Compile Include="Controllers\ExpendTypeController.cs" />
     <Compile Include="Controllers\ReimbursementTypeController.cs" />
-    <Compile Include="Controllers\WeChatController.cs" />
+    <Compile Include="Controllers\MagicBox.System\WeChatController.cs" />
     <Compile Include="Download\DownloadResult.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>

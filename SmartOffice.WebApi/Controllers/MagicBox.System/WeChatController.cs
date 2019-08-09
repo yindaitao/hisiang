@@ -1,5 +1,4 @@
-﻿using FreightForwarderResourcePlanning.BusinessLogic;
-using MagicBox.BusinessLogic;
+﻿using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
 using MagicBox.Log;
@@ -7,8 +6,6 @@ using MagicBox.Models;
 using MagicBox.WebApi;
 using MagicBox.WeChat;
 using Newtonsoft.Json;
-using SmartOffice.BusinessLogic.Common;
-using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -20,7 +17,7 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
 
-namespace SmartOffice.WebApi.Controllers
+namespace MagicBox.Controllers
 {
     /// <summary>
     /// WeChat
@@ -35,13 +32,28 @@ namespace SmartOffice.WebApi.Controllers
         [Zip]
         [HttpGet]
         [Route("api/WeChat/followQRCode")]
-        public string FollowQRCode()
+        public WebApiResponse FollowQRCode()
         {
             try
             {
-                var value = "follow:" + CurrentUserId.ToString();
-                var url = MagicBox.WeChat.SDK.CreateQRCode(600, value);
-                return url;
+                var userManager = new UserManager();
+                var user = userManager.Login(CurrentUserId);
+                var isWeChat = ConfigurationManager.AppSettings["isWeChat"];
+                if (string.IsNullOrEmpty(user.WechatOpenID) && Convert.ToBoolean(isWeChat))
+                {
+                    var value = "follow:" + CurrentUserId.ToString();
+                    var url = MagicBox.WeChat.SDK.CreateQRCode(600, value);
+                    return new WebApiResponse
+                    {
+                        RecordCount = 1,
+                        data = url
+                    };
+                }
+                return new WebApiResponse
+                {
+                    RecordCount = -1,
+                    data = null
+                };
             }
             catch (Exception ex)
             {
@@ -113,20 +125,19 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var url = "";
                 string code = System.Web.HttpContext.Current.Request.QueryString["code"];
-                string appId = ConfigurationManager.AppSettings["appId_OfficialAccounts"];
-                string appSecret = ConfigurationManager.AppSettings["appSecret_OfficialAccounts"];
+                string appId = ConfigurationManager.AppSettings["appId"];
+                string appSecret = ConfigurationManager.AppSettings["appSecret"];
                 var acessToken = SDK.GetWeChatAccessToken(appId, appSecret, code);
                 var openId = acessToken.openid;
                 var user = UserManager.GetUser(openId);
                 var MyCode = new Dictionary<string, string>()
                     {
-                        //{"", userId}//键名必须为空
                         { "UserID",user.UserId.ToString()},
                         { "NowDate",DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")},
                     };
                 //CryptoHelper helper = new CryptoHelper();
                 //string EncryptedCode = helper.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
-                DESEncrypt encrypt = new DESEncrypt();
+                var encrypt = new DESEncrypt();
                 string EncryptedCode = encrypt.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
                 Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(Request.RequestUri));
                 switch (type)

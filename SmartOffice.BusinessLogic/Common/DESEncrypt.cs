@@ -6,7 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FreightForwarderResourcePlanning.BusinessLogic
+namespace MagicBox.BusinessLogic
 {
     public class DESEncrypt
     {

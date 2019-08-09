@@ -60,5 +60,23 @@ namespace MagicBox.Controllers
             }
         }
 
+        /// <summary>
+        /// 获取用户的OpenId
+        /// </summary>
+        /// <param name="UserId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/User/GetOpenId")]
+        public string GetUserOpenId([FromBody]int UserId)
+        {
+            try
+            {
+                return UserManager.GetUser(UserId).WechatOpenID;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }

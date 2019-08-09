@@ -4,7 +4,6 @@
     paths: {
         Layout: "/Platform/Layout",
         MagicBoxGridview: "/components/MagicBox/gridView/js/MagicBox.GridView",
-        PersonalProfile: "/PersonalProfile/PersonalProfile",
         Menu: "/MagicBox.System/Menu/js/MenuViewModel",
         UserListViewModel: "/MagicBox.System/User/UserListViewModel",
         ChangedPassword: "/MagicBox.System/User/ChangedPassword",
@@ -24,13 +23,13 @@
         router: "router"
     }
 });
-define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewModel', 'ChangedPassword', 'OrganizationListViewModel', 'Authorization'
+define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassword', 'OrganizationListViewModel', 'Authorization'
     , 'ReportManager', 'ReportEditor', 'ReportViewer', 'InitializeViewModel', 'Debug',
     /*=====================================================================================*/
     "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
     "ChatViewModel", "selfPageViewModel"
 ],
-    function (Layout, MagicBoxGridview, PersonalProfile, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
+    function (Layout, MagicBoxGridview, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
         , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,
@@ -90,24 +89,6 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                     }).fail(function (error) {
                         app.navigateToLoggedOff();//注销系统
                     });
-                };
-
-                //个人概述
-                self.PersonalProfileEvent = function () {
-                    var modelId = app.newGuid("PersonalProfile");
-                    app.register({
-                        modelId: modelId,
-                        modelType: "PersonalProfile",
-                        htmlURL: "PersonalProfile/PersonalProfile.html",
-                        factory: PersonalProfile,
-                        initialize: function (mySelf) {
-                            mySelf.initialize();
-                        }
-                    });
-                    var options = {
-                        modelId: modelId,
-                    };
-                    app["navigateToPersonalProfile"](options);
                 };
 
                 //更改密码事件
@@ -426,6 +407,13 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                     app.ConnectWebSocketServer(app.user.userId(), app.user.userName());
                     /*================================================================================*/
 
+                    /*================================================================================*/
+                    /*
+                        加载微信二维码扫描
+                    */
+                    self.fallowQRCode();
+                    /*================================================================================*/
+
 
                 } catch (e) {
                     app.message(e);
@@ -474,7 +462,7 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
                             self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR" });
                             ko.utils.arrayForEach(_response.data, function (item, index) {
                                 if (item.AuthorizationCode === "304") {
-                                    
+
                                     self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
                                     self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
                                     self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Businesstravel", Relationship: "OR", BracketCloseNum: "1" });
@@ -562,5 +550,66 @@ define(['Layout', 'MagicBoxGridview', 'PersonalProfile', 'Menu', 'UserListViewMo
             self.unreadRecordChatCounter = ko.observable(0);
 
             self.selfPage = new selfPageViewModel(app);
+
+            //加载二维码
+            self.fallowQRCode = function () {
+                try {
+                    $.ajax("api/WeChat/followQRCode", {
+                        type: "GET"
+                    }).done(function (result) {
+                        if (result.RecordCount === 1) {
+
+                            var htmlContent = Common.Utilities.getHtmlString("Platform/QRCode.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+
+                            var args = {
+                                init: {
+                                    htmlContent: htmlContent,
+                                    data: {
+                                        QRCodeURL: ko.observable(result.data)
+                                    },
+                                    bindEventHandle: {
+
+                                        cancel: function () {
+                                            var thisSelf = this;
+                                            // 执行一些动作...
+                                            clearInterval(intvalue);
+                                            thisSelf.closing();
+                                        }
+                                    },
+                                    initialize: function (msgSelf) {
+                                        var _self = msgSelf;
+                                        var intvalue = -1;
+                                        intvalue = setInterval(function () {
+                                            try {
+                                                $.ajax("api/User/GetOpenId", app.user.userId(), function (result) {
+                                                    if (isEmpty(result) === false) {
+                                                        clearInterval(intvalue);
+                                                        _self.closing();
+                                                    }
+                                                });
+                                            }
+                                            catch (e) {
+                                                clearInterval(intvalue);
+                                                _self.closing();
+                                            }
+                                        }, 1000);
+                                    }
+                                }
+                            };
+                            Common.message.ShowNoTitle(app, args);
+
+                        }
+                    }).fail(function (error) {
+                        app.message(error);
+                    });
+
+                } catch (e) {
+                    app.message(e);
+                }
+            }
         }
     });
