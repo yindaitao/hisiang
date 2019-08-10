@@ -69,7 +69,7 @@
                                     <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active">
                                         <div class="panel-tab ApprovalTemplate-panel-tab">
                                             <div class="row">
-                                                <button type="button" class="btn btn-default  btn-xs" data-bind="click: newLine">添加行</button>
+                                                <button type="button" class="btn btn-default  btn-xs" data-bind="click: newLine">选择流程发起人</button>
                                                 <button type="button" class="btn btn-default  btn-xs" data-bind="click: newDelete">删除行</button>
                                                 <hr />
                                             </div>
@@ -85,22 +85,8 @@
                                                     <tbody data-bind="foreach:ApprovalTemplateOriginators">
                                                         <tr>
                                                             <td data-bind="text:$index()+1"></td>
-                                                            <td width="120">
-                                                                <my-inputselectbox params="vm:$parent,
-                                                                       element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1),
-                                                                       bindField:UserName,
-                                                                       selectEvent:$parent.selectedUserEvent.bind($data,$data,null),
-                                                                       changedEvent:$parent.changeUserEvent.bind($data,$data)">
-                                                                </my-inputselectbox>
-                                                            </td>
-                                                            <td width="120">
-                                                                <my-inputselectbox params="vm:$parent,
-                                                                       element:'HtmlStringTemplate-inputselectbox-UserId-'+($index()+1),
-                                                                       bindField:OrganizationName,
-                                                                       selectEvent:$parent.selectedUserEvent.bind($data,$data,null),
-                                                                       changedEvent:$parent.changeUserEvent.bind($data,$data)">
-                                                                </my-inputselectbox>
-                                                            </td>
+                                                            <td width="120" data-bind="text:UserName"></td>
+                                                            <td width="120" data-bind="text:OrganizationName"></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -149,7 +135,8 @@
                                                     <h3><span class="label label-success">提示：</span></h3>
                                                     <h5><strong><span class="badge badge-info">1</span>此外可以添加SQL语句控制单据是否进行审批流。</strong></h5>
                                                     <h5><strong><span class="badge badge-info">2</span>获取当前单据号可以添加<span class="label label-warning">“{key}”。</span></strong></h5>
-                                                    <h5><strong><span class="badge badge-info">3</span>查询条件值≤0时不进行审批。</strong></h5>
+                                                    <h5><strong><span class="badge badge-info">3</span>获取当前单据参考值<span class="label label-warning">“{ref1~5}”。</span></strong></h5>
+                                                    <h5><strong><span class="badge badge-info">4</span>查询条件值≤0时不进行审批。</strong></h5>
                                                 </div>
                                             </div>
                                         </div>
