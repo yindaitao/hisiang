@@ -28,37 +28,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dlls", "Dlls", "{0F3C4D88-A
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStructures", "{11E37FE2-FA62-4165-BBDA-071C890B8390}"
 	ProjectSection(SolutionItems) = preProject
-		DataStructures\AdvancePay.xml = DataStructures\AdvancePay.xml
-		DataStructures\AdvancePayRequest.xml = DataStructures\AdvancePayRequest.xml
-		DataStructures\AdvPayRqtUseLog.xml = DataStructures\AdvPayRqtUseLog.xml
 		DataStructures\Backlog.xml = DataStructures\Backlog.xml
-		DataStructures\Borrow.xml = DataStructures\Borrow.xml
-		DataStructures\BorrowRequest.xml = DataStructures\BorrowRequest.xml
-		DataStructures\Businesstravel.xml = DataStructures\Businesstravel.xml
-		DataStructures\BusinesstravelRequest.xml = DataStructures\BusinesstravelRequest.xml
 		DataStructures\Company.xml = DataStructures\Company.xml
 		DataStructures\CompanyHistory.xml = DataStructures\CompanyHistory.xml
 		DataStructures\CompanyReview.xml = DataStructures\CompanyReview.xml
-		DataStructures\CostType.xml = DataStructures\CostType.xml
 		DataStructures\Employee.xml = DataStructures\Employee.xml
-		DataStructures\Expend.xml = DataStructures\Expend.xml
-		DataStructures\ExpendRequest.xml = DataStructures\ExpendRequest.xml
-		DataStructures\ExpendType.xml = DataStructures\ExpendType.xml
-		DataStructures\Leave.xml = DataStructures\Leave.xml
-		DataStructures\LeaveRequest.xml = DataStructures\LeaveRequest.xml
-		DataStructures\PrintReport.xml = DataStructures\PrintReport.xml
 		DataStructures\Recruit.xml = DataStructures\Recruit.xml
-		DataStructures\Reimbursement.xml = DataStructures\Reimbursement.xml
-		DataStructures\ReimbursementRequest.xml = DataStructures\ReimbursementRequest.xml
-		DataStructures\ReimbursementType.xml = DataStructures\ReimbursementType.xml
-		DataStructures\Repayment.xml = DataStructures\Repayment.xml
-		DataStructures\RepaymentRequest.xml = DataStructures\RepaymentRequest.xml
 		DataStructures\Role.xml = DataStructures\Role.xml
-		DataStructures\Salary.xml = DataStructures\Salary.xml
-		DataStructures\SalaryItem.xml = DataStructures\SalaryItem.xml
-		DataStructures\View_CheckUserInfoForDividing.xml = DataStructures\View_CheckUserInfoForDividing.xml
-		DataStructures\View_RepaymentBorrowDetailLine.xml = DataStructures\View_RepaymentBorrowDetailLine.xml
-		DataStructures\WorkRecord.xml = DataStructures\WorkRecord.xml
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SqlScript", "SqlScript", "{81D795EC-7BCF-400B-A7B7-5D60BB3731CC}"
@@ -89,22 +65,69 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 		DataStructures\MagicBox.System\Initialize.xml = DataStructures\MagicBox.System\Initialize.xml
 		DataStructures\MagicBox.System\Menu.xml = DataStructures\MagicBox.System\Menu.xml
 		DataStructures\MagicBox.System\Organization.xml = DataStructures\MagicBox.System\Organization.xml
+		DataStructures\MagicBox.System\PrintReport.xml = DataStructures\MagicBox.System\PrintReport.xml
 		DataStructures\MagicBox.System\Report.xml = DataStructures\MagicBox.System\Report.xml
 		DataStructures\MagicBox.System\Role.xml = DataStructures\MagicBox.System\Role.xml
 		DataStructures\MagicBox.System\User.xml = DataStructures\MagicBox.System\User.xml
 	EndProjectSection
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataBase", "DataBase", "{9ABCC6C3-92ED-4395-A685-4A319813D95D}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataDictionary", "DataDictionary", "{9ABCC6C3-92ED-4395-A685-4A319813D95D}"
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\DataDictionary\Base_DataDictionary.xml = DataStructures\DataDictionary\Base_DataDictionary.xml
 		DataStructures\DataDictionary\Base_DataDictionaryDetail.xml = DataStructures\DataDictionary\Base_DataDictionaryDetail.xml
-		DataStructures\DataDictionary\BranchSetting - 副本.xml = DataStructures\DataDictionary\BranchSetting - 副本.xml
 		DataStructures\DataDictionary\BranchSetting.xml = DataStructures\DataDictionary\BranchSetting.xml
+		DataStructures\DataDictionary\CostType.xml = DataStructures\DataDictionary\CostType.xml
+		DataStructures\DataDictionary\ExpendType.xml = DataStructures\DataDictionary\ExpendType.xml
+		DataStructures\DataDictionary\ReimbursementType.xml = DataStructures\DataDictionary\ReimbursementType.xml
 		DataStructures\DataDictionary\Vat.xml = DataStructures\DataDictionary\Vat.xml
 		DataStructures\DataDictionary\VehicleManagement.xml = DataStructures\DataDictionary\VehicleManagement.xml
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.Utilities", "SmartOffice.Utilities\SmartOffice.Utilities.csproj", "{4D703E97-8F0D-4473-ADBC-D534625C3BAF}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26A07B-431F-4FB6-965C-E97791938F66}"
+	ProjectSection(SolutionItems) = preProject
+		DataStructures\Finance\AdvancePay.xml = DataStructures\Finance\AdvancePay.xml
+		DataStructures\Finance\AdvPayRqtUseLog.xml = DataStructures\Finance\AdvPayRqtUseLog.xml
+		DataStructures\Finance\Borrow.xml = DataStructures\Finance\Borrow.xml
+		DataStructures\Finance\Businesstravel.xml = DataStructures\Finance\Businesstravel.xml
+		DataStructures\Finance\Expend.xml = DataStructures\Finance\Expend.xml
+		DataStructures\Finance\Reimbursement.xml = DataStructures\Finance\Reimbursement.xml
+		DataStructures\Finance\Repayment.xml = DataStructures\Finance\Repayment.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Request", "Request", "{1789D315-32BF-4C30-AD5D-035AAAC5FF8E}"
+	ProjectSection(SolutionItems) = preProject
+		DataStructures\Request\AdvancePayRequest.xml = DataStructures\Request\AdvancePayRequest.xml
+		DataStructures\Request\BorrowRequest.xml = DataStructures\Request\BorrowRequest.xml
+		DataStructures\Request\BusinesstravelRequest.xml = DataStructures\Request\BusinesstravelRequest.xml
+		DataStructures\Request\ExpendRequest.xml = DataStructures\Request\ExpendRequest.xml
+		DataStructures\Request\ReimbursementRequest.xml = DataStructures\Request\ReimbursementRequest.xml
+		DataStructures\Request\RepaymentRequest.xml = DataStructures\Request\RepaymentRequest.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Salary", "Salary", "{101D5D9B-F2D4-4F32-A353-DEB5A2128796}"
+	ProjectSection(SolutionItems) = preProject
+		DataStructures\Salary\Salary.xml = DataStructures\Salary\Salary.xml
+		DataStructures\Salary\SalaryItem.xml = DataStructures\Salary\SalaryItem.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Attendance", "Attendance", "{47DED581-1C90-4047-9D37-2E3E2D6E2F7A}"
+	ProjectSection(SolutionItems) = preProject
+		DataStructures\Attendance\ExtraWork.xml = DataStructures\Attendance\ExtraWork.xml
+		DataStructures\Attendance\Goout.xml = DataStructures\Attendance\Goout.xml
+		DataStructures\Attendance\HolidayType.xml = DataStructures\Attendance\HolidayType.xml
+		DataStructures\Attendance\Leave.xml = DataStructures\Attendance\Leave.xml
+		DataStructures\Attendance\Schedule.xml = DataStructures\Attendance\Schedule.xml
+		DataStructures\Attendance\Travel.xml = DataStructures\Attendance\Travel.xml
+		DataStructures\Attendance\WorkRecord.xml = DataStructures\Attendance\WorkRecord.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF-41E4-4A07-B92D-10E2344E0E68}"
+	ProjectSection(SolutionItems) = preProject
+		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
+		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -139,6 +162,11 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{0865E06C-C300-4B9C-A3A7-F1D6CF8068B2} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
 		{9ABCC6C3-92ED-4395-A685-4A319813D95D} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
+		{2E26A07B-431F-4FB6-965C-E97791938F66} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
+		{1789D315-32BF-4C30-AD5D-035AAAC5FF8E} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
+		{101D5D9B-F2D4-4F32-A353-DEB5A2128796} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
+		{47DED581-1C90-4047-9D37-2E3E2D6E2F7A} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
+		{442715BF-41E4-4A07-B92D-10E2344E0E68} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {666CEBB7-804C-4C55-83FC-7CFACC6C4C2A}
