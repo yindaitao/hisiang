@@ -28,10 +28,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dlls", "Dlls", "{0F3C4D88-A
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStructures", "{11E37FE2-FA62-4165-BBDA-071C890B8390}"
 	ProjectSection(SolutionItems) = preProject
-		DataStructures\Backlog.xml = DataStructures\Backlog.xml
 		DataStructures\Company.xml = DataStructures\Company.xml
 		DataStructures\CompanyHistory.xml = DataStructures\CompanyHistory.xml
 		DataStructures\CompanyReview.xml = DataStructures\CompanyReview.xml
+		DataStructures\Contract.xml = DataStructures\Contract.xml
 		DataStructures\Employee.xml = DataStructures\Employee.xml
 		DataStructures\Recruit.xml = DataStructures\Recruit.xml
 		DataStructures\Role.xml = DataStructures\Role.xml
@@ -125,6 +125,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Attendance", "Attendance", 
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF-41E4-4A07-B92D-10E2344E0E68}"
 	ProjectSection(SolutionItems) = preProject
+		DataStructures\Views\Backlog.xml = DataStructures\Views\Backlog.xml
 		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
 		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
 	EndProjectSection
