@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmartOffice.BusinessLogic
+namespace MagicBox.BusinessLogic
 {
     /// <summary>
     /// 组织机构树

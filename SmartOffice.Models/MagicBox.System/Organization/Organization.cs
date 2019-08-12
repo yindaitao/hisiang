@@ -4,8 +4,9 @@ using System.Linq;
 using System.Text;
 using MagicBox;
 using MagicBox.Core;
+using MagicBox.Core.Data;
 
-namespace SmartOffice.Models
+namespace MagicBox.Models
 {
     /// <summary>
     /// 组织架构
@@ -211,24 +212,24 @@ namespace SmartOffice.Models
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        public Enumerator.emUIStatus UIStatus
+        public MagicBoxEnumerator.emUIStatus UIStatus
         {
             get
             {
-                var uistatus = Enumerator.emUIStatus.Original;
+                var uistatus = MagicBoxEnumerator.emUIStatus.Original;
                 switch ((this as IBusinessObjectStatus).Status)
                 {
                     case emBusinessObjectStatus.Original:
-                        uistatus = Enumerator.emUIStatus.Original;
+                        uistatus = MagicBoxEnumerator.emUIStatus.Original;
                         break;
                     case emBusinessObjectStatus.New:
-                        uistatus = Enumerator.emUIStatus.New;
+                        uistatus = MagicBoxEnumerator.emUIStatus.New;
                         break;
                     case emBusinessObjectStatus.Update:
-                        uistatus = Enumerator.emUIStatus.Modify;
+                        uistatus = MagicBoxEnumerator.emUIStatus.Modify;
                         break;
                     case emBusinessObjectStatus.Delete:
-                        uistatus = Enumerator.emUIStatus.Delete;
+                        uistatus = MagicBoxEnumerator.emUIStatus.Delete;
                         break;
                 }
                 return uistatus;
@@ -237,16 +238,16 @@ namespace SmartOffice.Models
             {
                 switch (value)
                 {
-                    case Enumerator.emUIStatus.New:
+                    case MagicBoxEnumerator.emUIStatus.New:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.New;
                         break;
-                    case Enumerator.emUIStatus.Delete:
+                    case MagicBoxEnumerator.emUIStatus.Delete:
                         (this as IBusinessObjectBase).Delete();
                         break;
-                    case Enumerator.emUIStatus.Modify:
+                    case MagicBoxEnumerator.emUIStatus.Modify:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Update;
                         break;
-                    case Enumerator.emUIStatus.Original:
+                    case MagicBoxEnumerator.emUIStatus.Original:
                         (this as IBusinessObjectStatus).Status = emBusinessObjectStatus.Original;
                         break;
                 }

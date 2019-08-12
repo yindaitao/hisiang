@@ -1,8 +1,6 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.Core;
 using MagicBox.Models;
-using SmartOffice.BusinessLogic;
-using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,25 +63,7 @@ namespace MagicBox.BusinessLogic
                 data = aimEntity
             };
         }
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="uiEntities"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public new WebApiResponse Save(IOrganization Entity, int currentUserId)
-        {
-            var parser = new BusinessObjectParser();
-            try
-            {
-                var result = Save(parser, Entity);
-                return result;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
+
         /// <summary>
         /// 删除部门
         /// </summary>
@@ -119,8 +99,8 @@ namespace MagicBox.BusinessLogic
                 parser = new BusinessObjectParser();
                 var OrganizationResults = parser.Search<Organization>(cri_O);
                 var OrganizationObj = OrganizationResults.BusinessObjects.FirstOrDefault();
-                OrganizationObj.UIStatus = SmartOffice.Enumerator.emUIStatus.Delete;
-                var result = Save(parser, OrganizationObj);
+                OrganizationObj.UIStatus = MagicBoxEnumerator.emUIStatus.Delete;
+                var result = Save(OrganizationObj, currentUserId, parser);
                 return result;
             }
             catch (Exception ex)

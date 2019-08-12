@@ -5,6 +5,7 @@ using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Web.Http;
+using MagicBox.Common.WebApi;
 
 namespace SmartOffice.Controllers
 {

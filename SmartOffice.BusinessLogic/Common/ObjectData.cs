@@ -1,5 +1,4 @@
 ﻿using MagicBox.Core;
-using MagicBox.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,8 +20,13 @@ namespace MagicBox.BusinessLogic
         public delegate void ApproveDelegate(string tableName);
 
 
-
-        public void SaveApprove(BusinessObjectParser parser, IDI diEntity, int currentUserId)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="diEntity"></param>
+        /// <param name="currentUserId"></param>
+        public void SaveInApprove(BusinessObjectParser parser, IDI diEntity, int currentUserId)
         {
             #region sava & approve
             parser.BeginTransaction();

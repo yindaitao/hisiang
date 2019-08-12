@@ -1,4 +1,4 @@
-﻿using MagicBox.BusinessLogic;
+﻿using MagicBox.Common.WebApi;
 using MagicBox.Common.WebApi;
 using MagicBox.WebApi;
 using System;

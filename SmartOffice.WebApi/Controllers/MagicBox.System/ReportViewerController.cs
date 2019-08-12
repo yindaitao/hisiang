@@ -1,5 +1,4 @@
-﻿using MagicBox.Log;
-using MagicBox.Download;
+﻿using MagicBox.Download;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +10,6 @@ using MagicBox.WebApi;
 using MagicBox.Common.WebApi;
 using MagicBox.BusinessLogic;
 using MagicBox.Models;
-using MagicBox.Core;
 
 namespace MagicBox.Controllers
 {

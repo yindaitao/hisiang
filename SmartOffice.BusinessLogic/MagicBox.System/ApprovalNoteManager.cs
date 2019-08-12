@@ -5,8 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Data;
 using MagicBox.Models;
-using SmartOffice.Models;
-using SmartOffice.BusinessLogic.Common;
 using MagicBox.Log;
 using System.Reflection;
 

@@ -1,11 +1,10 @@
 ﻿using SmartOffice.BusinessLogic;
 using SmartOffice.Models;
-using MagicBox.Common.WebApi;
 using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Web.Http;
-using SmartOffice.Utilities;
+using MagicBox.Common.WebApi;
 
 namespace SmartOffice.Controllers
 {

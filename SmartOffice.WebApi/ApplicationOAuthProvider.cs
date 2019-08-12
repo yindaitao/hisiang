@@ -8,11 +8,9 @@ using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using System.Configuration;
-using MagicBox.WebApi;
 using static MagicBox.Common.WebApi.WebApiMethod;
 using System.IO;
 using Newtonsoft.Json;
-using SmartOffice.BusinessLogic.Common;
 
 namespace MagicBox.Providers
 {

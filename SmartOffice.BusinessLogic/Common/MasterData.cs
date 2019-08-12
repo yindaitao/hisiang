@@ -15,39 +15,19 @@ namespace MagicBox.BusinessLogic
     public abstract class MasterData<IDI> : ObjectData<IDI>
         where IDI : IBusinessObjectBase
     {
-        
 
 
         /// <summary>
-        /// 
+        /// 保存业务对象
         /// </summary>
-        /// <param name="request"></param>
-        /// <param name="DIToUI"></param>
-        /// <returns></returns>
-        public override WebApiResponse GetRecords(WebApiRequest request)
-        {
-            try
-            {
-                return base.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-
-                throw ex;
-            }
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="uiEntities"></param>
+        /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse Save(IDI diEntity, int currentUserId)
+        public WebApiResponse SaveInApprove(IDI diEntity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
 
-            SaveApprove(parser, diEntity, currentUserId);
+            SaveInApprove(parser, diEntity, currentUserId);
 
             return new WebApiResponse
             {
