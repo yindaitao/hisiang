@@ -939,6 +939,7 @@ group by BusinessType; ";
 
         /// <summary>
         /// 新建一个审批
+        /// 外部系统审批
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
@@ -952,6 +953,59 @@ group by BusinessType; ";
                 data = approveOrderEntry,
                 RecordCount = 1
             };
+        }
+
+        /// <summary>
+        /// 流程审批
+        /// </summary>
+        /// <param name="appContent"></param>
+        /// <returns></returns>
+        public WebApiResponse Approve(ApproveContent appContent)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = appContent.ApproveEntry;
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IApprovalNote>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            var an = result.BusinessObjects.FirstOrDefault();
+            an.ApproveStatus = appContent.status;
+            an.ApprovalComments = appContent.ApproveComment;
+            var response = Save(an as ApprovalNote);
+            if (response.RecordCount >= 1)
+            {
+                var appflow = an.DocEntry;
+                #region 获取单据状态 
+                var cria = new Criteria();
+                var conapl = cria.Conditions.New();
+                conapl.FieldName = "ApprovalNoteEntry";
+                conapl.Operation = emOperateSymbol.EQUAL;
+                conapl.ConditionValue = appflow;
+                var aolresult = parser.Search<IApprovalOrderLine>(cria);
+                if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
+                var aol = aolresult.BusinessObjects.FirstOrDefault();
+                cria = new Criteria();
+                conapl = cria.Conditions.New();
+                conapl.FieldName = "DocEntry";
+                conapl.Operation = emOperateSymbol.EQUAL;
+                conapl.ConditionValue = aol.DocEntry;
+                var aoresult = parser.Search<IApprovalOrder>(cria);
+                if (aoresult.ResultFlag == false) throw new Exception(aoresult.ResultMessage);
+                var ao = aoresult.BusinessObjects.FirstOrDefault();
+                if (ao.ApproveStatus != Core.Data.Enumerator.emApproveStatus.Pending)
+                {
+                    response.data = ao.DocEntry;
+                }
+                else
+                {
+                    var currentaol = ao.ApprovalOrderLines.Where(key => key.ApprovalNoteEntry > appflow).OrderBy(key => key.LineNum).FirstOrDefault();
+                    response.data = currentaol.ApprovalNoteEntry;
+                }
+                #endregion
+            }
+            return response;
         }
 
     }
@@ -1019,5 +1073,15 @@ group by BusinessType; ";
         public string ref3 { get; set; }
         public string ref4 { get; set; }
         public string ref5 { get; set; }
+    }
+
+    public class ApproveContent
+    {
+        public int ApproveEntry { get; set; }
+
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        public Core.Data.Enumerator.emApproveStatus status { get; set; }
+
+        public string ApproveComment { get; set; }
     }
 }

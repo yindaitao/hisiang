@@ -84,8 +84,10 @@ namespace MagicBox.Controllers
             }
         }
 
+        #region 外部系统使用
         /// <summary>
         /// 添加审批记录
+        /// 外部系统审批使用
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
@@ -104,6 +106,37 @@ namespace MagicBox.Controllers
             }
         }
 
+        /// <summary>
+        /// 外部系统根据审批记录单直接在外部系统里审批
+        /// </summary>
+        /// <param name="ApproveContent"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/ApprovalNote/Approve")]
+        public WebApiResponse Approve(ApproveContent appContent)
+        {
+            try
+            {
+                var manager = new ApprovalNoteManager();
+                //驻留内存
+                MagicBox.BusinessLogic.PermanentMemory.Instance(manager);
+
+                return manager.Approve(appContent);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        #endregion
+
+        #region test
+
+        /// <summary>
+        /// 测试使用
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
         [Route("api/ApprovalNote/ApporveFlow")]
         public WebApiResponse testApporveFlow()
@@ -127,7 +160,10 @@ namespace MagicBox.Controllers
             }
         }
 
-
+        /// <summary>
+        /// 测试使用
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
         [Route("api/ApprovalNote/ApporveFlow2")]
         public WebApiResponse testApporveFlow2()
@@ -150,5 +186,7 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        #endregion
     }
 }

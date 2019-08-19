@@ -11,48 +11,6 @@ namespace MagicBox.BusinessLogic
 {
     public class Common
     {
-        /// <summary>
-        /// 根据当前用户获取部门
-        /// </summary>
-        /// <param name="CurrentUserId"></param>
-        /// <returns></returns>
-        public static string[] GetCustomerId(int CurrentUserId)
-        {
-            var cri = new Criteria();
-            cri.QueryString = @"select CustomerId from Customer where Payee in (select EmployeeId from Employee where UserCode='{0}') or CreatorId='{0}'
-                                union
-                                select CustomerId from CustomerExerciser where ExerciserUserId in (select EmployeeId from Employee where UserCode='{0}')";
-            cri.QueryString = string.Format(cri.QueryString, CurrentUserId.ToString());
-
-            var parser = new BusinessObjectParser();
-            DataTable dt = parser.Search(cri);
-            string[] ary = Array.ConvertAll<System.Data.DataRow, string>(dt.Rows.Cast<DataRow>().ToArray(), r => r["CustomerId"].ToString());
-            return ary;
-            //string result = "'"+string.Join("','",ary)+"'";
-            //return result;
-        }
-        /// <summary>
-        /// 根据当前用户获取本部门用户
-        /// </summary>
-        /// <param name="CurrentUserId"></param>
-        /// <returns></returns>
-        public static string[] GetOrganizationUser(int CurrentUserId)
-        {
-            var cri = new Criteria();
-            cri.QueryString = @"with org (Code,[Name],Parent)
-                                as(
-                                    select Code,[Name],Parent from Organization where Parent=(select Organization from [User] where UserId='{0}') or Code=(select Organization from [User] where UserId='{0}')
-                                    union all
-                                    select o.Code,o.Name,o.Parent from Organization as o
-                                    join org on o.Parent=org.Code
-                                )
-                                select * from [User] where Organization in (select DISTINCT   code from org)";
-            cri.QueryString = string.Format(cri.QueryString, CurrentUserId.ToString());
-            var parser = new BusinessObjectParser();
-            DataTable dt = parser.Search(cri);
-            string[] ary = Array.ConvertAll<System.Data.DataRow, string>(dt.Rows.Cast<DataRow>().ToArray(), r => r["UserId"].ToString());
-            return ary;
-        }
 
         /// <summary>
         /// 获取组织架构下所有用户
