@@ -535,11 +535,15 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                             self.message(e);
                         }
                     };
-                    self.socket.onerror = function (evt) {
+                    self.socket.onerror = function (e) {
+                        console.log("socket--onerror");
+                        console.log(e);
+                        console.log(JSON.stringify(e));
                         self.socketStatus(false);
-                        console.log(JSON.stringify(evt));
                     };
-                    self.socket.onclose = function () {
+                    self.socket.onclose = function (e) {
+                        console.log(e);
+                        console.log(JSON.stringify(e));
                         self.socketStatus(false);
                         console.log("连接已关闭");
                         if (self.hasOwnProperty("Login") === false) {
