@@ -518,7 +518,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                     } else {
                         self.taskCount._task(0);
                     }
-                }, 2000);
+                }, 120000);
             }
 
             //加载Chat模块
