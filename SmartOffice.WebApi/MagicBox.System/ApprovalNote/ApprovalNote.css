@@ -6,7 +6,7 @@
     height: 500px;
 }
 
-.ApprovalNote-panel-tab{
+.ApprovalNote-panel-tab {
     height: 240px;
 }
 
@@ -14,6 +14,11 @@
     width: 950px;
 }
 
-.ApprovalNote-line-gridview{
-    height:185px;
+.ApprovalNote-line-gridview {
+    height: 185px;
+}
+
+.requestContent {
+    height: auto;
+    max-height: 260px;
 }

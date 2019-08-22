@@ -85,6 +85,56 @@ namespace MagicBox.BusinessLogic
             }
         }
 
+        /// <summary>
+        /// 查询数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="CurrentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordCounter(WebApiRequest request, int CurrentUserId)
+        {
+            try
+            {
+                #region 条件
+                var criteria = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                if (criteria.Conditions.Count > 0)
+                {
+                    if (criteria.Conditions.FirstOrDefault().BracketOpenNum == null)
+                        criteria.Conditions.FirstOrDefault().BracketOpenNum = 1;
+                    else
+                        criteria.Conditions.FirstOrDefault().BracketOpenNum += 1;
+                    if (criteria.Conditions.LastOrDefault().BracketCloseNum == null)
+                        criteria.Conditions.LastOrDefault().BracketCloseNum = 1;
+                    else
+                        criteria.Conditions.LastOrDefault().BracketCloseNum += 1;
+                }
+                #endregion
+                if (CurrentUserId != 1)
+                {
+                    var lastCon = criteria.Conditions.LastOrDefault();
+                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                    var con = criteria.Conditions.New();
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = CurrentUserId;
+                }
+                #region 响应结果
+                var parser = new BusinessObjectParser();
+                var reusltCounter = parser.SearchCounter<IApprovalNote>(criteria);
+
+                #endregion
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = reusltCounter
+                };
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         public DataTable GetRecordsone(int CurrentUserId)
         {
             try
@@ -342,8 +392,8 @@ group by BusinessType; ";
                             #endregion
 
                             #region 给发起人推送微信消息
-                            var MessAge = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + ",【" + sourceAppNoteEntity.Creator + "】已同意您的请求！";
-                            SendMessageToWechat(sourceAppNoteEntity, MessAge, status);
+                            var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + ",【" + sourceAppNoteEntity.Creator + "】已同意您的请求！";
+                            SendMessageToWechat(sourceAppNoteEntity, subject, status);
                             #endregion
                             #endregion
                         }
@@ -450,8 +500,8 @@ group by BusinessType; ";
                             AlertMessageManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批完成消息", message);
 
                             #region 给发起人推送微信消息
-                            var MessAge = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + "已审批完成！";
-                            SendMessageToWechat(sourceAppNoteEntity, MessAge, "审批通过");
+                            var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + "已审批完成！";
+                            SendMessageToWechat(sourceAppNoteEntity, subject, "审批通过");
                             #endregion
                             #endregion
                         }
@@ -707,7 +757,7 @@ group by BusinessType; ";
                     businessType = approveNote.BusinessTypeName;
                 }
                 PushWeiXinManager.SendApproveMessageToWx(approveNote.OriginatorName, approveNote.DocEntry, approveNote.BusinessOrderNo, approveNote.Approver,
-                    "有一个单据申请需要您审批", businessType, tuple.Item2, approveNote.RequestContent);
+                    "有一个单据申请需要您审批", businessType, tuple.Item2);
             }
             catch (Exception exx)
             {

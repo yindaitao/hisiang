@@ -25,10 +25,10 @@
                     <!-- DOC: Apply "dropdown-hoverable" class after below "dropdown" and remove data-toggle="dropdown" data-hover="dropdown" data-close-others="true" attributes to enable hover dropdown mode -->
                     <!-- DOC: Remove "dropdown-hoverable" and add data-toggle="dropdown" data-hover="dropdown" data-close-others="true" attributes to the below A element with dropdown-toggle class -->
                     <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
-                        <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" data-bind="click:showAlertMessageEvent">
+                        <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" data-bind="click:firstPage.showAlertMessageEvent">
                             <i class="icon-bell"></i>
-                            <!-- ko if : selfPage.unreadRecordAlertCounter() > 0 -->
-                            <span class="badge badge-default" data-bind="text:selfPage.unreadRecordAlertCounter"> 7 </span>
+                            <!-- ko if : firstPage.unreadRecordAlertCounter() > 0 -->
+                            <span class="badge badge-default" data-bind="text:firstPage.unreadRecordAlertCounter"> 7 </span>
                             <!-- /ko -->
                         </a>
                     </li>
@@ -38,8 +38,8 @@
                     <li class="dropdown dropdown-extended dropdown-inbox" id="header_inbox_bar">
                         <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" data-bind="click:showChatEvent">
                             <i class="icon-bubbles"></i>
-                            <!-- ko if : unreadRecordChatCounter() > 0 -->
-                            <span class="badge badge-default" data-bind="text:unreadRecordChatCounter"> 0 </span>
+                            <!-- ko if : firstPage.unreadRecordChatCounter() > 0 -->
+                            <span class="badge badge-default" data-bind="text:firstPage.unreadRecordChatCounter"> 0 </span>
                             <!-- /ko -->
                         </a>
                     </li>
@@ -95,12 +95,12 @@
                                 <i class="icon-close"></i>
                             </a>
                             <div class="input-group">
-                                <input type="text" class="form-control" placeholder="Search...">
+                                <!--<input type="text" class="form-control" placeholder="Search...">
                                 <span class="input-group-btn">
                                     <a href="javascript:;" class="btn submit">
                                         <i class="icon-magnifier"></i>
                                     </a>
-                                </span>
+                                </span>-->
                             </div>
                         </form>
                         <!-- END RESPONSIVE QUICK SEARCH FORM -->
@@ -109,30 +109,7 @@
                         <a href="javascript:;" class="nav-link nav-toggle">
                             <i class="icon-home"></i>
                             <span class="title">Dashboard</span>
-                            <!--<span class="arrow"></span>-->
                         </a>
-                        <!--<ul class="sub-menu">
-                            <li class="nav-item">
-                                <a class="nav-link ">
-                                    <i class="icon-bar-chart"></i>
-                                    <span class="title">Dashboard 1</span>
-                                </a>
-                            </li>
-                            <li class="nav-item ">
-                                <a class="nav-link ">
-                                    <i class="icon-bulb"></i>
-                                    <span class="title">Dashboard 2</span>
-                                    <span class="badge badge-success">1</span>
-                                </a>
-                            </li>
-                            <li class="nav-item ">
-                                <a class="nav-link ">
-                                    <i class="icon-graph"></i>
-                                    <span class="title">Dashboard 3</span>
-                                    <span class="badge badge-danger">5</span>
-                                </a>
-                            </li>
-                        </ul>-->
                     </li>
                     <!-- ko foreach: menus -->
                     <li class="nav-item" data-bind="template: { name: 'menu-template', data: $data }"></li>
@@ -168,87 +145,13 @@
         </div>
         <div class="page-content-wrapper">
             <div class="page-content" id="platform-content">
-                <div style="margin: 10px;">
-                    <table style="width: 100%">
-                        <tr>
-                            <td>
-                                <div id="pagetask1" class="Task" style="background-color: #E7191B;border-radius: 8px;" data-bind="click:openTaskEvent">
-                                    <i></i>
-                                    <div class="centre">
-                                        <div class="icon">
-                                            <img src="Platform/img/task-1.png" />
-                                        </div>
-                                        <div class="Number" data-bind="text:taskCount._task()"></div>
-                                    </div>
-                                    <div class="text">
-                                        待办事项
-                                    </div>
-                                </div>
-                            </td>
-                            <!--<td>
-                                <div class="Task" style="background-color: #EEAE44;border-radius: 8px;">
-                                    <i></i>
-                                    <div class="centre">
-                                        <div class="icon">
-                                            <img src="Platform/img/task-2.png" />
-                                        </div>
-                                        <div class="Number">11</div>
-                                    </div>
-                                    <div class="text">
-                                        待办事项1
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="Task" style="background-color: #28B779;border-radius: 8px;">
-                                    <i></i>
-                                    <div class="centre">
-                                        <div class="icon">
-                                            <img src="Platform/img/task-3.png" />
-                                        </div>
-                                        <div class="Number">20</div>
-                                    </div>
-                                    <div class="text">
-                                        待办事项2
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="Task" style="background-color: #2BA9E3;border-radius: 8px;">
-                                    <i></i>
-                                    <div class="centre">
-                                        <div class="icon">
-                                            <img src="Platform/img/task-4.png" />
-                                        </div>
-                                        <div class="Number">78</div>
-                                    </div>
-                                    <div class="text">
-                                        待办事项3
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="Task" style="background-color: #C07FE7;border-radius: 8px;">
-                                    <div class="centre">
-                                        <div class="icon">
-                                            <img src="Platform/img/task-5.png" />
-                                        </div>
-                                        <div class="Number">18</div>
-                                    </div>
-                                    <div class="text">
-                                        待办事项4
-                                    </div>
-                                </div>
-                            </td>-->
-                        </tr>
-                    </table>
-                </div>
+                
             </div>
         </div>
     </div>
     <div class="footer navbar-fixed-bottom">
         <div class="ver-info">
-            <span class="footer-text">Copyright Dedtech @ 2013</span>
+            <span class="footer-text">Copyright Magic @ 2018</span>
         </div>
         <div class="sys-messages">
             <span class="footer-text">

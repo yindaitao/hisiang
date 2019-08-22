@@ -40,6 +40,27 @@ namespace MagicBox.Controllers
             }
         }
 
+        /// <summary>
+        /// 只选择记录条数
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/ApprovalNote/GetRecordCounter")]
+        public WebApiResponse GetRecordCounter(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ApprovalNoteManager();
+                return manager.GetRecordCounter(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
         ///[Zip]
         [HttpGet]
         [Route("api/ApprovalNote/GetApprovalNotesone")]

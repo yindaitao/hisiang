@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MagicBox.Models;
-using SmartOffice.BusinessLogic.Common;
 using MagicBox.Log;
 
 namespace MagicBox.BusinessLogic

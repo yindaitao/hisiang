@@ -18,6 +18,7 @@
                             <div class="col-sm-9">
                                 <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:saveEvent">保存</button>
                                 <!-- /ko -->
                                 &nbsp;&nbsp;&nbsp;&nbsp;
                                 <div class="checkbox-custom checkbox-default">
@@ -81,245 +82,221 @@
                         </div>
                         <hr>
                         <div class="row" data-bind="allDisable:OrderEdit">
+
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
+                                <div class="col-md-6">
+                                    <div class="row">
 
-                                            <div class="col-sm-2">
-                                                <label class="control-label">单据号</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Reimbursement.DocEntry,valueUpdate:'afterkeydown'" />
-                                                </div>
-                                            </div>
+                                        <div class="col-sm-2">
+                                            <label class="control-label">单据号</label>
                                         </div>
-                                    </div>
-
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">报销日期</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="报销日期" data-bind="value:Reimbursement.DocDate,valueUpdate:'afterkeydown'" />
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Reimbursement.DocEntry,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">报销日期</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="报销日期" data-bind="value:Reimbursement.DocDate,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">费用类型</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <div class="input-class">
-                                                    <!--<input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="费用类型" data-bind="value:Reimbursement.CostTypeName,valueUpdate:'afterkeydown'" />-->
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Reimbursement.CostTypeName,bindTitle:'费用类型',selectEvent:selectCostTypeNameEvent.bind(null,null),
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">费用类型</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <!--<input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="费用类型" data-bind="value:Reimbursement.CostTypeName,valueUpdate:'afterkeydown'" />-->
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Reimbursement.CostTypeName,bindTitle:'费用类型',selectEvent:selectCostTypeNameEvent.bind(null,null),
                                                                            changedEvent:changeCostTypeNameEvent,enable:ko.observable(false)"></my-inputselectbox>
-                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6" data-bind="visible:isSelectVehicleManent()">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">费用车辆</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <div class="input-class">
-                                                    <!--<select id="_payType" class="form-control input-xs"
-                                                    data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:ReimbursementRequest.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />-->
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectboxcar',bindField:Reimbursement.VehicleManagementName,bindTitle:'请选择费用车辆',selectEvent:selectVehicleManagementEvent.bind(null,null),
+                                </div>
+                                <div class="col-md-6" data-bind="visible:isSelectVehicleManent()">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">费用车辆</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <!--<select id="_payType" class="form-control input-xs"
+                                                data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:ReimbursementRequest.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />-->
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectboxcar',bindField:Reimbursement.VehicleManagementName,bindTitle:'请选择费用车辆',selectEvent:selectVehicleManagementEvent.bind(null,null),
                                                                            changedEvent:changeVehicleManagementEvent,enable:ko.observable(false)"></my-inputselectbox>
-                                                </div>
                                             </div>
                                         </div>
                                     </div>
-
                                 </div>
 
                             </div>
+
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">所属公司</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Reimbursement.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">所属公司</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Reimbursement.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
                                                                            changedEvent:changeOrganizationNameEvent,enable:ko.observable(false)"></my-inputselectbox>
-                                            </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">所属部门</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">所属部门</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                                            bindField:Reimbursement.InvOrganizationName,
                                                                            bindTitle:'部门',
                                                                            enable:ko.observable(false),
                                                                            selectEvent:selectOrganizationEvent.bind(null,null),
                                                                            changedEvent:selectOrganizationEvent.bind(null,null)">
-                                                </my-inputselectbox>
-                                            </div>
+                                            </my-inputselectbox>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">报销类型</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <div class="input-class">
-                                                    <select class="form-control input-xs" disabled
-                                                            data-bind="options:Enumerator.emItemType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.ItemType,optionsCaption:'请选择',event: { change: ItemTypeSelectChange}" />
-                                                </div>
-                                            </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">报销类型</label>
                                         </div>
-                                    </div>
-                                    <div class="col-md-6" data-bind="visible:Reimbursement.ItemType()==='Share'||Reimbursement.ItemType()==='S'">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">分摊类型</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <div class="input-class">
-                                                    <select class="form-control input-xs" disabled
-                                                            data-bind="options:Enumerator.emFenTanType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.FenTanType,optionsCaption:'请选择'" />
-                                                </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <select class="form-control input-xs" disabled
+                                                        data-bind="options:Enumerator.emItemType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.ItemType,optionsCaption:'请选择',event: { change: ItemTypeSelectChange}" />
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <!--<div class="row" data-bind="visible:Reimbursement.ItemType()==='Share'||Reimbursement.ItemType()==='S'">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-sm-1">
-                                                <label class="control-label">分摊类型</label>
-                                            </div>
-                                            <div class="col-sm-11">
-                                                <select class="form-control input-xs"
+                                <div class="col-md-6" data-bind="visible:Reimbursement.ItemType()==='Share'||Reimbursement.ItemType()==='S'">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">分摊类型</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <select class="form-control input-xs" disabled
                                                         data-bind="options:Enumerator.emFenTanType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.FenTanType,optionsCaption:'请选择'" />
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>-->
+                            </div>
+
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">收款公司</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Reimbursement.PayToCompanyName,bindTitle:'收款公司',selectEvent:selectOrganizationNameEvent4PayTo.bind(null,null),
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">收款公司</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Reimbursement.PayToCompanyName,bindTitle:'收款公司',selectEvent:selectOrganizationNameEvent4PayTo.bind(null,null),
                                                                            changedEvent:changeOrganizationNameEvent4PayTo,enable:ko.observable(false)"></my-inputselectbox>
-                                            </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6" data-bind="visible:sum.amountBL()>0">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">支付方式</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <div class="input-class">
-                                                    <select id="_payType" class="form-control input-xs" disabled
-                                                            data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
-                                                </div>
+                                </div>
+                                <div class="col-md-6" data-bind="visible:sum.amountBL()>0">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">支付方式</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <select id="_payType" class="form-control input-xs" disabled
+                                                        data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:Reimbursement.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">报销金额</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-xs" disabled type="text" placeholder="报销金额" data-bind="value:sum.amount(),disable:true">
-                                            </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">报销金额</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs" disabled type="text" placeholder="报销金额" data-bind="value:sum.amount(),disable:true">
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">是否冲借款</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input type="checkbox" data-bind="checked:checkStatus.ischecked" disabled>
-                                                <!--<input type="text" data-bind="value:checkStatus.ischecked()" />-->
-                                                <!--<div ,click:checkboxChange.bind($element,$element)><input type="radio" name="flavorGroup" value="Yes" data-bind="checked: spamFlavor" /> <label for="flavorGroup">是</label>&nbsp;&nbsp;<input type="radio" name="flavorGroup" value="No" data-bind="checked: spamFlavor" /> <label for="flavorGroup">否</label></div>-->
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">是否冲借款</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="checkbox" data-bind="checked:checkStatus.ischecked" disabled>
+                                            <!--<input type="text" data-bind="value:checkStatus.ischecked()" />-->
+                                            <!--<div ,click:checkboxChange.bind($element,$element)><input type="radio" name="flavorGroup" value="Yes" data-bind="checked: spamFlavor" /> <label for="flavorGroup">是</label>&nbsp;&nbsp;<input type="radio" name="flavorGroup" value="No" data-bind="checked: spamFlavor" /> <label for="flavorGroup">否</label></div>-->
 
-                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row" data-bind="visible:checkStatus.ischecked">
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">借款总额</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="借款总额" data-bind="value:sum.amountJK(),disable:true">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">冲销总额</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs" type="text" placeholder="冲销总额" disabled data-bind="value:sum.amountCX(),valueUpdate:'afterkeydown',disable:true" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="row" data-bind="visible:checkStatus.ischecked">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">借款总额</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-xs" type="text" disabled placeholder="借款总额" data-bind="value:sum.amountJK(),disable:true">
-                                            </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">补领金额</label>
                                         </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">冲销总额</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-xs" type="text" placeholder="冲销总额" disabled data-bind="value:sum.amountCX(),valueUpdate:'afterkeydown',disable:true" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                            </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="补领金额" data-bind="value:sum.amountBL(),disable:true">
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row" data-bind="visible:checkStatus.ischecked">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">补领金额</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-xs" type="text" disabled placeholder="补领金额" data-bind="value:sum.amountBL(),disable:true">
-                                            </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">剩余借款</label>
                                         </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">剩余借款</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-xs" type="text" disabled placeholder="剩余借款" data-bind="value:sum.amountSY(),disable:true">
-                                            </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="剩余借款" data-bind="value:sum.amountSY(),disable:true">
                                         </div>
                                     </div>
                                 </div>
@@ -491,7 +468,7 @@
                                                     <span style="color:red;" data-bind="text:sum.amountFT()"></span>
                                                 </span>
                                             </div>
-                                            <hr data-bind="visible:isShowDividing()&&isManager()"/>
+                                            <hr data-bind="visible:isShowDividing()&&isManager()" />
                                             <div id="HtmlStringTemplate-gridview3" class="ReimbursementLines-gridview" data-bind="visible:isShowDividing()&&isManager()">
                                                 <table>
                                                     <thead>
@@ -548,99 +525,44 @@
                                     <textarea class="form-control input-xs" disabled rows="2" data-bind="value:Reimbursement.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-sm-12">
+                            
+                        </div>
 
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <div class="col-sm-5">
-                                                <label class="control-label">创建人</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Reimbursement.Creator,disable:true">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">创建时间</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Reimbursement.CreateDate,disable:true">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-2">
-                                            <div class="col-sm-5">
-                                                <label class="control-label">修改人</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Reimbursement.Updator,disable:true">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">修改时间</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Reimbursement.UpdateDate,disable:true">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!--<div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="row">
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">所属公司</label>
-                                                </div>
-                                                <div class="col-sm-10">
-                                                    <div class="input-class">
-                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:Reimbursement.CompanyName,valueUpdate:'afterkeydown'" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="row">
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">所属部门</label>
-                                                </div>
-                                                <div class="col-sm-10">
-                                                    <div class="input-class">
-                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:Reimbursement.OrganizationName,valueUpdate:'afterkeydown'" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>-->
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
                                 </div>
-
-                                <!--<div class="col-sm-2 col-sm-offset-1">
-                                    <div class="ReimbursementImage">
-                                        <img id="HtmlStringTemplate-Attachment" class="ReimbursementImage"
-                                             data-bind="attr:{src:Reimbursement.Imgs},click:showAttaEvent.bind($element,$element)" />
-                                    </div>
-                                </div>-->
-                                <!--<div class="col-sm-1">-->
-                                <!--<div class="row">
-                                    <my-upload id="HtmlStringTemplate-upload"
-                                               params="element:'HtmlStringTemplate-upload'
-                                                        ,title:'上传附件'
-                                                        ,autoClosedUploadForm:true
-                                                        ,successCallback:uploadComplated
-                                                        ,allwaysShow:true" style="display:inline-block">上传</my-upload>
-                                </div>-->
-                                <!-- ko if:Common.Utilities.isEmpty(Reimbursement.Imgs())===false-->
-                                <!--<div class="row">
-                                    <div class="col-sm-6" data-bind="visible:Reimbursement.Imgs()">
-                                        <button type="button" class="btn btn-default btn-xs btn-block NoAuthorziation"
-                                                data-bind="click:downloadAttachmentEvent">
-                                            下载
-                                        </button>
-                                    </div>
-                                </div>-->
-                                <!-- /ko -->
-                                <!--</div>-->
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Reimbursement.Creator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Reimbursement.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Reimbursement.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Reimbursement.UpdateDate,disable:true">
+                                </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
                 <div class="viewform-footer">

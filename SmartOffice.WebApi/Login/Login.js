@@ -33,7 +33,7 @@ define(["Platform", "ChooseFormList", "/components/ChooseFormList/ChooseFormList
                             password: hex_md5(self.Password())
                         },
                         headers: {
-                            "Authorization": "Basic " + Common.Utilities.Base64_Encode("magic:1234")
+                            "Authorization": "Basic bWFnaWM6MTIzNA=="
                         },
                     }).done(function (data) {
                         try {

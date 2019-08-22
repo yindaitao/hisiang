@@ -114,53 +114,6 @@ namespace MagicBox.Controllers
         }
 
         /// <summary>
-        /// 微信推送时重定向
-        /// </summary>
-        [AllowAnonymous]
-        [HttpGet]
-        [Route("api/WeChat/PushMsg_RedirectURL")]
-        public IHttpActionResult Get(string type)
-        {
-            try
-            {
-                var url = "";
-                string code = System.Web.HttpContext.Current.Request.QueryString["code"];
-                string appId = ConfigurationManager.AppSettings["appId"];
-                string appSecret = ConfigurationManager.AppSettings["appSecret"];
-                var acessToken = SDK.GetWeChatAccessToken(appId, appSecret, code);
-                var openId = acessToken.openid;
-                var user = UserManager.GetUser(openId);
-                var MyCode = new Dictionary<string, string>()
-                    {
-                        { "UserID",user.UserId.ToString()},
-                        { "NowDate",DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")},
-                    };
-                //CryptoHelper helper = new CryptoHelper();
-                //string EncryptedCode = helper.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
-                var encrypt = new DESEncrypt();
-                string EncryptedCode = encrypt.Encrypt(Newtonsoft.Json.JsonConvert.SerializeObject(MyCode));
-                Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(Request.RequestUri));
-                switch (type)
-                {
-                    case "BusinessPartner":
-                        string BPCode = System.Web.HttpContext.Current.Request.QueryString["BPCode"];
-                        url = System.Configuration.ConfigurationManager.AppSettings["url"] + "/WeChat/#/pages/BusinessPartner/BusinessPartner?code=" + EncryptedCode + "&detail=" + BPCode;
-                        break;
-                    case "PaymentRequest":
-                        string DocEntry = System.Web.HttpContext.Current.Request.QueryString["DocEntry"];
-                        url = System.Configuration.ConfigurationManager.AppSettings["url"] + "/WeChat/#/pages/PaymentRequest/PaymentRequest?code=" + EncryptedCode + "&detail=" + DocEntry;
-                        break;
-                }
-
-                return Redirect(url);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
         /// 采购点击事件
         /// </summary>
         /// <param name="menuId"></param>

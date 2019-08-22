@@ -569,7 +569,6 @@
     <Content Include="Content\fonts\glyphicons-halflings-regular.woff" />
     <Content Include="Content\fonts\glyphicons-halflings-regular.woff2" />
     <Content Include="Content\_bootstrap-datetimepicker.less" />
-    <Content Include="Platform\selfPage.js" />
     <Content Include="plugins\font-awesome\fonts\fontawesome-webfont.eot" />
     <Content Include="plugins\font-awesome\fonts\fontawesome-webfont.ttf" />
     <Content Include="plugins\font-awesome\fonts\fontawesome-webfont.woff" />
@@ -1093,8 +1092,8 @@
     <Content Include="Scripts\require.js" />
     <Content Include="Scripts\shim.min.js" />
     <Content Include="Scripts\xlsx.full.min.js" />
-    <Content Include="Views\first\QRCode.html" />
-    <Content Include="Views\first\selfPage.js" />
+    <Content Include="firstPage\first.html" />
+    <Content Include="firstPage\firstPage.js" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
