@@ -742,6 +742,24 @@ group by BusinessType; ";
         }
 
         /// <summary>
+        /// 根据审批记录号
+        /// 测试使用
+        /// </summary>
+        /// <param name="docentry"></param>
+        public void testWeChat(int docentry)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = docentry;
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<ApprovalNote>(cri);
+            var an = result.BusinessObjects.FirstOrDefault();
+            SendMessageToWechat(an);
+        }
+
+        /// <summary>
         /// 发送审批通知消息
         /// </summary>
         /// <param name="approveNote"></param>

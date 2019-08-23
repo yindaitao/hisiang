@@ -289,6 +289,7 @@ namespace MagicBox.BusinessLogic
                 .Replace("{remark}", "\\r\\n" + Remark + "\\r\\n");
 
             var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(tuple.Item1, tuple.Item2);
+            Logger.Writer(json);
             var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
             Logger.Writer(wechatResult);
         }
@@ -328,6 +329,7 @@ namespace MagicBox.BusinessLogic
                 .Replace("{remark}", Remark);
 
             var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(tuple.Item1, tuple.Item2);
+            Logger.Writer(json);
             var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
             Logger.Writer(wechatResult);
         }

@@ -208,6 +208,26 @@ namespace MagicBox.Controllers
             }
         }
 
+        [HttpPost]
+        [Route("api/ApprovalNote/testWechat")]
+        public WebApiResponse testWechat([FromBody] int docentry)
+        {
+            try
+            {
+                var manager = new ApprovalNoteManager();
+                manager.testWeChat(docentry);
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+
+                };
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
         #endregion
     }
 }
