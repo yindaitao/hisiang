@@ -732,7 +732,7 @@ group by BusinessType; ";
 
                 #region 微信消息提醒-下一审批人
 
-                SendMessageToWechat(Entity);
+                SendMessageToWechat(approveNote);
 
                 #endregion
                 #endregion
@@ -775,7 +775,7 @@ group by BusinessType; ";
                     businessType = approveNote.BusinessTypeName;
                 }
                 PushWeiXinManager.SendApproveMessageToWx(approveNote.OriginatorName, approveNote.DocEntry, approveNote.BusinessOrderNo, approveNote.Approver,
-                    "有一个单据申请需要您审批", businessType, tuple.Item2);
+                    "有一个单据申请需要您审批", businessType, tuple.Item2, approveNote.RequestContent.Replace("\r\n", "\\r\\n"));
             }
             catch (Exception exx)
             {

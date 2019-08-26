@@ -281,12 +281,12 @@ namespace MagicBox.BusinessLogic
                 .Replace("{url}", tuple.Item5)
                 .Replace("{miniprogramAppId}", tuple.Item3)
                 .Replace("{DocEntry}", TargetEntry.ToString())
-                .Replace("{first}", subject)
-                .Replace("{keyword1}", RequestType)
-                .Replace("{keyword2}", RequestOrderNo)
-                .Replace("{keyword3}", sendUser)
+                .Replace("{first}", replace(subject))
+                .Replace("{keyword1}", replace(RequestType))
+                .Replace("{keyword2}", replace(RequestOrderNo))
+                .Replace("{keyword3}", replace(sendUser))
                 .Replace("{keyword4}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
-                .Replace("{remark}", "\\r\\n" + Remark + "\\r\\n");
+                .Replace("{remark}", "\\r\\n" + replace(Remark) + "\\r\\n");
 
             var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(tuple.Item1, tuple.Item2);
             Logger.Writer(json);
@@ -320,18 +320,23 @@ namespace MagicBox.BusinessLogic
                 .Replace("{url}", tuple.Item5)
                 .Replace("{miniprogramAppId}", tuple.Item3)
                 .Replace("{DocEntry}", TargetEntry.ToString())
-                .Replace("{first}", subject)//"您好，你有一个申请(XXX步)已完成审批"
-                .Replace("{keyword1}", RequestType + " - " + RequestOrderNo)//申请类型
-                .Replace("{keyword2}", RequestContents)//申请备注
-                .Replace("{keyword3}", Status)//审批结果
-                .Replace("{keyword4}", approveComments + "\\r\\n\\r\\n\\r\\n\\r\\n")//审批备注
+                .Replace("{first}", replace(subject))//"您好，你有一个申请(XXX步)已完成审批"
+                .Replace("{keyword1}", replace(RequestType + " - " + RequestOrderNo))//申请类型
+                .Replace("{keyword2}", replace(RequestContents))//申请备注
+                .Replace("{keyword3}", replace(Status))//审批结果
+                .Replace("{keyword4}", replace(approveComments) + "\\r\\n\\r\\n\\r\\n\\r\\n")//审批备注
                 .Replace("{keyword5}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
-                .Replace("{remark}", Remark);
+                .Replace("{remark}", replace(Remark));
 
             var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(tuple.Item1, tuple.Item2);
             Logger.Writer(json);
             var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
             Logger.Writer(wechatResult);
+        }
+
+        private static string replace(string value)
+        {
+            return string.IsNullOrEmpty(value) ? null : value.Replace("\r\n", "\\r\\n");
         }
     }
 }
