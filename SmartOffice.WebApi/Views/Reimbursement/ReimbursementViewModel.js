@@ -40,7 +40,7 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
             self.isShowDividing = ko.observable(false);
 
             //单据是否可编辑
-            self.OrderEdit = ko.observable(false);
+            self.OrderDisable = ko.observable(false);
 
             //收款核销
             self.Reimbursement = new myModel.Reimbursement({});
@@ -243,10 +243,10 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                                         && self.Reimbursement.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
 
-                                    self.OrderEdit(true);
+                                    self.OrderDisable(true);
 
                                 } else {
-                                    self.OrderEdit(false);
+                                    self.OrderDisable(false);
 
                                 }
                                 app.loading(false);
@@ -843,7 +843,7 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                 self.submitApproveEvent = function () {
                     try {
                         app.loading(true);
-                        self.OrderEdit(false);
+                        self.OrderDisable(false);
                         self.Reimbursement.Approve("Yes");
                         self.Reimbursement.ApproveStatus("Pending");
                         self.saveEvent(null, null, null);

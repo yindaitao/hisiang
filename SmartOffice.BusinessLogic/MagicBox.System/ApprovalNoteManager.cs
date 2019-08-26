@@ -781,7 +781,7 @@ group by BusinessType; ";
                     businessType = approveNote.BusinessTypeName;
                 }
                 PushWeiXinManager.SendApproveMessageToWx(approveNote.OriginatorName, approveNote.DocEntry, approveNote.BusinessOrderNo, approveNote.Approver,
-                    "有一个单据申请需要您审批", businessType, tuple.Item2, approveNote.RequestContent.Replace("\r\n", "\\r\\n"));
+                    "有一个单据申请需要您审批", businessType, tuple.Item2, approveNote.RequestContent);
             }
             catch (Exception exx)
             {
