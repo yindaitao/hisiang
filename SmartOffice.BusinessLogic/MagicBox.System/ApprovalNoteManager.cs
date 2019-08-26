@@ -678,7 +678,13 @@ group by BusinessType; ";
 
                 var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
                 if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
-
+                var acri = new Criteria();
+                var con = acri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = approveNote.DocEntry;
+                var searchResult = parser.Search<ApprovalNote>(acri);
+                approveNote = searchResult.BusinessObjects.FirstOrDefault();
                 #endregion
 
                 #region 添加单据审批状态记录
