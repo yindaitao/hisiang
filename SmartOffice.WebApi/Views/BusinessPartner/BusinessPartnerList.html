@@ -9,10 +9,10 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">公司配置列表</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">业务伙伴列表</h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="BranchSettingList">
+                    <div class="BusinessPartnerList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,newEvent:newEvent
                                             ,searchEvent:searchEvent
@@ -21,7 +21,7 @@
                         <!--,advancedSearchEvent:advancedSearchEvent-->
                         <hr>
                         <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="BranchSettingList-gridview">
+                            <div id="HtmlStringTemplate-gridview" class="BusinessPartnerList-gridview">
                                 <table>
                                     <thead>
                                         <tr>
@@ -40,7 +40,7 @@
                                             <th width="80" data-field="CreateDate">创建时间</th>
                                         </tr>
                                     </thead>
-                                    <tbody data-bind="foreach:BranchSettingList">
+                                    <tbody data-bind="foreach:BusinessPartnerList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
                                             <td width="70">

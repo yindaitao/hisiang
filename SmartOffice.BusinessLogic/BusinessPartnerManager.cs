@@ -14,20 +14,20 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 公司配置单
     /// </summary>
-    public class BranchSettingManager : DocumentData<BranchSetting>
+    public class BusinessPartnerManager : DocumentData<BusinessPartner>
     {
-        public BranchSettingManager()
+        public BusinessPartnerManager()
         {
-            ApproveObjectEvent += BranchSettingManager_ApproveObjectEvent;
+            ApproveObjectEvent += BusinessPartnerManager_ApproveObjectEvent;
         }
 
-        private void BranchSettingManager_ApproveObjectEvent(BranchSetting diEntity, FlowEntity approveNote)
+        private void BusinessPartnerManager_ApproveObjectEvent(BusinessPartner diEntity, FlowEntity approveNote)
         {
             try
             {
-                approveNote.BusinessObjectName = "BranchSetting";
-                approveNote.BusinessObjectType = "BranchSettingViewModel";
-                approveNote.BusienssObjectHtml = "Views/BranchSetting/BranchSetting.html";
+                approveNote.BusinessObjectName = "BusinessPartner";
+                approveNote.BusinessObjectType = "BusinessPartnerViewModel";
+                approveNote.BusienssObjectHtml = "Views/BusinessPartner/BusinessPartner.html";
 
             }
             catch (Exception ex)
@@ -53,7 +53,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public new WebApiResponse Save(BranchSetting entity, int currentUserId)
+        public new WebApiResponse Save(BusinessPartner entity, int currentUserId)
         {
             var result = base.Save(entity, currentUserId);
             if (result.RecordCount == 1)//没有审批&&直接删掉
@@ -70,7 +70,7 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public WebApiResponse Update(BranchSetting entity, int currentUserId)
+        public WebApiResponse Update(BusinessPartner entity, int currentUserId)
         {
             try
             {
@@ -80,17 +80,17 @@ namespace SmartOffice.BusinessLogic
                 con.FieldName = "DocEntry";
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = entity.DocEntry;
-                var resultSearch = parser.Search<IBranchSetting>(cri);
+                var resultSearch = parser.Search<IBusinessPartner>(cri);
                 if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
                 try
                 {
                     parser.BeginTransaction();
                     var oldEntity = resultSearch.BusinessObjects.FirstOrDefault();
                     oldEntity.Delete();
-                    var resultSave = parser.Save<IBranchSetting>(oldEntity);
+                    var resultSave = parser.Save<IBusinessPartner>(oldEntity);
                     if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
                     entity.UIStatus = Enumerator.emUIStatus.New;
-                    foreach (var item in entity.BranchSettingLines)
+                    foreach (var item in entity.BusinessPartnerLines)
                         item.UIStatus = Enumerator.emUIStatus.New;
 
 
@@ -121,12 +121,12 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public WebApiResponse Delete(BranchSetting entity)
+        public WebApiResponse Delete(BusinessPartner entity)
         {
             
             entity.Delete();
             var parser = new BusinessObjectParser();
-            var result = parser.Save<IBranchSetting>(entity);
+            var result = parser.Save<IBusinessPartner>(entity);
             if (result.ResultFlag == false)
             {
                 throw new Exception(result.ResultMessage);

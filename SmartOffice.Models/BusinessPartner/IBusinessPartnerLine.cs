@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 公司开户银行明细表
     /// </summary>
-    public interface IBranchSettingLine : IBusinessObjectBase , IDocumentLine
+    public interface IBusinessPartnerLine : IBusinessObjectBase , IDocumentLine
     {
         #region properties
         

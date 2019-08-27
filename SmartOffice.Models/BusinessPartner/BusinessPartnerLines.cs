@@ -9,12 +9,12 @@ namespace SmartOffice.Models
     /// <summary>
     /// 公司开户银行明细表集合
     /// </summary>
-    public class BranchSettingLines : BusinessObjectListBase<IBranchSetting, BranchSettingLine>, IBranchSettingLines
+    public class BusinessPartnerLines : BusinessObjectListBase<IBusinessPartner, BusinessPartnerLine>, IBusinessPartnerLines
     {
         /// <summary>
         /// 公司开户银行明细表集合构造函数
         /// </summary>
-        public BranchSettingLines(IBranchSetting parent)
+        public BusinessPartnerLines(IBusinessPartner parent)
             : base(parent)
         {
 
@@ -22,9 +22,9 @@ namespace SmartOffice.Models
         /// <summary>
         /// 创建对象
         /// </summary>
-        public override BranchSettingLine New()
+        public override BusinessPartnerLine New()
         {
-            var line = new BranchSettingLine();
+            var line = new BusinessPartnerLine();
             this.Add(line);
             return line;
         }

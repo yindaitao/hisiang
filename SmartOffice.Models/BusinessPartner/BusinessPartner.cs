@@ -8,18 +8,18 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 公司信息配置
+    /// 业务伙伴
     /// </summary>
-    public class BranchSetting : BusinessObjectBase, IBranchSetting
+    public class BusinessPartner : BusinessObjectBase, IBusinessPartner
     {
         /// <summary>
-        /// 公司信息配置
+        /// 业务伙伴
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "BranchSetting")]
+		[PropertyMapping(PropertyType = true, TableName = "BusinessPartner")]
         public override string TableName
         {
-            get { return "BranchSetting"; }
+            get { return "BusinessPartner"; }
         }
         #region properties
         
@@ -309,23 +309,23 @@ namespace SmartOffice.Models
         /// <summary>
         /// 公司开户银行明细表集合
         /// </summary>
-        private IBranchSettingLines _BranchSettingLines;
+        private IBusinessPartnerLines _BusinessPartnerLines;
         /// <summary>
         /// 公司开户银行明细表集合
         /// </summary>
-        public IBranchSettingLines BranchSettingLines { get { return _BranchSettingLines; } }
+        public IBusinessPartnerLines BusinessPartnerLines { get { return _BusinessPartnerLines; } }
         
         #endregion
         /// <summary>
-        /// 公司信息配置构造函数
+        /// 业务伙伴构造函数
         /// </summary>
-        public BranchSetting()
+        public BusinessPartner()
         {
             
-            _BranchSettingLines = new BranchSettingLines(this);            
-            base.SetPropertyValue<IBranchSettingLines>("BranchSettingLines", _BranchSettingLines);
+            _BusinessPartnerLines = new BusinessPartnerLines(this);            
+            base.SetPropertyValue<IBusinessPartnerLines>("BusinessPartnerLines", _BusinessPartnerLines);
             
-            this.ObjectType = "BranchSetting";
+            this.ObjectType = "BusinessPartner";
         }
     }
 }

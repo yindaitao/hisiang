@@ -132,7 +132,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ExpendRequestManager.cs" />
     <Compile Include="ExpendManager.cs" />
-    <Compile Include="BranchSettingManager.cs" />
+    <Compile Include="BusinessPartnerManager.cs" />
     <Compile Include="ReimbursementRequestManager.cs" />
     <Compile Include="ReimbursementManager.cs" />
     <Compile Include="CompanyManager.cs" />

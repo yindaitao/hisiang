@@ -26,4 +26,4 @@ FROM Businesstravel BT
 LEFT JOIN Organization OT ON BT.InvOrganizationCode=OT.Code
 LEFT JOIN [User] U ON BT.CreatorId=U.UserId
 LEFT JOIN [User] _U ON BT.InspectUserId=_U.UserId
-LEFT JOIN BranchSetting BS ON BT.InvCompanyId=BS.DocEntry
+LEFT JOIN BusinessPartner BS ON BT.InvCompanyId=BS.DocEntry

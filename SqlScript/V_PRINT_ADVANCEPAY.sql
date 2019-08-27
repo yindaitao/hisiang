@@ -20,8 +20,8 @@ SELECT   TREIM.DocEntry, CAST(DATEPART(YYYY, GETDATE()) AS VARCHAR(4)) + 'Äê    
 				TREIM.CreatorId, 
                 _TU.UserName AS RequestUserName
 FROM      dbo.AdvancePay AS TREIM LEFT OUTER JOIN
-                dbo.BranchSetting AS TBRANSET ON TREIM.InvCompanyId = TBRANSET.DocEntry LEFT OUTER JOIN
-                dbo.BranchSetting AS _TBRANSET ON TREIM.PayToCompanyId = _TBRANSET.DocEntry LEFT OUTER JOIN
+                dbo.BusinessPartner AS TBRANSET ON TREIM.InvCompanyId = TBRANSET.DocEntry LEFT OUTER JOIN
+                dbo.BusinessPartner AS _TBRANSET ON TREIM.PayToCompanyId = _TBRANSET.DocEntry LEFT OUTER JOIN
                 dbo.CostType AS TRT ON TREIM.CostTypeCode = TRT.CostTypeCode LEFT OUTER JOIN
                 dbo.[User] AS TU ON TREIM.InspectUserId = TU.UserId LEFT OUTER JOIN
                 dbo.[User] AS _TU ON TREIM.CreatorId = _TU.UserId

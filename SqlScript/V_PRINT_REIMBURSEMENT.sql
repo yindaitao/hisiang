@@ -10,8 +10,8 @@ SELECT   TREIM.DocEntry, CAST(DATEPART(YYYY, GETDATE()) AS VARCHAR(4)) + 'Äê    
                 TU.UserName AS InspectUserName, dbo.getApprovalUserAndDate(TREIM.BaseEntry) AS ApprovalInfo, TREIM.CreatorId, 
                 _TU.UserName AS RequestUserName
 FROM      dbo.Reimbursement AS TREIM LEFT OUTER JOIN
-                dbo.BranchSetting AS TBRANSET ON TREIM.InvCompanyId = TBRANSET.DocEntry LEFT OUTER JOIN
-                dbo.BranchSetting AS _TBRANSET ON TREIM.PayToCompanyId = _TBRANSET.DocEntry LEFT OUTER JOIN
+                dbo.BusinessPartner AS TBRANSET ON TREIM.InvCompanyId = TBRANSET.DocEntry LEFT OUTER JOIN
+                dbo.BusinessPartner AS _TBRANSET ON TREIM.PayToCompanyId = _TBRANSET.DocEntry LEFT OUTER JOIN
                 dbo.ReimbursementLine AS TRL ON TREIM.DocEntry = TRL.DocEntry LEFT OUTER JOIN
                 dbo.ReimbursementType AS TRT ON TRL.ReimbursementTypeCode = TRT.ReimbursementTypeCode LEFT OUTER JOIN
                 dbo.[User] AS TU ON TREIM.InspectUserId = TU.UserId LEFT OUTER JOIN

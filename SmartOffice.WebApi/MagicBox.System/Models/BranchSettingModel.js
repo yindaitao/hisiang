@@ -1,6 +1,6 @@
 /**************************************************************
     MagicBox自动生成
-    "BranchSetting" - 公司信息配置
+    "BusinessPartner" - 业务伙伴
 ***************************************************************/
 require.config({
     //版本号
@@ -18,7 +18,7 @@ define([], function () {
 		myModel.Status = ko.observable(false);
 		
 		//公司开户银行明细表
-		myModel.BranchSettingLine = function (entity) {
+		myModel.BusinessPartnerLine = function (entity) {
 			var self = this;
 			
 			self.Status = ko.observable(false);
@@ -406,8 +406,8 @@ define([], function () {
 		};
 		
 
-		//公司信息配置
-		myModel.BranchSetting = function (entity) {
+		//业务伙伴
+		myModel.BusinessPartner = function (entity) {
 			var self = this;		
 			
 			self.Status = ko.observable(false);
@@ -792,11 +792,11 @@ define([], function () {
 			/***************************************************************************/
 			
 			//公司开户银行明细表 - 集合
-			self.BranchSettingLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.BranchSettingLines, myModel.BranchSettingLine));
-			self.BranchSettingLines.subscribe(function (oldValue) {
+			self.BusinessPartnerLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.BusinessPartnerLines, myModel.BusinessPartnerLine));
+			self.BusinessPartnerLines.subscribe(function (oldValue) {
 				//todo
-			}, self.BranchSettingLines, "beforeChange");
-			self.BranchSettingLines.subscribe(function (newValue) {
+			}, self.BusinessPartnerLines, "beforeChange");
+			self.BusinessPartnerLines.subscribe(function (newValue) {
                 for (var i in newValue) {
                     var line = newValue[i];
                     if (line.Status() === true || line.UIStatus() !== "Original") {
@@ -809,7 +809,7 @@ define([], function () {
                         }
                     }
                 }
-			}, self.BranchSettingLines);
+			}, self.BusinessPartnerLines);
 			
 			/***************************************************************************/
 		};
