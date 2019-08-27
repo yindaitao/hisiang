@@ -681,12 +681,11 @@ MagicBox.GridView = function () {
     self.addRow = function (newData, ifFirst) {
         var newRow = new parameters.model(newData);
 
-        //parameters.models().length
-        if (ifFirst === false) {
-            parameters.models.splice(parameters.models().length, 0, newRow);
+        if (ifFirst === true) {
+            parameters.models.splice(0, 0, newRow);
         }
         else {
-            parameters.models.splice(0, 0, newRow);
+            parameters.models.splice(parameters.models().length, 0, newRow);
         }
         return newRow;
     }
