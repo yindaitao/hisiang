@@ -83,6 +83,56 @@ namespace MagicBox.BusinessLogic
             }
         }
 
+        /// <summary>
+        /// 查询数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="CurrentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordCounter(WebApiRequest request, int CurrentUserId)
+        {
+            try
+            {
+                #region 条件
+                var criteria = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                if (criteria.Conditions.Count > 0)
+                {
+                    if (criteria.Conditions.FirstOrDefault().BracketOpenNum == null)
+                        criteria.Conditions.FirstOrDefault().BracketOpenNum = 1;
+                    else
+                        criteria.Conditions.FirstOrDefault().BracketOpenNum += 1;
+                    if (criteria.Conditions.LastOrDefault().BracketCloseNum == null)
+                        criteria.Conditions.LastOrDefault().BracketCloseNum = 1;
+                    else
+                        criteria.Conditions.LastOrDefault().BracketCloseNum += 1;
+                }
+                #endregion
+                if (CurrentUserId != 1)
+                {
+                    var lastCon = criteria.Conditions.LastOrDefault();
+                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                    var con = criteria.Conditions.New();
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = CurrentUserId;
+                }
+                #region 响应结果
+                var parser = new BusinessObjectParser();
+                var reusltCounter = parser.SearchCounter<IApprovalNote>(criteria);
+
+                #endregion
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = reusltCounter
+                };
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
         public DataTable GetRecordsone(int CurrentUserId)
         {
             try
@@ -340,8 +390,8 @@ group by BusinessType; ";
                             #endregion
 
                             #region 给发起人推送微信消息
-                            var MessAge = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + ",【" + sourceAppNoteEntity.Creator + "】已同意您的请求！";
-                            SendMessageToWechat(sourceAppNoteEntity, MessAge, status);
+                            var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + ",【" + sourceAppNoteEntity.Creator + "】已同意您的请求！";
+                            SendMessageToWechat(sourceAppNoteEntity, subject, status);
                             #endregion
                             #endregion
                         }
@@ -448,8 +498,8 @@ group by BusinessType; ";
                             AlertMessageManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批完成消息", message);
 
                             #region 给发起人推送微信消息
-                            var MessAge = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + "已审批完成！";
-                            SendMessageToWechat(sourceAppNoteEntity, MessAge, "审批通过");
+                            var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + "已审批完成！";
+                            SendMessageToWechat(sourceAppNoteEntity, subject, "审批通过");
                             #endregion
                             #endregion
                         }
@@ -626,7 +676,13 @@ group by BusinessType; ";
 
                 var approveNoteSaveResult = parser.Save<IApprovalNote>(approveNote);
                 if (approveNoteSaveResult.ResultFlag == false) throw new Exception(approveNoteSaveResult.ResultMessage);
-
+                var acri = new Criteria();
+                var con = acri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = approveNote.DocEntry;
+                var searchResult = parser.Search<ApprovalNote>(acri);
+                approveNote = searchResult.BusinessObjects.FirstOrDefault();
                 #endregion
 
                 #region 添加单据审批状态记录
@@ -680,13 +736,31 @@ group by BusinessType; ";
 
                 #region 微信消息提醒-下一审批人
 
-                SendMessageToWechat(Entity);
+                SendMessageToWechat(approveNote);
 
                 #endregion
                 #endregion
             }
             #endregion
             return true;
+        }
+
+        /// <summary>
+        /// 根据审批记录号
+        /// 测试使用
+        /// </summary>
+        /// <param name="docentry"></param>
+        public void testWeChat(int docentry)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = docentry;
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<ApprovalNote>(cri);
+            var an = result.BusinessObjects.FirstOrDefault();
+            SendMessageToWechat(an);
         }
 
         /// <summary>

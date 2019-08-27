@@ -478,7 +478,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                 self.socketStatus = ko.observable(false);
                 //连接服务器
                 self.ConnectWebSocketServer = function (userId, userName) {
-                    var query = userId + guid() + "-" + userId + "-" + userName;
+                    var query = userId + guid() + "-" + userId + "-" +encodeURI(userName);
                     try {
                         var protocal = "ws://";
                         if (location.protocol === "https:") {
@@ -491,10 +491,8 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     }
                     self.socket.onopen = function () {
                         self.socketStatus(true);
-                        console.log("已连接");
                     };
                     self.socket.onmessage = function (evt) {
-                        console.log(evt.data);
                         try {
                             var message = evt.data;
                             if (Common.Utilities.isEmpty(message)) return;
@@ -537,17 +535,15 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                     };
                     self.socket.onerror = function (e) {
                         console.log("socket--onerror");
+                        console.log(new Date());
                         console.log(e);
                         console.log(JSON.stringify(e));
                         self.socketStatus(false);
                     };
                     self.socket.onclose = function (e) {
-                        console.log(e);
-                        console.log(JSON.stringify(e));
                         self.socketStatus(false);
-                        console.log("连接已关闭");
                         if (self.hasOwnProperty("Login") === false) {
-                            self.navigateToLoggedOff();
+                            self.ConnectWebSocketServer(self.user.userId(), self.user.userName());
                         }
                     };
                 };

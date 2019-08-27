@@ -40,6 +40,27 @@ namespace MagicBox.Controllers
             }
         }
 
+        /// <summary>
+        /// 只选择记录条数
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/ApprovalNote/GetRecordCounter")]
+        public WebApiResponse GetRecordCounter(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ApprovalNoteManager();
+                return manager.GetRecordCounter(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
         ///[Zip]
         [HttpGet]
         [Route("api/ApprovalNote/GetApprovalNotesone")]
@@ -180,6 +201,26 @@ namespace MagicBox.Controllers
                 entity.ContentType = MagicBoxEnumerator.emContentType.Text;
 
                 return NewApproveNote(entity);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        [HttpPost]
+        [Route("api/ApprovalNote/testWechat")]
+        public WebApiResponse testWechat([FromBody] int docentry)
+        {
+            try
+            {
+                var manager = new ApprovalNoteManager();
+                manager.testWeChat(docentry);
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+
+                };
             }
             catch (Exception ex)
             {

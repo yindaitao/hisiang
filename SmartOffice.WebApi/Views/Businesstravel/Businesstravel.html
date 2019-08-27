@@ -18,6 +18,7 @@
                             <div class="col-sm-9">
                                 <!-- ko if:(Businesstravel.Closed()==='No' && Businesstravel.DocStatus()==='Open'&&Businesstravel.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:saveEvent">保存</button>
                                 <!-- /ko -->
                                 &nbsp;&nbsp;&nbsp;&nbsp;
                                 <div class="checkbox-custom checkbox-default">
@@ -46,7 +47,8 @@
                                 <!--ko if:Businesstravel.IsInspectAgain()==='Yes'-->
                                 &nbsp;&nbsp;
                                 <div class="checkbox-custom checkbox-default">
-                                    <input id="InspectAgainBox2" disabled type="checkbox" checked="checked" /><label for="InspectAgainBox2">已复核</label>&nbsp;&nbsp;复核人:<span data-bind="text:Businesstravel.InspectUserName()"></span>
+                                    <input id="InspectAgainBox2" disabled type="checkbox" checked="checked" />
+                                    <label for="InspectAgainBox2">已复核</label>&nbsp;&nbsp;复核人:<span data-bind="text:Businesstravel.InspectUserName()"></span>
                                 </div>
                                 <!--/ko-->
                             </div>
@@ -81,7 +83,7 @@
                             </div>
                         </div>
                         <hr>
-                        <div class="row">
+                        <div class="row" data-bind="allDisable:OrderDisable">
                             <div class="row">
                                 <div class="row">
                                     <div class="col-md-6">
@@ -90,10 +92,12 @@
                                             <div class="col-sm-2">
                                                 <label class="control-label">单据号</label>
                                             </div>
-                                            <div class="col-sm-10">
-                                                <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Businesstravel.DocEntry,valueUpdate:'afterkeydown'" />
-                                                </div>
+                                            <div class="col-sm-5">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Businesstravel.DocEntry,valueUpdate:'afterkeydown'" />
+                                            </div>
+
+                                            <div class="col-sm-5">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="申请单号" data-bind="value:Businesstravel.BaseEntry,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
@@ -131,7 +135,7 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <select id="_payType" class="form-control input-xs" disabled
+                                                    <select class="form-control input-xs" disabled
                                                             data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:Businesstravel.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
                                                 </div>
                                             </div>
@@ -148,8 +152,13 @@
                                                 <label class="control-label">所属公司</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Businesstravel.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
-                                                                           changedEvent:changeOrganizationNameEvent,enable:ko.observable(false)"></my-inputselectbox>
+                                                <my-inputselectbox 
+                                                                   params="element:'HtmlStringTemplate-inputselectbox',
+                                                                        bindField:Businesstravel.InvCompanyName,
+                                                                        bindTitle:'所属公司',
+                                                                        enable:OrderDisable()===false,
+                                                                        selectEvent:selectOrganizationNameEvent.bind(null,null),
+                                                                        changedEvent:changeOrganizationNameEvent"></my-inputselectbox>
                                             </div>
                                         </div>
                                     </div>
@@ -162,7 +171,7 @@
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                                            bindField:Businesstravel.InvOrganizationName,
                                                                            bindTitle:'部门',
-                                                                           enable:ko.observable(false),
+                                                                           enable:OrderDisable()===false,
                                                                            selectEvent:selectOrganizationEvent.bind(null,null),
                                                                            changedEvent:selectOrganizationEvent.bind(null,null)">
                                                 </my-inputselectbox>
@@ -180,7 +189,7 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <select class="form-control input-xs" disabled
+                                                    <select class="form-control input-xs"
                                                             data-bind="options:Enumerator.emItemType,optionsText:'Name',optionsValue:'Code',value:Businesstravel.ItemType,optionsCaption:'请选择',event: { change: ItemTypeSelectChange}" />
                                                 </div>
                                             </div>
@@ -224,28 +233,26 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">报销金额</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-xs" type="text" disabled placeholder="报销金额" data-bind="value:sum.amount(),disable:true">
-                                            </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">报销金额</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="报销金额" data-bind="value:sum.amount(),disable:true">
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">是否冲借款</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input type="checkbox" disabled data-bind="checked:checkStatus.ischecked">
-                                                <!--<input type="text" data-bind="value:checkStatus.ischecked()" />-->
-                                                <!--<div ,click:checkboxChange.bind($element,$element)><input type="radio" name="flavorGroup" value="Yes" data-bind="checked: spamFlavor" /> <label for="flavorGroup">是</label>&nbsp;&nbsp;<input type="radio" name="flavorGroup" value="No" data-bind="checked: spamFlavor" /> <label for="flavorGroup">否</label></div>-->
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">是否冲借款</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input type="checkbox" disabled data-bind="checked:checkStatus.ischecked">
+                                            <!--<input type="text" data-bind="value:checkStatus.ischecked()" />-->
+                                            <!--<div ,click:checkboxChange.bind($element,$element)><input type="radio" name="flavorGroup" value="Yes" data-bind="checked: spamFlavor" /> <label for="flavorGroup">是</label>&nbsp;&nbsp;<input type="radio" name="flavorGroup" value="No" data-bind="checked: spamFlavor" /> <label for="flavorGroup">否</label></div>-->
 
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -260,7 +267,7 @@
                                             <div class="col-sm-11">
                                                 <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:Businesstravel.PayToCompanyName,bindTitle:'收款公司',selectEvent:selectOrganizationNameEvent4PayTo.bind(null,null),
                                                 changedEvent:changeOrganizationNameEvent4PayTo,enable:ko.observable(false)"></my-inputselectbox>-->
-                                                <input type="text" disabled class="form-control input-text input-xs" data-bind="value:Businesstravel.Reasons,valueUpdate:'afterkeydown'">
+                                                <input type="text" class="form-control input-text input-xs" data-bind="value:Businesstravel.Reasons,valueUpdate:'afterkeydown'">
                                             </div>
                                         </div>
                                     </div>
@@ -333,7 +340,7 @@
                                     <div class="panel-tab">
 
                                         <!--<label>长途交通费用</label>-->
-                                        <div class="row" data-bind="allDisable:DetailEdit">
+                                        <div class="row">
                                             <div class="row">
                                                 <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>-->
@@ -372,44 +379,47 @@
                                                                 <my-inputselectbox disabled="disabled" params="element:'HtmlStringTemplate-inputselectbox-SalesOrder1-'+($index()+1),
                                                                                                 bindField:ReimbursementTypeName,
                                                                                                 bindTitle:'费用名称',
-                                                                                                enable:ko.observable(false),
+                                                                                                enable:$parent.OrderDisable()===false,
                                                                                                 selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
                                                                                                 changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
                                                                 </my-inputselectbox>
                                                             </td>
 
                                                             <td width="120">
-                                                                <my-inputdatebox disabled="disabled" params="element:'HtmlStringTemplate-inputdatebox1-'+($index()+1),bindField:DocDateStart,bindTitle:'出发日期',enable:ko.observable(false)"></my-inputdatebox>
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1-'+($index()+1),
+                                                                                    bindField:DocDateStart,bindTitle:'出发日期',
+                                                                                    enable:$parent.OrderDisable()===false
+                                                                                 "></my-inputdatebox>
                                                             </td>
                                                             <td width="120">
-                                                                <input type="text" disabled="disabled" class="input-xs" data-bind="value:StartPlace,valueUpdate:'afterkeydown'">
+                                                                <input type="text" class="input-xs" data-bind="value:StartPlace,valueUpdate:'afterkeydown'">
                                                             </td>
                                                             <td width="120">
-                                                                <my-inputdatebox disabled="disabled" params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1),bindField:DocDateArrive,bindTitle:'到达日期',enable:ko.observable(false)"></my-inputdatebox>
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1),
+                                                                                    bindField:DocDateArrive,bindTitle:'到达日期',
+                                                                                    enable:$parent.OrderDisable()===false
+                                                                                 "></my-inputdatebox>
                                                             </td>
                                                             <td width="120">
-                                                                <input type="text" disabled="disabled" class="input-xs" data-bind="value:ArrivePlace,valueUpdate:'afterkeydown'">
+                                                                <input type="text" class="input-xs" data-bind="value:ArrivePlace,valueUpdate:'afterkeydown'">
                                                             </td>
                                                             <td width="120">
-                                                                <select id="_payType" disabled="disabled" class="form-control input-xs" data-bind="options:Enumerator.emTrafficType,optionsText:'Name',optionsValue:'Code',value:TrafficType,optionsCaption:'请选择'" />
+                                                                <select class="form-control input-xs" data-bind="options:Enumerator.emTrafficType,optionsText:'Name',optionsValue:'Code',value:TrafficType,optionsCaption:'请选择'" />
                                                             </td>
                                                             <td width="50">
-                                                                <input disabled="disabled" disabled data-bind="value:Currency" />
+                                                                <input disabled="disabled" readonly data-bind="value:Currency" />
                                                             </td>
                                                             <td width="80">
                                                                 <input type="text" disabled="disabled" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
-                                                            <!--<td width="100">
-                                                                <input type="text" disabled="disabled" class="input-xs" data-bind="value:AllowanceAmount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                                            </td>-->
                                                             <td width="100">
-                                                                <input type="text" disabled="disabled" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
                                                             <td width="180">
                                                                 <my-inputselectbox disabled="disabled" params="element:'HtmlStringTemplate-inputselectbox-SalesOrder11-'+($index()+1),
                                                                                                 bindField:VatName,
                                                                                                 bindTitle:'发票类型',
-                                                                                                enable:ko.observable(false),
+                                                                                                enable:$parent.OrderDisable()===false,
                                                                                                 selectEvent:$parent.selectedVatEvent.bind($data,$data),
                                                                                                 changedEvent:$parent.changeVatEvent.bind($data,$data)">
                                                                 </my-inputselectbox>
@@ -436,7 +446,7 @@
                                         </div>
                                         <hr />
                                         <!--<label>其他费用</label>-->
-                                        <div class="row" data-bind="allDisable:DetailEdit">
+                                        <div class="row">
                                             <div class="row">
                                                 <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent1">添加行</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent1">删除行</button>-->
@@ -468,25 +478,25 @@
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder2-'+($index()+1),
                                                                                                 bindField:ReimbursementTypeName,
                                                                                                 bindTitle:'费用名称',
-                                                                                                enable:ko.observable(false),
+                                                                                                enable:$parent.OrderDisable()===false,
                                                                                                 selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null),
                                                                                                 changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)" disabled="disabled">
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="50">
-                                                                <input disabled="disabled" data-bind="value:Currency" disabled="disabled" />
+                                                                <input disabled="disabled" data-bind="value:Currency" />
                                                             </td>
                                                             <td width="80">
                                                                 <input type="text" disabled="disabled" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
                                                             <td width="100">
-                                                                <input type="text" disabled="disabled" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                             </td>
                                                             <td width="180">
                                                                 <my-inputselectbox disabled="disabled" params="element:'HtmlStringTemplate-inputselectbox-SalesOrder22-'+($index()+1),
                                                                                                 bindField:VatName,
                                                                                                 bindTitle:'发票类型',
-                                                                                                enable:ko.observable(false),
+                                                                                                enable:$parent.OrderDisable()===false
                                                                                                 selectEvent:$parent.selectedVatEvent.bind($data,$data),
                                                                                                 changedEvent:$parent.changeVatEvent.bind($data,$data)">
                                                                 </my-inputselectbox>
@@ -515,7 +525,7 @@
                                 <!--冲销明细-->
                                 <div id="HtmlStringTemplate-Stages-tabinfo" class="tab-pane fade" data-bind="visible:checkStatus.ischecked">
                                     <div class="panel-tab">
-                                        <div class="row" data-bind="allDisable:DetailEdit">
+                                        <div class="row">
                                             <div class="row">
                                                 <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent2">添加行</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent2">删除行</button>-->
@@ -577,7 +587,7 @@
                                 <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade">
                                     <!---->
                                     <div class="panel-tab">
-                                        <div class="row" data-bind="allDisable:DetailEdit">
+                                        <div class="row">
                                             <div class="row">
                                                 <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent3">添加行</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent3">删除行</button>
@@ -642,103 +652,44 @@
                                     </div>
                                 </div>
                             </div>
-                            <br />
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <textarea class="form-control input-xs" rows="2" disabled data-bind="value:Businesstravel.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    <textarea class="form-control input-xs" rows="2" data-bind="value:Businesstravel.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <div class="col-sm-5">
-                                                <label class="control-label">创建人</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Businesstravel.Creator,disable:true">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">创建时间</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Businesstravel.CreateDate,disable:true">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-2">
-                                            <div class="col-sm-5">
-                                                <label class="control-label">修改人</label>
-                                            </div>
-                                            <div class="col-sm-7">
-                                                <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Businesstravel.Updator,disable:true">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <div class="col-sm-4">
-                                                <label class="control-label">修改时间</label>
-                                            </div>
-                                            <div class="col-sm-8">
-                                                <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Businesstravel.UpdateDate,disable:true">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!--<div class="row">
-                                        <div class="col-sm-6">
-                                            <div class="row">
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">所属公司</label>
-                                                </div>
-                                                <div class="col-sm-10">
-                                                    <div class="input-class">
-                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:Businesstravel.CompanyName,valueUpdate:'afterkeydown'" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="row">
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">所属部门</label>
-                                                </div>
-                                                <div class="col-sm-10">
-                                                    <div class="input-class">
-                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:Businesstravel.OrganizationName,valueUpdate:'afterkeydown'" />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>-->
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
                                 </div>
-
-                                <!--<div class="col-sm-2 col-sm-offset-1">
-                                    <div class="BusinesstravelImage">
-                                        <img id="HtmlStringTemplate-Attachment" class="BusinesstravelImage"
-                                             data-bind="attr:{src:Businesstravel.Imgs},click:showAttaEvent.bind($element,$element)" />
-                                    </div>
-                                </div>-->
-                                <!--<div class="col-sm-1">-->
-                                <!--<div class="row">
-                                    <my-upload id="HtmlStringTemplate-upload"
-                                               params="element:'HtmlStringTemplate-upload'
-                                                        ,title:'上传附件'
-                                                        ,autoClosedUploadForm:true
-                                                        ,successCallback:uploadComplated
-                                                        ,allwaysShow:true" style="display:inline-block">上传</my-upload>
-                                </div>-->
-                                <!-- ko if:Common.Utilities.isEmpty(Businesstravel.Imgs())===false-->
-                                <!--<div class="row">
-                                    <div class="col-sm-6" data-bind="visible:Businesstravel.Imgs()">
-                                        <button type="button" class="btn btn-default btn-xs btn-block NoAuthorziation"
-                                                data-bind="click:downloadAttachmentEvent">
-                                            下载
-                                        </button>
-                                    </div>
-                                </div>-->
-                                <!-- /ko -->
-                                <!--</div>-->
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Businesstravel.Creator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Businesstravel.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Businesstravel.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Businesstravel.UpdateDate,disable:true">
+                                </div>
                             </div>
                         </div>
                     </div>

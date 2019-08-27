@@ -40,10 +40,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
             self.isShowDividing = ko.observable(false);
 
             //单据是否可编辑
-            self.OrderEdit = ko.observable(false);
-
-            //明细列表是否可编辑
-            self.DetailEdit = ko.observable(false);
+            self.OrderDisable = ko.observable(false);
 
             //用户类型
             self.UserType = app.user.userType();
@@ -232,28 +229,20 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                             if (flagData() === true && State === false) {
                                 if (self.Businesstravel.Canceled() === "Yes"//单据已取消
                                     || self.Businesstravel.DocStatus() === "Close"//单据已关闭
-                                    || (self.Businesstravel.DocStatus() === "Open"
-                                        && self.Businesstravel.Approve() === "Yes"
-                                        && self.Businesstravel.ApproveStatus() !== "Rejected")
-                                    || (self.Businesstravel.UIStatus() !== "New"
-                                        && self.Businesstravel.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                                    || Common.Utilities.isEmpty(self.Businesstravel.InspectUserName()) === false
                                 ) {
-                                    //self.OrderEdit(true);
+                                    self.OrderDisable(true);
 
                                 } else {
-                                    self.OrderEdit(false);
-
+                                    self.OrderDisable(false);
                                 }
                                 app.loading(false);
                             }
                             else {
-                                self.OrderEdit(true);
+                                self.OrderDisable(true);
                                 app.loading(true);
                             }
 
-                            //if (self.Businesstravel.IsRepaymentBorrow() === "Yes" || self.Businesstravel.IsRepaymentBorrow() === "Y") {
-                            //    self.checkStatus.ischecked(true);
-                            //}
                             if (self.Businesstravel.IsInspectAgain() === "Yes" || self.Businesstravel.IsInspectAgain() === "Y") {
                                 self.IsInspectAgainFlag(true);
                             }
@@ -474,11 +463,6 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                     self.Businesstravel.UIStatus("Modify");
                     self.saveEvent();
                 };
-
-                //被删除行的集合
-                var DeleteDataList = [];
-                var DeleteDataList2 = [];
-                var DeleteDataList3 = [];
 
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
@@ -839,7 +823,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                 self.submitApproveEvent = function () {
                     try {
                         app.loading(true);
-                        self.OrderEdit(false);
+                        self.OrderDisable(false);
                         self.Businesstravel.Approve("Yes");
                         self.Businesstravel.ApproveStatus("Pending");
                         self.saveEvent(null, null, null);
@@ -848,243 +832,295 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                     }
                 };
 
-                //添加事件
-                self.newEvent = function () {
-                    try {
-                        CreateNewObject(myModel.Businesstravel, "", self.Businesstravel);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //添加行(交通费)
-                self.newLineEvent = function () {
-                    try {
-                        self.BusinesstravelLineGridView.addRow({
-                            DocEntry: self.Businesstravel.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.Businesstravel.BusinesstravelLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.Businesstravel.BusinesstravelLines().concat(DeleteDataList)),
-                            DetailType: "T",
-                            Currency: "CNY",
-                            Amount: 0,
-                            DocDate: (new Date()).format("yyyy-MM-dd"),
-                            UIStatus: "New",
-                            LineStatus: "Open"
-                        });
-                        //self.Businesstravel.UIStatus("Modify");
-
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //添加行(其他费)
-                self.newLineEvent1 = function () {
-                    try {
-                        self.BusinesstravelLineGridView1.addRow({
-                            DocEntry: self.Businesstravel.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.Businesstravel.BusinesstravelLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.Businesstravel.BusinesstravelLines().concat(DeleteDataList)),
-                            DetailType: "O",
-                            Amount: 0,
-                            DocDate: (new Date()).format("yyyy-MM-dd"),
-                            Currency: "CNY",
-                            UIStatus: "New",
-                            LineStatus: "Open"
-                        });
-                        //self.Businesstravel.UIStatus("Modify");
-
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //添加行(冲销明细)
-                self.newLineEvent2 = function () {
-                    try {
-                        self.BusinesstravelLineGridView2.addRow({
-                            DocEntry: self.Businesstravel.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.Businesstravel.BusinesstravelRepaymentLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.Businesstravel.BusinesstravelRepaymentLines().concat(DeleteDataList)),
-                            Canceled: "No",
-                            Closed: "No",
-                            UserId: app.user.userId(),
-                            //DetailType: "O",
-                            RepaymentAmount: 0,
-                            DocDate: (new Date()).format("yyyy-MM-dd"),
-                            UIStatus: "New",
-                            LineStatus: "Open"
-                        });
-                        //self.Businesstravel.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //添加行(分摊明细)
-                self.newLineEvent3 = function () {
-                    try {
-                        self.BusinesstravelLineGridView3.addRow({
-                            DocEntry: self.Businesstravel.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.Businesstravel.BusinesstravelDividingLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.Businesstravel.BusinesstravelDividingLines().concat(DeleteDataList)),
-                            DetailType: "O",
-                            Canceled: "No",
-                            Closed: "No",
-                            UserId: app.user.userId(),
-                            Count: 1,
-                            Amount: 0,
-                            //DetailType: "O",
-                            DocDate: (new Date()).format("yyyy-MM-dd"),
-                            UIStatus: "New",
-                            LineStatus: "Open"
-                        });
-                        //self.Businesstravel.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //删除行(交通费)
-                self.deleteLineEvent = function () {
-                    try {
-                        var line = self.Businesstravel.BusinesstravelLines()[self.BusinesstravelLineGridView.selectedRowIndex];
-                        line.UIStatus("Delete");
-                        DeleteDataList.push(line);
-                        self.BusinesstravelLineGridView.deleteRow();
-                        //self.Businesstravel.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //删除行(其他费)
-                self.deleteLineEvent1 = function () {
-                    try {
-                        var line = self.Businesstravel.BusinesstravelLines()[self.BusinesstravelLineGridView1.selectedRowIndex];
-                        line.UIStatus("Delete");
-                        DeleteDataList.push(line);
-                        self.BusinesstravelLineGridView1.deleteRow();
-                        //self.Businesstravel.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //删除行(冲销明细)
-                self.deleteLineEvent2 = function () {
-                    try {
-                        var line = self.Businesstravel.BusinesstravelRepaymentLines()[self.BusinesstravelLineGridView2.selectedRowIndex];
-                        line.UIStatus("Delete");
-                        DeleteDataList2.push(line);
-                        self.BusinesstravelLineGridView2.deleteRow();
-                        //self.Businesstravel.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //删除行(分摊明细)
-                self.deleteLineEvent3 = function () {
-                    try {
-
-                        var line = self.Businesstravel.BusinesstravelDividingLines()[self.BusinesstravelLineGridView3.selectedRowIndex];
-                        line.UIStatus("Delete");
-                        DeleteDataList3.push(line);
-                        self.BusinesstravelLineGridView3.deleteRow();
-                        //self.Businesstravel.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
+                //上传附件操作
                 {
-                    /////////////费用类型/////////////////////////////////////////////////////////
-                    {
-                        //获取执行人
-                        self.selectCostTypeNameEvent = function (line, conditions) {
-                            try {
-                                var conds = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
-                                ];
-                                //if (conditions) {
-                                //    conds = conditions;
-                                //}
-                                var args = {
-                                    url: "api/CostType/GetRecords",
-                                    isSingle: true,
-                                    title: "费用类型",
-                                    searchField: "名称",
-                                    primaryKey: "CostTypeName",
-                                    init: {
-                                        fields: [
-                                            { name: "CostTypeCode", description: "费用编码", width: 80 },
-                                            { name: "CostTypeName", description: "费用名称", width: 250 }
-                                        ]
-                                    },
-                                    model: function (entity) {
-                                        var myself = this;
-                                        myself.Choosed = ko.observable(false);
-                                        myself.CostTypeCode = ko.observable(entity.CostTypeCode);
-                                        myself.CostTypeName = ko.observable(entity.CostTypeName);
-                                    },
-                                    searchCriteria: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conds
-                                    },
-                                    selectedCallBack: function (selectedData) {
-                                        self.Businesstravel.CostTypeCode(selectedData.CostTypeCode);
-                                        self.Businesstravel.CostTypeName(selectedData.CostTypeName);
-                                    },
-                                    noSelectedValueCallBack: function () {
-                                        //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        //    line.InvCompanyId(null);
-                                        //    line.InvCompanyName(null);
-                                        //}
-                                    }
-                                };
-                                Common.ChooseFormList.show(app, args);
+                    {
+
+                        //下载文件
+                        self.downloadFileEvent = function (line) {
+                            try {
+                                for (var i in line.Imgs().split("|")) {
+                                    var filePath = line.Imgs().split("|")[i];
+                                    if (Common.Utilities.isEmpty(filePath)) { continue; }
+                                    Common.Utilities.myXhr({
+                                        url: "api/download/file",
+                                        type: 'POST',
+                                        data: JSON.stringify(filePath),
+                                        dataType: "json",
+                                        contentType: "application/json",
+                                        async: true,
+                                        fileName: "template" + i + "." + filePath.split('.')[1],
+                                        done: function (result, fileName) {
+                                            app.loading(false);
+                                            Common.Utilities.saveFile(result, fileName);
+                                        },
+                                        fail: function (error) {
+                                            app.loading(false);
+                                            app.message(error);
+                                        }
+                                    });
+                                }
                             } catch (e) {
                                 app.message(e);
                             }
                         };
 
-                        //执行人的值改变时触发
-                        self.changeCostTypeNameEvent = function (line, value) {
-                            try {
-                                app.loading(true);
-                                var conditions = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
-                                ];
-                                //获取执行人
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conditions,
-                                    },
-                                };
-                                var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
-                                if (response.RecordCount >= 1) {
-                                    if (response.RecordCount === 1) {
-                                        line.CostTypeCode(response.data[0].CostTypeCode);
-                                        line.CostTypeName(response.data[0].CostTypeName);
-                                    } else {
-                                        self.selectCostTypeNameEvent(line, conditions)
-                                    }
-                                } else {
-                                    line.CostTypeCode(null);
-                                    line.CostTypeName(null);
-                                    app.message("您输入的值不存在，请重新输入");
-                                }
-                            }
-                            catch (e) {
+                        //下载文件另存为
+                        self.downloadFileSaveAsEvent = function (line) {
+                            try {
+                                let href = line.Imgs();
+                                var a = document.createElement('a');
+                                var event = new MouseEvent('click');
+
+                                a.download = '附件名称';
+                                a.href = href
+
+                                a.dispatchEvent(event)
+
+
+                            } catch (e) {
                                 app.message(e);
-                            } finally {
-                                app.loading(false);
                             }
+                        }
+
+
+                        //上传文件
+                        self.uploadComplatedEvent = function (line, fileObject) {
+                            try {
+                                var files = "";
+                                if (Common.Utilities.isEmpty(line.Imgs()) === false) {
+                                    files = line.Imgs();
+                                }
+                                line.Imgs(files + fileObject[0].filePath);
+                                line.ImgName(files + fileObject[0].rawFileName);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                    }
+
+                    //上传附件操作
+                    {
+                        //上传图片
+                        self.uploadComplated = function (fileObject) {
+                            try {
+                                var files = "";
+                                if (Common.Utilities.isEmpty(self.Businesstravel.Imgs()) === false) {
+                                    files = self.Businesstravel.Imgs();
+                                }
+                                self.Businesstravel.Imgs(files + fileObject[0].filePath + "|");
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //下载文件
+                        self.downloadAttachmentEvent = function () {
+                            try {
+                                for (var i in self.Businesstravel.Imgs().split(";")) {
+                                    var filePath = self.Businesstravel.Imgs().split(";")[i];
+                                    if (Common.Utilities.isEmpty(filePath)) { continue; }
+                                    Common.Utilities.myXhr({
+                                        url: "api/download/file",
+                                        type: 'POST',
+                                        data: JSON.stringify(filePath),
+                                        dataType: "json",
+                                        contentType: "application/json",
+                                        async: true,
+                                        fileName: "template" + i + "." + filePath.split('.')[1],
+                                        done: function (result, fileName) {
+                                            app.loading(false);
+                                            Common.Utilities.saveFile(result, fileName);
+                                        },
+                                        fail: function (error) {
+                                            app.loading(false);
+                                            app.message(error);
+                                        }
+                                    });
+                                }
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+
+                        //显示图片
+                        self.showAttaEvent = function (args) {
+                            try {
+
+                                var img = $(args).attr("id");
+                                $("body #" + img).zoomify();
+
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+                    }
+
+                }
+
+
+                //审批过程
+                self.approveProcessEvent = function () {
+                    try {
+                        var criteria = {
+                            approveNoteEntry: self.Businesstravel.ApproveNoteEntry()
+                        };
+                        Common.BusinessLogic.approveFlow(criteria);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                self.printEvent = function () {
+                    try {
+                        app.loading(true);
+                        //获取打印服务的地址
+                        $.ajax({
+                            url: "api/ReportViewer/GetPrintServicesURL",
+                            async: false,
+                            type: "GET",
+                        }).done(function (url) {
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                                        { FieldName: "ReportType", Operation: "EQUAL", ConditionValue: "D", Relationship: "AND" },
+                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.Businesstravel.ObjectType() },
+                                    ],
+                                },
+                            };
+                            //获取当前订单的打印模板
+
+                            Common.Utilities.ajax("api/PrintServices/GetPrintReport", JSON.stringify(criteria), function (result) {
+                                if (result.RecordCount <= 0) {
+                                    app.message("报表模板不存在，请联系管理员");
+                                    return;
+                                }
+                                var reportId = result.data[0].ReportId;
+                                var queryString = {
+                                    "timelint": (new Date()).getTime(),
+                                    "ReportId": reportId,
+                                    "CurrentUserId": app.user.userId(),
+                                    "branchId": app.user.company(),
+                                    "Parameters": JSON.stringify({
+                                        'ReportId': reportId,
+                                        'ReportParameters': [
+                                            {
+                                                'PlainData': '{DocEntry}',
+                                                'ParameterValue': self.Businesstravel.DocEntry(),
+                                            }
+                                        ]
+                                    })
+                                };
+                                queryString = Common.Utilities.Base64_Encode(JSON.stringify(queryString));
+                                app.loading(false);
+                                window.open(url + "?" + queryString);
+                            }, function (error) {
+                                app.message(error);
+                            })
+                        }).fail(function (error) {
+                            app.message(error);
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+            }
+
+            //漏斗选择事件
+            {
+                /////////////费用类型/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectCostTypeNameEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            //if (conditions) {
+                            //    conds = conditions;
+                            //}
+                            var args = {
+                                url: "api/CostType/GetRecords",
+                                isSingle: true,
+                                title: "费用类型",
+                                searchField: "名称",
+                                primaryKey: "CostTypeName",
+                                init: {
+                                    fields: [
+                                        { name: "CostTypeCode", description: "费用编码", width: 80 },
+                                        { name: "CostTypeName", description: "费用名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.CostTypeCode = ko.observable(entity.CostTypeCode);
+                                    myself.CostTypeName = ko.observable(entity.CostTypeName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    self.Businesstravel.CostTypeCode(selectedData.CostTypeCode);
+                                    self.Businesstravel.CostTypeName(selectedData.CostTypeName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeCostTypeNameEvent = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.CostTypeCode(response.data[0].CostTypeCode);
+                                    line.CostTypeName(response.data[0].CostTypeName);
+                                } else {
+                                    self.selectCostTypeNameEvent(line, conditions)
+                                }
+                            } else {
+                                line.CostTypeCode(null);
+                                line.CostTypeName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
                         }
                     }
                 }
@@ -1362,211 +1398,6 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                     }
                 }
 
-                //上传附件操作
-                {
-
-                    {
-
-                        //下载文件
-                        self.downloadFileEvent = function (line) {
-                            try {
-                                for (var i in line.Imgs().split("|")) {
-                                    var filePath = line.Imgs().split("|")[i];
-                                    if (Common.Utilities.isEmpty(filePath)) { continue; }
-                                    Common.Utilities.myXhr({
-                                        url: "api/download/file",
-                                        type: 'POST',
-                                        data: JSON.stringify(filePath),
-                                        dataType: "json",
-                                        contentType: "application/json",
-                                        async: true,
-                                        fileName: "template" + i + "." + filePath.split('.')[1],
-                                        done: function (result, fileName) {
-                                            app.loading(false);
-                                            Common.Utilities.saveFile(result, fileName);
-                                        },
-                                        fail: function (error) {
-                                            app.loading(false);
-                                            app.message(error);
-                                        }
-                                    });
-                                }
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-
-                        //下载文件另存为
-                        self.downloadFileSaveAsEvent = function (line) {
-                            try {
-                                let href = line.Imgs();
-                                var a = document.createElement('a');
-                                var event = new MouseEvent('click');
-
-                                a.download = '附件名称';
-                                a.href = href
-
-                                a.dispatchEvent(event)
-
-
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        }
-
-
-                        //上传文件
-                        self.uploadComplatedEvent = function (line, fileObject) {
-                            try {
-                                var files = "";
-                                if (Common.Utilities.isEmpty(line.Imgs()) === false) {
-                                    files = line.Imgs();
-                                }
-                                line.Imgs(files + fileObject[0].filePath);
-                                line.ImgName(files + fileObject[0].rawFileName);
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-                    }
-
-                    //上传附件操作
-                    {
-                        //上传图片
-                        self.uploadComplated = function (fileObject) {
-                            try {
-                                var files = "";
-                                if (Common.Utilities.isEmpty(self.Businesstravel.Imgs()) === false) {
-                                    files = self.Businesstravel.Imgs();
-                                }
-                                self.Businesstravel.Imgs(files + fileObject[0].filePath + "|");
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-                        //下载文件
-                        self.downloadAttachmentEvent = function () {
-                            try {
-                                for (var i in self.Businesstravel.Imgs().split(";")) {
-                                    var filePath = self.Businesstravel.Imgs().split(";")[i];
-                                    if (Common.Utilities.isEmpty(filePath)) { continue; }
-                                    Common.Utilities.myXhr({
-                                        url: "api/download/file",
-                                        type: 'POST',
-                                        data: JSON.stringify(filePath),
-                                        dataType: "json",
-                                        contentType: "application/json",
-                                        async: true,
-                                        fileName: "template" + i + "." + filePath.split('.')[1],
-                                        done: function (result, fileName) {
-                                            app.loading(false);
-                                            Common.Utilities.saveFile(result, fileName);
-                                        },
-                                        fail: function (error) {
-                                            app.loading(false);
-                                            app.message(error);
-                                        }
-                                    });
-                                }
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-
-                        //显示图片
-                        self.showAttaEvent = function (args) {
-                            try {
-
-                                var img = $(args).attr("id");
-                                $("body #" + img).zoomify();
-
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-                    }
-
-                }
-
-
-                //审批过程
-                self.approveProcessEvent = function () {
-                    try {
-                        var criteria = {
-                            approveNoteEntry: self.Businesstravel.ApproveNoteEntry()
-                        };
-                        Common.BusinessLogic.approveFlow(criteria);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                }
-
-                self.printEvent = function () {
-                    try {
-                        app.loading(true);
-                        //获取打印服务的地址
-                        $.ajax({
-                            url: "api/ReportViewer/GetPrintServicesURL",
-                            async: false,
-                            type: "GET",
-                        }).done(function (url) {
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: [
-                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
-                                        { FieldName: "ReportType", Operation: "EQUAL", ConditionValue: "D", Relationship: "AND" },
-                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.Businesstravel.ObjectType() },
-                                    ],
-                                },
-                            };
-                            //获取当前订单的打印模板
-
-                            Common.Utilities.ajax("api/PrintServices/GetPrintReport", JSON.stringify(criteria), function (result) {
-                                if (result.RecordCount <= 0) {
-                                    app.message("报表模板不存在，请联系管理员");
-                                    return;
-                                }
-                                var reportId = result.data[0].ReportId;
-                                var queryString = {
-                                    "timelint": (new Date()).getTime(),
-                                    "ReportId": reportId,
-                                    "CurrentUserId": app.user.userId(),
-                                    "branchId": app.user.company(),
-                                    "Parameters": JSON.stringify({
-                                        'ReportId': reportId,
-                                        'ReportParameters': [
-                                            {
-                                                'PlainData': '{DocEntry}',
-                                                'ParameterValue': self.Businesstravel.DocEntry(),
-                                            }
-                                        ]
-                                    })
-                                };
-                                queryString = Common.Utilities.Base64_Encode(JSON.stringify(queryString));
-                                app.loading(false);
-                                window.open(url + "?" + queryString);
-                            }, function (error) {
-                                app.message(error);
-                            })
-                        }).fail(function (error) {
-                            app.message(error);
-                        });
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-            }
-
-            //报销类型、发票类型选择
-            {
-
                 /////////////报销类型/////////////////////////////////////////////////////////
                 {
                     //获取执行人
@@ -1748,43 +1579,41 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                         }
                     }
                 }
-            }
 
-            //支付方式选择
-            {
-                //支付方式选择改变
-                self.PayTypeSelectChange = function (e) {
-                    if (self.Businesstravel.PayType() !== undefined && self.Businesstravel.PayType() !== "银行转账") {
-                        self.Businesstravel.AcceptingUnit(self.Businesstravel.PayType());
-                    }
-                    else {
-                        self.Businesstravel.AcceptingUnit("");
-                        self.Businesstravel.AccountNumber("");
-                    }
-                };
-                //报销类型选择改变
-                self.ItemTypeSelectChange = function (e) {
-                    if (self.Businesstravel.ItemType() !== undefined && (self.Businesstravel.ItemType() !== "Share" || self.Businesstravel.ItemType() !== "S")) {
-                        if ($("#Terms").hasClass('active')) {
-                            $("#ApprovalTemplate").addClass('active');
-                            $("#Terms").removeClass('active');
-                            $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
-                            $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                //支付方式选择
+                {
+                    //支付方式选择改变
+                    self.PayTypeSelectChange = function (e) {
+                        if (self.Businesstravel.PayType() !== undefined && self.Businesstravel.PayType() !== "银行转账") {
+                            self.Businesstravel.AcceptingUnit(self.Businesstravel.PayType());
                         }
-                    }
-                    if (self.Businesstravel.ItemType() === undefined) {
-                        if ($("#Terms").hasClass('active')) {
-                            $("#ApprovalTemplate").addClass('active');
-                            $("#Terms").removeClass('active');
-                            $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
-                            $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                        else {
+                            self.Businesstravel.AcceptingUnit("");
+                            self.Businesstravel.AccountNumber("");
                         }
-                    }
-                };
-            }
+                    };
+                    //报销类型选择改变
+                    self.ItemTypeSelectChange = function (e) {
+                        if (self.Businesstravel.ItemType() !== undefined && (self.Businesstravel.ItemType() !== "Share" || self.Businesstravel.ItemType() !== "S")) {
+                            if ($("#Terms").hasClass('active')) {
+                                $("#ApprovalTemplate").addClass('active');
+                                $("#Terms").removeClass('active');
+                                $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
+                                $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                            }
+                        }
+                        if (self.Businesstravel.ItemType() === undefined) {
+                            if ($("#Terms").hasClass('active')) {
+                                $("#ApprovalTemplate").addClass('active');
+                                $("#Terms").removeClass('active');
+                                $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
+                                $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                            }
+                        }
+                    };
+                }
 
-            //公司、人员、借款单选择
-            {
+
 
                 /////////////所属公司/////////////////////////////////////////////////////////
                 {
@@ -2297,36 +2126,6 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                         }
                     }
                 }
-            }
-
-            //分摊报销功能按钮
-            {
-                self.EditText = ko.observable(0);
-                self.EditCount3 = function () {
-                    if (Common.Validate.isDouble(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.Businesstravel.BusinesstravelDividingLines(), function (item, index) {
-                        item.Count(self.EditText());
-                    });
-                };
-                self.EditAmount3 = function () {
-                    if (Common.Validate.isDouble(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.Businesstravel.BusinesstravelDividingLines(), function (item, index) {
-                        item.Amount(self.EditText());
-                    });
-                    self.sum.amountFT((parseFloat(self.EditText()) * self.Businesstravel.BusinesstravelDividingLines().length).toFixed(2));
-                };
-                self.EditDate3 = function () {
-                    if (Common.Validate.IsDate(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.Businesstravel.BusinesstravelDividingLines(), function (item, index) {
-                        item.DocDate(self.EditText());
-                    });
-                };
             }
 
         };

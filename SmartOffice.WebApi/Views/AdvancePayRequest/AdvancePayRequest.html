@@ -29,26 +29,35 @@
                             <!--ko if:AdvancePayRequest.Canceled()==='Yes'-->
                             <div class="col-sm-9"></div>
                             <!-- /ko -->
-                            <div class="col-sm-1">
+                            <div class="col-sm-3">
                                 <!-- ko if:(AdvancePayRequest.Canceled()==='Yes'||AdvancePayRequest.FinalState()==='Delete')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!-- ko if:(AdvancePayRequest.Approve()==="Yes"&&AdvancePayRequest.FinalState()==='Waitting') -->
                                 <!-- ko if:AdvancePayRequest.Approve()==="Yes" &&AdvancePayRequest.ApproveStatus()==='Pending'&&AdvancePayRequest._IsApproving()!='Yes'-->
                                 <span class="label label-info label-tag-lg">待审核</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
                                 <!-- /ko -->
                                 <!-- ko if:AdvancePayRequest.Approve()==='Yes'&&AdvancePayRequest.ApproveStatus()==='Pending'&&AdvancePayRequest._IsApproving()==='Yes' -->
                                 <span class="label label-info label-tag-lg">审批中</span>
-                                <!-- /ko -->
-                                <!-- ko if: AdvancePayRequest.Approve()==='Yes' && AdvancePayRequest.ApproveStatus()==='Rejected'&&(AdvancePayRequest.Closed()==='No' && AdvancePayRequest.DocStatus()==='Open') -->
-                                <span class="label label-danger label-tag-lg">已拒绝</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
                                 <!-- /ko -->
                                 <!-- ko if: (AdvancePayRequest.Closed()==='Yes' && AdvancePayRequest.DocStatus()==='Close')-->
                                 <span class="label label-success label-tag-lg">审批完成</span>
+                                <span data-bind="text:AdvancePayRequest.ApproveComments"></span>
                                 <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if: AdvancePayRequest.ApproveStatus()==='Rejected'&&(AdvancePayRequest.Closed()==='No' && AdvancePayRequest.DocStatus()==='Open') -->
+                                <span class="label label-danger label-tag-lg">已拒绝</span>
+                                <span data-bind="text:AdvancePayRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!-- ko if:AdvancePayRequest.FinalState()==='Finish' -->
                                 <span class="label label-success label-tag-lg">已结案</span>
+                                <span data-bind="text:AdvancePayRequest.ApproveComments"></span>
                                 <!-- /ko -->
                             </div>
                             <!--ko if:AdvancePayRequest.ApprovalCount()>=2 -->

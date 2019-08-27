@@ -103,7 +103,7 @@ namespace MagicBox.BusinessLogic
                     con = cri.Conditions.New();
                     con.FieldName = "DocEntry";
                     con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = aol.ApprovalNoteEntry;
+                    con.ConditionValue = aoline.ApprovalNoteEntry;
 
                     var approvalNoteSearchResult = parser.Search<IApprovalNote>(cri);
                     if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);

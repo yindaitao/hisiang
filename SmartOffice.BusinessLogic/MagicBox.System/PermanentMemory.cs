@@ -654,8 +654,7 @@ namespace MagicBox.BusinessLogic
                     var frpUser = System.Configuration.ConfigurationManager.AppSettings["frpUser"];
                     var frpPwd = System.Configuration.ConfigurationManager.AppSettings["frpPwd"];
 
-                    MagicBox.Common.WebApi.WebApiMethod.WebApiURL = frpUrl;
-                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUser, frpPwd))
+                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
                         var obj = new
                         {
@@ -663,7 +662,7 @@ namespace MagicBox.BusinessLogic
                             ApproveStatus = entity.ApproveStatus.ToString()
                         };
                         var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod("api/PaymentRequest/Approve", json, "application/json", true);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PaymentRequest/Approve", json, "application/json", true);
                         try
                         {
                             var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);

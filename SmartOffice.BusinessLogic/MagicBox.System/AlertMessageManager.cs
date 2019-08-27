@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using MagicBox.Models;
-using SmartOffice.BusinessLogic.Common;
 using MagicBox.Log;
 
 namespace MagicBox.BusinessLogic
@@ -31,14 +30,13 @@ namespace MagicBox.BusinessLogic
             foreach (var am in result.BusinessObjects)
             {
                 #region 推送站内消息
-                var ws = MagicBox.WebSocket.WebSocketUsers.Users.Where(key => key.userId == am.To.ToString()).FirstOrDefault();
-                if (ws != null)
+                foreach (var ws in MagicBox.WebSocket.WebSocketUsers.Users.Where(key => key.userId == am.To.ToString()))
                 {
-                    ws.sendAsync(am.Content);
+                    if (ws != null)
+                    {
+                        ws.sendAsync(am.Content);
+                    }
                 }
-                #endregion
-                #region 推送小程序消息
-
                 #endregion
             }
         }
@@ -50,13 +48,26 @@ namespace MagicBox.BusinessLogic
         public static object GetOnlineUser(int currentUserId)
         {
             var OnlineUserList = new List<Object>();
+            if (currentUserId == 1)
+            {
+                var OnlineUser = new
+                {
+                    Unique = 1,
+                    UserId = "All",
+                    UserName = "在线用户",
+                    Avatar = "../../../Images/logo.png"
+                };
+                OnlineUserList.Add(OnlineUser);
+            }
             var websockets = MagicBox.WebSocket.WebSocketUsers.Users.Where(key => key.userId != currentUserId.ToString());
             foreach (var websocket in websockets)
             {
                 var OnlineUser = new
                 {
+                    Unique = websocket.unique,
                     UserId = websocket.userId,
-                    UserName = websocket.userName
+                    UserName = websocket.userName,
+                    Avatar = UserManager.GetUser(Convert.ToInt32(websocket.userId)).Avatar
                 };
                 if (OnlineUserList.Contains(OnlineUser) == false) OnlineUserList.Add(OnlineUser);
             }
@@ -282,14 +293,15 @@ namespace MagicBox.BusinessLogic
                 .Replace("{url}", tuple.Item5)
                 .Replace("{miniprogramAppId}", tuple.Item3)
                 .Replace("{DocEntry}", TargetEntry.ToString())
-                .Replace("{first}", subject)
-                .Replace("{keyword1}", RequestType)
-                .Replace("{keyword2}", RequestOrderNo)
-                .Replace("{keyword3}", sendUser)
+                .Replace("{first}", replace(subject))
+                .Replace("{keyword1}", replace(RequestType))
+                .Replace("{keyword2}", replace(RequestOrderNo))
+                .Replace("{keyword3}", replace(sendUser))
                 .Replace("{keyword4}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
-                .Replace("{remark}", "\\r\\n" + Remark + "\\r\\n");
+                .Replace("{remark}", "\\r\\n" + replace(Remark) + "\\r\\n");
 
             var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(tuple.Item1, tuple.Item2);
+            Logger.Writer(json);
             var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
             Logger.Writer(wechatResult);
         }
@@ -320,17 +332,23 @@ namespace MagicBox.BusinessLogic
                 .Replace("{url}", tuple.Item5)
                 .Replace("{miniprogramAppId}", tuple.Item3)
                 .Replace("{DocEntry}", TargetEntry.ToString())
-                .Replace("{first}", subject)//"您好，你有一个申请(XXX步)已完成审批"
-                .Replace("{keyword1}", RequestType + " - " + RequestOrderNo)//申请类型
-                .Replace("{keyword2}", RequestContents)//申请备注
-                .Replace("{keyword3}", Status)//审批结果
-                .Replace("{keyword4}", approveComments + "\\r\\n\\r\\n\\r\\n\\r\\n")//审批备注
+                .Replace("{first}", replace(subject))//"您好，你有一个申请(XXX步)已完成审批"
+                .Replace("{keyword1}", replace(RequestType + " - " + RequestOrderNo))//申请类型
+                .Replace("{keyword2}", replace(RequestContents))//申请备注
+                .Replace("{keyword3}", replace(Status))//审批结果
+                .Replace("{keyword4}", replace(approveComments) + "\\r\\n\\r\\n\\r\\n\\r\\n")//审批备注
                 .Replace("{keyword5}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"))
-                .Replace("{remark}", Remark);
+                .Replace("{remark}", replace(Remark));
 
             var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(tuple.Item1, tuple.Item2);
+            Logger.Writer(json);
             var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
             Logger.Writer(wechatResult);
+        }
+
+        private static string replace(string value)
+        {
+            return string.IsNullOrEmpty(value) ? null : value.Replace("\r\n", "\\r\\n");
         }
     }
 }

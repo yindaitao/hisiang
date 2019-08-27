@@ -40,7 +40,7 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
             self.isShowDividing = ko.observable(false);
 
             //单据是否可编辑
-            self.OrderEdit = ko.observable(false);
+            self.OrderDisable = ko.observable(false);
 
             //收款核销
             self.Reimbursement = new myModel.Reimbursement({});
@@ -243,10 +243,10 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                                         && self.Reimbursement.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
 
-                                    self.OrderEdit(true);
+                                    self.OrderDisable(true);
 
                                 } else {
-                                    self.OrderEdit(false);
+                                    self.OrderDisable(false);
 
                                 }
                                 app.loading(false);
@@ -480,11 +480,6 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                     self.saveEvent();
                 };
 
-                //被删除行的集合
-                var DeleteDataList = [];
-                var DeleteDataList2 = [];
-                var DeleteDataList3 = [];
-
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
@@ -647,8 +642,8 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                                                     $("#" + self.modelId + "-Stages-tabinfo").addClass('active in');
                                                     self.ReimbursementLineGridView2.addRow({
                                                         DocEntry: self.Reimbursement.DocEntry(),
-                                                        LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementRepaymentLines().concat(DeleteDataList)),
-                                                        VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementRepaymentLines().concat(DeleteDataList)),
+                                                        LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementRepaymentLines()),
+                                                        VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementRepaymentLines()),
                                                         Canceled: "No",
                                                         Closed: "No",
                                                         UserId: app.user.userId(),
@@ -848,160 +843,10 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                 self.submitApproveEvent = function () {
                     try {
                         app.loading(true);
-                        self.OrderEdit(false);
+                        self.OrderDisable(false);
                         self.Reimbursement.Approve("Yes");
                         self.Reimbursement.ApproveStatus("Pending");
                         self.saveEvent(null, null, null);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //添加事件
-                self.newEvent = function () {
-                    try {
-                        CreateNewObject(myModel.Reimbursement, "", self.Reimbursement);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //添加行(交通费)
-                self.newLineEvent = function () {
-                    try {
-                        self.ReimbursementLineGridView.addRow({
-                            DocEntry: self.Reimbursement.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementLines().concat(DeleteDataList)),
-                            // DetailType: "T",
-                            Currency: "CNY",
-                            Amount: 0,
-                            DocDate: (new Date()).format("yyyy-MM-dd"),
-                            UIStatus: "New",
-                            LineStatus: "Open"
-                        });
-                        //self.Reimbursement.UIStatus("Modify");
-
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //添加行(其他费)
-                //self.newLineEvent1 = function () {
-                //    try {
-                //        self.ReimbursementLineGridView1.addRow({
-                //            DocEntry: self.Reimbursement.DocEntry(),
-                //            LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementLines().concat(DeleteDataList)),
-                //            VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementLines().concat(DeleteDataList)),
-                //            DetailType: "O",
-                //            Amount: 0,
-                //            DocDate: (new Date()).format("yyyy-MM-dd"),
-                //            Currency: "CNY",
-                //            UIStatus: "New",
-                //            LineStatus: "Open"
-                //        });
-                //        //self.Reimbursement.UIStatus("Modify");
-
-                //    } catch (e) {
-                //        app.message(e);
-                //    }
-                //};
-
-                //添加行(冲销明细)
-                self.newLineEvent2 = function () {
-                    try {
-                        self.ReimbursementLineGridView2.addRow({
-                            DocEntry: self.Reimbursement.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementRepaymentLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementRepaymentLines().concat(DeleteDataList)),
-                            Canceled: "No",
-                            Closed: "No",
-                            UserId: app.user.userId(),
-                            //DetailType: "O",
-                            RepaymentAmount: 0,
-                            DocDate: (new Date()).format("yyyy-MM-dd"),
-                            UIStatus: "New",
-                            LineStatus: "Open"
-                        });
-                        //self.Reimbursement.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //添加行(分摊明细)
-                self.newLineEvent3 = function () {
-                    try {
-                        self.ReimbursementLineGridView3.addRow({
-                            DocEntry: self.Reimbursement.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList)),
-                            //DetailType: "O",
-                            Canceled: "No",
-                            Closed: "No",
-                            UserId: app.user.userId(),
-                            Count: 1,
-                            Amount: 0,
-                            //DetailType: "O",
-                            DocDate: (new Date()).format("yyyy-MM-dd"),
-                            UIStatus: "New",
-                            LineStatus: "Open"
-                        });
-                        //self.Reimbursement.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //删除行(交通费)
-                self.deleteLineEvent = function () {
-                    try {
-                        var line = self.Reimbursement.ReimbursementLines()[self.ReimbursementLineGridView.selectedRowIndex];
-                        line.UIStatus("Delete");
-                        DeleteDataList.push(line);
-                        self.ReimbursementLineGridView.deleteRow();
-                        //self.Reimbursement.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //删除行(其他费)
-                //self.deleteLineEvent1 = function () {
-                //    try {
-                //        var line = self.Reimbursement.ReimbursementLines()[self.ReimbursementLineGridView1.selectedRowIndex];
-                //        line.UIStatus("Delete");
-                //        DeleteDataList.push(line);
-                //        self.ReimbursementLineGridView1.deleteRow();
-                //        //self.Reimbursement.UIStatus("Modify");
-                //    } catch (e) {
-                //        app.message(e);
-                //    }
-                //};
-
-                //删除行(冲销明细)
-                self.deleteLineEvent2 = function () {
-                    try {
-                        var line = self.Reimbursement.ReimbursementRepaymentLines()[self.ReimbursementLineGridView2.selectedRowIndex];
-                        line.UIStatus("Delete");
-                        DeleteDataList2.push(line);
-                        self.ReimbursementLineGridView2.deleteRow();
-                        //self.Reimbursement.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //删除行(分摊明细)
-                self.deleteLineEvent3 = function () {
-                    try {
-
-                        var line = self.Reimbursement.ReimbursementDividingLines()[self.ReimbursementLineGridView3.selectedRowIndex];
-                        line.UIStatus("Delete");
-                        DeleteDataList3.push(line);
-                        self.ReimbursementLineGridView3.deleteRow();
-                        //self.Reimbursement.UIStatus("Modify");
                     } catch (e) {
                         app.message(e);
                     }
@@ -2414,36 +2259,6 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                         }
                     }
                 }
-            }
-
-            //分摊报销功能按钮
-            {
-                self.EditText = ko.observable(0);
-                self.EditCount3 = function () {
-                    if (Common.Validate.isDouble(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.Reimbursement.ReimbursementDividingLines(), function (item, index) {
-                        item.Count(self.EditText());
-                    });
-                };
-                self.EditAmount3 = function () {
-                    if (Common.Validate.isDouble(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.Reimbursement.ReimbursementDividingLines(), function (item, index) {
-                        item.Amount(self.EditText());
-                    });
-                    self.sum.amountFT((parseFloat(self.EditText()) * self.Reimbursement.ReimbursementDividingLines().length).toFixed(2));
-                };
-                self.EditDate3 = function () {
-                    if (Common.Validate.IsDate(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.Reimbursement.ReimbursementDividingLines(), function (item, index) {
-                        item.DocDate(self.EditText());
-                    });
-                };
             }
 
         };
