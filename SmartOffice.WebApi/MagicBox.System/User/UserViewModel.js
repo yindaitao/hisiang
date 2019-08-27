@@ -146,12 +146,13 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
                 try {
                     app.message("确认要删除此数据？", "YesNo", function (result) {
                         if (result) {
-                            self.User.UIStatus("Delete");
+                            self.User.Activated("No");
+                            self.User.UIStatus("Modify");
                             app.loading(true);
                             Common.Utilities.ajax("/api/User/Save", ko.toJSON(self.User), function (response) {
                                 if (response.RecordCount >= 1) {
                                     toastr.success('删除成功!');app.loading(false);
-                                    options.Models.remove(options.baseObject);
+                                    //options.Models.remove(options.baseObject);
                                     myModel.Status(false);
                                     self.closing();
                                 }
