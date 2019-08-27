@@ -30,14 +30,13 @@ namespace MagicBox.BusinessLogic
             foreach (var am in result.BusinessObjects)
             {
                 #region 推送站内消息
-                var ws = MagicBox.WebSocket.WebSocketUsers.Users.Where(key => key.userId == am.To.ToString()).FirstOrDefault();
-                if (ws != null)
+                foreach (var ws in MagicBox.WebSocket.WebSocketUsers.Users.Where(key => key.userId == am.To.ToString()))
                 {
-                    ws.sendAsync(am.Content);
+                    if (ws != null)
+                    {
+                        ws.sendAsync(am.Content);
+                    }
                 }
-                #endregion
-                #region 推送小程序消息
-
                 #endregion
             }
         }
@@ -49,13 +48,26 @@ namespace MagicBox.BusinessLogic
         public static object GetOnlineUser(int currentUserId)
         {
             var OnlineUserList = new List<Object>();
+            if (currentUserId == 1)
+            {
+                var OnlineUser = new
+                {
+                    Unique = 1,
+                    UserId = "All",
+                    UserName = "在线用户",
+                    Avatar = "../../../Images/logo.png"
+                };
+                OnlineUserList.Add(OnlineUser);
+            }
             var websockets = MagicBox.WebSocket.WebSocketUsers.Users.Where(key => key.userId != currentUserId.ToString());
             foreach (var websocket in websockets)
             {
                 var OnlineUser = new
                 {
+                    Unique = websocket.unique,
                     UserId = websocket.userId,
-                    UserName = websocket.userName
+                    UserName = websocket.userName,
+                    Avatar = UserManager.GetUser(Convert.ToInt32(websocket.userId)).Avatar
                 };
                 if (OnlineUserList.Contains(OnlineUser) == false) OnlineUserList.Add(OnlineUser);
             }

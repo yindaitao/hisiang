@@ -18,9 +18,8 @@
 
                                                 <li class="chat-user" data-bind="click:$parent.selectedUserEvent.bind($data,$data)">
 
-                                                    <img class="chat-user-icon" src="../../../Images/logo.png" alt="..." style="max-height:30px;max-width:30px;border-radius:50%;border:1px solid #808080;">
-                                                    <span class="media-heading" data-bind="text:UserName">xxxxx</span>
-                                                    <span class="badge badge-danger">3</span>
+                                                    <img class="chat-user-icon" data-bind="attr:{src:Avatar}" alt="..." style="max-height:30px;max-width:30px;border-radius:50%;border:1px solid #808080;">
+                                                    <span class="media-heading" data-bind="text:UserName"></span>
 
                                                 </li>
 
@@ -33,7 +32,7 @@
                                 <div class="chat-right-frame">
                                     <div class="row">
                                         <div class="col-sm-12">
-                                            <h5 class="chat-currentuser" data-bind="text:sendToUserName"></h5>
+                                            <h5 class="chat-currentuser" data-bind="text:Common.Utilities.isEmpty(sendToUserName())===false?'发消息给'+sendToUserName():sendToUserName()"></h5>
                                             <div class="messageShowPlatform" data-bind="html:messageShowPlatform"></div>
                                         </div>
                                     </div>

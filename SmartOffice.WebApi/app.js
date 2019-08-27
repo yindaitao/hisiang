@@ -478,7 +478,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                 self.socketStatus = ko.observable(false);
                 //连接服务器
                 self.ConnectWebSocketServer = function (userId, userName) {
-                    var query = userId + guid() + "-" + userId + "-" + userName;
+                    var query = userId + guid() + "-" + userId + "-" +encodeURI(userName);
                     try {
                         var protocal = "ws://";
                         if (location.protocol === "https:") {

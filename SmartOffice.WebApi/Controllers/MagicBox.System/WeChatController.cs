@@ -132,7 +132,7 @@ namespace MagicBox.Controllers
                 {
                     var acessToken = SDK.GetWeChatAccessToken(code);
                     var openId = acessToken.openid;
-                    var user = UserManager.GetUser(openId);
+                    var user = UserManager.GetUserForWeChatOpenId(openId);
 
                     if (user != null)
                     {

@@ -100,7 +100,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="OpenId"></param>
         /// <returns></returns>
-        public static IUser GetUser(string OpenId)
+        public static IUser GetUserForWeChatOpenId(string OpenId)
         {
             var cri = new Criteria();
             var con = cri.Conditions.New();
