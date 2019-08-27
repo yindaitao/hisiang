@@ -13,7 +13,7 @@
         ExpendTypeListViewModel: "Views/ExpendType/ExpendTypeListViewModel",
         CostTypeListViewModel: "Views/CostType/CostTypeListViewModel",
         VatListViewModel: "Views/Vat/VatListViewModel",
-        BranchSettingListViewModel: "Views/BranchSetting/BranchSettingListViewModel",
+        BusinessPartnerListViewModel: "Views/BusinessPartner/BusinessPartnerListViewModel",
         ReimbursementTypeListViewModel: "Views/ReimbursementType/ReimbursementTypeListViewModel",
         BusinesstravelListViewModel: "Views/Businesstravel/BusinesstravelListViewModel",
         BusinesstravelRequestListViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestListViewModel",
@@ -39,7 +39,7 @@ define([
     'ExpendTypeListViewModel',
     'CostTypeListViewModel',
     'VatListViewModel',
-    'BranchSettingListViewModel',
+    'BusinessPartnerListViewModel',
     'ReimbursementTypeListViewModel',
     'BusinesstravelListViewModel',
     'BusinesstravelRequestListViewModel',
@@ -64,7 +64,7 @@ define([
     ExpendTypeListViewModel,
     CostTypeListViewModel,
     VatListViewModel,
-    BranchSettingListViewModel,
+    BusinessPartnerListViewModel,
     ReimbursementTypeListViewModel,
     BusinesstravelListViewModel,
     BusinesstravelRequestListViewModel,
@@ -264,13 +264,13 @@ define([
                             }
                         });
                         break;
-                    case "BranchSetting":
-                        //公司配置单
+                    case "BusinessPartner":
+                        //业务伙伴信息
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
-                            htmlURL: "Views/BranchSetting/BranchSettingList.html",
-                            factory: BranchSettingListViewModel,
+                            htmlURL: "Views/BusinessPartner/BusinessPartnerList.html",
+                            factory: BusinessPartnerListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

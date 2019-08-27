@@ -447,11 +447,11 @@
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
-    <Content Include="Views\BranchSetting\BranchSetting.css" />
-    <Content Include="Views\BranchSetting\BranchSetting.html" />
-    <Content Include="Views\BranchSetting\BranchSettingList.html" />
-    <Content Include="Views\BranchSetting\BranchSettingListViewModel.js" />
-    <Content Include="Views\BranchSetting\BranchSettingViewModel.js" />
+    <Content Include="Views\BusinessPartner\BusinessPartner.css" />
+    <Content Include="Views\BusinessPartner\BusinessPartner.html" />
+    <Content Include="Views\BusinessPartner\BusinessPartnerList.html" />
+    <Content Include="Views\BusinessPartner\BusinessPartnerListViewModel.js" />
+    <Content Include="Views\BusinessPartner\BusinessPartnerViewModel.js" />
     <Content Include="Views\BorrowRequest\BorrowRequest.css" />
     <Content Include="Views\BorrowRequest\BorrowRequest.html" />
     <Content Include="Views\BorrowRequest\BorrowRequestList.html" />
@@ -645,7 +645,7 @@
     <Content Include="Views\CostType\CostTypeList.html" />
     <Content Include="Views\CostType\CostTypeListViewModel.js" />
     <Content Include="Views\CostType\CostTypeViewModel.js" />
-    <Content Include="Views\Models\BranchSettingModel.js" />
+    <Content Include="Views\Models\BusinessPartnerModel.js" />
     <Content Include="Views\Models\CostTypeModel.js" />
     <Content Include="Views\Models\BusinesstravelModel.js" />
     <Content Include="Views\Models\BusinesstravelRequestModel.js" />

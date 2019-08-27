@@ -12,7 +12,7 @@ namespace SmartOffice.Controllers
     /// 报销申请单
     /// </summary>
     [Authorize]
-    public class BranchSettingController : ApiControllerManager
+    public class BusinessPartnerController : ApiControllerManager
     {
 
         /// <summary>
@@ -21,12 +21,12 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpGet]
-        [Route("api/BranchSetting/GetMaxDocEntry")]
+        [Route("api/BusinessPartner/GetMaxDocEntry")]
         public int GetMaxDocEntry()
         {
             try
             {
-                var manager = new BranchSettingManager();
+                var manager = new BusinessPartnerManager();
                 return manager.GetMaxDocEntry();
             }
             catch (Exception ex)
@@ -43,12 +43,12 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BranchSetting/GetRecords")]
-        public WebApiResponse GetBranchSettingList(WebApiRequest request)
+        [Route("api/BusinessPartner/GetRecords")]
+        public WebApiResponse GetBusinessPartnerList(WebApiRequest request)
         {
             try
             {
-                var manager = new BranchSettingManager();
+                var manager = new BusinessPartnerManager();
                 return manager.GetRecords(request);
             }
             catch (Exception ex)
@@ -64,12 +64,12 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BranchSetting/Add")]
-        public WebApiResponse Add(BranchSetting Entity)
+        [Route("api/BusinessPartner/Add")]
+        public WebApiResponse Add(BusinessPartner Entity)
         {
             try
             {
-                var manager = new BranchSettingManager();
+                var manager = new BusinessPartnerManager();
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
@@ -85,12 +85,12 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BranchSetting/Update")]
-        public WebApiResponse Update(BranchSetting Entity)
+        [Route("api/BusinessPartner/Update")]
+        public WebApiResponse Update(BusinessPartner Entity)
         {
             try
             {
-                var manager = new BranchSettingManager();
+                var manager = new BusinessPartnerManager();
                 return manager.Update(Entity, CurrentUserId);
             }
             catch (Exception ex)
@@ -107,12 +107,12 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BranchSetting/Delete")]
-        public WebApiResponse Delete(BranchSetting Entity)
+        [Route("api/BusinessPartner/Delete")]
+        public WebApiResponse Delete(BusinessPartner Entity)
         {
             try
             {
-                var manager = new BranchSettingManager();
+                var manager = new BusinessPartnerManager();
                 return manager.Delete(Entity);
             }
             catch (Exception ex)
@@ -128,12 +128,12 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BranchSetting/GetBranchSettings")]
+        [Route("api/BusinessPartner/GetBusinessPartners")]
         public WebApiResponse GetRecords(WebApiRequest request)
         {
             try
             {
-                var manager = new BranchSettingManager();
+                var manager = new BusinessPartnerManager();
                 return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
@@ -149,12 +149,12 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BranchSetting/GetBranchSettingDetail")]
-        public WebApiResponse GetBranchSettingDetail(WebApiRequest request)
+        [Route("api/BusinessPartner/GetBusinessPartnerDetail")]
+        public WebApiResponse GetBusinessPartnerDetail(WebApiRequest request)
         {
             try
             {
-                var manager = new BranchSettingManager();
+                var manager = new BusinessPartnerManager();
                 return manager.GetRecords(request);
             }
             catch (Exception ex)

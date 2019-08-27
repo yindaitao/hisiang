@@ -1610,7 +1610,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                             //    conds = conditions;
                             //}
                             var args = {
-                                url: "api/BranchSetting/GetRecords",
+                                url: "api/BusinessPartner/GetRecords",
                                 isSingle: true,
                                 title: "所属公司",
                                 searchField: "名称",
@@ -1666,7 +1666,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/BranchSetting/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     line.InvCompanyId(response.data[0].InvCompanyId);
@@ -1702,7 +1702,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                             //    conds = conditions;
                             //}
                             var args = {
-                                url: "api/BranchSetting/GetRecords",
+                                url: "api/BusinessPartner/GetRecords",
                                 isSingle: true,
                                 title: "收款公司",
                                 searchField: "名称",
@@ -1758,7 +1758,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/BranchSetting/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     line.PayToCompanyId(response.data[0].PayToCompanyId);

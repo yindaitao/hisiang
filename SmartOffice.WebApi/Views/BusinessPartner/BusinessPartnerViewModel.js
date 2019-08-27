@@ -3,23 +3,23 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        BranchSettingModel: "Views/Models/BranchSettingModel",
-        //ImageShowFormViewModel: 'Views/BranchSetting/ImageShowFormViewModel'
+        BusinessPartnerModel: "Views/Models/BusinessPartnerModel",
+        //ImageShowFormViewModel: 'Views/BusinessPartner/ImageShowFormViewModel'
     },
 });
-define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
-    function (Enumerator, BranchSettingModel, ChooseFormList, ImageListShow) {
-        var BranchSettingViewModel = function (app, options) {
+define(['Enumerator', 'BusinessPartnerModel', 'ChooseFormList', 'ImageListShow'],
+    function (Enumerator, BusinessPartnerModel, ChooseFormList, ImageListShow) {
+        var BusinessPartnerViewModel = function (app, options) {
             var self = this;
 
             //对象名称
-            self.myName = "BranchSettingInfo";
+            self.myName = "BusinessPartnerInfo";
 
             //对象的唯一Id
             self.modelId = options.modelId;
 
             //业务Model
-            var myModel = new BranchSettingModel();
+            var myModel = new BusinessPartnerModel();
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -28,10 +28,10 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
             self.OrderEdit = ko.observable(false);
 
             //收款核销
-            self.BranchSetting = new myModel.BranchSetting({});
+            self.BusinessPartner = new myModel.BusinessPartner({});
 
             //列表
-            self.BranchSettingLineGridView = new MagicBox.GridView();
+            self.BusinessPartnerLineGridView = new MagicBox.GridView();
 
             //ViewModel初始化
             self.initialize = function () {
@@ -44,7 +44,7 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
-                                    CreateNewObject(myModel.BranchSetting, "", self.BranchSetting);
+                                    CreateNewObject(myModel.BusinessPartner, "", self.BusinessPartner);
 
                                     flagData(true);
                                 }
@@ -59,9 +59,9 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                                             ]
                                         }
                                     };
-                                    Common.Utilities.ajax("api/BranchSetting/GetRecords", JSON.stringify(criteria), function (response) {
+                                    Common.Utilities.ajax("api/BusinessPartner/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.BranchSetting, response.data[0], self.BranchSetting);
+                                            Common.Utilities.InitNewObject(myModel.BusinessPartner, response.data[0], self.BusinessPartner);
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -77,26 +77,26 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                     {
 
                         //gridView 初始化
-                        self.BranchSettingLineGridView.initializer({
-                            objectName: "BranchSettingLineGridView",
+                        self.BusinessPartnerLineGridView.initializer({
+                            objectName: "BusinessPartnerLineGridView",
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
-                            model: myModel.BranchSettingLine,
-                            models: self.BranchSetting.BranchSettingLines,
+                            model: myModel.BusinessPartnerLine,
+                            models: self.BusinessPartner.BusinessPartnerLines,
                         });
 
 
                         //gridView 加载数据状态
                         ko.computed(function () {
-                            var State = self.BranchSettingLineGridView.loading();
+                            var State = self.BusinessPartnerLineGridView.loading();
                             if (flagData() === true && State === false) {
-                                //if (self.BranchSetting.Canceled() === "Yes"//单据已取消
-                                //    || self.BranchSetting.DocStatus() === "Close"//单据已关闭
-                                //    || (self.BranchSetting.DocStatus() === "Open"
-                                //        && self.BranchSetting.Approve() === "Yes"
-                                //        && self.BranchSetting.ApproveStatus() !== "Rejected")
-                                //    || (self.BranchSetting.UIStatus() !== "New"
-                                //        && self.BranchSetting.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                                //if (self.BusinessPartner.Canceled() === "Yes"//单据已取消
+                                //    || self.BusinessPartner.DocStatus() === "Close"//单据已关闭
+                                //    || (self.BusinessPartner.DocStatus() === "Open"
+                                //        && self.BusinessPartner.Approve() === "Yes"
+                                //        && self.BusinessPartner.ApproveStatus() !== "Rejected")
+                                //    || (self.BusinessPartner.UIStatus() !== "New"
+                                //        && self.BusinessPartner.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 //) {
                                 //    self.OrderEdit(true);  //
 
@@ -125,16 +125,16 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                         //总计金额
                         ko.computed(function () {
                             var _uiStatus = ""; var _status = "";
-                            for (var i in self.BranchSetting.BranchSettingLines()) {
-                                var line = self.BranchSetting.BranchSettingLines()[i];
+                            for (var i in self.BusinessPartner.BusinessPartnerLines()) {
+                                var line = self.BusinessPartner.BusinessPartnerLines()[i];
                                 _uiStatus = line.UIStatus(); _status = line.Status();
                             }
                             //记录状态
-                            //var uiStatus = self.BranchSetting.UIStatus();
-                            //var status = self.BranchSetting.Status();
+                            //var uiStatus = self.BusinessPartner.UIStatus();
+                            //var status = self.BusinessPartner.Status();
                             //回写状态
-                            self.BranchSetting.UIStatus(_uiStatus);
-                            self.BranchSetting.Status(_status);
+                            self.BusinessPartner.UIStatus(_uiStatus);
+                            self.BusinessPartner.Status(_status);
                             self.isSave = myModel.Status;
 
                         });
@@ -158,12 +158,12 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                 if (self.isSave()) {
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                         if (result) {
-                            app.BranchSettingClose(args);
+                            app.BusinessPartnerClose(args);
                         }
                     });
                 }
                 else {
-                    app.BranchSettingClose(args);
+                    app.BusinessPartnerClose(args);
                 }
             };
             /*==============================================================================*/
@@ -171,7 +171,7 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
-                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("BranchSetting"));
+                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("BusinessPartner"));
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.UIStatus("New");
                 bindUIModel.Canceled("No");
@@ -202,8 +202,8 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                         app.message("确认要作废此数据？", "YesNo", function (result) {
                             if (result) {
                                 app.loading(true);
-                                self.BranchSetting.Canceled("Yes");
-                                self.BranchSetting.UIStatus("Modify");
+                                self.BusinessPartner.Canceled("Yes");
+                                self.BusinessPartner.UIStatus("Modify");
                                 self.saveEvent();
                             }
                         });
@@ -219,38 +219,38 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        self.BranchSetting.Code(self.BranchSetting.DocEntry());
-                        if (Common.Utilities.isEmpty(self.BranchSetting.Code())) {
+                        self.BusinessPartner.Code(self.BusinessPartner.DocEntry());
+                        if (Common.Utilities.isEmpty(self.BusinessPartner.Code())) {
                             app.message("请输入公司简码");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.BranchSetting.BranchName())) {
+                        if (Common.Utilities.isEmpty(self.BusinessPartner.BranchName())) {
                             app.message("请输入公司名称");
                             return false;
                         }
                         if (options.Method === "Search") {
                             //删除重组
                             ko.utils.arrayForEach(DeleteDataList, function (item, index) {
-                                self.BranchSetting.BranchSettingLines().push(item);
+                                self.BusinessPartner.BusinessPartnerLines().push(item);
                             });
                         }
-                        var submitUrl = "api/BranchSetting/Add";
-                        //if (self.BranchSetting.UIStatus() === "Modify") {
-                        //    submitUrl = "api/BranchSetting/Update";
+                        var submitUrl = "api/BusinessPartner/Add";
+                        //if (self.BusinessPartner.UIStatus() === "Modify") {
+                        //    submitUrl = "api/BusinessPartner/Update";
                         //}
-                        Common.Utilities.ajax(submitUrl, ko.toJSON(self.BranchSetting),
+                        Common.Utilities.ajax(submitUrl, ko.toJSON(self.BusinessPartner),
 
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    Common.Utilities.InitNewObject(myModel.BranchSetting, response.data, self.BranchSetting);
-                                    self.BranchSetting.UIStatus("Modify");
+                                    Common.Utilities.InitNewObject(myModel.BusinessPartner, response.data, self.BusinessPartner);
+                                    self.BusinessPartner.UIStatus("Modify");
                                     if (options.Method === "Search") {
-                                        //Common.Utilities.InitNewObject(myModel.BranchSetting, response.data, options.baseObject);
+                                        //Common.Utilities.InitNewObject(myModel.BusinessPartner, response.data, options.baseObject);
                                         app.loading(false);
                                     }
                                     else {
-                                        options.Models.splice(0, 0, new myModel.BranchSetting(response.data));
+                                        options.Models.splice(0, 0, new myModel.BusinessPartner(response.data));
                                         self.isSave(false);
                                         //self.newEvent();
                                     }
@@ -279,8 +279,8 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                 //添加事件
                 self.newEvent = function () {
                     try {
-                        CreateNewObject(myModel.BranchSetting, "", self.BranchSetting);
-                        self.BranchSetting.UIStatus("Modify");
+                        CreateNewObject(myModel.BusinessPartner, "", self.BusinessPartner);
+                        self.BusinessPartner.UIStatus("Modify");
                     } catch (e) {
                         app.message(e);
                     }
@@ -289,16 +289,16 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                 //添加行(交通费)
                 self.newLineEvent = function () {
                     try {
-                        self.BranchSettingLineGridView.addRow({
-                            DocEntry: self.BranchSetting.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.BranchSetting.BranchSettingLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.BranchSetting.BranchSettingLines().concat(DeleteDataList)),
+                        self.BusinessPartnerLineGridView.addRow({
+                            DocEntry: self.BusinessPartner.DocEntry(),
+                            LineNum: Common.Utilities.GetNextLineNum(self.BusinessPartner.BusinessPartnerLines().concat(DeleteDataList)),
+                            VisOrder: Common.Utilities.GetNextLineNum(self.BusinessPartner.BusinessPartnerLines().concat(DeleteDataList)),
                             Creator: app.user.userId(),
                             CreateDate: new Date().format("yyyy-MM-dd HH:mm:ss.fff"),
                             UIStatus: "New",
                             LineStatus: "Open"
                         });
-                        self.BranchSetting.UIStatus("Modify");
+                        self.BusinessPartner.UIStatus("Modify");
 
                     } catch (e) {
                         app.message(e);
@@ -309,11 +309,11 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                 //删除行
                 self.deleteLineEvent = function () {
                     try {
-                        var line = self.BranchSetting.BranchSettingLines()[self.BranchSettingLineGridView.selectedRowIndex];
+                        var line = self.BusinessPartner.BusinessPartnerLines()[self.BusinessPartnerLineGridView.selectedRowIndex];
                         line.UIStatus("Delete");
                         DeleteDataList.push(line);
-                        self.BranchSettingLineGridView.deleteRow();
-                        self.BranchSetting.UIStatus("Modify");
+                        self.BusinessPartnerLineGridView.deleteRow();
+                        self.BusinessPartner.UIStatus("Modify");
                     } catch (e) {
                         app.message(e);
                     }
@@ -395,10 +395,10 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                         self.uploadComplated = function (fileObject) {
                             try {
                                 var files = "";
-                                if (Common.Utilities.isEmpty(self.BranchSetting.Imgs()) === false) {
-                                    files = self.BranchSetting.Imgs();
+                                if (Common.Utilities.isEmpty(self.BusinessPartner.Imgs()) === false) {
+                                    files = self.BusinessPartner.Imgs();
                                 }
-                                self.BranchSetting.Imgs(files + fileObject[0].filePath + "|");
+                                self.BusinessPartner.Imgs(files + fileObject[0].filePath + "|");
                             } catch (e) {
                                 app.message(e);
                             }
@@ -407,8 +407,8 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                         //下载文件
                         self.downloadAttachmentEvent = function () {
                             try {
-                                for (var i in self.BranchSetting.Imgs().split(";")) {
-                                    var filePath = self.BranchSetting.Imgs().split(";")[i];
+                                for (var i in self.BusinessPartner.Imgs().split(";")) {
+                                    var filePath = self.BusinessPartner.Imgs().split(";")[i];
                                     if (Common.Utilities.isEmpty(filePath)) { continue; }
                                     debugger
                                     Common.Utilities.myXhr({
@@ -470,7 +470,7 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                         { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                                         { FieldName: "ReportType", Operation: "EQUAL", ConditionValue: "D", Relationship: "AND" },
-                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.BranchSetting.ObjectType() },
+                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.BusinessPartner.ObjectType() },
                                     ],
                                 },
                             };
@@ -492,7 +492,7 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                                         'ReportParameters': [
                                             {
                                                 'PlainData': '{DocEntry}',
-                                                'ParameterValue': self.BranchSetting.DocEntry(),
+                                                'ParameterValue': self.BusinessPartner.DocEntry(),
                                             }
                                         ]
                                     })
@@ -608,12 +608,12 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
 
             {
                 self.PayTypeSelectChange = function (e) {
-                    if (self.BranchSetting.PayType() != undefined && self.BranchSetting.PayType() != "银行转账") {
-                        self.BranchSetting.AcceptingUnit(self.BranchSetting.PayType());
+                    if (self.BusinessPartner.PayType() != undefined && self.BusinessPartner.PayType() != "银行转账") {
+                        self.BusinessPartner.AcceptingUnit(self.BusinessPartner.PayType());
                     }
                     else {
-                        self.BranchSetting.AcceptingUnit("");
-                        self.BranchSetting.AccountNumber("");
+                        self.BusinessPartner.AcceptingUnit("");
+                        self.BusinessPartner.AccountNumber("");
                     }
                 };
             }
@@ -655,8 +655,8 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    self.BranchSetting.InvCompanyId(selectedData.InvCompanyId);
-                                    self.BranchSetting.InvCompanyName(selectedData.InvCompanyName);
+                                    self.BusinessPartner.InvCompanyId(selectedData.InvCompanyId);
+                                    self.BusinessPartner.InvCompanyName(selectedData.InvCompanyName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -747,8 +747,8 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    self.BranchSetting.CostTypeCode(selectedData.CostTypeCode);
-                                    self.BranchSetting.CostTypeName(selectedData.CostTypeName);
+                                    self.BusinessPartner.CostTypeCode(selectedData.CostTypeCode);
+                                    self.BusinessPartner.CostTypeName(selectedData.CostTypeName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -856,5 +856,5 @@ define(['Enumerator', 'BranchSettingModel', 'ChooseFormList', 'ImageListShow'],
                 }
             }
         };
-        return BranchSettingViewModel;
+        return BusinessPartnerViewModel;
     });
