@@ -96,54 +96,6 @@ namespace SmartOffice
         }
 
         /// <summary>
-        /// 请假类型
-        /// </summary>
-        public enum emLeaveType
-        {
-
-            [Value("A")]
-            [Description("年假")]
-            Annual,
-
-            [Value("C")]
-            [Description("事假")]
-            Compassionate,
-
-            [Value("S")]
-            [Description("病假")]
-            Sick,
-
-            [Value("L")]
-            [Description("调休")]
-            Lieu,
-
-            [Value("M")]
-            [Description("产假")]
-            Maternity,
-
-            [Value("P")]
-            [Description("陪产假")]
-            Paternity,
-
-            [Value("R")]
-            [Description("婚假")]
-            Marriage,
-
-            [Value("O")]
-            [Description("例假")]
-            Official,
-
-            [Value("F")]
-            [Description("丧假")]
-            Funeral,
-
-            [Value("B")]
-            [Description("哺乳假")]
-            Breastfeeding,
-
-        }
-
-        /// <summary>
         /// 最终状态类型
         /// </summary>
         public enum emFinalState
@@ -245,37 +197,6 @@ namespace SmartOffice
         }
 
         /// <summary>
-        /// 还款方式
-        /// </summary>
-        public enum emRePayType
-        {
-
-            [Value("A")]
-            [Description("支付宝还款")]
-            支付宝转账,
-
-            [Value("W")]
-            [Description("微信还款")]
-            微信还款,
-
-            [Value("B")]
-            [Description("银行转账")]
-            银行转账,
-
-            [Value("C")]
-            [Description("现金还款")]
-            现金还款,
-
-            [Value("X")]
-            [Description("薪资抵扣")]
-            薪资抵扣,
-
-            [Value("J")]
-            [Description("奖金抵扣")]
-            奖金抵扣,
-
-        }
-        /// <summary>
         /// 明细分类
         /// </summary>
         public enum emDetailType
@@ -290,6 +211,7 @@ namespace SmartOffice
             其他费用,
 
         }
+
         /// <summary>
         /// 报销类型
         /// </summary>
@@ -451,6 +373,60 @@ namespace SmartOffice
             [Value("P")]
             [Description("指定人员")]
             SomePeople,
+
+        }
+
+
+
+        /// <summary>
+        /// 加班类型
+        /// </summary>
+        public enum emExtraWorkType
+        {
+
+            [Value("A")]
+            [Description("按实际加班时长计算")]
+            Actucl,
+
+            [Value("F")]
+            [Description("按固定加班时长计算")]
+            Fixed,
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public enum emWorkType
+        {
+
+            [Value("1")]
+            [Description("固定工作时间")]
+            First,
+
+            [Value("2")]
+            [Description("8小时工作制")]
+            Second,
+
+            [Value("3")]
+            [Description("灵活时段制")]
+            Third,
+
+        }
+
+        /// <summary>
+        /// 打卡类型
+        /// </summary>
+        public enum emCheckType
+        {
+
+            [Value("G")]
+            [Description("正常打卡")]
+            General,
+
+            [Value("R")]
+            [Description("补打")]
+            Repair,
 
         }
     }

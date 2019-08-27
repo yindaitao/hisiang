@@ -17,6 +17,21 @@ namespace SmartOffice.Models
         System.String  Creator { get; set; }
         
         /// <summary>
+        /// 更新人名称
+        /// </summary>
+        System.String  Updator { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
+        
+        /// <summary>
         /// 部门代码
         /// </summary>
         System.String  OrganizationCode { get; set; }
@@ -27,48 +42,48 @@ namespace SmartOffice.Models
         System.String  OrganizationName { get; set; }
         
         /// <summary>
-        /// 更新人名称
+        /// 开始时间
         /// </summary>
-        System.String  Updator { get; set; }
+        System.DateTime  BeginDate { get; set; }
         
         /// <summary>
-        /// 更新时间
+        /// 结束时间
         /// </summary>
-        System.DateTime?  BeginDate { get; set; }
+        System.DateTime  EndDate { get; set; }
         
-        /// <summary>
-        /// 更新时间
-        /// </summary>
-        System.DateTime?  EndDate { get; set; }
-
         /// <summary>
         /// 请假时长
         /// </summary>
-        System.Decimal LeaveHours { get; set; }
-
+        System.Decimal  LeaveHours { get; set; }
+        
         /// <summary>
         /// 请假时长文字
         /// </summary>
-        System.String LeaveHoursText { get; set; }
-
+        System.String  LeaveHoursText { get; set; }
+        
         /// <summary>
         /// 请假类型
         /// </summary>
-        Enumerator.emLeaveType  LeaveType { get; set; }
+        System.String  HolidayType { get; set; }
+        
+        /// <summary>
+        /// 请假类型描述
+        /// </summary>
+        System.String  HolidayTypeName { get; set; }
         
         /// <summary>
         /// 请假事由
         /// </summary>
         System.String  Cause { get; set; }
-
+        
         /// <summary>
-        /// 请假事由图片路径
+        /// 附件
         /// </summary>
-        System.String CauseImagePath { get; set; }
-
+        System.String  Attachment { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }

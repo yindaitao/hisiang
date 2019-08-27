@@ -39,36 +39,6 @@ namespace MagicBox.BusinessLogic
                     //系统内单据
                     switch ((bo as IField).ObjectType)
                     {
-                        case "LeaveRequest"://请假
-                            #region 请假 
-                            switch ((bo as IApprove).ApproveStatus)
-                            {
-                                //审批通过后
-                                case Core.Data.Enumerator.emApproveStatus.Approved:
-                                    //保存请假单
-                                    ILeaveRequest leaverequest = (bo as ILeaveRequest);
-                                    Leave leave = new Leave();
-
-                                    leave.BeginDate = leaverequest.BeginDate;
-                                    leave.EndDate = leaverequest.EndDate;
-                                    leave.LeaveHours = leaverequest.LeaveHours;
-                                    leave.LeaveType = leaverequest.LeaveType;
-                                    leave.OrganizationCode = leaverequest.OrganizationCode;
-                                    leave.OrganizationName = leaverequest.OrganizationName;
-                                    leave.Remarks = leaverequest.Remarks;
-                                    var result = parser.Save<Leave>(leave);
-                                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-                                    break;
-                                case Core.Data.Enumerator.emApproveStatus.Pending:
-                                    break;
-                                //拒绝
-                                case Core.Data.Enumerator.emApproveStatus.Rejected:
-                                    break;
-                                default:
-                                    break;
-                            }
-                            #endregion
-                            break;
                         case "ReimbursementRequest"://报销
                             #region 报销
                             switch ((bo as IApprove).ApproveStatus)
@@ -316,50 +286,6 @@ namespace MagicBox.BusinessLogic
                                     var btr_request1 = (bo as IBusinesstravelRequest);
                                     btr_request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
                                     var result1 = parser.Save<IBusinesstravelRequest>(btr_request1);
-                                    if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
-                                    break;
-                                default:
-                                    break;
-                            }
-                            #endregion
-                            break;
-                        case "ExpendRequest"://支出
-                            #region 支出
-                            switch ((bo as IApprove).ApproveStatus)
-                            {
-                                //审批通过后
-                                case Core.Data.Enumerator.emApproveStatus.Approved:
-                                    //保存支出单
-                                    IExpendRequest extendrequest = (bo as IExpendRequest);
-                                    extendrequest.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
-                                    extendrequest.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
-                                    var ret = parser.Save<IExpendRequest>(extendrequest);
-                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
-                                    Expend extend = new Expend();
-                                    extend.DocNum = extendrequest.DocNum;
-                                    extend.Amount = extendrequest.Amount;
-                                    extend.BaseType = extendrequest.ObjectType;
-                                    extend.CreateDate = extendrequest.CreateDate;
-                                    extend.Creator = extendrequest.Creator;
-                                    extend.CreatorId = extendrequest.CreatorId;
-                                    extend.ExpendTypeCode = extendrequest.ExpendTypeCode;
-                                    extend.ExpendTypeName = extendrequest.ExpendTypeName;
-                                    extend.OrganizationCode = extendrequest.OrganizationCode;
-                                    extend.OrganizationName = extendrequest.OrganizationName;
-                                    extend.Remarks = extendrequest.Remarks;
-                                    extend.BaseEntry = extendrequest.DocEntry;
-                                    extend.InvCompanyId = extendrequest.InvCompanyId;
-                                    extend.CompanyId = extendrequest.CompanyId;
-                                    var result = parser.Save<Expend>(extend);
-                                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-                                    break;
-                                case Core.Data.Enumerator.emApproveStatus.Pending:
-                                    break;
-                                //拒绝
-                                case Core.Data.Enumerator.emApproveStatus.Rejected:
-                                    var request1 = (bo as IExpendRequest);
-                                    request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
-                                    var result1 = parser.Save<IExpendRequest>(request1);
                                     if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
                                     break;
                                 default:

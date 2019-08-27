@@ -5,9 +5,9 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 请假申请
+    /// 加班
     /// </summary>
-    public interface ILeaveRequest : IBusinessObjectBase , IDocument, IApprove
+    public interface IExtraWork : IBusinessObjectBase , IDocument, IApprove
     {
         #region properties
         
@@ -15,6 +15,21 @@ namespace SmartOffice.Models
         /// 创建人名称
         /// </summary>
         System.String  Creator { get; set; }
+        
+        /// <summary>
+        /// 更新人名称
+        /// </summary>
+        System.String  Updator { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
         
         /// <summary>
         /// 部门代码
@@ -27,34 +42,34 @@ namespace SmartOffice.Models
         System.String  OrganizationName { get; set; }
         
         /// <summary>
-        /// 更新人名称
+        /// 加班类型
         /// </summary>
-        System.String  Updator { get; set; }
+        Enumerator.emExtraWorkType  ExtraWorkType { get; set; }
         
         /// <summary>
-        /// 更新时间
+        /// 开始时间
         /// </summary>
-        System.DateTime?  BeginDate { get; set; }
+        System.DateTime  BeginDate { get; set; }
         
         /// <summary>
-        /// 更新时间
+        /// 结束时间
         /// </summary>
-        System.DateTime?  EndDate { get; set; }
+        System.DateTime  EndDate { get; set; }
         
         /// <summary>
-        /// 
+        /// 加班时长
         /// </summary>
-        System.Decimal  LeaveHours { get; set; }
+        System.Decimal  Hours { get; set; }
         
         /// <summary>
-        /// 请假类型
-        /// </summary>
-        Enumerator.emLeaveType  LeaveType { get; set; }
-        
-        /// <summary>
-        /// 请假事由
+        /// 加班事由
         /// </summary>
         System.String  Cause { get; set; }
+        
+        /// <summary>
+        /// 附件
+        /// </summary>
+        System.String  Attachment { get; set; }
         
         #endregion
         #region Collection

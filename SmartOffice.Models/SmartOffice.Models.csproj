@@ -126,17 +126,20 @@
     <Compile Include="DataDictionary\IBase_DataDictionary.cs" />
     <Compile Include="DataDictionary\IBase_DataDictionaryDetail.cs" />
     <Compile Include="Data\Enumerator.cs" />
-    <Compile Include="Data\JqGridParam.cs" />
     <Compile Include="ExpendRequest\ExpendRequest.cs" />
     <Compile Include="ExpendRequest\IExpendRequest.cs" />
     <Compile Include="ExpendType\ExpendType.cs" />
     <Compile Include="ExpendType\IExpendType.cs" />
     <Compile Include="Expend\Expend.cs" />
     <Compile Include="Expend\IExpend.cs" />
+    <Compile Include="ExtraWork\ExtraWork.cs" />
+    <Compile Include="ExtraWork\IExtraWork.cs" />
+    <Compile Include="Goout\Goout.cs" />
+    <Compile Include="Goout\IGoout.cs" />
+    <Compile Include="HolidayType\HolidayType.cs" />
+    <Compile Include="HolidayType\IHolidayType.cs" />
     <Compile Include="Leave\ILeave.cs" />
-    <Compile Include="Leave\ILeaveRequest.cs" />
     <Compile Include="Leave\Leave.cs" />
-    <Compile Include="Leave\LeaveRequest.cs" />
     <Compile Include="MagicBox.System\AlertMessage\AlertMessage.cs" />
     <Compile Include="MagicBox.System\AlertMessage\IAlertMessage.cs" />
     <Compile Include="MagicBox.System\ApprovalNote\ApprovalNote.cs" />
@@ -225,10 +228,18 @@
     <Compile Include="Repayment\Repayment.cs" />
     <Compile Include="Repayment\RepaymentLine.cs" />
     <Compile Include="Repayment\RepaymentLines.cs" />
+    <Compile Include="Schedule\ISchedule.cs" />
+    <Compile Include="Schedule\IScheduleLine.cs" />
+    <Compile Include="Schedule\IScheduleLines.cs" />
+    <Compile Include="Schedule\Schedule.cs" />
+    <Compile Include="Schedule\ScheduleLine.cs" />
+    <Compile Include="Schedule\ScheduleLines.cs" />
     <Compile Include="Vat\IVat.cs" />
     <Compile Include="Vat\Vat.cs" />
     <Compile Include="VehicleManagement\IVehicleManagement.cs" />
     <Compile Include="VehicleManagement\VehicleManagement.cs" />
+    <Compile Include="WorkRecord\IWorkRecord.cs" />
+    <Compile Include="WorkRecord\WorkRecord.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
