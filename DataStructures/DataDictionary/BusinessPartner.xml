@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <DataStructure>
-  <Table  Name="BranchSetting" Description="公司信息配置" Type="Document"  ClassName="BranchSetting">
+  <Table  Name="BusinessPartner" Description="业务伙伴" Type="Document"  ClassName="BusinessPartner">
     <Field Name="DocEntry" Description="单据编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
     <Field Name="DocNum" Description="单据编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
     <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -46,7 +46,7 @@
     <Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
   </Table>
   <TableStructure>
-    <Table Name="BranchSettingLine" Description="公司开户银行明细表" Type="DocumentLine" ClassName="BranchSettingLine" CollectionClassName="BranchSettingLines">
+    <Table Name="BusinessPartnerLine" Description="银行账户明细表" Type="DocumentLine" ClassName="BusinessPartnerLine" CollectionClassName="BusinessPartnerLines">
       <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="LineNum" Description="行号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -99,13 +99,13 @@
     </Table>
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="BranchSetting" ObjectName="公司信息配置" TableName="BranchSetting" NameSpace="BranchSetting" IsLog="Yes">
+    <Object ObjectType="Document" ObjectCode="BusinessPartner" ObjectName="业务伙伴" TableName="BusinessPartner" NameSpace="BusinessPartner" IsLog="Yes">
       <ChildTables>
         <!--
         子表定义
         TableName：表名
         -->
-        <ChildTable ParentTableName="BranchSetting" ChildTableName="BranchSettingLine">
+        <ChildTable ParentTableName="BusinessPartner" ChildTableName="BusinessPartnerLine">
           <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
         </ChildTable>
       </ChildTables>

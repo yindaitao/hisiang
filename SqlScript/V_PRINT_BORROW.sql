@@ -25,7 +25,7 @@ _U.UserName AS InspectUserName,
 B.Remarks
 FROM Borrow B
 LEFT JOIN CostType CT ON B.CostTypeCode=CT.CostTypeCode
-LEFT JOIN BranchSetting BS ON B.InvCompanyId=BS.DocEntry
+LEFT JOIN BusinessPartner BS ON B.InvCompanyId=BS.DocEntry
 LEFT JOIN Organization O ON B.InvOrganizationCode=O.Code
 LEFT JOIN [User] U ON B.CreatorId=U.UserId
 LEFT JOIN [User] _U ON B.InspectUserId=_U.UserId

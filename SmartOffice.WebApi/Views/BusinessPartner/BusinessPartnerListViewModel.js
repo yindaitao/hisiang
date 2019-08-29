@@ -3,29 +3,29 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        BranchSettingModel: "Views/Models/BranchSettingModel",
-        BranchSettingViewModel: "Views/BranchSetting/BranchSettingViewModel"
+        BusinessPartnerModel: "Views/Models/BusinessPartnerModel",
+        BusinessPartnerViewModel: "Views/BusinessPartner/BusinessPartnerViewModel"
     },
 });
-define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
-    function (Enumerator, BranchSettingModel, BranchSettingViewModel) {
-        var BranchSettingListViewModel = function (app, options) {
+define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
+    function (Enumerator, BusinessPartnerModel, BusinessPartnerViewModel) {
+        var BusinessPartnerListViewModel = function (app, options) {
             var self = this;
 
             //模块信息
-            self.myName = "BranchSettingListInfo";
+            self.myName = "BusinessPartnerListInfo";
 
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var myBranchSettingModel = new BranchSettingModel();
+            var myBusinessPartnerModel = new BusinessPartnerModel();
 
             //列表
-            self.BranchSettingListGridView = new MagicBox.GridView();
+            self.BusinessPartnerListGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.BranchSettingList = ko.observableArray();
+            self.BusinessPartnerList = ko.observableArray();
 
             //通用查询条件
             self.Conditions = [
@@ -39,14 +39,14 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                 try {
 
                     //gridView 初始化
-                    self.BranchSettingListGridView.initializer({
-                        objectName: "BranchSettingListGridView",
+                    self.BusinessPartnerListGridView.initializer({
+                        objectName: "BusinessPartnerListGridView",
                         tableId: self.modelId + "-gridview",
                     });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.BranchSettingListGridView.loading();
+                        var State = self.BusinessPartnerListGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -54,10 +54,10 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                     });
 
                     //gridView 加载数据
-                    self.BranchSettingListGridView.dataLoading({
-                        url: "api/BranchSetting/GetRecords",
-                        model: myBranchSettingModel.BranchSetting,
-                        models: self.BranchSettingList,
+                    self.BusinessPartnerListGridView.dataLoading({
+                        url: "api/BusinessPartner/GetRecords",
+                        model: myBusinessPartnerModel.BusinessPartner,
+                        models: self.BusinessPartnerList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
@@ -81,7 +81,7 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                app.BranchSettingClose(args);
+                app.BusinessPartnerClose(args);
             };
 
 
@@ -92,13 +92,13 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                     var args = {
                         app: app,
                         Method: "Search",
-                        BusinessObjectName: "BranchSetting",
-                        BusinessObjectType: BranchSettingViewModel,
-                        html: "Views/BranchSetting/BranchSetting.html",
-                        Models: self.BranchSettingList,
+                        BusinessObjectName: "BusinessPartner",
+                        BusinessObjectType: BusinessPartnerViewModel,
+                        html: "Views/BusinessPartner/BusinessPartner.html",
+                        Models: self.BusinessPartnerList,
                         baseObject: value,
                         callback: function () {
-                            self.BranchSettingListGridView.refresh();
+                            self.BusinessPartnerListGridView.refresh();
                         }
                     };
                     Common.Utilities.show(args);
@@ -112,14 +112,14 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    var sy = self.BranchSettingListGridView.selectedRow;
+                    var sy = self.BusinessPartnerListGridView.selectedRow;
                     //if (sy.Approve() == "Yes" && sy.ApproveStatus() !== "Rejected") {
                     //    app.message("单据已提交 不允许作废！");
                     //    return;
                     //}
                     app.loading(true);
                     //获取选中行的 DocEntry
-                    var docEntry = self.BranchSettingListGridView.selectedRow.DocEntry();
+                    var docEntry = self.BusinessPartnerListGridView.selectedRow.DocEntry();
                     //根据选中行的 DocEntry 获取数据
                     var criteria = {
                         type: "Search",
@@ -133,30 +133,30 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                         }
                     };
 
-                    Common.Utilities.ajax("/api/BranchSetting/GetRecords", JSON.stringify(criteria), function (response) {
+                    Common.Utilities.ajax("/api/BusinessPartner/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
 
-                            var BranchSetting = response.data[0];
+                            var BusinessPartner = response.data[0];
 
-                            BranchSetting.Closed = "Yes";
-                            BranchSetting.Canceled = "Yes";
-                            BranchSetting.DocStatus = "Close";
-                            BranchSetting.UIStatus = "Delete";
-                            ko.utils.arrayForEach(BranchSetting.BranchSettingLines, function (item, index) {
+                            BusinessPartner.Closed = "Yes";
+                            BusinessPartner.Canceled = "Yes";
+                            BusinessPartner.DocStatus = "Close";
+                            BusinessPartner.UIStatus = "Delete";
+                            ko.utils.arrayForEach(BusinessPartner.BusinessPartnerLines, function (item, index) {
                                 item.Activated = "No";
                                 item.Canceled = "Yes";
                                 item.Closed = "Yes";
                                 item.UIStatus = "Delete";
                             });
 
-                            Common.Utilities.ajax("/api/BranchSetting/Add", ko.toJSON(BranchSetting), function (response) {
+                            Common.Utilities.ajax("/api/BusinessPartner/Add", ko.toJSON(BusinessPartner), function (response) {
                                 if (response.RecordCount >= 1) {
 
                                     //gridView 加载数据
-                                    self.BranchSettingListGridView.dataLoading({
-                                        url: "api/BranchSetting/GetRecords",
-                                        model: myBranchSettingModel.BranchSetting,
-                                        models: self.BranchSettingList,
+                                    self.BusinessPartnerListGridView.dataLoading({
+                                        url: "api/BusinessPartner/GetRecords",
+                                        model: myBusinessPartnerModel.BusinessPartner,
+                                        models: self.BusinessPartnerList,
                                         data: {
                                             LoadChildren: "NoLoad",
                                             Conditions: self.Conditions,
@@ -195,14 +195,14 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                     app.loading(true);
                     var args = {
                         app: app,
-                        BusinessObjectName: "BranchSetting",
-                        BusinessObjectType: BranchSettingViewModel,
-                        html: "Views/BranchSetting/BranchSetting.html",
+                        BusinessObjectName: "BusinessPartner",
+                        BusinessObjectType: BusinessPartnerViewModel,
+                        html: "Views/BusinessPartner/BusinessPartner.html",
                         Method: "New",//New And Search
-                        Models: self.BranchSettingList,
+                        Models: self.BusinessPartnerList,
                         baseObject: null,
                         callback: function () {
-                            self.BranchSettingListGridView.refresh();
+                            self.BusinessPartnerListGridView.refresh();
                         }
                     };
                     Common.Utilities.show(args);
@@ -224,10 +224,10 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                     }
                     self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
-                    self.BranchSettingListGridView.dataLoading({
-                        url: "api/BranchSetting/GetBranchSettings",
-                        model: myBranchSettingModel.BranchSetting,
-                        models: self.BranchSettingList,
+                    self.BusinessPartnerListGridView.dataLoading({
+                        url: "api/BusinessPartner/GetBusinessPartners",
+                        model: myBusinessPartnerModel.BusinessPartner,
+                        models: self.BusinessPartnerList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: conds,
@@ -246,10 +246,10 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
-                    self.BranchSettingListGridView.dataLoading({
-                        url: "api/BranchSetting/GetBranchSettings",
-                        model: myBranchSettingModel.BranchSetting,
-                        models: self.BranchSettingList,
+                    self.BusinessPartnerListGridView.dataLoading({
+                        url: "api/BusinessPartner/GetBusinessPartners",
+                        model: myBusinessPartnerModel.BusinessPartner,
+                        models: self.BusinessPartnerList,
                         data: {
 
                             LoadChildren: "NoLoad",
@@ -299,7 +299,7 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
             self.openOrder = function (line) {
                 var BusinessOrderType = line.BaseType();
                 var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "BranchSetting") {
+                if (BusinessOrderType === "BusinessPartner") {
                     args = { DocEntry: line.BaseEntry }
                 }
                 self.openDocument(app, BusinessOrderType, args);
@@ -309,7 +309,7 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
             self.exportEvent = function () {
                 try {
                     /* get array of arrays */
-                    var data = ko.toJS(self.BranchSettingList());
+                    var data = ko.toJS(self.BusinessPartnerList());
 
                     Common.Utilities.downloadForJS(data);
 
@@ -320,5 +320,5 @@ define(['Enumerator', 'BranchSettingModel', 'BranchSettingViewModel'],
 
 
         }
-        return BranchSettingListViewModel;
+        return BusinessPartnerListViewModel;
     });

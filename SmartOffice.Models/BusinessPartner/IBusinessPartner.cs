@@ -5,9 +5,9 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 公司信息配置
+    /// 业务伙伴
     /// </summary>
-    public interface IBranchSetting : IBusinessObjectBase , IDocument
+    public interface IBusinessPartner : IBusinessObjectBase , IDocument
     {
         #region properties
         
@@ -72,7 +72,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 公司开户银行明细表集合
         /// </summary>
-        IBranchSettingLines BranchSettingLines { get; }
+        IBusinessPartnerLines BusinessPartnerLines { get; }
 		
         #endregion
     }

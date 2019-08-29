@@ -10,16 +10,16 @@ namespace SmartOffice.Models
     /// <summary>
     /// 公司开户银行明细表
     /// </summary>
-    public class BranchSettingLine : BusinessObjectBase, IBranchSettingLine
+    public class BusinessPartnerLine : BusinessObjectBase, IBusinessPartnerLine
     {
         /// <summary>
         /// 公司开户银行明细表
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "BranchSettingLine")]
+		[PropertyMapping(PropertyType = true, TableName = "BusinessPartnerLine")]
         public override string TableName
         {
-            get { return "BranchSettingLine"; }
+            get { return "BusinessPartnerLine"; }
         }
         #region properties
         
@@ -322,10 +322,10 @@ namespace SmartOffice.Models
         /// <summary>
         /// 公司开户银行明细表构造函数
         /// </summary>
-        public BranchSettingLine()
+        public BusinessPartnerLine()
         {
             
-            this.ObjectType = "BranchSetting";
+            this.ObjectType = "BusinessPartner";
         }
     }
 }

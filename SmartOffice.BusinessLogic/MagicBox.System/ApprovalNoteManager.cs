@@ -842,14 +842,20 @@ group by BusinessType; ";
             con.FieldName = "BusinessType";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = Entity.BusinessType;
+            var cric = cri.ChildCriterias.New();//过虑子表的创建人是否存在
+            cric.BusinessObjectSearchType = emChildBusinessObjectSearchType.Search;
+            cric.BusinessObjectTypeName = "ApprovalTemplateOriginator";
+            var conc = cric.Conditions.New();
+            conc.FieldName = "UserId";
+            conc.Operation = emOperateSymbol.EQUAL;
+            conc.ConditionValue = Entity.Creator;
             var approveTempResult = parser.Search<IApprovalTemplate>(cri);
             if (approveTempResult.ResultFlag == false) throw new Exception(approveTempResult.ResultMessage);
             if (approveTempResult.BusinessObjects.Count() > 0)
             {
                 bool isRun = false;//判断是否进入审批流程标志
-                foreach (var approvalTemp in approveTempResult.BusinessObjects.Where(key => key.ApprovalTemplateOriginators.Where(ckey => ckey.UserId == Entity.Creator).Count() > 0))
+                foreach (var approvalTemp in approveTempResult.BusinessObjects)
                 {
-                    isRun = true;
                     var sql = string.Empty;
                     if (string.IsNullOrEmpty(approvalTemp.QueryString) == false)
                     {
@@ -998,6 +1004,8 @@ group by BusinessType; ";
 
 
                         }
+                        //模板已执行，存在可用模板
+                        isRun = true;
                     }
                 }
                 if (isRun == false)

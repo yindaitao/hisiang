@@ -9,7 +9,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 公司开户银行明细表集合
     /// </summary>
-    public interface IBranchSettingLines : IBusinessObjectListBaseT<BranchSettingLine>
+    public interface IBusinessPartnerLines : IBusinessObjectListBaseT<BusinessPartnerLine>
     {
     }
 }
