@@ -239,6 +239,12 @@
     <Content Include="Images\avatar.jpg" />
     <Content Include="Images\logo-big-white.png" />
     <Content Include="Images\logo.png" />
+    <Content Include="Images\MP\bannera.png" />
+    <Content Include="Images\MP\bannerb.png" />
+    <Content Include="Images\MP\felame.png" />
+    <Content Include="Images\MP\head.png" />
+    <Content Include="Images\MP\man.png" />
+    <Content Include="Images\MP\userbg.png" />
     <Content Include="Images\Person.png" />
     <Content Include="Platform\img\dispose.png" />
     <Content Include="Platform\img\task-1.png" />

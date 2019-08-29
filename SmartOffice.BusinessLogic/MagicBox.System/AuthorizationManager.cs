@@ -185,7 +185,12 @@ namespace MagicBox.BusinessLogic
                         Icon = treeMenu.Icon,
                         Remarks = treeMenu.Remarks
                     };
-
+                    #region 超级管理员权限
+                    if (UserId == 1)
+                    {
+                        userAuth.isVisible = Core.Data.Enumerator.emYesOrNo.Yes;
+                    }
+                    #endregion
                     GetUserMenuAuth(treeMenu.children, userAuth, UserId);
                     list.Add(userAuth);
                     #endregion
