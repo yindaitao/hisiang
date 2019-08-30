@@ -1013,6 +1013,10 @@ group by BusinessType; ";
                     throw new Exception("错误:无可用模板，请联系管理员");
                 }
             }
+            else
+            {
+                throw new Exception("错误:无可用模板，请联系管理员");
+            }
             #endregion
             return approveNoteEntry;
         }
