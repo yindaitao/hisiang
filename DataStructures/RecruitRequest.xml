@@ -62,8 +62,8 @@
     </Table>
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="Goout" ObjectName="外出/出差" TableName="Goout" NameSpace="Goout" IsLog="Yes" IsApprove="Yes">
-
+    <Object ObjectType="Document" ObjectCode="Goout" ObjectName="转正申请" TableName="Goout" NameSpace="Goout" IsLog="Yes" IsApprove="Yes">
+     
     </Object>
   </ObjectStructure>
 </DataStructure>

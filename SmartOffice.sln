@@ -25,13 +25,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dlls", "Dlls", "{0F3C4D88-A
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStructures", "{11E37FE2-FA62-4165-BBDA-071C890B8390}"
 	ProjectSection(SolutionItems) = preProject
-		DataStructures\BookingMeetingRoom.xml = DataStructures\BookingMeetingRoom.xml
 		DataStructures\CardType.xml = DataStructures\CardType.xml
 		DataStructures\Company.xml = DataStructures\Company.xml
 		DataStructures\CompanyHistory.xml = DataStructures\CompanyHistory.xml
 		DataStructures\CompanyReview.xml = DataStructures\CompanyReview.xml
 		DataStructures\Contract.xml = DataStructures\Contract.xml
 		DataStructures\Employee.xml = DataStructures\Employee.xml
+		DataStructures\Meeting.xml = DataStructures\Meeting.xml
 		DataStructures\MeetingRoom.xml = DataStructures\MeetingRoom.xml
 		DataStructures\Punish.xml = DataStructures\Punish.xml
 		DataStructures\Recruit.xml = DataStructures\Recruit.xml

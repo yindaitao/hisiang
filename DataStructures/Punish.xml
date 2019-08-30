@@ -116,28 +116,17 @@
         </ValidDataType>
       </Field>
 
-      <Field Name="UserId" Description="参会人员Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="UserName" Description="参会人员名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UserId"  RightField="UserId"/>
-      <Field Name="isChecked" Description="是否参会" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
-        <ValidDataType Name="emYesOrNo" Description="">
-          <ValidValue Name="Yes" Value="Y" Description="是"/>
-          <ValidValue Name="No" Value="N" Description="否"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="Reason" Description="不能参加原因" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="MeetingType" Description="参与方式" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
-        <ValidDataType Name="emMeetingType" Description="参与方式">
-          <ValidValue Name="Live" Value="L" Description="现场"/>
-          <ValidValue Name="Video" Value="V" Description="视频"/>
-          <ValidValue Name="Audio" Value="A" Description="电话"/>
-        </ValidDataType>
-      </Field>
+      <Field Name="Period" Description="期数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Amount" Description="金额" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" />
     </Table>
-
   </TableStructure>
   <ObjectStructure>
     <Object ObjectType="Document" ObjectCode="Punish" ObjectName="处罚" TableName="Punish" NameSpace="Punish" IsLog="Yes" IsApprove="Yes">
-
+      <ChildTables>
+        <ChildTable ParentTableName="Punish" ChildTableName="PunishLine">
+          <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
+        </ChildTable>
+      </ChildTables>
     </Object>
   </ObjectStructure>
 </DataStructure>
