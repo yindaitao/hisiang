@@ -1,6 +1,6 @@
 <template>
     <view>
-        <custom>{{appNote.BusinessTypeName}} - {{appNote.BusinessOrderNo}}</custom>
+        <callback>{{appNote.BusinessTypeName}} - {{appNote.BusinessOrderNo}}</callback>
         <!-- 单据信息 -->
         <view>
             <view class="cu-bar bg-white solid-bottom solid-top">
@@ -111,7 +111,11 @@
 </template>
 
 <script>
+import callback from "../component/callback/callback.vue";
 export default {
+    components: {
+        callback,
+    },
     data() {
         return {
             appNote: {}, //审批记录
@@ -203,7 +207,6 @@ export default {
             );
         },
         getApprovalNoteData(DocEntry) {
-            console.log("load appnote");
             var _criteria = {
                 type: "Search",
                 Parameter: {
@@ -231,6 +234,11 @@ export default {
             );
             _this.getApprovalStages(DocEntry);
         }
+    },
+    onShow(e) {
+		// uni.navigateTo({
+		// 	url:"/pages/ApprovalNote/ApprovalNoteList/ApprovalNoteList"
+		// })
     },
     onLoad(e) {
         try {
