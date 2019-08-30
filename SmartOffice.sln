@@ -25,13 +25,20 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dlls", "Dlls", "{0F3C4D88-A
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStructures", "{11E37FE2-FA62-4165-BBDA-071C890B8390}"
 	ProjectSection(SolutionItems) = preProject
+		DataStructures\BookingMeetingRoom.xml = DataStructures\BookingMeetingRoom.xml
+		DataStructures\CardType.xml = DataStructures\CardType.xml
 		DataStructures\Company.xml = DataStructures\Company.xml
 		DataStructures\CompanyHistory.xml = DataStructures\CompanyHistory.xml
 		DataStructures\CompanyReview.xml = DataStructures\CompanyReview.xml
 		DataStructures\Contract.xml = DataStructures\Contract.xml
 		DataStructures\Employee.xml = DataStructures\Employee.xml
+		DataStructures\MeetingRoom.xml = DataStructures\MeetingRoom.xml
+		DataStructures\Punish.xml = DataStructures\Punish.xml
 		DataStructures\Recruit.xml = DataStructures\Recruit.xml
+		DataStructures\RecruitRequest.xml = DataStructures\RecruitRequest.xml
+		DataStructures\Reward.xml = DataStructures\Reward.xml
 		DataStructures\Role.xml = DataStructures\Role.xml
+		DataStructures\Transfer.xml = DataStructures\Transfer.xml
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SqlScript", "SqlScript", "{81D795EC-7BCF-400B-A7B7-5D60BB3731CC}"
@@ -59,6 +66,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 		DataStructures\MagicBox.System\ApprovalStage.xml = DataStructures\MagicBox.System\ApprovalStage.xml
 		DataStructures\MagicBox.System\ApprovalTemplate.xml = DataStructures\MagicBox.System\ApprovalTemplate.xml
 		DataStructures\MagicBox.System\Authorization.xml = DataStructures\MagicBox.System\Authorization.xml
+		DataStructures\MagicBox.System\Company.xml = DataStructures\MagicBox.System\Company.xml
 		DataStructures\MagicBox.System\Initialize.xml = DataStructures\MagicBox.System\Initialize.xml
 		DataStructures\MagicBox.System\Menu.xml = DataStructures\MagicBox.System\Menu.xml
 		DataStructures\MagicBox.System\Organization.xml = DataStructures\MagicBox.System\Organization.xml
