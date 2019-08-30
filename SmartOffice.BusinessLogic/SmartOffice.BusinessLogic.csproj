@@ -105,13 +105,12 @@
     <Compile Include="BorrowManager.cs" />
     <Compile Include="DataDictionaryDetailManager.cs" />
     <Compile Include="DataDictionaryManager.cs" />
+    <Compile Include="MeetingRoomManager.cs" />
     <Compile Include="VehicleManagementManager.cs" />
     <Compile Include="RepaymentManager.cs" />
     <Compile Include="RepaymentRequestManager.cs" />
     <Compile Include="VatManager.cs" />
     <Compile Include="CostTypeManager.cs" />
-    <Compile Include="LeaveManager.cs" />
-    <Compile Include="LeaveRequestManager.cs" />
     <Compile Include="MagicBox.System\AlertMessageManager.cs" />
     <Compile Include="MagicBox.System\ApprovalNoteManager.cs" />
     <Compile Include="MagicBox.System\ApprovalStageManager.cs" />
@@ -130,13 +129,10 @@
     <Compile Include="MagicBox.System\ReportViewerManager.cs" />
     <Compile Include="MagicBox.System\UserManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="ExpendRequestManager.cs" />
-    <Compile Include="ExpendManager.cs" />
     <Compile Include="BusinessPartnerManager.cs" />
     <Compile Include="ReimbursementRequestManager.cs" />
     <Compile Include="ReimbursementManager.cs" />
-    <Compile Include="CompanyManager.cs" />
-    <Compile Include="ExpendTypeManager.cs" />
+    <Compile Include="MagicBox.System\CompanyManager.cs" />
     <Compile Include="ReimbursementTypeManager.cs" />
   </ItemGroup>
   <ItemGroup>

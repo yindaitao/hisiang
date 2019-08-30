@@ -689,4 +689,12 @@ var Enumerator = {
         { Code: "ByCount", Name: "按数量消耗", },
         { Code: "ByAmount", Name: "按金额消耗", },
     ]),
+
+    //参与方式
+    emMeetingType: ko.observableArray([
+        { Code: "Live", Name: "现场", },
+        { Code: "Video", Name: "视频", },
+        { Code: "Audio", Name: "电话", },
+    ]),
+
 }

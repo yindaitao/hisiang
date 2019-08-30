@@ -2,15 +2,14 @@
     //版本号 => 日期
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
-        CompanyListViewModel: "Views/Company/CompanyListViewModel",
         ReimbursementRequestListViewModel: "Views/ReimbursementRequest/ReimbursementRequestListViewModel",
         ReimbursementListViewModel: "Views/Reimbursement/ReimbursementListViewModel",
-        ExpendRequestListViewModel: "Views/ExpendRequest/ExpendRequestListViewModel",
-        ExpendListViewModel: "Views/Expend/ExpendListViewModel",
+        //ExpendRequestListViewModel: "Views/ExpendRequest/ExpendRequestListViewModel",
+        //ExpendListViewModel: "Views/Expend/ExpendListViewModel",
         BorrowRequestListViewModel: "Views/BorrowRequest/BorrowRequestListViewModel",
         BorrowListViewModel: "Views/Borrow/BorrowListViewModel",
         BacklogListViewModel: "Views/BacklogList/BacklogListViewModel",
-        ExpendTypeListViewModel: "Views/ExpendType/ExpendTypeListViewModel",
+        //ExpendTypeListViewModel: "Views/ExpendType/ExpendTypeListViewModel",
         CostTypeListViewModel: "Views/CostType/CostTypeListViewModel",
         VatListViewModel: "Views/Vat/VatListViewModel",
         BusinessPartnerListViewModel: "Views/BusinessPartner/BusinessPartnerListViewModel",
@@ -24,19 +23,19 @@
         AdvancePayListViewModel: "Views/AdvancePay/AdvancePayListViewModel",
         test4devrListViewModel: "Views/test4devr/test4devrListViewModel",
         DataDictionaryListViewModel: "Views/DataDictionary/DataDictionaryListViewModel",
-        AdvPayRqtUseLogListViewModel: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogListViewModel"
+        AdvPayRqtUseLogListViewModel: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogListViewModel",
+        MeetingRoomListViewModel: "Views/MeetingRoom/MeetingRoomListViewModel"
     }
 });
 define([
-    'CompanyListViewModel',
     'ReimbursementRequestListViewModel',
     'ReimbursementListViewModel',
-    'ExpendRequestListViewModel',
-    'ExpendListViewModel',
+    //'ExpendRequestListViewModel',
+    //'ExpendListViewModel',
     'BorrowRequestListViewModel',
     'BorrowListViewModel',
     'BacklogListViewModel',
-    'ExpendTypeListViewModel',
+    //'ExpendTypeListViewModel',
     'CostTypeListViewModel',
     'VatListViewModel',
     'BusinessPartnerListViewModel',
@@ -51,17 +50,17 @@ define([
     'test4devrListViewModel',
     'DataDictionaryListViewModel',
     'AdvPayRqtUseLogListViewModel',
+    "MeetingRoomListViewModel",
     'Views/Common.js'
 ], function (
-    CompanyListViewModel,
     ReimbursementRequestListViewModel,
     ReimbursementListViewModel,
-    ExpendRequestListViewModel,
-    ExpendListViewModel,
+    //ExpendRequestListViewModel,
+    //ExpendListViewModel,
     BorrowRequestListViewModel,
     BorrowListViewModel,
     BacklogListViewModel,
-    ExpendTypeListViewModel,
+    //ExpendTypeListViewModel,
     CostTypeListViewModel,
     VatListViewModel,
     BusinessPartnerListViewModel,
@@ -75,25 +74,13 @@ define([
     AdvancePayListViewModel,
     test4devrListViewModel,
     DataDictionaryListViewModel,
-    AdvPayRqtUseLogListViewModel) {
+    AdvPayRqtUseLogListViewModel,
+    MeetingRoomListViewModel) {
         return new function () {
             var self = this;
 
             self.register = function (app, modelId, ModelCode) {
                 switch (ModelCode) {
-                    case "CompanyList":
-                        //客户
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Company/CompanyList.html",
-                            factory: CompanyListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-
                     case "ReimbursementRequestList":
                         //报销申请单
                         app.register({
@@ -119,30 +106,30 @@ define([
                             }
                         });
                         break;
-                    case "ExpendRequestList":
-                        //支出申请单
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/ExpendRequest/ExpendRequestList.html",
-                            factory: ExpendRequestListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "ExpendList":
-                        //支出单
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Expend/ExpendList.html",
-                            factory: ExpendListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
+                    //case "ExpendRequestList":
+                    //    //支出申请单
+                    //    app.register({
+                    //        modelId: modelId,
+                    //        modelType: ModelCode,
+                    //        htmlURL: "Views/ExpendRequest/ExpendRequestList.html",
+                    //        factory: ExpendRequestListViewModel,
+                    //        initialize: function (mySelf) {
+                    //            mySelf.initialize();
+                    //        }
+                    //    });
+                    //    break;
+                    //case "ExpendList":
+                    //    //支出单
+                    //    app.register({
+                    //        modelId: modelId,
+                    //        modelType: ModelCode,
+                    //        htmlURL: "Views/Expend/ExpendList.html",
+                    //        factory: ExpendListViewModel,
+                    //        initialize: function (mySelf) {
+                    //            mySelf.initialize();
+                    //        }
+                    //    });
+                    //    break;
                     case "BorrowRequestList":
                         //借款申请单
                         app.register({
@@ -180,18 +167,18 @@ define([
                             }
                         });
                         break;
-                    case "ExpendType":
-                        //支出类型
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/ExpendType/ExpendTypeList.html",
-                            factory: ExpendTypeListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
+                    //case "ExpendType":
+                    //    //支出类型
+                    //    app.register({
+                    //        modelId: modelId,
+                    //        modelType: ModelCode,
+                    //        htmlURL: "Views/ExpendType/ExpendTypeList.html",
+                    //        factory: ExpendTypeListViewModel,
+                    //        initialize: function (mySelf) {
+                    //            mySelf.initialize();
+                    //        }
+                    //    });
+                    //    break;
                     case "CostType":
                         //费用类型
                         app.register({
@@ -355,6 +342,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogList.html",
                             factory: AdvPayRqtUseLogListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "MeetingRoomList":
+                        //会议室管理
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/MeetingRoom/MeetingRoomList.html",
+                            factory: MeetingRoomListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

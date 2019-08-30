@@ -3,8 +3,8 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        CompanyModel: "Views/Models/CompanyModel",
-        CompanyViewModel: "Views/Company/CompanyViewModel",
+        CompanyModel: "MagicBox.System/Models/CompanyModel",
+        CompanyViewModel: "MagicBox.System/Company/CompanyViewModel",
     },
 });
 define(['Enumerator', 'CompanyModel', 'CompanyViewModel'],
@@ -172,7 +172,7 @@ define(['Enumerator', 'CompanyModel', 'CompanyViewModel'],
             //搜索
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    
+
                     var fieldName = null;
                     var ths = $("#" + self.modelId + " .MagicBox-GridView-title > table > thead > tr > th");
                     for (var i = 0; i < ths.length; i++) {
@@ -186,7 +186,7 @@ define(['Enumerator', 'CompanyModel', 'CompanyViewModel'],
                     }
 
                     var con = [{ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue }];
-                    if (!!!fieldValue) { con = null;}
+                    if (!!!fieldValue) { con = null; }
 
                     //gridView 加载数据
                     self.CompanyListGridView.dataLoading({

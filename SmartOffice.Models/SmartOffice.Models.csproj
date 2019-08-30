@@ -183,6 +183,14 @@
     <Compile Include="MagicBox.System\Report\ReportParameters.cs" />
     <Compile Include="MagicBox.System\User\IUser.cs" />
     <Compile Include="MagicBox.System\User\User.cs" />
+    <Compile Include="MeetingRoom\IMeetingRoom.cs" />
+    <Compile Include="MeetingRoom\MeetingRoom.cs" />
+    <Compile Include="Meeting\IMeeting.cs" />
+    <Compile Include="Meeting\IMeetingLine.cs" />
+    <Compile Include="Meeting\IMeetingLines.cs" />
+    <Compile Include="Meeting\Meeting.cs" />
+    <Compile Include="Meeting\MeetingLine.cs" />
+    <Compile Include="Meeting\MeetingLines.cs" />
     <Compile Include="PrintReport\IPrintReport.cs" />
     <Compile Include="PrintReport\PrintReport.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

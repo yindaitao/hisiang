@@ -429,6 +429,27 @@ namespace SmartOffice
             Repair,
 
         }
+
+        /// <summary>
+        /// 参与方式
+        /// </summary>
+        public enum emMeetingType
+        {
+
+            [Value("L")]
+            [Description("现场")]
+            Live,
+
+            [Value("V")]
+            [Description("视频")]
+            Video,
+
+            [Value("A")]
+            [Description("电话")]
+            Audio,
+
+        }
+
     }
 }
 

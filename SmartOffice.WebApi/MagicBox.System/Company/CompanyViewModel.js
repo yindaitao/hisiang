@@ -3,7 +3,7 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        CompanyModel: "Views/Models/CompanyModel",
+        CompanyModel: "MagicBox.System/Models/CompanyModel",
     },
 });
 define(['Enumerator', 'CompanyModel', 'ChooseFormList'],
@@ -137,7 +137,7 @@ define(['Enumerator', 'CompanyModel', 'ChooseFormList'],
                             app.loading(true);
                             Common.Utilities.ajax("/api/Company/Save", ko.toJSON(self.Company), function (response) {
                                 if (response.RecordCount >= 1) {
-                                    toastr.success('操作成功!');app.loading(false);
+                                    toastr.success('操作成功!'); app.loading(false);
                                     options.Models.remove(options.baseObject);
                                     myModel.Status(false);
                                     self.closing();
@@ -169,7 +169,7 @@ define(['Enumerator', 'CompanyModel', 'ChooseFormList'],
                                 options.Models.push(new myModel.Company(response.data));
                                 self.newEvent();
                             }
-                            toastr.success('保存成功!');app.loading(false);
+                            toastr.success('保存成功!'); app.loading(false);
                         }
                         else {
                             throw response.data;

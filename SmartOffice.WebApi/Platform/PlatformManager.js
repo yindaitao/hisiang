@@ -19,6 +19,7 @@
         ApprovalNoteListViewModel: "/MagicBox.System/ApprovalNote/ApprovalNoteListViewModel",
         ChatViewModel: "/Chat/chatViewModel",
         firstPageViewModel: "/firstPage/firstPage",
+        CompanyListViewModel: "/MagicBox.System/Company/CompanyListViewModel",
         /*=====================================================================================*/
         router: "router"
     }
@@ -27,13 +28,13 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
     , 'ReportManager', 'ReportEditor', 'ReportViewer', 'InitializeViewModel', 'Debug',
     /*=====================================================================================*/
     "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
-    "ChatViewModel", "firstPageViewModel"
+    "ChatViewModel", "firstPageViewModel", "CompanyListViewModel"
 ],
     function (Layout, MagicBoxGridview, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
         , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,
-        ChatViewModel, firstPageViewModel
+        ChatViewModel, firstPageViewModel, CompanyListViewModel
     ) {
         return function Platform(app) {
             var self = this;
@@ -226,6 +227,19 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                 },
                             });
                             break;
+                        case "CompanyList":
+                            //公司
+                            app.register({
+                                modelId: modelId,
+                                modelType: ModelCode,
+                                htmlURL: "Views/Company/CompanyList.html",
+                                factory: CompanyListViewModel,
+                                initialize: function (mySelf) {
+                                    mySelf.initialize();
+                                }
+                            });
+                            break;
+
                         default:
                             router.register(app, modelId, ModelCode);
                             break;
@@ -391,7 +405,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                 }
             }
 
-            self.firstPage = new firstPageViewModel(app,self);
+            self.firstPage = new firstPageViewModel(app, self);
 
             //加载二维码
             self.fallowQRCode = function () {
