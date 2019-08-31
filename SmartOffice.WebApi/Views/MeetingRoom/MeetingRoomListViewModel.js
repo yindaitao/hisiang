@@ -28,7 +28,7 @@ define(['Enumerator', 'MeetingRoomModel'],
 
             //通用查询条件
             self.Conditions = [
-                { FieldName: "Activiced", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 
@@ -86,7 +86,7 @@ define(['Enumerator', 'MeetingRoomModel'],
                                         //self.ExpendTypeGridView.deleteRow();
                                     } else {
                                         data.UIStatus("Delete");
-                                        data.Activiced = "No";
+                                        data.Activated = "No";
                                         cacheArr.push(data);
                                     }
                                 });
@@ -259,18 +259,17 @@ define(['Enumerator', 'MeetingRoomModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                //app.MeetingRoomClose(args);
                 if (self.isSave()) {
 
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                         if (result) {
 
-                            app.MeetingRoomClose(args);
+                            app.MeetingRoomListClose(args);
                         }
                     });
                 }
                 else {
-                    app.MeetingRoomClose(args);
+                    app.MeetingRoomListClose(args);
                 }
             }
 

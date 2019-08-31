@@ -115,7 +115,7 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                                         //self.VehicleManagementGridView.deleteRow();
                                     } else {
                                         item.UIStatus = "Delete";
-                                        item.Activiced = "No";
+                                        item.Activated = "No";
                                         cacheArr.push(item);
                                     }
                                 });

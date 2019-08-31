@@ -228,9 +228,12 @@ var myListFromToolbarViewModel = function (params) {
                             if (i == 0) {
                                 continue;
                             }
-                            var thisFieldOptions = ko.observable([]);
+                            var thisFieldOptions = [];
                             if (fields[i].emType === "Yes") {
-                                thisFieldOptions(Enumerator[fields[i].emName]());
+                                thisFieldOptions = Enumerator[fields[i].emName]();
+                                if (thisFieldOptions[0].Code !== "") {
+                                    thisFieldOptions.splice(0, 0, { Code: "", Name: "" });
+                                }
                             }
                             if (fields[i].Code === 'ApproveStatus') {
                                 continue;//屏蔽审批状态，其中有计算字段值
@@ -243,7 +246,7 @@ var myListFromToolbarViewModel = function (params) {
                                     FieldTitle: ko.observable(fields[i].Name),
                                     FieldIsDropDown: ko.observable(fields[i].emType),
                                     FieldDropDownOptions: ko.observable(fields[i].emName),
-                                    DropOptions: ko.observable(thisFieldOptions()),
+                                    DropOptions: ko.observable(thisFieldOptions),
                                     FieldSelectValue: ko.observable(""),
                                     Operation: ko.observable(),
                                     ConditionValue: ko.observable(),

@@ -29,7 +29,7 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
 
             //通用查询条件
             self.Conditions = [
-                { FieldName: "Activiced", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 
@@ -111,7 +111,7 @@ define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
                                         //self.ExpendTypeGridView.deleteRow();
                                     } else {
                                         data.UIStatus("Delete");
-                                        data.Activiced = "No";
+                                        data.Activated = "No";
                                         cacheArr.push(data);
                                     }
                                 });
