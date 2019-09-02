@@ -348,7 +348,7 @@ namespace MagicBox.BusinessLogic
 
         private static string replace(string value)
         {
-            return string.IsNullOrEmpty(value) ? null : value.Replace("\r\n", "\\r\\n");
+            return string.IsNullOrEmpty(value) ? null : value.Replace("\r\n", "\\r\\n").Replace("\n","\\r\\n");
         }
     }
 }
