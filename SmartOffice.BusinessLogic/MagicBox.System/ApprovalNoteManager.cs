@@ -1092,6 +1092,64 @@ group by BusinessType; ";
             return response;
         }
 
+        /// <summary>
+        /// 作废审批流
+        /// </summary>
+        /// <param name="businessOrderNo"></param>
+        /// <returns></returns>
+        public WebApiResponse CancelApproveFlow(string businessOrderNo)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                #region apporvalNote
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "BusinessOrderNo";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = businessOrderNo;
+                var result = parser.Search<IApprovalNote>(cri);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                parser.BeginTransaction();
+                foreach (var an in result.BusinessObjects)
+                {
+                    an.Canceled = Core.Data.Enumerator.emYesOrNo.Yes;
+                    an.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                    an.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                    var ANSaveResult = parser.Save<IApprovalNote>(an);
+                    if (ANSaveResult.ResultFlag == false) throw new Exception(ANSaveResult.ResultMessage);
+                }
+                #endregion
+                #region apporvalOrder
+                cri = new Criteria();
+                con = cri.Conditions.New();
+                con.FieldName = "BusinessOrderNo";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = businessOrderNo;
+                var AOresult = parser.Search<IApprovalOrder>(cri);
+                if (AOresult.ResultFlag == false) throw new Exception(AOresult.ResultMessage);
+                foreach (var ao in AOresult.BusinessObjects)
+                {
+                    ao.Canceled = Core.Data.Enumerator.emYesOrNo.Yes;
+                    ao.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                    ao.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                    var AOSaveResult = parser.Save<IApprovalOrder>(ao);
+                    if (AOSaveResult.ResultFlag == false) throw new Exception(AOSaveResult.ResultMessage);
+                }
+                #endregion
+                parser.EndTransaction(Database.TransactionOptions.Commit);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+            return new WebApiResponse
+            {
+                RecordCount = 1,
+                data = -1111
+            };
+        }
     }
 
     /// <summary>

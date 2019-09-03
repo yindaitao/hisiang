@@ -150,6 +150,27 @@ namespace MagicBox.Controllers
             }
         }
 
+        /// <summary>
+        /// 外部单据发起作废审批流
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/ApprovalNote/CancelApproveFlow")]
+        public WebApiResponse CancelApproveFlow([FromBody] string businessOrderNo)
+        {
+            try
+            {
+
+                var manager = new ApprovalNoteManager();
+
+                return manager.CancelApproveFlow(businessOrderNo);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
         #endregion
 
         #region test
