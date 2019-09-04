@@ -113,7 +113,7 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
                     var ths = $("#" + self.modelId + " .MagicBox-GridView-title > table > thead > tr > th");
                     for (var i = 0; i < ths.length; i++) {
                         var th = ths[i];
-                        var name = $(th).select(".cell-nowrap").text()
+                        var name = $(th).select(".cell-nowrap").text();
                         if (name === columnName) {
                             var bindvalue = $($($("#" + self.modelId + " .MagicBox-GridView-body > table > tbody > tr > td")[i]).find("[data-bind]")[0]).attr("data-bind");
                             fieldName = bindvalue.split(',')[0].split(':')[1];
@@ -204,7 +204,11 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
             //选择审批状态
             self.selectApproveStatusEvent = function (arg1, arg2) {
                 try {
-                    var cons = [];
+                    var cons = [
+                        { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                        { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                        { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                    ];
                     if (self.PendingCheckbox() === "Yes") {
                         if (cons.length > 0) {
                             cons[cons.length - 1]["Relationship"] = "OR";
@@ -238,7 +242,7 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
 
             var gridViewLoadData = function (cons) {
                 //debugger;
-                if (options.baseObject != null && Common.Utilities.isEmpty(options.baseObject.ContractType()) == false) {
+                if (options.baseObject !== null && Common.Utilities.isEmpty(options.baseObject.ContractType()) === false) {
                     if (cons.length > 0) {
                         cons[cons.length - 1]["Relationship"] = "AND";
                     }
