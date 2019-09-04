@@ -116,8 +116,8 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         if (response.RecordCount >= 1) {
 
                             var User = response.data[0];
-                            //User.Activated = "No";
-                            response.data[0].UIStatus="Delete";
+                            User.Activated = "No";
+                            response.data[0].UIStatus ="Modify";
                             Common.Utilities.ajax("/api/User/Save", ko.toJSON(User), function (response) {
                                 if (response.RecordCount >= 1) {
                                     //gridView 加载数据
