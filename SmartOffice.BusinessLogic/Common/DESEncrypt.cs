@@ -21,12 +21,14 @@ namespace MagicBox.BusinessLogic
         {
             return Encrypt(Text, key);
         }
+
         /// <summary> 
         /// 加密数据 
         /// </summary> 
         /// <param name="Text"></param> 
         /// <param name="sKey"></param> 
         /// <returns></returns> 
+        [Obsolete]
         public string Encrypt(string Text, string sKey)
         {
             DESCryptoServiceProvider des = new DESCryptoServiceProvider();

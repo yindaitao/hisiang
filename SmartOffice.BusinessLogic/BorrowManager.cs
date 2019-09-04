@@ -18,6 +18,7 @@ namespace SmartOffice.BusinessLogic
     {
         /// <summary>
         /// 查询记录
+        /// 根据当前用户获取数据列表
         /// </summary>
         /// <param name="request">参数</param>
         /// <param name="currentUserId">当前用户Id</param>

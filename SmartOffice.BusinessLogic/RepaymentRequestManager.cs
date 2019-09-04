@@ -36,6 +36,13 @@ namespace SmartOffice.BusinessLogic
                 Logger.Writer(ex);
             }
         }
+
+        /// <summary>
+        /// 根据当前用户获取数据记录
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
@@ -48,20 +55,23 @@ namespace SmartOffice.BusinessLogic
             return response;
         }
 
+
         /// <summary>
         /// 添加单据
+        /// 进审批流程
         /// </summary>
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public new WebApiResponse Save(RepaymentRequest entity, int currentUserId)
+        public WebApiResponse Save(RepaymentRequest entity, int currentUserId)
         {
-            var result = base.Save(entity, currentUserId);
-            if (result.RecordCount == 1 && entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+            var parser = new BusinessObjectParser();
+            SaveInApprove(parser, entity, currentUserId);
+            return new WebApiResponse()
             {
-                //原来推送
-            }
-            return result;
+                RecordCount = 1,
+                data = entity
+            };
         }
 
         /// <summary>
@@ -70,7 +80,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public new WebApiResponse ManagerSave(RepaymentRequest entity, int currentUserId)
+        public WebApiResponse ManagerSave(RepaymentRequest entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
 

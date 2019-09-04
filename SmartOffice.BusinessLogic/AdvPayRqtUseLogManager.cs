@@ -101,6 +101,12 @@ namespace SmartOffice.BusinessLogic
             return null;
         }
 
+        /// <summary>
+        /// 按数据权限获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
@@ -290,7 +296,7 @@ namespace SmartOffice.BusinessLogic
                     if (!result.ResultFlag) throw new Exception(result.ResultMessage.ToString());
                 }
 
-                
+
 
                 //更新line
                 #region 申请单据明细更新line
@@ -364,7 +370,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public new WebApiResponse ManagerSave(AdvPayRqtUseLog entity, int currentUserId)
+        public WebApiResponse ManagerSave(AdvPayRqtUseLog entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
 

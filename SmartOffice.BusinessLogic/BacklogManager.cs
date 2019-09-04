@@ -11,9 +11,17 @@ using System.Threading.Tasks;
 
 namespace SmartOffice.BusinessLogic
 {
-
-    public class BacklogManager : MasterData<Backlog>
+    /// <summary>
+    /// 待办事项
+    /// </summary>
+    public class BacklogManager : BusinessObjectSearch<Backlog>
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);

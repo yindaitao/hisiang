@@ -200,7 +200,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="uiUser"></param>
         /// <returns></returns>
-        public new WebApiResponse Save(IUser Entity, int CurrentUserId)
+        public WebApiResponse Save(IUser Entity, int CurrentUserId)
         {
             try
             {

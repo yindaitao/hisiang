@@ -14,6 +14,9 @@ using System.Threading.Tasks;
 
 namespace SmartOffice.BusinessLogic
 {
+    /// <summary>
+    /// 预支费用管理
+    /// </summary>
     public class AdvancePayManager : DocumentData<AdvancePay>
     {
         public IList<IV_CheckUserInfoForDividing> GetFullUserInfo(string fullfilename)
@@ -82,6 +85,7 @@ namespace SmartOffice.BusinessLogic
 
         /// <summary>
         /// 请求列表
+        /// 根据当前用户获取数据
         /// </summary>
         /// <param name="request"></param>
         /// <param name="currentUserId"></param>

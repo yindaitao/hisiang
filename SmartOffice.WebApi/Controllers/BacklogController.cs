@@ -1,7 +1,6 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.WebApi;
 using SmartOffice.BusinessLogic;
-using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -55,25 +54,5 @@ namespace SmartOffice.WebApi.Controllers
             }
         }
 
-        /// <summary>
-        /// 保存
-        /// </summary>
-        /// <param name="Entity"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/Backlog/Save")]
-        public WebApiResponse Save(Backlog Entity)
-        {
-            try
-            {
-                var manager = new BacklogManager();
-                return manager.Save(Entity, CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
     }
 }

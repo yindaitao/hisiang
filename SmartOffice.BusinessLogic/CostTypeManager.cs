@@ -21,10 +21,10 @@ namespace SmartOffice.BusinessLogic
             try
             {
                 parser.BeginTransaction();
-                foreach (var EntitiyLists in EntityList)
+                foreach (var entity in EntityList)
                 {
-                    var result = parser.Save<ICostType>(EntitiyLists);
-                    if (!result.ResultFlag) throw new Exception(result.ResultMessage.ToString());
+                    var result = Save(entity, currentUserId, parser);
+                    if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
                 }
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 return new WebApiResponse

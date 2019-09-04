@@ -21,7 +21,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="currentUserId">用户标识</param>
         /// <param name="isArray">业务对象是否是多个</param>
         /// <returns></returns>
-        public new WebApiResponse Save(IApprovalTemplate Entity, int currentUserId, bool isArray)
+        public WebApiResponse Save(IApprovalTemplate Entity, int currentUserId, bool isArray)
         {
             var parser = new BusinessObjectParser();
             try

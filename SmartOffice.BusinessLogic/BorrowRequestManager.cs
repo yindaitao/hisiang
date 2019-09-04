@@ -12,9 +12,9 @@ using MagicBox.Log;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 支出申请单
+    /// 借款申请单
     /// </summary>
-    public class BorrowRequestManager : MasterData<IBorrowRequest>
+    public class BorrowRequestManager : DocumentData<BorrowRequest>
     {
         public BorrowRequestManager()
         {
@@ -36,6 +36,12 @@ namespace SmartOffice.BusinessLogic
             }
         }
 
+        /// <summary>
+        /// 根据当前用户获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
@@ -48,13 +54,33 @@ namespace SmartOffice.BusinessLogic
             return response;
         }
 
+
+        /// <summary>
+        /// 添加单据
+        /// 进审批流程
+        /// </summary>
+        /// <param name="diEntity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(BorrowRequest entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            SaveInApprove(parser, entity, currentUserId);
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = entity
+            };
+        }
+
+
         /// <summary>
         /// 审批阶段更改,审核人修改原始单据操作
         /// </summary>
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public new WebApiResponse ManagerSave(BorrowRequest entity, int currentUserId)
+        public WebApiResponse ManagerSave(BorrowRequest entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
 
@@ -99,36 +125,5 @@ namespace SmartOffice.BusinessLogic
             };
         }
 
-        /// <summary>
-        /// 获取对象的最大单据号
-        /// </summary>
-        /// <returns></returns>
-        public int GetMaxDocEntry()
-        {
-            try
-            {
-                var parser = new BusinessObjectParser();
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "ObjectCode";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = ((new BorrowRequest()) as IField).ObjectType;
-                var result = parser.Search<IBusinessObject>(cri);
-                if (result.ResultFlag == false)
-                {
-                    throw (new Exception(result.ResultMessage));
-                }
-
-                var obj = result.BusinessObjects.FirstOrDefault();
-                int? autoKey = -1;
-                if (obj != null)
-                    autoKey = obj.AutoKey;
-                return (int)autoKey;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
     }
 }

@@ -15,6 +15,9 @@ using System.Threading.Tasks;
 
 namespace SmartOffice.BusinessLogic
 {
+    /// <summary>
+    /// 预支申请管理
+    /// </summary>
     public class AdvancePayRequestManager : DocumentData<AdvancePayRequest>
     {
         public AdvancePayRequestManager()
@@ -101,6 +104,12 @@ namespace SmartOffice.BusinessLogic
             return null;
         }
 
+        /// <summary>
+        /// 根据当前用户获取数据列表
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
@@ -115,18 +124,20 @@ namespace SmartOffice.BusinessLogic
 
         /// <summary>
         /// 添加单据
+        /// 进审批流程
         /// </summary>
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public new WebApiResponse Save(AdvancePayRequest entity, int currentUserId)
+        public WebApiResponse Save(AdvancePayRequest entity, int currentUserId)
         {
-            var result = base.Save(entity, currentUserId);
-            if (result.RecordCount == 1 && entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+            var parser = new BusinessObjectParser();
+            SaveInApprove(parser, entity, currentUserId);
+            return new WebApiResponse()
             {
-                //原来推送
-            }
-            return result;
+                RecordCount = 1,
+                data = entity
+            };
         }
 
         /// <summary>
@@ -135,7 +146,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public new WebApiResponse ManagerSave(AdvancePayRequest entity, int currentUserId)
+        public WebApiResponse ManagerSave(AdvancePayRequest entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
 

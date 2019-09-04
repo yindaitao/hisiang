@@ -15,6 +15,12 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class VatManager : MasterData<IVat>
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="EntityList"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
         public WebApiResponse Save(IList<Vat> EntityList, int currentUserId)
         {
             var parser = new BusinessObjectParser();
@@ -40,37 +46,6 @@ namespace SmartOffice.BusinessLogic
             }
 
         }
-        ///// <summary>
-        ///// 获取对象的最大单据号
-        ///// </summary>
-        ///// <returns></returns>
-        //public int GetMaxDocEntry()
-        //{
-        //    try
-        //    {
-        //        var parser = new BusinessObjectParser();
-        //        var cri = new Criteria();
-        //        var con = cri.Conditions.New();
-        //        con.FieldName = "ObjectCode";
-        //        con.Operation = emOperateSymbol.EQUAL;
-        //        con.ConditionValue = ((new Vat()) as IField).ObjectType;
-        //        var result = parser.Search<IBusinessObject>(cri);
-        //        if (result.ResultFlag == false)
-        //        {
-        //            throw (new Exception(result.ResultMessage));
-        //        }
-
-        //        var obj = result.BusinessObjects.FirstOrDefault();
-        //        int? autoKey = -1;
-        //        if (obj != null)
-        //            autoKey = obj.AutoKey;
-        //        return (int)autoKey;
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        throw ex;
-        //    }
-        //}
 
     }
 }
