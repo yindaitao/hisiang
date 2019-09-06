@@ -198,6 +198,8 @@
     <Content Include="components\ImageListShow\ImageListShowManager.js" />
     <Content Include="components\inputCheckBox\myInputCheckBox.html" />
     <Content Include="components\inputCheckBox\myInputCheckBox.js" />
+    <Content Include="components\imageShow\myImageShow.html" />
+    <Content Include="components\imageShow\myImageShow.js" />
     <Content Include="components\inputDateBox\myInputDateBox.html" />
     <Content Include="components\inputDateBox\myInputDateBox.js" />
     <Content Include="components\inputSelectBox\myInputSelectBox.html" />

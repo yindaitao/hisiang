@@ -7,7 +7,8 @@
     'components/inputCheckBox/myinputCheckBox',
     'components/inputSelectBox/myinputSelectBox',
     'components/listFromToolbar/mylistFromToolbar',
-    'components/simpleFromToolbar/mySimpleFromToolbar'
+    'components/simpleFromToolbar/mySimpleFromToolbar',
+    'components/imageShow/myImageShow'
 ],
     function () {
 
@@ -167,6 +168,7 @@
             viewModel: myInputCheckBoxViewModel,
             template: Common.Utilities.getHtmlString("components/inputCheckBox/myInputCheckBox.html")
         });
+
         //注册列表工具条 @组件不能使用大写字母，他娘的@
         ko.components.register('my-listfromtoolbar', {
             viewModel: myListFromToolbarViewModel,
@@ -240,4 +242,11 @@
             },
             template: Common.Utilities.getHtmlString("components/richEditor/myRichEditor.html")
         });
+
+        //图片预览
+        ko.components.register('my-imageshow', {
+            viewModel: myImageShowViewModel,
+            template: Common.Utilities.getHtmlString("components/imageShow/myImageShow.html")
+        });
+
     });

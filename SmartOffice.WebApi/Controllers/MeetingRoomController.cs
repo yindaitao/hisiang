@@ -27,7 +27,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new MeetingRoomManager();
-                return manager.GetRecords(request);
+                return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
             {

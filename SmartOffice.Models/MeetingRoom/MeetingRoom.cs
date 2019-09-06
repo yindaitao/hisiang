@@ -205,7 +205,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Notice"); }
             set { this.SetPropertyValue<System.String>("Notice", value); }
         }
-        
+
+        /// <summary>
+        /// 照片
+        /// </summary>
+        [PropertyMapping(FieldName = "Images", DbType = typeof(String))]
+        public System.String Images
+        {
+            get { return this.GetPropertyValue<System.String>("Images"); }
+            set { this.SetPropertyValue<System.String>("Images", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

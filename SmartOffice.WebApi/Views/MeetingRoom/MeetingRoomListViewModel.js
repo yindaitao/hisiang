@@ -254,6 +254,15 @@ define(['Enumerator', 'MeetingRoomModel'],
                 }
             }
 
+            //上传文件
+            self.uploadComplatedEvent = function (line, fileObject) {
+                try {
+                    line.Images(fileObject[0].VirtualDirectory);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
             //关闭
             self.closing = function (data, event) {
                 var args = {

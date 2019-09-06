@@ -309,7 +309,22 @@ define([], function () {
 					}
 				}
 			}, self.Notice);
-					
+
+            //照片
+            self.Images = ko.observable(entity.Images);
+            self.Images.subscribe(function (oldValue) {
+                //todo
+            }, self.Images, "beforeChange");
+            self.Images.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Images);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

@@ -16,6 +16,26 @@ namespace SmartOffice.BusinessLogic
     public class MeetingRoomManager : MasterData<IMeetingRoom>
     {
         /// <summary>
+        /// 按公司获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
+        {
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                var companyId = user.CompanyId;
+                return GetRecords(request, companyId);
+            }
+            else
+            {
+                return GetRecords(request);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="EntityList"></param>
@@ -26,9 +46,11 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             try
             {
+                var companyId = UserManager.GetUser(currentUserId, parser).CompanyId;
                 parser.BeginTransaction();
                 foreach (var entity in EntityList)
                 {
+                    entity.CompanyId = companyId;
                     var result = Save(entity, currentUserId, parser);
                     if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
                 }
