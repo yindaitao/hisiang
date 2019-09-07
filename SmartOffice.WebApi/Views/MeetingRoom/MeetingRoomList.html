@@ -90,14 +90,16 @@
                                             </td>
 
                                             <td width="50">
+
                                                 <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Images())"
                                                            params="element:'HtmlStringTemplate-upload-'+$index()
                                                                                 ,title:'照片'
                                                                                 ,autoClosedUploadForm:true
                                                                                 ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
                                                 </my-upload>
-                                                <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Images())===false"
-                                                              params="element:'HtmlStringTemplate-upload-'+$index(),
+
+                                                <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow-'+$index(),visible:Common.Utilities.isEmpty(Images())===false}"
+                                                              params="element:'HtmlStringTemplate-imgshow-'+$index(),
                                                                       bindField:Images"></my-imageshow>
                                             </td>
                                             <td width="80">

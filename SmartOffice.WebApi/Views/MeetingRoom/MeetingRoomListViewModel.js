@@ -257,7 +257,7 @@ define(['Enumerator', 'MeetingRoomModel'],
             //上传文件
             self.uploadComplatedEvent = function (line, fileObject) {
                 try {
-                    line.Images(fileObject[0].VirtualDirectory);
+                    line.Images(fileObject[0].filePath);
                 } catch (e) {
                     app.message(e);
                 }
