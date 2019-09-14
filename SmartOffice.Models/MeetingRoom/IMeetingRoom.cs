@@ -60,10 +60,15 @@ namespace SmartOffice.Models
         /// 会议注意事项
         /// </summary>
         System.String  Notice { get; set; }
-        
+
+        /// <summary>
+        /// 照片
+        /// </summary>
+        System.String Images { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

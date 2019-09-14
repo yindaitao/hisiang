@@ -126,6 +126,29 @@ Common.Convert = new function () {
         Number.prototype._toFixed = Number.prototype.toFixed;
     }
 
+    Number.prototype.Digits0 = function () {
+        return Math.round(this * 1) / 1;
+    }
+    Number.prototype.Digits1 = function () {
+        return Math.round(this * 10) / 10;
+    }
+    //保留两位小数位
+    Number.prototype.Digits2 = function () {
+        return Math.round(this * 100) / 100;
+    }
+    Number.prototype.Digits3 = function () {
+        return Math.round(this * 1000) / 1000;
+    }
+    Number.prototype.Digits4 = function () {
+        return Math.round(this * 10000) / 10000;
+    }
+    Number.prototype.Digits5 = function () {
+        return Math.round(this * 100000) / 100000;
+    }
+    Number.prototype.Digits6 = function () {
+        return Math.round(this * 1000000) / 1000000;
+    }
+
     Number.prototype.toFixed = function (n) {
         return (this + 1e-14)._toFixed(n);
     };
