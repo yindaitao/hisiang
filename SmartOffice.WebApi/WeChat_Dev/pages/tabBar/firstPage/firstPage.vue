@@ -58,82 +58,14 @@
 </template>
 
 <script>
-import uniIcon from "../../../components/uni-icon.vue";
+import uniIcon from "../../../components/uni-icon/uni-icon";
 export default {
     comments: {
         uniIcon
     },
     data() {
         return {
-            iconList: [
-                /* {
-						id: 'leaveApp',
-						icon: 'messagefill',
-						color: 'red',
-						badge: 120,
-						name: '请假申请'
-					}, {
-						id: 'costReim',
-						icon: 'moneybagfill',
-						color: 'orange',
-						badge: 1,
-						name: '费用报销'
-					}, {
-						id: 'costApp',
-						icon: 'rechargefill',
-						color: 'yellow',
-						badge: 0,
-						name: '费用申请'
-					}, {
-						id: 'payApp',
-						icon: 'brandfill',
-						color: 'olive',
-						badge: 22,
-						name: '付费申请'
-					}, {
-						id: 'ReseFundApp',
-						icon: 'goodsfill',
-						color: 'cyan',
-						badge: 0,
-						name: '备金申请'
-					}, {
-						id: 'userlist',
-						icon: 'group_fill',
-						color: 'blue',
-						badge: 0,
-						name: '用户管理'
-					}, {
-						id: 'deplist',
-						icon: 'taoxiaopu',
-						color: 'purple',
-						badge: 0,
-						name: '部门管理'
-					}, {
-						id: 'tasklist',
-						icon: 'noticefill',
-						color: 'mauve',
-						badge: 88,
-						name: '待办任务'
-					},
-					{
-						id: 'histasklist',
-						icon: 'circlefill',
-						color: 'green',
-						badge: 0,
-						name: '已办任务'
-					} */
-                /* , {
-						icon: 'commandfill',
-						color: 'purple',
-						badge: 0,
-						name: '问答'
-					}, {
-						icon: 'brandfill',
-						color: 'mauve',
-						badge: 0,
-						name: '版权'
-					}, */
-            ],
+            iconList: [],
             gridCol: 3,
             gridBorder: false,
             title: "这是段描述性的文字",
@@ -274,63 +206,84 @@ export default {
                             "/pages/ApprovalNote/ApprovalNoteRepayment?data=125"
                     });
                     break;
-                case "histasklist":
+                case "histasklist": //已办任务
                     uni.navigateTo({
                         url: "/pages/histask/histasklist/histasklist"
+                    });
+                    break;
+                case "meeting": //预约会议室
+                    uni.navigateTo({
+                        url: "/pages/meeting/meetinglist"
                     });
                     break;
             }
         }
     },
     onShow() {},
+    onBackPress: e => {
+        console.log(
+            "======================4444444444444444444444444444444=========================="
+        );
+    },
     onLoad: function(e) {
         /* 菜单组合 */
         var _this = this;
-        uni.request({
-            url: this.$webapi.getAccessToken,
-            method: "POST",
-            header: {
-                Authorization:
-                    "bearer " + uni.getStorageSync("JSUserInfo").access_token
-            },
-            data: {},
-            success: resultM => {
-                if (!resultM || resultM.statusCode === 401) {
-                    uni.reLaunch({
-                        url: "/pages/login/login"
-                    });
-                    return;
-                }
-                _this.iconList = [];
-                resultM.data.forEach(item => {
-                    item.children.forEach(_item => {
-                        _item.children.forEach(__item => {
-                            if (_item.isVisible === "Yes") {
-                                _this.iconList.push({
-                                    id: __item.Code,
-                                    icon: __item.Icon,
-                                    color: __item.Remarks,
-                                    badge: 0,
-                                    name: __item.Name
-                                });
-                            }
+        // console.log("xxxxxxxxxxxxxxxxx=========xxxxxxxxxxxxx");
+        // console.log(this.$store);
+        // console.log(this.$store.state);
+        console.log(this.$store.state.access_token);
+        // // console.log(this.$store.access_token);
+        // console.log("xxxxxxxxxxxxxxxxx=========xxxxxxxxxxxxx");
+        // // console.log(uni.getStorageSync("JSUserInfo").access_token);
+        if (this.$store.state.access_token !== null) {
+            //Basic bWFnaWM6MTIzNA==
+            console.log("dddddddd");
+            uni.request({
+                url: this.$webapi.getAccessToken,
+                method: "POST",
+                header: {
+                    Authorization:
+                        "bearer " +
+                        uni.getStorageSync("JSUserInfo").access_token
+                },
+                data: {},
+                success: resultM => {
+                    if (!resultM || resultM.statusCode === 401) {
+                        uni.reLaunch({
+                            url: "/pages/login/login"
+                        });
+                        return;
+                    }
+                    _this.iconList = [];
+                    resultM.data.forEach(item => {
+                        item.children.forEach(_item => {
+                            _item.children.forEach(__item => {
+                                if (_item.isVisible === "Yes") {
+                                    _this.iconList.push({
+                                        id: __item.Code,
+                                        icon: __item.Icon,
+                                        color: __item.Remarks,
+                                        badge: 0,
+                                        name: __item.Name
+                                    });
+                                }
+                            });
                         });
                     });
-                });
-            },
-            fail: resultM => {
-                console.log("失败：" + resultM);
-            }
-        });
-
-        /* 判断跳转（自动） */
-        this.$mbservices.validateAccessToken("JSUserInfo", function(result) {
-            if (!result.retStatus) {
-                uni.reLaunch({
-                    url: "/pages/login/login"
-                });
-            }
-        });
+                },
+                fail: resultM => {
+                    console.log(
+                        "======hhfhfhfhfhfhhfhfhfhfhfhfhfhfhhfhfhfhfhf========"
+                    );
+                    console.log("失败：" + JSON.stringify(resultM));
+                }
+            });
+        } else {
+            console.log("aaaaaaaa");
+            uni.reLaunch({
+                url: "/pages/login/login"
+            });
+        }
     }
 };
 </script>

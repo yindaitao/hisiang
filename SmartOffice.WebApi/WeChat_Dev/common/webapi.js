@@ -80,5 +80,7 @@ module.exports = {
     /* 预支申请、详情 */
     getAdvancePayRequestItemDetail: websiteUrl + '/api/AdvancePayRequest/GetAdvancePayRequestDetail',
     /* 获取我的审核列表 */
-    getApprovalNotesList: websiteUrl + '/api/ApprovalNote/GetApprovalNotes'
+    getApprovalNotesList: websiteUrl + '/api/ApprovalNote/GetApprovalNotes',
+    // 获取可用会议室列表
+    getMeetingroomList:websiteUrl+"/api/MeetingRoom/GetRecords"
 }
