@@ -179,33 +179,33 @@ export default {
                         url: "/pages/task/tasklist/tasklist"
                     });
                     break;
-                case "approvallist":
+                case "approvallist"://审批列表
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalNoteList/ApprovalNoteList"
+                            "/pages/ApprovalNote/ApprovalNoteList"
                     });
                     break;
-                case "approvalNote":
-                    uni.navigateTo({
-                        url: "/pages/ApprovalNote/ApprovalNote?data=110"
-                    });
-                    break;
-                case "approvalNote1":
-                    uni.navigateTo({
-                        url: "/pages/ApprovalNote/ApprovalNoteBT?data=100"
-                    });
-                    break;
-                case "approvalNote2":
-                    uni.navigateTo({
-                        url: "/pages/ApprovalNote/ApprovalNoteBorrow?data=107"
-                    });
-                    break;
-                case "approvalNote3":
-                    uni.navigateTo({
-                        url:
-                            "/pages/ApprovalNote/ApprovalNoteRepayment?data=125"
-                    });
-                    break;
+                // case "approvalNote":
+                //     uni.navigateTo({
+                //         url: "/pages/ApprovalNote/ApprovalNote?data=110"
+                //     });
+                //     break;
+                // case "approvalNote1":
+                //     uni.navigateTo({
+                //         url: "/pages/ApprovalNote/ApprovalNoteBT?data=100"
+                //     });
+                //     break;
+                // case "approvalNote2":
+                //     uni.navigateTo({
+                //         url: "/pages/ApprovalNote/ApprovalNoteBorrow?data=107"
+                //     });
+                //     break;
+                // case "approvalNote3":
+                //     uni.navigateTo({
+                //         url:
+                //             "/pages/ApprovalNote/ApprovalNoteRepayment?data=125"
+                //     });
+                //     break;
                 case "histasklist": //已办任务
                     uni.navigateTo({
                         url: "/pages/histask/histasklist/histasklist"
@@ -213,7 +213,7 @@ export default {
                     break;
                 case "meeting": //预约会议室
                     uni.navigateTo({
-                        url: "/pages/meeting/meetinglist"
+                        url: "/pages/meeting/meetingroomlist"
                     });
                     break;
             }

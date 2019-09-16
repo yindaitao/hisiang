@@ -82,5 +82,7 @@ module.exports = {
     /* 获取我的审核列表 */
     getApprovalNotesList: websiteUrl + '/api/ApprovalNote/GetApprovalNotes',
     // 获取可用会议室列表
-    getMeetingroomList:websiteUrl+"/api/MeetingRoom/GetRecords"
+    getMeetingroomList: websiteUrl + "/api/MeetingRoom/GetRecords",
+    // 获取可用会议列表
+    getMeetingList: websiteUrl + "/api/Meeting/GetRecords"
 }

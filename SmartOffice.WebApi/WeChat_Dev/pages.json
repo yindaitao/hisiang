@@ -41,16 +41,177 @@
     ],
     "subPackages": [
         {
+            "root": "pages/costApp",
+            "pages": [
+                {
+                    "path": "caform/caform",
+                    "style": {
+                        "navigationBarTitleText": "支出申请"
+                    }
+                },
+                {
+                    "path": "calist/calist",
+                    "style": {
+                        "navigationBarTitleText": "支出申请历史"
+                    }
+                },
+                {
+                    "path": "cadetail/cadetail",
+                    "style": {
+                        "navigationBarTitleText": "支出申请历史"
+                    }
+                }
+            ]
+        },
+        {
+            "root": "pages/costReim",
+            "pages": [
+                {
+                    "path": "list/list",
+                    "style": {
+                        "navigationBarTitleText": "历史申请"
+                    }
+                },
+                {
+                    "path": "form/form",
+                    "style": {
+                        "navigationBarTitleText": "费用报销"
+                    }
+                },
+                {
+                    "path": "detail/detail",
+                    "style": {
+                        "navigationBarTitleText": "费用报销详情"
+                    }
+                }
+            ]
+        },
+        {
+            "root": "pages/ReseFund",
+            "pages": [
+                {
+                    "path": "rfform/rfform",
+                    "style": {
+                        "navigationBarTitleText": "借款申请"
+                    }
+                },
+                {
+                    "path": "rflist/rflist",
+                    "style": {
+                        "navigationBarTitleText": "借款申请"
+                    }
+                },
+                {
+                    "path": "rfdetail/rfdetail",
+                    "style": {
+                        "navigationBarTitleText": "借款申请"
+                    }
+                }
+            ]
+        },
+        {
+            "root": "pages/ApprovalNote",
+            "pages": [
+                {
+                    "path": "ApprovalNote",
+                    "style": {}
+                },
+                {
+                    "path": "ApprovalNoteBT",
+                    "style": {}
+                },
+                {
+                    "path": "ApprovalNoteBorrow",
+                    "style": {}
+                },
+                {
+                    "path": "ApprovalNoteRepayment",
+                    "style": {}
+                },
+                {
+                    "path": "ApprovalNoteList",
+                    "style": {}
+                },
+                {
+                    "path": "ReceiptPage/ReceiptPage",
+                    "style": {
+                        "app-plus": {
+                            "navigationBarTitleText": "确认订单",
+                            "titleNView": {
+                                "autoBackButton": false,
+                                "buttons": [
+                                    {
+                                        "float": "left",
+                                        "type": "back"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "path": "ApprovalNoteApr",
+                    "style": {}
+                },
+                {
+                    //审批处理模板
+                    "path": "ApprovalHandle",
+                    "style": {}
+                }
+            ]
+        },
+        {
             "root": "pages/meeting",
             "pages": [
                 {
-                    "path": "meetinglist",
+                    "path": "meetingroomlist",
                     "style": {
                         "navigationBarTitleText": "预约会议室",
                         "app-plus": {
                             "bounce": "none" // 取消iOS回弹,避免和下拉刷新冲突 (小程序无法取消)
                         }
                     }
+                },
+                {
+                    "path": "meetinglist",
+                    "style": {
+                        "navigationBarTitleText": "会议列表",
+                        "app-plus": {
+                            "bounce": "none" // 取消iOS回弹,避免和下拉刷新冲突 (小程序无法取消)
+                        }
+                    }
+                },
+                {
+                    "path": "meeting",
+                    "style": {
+                        "navigationBarTitleText": "会议",
+                        "app-plus": {
+                            "bounce": "none" // 取消iOS回弹,避免和下拉刷新冲突 (小程序无法取消)
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "root": "pages/task",
+            "pages": [
+                {
+                    "path": "tasklist/tasklist",
+                    "style": {
+                        /* "enablePullDownRefresh": true */
+                    }
+                },
+                {
+                    "path": "taskdetail/taskdetail",
+                    "style": {}
+                },
+                {
+                    "path": "taskdetail/taskcadetail",
+                    "style": {}
+                },
+                {
+                    "path": "taskdetail/taskrfdetail",
+                    "style": {}
                 }
             ]
         }
