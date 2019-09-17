@@ -93,6 +93,7 @@
           <ValidValue Name="Person" Value="P" Description="私人费用"/>
           <ValidValue Name="Share" Value="S" Description="分摊费用"/>
           <ValidValue Name="Other" Value="O" Description="部门费用"/>
+          <ValidValue Name="Internal" Value="T" Description="内部往来费用"/>
         </ValidDataType>
       </Field>
       <Field Name="FenTanType" Description="分摊类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
