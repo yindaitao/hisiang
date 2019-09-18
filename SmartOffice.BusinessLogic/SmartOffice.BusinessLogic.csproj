@@ -105,6 +105,7 @@
     <Compile Include="BorrowManager.cs" />
     <Compile Include="DataDictionaryDetailManager.cs" />
     <Compile Include="DataDictionaryManager.cs" />
+    <Compile Include="MeetingManager.cs" />
     <Compile Include="MeetingRoomManager.cs" />
     <Compile Include="VehicleManagementManager.cs" />
     <Compile Include="RepaymentManager.cs" />
