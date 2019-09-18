@@ -1089,6 +1089,8 @@ group by BusinessType; ";
                 }
                 #endregion
             }
+            var jsonString = Newtonsoft.Json.JsonConvert.SerializeObject(appContent);
+            MagicBox.Log.Logger.Writer("审批内容：" + jsonString + "\r\n审批完成！");
             return response;
         }
 
@@ -1100,16 +1102,17 @@ group by BusinessType; ";
         public WebApiResponse CancelApproveFlow(string businessOrderNo)
         {
             var parser = new BusinessObjectParser();
+
+            #region apporvalNote
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "BusinessOrderNo";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = businessOrderNo;
+            var result = parser.Search<IApprovalNote>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             try
             {
-                #region apporvalNote
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "BusinessOrderNo";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = businessOrderNo;
-                var result = parser.Search<IApprovalNote>(cri);
-                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 parser.BeginTransaction();
                 foreach (var an in result.BusinessObjects)
                 {
@@ -1144,6 +1147,7 @@ group by BusinessType; ";
                 parser.EndTransaction(Database.TransactionOptions.Rollback);
                 throw ex;
             }
+            MagicBox.Log.Logger.Writer($"作废审批流【{businessOrderNo}】操作完成！");
             return new WebApiResponse
             {
                 RecordCount = 1,
