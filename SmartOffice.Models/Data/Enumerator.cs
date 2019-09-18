@@ -152,6 +152,9 @@ namespace SmartOffice
             [Description("部门费用")]
             Other,
 
+            [Value("T")]
+            [Description("内部往来费用")]
+            Internal,
         }
         /// <summary>
         /// 支付方式
@@ -230,6 +233,10 @@ namespace SmartOffice
             [Description("部门费用")]
             Other,
 
+            [Value("T")]
+            [Description("内部往来费用")]
+            Internal,
+
         }
 
         /// <summary>
@@ -249,6 +256,10 @@ namespace SmartOffice
             [Value("O")]
             [Description("部门费用")]
             Other,
+
+            [Value("T")]
+            [Description("内部往来费用")]
+            Internal,
 
         }
 
