@@ -37,7 +37,7 @@ var myInputCheckBoxViewModel = function (params) {
         } else {
             self.myBindFieldValue("No");
         }
-        if (params.bindClick) params.bindClick()(value);
+        if (params.bindClick) params.bindClick();
         return true;
     }
 }

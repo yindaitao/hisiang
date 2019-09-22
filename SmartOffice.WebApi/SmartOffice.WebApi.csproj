@@ -634,6 +634,7 @@
     <Content Include="Views\MeetingRoom\MeetingRoom.css" />
     <Content Include="Views\MeetingRoom\MeetingRoomList.html" />
     <Content Include="Views\MeetingRoom\MeetingRoomListViewModel.js" />
+    <Content Include="Views\PrintForJSON.html" />
     <Content Include="Views\RepaymentRequest\RepaymentRequest.css" />
     <Content Include="Views\RepaymentRequest\RepaymentRequest.html" />
     <Content Include="Views\RepaymentRequest\RepaymentRequestList.html" />
