@@ -40,7 +40,12 @@ namespace MagicBox.Models
         /// 单据类型
         /// </summary>
         System.String  DocType { get; set; }
-        
+
+        /// <summary>
+        /// 单据描述
+        /// </summary>
+        System.String DocDscr { get; set; }
+
         /// <summary>
         /// 报表SQL
         /// </summary>

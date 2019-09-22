@@ -327,6 +327,93 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                 }
             }
 
+            //全选及打印事件
+            {
+                self.AllSelectedCheckbox = ko.observable("No");
+                self.selectedList = ko.observableArray();
+                self.enablePrint = ko.observable(false);
+                ko.computed(function () {
+                    if (self.selectedList().length > 0) {
+                        self.enablePrint(true);
+                    } else {
+                        self.enablePrint(false);
+                    }
+                });
+                //全选操作
+                self.allSelectedEvent = function (obj, element, context) {
+                    try {
+                        if (self.AllSelectedCheckbox() === "Yes") {
+                            for (var i in self.BusinesstravelList()) {
+                                var line = self.BusinesstravelList()[i];
+                                if (line.Choosed() !== "Yes") {
+                                    line.Choosed("Yes");
+                                    self.selectedList.push(line);
+                                }
+                            }
+                        } else {
+                            for (var i in self.selectedList()) {
+                                var line = self.selectedList()[i];
+                                line.Choosed("No");
+                            }
+                            self.selectedList([]);
+                        }
+                        console.log("选择了" + self.selectedList().length);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //行选择操作
+                self.selectedEvent = function (line, element, context) {
+                    try {
+                        if (line.Choosed() === "Yes") {
+                            self.selectedList.push(line);
+                        } else {
+                            for (var i in self.selectedList()) {
+                                var arg = self.selectedList()[i];
+                                if (arg === line) {
+                                    self.selectedList.remove(arg);
+                                }
+                            };
+                        }
+                        console.log("选择了" + self.selectedList().length);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //打印事件
+                self.printEvent = function () {
+                    try {
+                        app.loading(true);
+                        var orderList = "";
+                        for (var i in self.selectedList()) {
+                            var businesstravel = self.selectedList()[i];
+                            if (businesstravel.IsInspectAgain() === "Yes") {
+                                orderList += businesstravel.DocEntry() + ",";
+                            }
+                        }
+                        orderList = orderList.substring(0, orderList.length - 1);
+                        var options = {
+                            userId: app.user.userId(),
+                            companyId: app.user.company(),
+                            objectType: self.BusinesstravelList()[0].ObjectType(),
+                            reportPars: [
+                                {
+                                    'PlainData': '{DocEntry}',
+                                    'ParameterValue': orderList,
+                                }
+                            ]
+                        };
+                        Common.BusinessLogic.print(options);
+                        app.loading(false);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+            }
+
 
         }
         return BusinesstravelListViewModel;

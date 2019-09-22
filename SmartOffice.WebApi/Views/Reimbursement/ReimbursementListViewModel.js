@@ -331,7 +331,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                         var options = {
                             userId: app.user.userId(),
                             companyId: app.user.company(),
-                            objectType: reimbursement.ObjectType(),
+                            objectType: self.ReimbursementList()[0].ObjectType(),
                             reportPars: [
                                 {
                                     'PlainData': '{DocEntry}',

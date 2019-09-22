@@ -191,8 +191,8 @@
     <Compile Include="Meeting\Meeting.cs" />
     <Compile Include="Meeting\MeetingLine.cs" />
     <Compile Include="Meeting\MeetingLines.cs" />
-    <Compile Include="PrintReport\IPrintReport.cs" />
-    <Compile Include="PrintReport\PrintReport.cs" />
+    <Compile Include="MagicBox.System\PrintReport\IPrintReport.cs" />
+    <Compile Include="MagicBox.System\PrintReport\PrintReport.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequest.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestDividingLine.cs" />

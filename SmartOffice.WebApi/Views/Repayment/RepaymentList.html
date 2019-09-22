@@ -16,7 +16,8 @@
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,searchEvent:searchEvent
                                             ,advancedSearchEvent:advancedSearchEvent
-                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
+                                            ,exportEvent:exportEvent
+                                            ,printEvent:printEvent,enablePrint:enablePrint"></my-listfromtoolbar>
                         <hr>
                         <div class="row">
                             <div id="HtmlStringTemplate-gridview" class="RepaymentList-gridview">
@@ -24,6 +25,13 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
+                                            <th width="23">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindClick:allSelectedEvent.bind($data,$data,$element,$context),
+                                                          bindField:AllSelectedCheckbox">
+                                                </my-inputcheckbox>
+                                            </th>
                                             <th width="70" data-field="DocEntry">单据编号</th>
                                             <th width="80" data-field="BaseEntry">申请单号</th>
                                             <th width="70" data-field="IsInspectAgain" data-emtype="Yes" data-emname="emYesOrNo">是否复核</th>
@@ -42,6 +50,13 @@
                                     <tbody data-bind="foreach:RepaymentList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
+                                            <th width="23">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
+                                                          bindField:Choosed">
+                                                </my-inputcheckbox>
+                                            </th>
                                             <td width="80">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>

@@ -82,19 +82,19 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
                 app.RepaymentListClose(args);
             };
 
-
             //打开订单详情模块
-            self.showDetail = function (value) {
+            self.showDetail = function (line) {
                 try {
+                    var method = line === null ? "New" : "Search";
                     app.loading(true);
                     var args = {
                         app: app,
-                        Method: "Search",
+                        Method: method,
                         BusinessObjectName: "Repayment",
                         BusinessObjectType: RepaymentViewModel,
                         html: "Views/Repayment/Repayment.html",
                         Models: self.RepaymentList,
-                        baseObject: value,
+                        baseObject: line,
                         callback: function () {
                             self.RepaymentListGridView.refresh();
                         }
@@ -181,47 +181,6 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
                 }
             }
 
-            //根据指定的对象类型和对象内容，打开指定的单据
-            var openDocument = function (app, BusinessOrderType, baseObject) {
-                var registerModelId = app.newGuid(BusinessOrderType);
-                //注册业务模块
-                app.register({
-                    modelId: registerModelId,
-                    modelType: BusinessOrderType,//name
-                    htmlURL: "Views/" + BusinessOrderType + BusinessOrderType + ".html",
-                    factory: require(BusinessOrderType),
-                    initialize: function (mySelf) {
-                        mySelf.initialize();
-                    },
-                });
-                var args = {
-                    modelId: registerModelId,
-                    Method: "Search",//New And Search
-                    BaseObject: baseObject,
-                }
-                app["navigateTo" + BusinessOrderType](args);
-            }
-
-            //双击行显示对应的来源单据
-            self.sourceOrderdblClick = function (data, event) {
-                self.openOrder(data);
-
-            }
-
-            //双击行显示对应的资金主数据
-            self.statementdblClick = function (data, event) {
-                self.openOrder(data)
-            }
-
-            self.openOrder = function (line) {
-                var BusinessOrderType = line.BaseType();
-                var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "Repayment") {
-                    args = { DocEntry: line.BaseEntry }
-                }
-                self.openDocument(app, BusinessOrderType, args);
-            }
-
             //导出
             self.exportEvent = function () {
                 try {
@@ -233,6 +192,93 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
+            }
+
+            //全选及打印事件
+            {
+                self.AllSelectedCheckbox = ko.observable("No");
+                self.selectedList = ko.observableArray();
+                self.enablePrint = ko.observable(false);
+                ko.computed(function () {
+                    if (self.selectedList().length > 0) {
+                        self.enablePrint(true);
+                    } else {
+                        self.enablePrint(false);
+                    }
+                });
+                //全选操作
+                self.allSelectedEvent = function (obj, element, context) {
+                    try {
+                        if (self.AllSelectedCheckbox() === "Yes") {
+                            for (var i in self.RepaymentList()) {
+                                var line = self.RepaymentList()[i];
+                                if (line.Choosed() !== "Yes") {
+                                    line.Choosed("Yes");
+                                    self.selectedList.push(line);
+                                }
+                            }
+                        } else {
+                            for (var i in self.selectedList()) {
+                                var line = self.selectedList()[i];
+                                line.Choosed("No");
+                            }
+                            self.selectedList([]);
+                        }
+                        console.log("选择了" + self.selectedList().length);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //行选择操作
+                self.selectedEvent = function (line, element, context) {
+                    try {
+                        if (line.Choosed() === "Yes") {
+                            self.selectedList.push(line);
+                        } else {
+                            for (var i in self.selectedList()) {
+                                var arg = self.selectedList()[i];
+                                if (arg === line) {
+                                    self.selectedList.remove(arg);
+                                }
+                            };
+                        }
+                        console.log("选择了" + self.selectedList().length);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //打印事件
+                self.printEvent = function () {
+                    try {
+                        app.loading(true);
+                        var orderList = "";
+                        for (var i in self.selectedList()) {
+                            var repayment = self.selectedList()[i];
+                            if (repayment.IsInspectAgain() === "Yes") {
+                                orderList += repayment.DocEntry() + ",";
+                            }
+                        }
+                        orderList = orderList.substring(0, orderList.length - 1);
+                        var options = {
+                            userId: app.user.userId(),
+                            companyId: app.user.company(),
+                            objectType: self.RepaymentList()[0].ObjectType(),
+                            reportPars: [
+                                {
+                                    'PlainData': '{DocEntry}',
+                                    'ParameterValue': orderList,
+                                }
+                            ]
+                        };
+                        Common.BusinessLogic.print(options);
+                        app.loading(false);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
             }
 
 

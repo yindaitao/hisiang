@@ -168,6 +168,16 @@ namespace MagicBox.Models
         }
         
         /// <summary>
+        /// 单据描述
+        /// </summary>
+        [PropertyMapping(FieldName = "DocDscr", DbType = typeof(String))]
+        public System.String DocDscr
+        {
+            get { return this.GetPropertyValue<System.String>("DocDscr"); }
+            set { this.SetPropertyValue<System.String>("DocDscr", value); }
+        }
+
+        /// <summary>
         /// 报表SQL
         /// </summary>
         [PropertyMapping(FieldName = "ReportSQL", DbType = typeof(String))]
