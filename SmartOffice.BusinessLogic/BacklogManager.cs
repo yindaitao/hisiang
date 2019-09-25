@@ -25,11 +25,14 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            var con = cri.Conditions.New();
-            con.FieldName = "CreatorId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = currentUserId;
-            con.Relationship = Relationship.AND;
+            if (UserManager.GetUser(currentUserId).UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                var con = cri.Conditions.New();
+                con.FieldName = "CreatorId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = currentUserId;
+                con.Relationship = Relationship.AND;
+            }
             var response = Search(cri);
             return response;
         }

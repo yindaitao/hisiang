@@ -73,6 +73,8 @@
     <Compile Include="AdvPayRqtUseLog\IAdvPayRqtUseLog.cs" />
     <Compile Include="Backlog\Backlog.cs" />
     <Compile Include="Backlog\IBacklog.cs" />
+    <Compile Include="Bank\Bank.cs" />
+    <Compile Include="Bank\IBank.cs" />
     <Compile Include="BorrowRequest\BorrowRequest.cs" />
     <Compile Include="BorrowRequest\IBorrowRequest.cs" />
     <Compile Include="BorrowRequest\IRepaymentBorrowDetailLine.cs" />
@@ -126,12 +128,6 @@
     <Compile Include="DataDictionary\IBase_DataDictionary.cs" />
     <Compile Include="DataDictionary\IBase_DataDictionaryDetail.cs" />
     <Compile Include="Data\Enumerator.cs" />
-    <Compile Include="ExpendRequest\ExpendRequest.cs" />
-    <Compile Include="ExpendRequest\IExpendRequest.cs" />
-    <Compile Include="ExpendType\ExpendType.cs" />
-    <Compile Include="ExpendType\IExpendType.cs" />
-    <Compile Include="Expend\Expend.cs" />
-    <Compile Include="Expend\IExpend.cs" />
     <Compile Include="ExtraWork\ExtraWork.cs" />
     <Compile Include="ExtraWork\IExtraWork.cs" />
     <Compile Include="Goout\Goout.cs" />

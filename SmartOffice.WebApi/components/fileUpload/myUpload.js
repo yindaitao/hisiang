@@ -2,7 +2,8 @@
 var myFileUploadViewModel = function (params) {
     var self = this;
 
-    self.modelId = params.element;
+    self.modelId = (typeof params.element).toString() === "string" ? params.element : params.element();
+    console.log(self.modelId);
 
     //文件多选单选
     self.ismultiple = ko.observable(false);
@@ -87,8 +88,7 @@ var myFileUploadViewModel = function (params) {
 
                     //把html加载到body上
                     if (self.myAllwaysShow() === false) {
-                        $("#" + self.modelId()).appendTo("body");
-                        //cfz  修改过  将self.modelId改为self.modelId(),解决多次上传弹出框加载异常问题
+                        $("#" + self.modelId).appendTo("body");
                     }
                 }
                 catch (e) {
@@ -169,7 +169,7 @@ var myFileUploadViewModel = function (params) {
                     if (flag) {
                         if (params.allSuccessCallback) params.allSuccessCallback();
                         self.isComplated(true);
-                        $("#" + self.modelId()).remove();
+                        $("#" + self.modelId).remove();
                         if (self.myAutoClosedUploadForm())
                             self.complated();
                     }

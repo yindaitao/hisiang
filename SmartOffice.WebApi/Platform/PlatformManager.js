@@ -256,7 +256,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
 
                     if (currentMenu.hasOwnProperty("ChildItems") && currentMenu.ChildItems().length <= 0) {
                         app.loading(true);
-                        Common.Utilities.ajax("api/Menu/Get", currentMenu.Code, function (response) {
+                        Common.Utilities.ajax("api/Menu/Get", JSON.stringify(currentMenu.Code), function (response) {
                             var menuList = response.data;
                             menuList.forEach(function (menu) {
                                 if (menu.MenuDataType === "Collection") {

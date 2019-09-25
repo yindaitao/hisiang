@@ -196,6 +196,8 @@
     <Content Include="components\ImageListShow\ImageListShow.html" />
     <Content Include="components\ImageListShow\ImageListShow.js" />
     <Content Include="components\ImageListShow\ImageListShowManager.js" />
+    <Content Include="components\image\myImage.html" />
+    <Content Include="components\image\myImage.js" />
     <Content Include="components\inputCheckBox\myInputCheckBox.html" />
     <Content Include="components\inputCheckBox\myInputCheckBox.js" />
     <Content Include="components\imageShow\myImageShow.html" />
@@ -620,9 +622,13 @@
     <Content Include="Views\DataDictionary\DataDictionaryList.html" />
     <Content Include="Views\DataDictionary\DataDictionaryListViewModel.js" />
     <Content Include="Views\DataDictionary\DataDictionaryViewModel.js" />
+    <Content Include="Views\Bank\Bank.css" />
+    <Content Include="Views\Bank\BankList.html" />
+    <Content Include="Views\Bank\BankListViewModel.js" />
     <Content Include="Views\Models\AdvancePayModel.js" />
     <Content Include="Views\Models\AdvancePayRequestModel.js" />
     <Content Include="Views\Models\AdvPayRqtUseLogModel.js" />
+    <Content Include="Views\Models\BankModel.js" />
     <Content Include="Views\Models\Base_DataDictionaryDetailModel.js" />
     <Content Include="Views\Models\Base_DataDictionaryModel.js" />
     <Content Include="Views\Models\MeetingRoomModel.js" />
@@ -634,7 +640,6 @@
     <Content Include="Views\MeetingRoom\MeetingRoom.css" />
     <Content Include="Views\MeetingRoom\MeetingRoomList.html" />
     <Content Include="Views\MeetingRoom\MeetingRoomListViewModel.js" />
-    <Content Include="Views\PrintForJSON.html" />
     <Content Include="Views\RepaymentRequest\RepaymentRequest.css" />
     <Content Include="Views\RepaymentRequest\RepaymentRequest.html" />
     <Content Include="Views\RepaymentRequest\RepaymentRequestList.html" />
@@ -791,6 +796,7 @@
     <Compile Include="Controllers\DataDictionaryController.cs" />
     <Compile Include="Controllers\DataDictionaryDetailController.cs" />
     <Compile Include="Controllers\MeetingController.cs" />
+    <Compile Include="Controllers\BankController.cs" />
     <Compile Include="Controllers\MeetingRoomController.cs" />
     <Compile Include="Controllers\VehicleManagementController.cs" />
     <Compile Include="Controllers\RepaymentController.cs" />

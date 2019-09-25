@@ -518,6 +518,66 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 受理银行
+        /// </summary>
+        [PropertyMapping(FieldName = "BankCode", DbType = typeof(String))]
+        public System.String BankCode
+        {
+            get { return this.GetPropertyValue<System.String>("BankCode"); }
+            set { this.SetPropertyValue<System.String>("BankCode", value); }
+        }
+
+        /// <summary>
+        /// 受理银行
+        /// </summary>
+        [PropertyMapping(FieldName = "BankName", DbType = typeof(String), IsLink = true, LinkTable = "Bank", ShowField = "BankName", LeftField = "BankCode", RightField = "Code")]
+        public System.String BankName
+        {
+            get { return this.GetPropertyValue<System.String>("BankName"); }
+            set { this.SetPropertyValue<System.String>("BankName", value); }
+        }
+
+        /// <summary>
+        /// 银行账户
+        /// </summary>
+        [PropertyMapping(FieldName = "BankAccount", DbType = typeof(String))]
+        public System.String BankAccount
+        {
+            get { return this.GetPropertyValue<System.String>("BankAccount"); }
+            set { this.SetPropertyValue<System.String>("BankAccount", value); }
+        }
+
+        /// <summary>
+        /// 手续费币种
+        /// </summary>
+        [PropertyMapping(FieldName = "CommiessionCurrency", DbType = typeof(String))]
+        public System.String CommiessionCurrency
+        {
+            get { return this.GetPropertyValue<System.String>("CommiessionCurrency"); }
+            set { this.SetPropertyValue<System.String>("CommiessionCurrency", value); }
+        }
+
+        /// <summary>
+        /// 手续费
+        /// </summary>
+        [PropertyMapping(FieldName = "Commiession", DbType = typeof(Decimal))]
+        public System.Decimal Commiession
+        {
+            get { return this.GetPropertyValue<System.Decimal>("Commiession"); }
+            set { this.SetPropertyValue<System.Decimal>("Commiession", value); }
+        }
+
+        /// <summary>
+        /// 支付水单
+        /// </summary>
+        [PropertyMapping(FieldName = "Attachments", DbType = typeof(String))]
+        public System.String Attachments
+        {
+            get { return this.GetPropertyValue<System.String>("Attachments"); }
+            set { this.SetPropertyValue<System.String>("Attachments", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

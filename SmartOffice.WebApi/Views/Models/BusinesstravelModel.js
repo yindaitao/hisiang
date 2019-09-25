@@ -1926,6 +1926,96 @@ define([], function () {
 			    }
 			}, self.VoucherNo);
 
+            //受理银行
+            self.BankCode = ko.observable(entity.BankCode);
+            self.BankCode.subscribe(function (oldValue) {
+                //todo
+            }, self.BankCode, "beforeChange");
+            self.BankCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BankCode);
+
+            //受理银行
+            self.BankName = ko.observable(entity.BankName);
+            self.BankName.subscribe(function (oldValue) {
+                //todo
+            }, self.BankName, "beforeChange");
+            self.BankName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BankName);
+
+            //银行账户
+            self.BankAccount = ko.observable(entity.BankAccount);
+            self.BankAccount.subscribe(function (oldValue) {
+                //todo
+            }, self.BankAccount, "beforeChange");
+            self.BankAccount.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BankAccount);
+
+            //手续费币种
+            self.CommiessionCurrency = ko.observable(entity.CommiessionCurrency);
+            self.CommiessionCurrency.subscribe(function (oldValue) {
+                //todo
+            }, self.CommiessionCurrency, "beforeChange");
+            self.CommiessionCurrency.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.CommiessionCurrency);
+
+            //手续费
+            self.Commiession = ko.observable(entity.Commiession);
+            self.Commiession.subscribe(function (oldValue) {
+                //todo
+            }, self.Commiession, "beforeChange");
+            self.Commiession.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Commiession);
+
+            //支付水单
+            self.Attachments = ko.observable(entity.Attachments);
+            self.Attachments.subscribe(function (oldValue) {
+                //todo
+            }, self.Attachments, "beforeChange");
+            self.Attachments.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Attachments);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

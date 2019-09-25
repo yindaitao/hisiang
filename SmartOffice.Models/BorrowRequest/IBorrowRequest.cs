@@ -141,6 +141,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.Int32? OriginalDocEntry { get; set; }
 
+        /// <summary>
+        /// 支付水单
+        /// </summary>
+        System.String Attachments { get; set; }
+
         #endregion
         #region Collection
 

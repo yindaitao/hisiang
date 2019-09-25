@@ -54,6 +54,12 @@ namespace SmartOffice.BusinessLogic
             };
         }
 
+        public enum emBorrowMethod
+        {
+            Canceled,
+            Finish
+        }
+
         /// <summary>
         /// 作废、完结操作
         /// </summary>
@@ -61,7 +67,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="currentUserId">当前用户</param>
         /// <param name="flag">多态标志：1、作废    2、完结</param>
         /// <returns></returns>
-        public WebApiResponse Save(Borrow Entity, int currentUserId, int flag)
+        public WebApiResponse Save(Borrow Entity, int currentUserId, emBorrowMethod flag)
         {
             var parser = new BusinessObjectParser();
             parser.BeginTransaction();
@@ -83,13 +89,14 @@ namespace SmartOffice.BusinessLogic
                         throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
                     }
                     var _Entity = searResult.BusinessObjects.FirstOrDefault();
-                    if (flag == 1)
+                    if (flag == emBorrowMethod.Canceled)
                     {
                         (_Entity as BorrowRequest).FinalState = Enumerator.emFinalState.Delete;
                         (_Entity as BorrowRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                     }
-                    if (flag == 2)
+                    if (flag == emBorrowMethod.Finish)
                     {
+                        (_Entity as BorrowRequest).Attachments = _Entity.Attachments;
                         (_Entity as BorrowRequest).FinalState = Enumerator.emFinalState.Finish;
                     }
                     var secResult = parser.Save<IBorrowRequest>(_Entity);

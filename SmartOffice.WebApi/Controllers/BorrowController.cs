@@ -70,16 +70,14 @@ namespace SmartOffice.Controllers
         {
             try
             {
-                //var manager = new BorrowManager();
-                //return manager.Save(Entity, CurrentUserId);
                 var manager = new BorrowManager();
                 if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
-                    return manager.Save(Entity, CurrentUserId, 1);//作废处理
+                    return manager.Save(Entity, CurrentUserId, BorrowManager.emBorrowMethod.Canceled);//作废处理
                 }
                 if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No && Entity.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && Entity.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close)
                 {
-                    return manager.Save(Entity, CurrentUserId, 2);//完结处理
+                    return manager.Save(Entity, CurrentUserId, BorrowManager.emBorrowMethod.Finish);//完结处理
                 }
                 return manager.Save(Entity, CurrentUserId);
             }

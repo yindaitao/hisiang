@@ -8,7 +8,8 @@
     'components/inputSelectBox/myinputSelectBox',
     'components/listFromToolbar/mylistFromToolbar',
     'components/simpleFromToolbar/mySimpleFromToolbar',
-    'components/imageShow/myImageShow'
+    'components/imageShow/myImageShow',
+    'components/image/myImage'
 ],
     function () {
 
@@ -247,6 +248,12 @@
         ko.components.register('my-imageshow', {
             viewModel: myImageShowViewModel,
             template: Common.Utilities.getHtmlString("components/imageShow/myImageShow.html")
+        });
+
+        //图片操作控件
+        ko.components.register('my-image', {
+            viewModel: myImageViewModel,
+            template: Common.Utilities.getHtmlString("components/image/myImage.html")
         });
 
     });

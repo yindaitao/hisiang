@@ -73,27 +73,49 @@
                                         <div class="col-sm-2">
                                             <label class="control-label">单据号</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-6">
                                             <div class="input-class">
                                                 <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:BorrowRequest.DocEntry,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-6">
                                     <div class="row">
                                         <div class="col-sm-2">
-                                            <label class="control-label" for="txtRemarks">预计还款日</label>
+                                            <label class="control-label">还款日期</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-6">
                                             <div class="input-class">
                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
-                                                       bindField:BorrowRequest.BackDate,bindTitle:'预计还款日'"></my-inputdatebox>
+                                                       bindField:BorrowRequest.BackDate,bindTitle:'还款日期'"></my-inputdatebox>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-
+                                <div class="col-md-6">
+                                    <!--ko if:BorrowRequest.FinalState()==='Finish'-->
+                                    <div class="row">
+                                        <div class="col-sm-2 col-sm-offset-6">
+                                            <label class="control-label">还款状态</label>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="input-class">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emItemStatus,optionsText:'Name',optionsValue:'Code',value:BorrowRequest.ItemStatus" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2 col-sm-offset-6">
+                                            <label class="control-label">待还金额</label>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="input-class">
+                                                <input disabled class="form-control input-text input-xs" type="text" placeholder="待还金额" data-bind="value:BorrowRequest.OpenAmount,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- /ko -->
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
@@ -161,7 +183,7 @@
                                         <div class="col-sm-1">
                                             <label class="control-label">借款金额</label>
                                         </div>
-                                        <div class="col-sm-11">
+                                        <div class="col-sm-3">
                                             <div class="input-class">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="借款金额" data-bind="value:BorrowRequest.Amount,valueUpdate:'afterkeydown'" />
                                             </div>
@@ -170,44 +192,24 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label" for="txtRemarks">备注</label>
-                                </div>
-                                <div class="col-sm-11">
-                                    <div class="input-class">
-                                        <textarea class="form-control input-xs" rows="2" data-bind="value:BorrowRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                <div class="col-sm-8">
+                                    <div class="col-sm-1">
+                                        <label class="control-label" for="txtRemarks">备注</label>
                                     </div>
+                                    <div class="col-sm-11">
+                                        <div class="input-class">
+                                            <textarea class="form-control input-xs" rows="4" data-bind="value:BorrowRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'
+                                                                ,visible:Common.Utilities.isEmpty(BorrowRequest.Attachments())===false}"
+                                                  params="element:'HtmlStringTemplate-imgshow'
+                                                                ,bindField:BorrowRequest.Attachments"></my-imageshow>
                                 </div>
                             </div>
-                            <!--ko if:BorrowRequest.FinalState()==='Finish'-->
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">未清金额</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <div class="input-class">
-                                                <input disabled class="form-control input-text input-xs" type="text" placeholder="未清金额" data-bind="value:BorrowRequest.OpenAmount,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label" for="txtRemarks">单据状态</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <div class="input-class">
-                                                <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emItemStatus,optionsText:'Name',optionsValue:'Code',value:BorrowRequest.ItemStatus" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- /ko -->
+                            
                             <!--总计冲销金额-->
                             <!--<div data-bind="visible:BorrowRequest.RepaymentBorrowDetailLines().length>0">
                                 <div class="col-md-12">
@@ -237,45 +239,46 @@
                             </div>-->
                         </div>
 
-                        <div class="row" data-bind="visible:RepaymentBorrowDetailLines().length>0">
-                            <label>借款冲销明细合计(CNY):</label><span style="color:red;" data-bind="text:sum.amount()"></span>
-                        </div>
-                        <hr />
-                        <div class="row" data-bind="visible:RepaymentBorrowDetailLines().length>0">
-                            <div id="HtmlStringTemplate-gridview" class="RepaymentBorrowDetailLines-gridview">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th width="30">#</th>
-                                            <th width="100">冲销单据类型</th>
-                                            <th width="120">单据编号</th>
-                                            <th width="150">单据日期</th>
-                                            <th width="100">偿还金额</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="_tbody" data-bind="foreach:RepaymentBorrowDetailLines">
-                                        <tr>
-                                            <th width="30" data-bind="text:$index()+1"></th>
+                        <div class="row">
+                            <div class="row" data-bind="visible:RepaymentBorrowDetailLines().length>0">
+                                <label>借款冲销明细合计(CNY):</label><span style="color:red;" data-bind="text:sum.amount()"></span>
+                            </div>
+                            <hr />
+                            <div class="row" data-bind="visible:RepaymentBorrowDetailLines().length>0">
+                                <div id="HtmlStringTemplate-gridview" class="RepaymentBorrowDetailLines-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="100">冲销单据类型</th>
+                                                <th width="120">单据编号</th>
+                                                <th width="150">单据日期</th>
+                                                <th width="100">偿还金额</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="_tbody" data-bind="foreach:RepaymentBorrowDetailLines">
+                                            <tr>
+                                                <th width="30" data-bind="text:$index()+1"></th>
 
-                                            <td width="100">
-                                                <input disabled type="text" class="input-xs" data-bind="value:BObjTypeName,valueUpdate:'afterkeydown'" />
-                                            </td>
-                                            <td width="120">
-                                                <input disabled type="text" class="input-xs" data-bind="value:BDocEntry,valueUpdate:'afterkeydown'" />
-                                            </td>
-                                            <td width="150">
-                                                <input disabled type="text" class="input-xs" data-bind="value:BCreateDate,valueUpdate:'afterkeydown'" />
-                                            </td>
-                                            <td width="100">
-                                                <input disabled type="text" class="input-xs" data-bind="value:ARepaymentAmount,valueUpdate:'afterkeydown'" />
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                                <td width="100">
+                                                    <input disabled type="text" class="input-xs" data-bind="value:BObjTypeName,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="120">
+                                                    <input disabled type="text" class="input-xs" data-bind="value:BDocEntry,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="150">
+                                                    <input disabled type="text" class="input-xs" data-bind="value:BCreateDate,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="100">
+                                                    <input disabled type="text" class="input-xs" data-bind="value:ARepaymentAmount,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
 
+                                </div>
                             </div>
                         </div>
-
 
                         <div class="row">
                             <div class="col-sm-2">
@@ -311,32 +314,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!--<div class="row">
-                            <div class="col-sm-6">
-                                <div class="row">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">所属公司</label>
-                                    </div>
-                                    <div class="col-sm-10">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:BorrowRequest.CompanyName,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="row">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">所属部门</label>
-                                    </div>
-                                    <div class="col-sm-10">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:BorrowRequest.OrganizationName,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>-->
                     </div>
                 </div>
                 <div class="viewform-footer">

@@ -1,6 +1,4 @@
-﻿
-
-require.config({
+﻿require.config({
     //版本号 => 日期
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
@@ -36,7 +34,7 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
             }
 
             //单据是否可编辑
-            self.OrderEdit = ko.observable(false);
+            self.OrderDisable = ko.observable(false);
 
             //收款核销
             self.Borrow = new myModel.Borrow({});
@@ -65,8 +63,6 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                 }
             });
 
-
-
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -88,7 +84,7 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                             case "New"://创建新订单
                                 {
 
-                                    CreateNewObject(myModel.Borrow, "", self.Borrow);
+                                    //CreateNewObject(myModel.Borrow, "", self.Borrow);
 
                                     flagData(true);
                                 }
@@ -119,12 +115,11 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                                 || (self.Borrow.UIStatus() !== "New"
                                                     && self.Borrow.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                             ) {
-                                                //self.OrderEdit(true);  //
+                                                self.OrderDisable(true);  //
                                             } else {
-                                                self.OrderEdit(false);
+                                                self.OrderDisable(false);
                                             }
 
-                                            
                                             //表格加载数据
                                             self.RepaymentBorrowDetailLineGridView.dataLoading({
                                                 url: "api/Borrow/GetRepmentDetailRecords",
@@ -142,8 +137,6 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                                 },
                                             });
 
-
-                                            self.OrderEdit(true);
                                             if (self.Borrow.IsInspectAgain() === "Yes" || self.Borrow.IsInspectAgain() === "Y") {
                                                 self.IsInspectAgainFlag(true);
                                             }
@@ -214,33 +207,10 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                     app.BorrowClose(args);
                 }
             };
-            /*==============================================================================*/
-
-            //新对象初始化赋值
-            var CreateNewObject = function (jsModel, data, bindUIModel) {
-                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
-                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Borrow"));
-                bindUIModel.CreatorId(app.user.userId());
-                bindUIModel.UIStatus("New");
-                bindUIModel.Canceled("No");
-                bindUIModel.DocStatus("Open");
-                bindUIModel.Creator(app.user.userName());
-                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                //bindUIModel.OpenAmount(Common.Convert.ToDouble(Borrow.Amount()) - Common.Convert.ToDouble(Borrow.CloseAmount()));
-
-
-                bindUIModel.OrganizationCode(app.user.organization());
-                bindUIModel.OrganizationName(app.user.organizationname());
-                bindUIModel.CompanyId(app.user.company());
-                bindUIModel.CompanyName(app.user.companyname());
-
-
-            };
 
             //事件处理
-
             {
-                //删除事件
+                //作废事件
                 self.cancelEvent = function () {
                     try {
                         app.message("确认要作废此数据？", "YesNo", function (result) {
@@ -259,24 +229,19 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                         app.message(e);
                     }
                 };
+
                 //完结事件(完结处理)
                 self.finalEvent = function () {
                     try {
-                        //app.message("确认要完结此数据？", "YesNo", function (result) {
-                        //    if (result) {
-                        //        app.loading(true);
-                        //        self.Borrow.Canceled("No");
-                        //        self.Borrow.Closed("Yes");
-                        //        self.Borrow.DocStatus("Close");
-                        //        self.Borrow.UIStatus("Modify");
-                        //        self.saveEvent();
-                        //    }
-                        //});
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
                                 if (Common.Utilities.isEmpty(self.Borrow.VoucherNo())) {
                                     app.message("凭证号不能为空！");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Borrow.BankName())) {
+                                    app.message("请选择受理银行！");
                                     return false;
                                 }
                                 app.loading(true);
@@ -305,9 +270,6 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                     self.Borrow.UIStatus("Modify");
                     self.saveEvent();
                 };
-
-                //被删除行的集合
-                var DeleteDataList = [];
 
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
@@ -359,23 +321,7 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                         self.isSave(false);
                                         //self.newEvent();
                                     }
-                                    //监控是否可编辑
-                                    //self.OrderEdit(false);
-                                    //if (self.Borrow.Approve() === "Yes") {
-                                    //    self.OrderEdit(true);
-                                    //}
-                                    //if (self.Borrow.Canceled() === "Yes") {
-                                    //    self.OrderEdit(true);
-                                    //}
-                                    //if (self.Borrow.ApproveStatus() === "Pending" || self.Borrow.ApproveStatus() === "Approved") {
-                                    //    self.OrderEdit(true);
-                                    //}
-                                    //if (self.Borrow.Closed() === "Yes" && self.Borrow.DocStatus() === "Close") {
-                                    //    self.OrderEdit(true);
-                                    //}
-                                    //if (self.Borrow.FinalState() === "Finish") {
-                                    //    self.OrderEdit(true);
-                                    //}
+
                                     toastr.success('保存成功!'); app.loading(false);
                                     if (options.callback) {
                                         options.callback();
@@ -390,29 +336,6 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                 app.message(e);
                             }
                         );
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //提交审批
-                self.submitApproveEvent = function () {
-                    try {
-                        app.loading(true);
-                        self.OrderEdit(false);
-                        self.Borrow.Approve("Yes");
-                        self.Borrow.UIStatus("Modify");
-                        self.saveEvent(null, null, null);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //添加事件
-                self.newEvent = function () {
-                    try {
-
-                        CreateNewObject(myModel.Borrow, "", self.Borrow);
                     } catch (e) {
                         app.message(e);
                     }
@@ -451,6 +374,16 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                         app.message(e);
                     }
                 };
+
+                //上传文件
+                self.uploadComplatedEvent = function (fileObject) {
+                    try {
+                        console.log(fileObject);
+                        self.Borrow.Attachments(fileObject[0].filePath);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
 
             }
 
@@ -544,9 +477,6 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                         }
                     }
                 }
-            }
-
-            {
 
                 /////////////费用类型/////////////////////////////////////////////////////////
                 {
@@ -636,12 +566,182 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                         }
                     }
                 }
+
+                /////////////选择部门/////////////////////////////////////////////////////////
+                {
+                    //选择部门
+                    self.OrganizationParentEvent = function () {
+                        try {
+                            app.loading(true);
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                    ],
+                                },
+                            };
+
+                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+                                        self.Borrow.InvOrganizationCode(line.code());
+                                        self.Borrow.InvOrganizationName(line.name());
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+                ////////////银行//////////////////////////////////////////////////////////
+                {
+                    //获取银行
+                    self.selectedBankNameEvent = function (conditions, arg1, arg2, arg3) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Bank/GetRecords",
+                                isSingle: true,
+                                title: "请选择银行",
+                                searchField: "名称",
+                                primaryKey: "BankName",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 40 },
+                                        { name: "Name", description: "简码", width: 60 },
+                                        { name: "BankName", description: "银行", width: 100 },
+                                        { name: "Currency", description: "币种", width: 50 },
+                                        { name: "Account", description: "账户", width: 100 },
+                                        { name: "UserName", description: "开户名", width: 100 },
+                                    ]
+                                },
+                                model: function (Bank) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(Bank.Code);
+                                    myself.Name = ko.observable(Bank.Name);
+                                    myself.BankName = ko.observable(Bank.BankName);
+                                    myself.Currency = ko.observable(Bank.Currency);
+                                    myself.Account = ko.observable(Bank.Account);
+                                    myself.UserName = ko.observable(Bank.UserName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    self.Borrow.BankCode(selectedData.Code);
+                                    self.Borrow.BankName(selectedData.BankName);
+                                    self.Borrow.BankAccount(selectedData.Account);
+                                    self.Borrow.CommiessionCurrency(selectedData.Currency);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        self.Borrow.BankCode(null);
+                                        self.Borrow.BankName(null);
+                                        self.Borrow.BankAccount(null);
+                                        self.Borrow.CommiessionCurrency(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //银行值发生改变时触发
+                    self.changeBankNameEvent = function (value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                self.Borrow.BankCode(null);
+                                self.Borrow.BankName(null);
+                                self.Borrow.BankAccount(null);
+                                self.Borrow.CommiessionCurrency(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取数据
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Bank/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    self.Borrow.BankCode(response.data[0].Code);
+                                    self.Borrow.BankName(response.data[0].BankName);
+                                    self.Borrow.BankAccount(response.data[0].Account);
+                                    self.Borrow.CommiessionCurrency(response.data[0].Currency);
+                                } else {
+                                    self.selectedBankNameEvent(conditions);
+                                }
+                            } else {
+                                self.Borrow.BankCode(null);
+                                self.Borrow.BankName(null);
+                                self.Borrow.BankAccount(null);
+                                self.Borrow.CommiessionCurrency(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
             }
 
             {
                 //支付方式
                 self.PayTypeSelectChange = function (e) {
-                    if (self.Borrow.PayType() != undefined && self.Borrow.PayType() != "银行转账") {
+                    if (self.Borrow.PayType() !== undefined && self.Borrow.PayType() !== "银行转账") {
                         self.Borrow.AcceptingUnit(self.Borrow.PayType());
                     }
                     else {
@@ -650,60 +750,7 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                     }
                 };
             }
-            //选择部门
-            self.OrganizationParentEvent = function () {
-                try {
-                    app.loading(true);
-                    var treeId = "#" + self.modelId + "-Organizationtree";
-                    MagicBox.Tree.initializer(treeId);
-                    var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
-                    //使用正则全部匹配
-                    var reg = new RegExp("HtmlStringTemplate", "g");
-                    var newString = self.modelId;
-                    htmlContent = htmlContent.replace(reg, newString);
 
-                    var criteria = {
-                        type: "Search",
-                        Parameter: {
-                            LoadChildren: "NoLoad",
-                            Conditions: [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
-                            ],
-                        },
-                    };
-
-                    var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
-                    var organizationUser = ko.mapping.fromJS(result);
-
-                    var args = {
-                        init: {
-                            title: "组织机构",
-                            data: {
-                                organizationUser: organizationUser,
-                            },
-                            htmlContent: htmlContent
-                        },
-                        bindEventHandle: {
-                            confirm: function () {
-                                var thisSelf = this;
-                                var element = $(treeId + ".tree .selectedItem");
-                                var line = ko.dataFor(element[0]);
-                                self.Borrow.InvOrganizationCode(line.code());
-                                self.Borrow.InvOrganizationName(line.name());
-                                thisSelf.closing();
-                            },
-                            cancel: function () {
-                                var thisSelf = this;
-                                thisSelf.closing();
-                            }
-                        }
-                    };
-                    Common.message.ShowCustomer(app, args);
-                } catch (e) {
-                    app.message(e);
-                }
-            }
 
         };
 

@@ -9,12 +9,13 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">待办事项列表</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate" data-bind="text:title">待办事项列表</h4>
                 </div>
                 <div class="viewform-body">
                     <div class="BacklogList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-                                            ,searchEvent:searchEvent"></my-listfromtoolbar>
+                                            ,searchEvent:searchEvent
+                                            ,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
                         <hr>
                         <div class="row">
                             <div id="HtmlStringTemplate-gridview" class="BacklogList-gridview">
@@ -22,25 +23,17 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="23">
-                                                <input type="checkbox">
-                                            </th>
                                             <th width="80" data-field="BaseTypeName">类型名称</th>
                                             <th width="80" data-field="DocEntry">编码</th>
                                             <th width="80" data-field="FirstDocEntry">申请单号</th>
                                             <th width="120" data-field="AllAmount">金额</th>
-                                            <th width="120" data-field="Remarks">备注</th>
-                                            <th width="60" data-field="Creator">创建人</th>
-                                            <th width="80" data-field="CreateDate">创建时间</th>
-                                            <th width="150" data-field="OrganizationName">创建部门</th>
+                                            <th width="120" data-field="CreateDate">创建时间</th>
+                                            <th width="200" data-field="Remarks">备注</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:BacklogList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <th width="23">
-                                                <input type="checkbox" data-bind="checked:Choosed">
-                                            </th>
                                             <td width="80">
                                                 <a href="#" data-bind="text:BaseTypeName,click:$parent.openDetail"></a>
                                             </td>
@@ -49,10 +42,8 @@
                                             </td>
                                             <td width="80" data-bind="text:FirstDocEntry"></td>
                                             <td width="120" data-bind="text:AllAmount"></td>
-                                            <td width="120" data-bind="text:Remarks"></td>
-                                            <td width="60" data-bind="text:Creator"></td>
-                                            <td width="80" data-bind="text:CreateDate"></td>
-                                            <td width="150" data-bind="text:OrganizationName"></td>
+                                            <td width="120" data-bind="text:CreateDate"></td>
+                                            <td width="200" data-bind="text:Remarks"></td>
                                         </tr>
                                     </tbody>
                                 </table>

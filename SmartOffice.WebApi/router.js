@@ -24,7 +24,8 @@
         test4devrListViewModel: "Views/test4devr/test4devrListViewModel",
         DataDictionaryListViewModel: "Views/DataDictionary/DataDictionaryListViewModel",
         AdvPayRqtUseLogListViewModel: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogListViewModel",
-        MeetingRoomListViewModel: "Views/MeetingRoom/MeetingRoomListViewModel"
+        MeetingRoomListViewModel: "Views/MeetingRoom/MeetingRoomListViewModel",
+        BankListViewModel: "Views/Bank/BankListViewModel"
     }
 });
 define([
@@ -51,6 +52,7 @@ define([
     'DataDictionaryListViewModel',
     'AdvPayRqtUseLogListViewModel',
     "MeetingRoomListViewModel",
+    "BankListViewModel",
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -75,7 +77,8 @@ define([
     test4devrListViewModel,
     DataDictionaryListViewModel,
     AdvPayRqtUseLogListViewModel,
-    MeetingRoomListViewModel) {
+    MeetingRoomListViewModel,
+    BankListViewModel) {
         return new function () {
             var self = this;
 
@@ -156,15 +159,16 @@ define([
                         });
                         break;
                     case "BacklogList":
-                        //支出单
+                        //待办事项 
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
                             htmlURL: "Views/BacklogList/BacklogList.html",
                             factory: BacklogListViewModel,
                             initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
+                                mySelf.initialize("BacklogList");
+                            },
+                            TaskType: "BacklogList"
                         });
                         break;
                     //case "ExpendType":
@@ -336,7 +340,7 @@ define([
                         });
                         break;
                     case "AdvPayRqtUseLogList":
-                        //测试页面
+                        //预支记录
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -357,6 +361,31 @@ define([
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }
+                        });
+                        break;
+                    case "BankList":
+                        //银行信息管理
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Bank/BankList.html",
+                            factory: BankListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "OpenPaymentList":
+                        //待支付订单
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/BacklogList/BacklogList.html",
+                            factory: BacklogListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize("OpenPaymentList");
+                            },
+                            TaskType: "OpenPaymentList"
                         });
                         break;
                     default:

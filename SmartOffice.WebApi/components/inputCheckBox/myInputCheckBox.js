@@ -6,6 +6,9 @@ var myInputCheckBoxViewModel = function (params) {
 
     //表示选中的值
     self.myCheckedValue = params.bindTrueValue;
+
+    self.treeUsed = ko.observable(params.bindTreeUsed ? true : false);
+
     //是否可用
     self.myEnable = ko.observable(params.enable === undefined ? true : params.enable());
 
@@ -37,7 +40,13 @@ var myInputCheckBoxViewModel = function (params) {
         } else {
             self.myBindFieldValue("No");
         }
-        if (params.bindClick) params.bindClick();
+        if (params.bindClick) {
+            if (self.treeUsed()) {
+                params.bindClick()(value);
+            } else {
+                params.bindClick();
+            }
+        }
         return true;
     }
 }

@@ -2,9 +2,9 @@
 var myImageShowViewModel = function (params) {
     var self = this;
 
-   self.modelId = params.element;
+    self.modelId = params.element;
 
-    self.myElementId = self.modelId();
+    self.myElementId = (typeof self.modelId).toString() === "string" ? self.modelId : self.modelId();
 
     //绑定字段
     self.myBindField = params.bindField;
@@ -26,9 +26,11 @@ var myImageShowViewModel = function (params) {
             var ws = imgArea / docArea;
             var scale = 1;
             if (ws * 16.59 < 10) {
-                scale = ws * 16.59;
-                if (scale < 1) {
-                    scale = scale * 10;
+                if (ws * 16.59 < 1) {
+                    scale = ws * 16.59 * 10;
+                }
+                if (ws * 16.59 < 0.1) {
+                    scale = ws * 16.59 * 200;
                 }
             }
             var top = (docHeight / 2) - (imgHeigth / 2);

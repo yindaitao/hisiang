@@ -221,6 +221,36 @@ namespace SmartOffice.Models
         /// </summary>
         System.String VoucherNo { get; set; }
 
+        /// <summary>
+        /// 受理银行
+        /// </summary>
+        System.String BankCode { get; set; }
+
+        /// <summary>
+        /// 受理银行
+        /// </summary>
+        System.String BankName { get; set; }
+
+        /// <summary>
+        /// 银行账户
+        /// </summary>
+        System.String BankAccount { get; set; }
+
+        /// <summary>
+        /// 手续费币种
+        /// </summary>
+        System.String CommiessionCurrency { get; set; }
+
+        /// <summary>
+        /// 手续费
+        /// </summary>
+        System.Decimal Commiession { get; set; }
+
+        /// <summary>
+        /// 支付水单
+        /// </summary>
+        System.String Attachments { get; set; }
+
         #endregion
         #region Collection
 
