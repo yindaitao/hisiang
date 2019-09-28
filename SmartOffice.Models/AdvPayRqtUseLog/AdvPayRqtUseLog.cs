@@ -312,7 +312,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 收款公司
         /// </summary>
-        [PropertyMapping(FieldName = "PayToCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BranchName", LeftField = "PayToCompanyId", RightField = "DocEntry")]
+        [PropertyMapping(FieldName = "PayToCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "PayToCompanyId", RightField = "BPCode")]
         public System.String PayToCompanyName
         {
             get { return this.GetPropertyValue<System.String>("PayToCompanyName"); }

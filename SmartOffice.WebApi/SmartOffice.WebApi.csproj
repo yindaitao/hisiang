@@ -820,7 +820,7 @@
     <Compile Include="Controllers\MagicBox.System\CompanyController.cs" />
     <Compile Include="Controllers\MagicBox.System\UserController.cs" />
     <Compile Include="Controllers\MagicBox.System\WebSocketController.cs" />
-    <Compile Include="Controllers\BranchSettingController.cs" />
+    <Compile Include="Controllers\BusinessPartnerController.cs" />
     <Compile Include="Controllers\ReimbursementRequestController.cs" />
     <Compile Include="Controllers\ReimbursementController.cs" />
     <Compile Include="Controllers\ReimbursementTypeController.cs" />

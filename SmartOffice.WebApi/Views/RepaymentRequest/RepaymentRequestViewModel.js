@@ -645,7 +645,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                     self.selectOrganizationNameEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                             ];
                             //if (conditions) {
@@ -660,7 +660,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                 init: {
                                     fields: [
                                         { name: "Name", description: "公司简称", width: 180 },
-                                        { name: "BranchName", description: "公司名称", width: 270 },
+                                        { name: "BPName", description: "公司名称", width: 270 },
                                         { name: "DocEntry", description: "公司编码", width: 80 },
                                     ]
                                 },
@@ -668,7 +668,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.BranchName = ko.observable(entity.BranchName);
+                                    myself.BPName = ko.observable(entity.BPName);
                                     myself.Name = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {
@@ -677,7 +677,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                                 },
                                 selectedCallBack: function (selectedData) {
                                     self.RepaymentRequest.InvCompanyId(selectedData.DocEntry);
-                                    self.RepaymentRequest.InvCompanyName(selectedData.BranchName);
+                                    self.RepaymentRequest.InvCompanyName(selectedData.BPName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -697,7 +697,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                         try {
                             app.loading(true);
                             var conditions = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                             ];
                             //获取执行人
@@ -712,7 +712,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'ChooseFormList', 'ImageListShow'
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     line.InvCompanyId(response.data[0].DocEntry);
-                                    line.InvCompanyName(response.data[0].BranchName);
+                                    line.InvCompanyName(response.data[0].BPName);
                                 } else {
                                     self.selectOrganizationNameEvent(line, conditions)
                                 }

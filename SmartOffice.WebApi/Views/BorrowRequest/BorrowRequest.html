@@ -17,10 +17,10 @@
                             <!--ko if:BorrowRequest.Canceled()!=='Yes'-->
                             <div class="col-sm-9">
                                 <!-- ko if:BorrowRequest.Approve()!=="Yes"||(BorrowRequest.Approve()==="Yes"&&BorrowRequest.ApproveStatus()==='Rejected'&&ApproveFlag()===false&&canEditData()===false) -->
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave" disabled="">保 存</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,visible:(ApproveFlag()===false&&canEditData()===true)">保 存</button>
                             </div>
@@ -121,51 +121,32 @@
                                 <div class="col-md-6">
                                     <div class="row">
                                         <div class="col-sm-2">
-                                            <label class="control-label" for="txtRemarks">费用类型</label>
+                                            <label class="control-label">费用类型</label>
                                         </div>
                                         <div class="col-sm-10">
                                             <div class="input-class">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:BorrowRequest.CostTypeName,bindTitle:'费用类型',selectEvent:selectCostTypeNameEvent.bind(null,null),
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:BorrowRequest.CostTypeName
+                                                                   ,bindTitle:'费用类型'
+                                                                   ,selectEvent:selectCostTypeNameEvent.bind(null,null),
                                                                            changedEvent:changeCostTypeNameEvent"></my-inputselectbox>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-6">
                                     <div class="row">
                                         <div class="col-sm-2">
-                                            <label class="control-label">支付方式</label>
+                                            <label class="control-label">所属公司</label>
                                         </div>
                                         <div class="col-sm-10">
-                                            <div class="input-class">
-                                                <select id="_payType" class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:BorrowRequest.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
-                                            </div>
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:BorrowRequest.InvCompanyName,bindTitle:'所属公司'
+                                                                   ,selectEvent:selectOrganizationNameEvent.bind(null,null)
+                                                                    ,changedEvent:changeOrganizationNameEvent"></my-inputselectbox>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-md-6">
                                     <div class="row">
                                         <div class="col-sm-2">
-                                            <label class="control-label" for="txtRemarks">所属公司</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <div class="input-class">
-                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:BorrowRequest.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
-                                                changedEvent:changeOrganizationNameEvent"></my-inputselectbox>-->
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:BorrowRequest.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
-                                                                           changedEvent:changeOrganizationNameEvent"></my-inputselectbox>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label" for="txtRemarks">所属部门</label>
+                                            <label class="control-label">所属部门</label>
                                         </div>
                                         <div class="col-sm-10">
                                             <div class="input-class">
@@ -174,18 +155,24 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-
-                            </div>
-                            <div class="row">
-                                <div class="col-md-12">
                                     <div class="row">
-                                        <div class="col-sm-1">
+                                        <div class="col-sm-2">
                                             <label class="control-label">借款金额</label>
                                         </div>
-                                        <div class="col-sm-3">
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-text input-xs isnumber" type="text" placeholder="借款金额" data-bind="value:BorrowRequest.Amount,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">支付方式</label>
+                                        </div>
+                                        <div class="col-sm-10">
                                             <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="借款金额" data-bind="value:BorrowRequest.Amount,valueUpdate:'afterkeydown'" />
+                                                <select id="_payType" class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:BorrowRequest.PayType
+                                                        ,optionsCaption:'请选择'" />
                                             </div>
                                         </div>
                                     </div>
@@ -194,7 +181,7 @@
                             <div class="row">
                                 <div class="col-sm-8">
                                     <div class="col-sm-1">
-                                        <label class="control-label" for="txtRemarks">备注</label>
+                                        <label class="control-label">备注</label>
                                     </div>
                                     <div class="col-sm-11">
                                         <div class="input-class">
@@ -209,34 +196,6 @@
                                                                 ,bindField:BorrowRequest.Attachments"></my-imageshow>
                                 </div>
                             </div>
-                            
-                            <!--总计冲销金额-->
-                            <!--<div data-bind="visible:BorrowRequest.RepaymentBorrowDetailLines().length>0">
-                                <div class="col-md-12">
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label" for="txtRemarks">总计冲销金额</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <div class="input-class">
-                                                <input disabled class="form-control input-text input-xs" type="text" placeholder="总计冲销金额" data-bind="value:BorrowRequest.CloseAmount,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label" for="txtRemarks">总计未清金额</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <div class="input-class">
-                                                <input disabled class="form-control input-text input-xs" type="text" placeholder="总计未清金额" data-bind="value:BorrowRequest.OpenAmount,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>-->
                         </div>
 
                         <div class="row">

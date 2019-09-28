@@ -2,10 +2,10 @@ ALTER VIEW V_PRINT_ADVANCEPAY
 AS
 SELECT   TREIM.DocEntry, CAST(DATEPART(YYYY, GETDATE()) AS VARCHAR(4)) + 'Äê    ' + CAST(DATENAME(MM, GETDATE()) AS VARCHAR(2)) + 'ÔÂ    ' + CAST(DATENAME(DAY, GETDATE()) AS VARCHAR(2)) + 'ÈÕ' AS CurrentDate, 
                 TREIM.InvCompanyId,
-				TBRANSET.BranchName, 
+				TBRANSET.BPName, 
 				TBRANSET.Name, 
 				TREIM.PayToCompanyId, 
-                _TBRANSET.BranchName AS PayToFullName, 
+                _TBRANSET.BPName AS PayToFullName, 
 				_TBRANSET.Name AS PayToName, 
 				TREIM.CostTypeCode, 
                 TRT.CostTypeName, 

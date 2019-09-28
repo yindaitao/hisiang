@@ -669,11 +669,11 @@ define([], function () {
 			}, self.Name);
 			
 			//公司名称
-			self.BranchName = ko.observable(entity.BranchName);
-			self.BranchName.subscribe(function (oldValue) {
+			self.BPName = ko.observable(entity.BPName);
+			self.BPName.subscribe(function (oldValue) {
 				//todo
-			}, self.BranchName, "beforeChange");
-			self.BranchName.subscribe(function (newValue) {
+			}, self.BPName, "beforeChange");
+			self.BPName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -681,7 +681,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BranchName);
+			}, self.BPName);
 			
 			//注册地址
 			self.RegisterAddress = ko.observable(entity.RegisterAddress);

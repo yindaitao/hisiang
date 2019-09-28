@@ -1584,7 +1584,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                     self.selectOrganizationNameEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                             ];
                             //if (conditions) {
@@ -1606,7 +1606,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.InvCompanyId = ko.observable(entity.DocEntry);
-                                    myself.InvCompanyName = ko.observable(entity.BranchName);
+                                    myself.InvCompanyName = ko.observable(entity.BPName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1675,7 +1675,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                     self.selectOrganizationNameEvent4PayTo = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                             ];
                             //if (conditions) {
@@ -1697,7 +1697,7 @@ define(['Enumerator', 'BusinesstravelModel', 'ChooseFormList', 'ImageListShow'],
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.PayToCompanyId = ko.observable(entity.DocEntry);
-                                    myself.PayToCompanyName = ko.observable(entity.BranchName);
+                                    myself.PayToCompanyName = ko.observable(entity.BPName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",

@@ -312,11 +312,11 @@ namespace MagicBox.BusinessLogic
                                     borrow.CreateDate = borrowrequest.CreateDate;
                                     borrow.Creator = borrowrequest.Creator;
                                     borrow.CreatorId = borrowrequest.CreatorId;
-                                    borrow.isBack = borrowrequest.isBack;
+                                    //borrow.isBack = borrowrequest.isBack;
                                     borrow.BackDate = borrowrequest.BackDate;
                                     borrow.CostTypeCode = borrowrequest.CostTypeCode;
                                     borrow.CostTypeName = borrowrequest.CostTypeName;
-                                    borrow.BackRemark = borrowrequest.BackRemark;
+                                    //borrow.BackRemark = borrowrequest.BackRemark;
                                     borrow.CompanyId = borrowrequest.CompanyId;
                                     borrow.CompanyName = borrowrequest.CompanyName;
                                     borrow.InvCompanyId = borrowrequest.InvCompanyId;
@@ -327,11 +327,11 @@ namespace MagicBox.BusinessLogic
                                     borrow.OrganizationName = borrowrequest.OrganizationName;
                                     borrow.Remarks = borrowrequest.Remarks;
                                     borrow.BaseEntry = borrowrequest.DocEntry;
-                                    borrow.OpenAmount = borrowrequest.OpenAmount;
-                                    borrow.CloseAmount = borrowrequest.CloseAmount;
+                                    //borrow.OpenAmount = borrowrequest.OpenAmount;
+                                    //borrow.CloseAmount = borrowrequest.CloseAmount;
                                     borrow._IsApproving = borrowrequest._IsApproving;
                                     borrow.ApprovalCount = borrowrequest.ApprovalCount;
-                                    borrow.OriginalDocEntry = borrowrequest.OriginalDocEntry;
+                                    //borrow.OriginalDocEntry = borrowrequest.OriginalDocEntry;
                                     var result = parser.Save<Borrow>(borrow);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                     break;

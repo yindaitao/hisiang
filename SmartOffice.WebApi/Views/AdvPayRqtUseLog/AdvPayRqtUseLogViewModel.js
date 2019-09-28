@@ -1433,7 +1433,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                     self.selectOrganizationNameEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 //{ FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                             ];
                             //if (conditions) {
@@ -1447,16 +1447,16 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                                 primaryKey: "InvCompanyName",
                                 init: {
                                     fields: [
-                                        { name: "DocEntry", description: "公司编码", width: 80 },
-                                        { name: "BranchName", description: "公司名称", width: 250 },
-                                        { name: "Name", description: "公司简称", width: 250 }
+                                        { name: "BPCode", description: "公司编码", width: 80 },
+                                        { name: "ShortName", description: "公司简称", width: 120 },
+                                        { name: "BPName", description: "公司名称", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.BranchName = ko.observable(entity.BranchName);
+                                    myself.BPName = ko.observable(entity.BPName);
                                     myself.Name = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {
@@ -1465,7 +1465,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                                 },
                                 selectedCallBack: function (selectedData) {
                                     self.AdvPayRqtUseLog.InvCompanyId(selectedData.DocEntry);
-                                    self.AdvPayRqtUseLog.InvCompanyName(selectedData.BranchName);
+                                    self.AdvPayRqtUseLog.InvCompanyName(selectedData.BPName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1485,7 +1485,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                         try {
                             app.loading(true);
                             var conditions = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                             ];
                             //获取执行人
@@ -1525,7 +1525,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                     self.selectOrganizationNameEvent4PayTo = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 //{ FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                             ];
                             //if (conditions) {
@@ -1540,7 +1540,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                                 init: {
                                     fields: [
                                         { name: "DocEntry", description: "公司编码", width: 80 },
-                                        { name: "BranchName", description: "公司名称", width: 250 },
+                                        { name: "BPName", description: "公司名称", width: 250 },
                                         { name: "Name", description: "公司简称", width: 250 }
                                     ]
                                 },
@@ -1548,7 +1548,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.BranchName = ko.observable(entity.BranchName);
+                                    myself.BPName = ko.observable(entity.BPName);
                                     myself.Name = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {
@@ -1557,7 +1557,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                                 },
                                 selectedCallBack: function (selectedData) {
                                     self.AdvPayRqtUseLog.PayToCompanyId(selectedData.DocEntry);
-                                    self.AdvPayRqtUseLog.PayToCompanyName(selectedData.BranchName);
+                                    self.AdvPayRqtUseLog.PayToCompanyName(selectedData.BPName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

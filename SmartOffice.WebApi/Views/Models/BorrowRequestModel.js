@@ -295,36 +295,6 @@ define([], function () {
                 }
             }, self.PayType);
 
-            //账号
-            self.AccountNumber = ko.observable(entity.AccountNumber);
-            self.AccountNumber.subscribe(function (oldValue) {
-                //todo
-            }, self.AccountNumber, "beforeChange");
-            self.AccountNumber.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.AccountNumber);
-
-            //受理单位(银行)
-            self.AcceptingUnit = ko.observable(entity.AcceptingUnit);
-            self.AcceptingUnit.subscribe(function (oldValue) {
-                //todo
-            }, self.AcceptingUnit, "beforeChange");
-            self.AcceptingUnit.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.AcceptingUnit);
-
             //取消
             self.Canceled = ko.observable(entity.Canceled);
             self.Canceled.subscribe(function (oldValue) {
@@ -415,7 +385,7 @@ define([], function () {
                 }
             }, self.FinalState);
 
-            //还款时间
+            //预计还款时间
             self.BackDate = ko.observable(entity.BackDate);
             self.BackDate.subscribe(function (oldValue) {
                 //todo
@@ -520,51 +490,6 @@ define([], function () {
                 }
             }, self.InvOrganizationName);
 
-            //单据还款状态
-            self.ItemStatus = ko.observable(entity.ItemStatus);
-            self.ItemStatus.subscribe(function (oldValue) {
-                //todo
-            }, self.ItemStatus, "beforeChange");
-            self.ItemStatus.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.ItemStatus);
-
-            //未清金额
-            self.OpenAmount = ko.observable(entity.OpenAmount);
-            self.OpenAmount.subscribe(function (oldValue) {
-                //todo
-            }, self.OpenAmount, "beforeChange");
-            self.OpenAmount.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.OpenAmount);
-
-            //已清金额
-            self.CloseAmount = ko.observable(entity.CloseAmount);
-            self.CloseAmount.subscribe(function (oldValue) {
-                //todo
-            }, self.CloseAmount, "beforeChange");
-            self.CloseAmount.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.CloseAmount);
-
             //金额
             self.Amount = ko.observable(entity.Amount);
             self.Amount.subscribe(function (oldValue) {
@@ -579,36 +504,6 @@ define([], function () {
                     }
                 }
             }, self.Amount);
-
-            //是否还款
-            self.isBack = ko.observable(entity.isBack);
-            self.isBack.subscribe(function (oldValue) {
-                //todo
-            }, self.isBack, "beforeChange");
-            self.isBack.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.isBack);
-
-            //还款说明
-            self.BackRemark = ko.observable(entity.BackRemark);
-            self.BackRemark.subscribe(function (oldValue) {
-                //todo
-            }, self.BackRemark, "beforeChange");
-            self.BackRemark.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.BackRemark);
 
             //付费的客户公司Id
             self.CompanyId = ko.observable(entity.CompanyId);
@@ -654,21 +549,6 @@ define([], function () {
                     }
                 }
             }, self.ApprovalCount);
-
-            //原始单据编号
-            self.OriginalDocEntry = ko.observable(entity.OriginalDocEntry);
-            self.OriginalDocEntry.subscribe(function (oldValue) {
-                //todo
-            }, self.OriginalDocEntry, "beforeChange");
-            self.OriginalDocEntry.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.OriginalDocEntry);
 
             //支付水单
             self.Attachments = ko.observable(entity.Attachments);

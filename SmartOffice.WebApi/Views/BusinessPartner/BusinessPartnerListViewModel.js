@@ -28,11 +28,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
             self.BusinessPartnerList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [
-                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
-                //{ FieldName: "CompanyId", Operation: "NOT_EQUAL", ConditionValue: "top" }
-            ];
+            self.Conditions = [];
 
             //ViewModel初始化
             self.initialize = function () {
@@ -60,10 +56,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                         models: self.BusinessPartnerList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.Conditions,
-                            Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
-                            ]
+                            Conditions: self.Conditions
                         },
                     });
 
@@ -112,82 +105,39 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    var sy = self.BusinessPartnerListGridView.selectedRow;
-                    //if (sy.Approve() == "Yes" && sy.ApproveStatus() !== "Rejected") {
-                    //    app.message("单据已提交 不允许作废！");
-                    //    return;
-                    //}
                     app.loading(true);
                     //获取选中行的 DocEntry
-                    var docEntry = self.BusinessPartnerListGridView.selectedRow.DocEntry();
-                    //根据选中行的 DocEntry 获取数据
-                    var criteria = {
-                        type: "Search",
-                        Parameter: {
-                            Conditions: [
-                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry, Relationship: "AND" }
-                            ],
-                            Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
-                            ]
-                        }
-                    };
+                    var BusinessPartner = self.BusinessPartnerListGridView.selectedRow;
 
-                    Common.Utilities.ajax("/api/BusinessPartner/GetRecords", JSON.stringify(criteria), function (response) {
+                    BusinessPartner.UIStatus = "Delete";
+                    Common.Utilities.ajax("/api/BusinessPartner/Save", ko.toJSON(BusinessPartner), function (response) {
                         if (response.RecordCount >= 1) {
 
-                            var BusinessPartner = response.data[0];
-
-                            BusinessPartner.Closed = "Yes";
-                            BusinessPartner.Canceled = "Yes";
-                            BusinessPartner.DocStatus = "Close";
-                            BusinessPartner.UIStatus = "Delete";
-                            ko.utils.arrayForEach(BusinessPartner.BusinessPartnerLines, function (item, index) {
-                                item.Activated = "No";
-                                item.Canceled = "Yes";
-                                item.Closed = "Yes";
-                                item.UIStatus = "Delete";
-                            });
-
-                            Common.Utilities.ajax("/api/BusinessPartner/Add", ko.toJSON(BusinessPartner), function (response) {
-                                if (response.RecordCount >= 1) {
-
-                                    //gridView 加载数据
-                                    self.BusinessPartnerListGridView.dataLoading({
-                                        url: "api/BusinessPartner/GetRecords",
-                                        model: myBusinessPartnerModel.BusinessPartner,
-                                        models: self.BusinessPartnerList,
-                                        data: {
-                                            LoadChildren: "NoLoad",
-                                            Conditions: self.Conditions,
-                                            Sorts: [
-                                                { FieldName: "DocEntry", type: "Descending" }
-                                            ]
-                                        },
-                                    });
-                                }
-                                else {
-                                    throw response.data;
-                                }
-                            }, function (e) {
-                                app.message(e);
+                            //gridView 加载数据
+                            self.BusinessPartnerListGridView.dataLoading({
+                                url: "api/BusinessPartner/GetRecords",
+                                model: myBusinessPartnerModel.BusinessPartner,
+                                models: self.BusinessPartnerList,
+                                data: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: self.Conditions,
+                                    Sorts: [
+                                        { FieldName: "DocEntry", type: "Descending" }
+                                    ]
+                                },
                             });
                         }
                         else {
-                            app.message("删除失败");
-                            app.loading(false);
+                            throw response.data;
                         }
-                    }, function (error) {
-                        throw error;
+                    }, function (e) {
+                        app.message(e);
                     });
 
                 } catch (e) {
                     app.message(e);
                 }
             }
-
-            //保存事件
-            self.saveEvent = function () { }
 
             //添加事件
             self.newEvent = function () {
@@ -262,47 +212,6 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
-
-            //根据指定的对象类型和对象内容，打开指定的单据
-            var openDocument = function (app, BusinessOrderType, baseObject) {
-                var registerModelId = app.newGuid(BusinessOrderType);
-                //注册业务模块
-                app.register({
-                    modelId: registerModelId,
-                    modelType: BusinessOrderType,//name
-                    htmlURL: "Views/" + BusinessOrderType + BusinessOrderType + ".html",
-                    factory: require(BusinessOrderType),
-                    initialize: function (mySelf) {
-                        mySelf.initialize();
-                    },
-                });
-                var args = {
-                    modelId: registerModelId,
-                    Method: "Search",//New And Search
-                    BaseObject: baseObject,
-                }
-                app["navigateTo" + BusinessOrderType](args);
-            }
-
-            //双击行显示对应的来源单据
-            self.sourceOrderdblClick = function (data, event) {
-                self.openOrder(data);
-
-            }
-
-            //双击行显示对应的资金主数据
-            self.statementdblClick = function (data, event) {
-                self.openOrder(data)
-            }
-
-            self.openOrder = function (line) {
-                var BusinessOrderType = line.BaseType();
-                var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "BusinessPartner") {
-                    args = { DocEntry: line.BaseEntry }
-                }
-                self.openDocument(app, BusinessOrderType, args);
             }
 
             //导出

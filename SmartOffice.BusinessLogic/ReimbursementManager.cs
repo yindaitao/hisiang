@@ -75,30 +75,6 @@ namespace SmartOffice.BusinessLogic
                         {
                             foreach (var item in _Entity.ReimbursementRequestRepaymentLines)
                             {
-                                #region 借款申请回写
-                                var _entityBorrowRequest = MagicBox.BusinessLogic.Common.GetBorrowRequest(item.BorrowRequestDocEntry, parser);
-                                if (_entityBorrowRequest == null) { throw new Exception("查询借款对象为Null"); }
-                                if (String.IsNullOrEmpty(_entityBorrowRequest.OpenAmount.ToString()))
-                                {
-                                    _entityBorrowRequest.OpenAmount = Convert.ToDecimal("0");
-                                }
-                                if (String.IsNullOrEmpty(_entityBorrowRequest.CloseAmount.ToString()))
-                                {
-                                    _entityBorrowRequest.CloseAmount = Convert.ToDecimal("0");
-                                }
-                                _entityBorrowRequest.CloseAmount = Convert.ToDecimal(_entityBorrowRequest.CloseAmount) + Convert.ToDecimal(item.Amount);//已清金额
-                                _entityBorrowRequest.OpenAmount = Convert.ToDecimal(_entityBorrowRequest.Amount) - Convert.ToDecimal(_entityBorrowRequest.CloseAmount);//未清金额
-                                if (_entityBorrowRequest.OpenAmount <= 0)
-                                {
-                                    //还款完成
-                                    _entityBorrowRequest.isBack = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                    _entityBorrowRequest.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                                    _entityBorrowRequest.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                    _entityBorrowRequest.ItemStatus = Enumerator.emItemStatus.Close;
-                                }
-                                var _retSaveBorrowRequest = parser.Save<IBorrowRequest>(_entityBorrowRequest);
-                                if (!_retSaveBorrowRequest.ResultFlag) { throw new Exception("错误:" + _retSaveBorrowRequest.ResultMessage); }
-                                #endregion
                                 #region 借款单回写
                                 var _entityBorrow = MagicBox.BusinessLogic.Common.GetBorrowInfo(item.BorrowRequestDocEntry, parser);
                                 if (_entityBorrow == null) { throw new Exception("查询借款对象为Null"); }
@@ -121,7 +97,7 @@ namespace SmartOffice.BusinessLogic
                                     _entityBorrow.ItemStatus = Enumerator.emItemStatus.Close;
                                 }
                                 var _retSaveBorrow = parser.Save<IBorrow>(_entityBorrow);
-                                if (!_retSaveBorrowRequest.ResultFlag) { throw new Exception("错误:" + _retSaveBorrowRequest.ResultMessage); }
+                                if (!_retSaveBorrow.ResultFlag) { throw new Exception("错误:" + _retSaveBorrow.ResultMessage); }
                                 #endregion
                             }
                         }

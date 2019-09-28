@@ -200,26 +200,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 账号
-        /// </summary>
-        [PropertyMapping(FieldName = "AccountNumber", DbType = typeof(String), DefaultValue = "1")]
-        public System.String AccountNumber
-        {
-            get { return this.GetPropertyValue<System.String>("AccountNumber"); }
-            set { this.SetPropertyValue<System.String>("AccountNumber", value); }
-        }
-        
-        /// <summary>
-        /// 受理单位(银行)
-        /// </summary>
-        [PropertyMapping(FieldName = "AcceptingUnit", DbType = typeof(String), DefaultValue = "1")]
-        public System.String AcceptingUnit
-        {
-            get { return this.GetPropertyValue<System.String>("AcceptingUnit"); }
-            set { this.SetPropertyValue<System.String>("AcceptingUnit", value); }
-        }
-        
-        /// <summary>
         /// 取消
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -284,7 +264,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 还款时间
+        /// 预计还款时间
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "BackDate", DbType = typeof(DateTime))]
@@ -327,7 +307,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 所属公司
         /// </summary>
-        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BranchName", LeftField = "InvCompanyId", RightField = "DocEntry")]
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "InvCompanyId", RightField = "BPCode")]
         public System.String InvCompanyName
         {
             get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
@@ -355,37 +335,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 单据还款状态
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "ItemStatus", DbType = typeof(String), DefaultValue = "O")]
-        public Enumerator.emItemStatus ItemStatus
-        {
-            get { return this.GetPropertyValue<Enumerator.emItemStatus>("ItemStatus"); }
-            set { this.SetPropertyValue<Enumerator.emItemStatus>("ItemStatus", value); }
-        }
-        
-        /// <summary>
-        /// 未清金额
-        /// </summary>
-        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal))]
-        public System.Decimal OpenAmount
-        {
-            get { return this.GetPropertyValue<System.Decimal>("OpenAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("OpenAmount", value); }
-        }
-        
-        /// <summary>
-        /// 已清金额
-        /// </summary>
-        [PropertyMapping(FieldName = "CloseAmount", DbType = typeof(Decimal))]
-        public System.Decimal CloseAmount
-        {
-            get { return this.GetPropertyValue<System.Decimal>("CloseAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("CloseAmount", value); }
-        }
-        
-        /// <summary>
         /// 金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
@@ -393,27 +342,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
-        }
-        
-        /// <summary>
-        /// 是否还款
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "isBack", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo isBack
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("isBack"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("isBack", value); }
-        }
-        
-        /// <summary>
-        /// 还款说明
-        /// </summary>
-        [PropertyMapping(FieldName = "BackRemark", DbType = typeof(String))]
-        public System.String BackRemark
-        {
-            get { return this.GetPropertyValue<System.String>("BackRemark"); }
-            set { this.SetPropertyValue<System.String>("BackRemark", value); }
         }
         
         /// <summary>
@@ -444,16 +372,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Int32>("ApprovalCount"); }
             set { this.SetPropertyValue<System.Int32>("ApprovalCount", value); }
-        }
-
-        /// <summary>
-        /// 原始单据编号
-        /// </summary>
-        [PropertyMapping(FieldName = "OriginalDocEntry", DbType = typeof(Int32))]
-        public System.Int32? OriginalDocEntry
-        {
-            get { return this.GetPropertyValue<System.Int32?>("OriginalDocEntry"); }
-            set { this.SetPropertyValue<System.Int32?>("OriginalDocEntry", value); }
         }
 
         /// <summary>

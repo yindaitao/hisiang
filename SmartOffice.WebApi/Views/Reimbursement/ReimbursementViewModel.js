@@ -1722,7 +1722,7 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.InvCompanyId = ko.observable(entity.DocEntry);
-                                    myself.InvCompanyName = ko.observable(entity.BranchName);
+                                    myself.InvCompanyName = ko.observable(entity.BPName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1812,7 +1812,7 @@ define(['Enumerator', 'ReimbursementModel', 'ChooseFormList', 'ImageListShow'],
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.PayToCompanyId = ko.observable(entity.DocEntry);
-                                    myself.PayToCompanyName = ko.observable(entity.BranchName);
+                                    myself.PayToCompanyName = ko.observable(entity.BPName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",

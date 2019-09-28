@@ -612,7 +612,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                     self.selectOrganizationNameEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                             ];
                             //if (conditions) {
@@ -634,7 +634,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.InvCompanyId = ko.observable(entity.DocEntry);
-                                    myself.InvCompanyName = ko.observable(entity.BranchName);
+                                    myself.InvCompanyName = ko.observable(entity.BPName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -677,7 +677,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     line.InvCompanyId(response.data[0].DocEntry);
-                                    line.InvCompanyName(response.data[0].BranchName);
+                                    line.InvCompanyName(response.data[0].BPName);
                                 } else {
                                     self.selectOrganizationNameEvent(line, conditions)
                                 }

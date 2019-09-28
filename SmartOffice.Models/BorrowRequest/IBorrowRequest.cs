@@ -32,16 +32,6 @@ namespace SmartOffice.Models
         Enumerator.emPayType  PayType { get; set; }
         
         /// <summary>
-        /// 账号
-        /// </summary>
-        System.String  AccountNumber { get; set; }
-        
-        /// <summary>
-        /// 受理单位(银行)
-        /// </summary>
-        System.String  AcceptingUnit { get; set; }
-        
-        /// <summary>
         /// 部门编码
         /// </summary>
         System.String  OrganizationCode { get; set; }
@@ -57,7 +47,7 @@ namespace SmartOffice.Models
         Enumerator.emFinalState  FinalState { get; set; }
         
         /// <summary>
-        /// 还款时间
+        /// 预计还款时间
         /// </summary>
         System.DateTime?  BackDate { get; set; }
         
@@ -90,37 +80,12 @@ namespace SmartOffice.Models
         /// 所属部门名称
         /// </summary>
         System.String  InvOrganizationName { get; set; }
-        
-        /// <summary>
-        /// 单据还款状态
-        /// </summary>
-        Enumerator.emItemStatus  ItemStatus { get; set; }
-        
-        /// <summary>
-        /// 未清金额
-        /// </summary>
-        System.Decimal  OpenAmount { get; set; }
-        
-        /// <summary>
-        /// 已清金额
-        /// </summary>
-        System.Decimal  CloseAmount { get; set; }
-        
+
         /// <summary>
         /// 金额
         /// </summary>
-        System.Decimal  Amount { get; set; }
-        
-        /// <summary>
-        /// 是否还款
-        /// </summary>
-        Enumerator.emYesOrNo  isBack { get; set; }
-        
-        /// <summary>
-        /// 还款说明
-        /// </summary>
-        System.String  BackRemark { get; set; }
-        
+        System.Decimal Amount { get; set; }
+
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
@@ -135,11 +100,6 @@ namespace SmartOffice.Models
         /// 审批次数
         /// </summary>
         System.Int32 ApprovalCount { get; set; }
-
-        /// <summary>
-        /// 原始单据编号
-        /// </summary>
-        System.Int32? OriginalDocEntry { get; set; }
 
         /// <summary>
         /// 支付水单

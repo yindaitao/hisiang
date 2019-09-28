@@ -8,12 +8,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 公司开户银行明细表
+    /// 银行账户明细表
     /// </summary>
     public class BusinessPartnerLine : BusinessObjectBase, IBusinessPartnerLine
     {
         /// <summary>
-        /// 公司开户银行明细表
+        /// 银行账户明细表
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
 		[PropertyMapping(PropertyType = true, TableName = "BusinessPartnerLine")]
@@ -24,13 +24,13 @@ namespace SmartOffice.Models
         #region properties
         
         /// <summary>
-        /// 单据编号
+        /// 编码
         /// </summary>
-        [PropertyMapping(FieldName = "DocEntry", DbType = typeof(Int32), IsPrimary = true)]
-        public System.Int32 DocEntry
+        [PropertyMapping(FieldName = "BPCode", DbType = typeof(String), IsPrimary = true)]
+        public System.String BPCode
         {
-            get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
-            set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
+            get { return this.GetPropertyValue<System.String>("BPCode"); }
+            set { this.SetPropertyValue<System.String>("BPCode", value); }
         }
         
         /// <summary>
@@ -44,6 +44,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 顺序号
+        /// </summary>
+        [PropertyMapping(FieldName = "VisOrder", DbType = typeof(Int32))]
+        public System.Int32 VisibleOrder
+        {
+            get { return this.GetPropertyValue<System.Int32>("VisibleOrder"); }
+            set { this.SetPropertyValue<System.Int32>("VisibleOrder", value); }
+        }
+        
+        /// <summary>
         /// 对象
         /// </summary>
         [PropertyMapping(FieldName = "ObjType", DbType = typeof(String))]
@@ -51,59 +61,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
-        }
-        
-        /// <summary>
-        /// 可用
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo Activated
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
-        }
-        
-        /// <summary>
-        /// 创建人
-        /// </summary>
-        [PropertyMapping(FieldName = "Creator", DbType = typeof(Int32))]
-        public System.Int32 Creator
-        {
-            get { return this.GetPropertyValue<System.Int32>("Creator"); }
-            set { this.SetPropertyValue<System.Int32>("Creator", value); }
-        }
-        
-        /// <summary>
-        /// 创建时间
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "CreateDate", DbType = typeof(DateTime))]
-        public System.DateTime CreateDate
-        {
-            get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
-            set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
-        }
-        
-        /// <summary>
-        /// 更新人
-        /// </summary>
-        [PropertyMapping(FieldName = "Updator", DbType = typeof(Int32))]
-        public System.Int32? Updator
-        {
-            get { return this.GetPropertyValue<System.Int32?>("Updator"); }
-            set { this.SetPropertyValue<System.Int32?>("Updator", value); }
-        }
-        
-        /// <summary>
-        /// 更新时间
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "UpdateDate", DbType = typeof(DateTime))]
-        public System.DateTime? UpdateDate
-        {
-            get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
         
         /// <summary>
@@ -124,27 +81,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
-        }
-        
-        /// <summary>
-        /// 已使用
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Used", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo Used
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Used"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Used", value); }
-        }
-        
-        /// <summary>
-        /// 编码
-        /// </summary>
-        [PropertyMapping(FieldName = "Code", DbType = typeof(String))]
-        public System.String Code
-        {
-            get { return this.GetPropertyValue<System.String>("Code"); }
-            set { this.SetPropertyValue<System.String>("Code", value); }
         }
         
         /// <summary>
@@ -188,39 +124,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 行状态
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "LineStatus", DbType = typeof(String), DefaultValue = "O")]
-        public Enumerator.emLineStatus LineStatus
-        {
-            get { return this.GetPropertyValue<Enumerator.emLineStatus>("LineStatus"); }
-            set { this.SetPropertyValue<Enumerator.emLineStatus>("LineStatus", value); }
-        }
-        
-        /// <summary>
-        /// 关闭
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Closed", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo Closed
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Closed"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Closed", value); }
-        }
-        
-        /// <summary>
-        /// 取消
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Canceled", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo Canceled
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Canceled"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Canceled", value); }
-        }
-        
-        /// <summary>
         /// 标识
         /// </summary>
         [PropertyMapping(FieldName = "Identify", DbType = typeof(String))]
@@ -238,36 +141,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Currency"); }
             set { this.SetPropertyValue<System.String>("Currency", value); }
-        }
-        
-        /// <summary>
-        /// 科目代码
-        /// </summary>
-        [PropertyMapping(FieldName = "SubjectCode", DbType = typeof(String))]
-        public System.String SubjectCode
-        {
-            get { return this.GetPropertyValue<System.String>("SubjectCode"); }
-            set { this.SetPropertyValue<System.String>("SubjectCode", value); }
-        }
-        
-        /// <summary>
-        /// 描述
-        /// </summary>
-        [PropertyMapping(FieldName = "SubjectDescription", DbType = typeof(String))]
-        public System.String SubjectDescription
-        {
-            get { return this.GetPropertyValue<System.String>("SubjectDescription"); }
-            set { this.SetPropertyValue<System.String>("SubjectDescription", value); }
-        }
-        
-        /// <summary>
-        /// 顺序号
-        /// </summary>
-        [PropertyMapping(FieldName = "VisOrder", DbType = typeof(Int32))]
-        public System.Int32 VisibleOrder
-        {
-            get { return this.GetPropertyValue<System.Int32>("VisibleOrder"); }
-            set { this.SetPropertyValue<System.Int32>("VisibleOrder", value); }
         }
         
         /// <summary>
@@ -320,7 +193,7 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 公司开户银行明细表构造函数
+        /// 银行账户明细表构造函数
         /// </summary>
         public BusinessPartnerLine()
         {

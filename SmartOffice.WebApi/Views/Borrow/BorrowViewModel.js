@@ -385,8 +385,22 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                     }
                 }
 
+                //支付方式
+                self.PayTypeSelectChange = function (e) {
+                    if (self.Borrow.PayType() !== undefined && self.Borrow.PayType() !== "银行转账") {
+                        self.Borrow.AcceptingUnit(self.Borrow.PayType());
+                    }
+                    else {
+                        self.Borrow.AcceptingUnit("");
+                        self.Borrow.AccountNumber("");
+                    }
+                };
+
+                self.PaymentTypeChangeEvent = function () { }
+
             }
 
+            //漏斗选择字段
             {
 
                 /////////////所属公司/////////////////////////////////////////////////////////
@@ -737,20 +751,6 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                 }
 
             }
-
-            {
-                //支付方式
-                self.PayTypeSelectChange = function (e) {
-                    if (self.Borrow.PayType() !== undefined && self.Borrow.PayType() !== "银行转账") {
-                        self.Borrow.AcceptingUnit(self.Borrow.PayType());
-                    }
-                    else {
-                        self.Borrow.AcceptingUnit("");
-                        self.Borrow.AccountNumber("");
-                    }
-                };
-            }
-
 
         };
 

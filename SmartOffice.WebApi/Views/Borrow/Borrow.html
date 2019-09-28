@@ -63,16 +63,6 @@
                                 <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:Borrow.ApprovalCount()"></span>次审批</span>
                             </div>
                             <!-- /ko -->
-                            <div class="col-sm-2">
-                                <div class="col-sm-5">
-                                    <label class="control-label">凭证号</label>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:Borrow.VoucherNo,valueUpdate:'afterkeydown'" />
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                         <hr>
                         <div class="row" data-bind="allDisable:OrderDisable">
@@ -143,23 +133,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">支付方式</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <div class="input-class">
-                                                <select id="_payType" disabled="disabled" class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:Borrow.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
                                     <div class="row">
                                         <div class="col-sm-2">
                                             <label class="control-label">所属公司</label>
@@ -200,6 +173,17 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-2">
+                                            <label class="control-label">支付方式</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <select id="_payType" disabled="disabled" class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:Borrow.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
                                             <label class="control-label">备注</label>
                                         </div>
                                         <div class="col-sm-10">
@@ -210,6 +194,17 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">从哪里付</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <select id="_payType" disabled="disabled" class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emPaymentType,optionsText:'Name',optionsValue:'Code',value:Borrow.PaymentType,event: { change: PaymentTypeChangeEvent},optionsCaption:'请选择'" />
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="row">
                                         <div class="col-sm-2">
                                             <label class="control-label">受理银行</label>
@@ -236,6 +231,16 @@
                                         </div>
                                         <div class="col-sm-10">
                                             <input class="form-control input-xs" type="text" disabled placeholder="币种" data-bind="value:Borrow.CommiessionCurrency,disable:true">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">凭证号</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:Borrow.VoucherNo,valueUpdate:'afterkeydown'" />
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="row">

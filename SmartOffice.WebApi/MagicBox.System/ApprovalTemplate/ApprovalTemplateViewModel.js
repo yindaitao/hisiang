@@ -606,7 +606,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                         app.loading(true);
                         var conditions = [
                             //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            //{ FieldName: "BranchName", Operation: "CONTAIN", ConditionValue: value },
+                            //{ FieldName: "BPName", Operation: "CONTAIN", ConditionValue: value },
                         ];
                         //获取业务对象
                         var criteria = {

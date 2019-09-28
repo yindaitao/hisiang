@@ -1962,7 +1962,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                     self.selectOrganizationNameEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 //{ FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                             ];
                             //if (conditions) {
@@ -1977,7 +1977,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 init: {
                                     fields: [
                                         { name: "Name", description: "公司简称", width: 250 },
-                                        { name: "BranchName", description: "公司名称", width: 250 },
+                                        { name: "BPName", description: "公司名称", width: 250 },
                                         { name: "DocEntry", description: "公司编码", width: 80 },
                                     ]
                                 },
@@ -1985,7 +1985,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.BranchName = ko.observable(entity.BranchName);
+                                    myself.BPName = ko.observable(entity.BPName);
                                     myself.Name = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {
@@ -1994,7 +1994,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 },
                                 selectedCallBack: function (selectedData) {
                                     self.BusinesstravelRequest.InvCompanyId(selectedData.DocEntry);
-                                    self.BusinesstravelRequest.InvCompanyName(selectedData.BranchName);
+                                    self.BusinesstravelRequest.InvCompanyName(selectedData.BPName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -2014,7 +2014,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                         try {
                             app.loading(true);
                             var conditions = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                             ];
                             //获取执行人
@@ -2069,7 +2069,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 init: {
                                     fields: [
                                         { name: "Name", description: "公司简称", width: 250 },
-                                        { name: "BranchName", description: "公司名称", width: 250 },
+                                        { name: "BPName", description: "公司名称", width: 250 },
                                         { name: "DocEntry", description: "公司编码", width: 80 },
                                     ]
                                 },
@@ -2077,7 +2077,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.BranchName = ko.observable(entity.BranchName);
+                                    myself.BPName = ko.observable(entity.BPName);
                                     myself.Name = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {
@@ -2086,7 +2086,7 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 },
                                 selectedCallBack: function (selectedData) {
                                     self.BusinesstravelRequest.PayToCompanyId(selectedData.DocEntry);
-                                    self.BusinesstravelRequest.PayToCompanyName(selectedData.BranchName);
+                                    self.BusinesstravelRequest.PayToCompanyName(selectedData.BPName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

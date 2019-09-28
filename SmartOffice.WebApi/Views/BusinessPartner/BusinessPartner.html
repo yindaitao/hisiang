@@ -14,46 +14,36 @@
                 <div class="viewform-body small">
                     <div class="BusinessPartner-frame">
                         <div class="row">
-
                             <div class="col-sm-6">
 
-                                <!--<button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>-->
-                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>-->
-
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent">保 存</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
 
                             </div>
-
-                            <div class="col-sm-6"></div>
-
-
                         </div>
                         <hr>
                         <div class="row">
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
-
-                                            <div class="col-sm-2">
-                                                <label class="control-label">简码</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" placeholder="简码" data-bind="value:BusinessPartner.Name,valueUpdate:'afterkeydown'" />
-                                                </div>
-                                            </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">编码</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="编号" data-bind="value:BusinessPartner.BPCode,enable:BusinessPartner.UIStatus()==='New',valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
 
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">编码</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="编号" data-bind="value:BusinessPartner.DocEntry,valueUpdate:'afterkeydown'" />
+                                        <div class="col-sm-2">
+                                            <label class="control-label">简码</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="简码" data-bind="value:BusinessPartner.ShortName,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
@@ -67,7 +57,7 @@
                                                 <label class="control-label">名称</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="名称" data-bind="value:BusinessPartner.BranchName,valueUpdate:'afterkeydown'" />
+                                                <input class="form-control input-text input-xs" type="text" placeholder="名称" data-bind="value:BusinessPartner.BPName,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
@@ -136,8 +126,7 @@
                                                     <th width="100">开户号</th>
 
                                                     <th width="100">币种</th>
-                                                    <th width="100">是否可用</th>
-
+                                                    <th width="100">备注</th>
 
                                                 </tr>
                                             </thead>
@@ -146,9 +135,8 @@
                                                     <th width="30" data-bind="text:$index()+1"></th>
 
                                                     <td width="100">
-                                                        <input type="text" class="input-xs" data-bind="value:Code,valueUpdate:'afterkeydown'" />
+                                                        <input type="text" class="input-xs" data-bind="value:Name,valueUpdate:'afterkeydown'" />
                                                     </td>
-
                                                     <td width="120">
                                                         <input type="text" class="input-xs" data-bind="value:BankName,valueUpdate:'afterkeydown'" />
                                                     </td>
@@ -162,17 +150,21 @@
                                                         <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
                                                     </td>
                                                     <td width="100">
-                                                        <select class="form-control input-xs"
-                                                                data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
+                                                        <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
                                                     </td>
-
-
                                                 </tr>
                                             </tbody>
                                         </table>
                                     </div>
                                 </div>
-
+                                <div class="row">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">备注</label>
+                                    </div>
+                                    <div class="col-sm-11">
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:BusinessPartner.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    </div>
+                                </div>
 
                             </div>
                         </div>
@@ -211,32 +203,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!--<div class="row">
-                            <div class="col-sm-6">
-                                <div class="row">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">所属公司</label>
-                                    </div>
-                                    <div class="col-sm-10">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:BusinessPartner.CompanyName,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="row">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">所属部门</label>
-                                    </div>
-                                    <div class="col-sm-10">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:BusinessPartner.OrganizationName,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>-->
                     </div>
                 </div>
                 <div class="viewform-footer">

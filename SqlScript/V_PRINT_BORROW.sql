@@ -6,7 +6,7 @@ CAST(DATEPART(YYYY, GETDATE()) AS VARCHAR(4)) + 'Äê    ' + CAST(DATENAME(MM, GET
 B.CostTypeCode,
 CT.CostTypeName,
 B.InvCompanyId,
-BS.BranchName,
+BS.BPName,
 BS.Name,
 B.InvOrganizationCode,
 O.Name AS OrgName,

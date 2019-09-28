@@ -2,8 +2,8 @@ ALTER VIEW V_PRINT_REIMBURSEMENT
 AS
 SELECT   TREIM.DocEntry, CAST(DATEPART(YYYY, GETDATE()) AS VARCHAR(4)) + '年    ' + CAST(DATENAME(MM, GETDATE()) 
                 AS VARCHAR(2)) + '月    ' + CAST(DATENAME(DAY, GETDATE()) AS VARCHAR(2)) + '日' AS CurrentDate, 
-                TREIM.InvCompanyId, TBRANSET.BranchName, TBRANSET.Name, TREIM.PayToCompanyId, 
-                _TBRANSET.BranchName AS PayToFullName, _TBRANSET.Name AS PayToName, TRL.ReimbursementTypeCode, 
+                TREIM.InvCompanyId, TBRANSET.BPName, TBRANSET.Name, TREIM.PayToCompanyId, 
+                _TBRANSET.BPName AS PayToFullName, _TBRANSET.Name AS PayToName, TRL.ReimbursementTypeCode, 
                 TRT.ReimbursementTypeName, TREIM.Remarks, CONVERT(decimal(18, 2), TREIM.Amount) AS Amount, 
                 dbo.toUppercaseRMB(TREIM.Amount) AS BigAmount, CASE WHEN ISNULL(TREIM.Amount, 0) 
                 >= 100000 THEN '马羽农' WHEN ISNULL(TREIM.Amount, 0) < 100000 THEN '' END AS BigLeader, TREIM.InspectUserId, 

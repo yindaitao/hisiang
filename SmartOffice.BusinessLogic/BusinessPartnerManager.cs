@@ -12,9 +12,9 @@ using MagicBox.Log;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 公司配置单
+    /// 业务伙伴
     /// </summary>
-    public class BusinessPartnerManager : DocumentData<BusinessPartner>
+    public class BusinessPartnerManager : MasterData<BusinessPartner>
     {
         public BusinessPartnerManager()
         {
@@ -45,88 +45,36 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            var con = cri.Conditions.New();
-            con.FieldName = "CreatorId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = currentUserId;
-            con.Relationship = Relationship.AND;
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                var con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                con.Relationship = Relationship.AND;
+            }
             var response = Search(cri);
             return response;
         }
 
         /// <summary>
-        /// 更新申请单
-        ///     1、先把源单据删除
-        ///     2、再进行保存
+        /// 根据当前用户获取数据
         /// </summary>
-        /// <param name="entity"></param>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse Update(BusinessPartner entity, int currentUserId)
+        public WebApiResponse Save(BusinessPartner entity, int currentUserId)
         {
-            try
+            if (entity.UIStatus == Enumerator.emUIStatus.Delete)
             {
-                var parser = new BusinessObjectParser();
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "DocEntry";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = entity.DocEntry;
-                var resultSearch = parser.Search<IBusinessPartner>(cri);
-                if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
-                try
+                if (entity.Used == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
-                    parser.BeginTransaction();
-                    var oldEntity = resultSearch.BusinessObjects.FirstOrDefault();
-                    oldEntity.Delete();
-                    var resultSave = parser.Save<IBusinessPartner>(oldEntity);
-                    if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
-                    entity.UIStatus = Enumerator.emUIStatus.New;
-                    foreach (var item in entity.BusinessPartnerLines)
-                        item.UIStatus = Enumerator.emUIStatus.New;
-
-
-                    var result = Save(entity, currentUserId);
-
-                    parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                    throw new Exception("此业务伙伴已使用，不允许删除");
                 }
-                catch (Exception ex)
-                {
-                    parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                    throw ex;
-                }
-
-                return new WebApiResponse
-                {
-                    RecordCount = 1,
-                    data = entity
-                };
             }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
+            return base.Save(entity, currentUserId);
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="entity"></param>
-        /// <returns></returns>
-        public WebApiResponse Delete(BusinessPartner entity)
-        {
-            
-            entity.Delete();
-            var parser = new BusinessObjectParser();
-            var result = parser.Save<IBusinessPartner>(entity);
-            if (result.ResultFlag == false)
-            {
-                throw new Exception(result.ResultMessage);
-            }
-            return new WebApiResponse
-            {
-                RecordCount = 1,
-                data = "successfully"
-            };
-        }
     }
 }

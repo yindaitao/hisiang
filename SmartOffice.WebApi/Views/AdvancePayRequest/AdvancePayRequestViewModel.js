@@ -1603,7 +1603,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                     self.selectOrganizationNameEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 //{ FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                             ];
                             //if (conditions) {
@@ -1618,7 +1618,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                 init: {
                                     fields: [
                                         { name: "Name", description: "公司简称", width: 250 },
-                                        { name: "BranchName", description: "公司名称", width: 250 },
+                                        { name: "BPName", description: "公司名称", width: 250 },
                                         { name: "DocEntry", description: "公司编码", width: 80 },
                                     ]
                                 },
@@ -1626,7 +1626,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.BranchName = ko.observable(entity.BranchName);
+                                    myself.BPName = ko.observable(entity.BPName);
                                     myself.Name = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {
@@ -1635,7 +1635,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                 },
                                 selectedCallBack: function (selectedData) {
                                     self.AdvancePayRequest.InvCompanyId(selectedData.DocEntry);
-                                    self.AdvancePayRequest.InvCompanyName(selectedData.BranchName);
+                                    self.AdvancePayRequest.InvCompanyName(selectedData.BPName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1655,7 +1655,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                         try {
                             app.loading(true);
                             var conditions = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                             ];
                             //获取执行人
@@ -1710,7 +1710,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                 init: {
                                     fields: [
                                         { name: "Name", description: "公司简称", width: 250 },
-                                        { name: "BranchName", description: "公司名称", width: 250 },
+                                        { name: "BPName", description: "公司名称", width: 250 },
                                         { name: "DocEntry", description: "公司编码", width: 80 },
                                     ]
                                 },
@@ -1718,7 +1718,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.BranchName = ko.observable(entity.BranchName);
+                                    myself.BPName = ko.observable(entity.BPName);
                                     myself.Name = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {
@@ -1727,7 +1727,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                 },
                                 selectedCallBack: function (selectedData) {
                                     self.AdvancePayRequest.PayToCompanyId(selectedData.DocEntry);
-                                    self.AdvancePayRequest.PayToCompanyName(selectedData.BranchName);
+                                    self.AdvancePayRequest.PayToCompanyName(selectedData.BPName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
