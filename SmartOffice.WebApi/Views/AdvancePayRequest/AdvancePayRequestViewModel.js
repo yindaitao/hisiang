@@ -1617,9 +1617,9 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                 primaryKey: "InvCompanyName",
                                 init: {
                                     fields: [
-                                        { name: "Name", description: "公司简称", width: 250 },
-                                        { name: "BPName", description: "公司名称", width: 250 },
-                                        { name: "DocEntry", description: "公司编码", width: 80 },
+                                        { name: "BPCode", description: "公司编码", width: 80 },
+                                        { name: "ShortName", description: "公司简称", width: 120 },
+                                        { name: "BPName", description: "公司名称", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {
@@ -1695,7 +1695,7 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                     self.selectOrganizationNameEvent4PayTo = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 //{ FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                             ];
                             //if (conditions) {
@@ -1709,9 +1709,9 @@ define(['Enumerator', 'AdvancePayRequestModel', 'ChooseFormList', 'ImageListShow
                                 primaryKey: "PayToCompanyName",
                                 init: {
                                     fields: [
-                                        { name: "Name", description: "公司简称", width: 250 },
-                                        { name: "BPName", description: "公司名称", width: 250 },
-                                        { name: "DocEntry", description: "公司编码", width: 80 },
+                                        { name: "BPCode", description: "公司编码", width: 80 },
+                                        { name: "ShortName", description: "公司简称", width: 120 },
+                                        { name: "BPName", description: "公司名称", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {

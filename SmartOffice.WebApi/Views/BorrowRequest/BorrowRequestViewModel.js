@@ -397,9 +397,9 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                                 primaryKey: "InvCompanyName",
                                 init: {
                                     fields: [
-                                        { name: "Name", description: "公司简称", width: 180 },
-                                        { name: "BPName", description: "公司名称", width: 270 },
-                                        { name: "DocEntry", description: "公司编码", width: 80 },
+                                        { name: "BPCode", description: "公司编码", width: 80 },
+                                        { name: "ShortName", description: "公司简称", width: 120 },
+                                        { name: "BPName", description: "公司名称", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {
