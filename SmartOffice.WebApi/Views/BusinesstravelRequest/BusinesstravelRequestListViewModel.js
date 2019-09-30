@@ -313,47 +313,6 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'BusinesstravelRequestViewMo
                 }
             }
 
-            //根据指定的对象类型和对象内容，打开指定的单据
-            var openDocument = function (app, BusinessOrderType, baseObject) {
-                var registerModelId = app.newGuid(BusinessOrderType);
-                //注册业务模块
-                app.register({
-                    modelId: registerModelId,
-                    modelType: BusinessOrderType,//name
-                    htmlURL: "Views/" + BusinessOrderType + BusinessOrderType + ".html",
-                    factory: require(BusinessOrderType),
-                    initialize: function (mySelf) {
-                        mySelf.initialize();
-                    },
-                });
-                var args = {
-                    modelId: registerModelId,
-                    Method: "Search",//New And Search
-                    BaseObject: baseObject,
-                }
-                app["navigateTo" + BusinessOrderType](args);
-            }
-
-            //双击行显示对应的来源单据
-            self.sourceOrderdblClick = function (data, event) {
-                self.openOrder(data);
-
-            }
-
-            //双击行显示对应的资金主数据
-            self.statementdblClick = function (data, event) {
-                self.openOrder(data)
-            }
-
-            self.openOrder = function (line) {
-                var BusinessOrderType = line.BaseType();
-                var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "BusinesstravelRequest") {
-                    args = { DocEntry: line.BaseEntry }
-                }
-                self.openDocument(app, BusinessOrderType, args);
-            }
-
             //导出
             self.exportEvent = function () {
                 try {

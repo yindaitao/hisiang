@@ -17,7 +17,7 @@ namespace SmartOffice.BusinessLogic
     public class BacklogManager : BusinessObjectSearch<Backlog>
     {
         /// <summary>
-        /// 
+        /// 获取数据
         /// </summary>
         /// <param name="request"></param>
         /// <param name="currentUserId"></param>
@@ -25,17 +25,66 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            if (UserManager.GetUser(currentUserId).UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
             {
+                if (user.IsCFO == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes || user.IsFinance == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                {
+                    return GetRecordsForCompany(request, currentUserId);
+                }
+                else
+                {
+                    return GetRecordsForCurrentUser(request, currentUserId);
+                }
+            }
+            var response = Search(cri);
+            return response;
+        }
+
+        /// <summary>
+        /// 获取当前分支的数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        private WebApiResponse GetRecordsForCompany(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                var lastCon = cri.Conditions.LastOrDefault();
+                if (lastCon != null) lastCon.Relationship = Relationship.AND;
                 var con = cri.Conditions.New();
-                con.FieldName = "CreatorId";
+                con.FieldName = "CompanyId";
                 con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = currentUserId;
+                con.ConditionValue = user.CompanyId;
                 con.Relationship = Relationship.AND;
             }
             var response = Search(cri);
             return response;
         }
+
+        /// <summary>
+        /// 根据当前用户获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        private WebApiResponse GetRecordsForCurrentUser(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            var lastCon = cri.Conditions.LastOrDefault();
+            if (lastCon != null) lastCon.Relationship = Relationship.AND;
+            var con = cri.Conditions.New();
+            con.FieldName = "CreatorId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = currentUserId;
+            con.Relationship = Relationship.AND;
+            var response = Search(cri);
+            return response;
+        }
+
     }
 
 }

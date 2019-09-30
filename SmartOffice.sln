@@ -130,6 +130,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF-41E4-4A07-B92D-10E2344E0E68}"
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Views\Backlog.xml = DataStructures\Views\Backlog.xml
+		DataStructures\Views\TaskList.sql = DataStructures\Views\TaskList.sql
 		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
 		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
 	EndProjectSection

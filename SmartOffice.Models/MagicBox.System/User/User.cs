@@ -207,6 +207,17 @@ namespace MagicBox.Models
         }
 
         /// <summary>
+        /// 是否财务人员
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsFinance", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo IsFinance
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsFinance"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsFinance", value); }
+        }
+
+        /// <summary>
         /// 付费的客户公司Id
         /// </summary>
         [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]

@@ -50,7 +50,6 @@ define(['Enumerator', 'OrganizationModel', 'OrganizationViewModel'],
                         models: self.OrganizationList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }]
                         },
                     });
 
@@ -61,6 +60,9 @@ define(['Enumerator', 'OrganizationModel', 'OrganizationViewModel'],
                     app.message(e);
                 }
             };
+
+            //通用查询条件
+            self.Conditions = [];
 
             //关闭
             self.closing = function (data, event) {
@@ -92,8 +94,6 @@ define(['Enumerator', 'OrganizationModel', 'OrganizationViewModel'],
 
             /*=========================================================*/
 
-            self.showParentOrganization = function (value) { }
-
             //添加事件
             self.newEvent = function () {
                 try {
@@ -108,6 +108,98 @@ define(['Enumerator', 'OrganizationModel', 'OrganizationViewModel'],
                         baseObject: null,
                     };
                     Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //删除事件
+            self.deleteEvent = function () {
+                try {
+                    app.loading(true);
+                    //获取选中行的 DocEntry
+                    var Organization = self.OrganizationListGridView.selectedRow;
+                    Organization.UIStatus("Delete");
+                    Common.Utilities.ajax("/api/Organization/Save", ko.toJSON(Organization), function (response) {
+                        if (response.RecordCount >= 1) {
+
+                            //gridView 加载数据
+                            self.OrganizationListGridView.dataLoading({
+                                url: "api/Organization/GetOrganizations",
+                                model: myOrganizationModel.Organization,
+                                models: self.OrganizationList,
+                                data: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: self.Conditions,
+                                },
+                            });
+                        }
+                        else {
+                            throw response.data;
+                        }
+                    }, function (e) {
+                        app.message(e);
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //查找事件
+            self.searchEvent = function (columnName, fieldValue) {
+                try {
+                    var conds = [];
+                    if (!Common.Utilities.isEmpty(fieldValue)) {
+                        if (Common.Utilities.isEmpty(columnName.Code)) {
+                            app.message("请选择查询依据的字段名称");
+                            return;
+                        }
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    }
+                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    //gridView 加载数据
+                    self.OrganizationListGridView.dataLoading({
+                        url: "api/Organization/GetOrganizations",
+                        model: myOrganizationModel.Organization,
+                        models: self.OrganizationList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: conds,
+                        }
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //advancedSearchEvent
+            self.advancedSearchEvent = function (cons) {
+                try {
+                    cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
+                    //gridView 加载数据
+                    self.OrganizationListGridView.dataLoading({
+                        url: "api/Organization/GetOrganizations",
+                        model: myOrganizationModel.Organization,
+                        models: self.OrganizationList,
+                        data: {
+
+                            LoadChildren: "NoLoad",
+                            Conditions: cons,
+                        },
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //导出
+            self.exportEvent = function () {
+                try {
+                    /* get array of arrays */
+                    var data = ko.toJS(self.OrganizationList());
+
+                    Common.Utilities.downloadForJS(data);
+
                 } catch (e) {
                     app.message(e);
                 }

@@ -42,7 +42,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new OrganizationManager();
-                return manager.GetRecords(request);
+                return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -61,7 +61,7 @@ namespace MagicBox.Controllers
         {
             try
             {
-                return OrganizationManager.GetTreeOrganization(request);
+                return OrganizationManager.GetTreeOrganization(CurrentUserId, request);
             }
             catch (Exception ex)
             {
@@ -76,30 +76,11 @@ namespace MagicBox.Controllers
         [Zip]
         [HttpPost]
         [Route("api/Organization/GetOrganizationTreeByParentId")]
-        public IList<Organization> GetOrganizationTreeByParentId(WebApiRequest request)
+        public IList<OrganizationUser> GetOrganizationTreeByParentId([FromBody]string organizationCode)
         {
             try
             {
-                return new OrganizationManager().GetTreeOrganizationByParentId(request, CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 获取树形组织结构App
-        /// </summary>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/Organization/GetOrganizationTreeApp")]
-        public IList<OrganizationUser> GetOrganizationTreeApp()
-        {
-            try
-            {
-                return OrganizationManager.GetTreeOrganizationApp();
+                return OrganizationManager.GetParent(CurrentUserId, organizationCode);
             }
             catch (Exception ex)
             {

@@ -41,20 +41,29 @@ namespace MagicBox.BusinessLogic
         /// <param name="OUList"></param>
         /// <param name="organization"></param>
         /// <returns></returns>
-        public IList<OrganizationUser> GetTreeOrganizationUser(WebApiRequest request, IList<OrganizationUser> OUList = null)
+        public IList<OrganizationUser> GetTreeOrganizationUser(WebApiRequest request, int currentUserId, IList<OrganizationUser> OUList = null)
         {
-            IList<OrganizationUser> OrganizationUserList = null;
+            IList<OrganizationUser> OrganizationUserList = new List<OrganizationUser>(); ;
             if (OUList == null)
             {
-                var list = OrganizationManager.GetTreeOrganization(request);
-                OrganizationUserList = list;
+                var ol = OrganizationManager.GetParentOrganization(currentUserId);
+                foreach (var line in ol)
+                {
+                    var list = OrganizationManager.GetParent(currentUserId, line.Code);
+                    foreach (var item in list)
+                    {
+                        OrganizationUserList.Add(item);
+                    }
+                }
             }
             else
+            {
                 OrganizationUserList = OUList;
+            }
             foreach (var organizationUser in OrganizationUserList)
             {
                 InsertUser(organizationUser);
-                GetTreeOrganizationUser(request, organizationUser.children);
+                GetTreeOrganizationUser(request, currentUserId, organizationUser.children);
             }
             return OrganizationUserList;
         }

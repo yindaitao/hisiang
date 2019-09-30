@@ -16,26 +16,6 @@ namespace SmartOffice.BusinessLogic
     public class MeetingRoomManager : MasterData<IMeetingRoom>
     {
         /// <summary>
-        /// 按公司获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
-        {
-            var user = UserManager.GetUser(currentUserId);
-            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
-            {
-                var companyId = user.CompanyId;
-                return GetRecords(request, companyId);
-            }
-            else
-            {
-                return GetRecords(request);
-            }
-        }
-
-        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="EntityList"></param>

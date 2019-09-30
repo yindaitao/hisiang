@@ -310,6 +310,21 @@ define([], function () {
                 }
             }, self.IsCFO);
 
+            //是否财务人员
+            self.IsFinance = ko.observable(entity.IsFinance);
+            self.IsFinance.subscribe(function (oldValue) {
+                //todo
+            }, self.IsFinance, "beforeChange");
+            self.IsFinance.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsFinance);
+
 			//付费的客户公司Id
 			self.CompanyId = ko.observable(entity.CompanyId);
 			self.CompanyId.subscribe(function (oldValue) {

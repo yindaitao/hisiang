@@ -15,9 +15,8 @@ namespace SmartOffice.Controllers
     public class BorrowController : ApiControllerManager
     {
 
-
         /// <summary>
-        /// 获取数据（报销类型）
+        /// 获取数据
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>   
@@ -29,7 +28,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new BorrowManager();
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -86,27 +85,7 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
-        /// <summary>
-        /// 获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/Borrow/GetBorrows")]
-        public WebApiResponse GetRecords(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BorrowManager();
-                return manager.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
+       
         /// <summary>
         /// 获取数据
         /// </summary>

@@ -62,6 +62,11 @@ namespace MagicBox.Models
         MagicBoxEnumerator.emYesOrNo IsCFO { get; set; }
 
         /// <summary>
+        /// 是否财务人员
+        /// </summary>
+        MagicBoxEnumerator.emYesOrNo IsFinance { get; set; }
+
+        /// <summary>
         /// 付费的客户公司Id
         /// </summary>
         System.String  CompanyId { get; set; }

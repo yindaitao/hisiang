@@ -108,20 +108,21 @@ namespace MagicBox.BusinessLogic
                 throw ex;
             }
         }
+
         /// <summary>
         /// 获取树形组织机构
         /// </summary>
         /// <param name="OUList"></param>
-        /// <param name="organization"></param>
+        /// <param name="ParentId"></param>
         /// <returns></returns>
-        public static IList<OrganizationUser> GetTreeOrganization(WebApiRequest request, IList<OrganizationUser> OUList = null, string organization = "-1")
+        public static IList<OrganizationUser> GetTreeOrganization(int currentUserId, WebApiRequest request, string ParentId = "-1", IList<OrganizationUser> OUList = null)
         {
             IList<OrganizationUser> oul = null;
             if (OUList == null)
                 oul = new List<OrganizationUser>();
             else
                 oul = OUList;
-            var organizationList = GetParentOrganization(request, organization);
+            var organizationList = GetParentOrganization(currentUserId, request, ParentId);
             foreach (var line in organizationList)
             {
                 var ou = new OrganizationUser
@@ -134,29 +135,126 @@ namespace MagicBox.BusinessLogic
                     Activated = line.Activated
                 };
                 //加载下级
-                GetTreeOrganization(request, ou.children, line.Code);
+                GetTreeOrganization(currentUserId, request, line.Code, ou.children);
                 oul.Add(ou);
             }
 
             return oul;
         }
 
+        public static IList<IOrganization> GetOrganizations(int currentUserId, string organizationCode = "-1")
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "Code";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = organizationCode;
+            con.Relationship = Relationship.AND;
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+            }
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IOrganization>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            return result.BusinessObjects;
+        }
+
+        public static IList<OrganizationUser> GetParent(int currentUserId, string organizationCode = "-1")
+        {
+            IList<OrganizationUser> oul = new List<OrganizationUser>();
+            var organizationList = GetOrganizations(currentUserId, organizationCode);
+            foreach (var line in organizationList)
+            {
+                var ou = new OrganizationUser
+                {
+                    code = line.Code,
+                    name = line.Name,
+                    parent = line.ParentId,
+                    type = "Organization",
+                    remark = line.Remarks,
+                    Activated = line.Activated
+                };
+                //加载下级
+                GetTreeOrganization(currentUserId, line.Code, ou.children);
+                oul.Add(ou);
+            }
+            return oul;
+        }
+
+        public static IList<OrganizationUser> GetTreeOrganization(int currentUserId, string ParentId = "-1", IList<OrganizationUser> OUList = null)
+        {
+            IList<OrganizationUser> oul;
+            if (OUList == null)
+                oul = new List<OrganizationUser>();
+            else
+                oul = OUList;
+            var organizationList = GetParentOrganization(currentUserId, ParentId);
+            foreach (var line in organizationList)
+            {
+                var ou = new OrganizationUser
+                {
+                    code = line.Code,
+                    name = line.Name,
+                    parent = line.ParentId,
+                    type = "Organization",
+                    remark = line.Remarks,
+                    Activated = line.Activated
+                };
+                //加载下级
+                GetTreeOrganization(currentUserId, line.Code, ou.children);
+                oul.Add(ou);
+            }
+
+            return oul;
+        }
+
+        /// <summary>
+        /// 根据父项代码获取组织
+        /// </summary>
+        /// <param name="ParentId"></param>
+        /// <returns></returns>
+        public static IList<IOrganization> GetParentOrganization(int currentUserId, string ParentId = "-1")
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "ParentId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = ParentId;
+            con.Relationship = Relationship.AND;
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+            }
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IOrganization>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            return result.BusinessObjects;
+        }
 
 
         /// <summary>
         /// 获取树形组织机构App
         /// </summary>
         /// <param name="OUList"></param>
-        /// <param name="organization"></param>
+        /// <param name="ParentId"></param>
         /// <returns></returns>
-        public static IList<OrganizationUser> GetTreeOrganizationApp(IList<OrganizationUser> OUList = null, string organization = "-1")
+        public static IList<OrganizationUser> GetTreeOrganizationApp(int currentUserId, WebApiRequest request, IList<OrganizationUser> OUList = null, string ParentId = "-1")
         {
             IList<OrganizationUser> oul = null;
             if (OUList == null)
                 oul = new List<OrganizationUser>();
             else
                 oul = OUList;
-            var organizationList = GetParentOrganization(null, organization);
+            var organizationList = GetParentOrganization(currentUserId, request, ParentId);
             foreach (var line in organizationList)
             {
                 var ou = new OrganizationUser
@@ -169,7 +267,7 @@ namespace MagicBox.BusinessLogic
                     Activated = line.Activated
                 };
                 //加载下级
-                GetTreeOrganization(null, ou.children, line.Code);
+                GetTreeOrganization(currentUserId, request, line.Code, ou.children);
                 oul.Add(ou);
             }
 
@@ -178,22 +276,51 @@ namespace MagicBox.BusinessLogic
         /// <summary>
         /// 根据父项代码获取组织
         /// </summary>
-        /// <param name="organizationCode"></param>
+        /// <param name="ParentId"></param>
         /// <returns></returns>
-        public static IList<IOrganization> GetParentOrganization(WebApiRequest request, string organizationCode = "-1")
+        public static IList<IOrganization> GetParentOrganization(int currentUserId, WebApiRequest request, string ParentId = "-1")
         {
-            var oul = new List<OrganizationUser>();
             var cri = new Criteria();
-            var con = cri.Conditions.New();
-            con.FieldName = "ParentId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = organizationCode;
-            con.Relationship = Relationship.AND;
-            //检索条件
-            var SearchCriteria = Newtonsoft.Json.JsonConvert.DeserializeObject<UICriteria>(request.Parameter.ToString());
-            //UI的检索条件转换成DI检索条件
-            MagicBoxSystemUtilities.CreateCriteria(cri, SearchCriteria);
-
+            if (ParentId != "-1")
+            {
+                //检索条件
+                cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                if (cri.Conditions.Where(key => key.FieldName == "ParentId").Count() > 0)
+                {
+                    var parentCon = cri.Conditions.Where(key => key.FieldName == "ParentId").FirstOrDefault();
+                    cri.Conditions.Remove(parentCon);
+                }
+                var lastCon = cri.Conditions.LastOrDefault();
+                if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                var con = cri.Conditions.New();
+                con.FieldName = "ParentId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = ParentId;
+                con.Relationship = Relationship.AND;
+            }
+            else
+            {
+                //检索条件
+                cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                if (cri.Conditions.Where(key => key.FieldName == "ParentId").Count() <= 0)
+                {
+                    var lastCon = cri.Conditions.LastOrDefault();
+                    lastCon.Relationship = Relationship.AND;
+                    var con = cri.Conditions.New();
+                    con.FieldName = "ParentId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = ParentId;
+                    con.Relationship = Relationship.AND;
+                }
+            }
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                var con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+            }
             var parser = new BusinessObjectParser();
             var result = parser.Search<IOrganization>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);

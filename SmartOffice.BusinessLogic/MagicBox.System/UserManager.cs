@@ -14,6 +14,7 @@ namespace MagicBox.BusinessLogic
     /// </summary>
     public class UserManager : MasterData<IUser>
     {
+        
         /// <summary>
         /// 登陆用户判断
         /// </summary>

@@ -28,14 +28,14 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new BorrowRequestManager();
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
             }
             catch (Exception ex)
             {
                 throw new MyHttpException(ex);
             }
         }
-        
+
         /// <summary>
         /// 获取冲销明细数据
         /// </summary>
@@ -57,28 +57,6 @@ namespace SmartOffice.Controllers
             }
         }
 
-
-        /// <summary>
-        /// 获取数据（客户主数据）
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]   
-        [HttpPost]
-        [Route("api/BorrowRequest/GetBorrowRequest")]
-        public WebApiResponse GetBorrowRequest(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BorrowRequestManager();
-                return manager.GetRecords(request, CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
         /// <summary>
         /// 保存
         /// </summary>
@@ -89,7 +67,7 @@ namespace SmartOffice.Controllers
         [Route("api/BorrowRequest/Save")]
         public WebApiResponse Save(BorrowRequest Entity)
         {
-            
+
             try
             {
                 var manager = new BorrowRequestManager();

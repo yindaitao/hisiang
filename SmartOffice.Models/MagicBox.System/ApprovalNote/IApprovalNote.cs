@@ -20,7 +20,17 @@ namespace MagicBox.Models
         /// 更新人名称
         /// </summary>
         System.String  Updator { get; set; }
-        
+
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String CompanyId { get; set; }
+
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String CompanyName { get; set; }
+
         /// <summary>
         /// 业务类型
         /// </summary>

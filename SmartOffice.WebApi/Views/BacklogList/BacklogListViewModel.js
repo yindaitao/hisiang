@@ -33,21 +33,14 @@ define(['Enumerator', 'BacklogModel'],
             if (options.TaskType === "OpenPaymentList") {
                 //财务未支付的单据
                 self.searchTaskCondition = [
-                    { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" },
-                    { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" },
-                    { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", BracketCloseNum: "2" }
+                    { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y" }
                 ];
             }
             else {
                 if (app.user.isCFO() === "Y" || app.user.isCFO() === "Yes") {//是否是财务总监（复核的动作）
                     self.searchTaskCondition = [
-                        { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" },
-                        { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" },
-                        { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "N", BracketCloseNum: "2" }
+                        { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "N" }
                     ];
-                }
-                else {
-                    self.searchTaskCondition = [{ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" }];
                 }
             }
 
@@ -65,7 +58,7 @@ define(['Enumerator', 'BacklogModel'],
 
                     //gridView 加载数据
                     self.BacklogListGridView.dataLoading({
-                        url: "api/Backlog/GetRecordsAll",
+                        url: "api/Backlog/GetRecords",
                         model: myBlacklogModel.Backlog,
                         models: self.BacklogList,
                         data: {
@@ -110,10 +103,10 @@ define(['Enumerator', 'BacklogModel'],
                     var fieldName = columnName.Code;
 
                     self.searchTaskCondition.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                    
+
                     //gridView 加载数据
                     self.BacklogListGridView.dataLoading({
-                        url: "api/Backlog/GetRecordsAll",
+                        url: "api/Backlog/GetRecords",
                         model: myBlacklogModel.Blacklog,
                         models: self.BacklogList,
                         data: {

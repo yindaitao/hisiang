@@ -129,7 +129,6 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                     }, function (e) {
                         app.message(e);
                     });
-
                 } catch (e) {
                     app.message(e);
                 }

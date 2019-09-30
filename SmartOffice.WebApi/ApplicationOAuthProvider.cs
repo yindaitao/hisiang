@@ -123,6 +123,8 @@ namespace MagicBox.Providers
                 //cookie制授权
                 ClaimsIdentity cookieIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationType);
 
+                var companyId = user.CompanyId == null ? "" : user.CompanyId;
+                var companyName = user.CompanyName == null ? "" : user.CompanyName;
                 //存储授权会话的状态；此部分值在前端是可以看到的
                 AuthenticationProperties properties = new AuthenticationProperties(new Dictionary<string, string>()
                     {
@@ -130,8 +132,8 @@ namespace MagicBox.Providers
                         { "UserId", user.UserId.ToString() },
                         { "UserCode", user.UserCode.ToString() },
                         { "UserName", user.UserName.ToString() },
-                        { "CompanyId", user.CompanyId.ToString() },
-                        { "CompanyName",user.CompanyName.ToString() },
+                        { "CompanyId",companyId },
+                        { "CompanyName",companyName },
                         { "OrganizationCode", user.OrganizationCode.ToString() },
                         { "Organization", user.OrganizationCode.ToString() },
                         { "OrganizationName", user.OrganizationName.ToString() },

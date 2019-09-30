@@ -2,6 +2,7 @@
 using System;
 using System.Linq;
 using MagicBox.Models;
+using MagicBox.Common.WebApi;
 
 namespace MagicBox.BusinessLogic
 {
@@ -41,19 +42,49 @@ namespace MagicBox.BusinessLogic
             }
         }
 
-        ///// <summary>
-        ///// 对象保存时先进入审批流
-        ///// </summary>
-        ///// <param name="parser"></param>
-        ///// <param name="diEntity"></param>
-        ///// <param name="currentUserId"></param>
-        //public void Save(BusinessObjectParser parser, IDI diEntity, int currentUserId)
-        //{
-        //    if (parser == null) parser = new BusinessObjectParser();
+        /// <summary>
+        /// 获取当前分支的数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForCompany(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                var lastCon = cri.Conditions.LastOrDefault();
+                if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                var con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                con.Relationship = Relationship.AND;
+            }
+            var response = Search(cri);
+            return response;
+        }
 
-        //    SaveApprove(parser, diEntity, currentUserId);
-
-        //}
+        /// <summary>
+        /// 根据当前用户获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForCurrentUser(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            var lastCon = cri.Conditions.LastOrDefault();
+            if (lastCon != null) lastCon.Relationship = Relationship.AND;
+            var con = cri.Conditions.New();
+            con.FieldName = "CreatorId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = currentUserId;
+            con.Relationship = Relationship.AND;
+            var response = Search(cri);
+            return response;
+        }
 
     }
 }

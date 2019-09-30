@@ -128,8 +128,8 @@
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:BorrowRequest.CostTypeName
                                                                    ,bindTitle:'费用类型'
-                                                                   ,selectEvent:selectCostTypeNameEvent.bind(null,null),
-                                                                           changedEvent:changeCostTypeNameEvent"></my-inputselectbox>
+                                                                   ,selectEvent:selectCostTypeNameEvent.bind(BorrowRequest,BorrowRequest,null)
+                                                                   ,changedEvent:changeCostTypeNameEvent.bind(BorrowRequest,BorrowRequest)"></my-inputselectbox>
                                             </div>
                                         </div>
                                     </div>
@@ -150,8 +150,11 @@
                                         </div>
                                         <div class="col-sm-10">
                                             <div class="input-class">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:BorrowRequest.InvOrganizationName,bindTitle:'所属部门',selectEvent:OrganizationParentEvent,
-                                                changedEvent:OrganizationParentEvent"></my-inputselectbox>
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:BorrowRequest.InvOrganizationName
+                                                                   ,bindTitle:'所属部门'
+                                                                   ,selectEvent:selectDepartmentEvent.bind(BorrowRequest,BorrowRequest,null)
+                                                                   ,changedEvent:changeDepartmentEvent.bind(BorrowRequest,BorrowRequest)"></my-inputselectbox>
                                             </div>
                                         </div>
                                     </div>

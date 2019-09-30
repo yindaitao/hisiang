@@ -15,20 +15,27 @@ namespace MagicBox.BusinessLogic
     public abstract class MasterData<IDI> : ObjectData<IDI>
         where IDI : IBusinessObjectBase
     {
+
         /// <summary>
-        /// 启用公司组织机构的查询
+        /// 根据当前用户获取数据
         /// </summary>
         /// <param name="request"></param>
-        /// <param name="companyId"></param>
+        /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse GetRecords(WebApiRequest request, string companyId)
+        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            var con = cri.Conditions.New();
-            con.FieldName = "CompanyId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = companyId;
-            con.Relationship = Relationship.AND;
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                var lastCon = cri.Conditions.LastOrDefault();
+                if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                var con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                con.Relationship = Relationship.AND;
+            }
             var response = Search(cri);
             return response;
         }

@@ -32,27 +32,6 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
-
-        /// <summary>
-        /// 获取数据（待办主数据）
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/Backlog/GetRecordsAll")]
-        public WebApiResponse GetRecordsAll(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BacklogManager();
-                return manager.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
+        
     }
 }

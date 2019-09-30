@@ -232,7 +232,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                             app.register({
                                 modelId: modelId,
                                 modelType: ModelCode,
-                                htmlURL: "Views/Company/CompanyList.html",
+                                htmlURL: "MagicBox.System/Company/CompanyList.html",
                                 factory: CompanyListViewModel,
                                 initialize: function (mySelf) {
                                     mySelf.initialize();

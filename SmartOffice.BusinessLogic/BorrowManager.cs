@@ -16,24 +16,6 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class BorrowManager : DocumentData<Borrow>
     {
-        /// <summary>
-        /// 查询记录
-        /// 根据当前用户获取数据列表
-        /// </summary>
-        /// <param name="request">参数</param>
-        /// <param name="currentUserId">当前用户Id</param>
-        /// <returns>WebApiResponse</returns>
-        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
-        {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            var con = cri.Conditions.New();
-            con.FieldName = "CreatorId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = currentUserId;
-            con.Relationship = Relationship.AND;
-            var response = Search(cri);
-            return response;
-        }
 
         /// <summary>
         /// 获取冲销明细记录

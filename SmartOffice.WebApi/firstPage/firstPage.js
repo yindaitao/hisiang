@@ -161,7 +161,7 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
                     Conditions: self.searchTaskCondition
                 }
             };
-            var response = Common.Utilities.ajaxAsync("api/Backlog/GetRecordsAll", criteria);
+            var response = Common.Utilities.ajaxAsync("api/Backlog/GetRecords", criteria);
             if (response.RecordCount >= 1) {
                 self.taskCount._task(response.RecordCount);
             } else {
@@ -169,7 +169,7 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
             }
             //定时刷新
             self.interval = setInterval(function () {
-                response = Common.Utilities.ajaxAsync("api/Backlog/GetRecordsAll", criteria);
+                response = Common.Utilities.ajaxAsync("api/Backlog/GetRecords", criteria);
                 if (response.RecordCount >= 1) {
                     self.taskCount._task(response.RecordCount);
                 } else {

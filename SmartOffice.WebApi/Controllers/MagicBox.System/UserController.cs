@@ -23,15 +23,14 @@ namespace MagicBox.Controllers
         /// <param name="request"></param>
         /// <returns></returns>
         ///[Zip]
-        [Route("api/User/GetUsers")]
         [HttpPost]
+        [Route("api/User/GetUsers")]
         public WebApiResponse GetRecords(WebApiRequest request)
         {
             try
             {
                 var manager = new UserManager();
-                
-                return manager.GetRecords(request);
+                return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
             {

@@ -35,30 +35,7 @@ namespace SmartOffice.BusinessLogic
                 Logger.Writer(ex);
             }
         }
-
-        /// <summary>
-        /// 根据当前用户获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
-        {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            //超级管理员
-            if (currentUserId != 1)
-            {
-                var con = cri.Conditions.New();
-                con.FieldName = "CreatorId";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = currentUserId;
-                con.Relationship = Relationship.AND;
-            }
-            var response = Search(cri);
-            return response;
-        }
-
-
+        
         /// <summary>
         /// 添加单据
         /// 进审批流程

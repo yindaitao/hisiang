@@ -53,7 +53,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
 
                     //gridView 加载数据
                     self.BorrowRequestListGridView.dataLoading({
-                        url: "api/BorrowRequest/GetBorrowRequest",
+                        url: "api/BorrowRequest/GetRecords",
                         model: myBorrowRequestModel.BorrowRequest,
                         models: self.BorrowRequestList,
                         data: {
@@ -105,49 +105,6 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
             }
 
             /*=========================================================*/
-
-            //删除事件
-            self.deleteEvent = function () {
-                try {
-                    var line = self.BorrowRequestListGridView.selectedRow;
-                    if (line.Approve() === "Yes" && line.ApproveStatus() !== "Rejected") {
-                        app.message("单据已提交 不允许删除！");
-                        return;
-                    }
-                    app.loading(true);
-                    //获取选中行的 DocEntry
-                    var BorrowRequest = self.BorrowRequestListGridView.selectedRow;
-                    BorrowRequest.Closed = "Yes";
-                    BorrowRequest.Canceled = "Yes";
-                    BorrowRequest.UIStatus = "Delete";
-                    Common.Utilities.ajax("/api/BorrowRequest/Save", ko.toJSON(BorrowRequest), function (response) {
-                        if (response.RecordCount >= 1) {
-
-                            //gridView 加载数据
-                            self.BorrowRequestListGridView.dataLoading({
-                                url: "api/BorrowRequest/GetBorrowRequest",
-                                model: myBorrowRequestModel.BorrowRequest,
-                                models: self.BorrowRequestList,
-                                data: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: self.Conditions,
-                                    Sorts: [
-                                        { FieldName: "DocEntry", type: "Descending" }
-                                    ]
-                                },
-                            });
-                        }
-                        else {
-                            throw response.data;
-                        }
-                    }, function (e) {
-                        app.message(e);
-                    });
-
-                } catch (e) {
-                    app.message(e);
-                }
-            }
 
             //添加事件
             self.newEvent = function () {

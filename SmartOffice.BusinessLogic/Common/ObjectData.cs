@@ -33,11 +33,10 @@ namespace MagicBox.BusinessLogic
             try
             {
                 #region first save 审批之前保存
-                //审批前保存单据
-                var result = parser.Save<IDI>(diEntity);
-                if (result.ResultFlag == false)
+                var fristResult = Save(diEntity, currentUserId, parser);
+                if (fristResult.RecordCount <= 0)
                 {
-                    throw new Exception("提交业务对象时错误：" + result.ResultMessage);
+                    throw new Exception("提交业务对象时错误：" + fristResult.data.ToString());
                 }
                 #endregion
 
@@ -69,10 +68,10 @@ namespace MagicBox.BusinessLogic
                     //需要审批添加审核条件后，再进行保存 不需要审批空保存一边 监听时操作方便
                     (diEntity as IApprove).ApproveNoteEntry = approveOrderEntry;
                     diEntity.Status = emBusinessObjectStatus.Update;
-                    var businessObjectResult = parser.Save<IDI>(diEntity);
-                    if (businessObjectResult.ResultFlag == false)
+                    var businessObjectResult = Save(diEntity, currentUserId, parser);
+                    if (businessObjectResult.RecordCount <= 0)
                     {
-                        throw new Exception("提交业务对象时错误：" + businessObjectResult.ResultMessage);
+                        throw new Exception("提交业务对象时错误：" + businessObjectResult.data.ToString());
                     }
                     #endregion
                 }

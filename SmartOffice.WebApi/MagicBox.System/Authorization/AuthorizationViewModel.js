@@ -3,15 +3,11 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        //OrganizationModel: "MagicBox.System/Models/OrganizationModel",
-        //MenuModel: "MagicBox.System/Models/MenuModel",
-        //AuthorizationModel: "MagicBox.System/Models/AuthorizationModel",
-        //AuthorizationMenuModel: "MagicBox.System/Models/AuthorizationMenuModel",
     },
 });
-define(['Enumerator', /*'OrganizationModel', 'MenuModel', 'AuthorizationModel', 'AuthorizationMenuModel',*/
+define(['Enumerator', 
     '/components/MagicBox/tree/js/tree.js'],
-    function (Enumerator/*, OrganizationModel, MenuModel, AuthorizationModel, AuthorizationMenuModel*/) {
+    function (Enumerator) {
         return function AuthorizationViewModel(app, options) {
             var self = this;
 
