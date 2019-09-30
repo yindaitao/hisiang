@@ -30,7 +30,28 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new BusinesstravelManager();
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取当前用户的差旅报销余额
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Businesstravel/GetBuainessTravelBalance")]
+        public WebApiResponse GetBuainessTravelBalance(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BusinesstravelManager();
+                return manager.GetBuainessTravelBalance(CurrentUserId);
             }
             catch (Exception ex)
             {

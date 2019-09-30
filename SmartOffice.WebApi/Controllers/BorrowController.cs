@@ -37,6 +37,27 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 获取当前用户未清的余额
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Borrow/GetBorrowBalance")]
+        public WebApiResponse GetBorrowBalance(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BorrowManager();
+                return manager.GetBorrowBalance(CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取冲销明细数据
         /// </summary>
         /// <param name="request"></param>
@@ -85,7 +106,7 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
-       
+
         /// <summary>
         /// 获取数据
         /// </summary>

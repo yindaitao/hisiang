@@ -34,14 +34,6 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                 isCFO: ko.observable(),//是否首席财务官
             };
 
-            //系统设置
-            self.SystemSetting = ko.observable();
-
-            //待办事项
-            self.OpenHandlingTasks = ko.computed(function () {
-                return 0;
-            });
-
             //当前显示的窗体的List
             self.OpenWindows = ko.observableArray();
 

@@ -18,6 +18,28 @@ namespace SmartOffice.BusinessLogic
     {
 
         /// <summary>
+        /// 获取当前用户未清的借款
+        /// </summary>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetBorrowBalance(int currentUserId)
+        {
+            var sql = $@"Select SUM(ISNULL(T0.OpenAmount,0)) OpenAmount
+                        From Borrow T0
+	                        INNER JOIN BorrowRequest T1 On T0.BaseType = T1.ObjType And T0.BaseEntry = T1.DocEntry
+                        where T0.Canceled = 'N'
+	                        And T1.CreatorId = {currentUserId}";
+            var parser = new BusinessObjectParser();
+            var result = parser.ExecuteScalar(sql);
+            var balance = Convert.ToDecimal(string.IsNullOrEmpty(result.ToString()) ? "0" : result.ToString());
+            return new WebApiResponse
+            {
+                RecordCount = 1,
+                data = balance
+            };
+        }
+
+        /// <summary>
         /// 获取冲销明细记录
         /// </summary>
         /// <param name="request">参数</param>

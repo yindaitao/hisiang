@@ -30,11 +30,17 @@ namespace SmartOffice.BusinessLogic
             {
                 if (user.IsCFO == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes || user.IsFinance == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
-                    return GetRecordsForCompany(request, currentUserId);
+                    var lastCon = cri.Conditions.LastOrDefault();
+                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                    var con = cri.Conditions.New();
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = 0;
+                    return GetRecordsForCompany(cri, currentUserId);
                 }
                 else
                 {
-                    return GetRecordsForCurrentUser(request, currentUserId);
+                    return GetRecordsForCurrentUser(cri, currentUserId);
                 }
             }
             var response = Search(cri);
@@ -47,9 +53,8 @@ namespace SmartOffice.BusinessLogic
         /// <param name="request"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        private WebApiResponse GetRecordsForCompany(WebApiRequest request, int currentUserId)
+        private WebApiResponse GetRecordsForCompany(Criteria cri, int currentUserId)
         {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             var user = UserManager.GetUser(currentUserId);
             if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
             {
@@ -71,9 +76,8 @@ namespace SmartOffice.BusinessLogic
         /// <param name="request"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        private WebApiResponse GetRecordsForCurrentUser(WebApiRequest request, int currentUserId)
+        private WebApiResponse GetRecordsForCurrentUser(Criteria cri, int currentUserId)
         {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             var lastCon = cri.Conditions.LastOrDefault();
             if (lastCon != null) lastCon.Relationship = Relationship.AND;
             var con = cri.Conditions.New();

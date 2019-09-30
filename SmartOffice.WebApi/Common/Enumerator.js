@@ -168,6 +168,7 @@ var Enumerator = {
         { Code: "OtherMoneyPay", Name: "其他现金支付", },
         { Code: "OtherBankPay", Name: "其他银行汇款", },
     ]),
+
     //还款方式
     emRePayType: ko.observableArray([
         { Code: "支付宝还款", Name: "支付宝还款", },
@@ -176,6 +177,13 @@ var Enumerator = {
         { Code: "现金还款", Name: "现金还款", },
         { Code: "薪资抵扣", Name: "薪资抵扣", },
         { Code: "奖金抵扣", Name: "奖金抵扣", },
+    ]),
+
+    //支付方式
+    emPaymentType: ko.observableArray([
+        { Code: "Company", Name: "公司账户", },
+        { Code: "OtherCash", Name: "备用金-现金", },
+        { Code: "OtherBank", Name: "备用金-银行", },
     ]),
 
     //报表参数类型

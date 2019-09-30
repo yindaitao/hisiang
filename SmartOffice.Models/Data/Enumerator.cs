@@ -43,6 +43,26 @@ namespace SmartOffice
         /// <summary>
         /// 支付方式
         /// </summary>
+        public enum emPaymentType
+        {
+
+            [Value("C")]
+            [Description("公司账户")]
+            Company,
+
+            [Value("OC")]
+            [Description("备用金-现金")]
+            OtherCash,
+
+            [Value("OB")]
+            [Description("备用金-银行")]
+            OtherBank,
+
+        }
+
+        /// <summary>
+        /// 支付方式
+        /// </summary>
         public enum emFenTanType
         {
 

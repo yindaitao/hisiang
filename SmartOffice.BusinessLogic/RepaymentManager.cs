@@ -84,19 +84,19 @@ namespace SmartOffice.BusinessLogic
                                 {
                                     _entityBorrow.OpenAmount = Convert.ToDecimal("0");
                                 }
-                                if (String.IsNullOrEmpty(_entityBorrow.CloseAmount.ToString()))
-                                {
-                                    _entityBorrow.CloseAmount = Convert.ToDecimal("0");
-                                }
-                                _entityBorrow.CloseAmount = Convert.ToDecimal(_entityBorrow.CloseAmount) + Convert.ToDecimal(item.Amount);//已清金额
-                                _entityBorrow.OpenAmount = Convert.ToDecimal(_entityBorrow.Amount) - Convert.ToDecimal(_entityBorrow.CloseAmount);//未清金额
+                                //if (String.IsNullOrEmpty(_entityBorrow.CloseAmount.ToString()))
+                                //{
+                                //    _entityBorrow.CloseAmount = Convert.ToDecimal("0");
+                                //}
+                                //_entityBorrow.CloseAmount = Convert.ToDecimal(_entityBorrow.CloseAmount) + Convert.ToDecimal(item.Amount);//已清金额
+                                _entityBorrow.OpenAmount = Convert.ToDecimal(_entityBorrow.Amount) - Convert.ToDecimal(_entityBorrow.OpenAmount);//未清金额
                                 if (_entityBorrow.OpenAmount <= 0)
                                 {
                                     //还款完成
-                                    _entityBorrow.isBack = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                    //_entityBorrow.isBack = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                                     _entityBorrow.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                     _entityBorrow.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                    _entityBorrow.ItemStatus = Enumerator.emItemStatus.Close;
+                                    //_entityBorrow.ItemStatus = Enumerator.emItemStatus.Close;
                                 }
                                 var _retSaveBorrow = parser.Save<IBorrow>(_entityBorrow);
                                 if (!_retSaveBorrow.ResultFlag) { throw new Exception("错误:" + _retSaveBorrow.ResultMessage); }

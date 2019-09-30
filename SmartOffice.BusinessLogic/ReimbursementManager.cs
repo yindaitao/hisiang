@@ -33,6 +33,29 @@ namespace SmartOffice.BusinessLogic
             var response = Search(cri);
             return response;
         }
+
+        /// <summary>
+        /// 获取当前用户未清的报销金额
+        /// </summary>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetReimburementBalance(int currentUserId)
+        {
+            var sql = $@"Select SUM(ISNULL(T0.Amount,0)) Amount
+                                    From Reimbursement T0
+	                                    INNER JOIN ReimbursementRequest T1 On T0.BaseType = T1.ObjType And T0.BaseEntry = T1.DocEntry
+                                    where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
+	                                    And T1.CreatorId = {currentUserId}";
+            var parser = new BusinessObjectParser();
+            var result = parser.ExecuteScalar(sql);
+            var balance = Convert.ToDecimal(string.IsNullOrEmpty(result.ToString()) ? "0" : result.ToString());
+            return new WebApiResponse
+            {
+                RecordCount = 1,
+                data = balance
+            };
+        }
+
         /// <summary>
         /// 作废、完结操作
         /// </summary>
@@ -82,19 +105,19 @@ namespace SmartOffice.BusinessLogic
                                 {
                                     _entityBorrow.OpenAmount = Convert.ToDecimal("0");
                                 }
-                                if (String.IsNullOrEmpty(_entityBorrow.CloseAmount.ToString()))
-                                {
-                                    _entityBorrow.CloseAmount = Convert.ToDecimal("0");
-                                }
-                                _entityBorrow.CloseAmount = Convert.ToDecimal(_entityBorrow.CloseAmount) + Convert.ToDecimal(item.Amount);//已清金额
-                                _entityBorrow.OpenAmount = Convert.ToDecimal(_entityBorrow.Amount) - Convert.ToDecimal(_entityBorrow.CloseAmount);//未清金额
+                                //if (String.IsNullOrEmpty(_entityBorrow.CloseAmount.ToString()))
+                                //{
+                                //    _entityBorrow.CloseAmount = Convert.ToDecimal("0");
+                                //}
+                                //_entityBorrow.CloseAmount = Convert.ToDecimal(_entityBorrow.CloseAmount) + Convert.ToDecimal(item.Amount);//已清金额
+                                _entityBorrow.OpenAmount = Convert.ToDecimal(_entityBorrow.Amount) - Convert.ToDecimal(_entityBorrow.OpenAmount);//未清金额
                                 if (_entityBorrow.OpenAmount <= 0)
                                 {
                                     //还款完成
-                                    _entityBorrow.isBack = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                    //_entityBorrow.isBack = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                                     _entityBorrow.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                     _entityBorrow.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                    _entityBorrow.ItemStatus = Enumerator.emItemStatus.Close;
+                                    //_entityBorrow.ItemStatus = Enumerator.emItemStatus.Close;
                                 }
                                 var _retSaveBorrow = parser.Save<IBorrow>(_entityBorrow);
                                 if (!_retSaveBorrow.ResultFlag) { throw new Exception("错误:" + _retSaveBorrow.ResultMessage); }

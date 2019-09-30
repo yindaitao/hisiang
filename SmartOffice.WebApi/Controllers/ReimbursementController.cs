@@ -15,7 +15,6 @@ namespace SmartOffice.Controllers
     public class ReimbursementController : ApiControllerManager
     {
 
-
         /// <summary>
         /// 获取数据（报销类型）
         /// </summary>
@@ -29,7 +28,26 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ReimbursementManager();
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取当前用户的报销余额
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Reimbursement/GetReimbursementBalance")]
+        public WebApiResponse GetReimbursementBalance()
+        {
+            try
+            {
+                var manager = new ReimbursementManager();
+                return manager.GetReimburementBalance(CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -54,52 +72,11 @@ namespace SmartOffice.Controllers
                 {
                     return manager.Save(Entity, CurrentUserId, 1);//作废处理
                 }
-                if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No&&Entity.Closed== MagicBox.Core.Data.Enumerator.emYesOrNo.Yes&&Entity.DocStatus== MagicBox.Core.Data.Enumerator.emDocStatus.Close)
+                if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No && Entity.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && Entity.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close)
                 {
                     return manager.Save(Entity, CurrentUserId, 2);//完结处理
                 }
                 return manager.Save(Entity, CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-        /// <summary>
-        /// 获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/Reimbursement/GetReimbursements")]
-        public WebApiResponse GetRecords(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new ReimbursementManager();
-                return manager.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/Reimbursement/GetReimbursementDetail")]
-        public WebApiResponse GetReimbursementDetail(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new ReimbursementManager();
-                return manager.GetRecords(request);
             }
             catch (Exception ex)
             {

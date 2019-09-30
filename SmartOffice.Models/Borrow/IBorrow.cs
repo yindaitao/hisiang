@@ -20,31 +20,16 @@ namespace SmartOffice.Models
         /// 更新人名称
         /// </summary>
         System.String  Updator { get; set; }
-
-        /// <summary>
-        /// 标记审批中
-        /// </summary>
-        Enumerator.emYesOrNo _IsApproving { get; set; }
-
-        /// <summary>
-        /// 支付方式
-        /// </summary>
-        Enumerator.emPayType  PayType { get; set; }
         
         /// <summary>
-        /// 账号
+        /// 付费的客户公司Id
         /// </summary>
-        System.String  AccountNumber { get; set; }
+        System.String  CompanyId { get; set; }
         
         /// <summary>
-        /// 受理单位(银行)
+        /// 付费的客户公司
         /// </summary>
-        System.String  AcceptingUnit { get; set; }
-        
-        /// <summary>
-        /// 最终状态
-        /// </summary>
-        Enumerator.emFinalState  FinalState { get; set; }
+        System.String  CompanyName { get; set; }
         
         /// <summary>
         /// 部门编码
@@ -57,7 +42,22 @@ namespace SmartOffice.Models
         System.String  OrganizationName { get; set; }
         
         /// <summary>
-        /// 还款时间
+        /// 标记审批中
+        /// </summary>
+        Enumerator.emYesOrNo  _IsApproving { get; set; }
+        
+        /// <summary>
+        /// 支付方式
+        /// </summary>
+        Enumerator.emPayType  PayType { get; set; }
+        
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState  FinalState { get; set; }
+        
+        /// <summary>
+        /// 预计还款时间
         /// </summary>
         System.DateTime?  BackDate { get; set; }
         
@@ -92,34 +92,14 @@ namespace SmartOffice.Models
         System.String  InvOrganizationName { get; set; }
         
         /// <summary>
-        /// 单据还款状态
-        /// </summary>
-        Enumerator.emItemStatus  ItemStatus { get; set; }
-        
-        /// <summary>
         /// 未清金额
         /// </summary>
         System.Decimal  OpenAmount { get; set; }
         
         /// <summary>
-        /// 已清金额
-        /// </summary>
-        System.Decimal  CloseAmount { get; set; }
-        
-        /// <summary>
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
-        
-        /// <summary>
-        /// 是否还款
-        /// </summary>
-        Enumerator.emYesOrNo  isBack { get; set; }
-        
-        /// <summary>
-        /// 还款说明
-        /// </summary>
-        System.String  BackRemark { get; set; }
         
         /// <summary>
         /// 基础单据类型
@@ -147,63 +127,53 @@ namespace SmartOffice.Models
         System.String  InspectUserName { get; set; }
         
         /// <summary>
-        /// 付费的客户公司Id
-        /// </summary>
-        System.String  CompanyId { get; set; }
-        
-        /// <summary>
-        /// 付费的客户公司
-        /// </summary>
-        System.String  CompanyName { get; set; }
-
-        /// <summary>
         /// 审批次数
         /// </summary>
-        System.Int32 ApprovalCount { get; set; }
-
+        System.Int32  ApprovalCount { get; set; }
+        
         /// <summary>
-        /// 原始单据编号
+        /// 支付方式
         /// </summary>
-        System.Int32? OriginalDocEntry { get; set; }
-
+        Enumerator.emPaymentType  PaymentType { get; set; }
+        
         /// <summary>
         /// 凭证号
         /// </summary>
-        System.String VoucherNo { get; set; }
-
+        System.String  VoucherNo { get; set; }
+        
         /// <summary>
         /// 受理银行
         /// </summary>
-        System.String BankCode { get; set; }
-
+        System.String  BankCode { get; set; }
+        
         /// <summary>
         /// 受理银行
         /// </summary>
-        System.String BankName { get; set; }
-
+        System.String  BankName { get; set; }
+        
         /// <summary>
         /// 银行账户
         /// </summary>
-        System.String BankAccount { get; set; }
-
+        System.String  BankAccount { get; set; }
+        
         /// <summary>
         /// 手续费币种
         /// </summary>
-        System.String CommiessionCurrency { get; set; }
-
+        System.String  CommiessionCurrency { get; set; }
+        
         /// <summary>
         /// 手续费
         /// </summary>
-        System.Decimal Commiession { get; set; }
-
+        System.Decimal  Commiession { get; set; }
+        
         /// <summary>
         /// 支付水单
         /// </summary>
-        System.String Attachments { get; set; }
-
+        System.String  Attachments { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }

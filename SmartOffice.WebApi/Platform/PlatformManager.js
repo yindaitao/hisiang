@@ -44,12 +44,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
             self.CompanyName = ko.observable("麦哲克");
 
             //用户名
-            self.userName = ko.computed(function () {
-                var userNameHtml = app.user.userName();
-                if (app.OpenHandlingTasks() > 0)
-                    userNameHtml = userNameHtml + " " + "<span class='badge'>" + app.OpenHandlingTasks() + "</span>";
-                return userNameHtml;
-            });
+            self.userName = app.user.userName;
 
             //当前打开的窗体
             self.openWindows = ko.computed(function () {
