@@ -235,7 +235,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                         }
                         if (Common.Utilities.isEmpty(self.BorrowRequest.PayType())) {
                             app.message("请选择支付方式");
-                            return false; 
+                            return false;
                         }
                         if (Common.Utilities.isEmpty(self.BorrowRequest.CostTypeName())) {
                             app.message("请输选择费用类型");
@@ -380,20 +380,19 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                 /////////////所属公司/////////////////////////////////////////////////////////
                 {
                     //获取公司
-                    self.selectOrganizationNameEvent = function (line, conditions) {
+                    self.selectCompanyEvent = function (obj, conditions, arg1, arg2, arg3) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                             ];
-                            //if (conditions) {
-                            //    conds = conditions;
-                            //}
+                            if (conditions) {
+                                conds = conditions;
+                            }
                             var args = {
                                 url: "api/BusinessPartner/GetRecords",
                                 isSingle: true,
                                 title: "所属公司",
-                                searchField: "名称",
+                                searchField: "公司简称",
                                 primaryKey: "InvCompanyName",
                                 init: {
                                     fields: [
@@ -405,23 +404,23 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.BPCode = ko.observable(entity.BPCode);
                                     myself.BPName = ko.observable(entity.BPName);
-                                    myself.Name = ko.observable(entity.Name);
+                                    myself.ShortName = ko.observable(entity.ShortName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    self.BorrowRequest.InvCompanyId(selectedData.DocEntry);
-                                    self.BorrowRequest.InvCompanyName(selectedData.BPName);
+                                    obj.InvCompanyId(selectedData.BPCode);
+                                    obj.InvCompanyName(selectedData.BPName);
                                 },
                                 noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.InvCompanyId(null);
+                                        obj.InvCompanyName(null);
+                                    }
                                 }
                             };
                             Common.ChooseFormList.show(app, args);
@@ -431,32 +430,37 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                     };
 
                     //执行人的值改变时触发
-                    self.changeOrganizationNameEvent = function (line, value) {
+                    self.changeCompanyEvent = function (obj, value, arg1, arg2, arg3) {
                         try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
+                                return;
+                            }
                             app.loading(true);
                             var conditions = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "ShortName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
+                                    Conditions: conditions
+                                }
                             };
                             var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.InvCompanyId(response.data[0].InvCompanyId);
-                                    line.InvCompanyName(response.data[0].InvCompanyName);
+                                    obj.InvCompanyId(response.data[0].BPCode);
+                                    obj.InvCompanyName(response.data[0].BPName);
                                 } else {
-                                    self.selectOrganizationNameEvent(line, conditions)
+                                    self.selectCompanyEvent(obj, conditions);
                                 }
                             } else {
-                                line.InvCompanyId(null);
-                                line.InvCompanyName(null);
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

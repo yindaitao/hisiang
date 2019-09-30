@@ -108,8 +108,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                     app.loading(true);
                     //获取选中行的 DocEntry
                     var BusinessPartner = self.BusinessPartnerListGridView.selectedRow;
-
-                    BusinessPartner.UIStatus = "Delete";
+                    BusinessPartner.UIStatus("Delete");
                     Common.Utilities.ajax("/api/BusinessPartner/Save", ko.toJSON(BusinessPartner), function (response) {
                         if (response.RecordCount >= 1) {
 
@@ -121,9 +120,6 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                                 data: {
                                     LoadChildren: "NoLoad",
                                     Conditions: self.Conditions,
-                                    Sorts: [
-                                        { FieldName: "DocEntry", type: "Descending" }
-                                    ]
                                 },
                             });
                         }
@@ -181,9 +177,6 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: conds,
-                            //Sorts: [
-                            //    { FieldName: "DocEntry", type: "Descending" }
-                            //]
                         }
                     });
                 } catch (e) {
@@ -204,9 +197,6 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
 
                             LoadChildren: "NoLoad",
                             Conditions: cons,
-                            Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
-                            ]
                         },
                     });
                 } catch (e) {

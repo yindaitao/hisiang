@@ -140,8 +140,8 @@
                                         <div class="col-sm-10">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:BorrowRequest.InvCompanyName,bindTitle:'所属公司'
-                                                                   ,selectEvent:selectOrganizationNameEvent.bind(null,null)
-                                                                    ,changedEvent:changeOrganizationNameEvent"></my-inputselectbox>
+                                                                   ,selectEvent:selectCompanyEvent.bind(BorrowRequest,BorrowRequest,null)
+                                                                    ,changedEvent:changeCompanyEvent.bind(BorrowRequest,BorrowRequest)"></my-inputselectbox>
                                         </div>
                                     </div>
                                     <div class="row">
