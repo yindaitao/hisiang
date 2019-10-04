@@ -385,18 +385,19 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                     }
                 }
 
-                //支付方式
-                self.PayTypeSelectChange = function (e) {
-                    if (self.Borrow.PayType() !== undefined && self.Borrow.PayType() !== "银行转账") {
-                        self.Borrow.AcceptingUnit(self.Borrow.PayType());
+                self.OtherCash = ko.observable(false);
+                self.PaymentTypeChangeEvent = function (value) {
+                    try {
+                        console.log(value);
+                        if (value === "OtherCash") {
+                            self.OtherCash(true);
+                        } else {
+                            self.OtherCash(false);
+                        }
+                    } catch (e) {
+                        app.message(e);
                     }
-                    else {
-                        self.Borrow.AcceptingUnit("");
-                        self.Borrow.AccountNumber("");
-                    }
-                };
-
-                self.PaymentTypeChangeEvent = function () { }
+                }
 
             }
 
