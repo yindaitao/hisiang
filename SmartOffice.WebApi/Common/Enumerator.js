@@ -54,12 +54,13 @@ var Enumerator = {
         { Code: "Common", Name: "公共项", },
     ]),
 
-    //所属类型
-    emDTCostType: ko.observableArray([
+    //费用类型
+    emCostType: ko.observableArray([
         { Code: "Person", Name: "私人费用", },
         { Code: "Share", Name: "分摊费用", },
         { Code: "Other", Name: "部门费用", },
         { Code: "Internal", Name: "内部往来费用", },
+        { Code: "BackupCash", Name: "备用金", },
     ]),
 
     //支出类型

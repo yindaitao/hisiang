@@ -1177,11 +1177,11 @@ define([], function () {
 			}, self.AdvancePayDate);
 			
 			//费用类型Code
-			self.CostTypeCode = ko.observable(entity.CostTypeCode);
-			self.CostTypeCode.subscribe(function (oldValue) {
+            self.CostTypeCode = ko.observable(entity.CostTypeCode);
+            self.CostTypeCode.subscribe(function (oldValue) {
 				//todo
-			}, self.CostTypeCode, "beforeChange");
-			self.CostTypeCode.subscribe(function (newValue) {
+            }, self.CostTypeCode, "beforeChange");
+            self.CostTypeCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -1189,14 +1189,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.CostTypeCode);
+            }, self.CostTypeCode);
 			
 			//费用类型名称
-			self.CostTypeName = ko.observable(entity.CostTypeName);
-			self.CostTypeName.subscribe(function (oldValue) {
+            self.CostTypeName = ko.observable(entity.CostTypeName);
+            self.CostTypeName.subscribe(function (oldValue) {
 				//todo
-			}, self.CostTypeName, "beforeChange");
-			self.CostTypeName.subscribe(function (newValue) {
+            }, self.CostTypeName, "beforeChange");
+            self.CostTypeName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -1204,7 +1204,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.CostTypeName);
+            }, self.CostTypeName);
 			
 			//所属公司Id
 			self.InvCompanyId = ko.observable(entity.InvCompanyId);

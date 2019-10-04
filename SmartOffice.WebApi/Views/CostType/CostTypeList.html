@@ -17,9 +17,10 @@
                                             ,newEvent:newEvent
                                             ,deleteEvent:deleteEvent
                                             ,searchEvent:searchEvent
-                                            
                                             ,isSave:isSave
-                                            ,saveEvent:saveEvent"></my-listfromtoolbar>
+                                            ,saveEvent:saveEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
                         <hr>
 
 
@@ -32,10 +33,15 @@
                                             <th width="23">
                                                 <input type="checkbox">
                                             </th>
-                                            <th width="80" data-field="CostTypeCode">代码</th>
-                                            <th width="80" data-field="CostTypeName">名称</th>
-                                            <!--<th width="100" data-field="DataType">支出类型</th>-->
+                                            <th width="60" data-field="Code">代码</th>
+                                            <th width="80" data-field="Name">名称</th>
+                                            <th width="100" data-field="Type" data-emtype="Yes" data-emname="emCostType">支出类型</th>
                                             <th width="120" data-field="Remarks">备注</th>
+                                            <th width="80" data-field="Activated" data-emtype="Yes" data-emname="emYesOrNo">可用</th>
+                                            <th width="80" data-field="Creator">创建人</th>
+                                            <th width="80" data-field="CreateDate">创建时间</th>
+                                            <th width="80" data-field="Updator">修改人</th>
+                                            <th width="80" data-field="UpdateDate">修改时间</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:CostTypeList">
@@ -44,32 +50,32 @@
                                             <th width="23">
                                                 <input type="checkbox" data-bind="checked:Choosed">
                                             </th>
-
-                                            <td width="80">
-                                                <!--ko if:(UIStatus()==='New')-->
+                                            <td width="60">
                                                 <input type="text" placeholder="代码" class="form-control input-sm"
-                                                       data-bind="value:CostTypeCode,valueUpdate: 'afterkeydown'">
-                                                <!-- /ko -->
-                                                <!--ko if:(UIStatus()!=='New')-->
-                                                <input type="text" placeholder="代码" class="form-control input-sm"
-                                                       data-bind="value:CostTypeCode,valueUpdate: 'afterkeydown'" disabled="disabled">
-                                                <!-- /ko -->
+                                                       data-bind="value:Code,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
                                             </td>
                                             <td width="80">
                                                 <input type="text" placeholder="类型名字" class="form-control input-sm"
-                                                       data-bind="value:CostTypeName,valueUpdate: 'afterkeydown'">
+                                                       data-bind="value:Name,valueUpdate: 'afterkeydown'">
                                             </td>
-                                            <!--<td width="100">
+                                            <td width="100">
                                                 <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emDTCostType,optionsText:'Name',optionsValue:'Code',value:DataType" />
-                                            </td>-->
+                                                        data-bind="options:Enumerator.emCostType,optionsText:'Name',optionsValue:'Code',value:Type" />
+                                            </td>
                                             <td width="120">
                                                 <input type="text" placeholder="备注" class="form-control input-sm"
                                                        data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
                                             </td>
 
+                                            <td width="80">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
+                                            </td>
 
-
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="60" data-bind="text:CreateDate"></td>
+                                            <td width="60" data-bind="text:Updator"></td>
+                                            <td width="60" data-bind="text:UpdateDate"></td>
                                         </tr>
                                     </tbody>
                                 </table>

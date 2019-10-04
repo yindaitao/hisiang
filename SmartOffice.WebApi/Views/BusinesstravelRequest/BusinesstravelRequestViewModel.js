@@ -1131,26 +1131,26 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                     isSingle: true,
                                     title: "费用类型",
                                     searchField: "名称",
-                                    primaryKey: "CostTypeName",
+                                    primaryKey: "Name",
                                     init: {
                                         fields: [
-                                            { name: "CostTypeCode", description: "费用编码", width: 80 },
-                                            { name: "CostTypeName", description: "费用名称", width: 250 }
+                                            { name: "Code", description: "费用编码", width: 80 },
+                                            { name: "Name", description: "费用名称", width: 250 }
                                         ]
                                     },
                                     model: function (entity) {
                                         var myself = this;
                                         myself.Choosed = ko.observable(false);
-                                        myself.CostTypeCode = ko.observable(entity.CostTypeCode);
-                                        myself.CostTypeName = ko.observable(entity.CostTypeName);
+                                        myself.Code = ko.observable(entity.Code);
+                                        myself.Name = ko.observable(entity.Name);
                                     },
                                     searchCriteria: {
                                         LoadChildren: "NoLoad",
                                         Conditions: conds
                                     },
                                     selectedCallBack: function (selectedData) {
-                                        self.BusinesstravelRequest.CostTypeCode(selectedData.CostTypeCode);
-                                        self.BusinesstravelRequest.CostTypeName(selectedData.CostTypeName);
+                                        self.BusinesstravelRequest.CostTypeCode(selectedData.Code);
+                                        self.BusinesstravelRequest.CostTypeName(selectedData.Name);
                                     },
                                     noSelectedValueCallBack: function () {
                                         //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1184,10 +1184,10 @@ define(['Enumerator', 'BusinesstravelRequestModel', 'ChooseFormList', 'ImageList
                                 var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
                                     if (response.RecordCount === 1) {
-                                        line.CostTypeCode(response.data[0].CostTypeCode);
-                                        line.CostTypeName(response.data[0].CostTypeName);
+                                        line.CostTypeCode(response.data[0].Code);
+                                        line.CostTypeName(response.data[0].Name);
                                     } else {
-                                        self.selectCostTypeNameEvent(line, conditions)
+                                        self.selectCostTypeNameEvent(line, conditions);
                                     }
                                 } else {
                                     line.CostTypeCode(null);

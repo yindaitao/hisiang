@@ -27,10 +27,7 @@ define(['Enumerator', 'MeetingRoomModel'],
             self.MeetingRoomList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [
-                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
-                //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
-            ];
+            self.Conditions = [];
 
             ////有需要保存的数据
             self.isSave = true;//myModel.Status;
@@ -60,7 +57,7 @@ define(['Enumerator', 'MeetingRoomModel'],
                         models: self.MeetingRoomList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [],
+                            Conditions: self.Conditions,
                         },
                     });
 

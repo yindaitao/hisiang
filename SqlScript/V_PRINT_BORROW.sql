@@ -3,8 +3,8 @@ AS
 SELECT 
 B.DocEntry, 
 CAST(DATEPART(YYYY, GETDATE()) AS VARCHAR(4)) + 'Äê    ' + CAST(DATENAME(MM, GETDATE()) AS VARCHAR(2)) + 'ÔÂ    ' + CAST(DATENAME(DAY, GETDATE()) AS VARCHAR(2)) + 'ÈÕ' AS CurrentDate,
-B.CostTypeCode,
-CT.CostTypeName,
+B.Code,
+CT.Name,
 B.InvCompanyId,
 BS.BPName,
 BS.Name,
@@ -24,7 +24,7 @@ B.InspectUserId,
 _U.UserName AS InspectUserName,
 B.Remarks
 FROM Borrow B
-LEFT JOIN CostType CT ON B.CostTypeCode=CT.CostTypeCode
+LEFT JOIN CostType CT ON B.Code=CT.Code
 LEFT JOIN BusinessPartner BS ON B.InvCompanyId=BS.DocEntry
 LEFT JOIN Organization O ON B.InvOrganizationCode=O.Code
 LEFT JOIN [User] U ON B.CreatorId=U.UserId

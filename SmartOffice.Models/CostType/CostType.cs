@@ -16,13 +16,13 @@ namespace SmartOffice.Models
         /// 费用类型
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "CostType")]
+        [PropertyMapping(PropertyType = true, TableName = "CostType")]
         public override string TableName
         {
             get { return "CostType"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -32,7 +32,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 可用
         /// </summary>
@@ -43,7 +43,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
         }
-        
+
         /// <summary>
         /// 创建人Id
         /// </summary>
@@ -53,7 +53,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -63,7 +63,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-        
+
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -74,7 +74,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -84,7 +84,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -94,7 +94,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-        
+
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -105,7 +105,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -115,7 +115,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-        
+
         /// <summary>
         /// 备注
         /// </summary>
@@ -125,38 +125,38 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 代码
         /// </summary>
-        [PropertyMapping(FieldName = "CostTypeCode", DbType = typeof(String), IsPrimary = true)]
-        public System.String CostTypeCode
+        [PropertyMapping(FieldName = "Code", DbType = typeof(String), IsPrimary = true)]
+        public System.String Code
         {
-            get { return this.GetPropertyValue<System.String>("CostTypeCode"); }
-            set { this.SetPropertyValue<System.String>("CostTypeCode", value); }
+            get { return this.GetPropertyValue<System.String>("Code"); }
+            set { this.SetPropertyValue<System.String>("Code", value); }
         }
-        
+
         /// <summary>
         /// 名称
         /// </summary>
-        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String))]
-        public System.String CostTypeName
+        [PropertyMapping(FieldName = "Name", DbType = typeof(String))]
+        public System.String Name
         {
-            get { return this.GetPropertyValue<System.String>("CostTypeName"); }
-            set { this.SetPropertyValue<System.String>("CostTypeName", value); }
+            get { return this.GetPropertyValue<System.String>("Name"); }
+            set { this.SetPropertyValue<System.String>("Name", value); }
         }
-        
+
         /// <summary>
         /// 类型
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "DataType", DbType = typeof(String), DefaultValue = "P")]
-        public Enumerator.emDTCostType DataType
+        [PropertyMapping(FieldName = "Type", DbType = typeof(String))]
+        public Enumerator.emCostType Type
         {
-            get { return this.GetPropertyValue<Enumerator.emDTCostType>("DataType"); }
-            set { this.SetPropertyValue<Enumerator.emDTCostType>("DataType", value); }
+            get { return this.GetPropertyValue<Enumerator.emCostType>("Type"); }
+            set { this.SetPropertyValue<Enumerator.emCostType>("Type", value); }
         }
-        
+
         /// <summary>
         /// UI状态
         /// </summary>
@@ -204,14 +204,14 @@ namespace SmartOffice.Models
         }
         #endregion
         #region Collection
-        
+
         #endregion
         /// <summary>
         /// 费用类型构造函数
         /// </summary>
         public CostType()
         {
-            
+
             this.ObjectType = "CostType";
         }
     }

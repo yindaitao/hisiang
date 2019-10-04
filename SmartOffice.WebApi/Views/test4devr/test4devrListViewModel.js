@@ -59,7 +59,7 @@ define(['Enumerator'],
                             }
                         },
                         { label: "使用大小", name: "CompanyName", index: "CompanyName", width: 120, align: "center" },
-                        { label: "索引所使使用大小", name: "CostTypeName", index: "CostTypeName", width: 120, align: "center" },
+                        { label: "索引所使使用大小", name: "Name", index: "Name", width: 120, align: "center" },
                         { label: "未用的空间量", name: "InvOrganizationName", index: "InvOrganizationName", width: 120, align: "center" },
                         { label: "说明", name: "PayToCompanyName", index: "PayToCompanyName", width: 500 }
                     ],

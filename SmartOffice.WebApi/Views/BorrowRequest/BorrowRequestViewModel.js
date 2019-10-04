@@ -529,26 +529,26 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                                 isSingle: true,
                                 title: "费用类型",
                                 searchField: "费用名称",
-                                primaryKey: "CostTypeName",
+                                primaryKey: "Name",
                                 init: {
                                     fields: [
-                                        { name: "CostTypeCode", description: "费用编码", width: 80 },
-                                        { name: "CostTypeName", description: "费用名称", width: 250 }
+                                        { name: "Code", description: "费用编码", width: 80 },
+                                        { name: "Name", description: "费用名称", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.CostTypeCode = ko.observable(entity.CostTypeCode);
-                                    myself.CostTypeName = ko.observable(entity.CostTypeName);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    obj.CostTypeCode(selectedData.CostTypeCode);
-                                    obj.CostTypeName(selectedData.CostTypeName);
+                                    obj.CostTypeCode(selectedData.Code);
+                                    obj.CostTypeName(selectedData.Name);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -574,7 +574,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "CostTypeName", Operation: "CONTAIN", ConditionValue: value }
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
@@ -587,10 +587,10 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                             var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.CostTypeCode(response.data[0].CostTypeCode);
-                                    obj.CostTypeName(response.data[0].CostTypeName);
+                                    obj.CostTypeCode(response.data[0].Code);
+                                    obj.CostTypeName(response.data[0].Name);
                                 } else {
-                                    self.selectCostTypeNameEvent(obj, conditions)
+                                    self.selectCostTypeNameEvent(obj, conditions);
                                 }
                             } else {
                                 obj.CostTypeCode(null);

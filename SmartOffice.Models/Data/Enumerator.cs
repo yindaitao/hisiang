@@ -136,25 +136,6 @@ namespace SmartOffice
         }
 
         /// <summary>
-        /// 支出类型
-        /// </summary>
-        public enum emDTExpendType
-        {
-
-            [Value("P")]
-            [Description("私人费用")]
-            Person,
-
-            [Value("S")]
-            [Description("分摊费用")]
-            Share,
-
-            [Value("O")]
-            [Description("部门费用")]
-            Other,
-
-        }
-        /// <summary>
         /// 报销类型
         /// </summary>
         public enum emDTReimbursementType
@@ -176,6 +157,7 @@ namespace SmartOffice
             [Description("内部往来费用")]
             Internal,
         }
+
         /// <summary>
         /// 支付方式
         /// </summary>
@@ -260,9 +242,9 @@ namespace SmartOffice
         }
 
         /// <summary>
-        /// 所属类型
+        /// 费用类型
         /// </summary>
-        public enum emDTCostType
+        public enum emCostType
         {
 
             [Value("P")]
@@ -280,6 +262,10 @@ namespace SmartOffice
             [Value("T")]
             [Description("内部往来费用")]
             Internal,
+
+            [Value("B")]
+            [Description("备用金")]
+            BackupCash,
 
         }
 

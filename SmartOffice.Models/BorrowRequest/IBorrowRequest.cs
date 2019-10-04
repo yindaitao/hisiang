@@ -7,19 +7,19 @@ namespace SmartOffice.Models
     /// <summary>
     /// 借款申请单
     /// </summary>
-    public interface IBorrowRequest : IBusinessObjectBase , IDocument, IApprove
+    public interface IBorrowRequest : IBusinessObjectBase, IDocument, IApprove
     {
         #region properties
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
-        System.String  Creator { get; set; }
-        
+        System.String Creator { get; set; }
+
         /// <summary>
         /// 更新人名称
         /// </summary>
-        System.String  Updator { get; set; }
+        System.String Updator { get; set; }
 
         /// <summary>
         /// 标记审批中
@@ -29,57 +29,57 @@ namespace SmartOffice.Models
         /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emPayType  PayType { get; set; }
-        
+        Enumerator.emPayType PayType { get; set; }
+
         /// <summary>
         /// 部门编码
         /// </summary>
-        System.String  OrganizationCode { get; set; }
-        
+        System.String OrganizationCode { get; set; }
+
         /// <summary>
         /// 部门名称
         /// </summary>
-        System.String  OrganizationName { get; set; }
-        
+        System.String OrganizationName { get; set; }
+
         /// <summary>
         /// 最终状态
         /// </summary>
-        Enumerator.emFinalState  FinalState { get; set; }
-        
+        Enumerator.emFinalState FinalState { get; set; }
+
         /// <summary>
         /// 预计还款时间
         /// </summary>
-        System.DateTime?  BackDate { get; set; }
-        
+        System.DateTime? BackDate { get; set; }
+
         /// <summary>
         /// 费用类型Code
         /// </summary>
-        System.String  CostTypeCode { get; set; }
-        
+        System.String CostTypeCode { get; set; }
+
         /// <summary>
         /// 费用类型名称
         /// </summary>
-        System.String  CostTypeName { get; set; }
-        
+        System.String CostTypeName { get; set; }
+
         /// <summary>
         /// 所属公司Id
         /// </summary>
-        System.String  InvCompanyId { get; set; }
-        
+        System.String InvCompanyId { get; set; }
+
         /// <summary>
         /// 所属公司
         /// </summary>
-        System.String  InvCompanyName { get; set; }
-        
+        System.String InvCompanyName { get; set; }
+
         /// <summary>
         /// 所属部门Id
         /// </summary>
-        System.String  InvOrganizationCode { get; set; }
-        
+        System.String InvOrganizationCode { get; set; }
+
         /// <summary>
         /// 所属部门名称
         /// </summary>
-        System.String  InvOrganizationName { get; set; }
+        System.String InvOrganizationName { get; set; }
 
         /// <summary>
         /// 金额
@@ -89,12 +89,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
-        System.String  CompanyId { get; set; }
-        
+        System.String CompanyId { get; set; }
+
         /// <summary>
         /// 付费的客户公司
         /// </summary>
-        System.String  CompanyName { get; set; }
+        System.String CompanyName { get; set; }
 
         /// <summary>
         /// 审批次数

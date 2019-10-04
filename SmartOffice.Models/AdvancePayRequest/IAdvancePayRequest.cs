@@ -89,12 +89,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 费用类型Code
         /// </summary>
-        System.String  CostTypeCode { get; set; }
+        System.String CostTypeCode { get; set; }
         
         /// <summary>
         /// 费用类型名称
         /// </summary>
-        System.String  CostTypeName { get; set; }
+        System.String CostTypeName { get; set; }
         
         /// <summary>
         /// 所属公司Id
