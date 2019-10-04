@@ -37,11 +37,14 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
             {
                 //待办事项
                 self.tasklistCount = ko.observable(0);
-
+                var cons = [];
+                //if (app.user.isCFO() === "Yes") {
+                //    cons.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y" });
+                //}
                 var criteria = {
                     type: "Search",
                     Parameter: {
-                        Conditions: [],
+                        Conditions: cons,
                     },
                 };
                 Common.Utilities.ajax("api/Backlog/GetRecords", JSON.stringify(criteria), function (response) {

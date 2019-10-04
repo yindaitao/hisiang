@@ -30,19 +30,19 @@ define(['Enumerator', 'BacklogModel'],
 
             self.searchTaskCondition = [];
 
-            if (options.TaskType === "OpenPaymentList") {
-                //财务未支付的单据
-                self.searchTaskCondition = [
-                    { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y" }
-                ];
-            }
-            else {
-                if (app.user.isCFO() === "Y" || app.user.isCFO() === "Yes") {//是否是财务总监（复核的动作）
-                    self.searchTaskCondition = [
-                        { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "N" }
-                    ];
-                }
-            }
+            //if (options.TaskType === "OpenPaymentList") {
+            //    //财务未支付的单据
+            //    self.searchTaskCondition = [
+            //        { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y" }
+            //    ];
+            //}
+            //else {
+            //    if (app.user.isCFO() === "Y" || app.user.isCFO() === "Yes") {//是否是财务总监（复核的动作）
+            //        self.searchTaskCondition = [
+            //            { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "N" }
+            //        ];
+            //    }
+            //}
 
             //ViewModel初始化
             self.initialize = function (arg1, arg2, arg3) {

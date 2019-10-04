@@ -24,68 +24,87 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
         {
+            WebApiResponse response;
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             var user = UserManager.GetUser(currentUserId);
             if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
             {
-                if (user.IsCFO == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes || user.IsFinance == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                //普通人员
+                //只能看到自己相关的单据
+                if (user.IsFinance != MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && user.IsCFO != MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
                     var lastCon = cri.Conditions.LastOrDefault();
                     if (lastCon != null) lastCon.Relationship = Relationship.AND;
                     var con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = user.CompanyId;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = currentUserId;
+                    con.Relationship = Relationship.AND;
+                }
+                //财务人员
+                if (user.IsFinance == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && user.IsCFO != MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                {
+                    var lastCon = cri.Conditions.LastOrDefault();
+                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                    var con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = user.CompanyId;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.BracketOpenNum = 1;
                     con.FieldName = "CreatorId";
                     con.Operation = emOperateSymbol.EQUAL;
                     con.ConditionValue = 0;
-                    return GetRecordsForCompany(cri, currentUserId);
+                    con.Relationship = Relationship.OR;
+                    con = cri.Conditions.New();
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = currentUserId;
+                    con.BracketCloseNum = 1;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "IsInspectAgain";
+                    con.ConditionValue = emOperateSymbol.EQUAL;
+                    con.ConditionValue = "Y";
                 }
-                else
+                //财务总监
+                if (user.IsCFO == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
-                    return GetRecordsForCurrentUser(cri, currentUserId);
+                    var lastCon = cri.Conditions.LastOrDefault();
+                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                    var con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = user.CompanyId;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.BracketOpenNum = 1;
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = 0;
+                    con.Relationship = Relationship.OR;
+                    con = cri.Conditions.New();
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = currentUserId;
+                    con.BracketCloseNum = 1;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "IsInspectAgain";
+                    con.ConditionValue = emOperateSymbol.EQUAL;
+                    con.ConditionValue = "N";
                 }
-            }
-            var response = Search(cri);
-            return response;
-        }
 
-        /// <summary>
-        /// 获取当前分支的数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        private WebApiResponse GetRecordsForCompany(Criteria cri, int currentUserId)
-        {
-            var user = UserManager.GetUser(currentUserId);
-            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
-            {
-                var lastCon = cri.Conditions.LastOrDefault();
-                if (lastCon != null) lastCon.Relationship = Relationship.AND;
-                var con = cri.Conditions.New();
-                con.FieldName = "CompanyId";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = user.CompanyId;
-                con.Relationship = Relationship.AND;
+                response = Search(cri);
+                return response;
             }
-            var response = Search(cri);
-            return response;
-        }
-
-        /// <summary>
-        /// 根据当前用户获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        private WebApiResponse GetRecordsForCurrentUser(Criteria cri, int currentUserId)
-        {
-            var lastCon = cri.Conditions.LastOrDefault();
-            if (lastCon != null) lastCon.Relationship = Relationship.AND;
-            var con = cri.Conditions.New();
-            con.FieldName = "CreatorId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = currentUserId;
-            con.Relationship = Relationship.AND;
-            var response = Search(cri);
+            response = Search(cri);
             return response;
         }
 
