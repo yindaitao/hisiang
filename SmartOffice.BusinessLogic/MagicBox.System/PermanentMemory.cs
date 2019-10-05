@@ -327,6 +327,9 @@ namespace MagicBox.BusinessLogic
                                     borrow.OrganizationName = borrowrequest.OrganizationName;
                                     borrow.Remarks = borrowrequest.Remarks;
                                     borrow.BaseEntry = borrowrequest.DocEntry;
+                                    borrow.IsPettyCash = borrowrequest.IsPettyCash;
+                                    borrow.PettyCashCode = borrowrequest.PettyCashCode;
+                                    borrow.PettyCashName = borrowrequest.PettyCashName;
                                     //borrow.OpenAmount = borrowrequest.OpenAmount;
                                     //borrow.CloseAmount = borrowrequest.CloseAmount;
                                     borrow._IsApproving = borrowrequest._IsApproving;

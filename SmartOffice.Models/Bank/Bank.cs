@@ -8,12 +8,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 银行配置
+    /// 账户信息
     /// </summary>
     public class Bank : BusinessObjectBase, IBank
     {
         /// <summary>
-        /// 银行配置
+        /// 账户信息
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
 		[PropertyMapping(PropertyType = true, TableName = "Bank")]
@@ -197,17 +197,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 是否可用
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsDisable", DbType = typeof(String))]
-        public Enumerator.emYesOrNo? IsDisable
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo?>("IsDisable"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo?>("IsDisable", value); }
-        }
-        
-        /// <summary>
         /// 标识
         /// </summary>
         [PropertyMapping(FieldName = "Identify", DbType = typeof(String))]
@@ -225,6 +214,17 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Currency"); }
             set { this.SetPropertyValue<System.String>("Currency", value); }
+        }
+        
+        /// <summary>
+        /// 备用金账户
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsPettyCash", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsPettyCash
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsPettyCash"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsPettyCash", value); }
         }
         
         /// <summary>
@@ -277,7 +277,7 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 银行配置构造函数
+        /// 账户信息构造函数
         /// </summary>
         public Bank()
         {

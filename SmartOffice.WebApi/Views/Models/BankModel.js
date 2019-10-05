@@ -1,6 +1,6 @@
 /**************************************************************
     MagicBox自动生成
-    "Bank" - 银行配置
+    "Bank" - 账户信息
 ***************************************************************/
 require.config({
     //版本号
@@ -18,7 +18,7 @@ define([], function () {
 		myModel.Status = ko.observable(false);
 		
 
-		//银行配置
+		//账户信息
 		myModel.Bank = function (entity) {
 			var self = this;		
 			
@@ -295,21 +295,6 @@ define([], function () {
 				}
 			}, self.UserName);
 			
-			//是否可用
-			self.IsDisable = ko.observable(entity.IsDisable);
-			self.IsDisable.subscribe(function (oldValue) {
-				//todo
-			}, self.IsDisable, "beforeChange");
-			self.IsDisable.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.IsDisable);
-			
 			//标识
 			self.Identify = ko.observable(entity.Identify);
 			self.Identify.subscribe(function (oldValue) {
@@ -339,6 +324,21 @@ define([], function () {
 					}
 				}
 			}, self.Currency);
+			
+			//备用金账户
+			self.IsPettyCash = ko.observable(entity.IsPettyCash);
+			self.IsPettyCash.subscribe(function (oldValue) {
+				//todo
+			}, self.IsPettyCash, "beforeChange");
+			self.IsPettyCash.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsPettyCash);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

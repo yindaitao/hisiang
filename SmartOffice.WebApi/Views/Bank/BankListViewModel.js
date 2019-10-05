@@ -169,6 +169,7 @@ define(['Enumerator', 'BankModel'],
                     self.BankGridView.addRow({
                         Code: null,
                         Name: null,
+                        IsPettyCash: "No",
                         CreatorId: app.user.userId(),
                         Creator: app.user.userName(),
                         CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
@@ -193,13 +194,7 @@ define(['Enumerator', 'BankModel'],
                     }
 
                     var fieldName = columnName.Code;
-                    var a = "p";
-                    var b = "s";
-                    if (fieldName === "DataType" && fieldValue.indexOf("个") >= 0) {
-                        fieldValue = a;
-                    } else if (fieldName === "DataType" && fieldValue.indexOf("分") >= 0) {
-                        fieldValue = b;
-                    }
+         
                     self.Conditions.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.BankGridView.dataLoading({

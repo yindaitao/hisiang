@@ -5,7 +5,7 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 银行配置
+    /// 账户信息
     /// </summary>
     public interface IBank : IBusinessObjectBase , IMasterData
     {
@@ -57,11 +57,6 @@ namespace SmartOffice.Models
         System.String  UserName { get; set; }
         
         /// <summary>
-        /// 是否可用
-        /// </summary>
-        Enumerator.emYesOrNo?  IsDisable { get; set; }
-        
-        /// <summary>
         /// 标识
         /// </summary>
         System.String  Identify { get; set; }
@@ -70,6 +65,11 @@ namespace SmartOffice.Models
         /// 币种
         /// </summary>
         System.String  Currency { get; set; }
+        
+        /// <summary>
+        /// 备用金账户
+        /// </summary>
+        Enumerator.emYesOrNo  IsPettyCash { get; set; }
         
         #endregion
         #region Collection

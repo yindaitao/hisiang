@@ -199,28 +199,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 审批
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Approve", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo Approve
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Approve"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Approve", value); }
-        }
-        
-        /// <summary>
-        /// 审批状态
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "ApproveStatus", DbType = typeof(String))]
-        public Enumerator.emApproveStatus? ApproveStatus
-        {
-            get { return this.GetPropertyValue<Enumerator.emApproveStatus?>("ApproveStatus"); }
-            set { this.SetPropertyValue<Enumerator.emApproveStatus?>("ApproveStatus", value); }
-        }
-        
-        /// <summary>
         /// 审批意见
         /// </summary>
         [PropertyMapping(FieldName = "ApproveComments", DbType = typeof(String))]
@@ -251,6 +229,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 审批次数
+        /// </summary>
+        [PropertyMapping(FieldName = "ApprovalCount", DbType = typeof(Int32), DefaultValue = "1")]
+        public System.Int32 ApprovalCount
+        {
+            get { return this.GetPropertyValue<System.Int32>("ApprovalCount"); }
+            set { this.SetPropertyValue<System.Int32>("ApprovalCount", value); }
+        }
+        
+        /// <summary>
         /// 标记审批中
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -270,6 +258,37 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emPayType>("PayType"); }
             set { this.SetPropertyValue<Enumerator.emPayType>("PayType", value); }
+        }
+        
+        /// <summary>
+        /// 备用金账户
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsPettyCash", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsPettyCash
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsPettyCash"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsPettyCash", value); }
+        }
+        
+        /// <summary>
+        /// 备用金账户编码
+        /// </summary>
+        [PropertyMapping(FieldName = "PettyCashCode", DbType = typeof(String))]
+        public System.String PettyCashCode
+        {
+            get { return this.GetPropertyValue<System.String>("PettyCashCode"); }
+            set { this.SetPropertyValue<System.String>("PettyCashCode", value); }
+        }
+        
+        /// <summary>
+        /// 备用金账户名称
+        /// </summary>
+        [PropertyMapping(FieldName = "PettyCashName", DbType = typeof(String), IsLink = true, LinkTable = "Bank", ShowField = "Name", LeftField = "PettyCashCode", RightField = "Code")]
+        public System.String PettyCashName
+        {
+            get { return this.GetPropertyValue<System.String>("PettyCashName"); }
+            set { this.SetPropertyValue<System.String>("PettyCashName", value); }
         }
         
         /// <summary>
@@ -423,16 +442,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("InspectUserName"); }
             set { this.SetPropertyValue<System.String>("InspectUserName", value); }
-        }
-        
-        /// <summary>
-        /// 审批次数
-        /// </summary>
-        [PropertyMapping(FieldName = "ApprovalCount", DbType = typeof(Int32), DefaultValue = "1")]
-        public System.Int32 ApprovalCount
-        {
-            get { return this.GetPropertyValue<System.Int32>("ApprovalCount"); }
-            set { this.SetPropertyValue<System.Int32>("ApprovalCount", value); }
         }
         
         /// <summary>

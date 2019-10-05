@@ -7,108 +7,123 @@ namespace SmartOffice.Models
     /// <summary>
     /// 借款申请单
     /// </summary>
-    public interface IBorrowRequest : IBusinessObjectBase, IDocument, IApprove
+    public interface IBorrowRequest : IBusinessObjectBase , IDocument, IApprove
     {
         #region properties
-
+        
         /// <summary>
         /// 创建人名称
         /// </summary>
-        System.String Creator { get; set; }
-
+        System.String  Creator { get; set; }
+        
         /// <summary>
         /// 更新人名称
         /// </summary>
-        System.String Updator { get; set; }
-
-        /// <summary>
-        /// 标记审批中
-        /// </summary>
-        Enumerator.emYesOrNo _IsApproving { get; set; }
-
-        /// <summary>
-        /// 支付方式
-        /// </summary>
-        Enumerator.emPayType PayType { get; set; }
-
-        /// <summary>
-        /// 部门编码
-        /// </summary>
-        System.String OrganizationCode { get; set; }
-
-        /// <summary>
-        /// 部门名称
-        /// </summary>
-        System.String OrganizationName { get; set; }
-
-        /// <summary>
-        /// 最终状态
-        /// </summary>
-        Enumerator.emFinalState FinalState { get; set; }
-
-        /// <summary>
-        /// 预计还款时间
-        /// </summary>
-        System.DateTime? BackDate { get; set; }
-
-        /// <summary>
-        /// 费用类型Code
-        /// </summary>
-        System.String CostTypeCode { get; set; }
-
-        /// <summary>
-        /// 费用类型名称
-        /// </summary>
-        System.String CostTypeName { get; set; }
-
-        /// <summary>
-        /// 所属公司Id
-        /// </summary>
-        System.String InvCompanyId { get; set; }
-
-        /// <summary>
-        /// 所属公司
-        /// </summary>
-        System.String InvCompanyName { get; set; }
-
-        /// <summary>
-        /// 所属部门Id
-        /// </summary>
-        System.String InvOrganizationCode { get; set; }
-
-        /// <summary>
-        /// 所属部门名称
-        /// </summary>
-        System.String InvOrganizationName { get; set; }
-
-        /// <summary>
-        /// 金额
-        /// </summary>
-        System.Decimal Amount { get; set; }
-
+        System.String  Updator { get; set; }
+        
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
-        System.String CompanyId { get; set; }
-
+        System.String  CompanyId { get; set; }
+        
         /// <summary>
         /// 付费的客户公司
         /// </summary>
-        System.String CompanyName { get; set; }
-
+        System.String  CompanyName { get; set; }
+        
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        System.String  OrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        System.String  OrganizationName { get; set; }
+        
+        /// <summary>
+        /// 预计还款时间
+        /// </summary>
+        System.DateTime?  BackDate { get; set; }
+        
+        /// <summary>
+        /// 标记审批中
+        /// </summary>
+        Enumerator.emYesOrNo  _IsApproving { get; set; }
+        
+        /// <summary>
+        /// 支付方式
+        /// </summary>
+        Enumerator.emPayType  PayType { get; set; }
+        
+        /// <summary>
+        /// 备用金账户
+        /// </summary>
+        Enumerator.emYesOrNo  IsPettyCash { get; set; }
+        
+        /// <summary>
+        /// 备用金账户编码
+        /// </summary>
+        System.String  PettyCashCode { get; set; }
+        
+        /// <summary>
+        /// 备用金账户名称
+        /// </summary>
+        System.String  PettyCashName { get; set; }
+        
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState  FinalState { get; set; }
+        
+        /// <summary>
+        /// 费用类型Code
+        /// </summary>
+        System.String  CostTypeCode { get; set; }
+        
+        /// <summary>
+        /// 费用类型名称
+        /// </summary>
+        System.String  CostTypeName { get; set; }
+        
+        /// <summary>
+        /// 所属公司Id
+        /// </summary>
+        System.String  InvCompanyId { get; set; }
+        
+        /// <summary>
+        /// 所属公司
+        /// </summary>
+        System.String  InvCompanyName { get; set; }
+        
+        /// <summary>
+        /// 所属部门Id
+        /// </summary>
+        System.String  InvOrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 所属部门名称
+        /// </summary>
+        System.String  InvOrganizationName { get; set; }
+        
+        /// <summary>
+        /// 金额
+        /// </summary>
+        System.Decimal  Amount { get; set; }
+        
         /// <summary>
         /// 审批次数
         /// </summary>
-        System.Int32 ApprovalCount { get; set; }
-
+        System.Int32  ApprovalCount { get; set; }
+        
         /// <summary>
         /// 支付水单
         /// </summary>
-        System.String Attachments { get; set; }
-
+        System.String  Attachments { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }
