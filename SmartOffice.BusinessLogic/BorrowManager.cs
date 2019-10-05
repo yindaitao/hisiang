@@ -69,43 +69,81 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="Entity">实体</param>
         /// <param name="currentUserId">当前用户</param>
-        /// <param name="flag">多态标志：1、作废    2、完结</param>
+        /// <param name="method">多态标志：1、作废    2、完结</param>
         /// <returns></returns>
-        public WebApiResponse Save(Borrow Entity, int currentUserId, emBorrowMethod flag)
+        public WebApiResponse Save(Borrow Entity, int currentUserId, emBorrowMethod method)
         {
             var parser = new BusinessObjectParser();
-            parser.BeginTransaction();
             try
             {
+                parser.BeginTransaction();
                 var result = parser.Save(Entity);
-                if (result.ResultFlag)
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                #region write back request order
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.ConditionType = emConditionType.FieldValue;
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Entity.BaseEntry;
+                con.Relationship = Relationship.AND;
+                var searResult = parser.Search<IBorrowRequest>(cri);
+                if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
+                #endregion
+                var requestEntity = searResult.BusinessObjects.FirstOrDefault();
+                if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
+                #region 作废
+                if (method == emBorrowMethod.Canceled)
                 {
-                    var cri = new Criteria();
-                    var con = cri.Conditions.New();
-                    con.FieldName = "DocEntry";
-                    con.ConditionType = emConditionType.FieldValue;
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = Entity.BaseEntry;
-                    con.Relationship = Relationship.AND;
-                    var searResult = parser.Search<IBorrowRequest>(cri);
-                    if (!searResult.ResultFlag)
-                    {
-                        throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
-                    }
-                    var _Entity = searResult.BusinessObjects.FirstOrDefault();
-                    if (flag == emBorrowMethod.Canceled)
-                    {
-                        (_Entity as BorrowRequest).FinalState = Enumerator.emFinalState.Delete;
-                        (_Entity as BorrowRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                    }
-                    if (flag == emBorrowMethod.Finish)
-                    {
-                        (_Entity as BorrowRequest).Attachments = _Entity.Attachments;
-                        (_Entity as BorrowRequest).FinalState = Enumerator.emFinalState.Finish;
-                    }
-                    var secResult = parser.Save<IBorrowRequest>(_Entity);
-                    if (!secResult.ResultFlag) { throw new Exception("错误:" + secResult.ResultMessage); }
+                    (requestEntity as BorrowRequest).FinalState = Enumerator.emFinalState.Delete;
+                    (requestEntity as BorrowRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                 }
+                #endregion
+                #region 完结
+                if (method == emBorrowMethod.Finish)
+                {
+                    requestEntity.Attachments = Entity.Attachments;
+                    requestEntity.FinalState = Enumerator.emFinalState.Finish;
+
+                    #region 备用金入账
+                    if (Entity.IsPettyCash == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                    {
+                        #region 备用金账户
+                        var criPC = new Criteria();
+                        var conPC = criPC.Conditions.New();
+                        conPC.FieldName = "PettyCashCode";
+                        conPC.Operation = emOperateSymbol.EQUAL;
+                        conPC.ConditionValue = Entity.PettyCashCode;
+                        var resultPC = parser.Search<IPettyCash>(criPC);
+                        if (resultPC.ResultFlag == false) throw new Exception(resultPC.ResultMessage);
+                        var pettyCash = resultPC.BusinessObjects.FirstOrDefault();
+                        if (pettyCash == null)
+                        {
+                            pettyCash = new PettyCash();
+                            pettyCash.PettyCashCode = Entity.PettyCashCode;
+                            pettyCash.PettyCashName = Entity.PettyCashName;
+                        }
+                        pettyCash.Balance += Entity.Amount;
+                        var resultSavePC = parser.Save<IPettyCash>(pettyCash);
+                        if (resultSavePC.ResultFlag == false) throw new Exception(resultSavePC.ResultMessage);
+                        #endregion
+                        #region 备用金明细
+                        var pettyCashDetail = new PettyCashDetails();
+                        pettyCashDetail.BaseType = Entity.ObjectType;
+                        pettyCashDetail.BaseEntry = Entity.DocEntry.ToString();
+                        pettyCashDetail.PettyCashCode = pettyCash.PettyCashCode;
+                        pettyCashDetail.Amount = Entity.Amount;
+                        pettyCashDetail.Direction = Enumerator.emDirection.In;
+                        var resultSavePCD = parser.Save<IPettyCashDetails>(pettyCashDetail);
+                        if (resultSavePCD.ResultFlag == false) throw new Exception(resultSavePCD.ResultMessage);
+                        #endregion
+                    }
+                    #endregion
+                }
+                #endregion
+                var secResult = parser.Save<IBorrowRequest>(requestEntity);
+                if (!secResult.ResultFlag) { throw new Exception("错误:" + secResult.ResultMessage); }
+
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
             catch (Exception ex)

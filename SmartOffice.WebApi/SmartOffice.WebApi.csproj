@@ -632,6 +632,8 @@
     <Content Include="Views\Models\Base_DataDictionaryDetailModel.js" />
     <Content Include="Views\Models\Base_DataDictionaryModel.js" />
     <Content Include="Views\Models\MeetingRoomModel.js" />
+    <Content Include="Views\Models\PettyCashDetailsModel.js" />
+    <Content Include="Views\Models\PettyCashModel.js" />
     <Content Include="Views\Models\RepaymentBorrowDetailLineModel.js" />
     <Content Include="Views\Models\RepaymentModel.js" />
     <Content Include="Views\Models\RepaymentRequestModel.js" />

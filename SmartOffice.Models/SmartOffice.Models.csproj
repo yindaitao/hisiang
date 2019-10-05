@@ -189,6 +189,10 @@
     <Compile Include="Meeting\MeetingLines.cs" />
     <Compile Include="MagicBox.System\PrintReport\IPrintReport.cs" />
     <Compile Include="MagicBox.System\PrintReport\PrintReport.cs" />
+    <Compile Include="PettyCashDetails\IPettyCashDetails.cs" />
+    <Compile Include="PettyCashDetails\PettyCashDetails.cs" />
+    <Compile Include="PettyCash\IPettyCash.cs" />
+    <Compile Include="PettyCash\PettyCash.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequest.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestDividingLine.cs" />

@@ -61,6 +61,22 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 余额方向
+        /// </summary>
+        public enum emDirection
+        {
+
+            [Value("O")]
+            [Description("出")]
+            Out,
+
+            [Value("I")]
+            [Description("入")]
+            In,
+
+        }
+
+        /// <summary>
         /// 支付方式
         /// </summary>
         public enum emFenTanType

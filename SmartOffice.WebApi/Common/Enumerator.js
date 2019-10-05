@@ -187,6 +187,12 @@ var Enumerator = {
         { Code: "OtherBank", Name: "备用金-银行", },
     ]),
 
+    //余额方向
+    emDirection: ko.observableArray([
+        { Code: "Out", Name: "出", },
+        { Code: "In", Name: "入", },
+    ]),
+
     //报表参数类型
     emParameterType: ko.observableArray([
         { Code: "AnyValue", Name: "任何值", },
