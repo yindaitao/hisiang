@@ -4,7 +4,7 @@
     paths: {
         Enumerator: "Common/Enumerator",
         RepaymentRequestModel: "Views/Models/RepaymentRequestModel",
-        RepaymentRequestViewModel: "Views/RepaymentRequest/RepaymentRequestViewModel"
+        RepaymentRequestViewModel: "Views/RepaymentRequest/RepaymentRequestViewModel",
     },
 });
 define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
@@ -29,14 +29,13 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
 
             //通用查询条件
             self.Conditions = [
-                //{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
+                //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
-
                     //gridView 初始化
                     self.RepaymentRequestListGridView.initializer({
                         objectName: "RepaymentRequestListGridView",
@@ -54,7 +53,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
 
                     //gridView 加载数据
                     self.RepaymentRequestListGridView.dataLoading({
-                        url: "api/RepaymentRequest/GetRepaymentRequests",
+                        url: "api/RepaymentRequest/GetRecords",
                         model: myRepaymentRequestModel.RepaymentRequest,
                         models: self.RepaymentRequestList,
                         data: {
@@ -106,103 +105,6 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
             }
 
             /*=========================================================*/
-
-            //作废重审
-            self.approvalAgainEvent = function () {
-                if (Common.Utilities.isEmpty(self.RepaymentRequestListGridView.selectedRowIndex)) {
-                    toastr.warning("请选择一条数据"); return false;
-                }
-                if (self.RepaymentRequestList()[self.RepaymentRequestListGridView.selectedRowIndex].FinalState() !== 'Delete' || self.RepaymentRequestList()[self.RepaymentRequestListGridView.selectedRowIndex].Canceled() !== 'Yes') {
-                    toastr.warning("请选择已被财务作废的数据"); return false;
-                }
-
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        Method: "SearchNew",
-                        BusinessObjectName: "RepaymentRequest",
-                        BusinessObjectType: RepaymentRequestViewModel,
-                        html: "Views/RepaymentRequest/RepaymentRequest.html",
-                        Models: self.RepaymentRequestList,
-                        baseObject: self.RepaymentRequestList()[self.RepaymentRequestListGridView.selectedRowIndex],
-                        callback: function () {
-                            self.RepaymentRequestListGridView.refresh();
-                        }
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-
-            //删除事件
-            self.deleteEvent = function () {
-                try {
-                    var sy = self.RepaymentRequestListGridView.selectedRow;
-                    if (sy.Approve() == "Yes" && sy.ApproveStatus() !== "Rejected") {
-                        app.message("单据已提交 不允许作废！");
-                        return;
-                    }
-                    app.loading(true);
-                    //获取选中行的 DocEntry
-                    var docEntry = self.RepaymentRequestListGridView.selectedRow.DocEntry();
-                    //根据选中行的 DocEntry 获取数据
-                    var criteria = {
-                        type: "Search",
-                        Parameter: {
-                            Conditions: [
-                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry, Relationship: "AND" }
-                            ],
-                            Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
-                            ]
-                        }
-                    };
-
-                    Common.Utilities.ajax("/api/RepaymentRequest/GetRepaymentRequests", JSON.stringify(criteria), function (response) {
-                        if (response.RecordCount >= 1) {
-
-                            var RepaymentRequest = response.data[0];
-
-                            RepaymentRequest.Closed = "Yes";
-                            RepaymentRequest.Canceled = "Yes";
-
-                            Common.Utilities.ajax("/api/RepaymentRequest/Delete", ko.toJSON(RepaymentRequest), function (response) {
-                                if (response.RecordCount >= 1) {
-
-                                    //gridView 加载数据
-                                    self.RepaymentRequestListGridView.dataLoading({
-                                        url: "api/RepaymentRequest/GetRepaymentRequests",
-                                        model: myRepaymentRequestModel.RepaymentRequest,
-                                        models: self.RepaymentRequestList,
-                                        data: {
-                                            LoadChildren: "NoLoad",
-                                            Conditions: self.Conditions,
-                                            Sorts: [
-                                                { FieldName: "DocEntry", type: "Descending" }
-                                            ]
-                                        },
-                                    });
-                                }
-                                else {
-                                    throw response.data;
-                                }
-                            }, function (e) {
-                                app.message(e);
-                            });
-                        }
-                    }, function (error) {
-                        throw error;
-                    });
-
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
-            //保存事件
-            self.saveEvent = function () { }
 
             //添加事件
             self.newEvent = function () {
@@ -263,7 +165,6 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
                         } else {
                             conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
                         }
-                        //conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
                     ko.utils.arrayForEach(conds, function (item, index) {
                         self.Conditions.push(item);
@@ -271,7 +172,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
                     //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.RepaymentRequestListGridView.dataLoading({
-                        url: "api/RepaymentRequest/GetRepaymentRequests",
+                        url: "api/RepaymentRequest/GetRepaymentRequest",
                         model: myRepaymentRequestModel.RepaymentRequest,
                         models: self.RepaymentRequestList,
                         data: {
@@ -293,7 +194,7 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.RepaymentRequestListGridView.dataLoading({
-                        url: "api/RepaymentRequest/GetRepaymentRequests",
+                        url: "api/RepaymentRequest/GetRepaymentRequest",
                         model: myRepaymentRequestModel.RepaymentRequest,
                         models: self.RepaymentRequestList,
                         data: {
@@ -308,47 +209,6 @@ define(['Enumerator', 'RepaymentRequestModel', 'RepaymentRequestViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
-
-            //根据指定的对象类型和对象内容，打开指定的单据
-            var openDocument = function (app, BusinessOrderType, baseObject) {
-                var registerModelId = app.newGuid(BusinessOrderType);
-                //注册业务模块
-                app.register({
-                    modelId: registerModelId,
-                    modelType: BusinessOrderType,//name
-                    htmlURL: "Views/" + BusinessOrderType + BusinessOrderType + ".html",
-                    factory: require(BusinessOrderType),
-                    initialize: function (mySelf) {
-                        mySelf.initialize();
-                    },
-                });
-                var args = {
-                    modelId: registerModelId,
-                    Method: "Search",//New And Search
-                    BaseObject: baseObject,
-                }
-                app["navigateTo" + BusinessOrderType](args);
-            }
-
-            //双击行显示对应的来源单据
-            self.sourceOrderdblClick = function (data, event) {
-                self.openOrder(data);
-
-            }
-
-            //双击行显示对应的资金主数据
-            self.statementdblClick = function (data, event) {
-                self.openOrder(data)
-            }
-
-            self.openOrder = function (line) {
-                var BusinessOrderType = line.BaseType();
-                var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "RepaymentRequest") {
-                    args = { DocEntry: line.BaseEntry }
-                }
-                self.openDocument(app, BusinessOrderType, args);
             }
 
             //导出

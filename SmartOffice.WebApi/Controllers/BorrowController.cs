@@ -37,48 +37,6 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
-        /// 获取当前用户未清的余额
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/Borrow/GetBorrowBalance")]
-        public WebApiResponse GetBorrowBalance(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BorrowManager();
-                return manager.GetBorrowBalance(CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 获取冲销明细数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]   
-        [HttpPost]
-        [Route("api/Borrow/GetRepmentDetailRecords")]
-        public WebApiResponse GetRepmentDetailRecords(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BorrowManager();
-                return manager.GetRepmentDetailRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>
@@ -100,6 +58,71 @@ namespace SmartOffice.Controllers
                     return manager.Save(Entity, CurrentUserId, BorrowManager.emBorrowMethod.Finish);//完结处理
                 }
                 return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取当前用户未清的借款余额
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Borrow/GetBorrowBalance")]
+        public WebApiResponse GetBorrowBalance(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BorrowManager();
+                return manager.GetBorrowBalance(CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取当前用户未清的借款数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>   
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Borrow/GetOpenBorrowList")]
+        public WebApiResponse GetOpenBorrowList(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BorrowManager();
+                return manager.GetOpenBorrowList(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
+
+        /// <summary>
+        /// 获取冲销明细数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]   
+        [HttpPost]
+        [Route("api/Borrow/GetRepmentDetailRecords")]
+        public WebApiResponse GetRepmentDetailRecords(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BorrowManager();
+                return manager.GetRepmentDetailRecords(request);
             }
             catch (Exception ex)
             {

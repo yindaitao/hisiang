@@ -18,7 +18,7 @@ namespace SmartOffice.BusinessLogic
     {
 
         /// <summary>
-        /// 获取当前用户未清的借款
+        /// 获取当前用户未清的借款余额
         /// </summary>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
@@ -37,6 +37,42 @@ namespace SmartOffice.BusinessLogic
                 RecordCount = 1,
                 data = balance
             };
+        }
+
+        /// <summary>
+        /// 获取当前用户未清的借款数据
+        /// </summary>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetOpenBorrowList(WebApiRequest request,int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+
+            var con = cri.Conditions.New();
+            con.FieldName = "Canceled";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "N";
+            con.Relationship = Relationship.AND;
+
+            con = cri.Conditions.New();
+            con.FieldName = "Closed";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "Y";
+            con.Relationship = Relationship.AND;
+
+            con = cri.Conditions.New();
+            con.FieldName = "DocStatus";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "C";
+            con.Relationship = Relationship.AND;
+
+            con = cri.Conditions.New();
+            con.FieldName = "FinalState";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "F";
+            con.Relationship = Relationship.AND;
+
+            return GetRecordsForCompany(cri, currentUserId);
         }
 
         /// <summary>

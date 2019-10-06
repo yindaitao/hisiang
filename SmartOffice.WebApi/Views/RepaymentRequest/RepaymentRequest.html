@@ -57,7 +57,7 @@
                             <!-- /ko -->
                         </div>
                         <hr>
-                        <div class="row" data-bind="allDisable:OrderEdit">
+                        <div class="row" data-bind="allDisable:OrderDisable">
                             <div class="row">
                                 <div class="row">
                                     <div class="col-md-6">
@@ -105,7 +105,7 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <select id="_payType" class="form-control input-xs"
+                                                    <select class="form-control input-xs"
                                                             data-bind="options:BaseDataDictionaryDetail(),optionsText:'FullName',optionsValue:'Code',value:RepaymentRequest.RePayType,optionsCaption:'请选择'" />
                                                 </div>
                                             </div>
@@ -122,8 +122,11 @@
                                                 <label class="control-label">所属公司</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:RepaymentRequest.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
-                                                                           changedEvent:changeOrganizationNameEvent"></my-inputselectbox>
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                        ,bindField:RepaymentRequest.InvCompanyName
+                                                                        ,bindTitle:'所属公司'
+                                                                        ,selectEvent:selectCompanyEvent.bind(RepaymentRequest,RepaymentRequest,null)
+                                                                        ,changedEvent:changeCompanyEvent.bind(RepaymentRequest,RepaymentRequest)"></my-inputselectbox>
                                             </div>
                                         </div>
                                     </div>
@@ -133,8 +136,11 @@
                                                 <label class="control-label">所属部门</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:RepaymentRequest.InvOrganizationName,bindTitle:'所属部门',selectEvent:OrganizationParentEvent,
-                                                changedEvent:OrganizationParentEvent"></my-inputselectbox>
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:RepaymentRequest.InvOrganizationName
+                                                                   ,bindTitle:'所属部门'
+                                                                   ,selectEvent:selectDepartmentEvent.bind(RepaymentRequest,RepaymentRequest,null)
+                                                                   ,changedEvent:changeDepartmentEvent.bind(RepaymentRequest,RepaymentRequest)"></my-inputselectbox>
 
                                             </div>
                                         </div>
@@ -173,8 +179,11 @@
                                                     <label data-bind="text:BorrowDate"></label>
                                                 </td>
                                                 <td width="120">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox3',bindField:$data.BorrowRequestDocEntry,bindTitle:'选择借款单',selectEvent:$parent.selectBorrowRequestEvent.bind($data,$data),
-                                                                           changedEvent:$parent.changeBorrowRequestEvent,enable:!$parent.OrderEdit(),"></my-inputselectbox>
+                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-' + $index
+                                                                       ,bindField:$data.BorrowRequestDocEntry
+                                                                       ,bindTitle:'选择借款单'
+                                                                       ,selectEvent:$parent.selectBorrowRequestEvent.bind($data,$data,null)
+                                                                       ,changedEvent:$parent.changeBorrowRequestEvent.bind($data,$data)"></my-inputselectbox>
                                                 </td>
                                                 <td width="50">
                                                     <label data-bind="text:TotalAmount"></label>
@@ -186,7 +195,7 @@
                                                     <label data-bind="text:LastAmount"></label>
                                                 </td>
                                                 <td width="120">
-                                                    <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown',event:{blur:$parent.BlurRepaymentAmount.bind($data)}" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                    <input type="text" class="input-xs isnumber" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </td>
                                                 <td width="120">
                                                     <label data-bind="text:_LastAmount"></label>
@@ -197,7 +206,10 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-12">
+                                <div class="col-sm-2">
+                                    <label class="control-label">备注</label>
+                                </div>
+                                <div class="col-sm-10">
                                     <textarea class="form-control input-xs" rows="5" data-bind="value:RepaymentRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                 </div>
                             </div>

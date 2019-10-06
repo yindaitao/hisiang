@@ -30,7 +30,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
             self.isSave = myModel.Status;
 
             //单据是否可编辑
-            self.OrderEdit = ko.observable(false);
+            self.OrderDisable = ko.observable(false);
 
             //收款核销
             self.BorrowRequest = new myModel.BorrowRequest({});
@@ -47,7 +47,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
             if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                 self.isSave(true);
                 self.canEditData(true);
-                self.OrderEdit(false);
+                self.OrderDisable(false);
                 self.ApproveFlag(options.ApproveFlag);
             }
 
@@ -105,12 +105,12 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                                                 || (self.BorrowRequest.UIStatus() !== "New"
                                                     && self.BorrowRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                                 || self.ApproveFlag()) {
-                                                self.OrderEdit(true);  //
+                                                self.OrderDisable(true);  //
                                                 if (self.canEditData() && !self.ApproveFlag()) {
-                                                    self.OrderEdit(false);
+                                                    self.OrderDisable(false);
                                                 }
                                             } else {
-                                                self.OrderEdit(false);
+                                                self.OrderDisable(false);
                                             }
 
                                             //表格加载数据
@@ -277,21 +277,21 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                                         self.isSave(false);
                                     }
                                     //监控是否可编辑
-                                    self.OrderEdit(false);
+                                    self.OrderDisable(false);
                                     if (self.BorrowRequest.Approve() === "Yes") {
-                                        self.OrderEdit(true);
+                                        self.OrderDisable(true);
                                     }
                                     if (self.BorrowRequest.Canceled() === "Yes") {
-                                        self.OrderEdit(true);
+                                        self.OrderDisable(true);
                                     }
                                     if (self.BorrowRequest.ApproveStatus() === "Pending" || self.BorrowRequest.ApproveStatus() === "Approved") {
-                                        self.OrderEdit(true);
+                                        self.OrderDisable(true);
                                     }
                                     if (self.BorrowRequest.Closed() === "Yes" && self.BorrowRequest.DocStatus() === "Close") {
-                                        self.OrderEdit(true);
+                                        self.OrderDisable(true);
                                     }
                                     if (self.BorrowRequest.FinalState() === "Finish") {
-                                        self.OrderEdit(true);
+                                        self.OrderDisable(true);
                                     }
                                     toastr.success('保存成功!'); app.loading(false);
                                     if (options.callback) {
@@ -316,7 +316,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                 self.submitApproveEvent = function () {
                     try {
                         app.loading(true);
-                        self.OrderEdit(false);
+                        self.OrderDisable(false);
                         self.BorrowRequest.Approve("Yes");
                         self.BorrowRequest.ApproveStatus("Pending");
                         self.BorrowRequest.ApprovalCount(parseInt(self.BorrowRequest.ApprovalCount()) + 1);

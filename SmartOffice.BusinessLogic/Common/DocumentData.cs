@@ -51,6 +51,17 @@ namespace MagicBox.BusinessLogic
         public WebApiResponse GetRecordsForCompany(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            return GetRecordsForCompany(cri, currentUserId);
+        }
+
+        /// <summary>
+        /// 获取当前分支的数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForCompany(Criteria cri, int currentUserId)
+        {
             var user = UserManager.GetUser(currentUserId);
             if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
             {
