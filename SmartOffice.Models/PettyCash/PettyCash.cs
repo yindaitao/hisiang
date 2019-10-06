@@ -16,13 +16,13 @@ namespace SmartOffice.Models
         /// 备用金
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "PettyCash")]
+        [PropertyMapping(PropertyType = true, TableName = "PettyCash")]
         public override string TableName
         {
             get { return "PettyCash"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -32,7 +32,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 可用
         /// </summary>
@@ -43,7 +43,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
         }
-        
+
         /// <summary>
         /// 创建人Id
         /// </summary>
@@ -53,7 +53,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -63,7 +63,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-        
+
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -74,7 +74,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -84,7 +84,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -94,7 +94,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-        
+
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -105,7 +105,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -115,7 +115,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-        
+
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
@@ -125,7 +125,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
             set { this.SetPropertyValue<System.String>("CompanyId", value); }
         }
-        
+
         /// <summary>
         /// 付费的客户公司
         /// </summary>
@@ -135,7 +135,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
-        
+
         /// <summary>
         /// 备注
         /// </summary>
@@ -145,7 +145,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 编码
         /// </summary>
@@ -155,7 +155,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("PettyCashCode"); }
             set { this.SetPropertyValue<System.String>("PettyCashCode", value); }
         }
-        
+
         /// <summary>
         /// 名称
         /// </summary>
@@ -165,17 +165,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("PettyCashName"); }
             set { this.SetPropertyValue<System.String>("PettyCashName", value); }
         }
-        
+
         /// <summary>
         /// 余额
         /// </summary>
-        [PropertyMapping(FieldName = "Balance", DbType = typeof(String))]
-        public System.String Balance
+        [PropertyMapping(FieldName = "Balance", DbType = typeof(Decimal))]
+        public System.Decimal Balance
         {
-            get { return this.GetPropertyValue<System.String>("Balance"); }
-            set { this.SetPropertyValue<System.String>("Balance", value); }
+            get { return this.GetPropertyValue<System.Decimal>("Balance"); }
+            set { this.SetPropertyValue<System.Decimal>("Balance", value); }
         }
-        
+
         /// <summary>
         /// UI状态
         /// </summary>
@@ -223,14 +223,14 @@ namespace SmartOffice.Models
         }
         #endregion
         #region Collection
-        
+
         #endregion
         /// <summary>
         /// 备用金构造函数
         /// </summary>
         public PettyCash()
         {
-            
+
             this.ObjectType = "PettyCash";
         }
     }

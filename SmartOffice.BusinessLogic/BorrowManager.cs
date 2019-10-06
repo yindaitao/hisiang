@@ -139,6 +139,36 @@ namespace SmartOffice.BusinessLogic
                         #endregion
                     }
                     #endregion
+                    #region 使用备用金
+                    if (Entity.PaymentType != Enumerator.emPaymentType.Company)
+                    {
+                        #region 备用金账户
+                        var criPC = new Criteria();
+                        var conPC = criPC.Conditions.New();
+                        conPC.FieldName = "PettyCashCode";
+                        conPC.Operation = emOperateSymbol.EQUAL;
+                        conPC.ConditionValue = Entity.BankCode;
+                        var resultPC = parser.Search<IPettyCash>(criPC);
+                        if (resultPC.ResultFlag == false) throw new Exception(resultPC.ResultMessage);
+                        var pettyCash = resultPC.BusinessObjects.FirstOrDefault();
+                        if (pettyCash == null) throw new Exception("备用金账户不存在，请检查");
+                        pettyCash.Balance -= Entity.Amount;
+                        if (pettyCash.Balance < 0) throw new Exception("备用金余额不足，请检查");
+                        var resultSavePC = parser.Save<IPettyCash>(pettyCash);
+                        if (resultSavePC.ResultFlag == false) throw new Exception(resultSavePC.ResultMessage);
+                        #endregion
+                        #region 备用金明细
+                        var pettyCashDetail = new PettyCashDetails();
+                        pettyCashDetail.BaseType = Entity.ObjectType;
+                        pettyCashDetail.BaseEntry = Entity.DocEntry.ToString();
+                        pettyCashDetail.PettyCashCode = pettyCash.PettyCashCode;
+                        pettyCashDetail.Amount = Entity.Amount;
+                        pettyCashDetail.Direction = Enumerator.emDirection.Out;
+                        var resultSavePCD = parser.Save<IPettyCashDetails>(pettyCashDetail);
+                        if (resultSavePCD.ResultFlag == false) throw new Exception(resultSavePCD.ResultMessage);
+                        #endregion
+                    }
+                    #endregion
                 }
                 #endregion
                 var secResult = parser.Save<IBorrowRequest>(requestEntity);

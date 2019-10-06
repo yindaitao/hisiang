@@ -213,6 +213,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
+                                    <!-- ko if:Borrow.IsPettyCash()==="No" -->
                                     <div class="row">
                                         <div class="col-sm-2">
                                             <label class="control-label">从哪里付</label>
@@ -228,6 +229,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <!-- /ko -->
                                     <div class="row">
                                         <div class="col-sm-2">
                                             <label class="control-label">凭证号</label>
@@ -238,19 +240,19 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- ko if:OtherCash()===false -->
                                     <div class="row">
                                         <div class="col-sm-2">
-                                            <label class="control-label">受理银行</label>
+                                            <label class="control-label">受理账户</label>
                                         </div>
                                         <div class="col-sm-10">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                         ,bindField:Borrow.BankName
-                                                                        ,bindTitle:'受理银行'
+                                                                        ,bindTitle:'受理账户'
                                                                         ,selectEvent:selectedBankNameEvent.bind(null,null)
                                                                         ,changedEvent:changeBankNameEvent"></my-inputselectbox>
                                         </div>
                                     </div>
+                                    <!-- ko if:OtherCash()===false -->
                                     <div class="row">
                                         <div class="col-sm-2">
                                             <label class="control-label">银行账户</label>

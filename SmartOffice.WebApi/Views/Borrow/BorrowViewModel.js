@@ -643,8 +643,17 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                     self.selectedBankNameEvent = function (conditions, arg1, arg2, arg3) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
+                            if (self.Borrow.IsPettyCash() === "Yes") {
+                                conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                            } else {
+                                if (self.Borrow.PaymentType() === "Company") {
+                                    conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                                } else {
+                                    conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                }
+                            }
                             if (conditions) {
                                 conds = conditions;
                             }
@@ -712,8 +721,19 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND" },
                             ];
+                            //判断是否是备用金借款
+                            if (self.Borrow.IsPettyCash() === "Yes") {
+                                conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                            } else {
+                                //判断借款费用是否从备用金账户出
+                                if (self.Borrow.PaymentType() === "Company") {
+                                    conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                                } else {
+                                    conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                }
+                            }
                             //获取数据
                             var criteria = {
                                 type: "Search",
