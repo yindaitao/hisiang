@@ -59,8 +59,16 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
-      <Field Name="RePayType" Description="还款方式" DbType="char" PSize="1" SSize="" DefaultValue="B" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"></Field>
-      <Field Name="RePayTypeName" Description="还款方式名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Base_DataDictionaryDetail" ShowField="FullName" LeftField="RePayType"  RightField="Code"/>
+
+      <Field Name="RePayType" Description="还款方式" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emRePayType" Description="还款方式">
+          <ValidValue Name="Bank" Value="B" Description="银行转账"/>
+          <ValidValue Name="Business" Value="D" Description="业务成本支出"/>
+          <ValidValue Name="Cash" Value="C" Description="现金还款"/>
+        </ValidDataType>
+      </Field>
+
+
       <Field Name="FinalState" Description="最终状态" DbType="char" PSize="1" SSize="" DefaultValue="W" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emFinalState" Description="最终状态类型">
           <ValidValue Name="Waitting" Value="W" Description="未完结"/>
@@ -72,19 +80,21 @@
       <Field Name="Amount" Description="还款金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <!--<Field Name="RepaymentAmount" Description="冲销总额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>-->
 
-      <Field Name="Imgs" Description="图片路径" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="ImgName" Description="图片名称" DbType="nvarchar" PSize="2000" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <!--<Field Name="Imgs" Description="图片路径" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="ImgName" Description="图片名称" DbType="nvarchar" PSize="2000" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>-->
       <Field Name="DocDate" Description="还款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <!--<Field Name="ReimbursementTypeCode" Description="报销类型" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="ReimbursementTypeName" Description="报销类型名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="ReimbursementType" ShowField="ReimbursementTypeName" LeftField="ReimbursementTypeCode"  RightField="ReimbursementTypeCode"/>
       <Field Name="OriginalDocEntry" Description="原始单据编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>-->
-      
+
       <Field Name="InvCompanyId" Description="所属公司Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="InvCompanyName" Description="所属公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="InvCompanyId"  RightField="Code"/>
       <Field Name="InvOrganizationCode" Description="所属部门Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="InvOrganizationName" Description="所属部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="InvOrganizationCode"  RightField="Code"/>
-      <Field Name="CostTypeCode" Description="费用类型Code" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="CostTypeName" Description="费用类型名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="CostType" ShowField="Name" LeftField="CostTypeCode"  RightField="Code"/>
+      <!--<Field Name="CostTypeCode" Description="费用类型Code" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="CostTypeName" Description="费用类型名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="CostType" ShowField="Name" LeftField="CostTypeCode"  RightField="Code"/>-->
+      <Field Name="Attachments" Description="支付水单" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
     </Table>
     <!--还款明细子表-->
     <Table Name="RepaymentRequestLine" Description="还款明细行" Type="DocumentLine"  ClassName="RepaymentRequestLine" CollectionClassName="RepaymentRequestLines">
@@ -113,13 +123,14 @@
         </ValidDataType>
       </Field>
 
-      <Field Name="Amount" Description="冲销金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="TotalAmount" Description="借款总额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="RepaymentAmount" Description="偿还金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="LastAmount" Description="剩余未还" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="BorrowDate" Description="借款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="BorrowRequestDocEntry" Description="借款单据编号" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="BorrowReason" Description="借款用途" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="BaseType" Description="基础单据类型" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="BaseEntry" Description="基础单据" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Amount" Description="还款金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="TotalAmount" Description="借款总额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="Amount" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
+      <Field Name="BorrowDate" Description="借款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="CreateDate" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
+      <Field Name="BorrowReason" Description="借款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="Remarks" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
+
     </Table>
   </TableStructure>
   <ObjectStructure>

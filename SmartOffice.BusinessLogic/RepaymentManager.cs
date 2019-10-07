@@ -70,15 +70,15 @@ namespace SmartOffice.BusinessLogic
                     if (flag == 2)
                     {
                         (_Entity as RepaymentRequest).FinalState = Enumerator.emFinalState.Finish;
-                        (_Entity as RepaymentRequest).Imgs = Entity.Imgs;//财务收款收据
-                        (_Entity as RepaymentRequest).ImgName = Entity.ImgName;//财务收款收据
+                        //(_Entity as RepaymentRequest).Imgs = Entity.Imgs;//财务收款收据
+                        //(_Entity as RepaymentRequest).ImgName = Entity.ImgName;//财务收款收据
                         #region 重新计算借款剩余情况
                         if (_Entity.RepaymentRequestLines.Count() > 0)
                         {
                             foreach (var item in _Entity.RepaymentRequestLines)
                             {
                                 #region 借款单回写
-                                var _entityBorrow = MagicBox.BusinessLogic.Common.GetBorrowInfo(item.BorrowRequestDocEntry, parser);
+                                var _entityBorrow = MagicBox.BusinessLogic.Common.GetBorrowInfo(item.BaseEntry, parser);
                                 if (_entityBorrow == null) { throw new Exception("查询借款对象为Null"); }
                                 if (String.IsNullOrEmpty(_entityBorrow.OpenAmount.ToString()))
                                 {

@@ -172,12 +172,9 @@ var Enumerator = {
 
     //还款方式
     emRePayType: ko.observableArray([
-        { Code: "支付宝还款", Name: "支付宝还款", },
-        { Code: "微信还款", Name: "微信还款", },
-        { Code: "银行转账", Name: "银行转账", },
-        { Code: "现金还款", Name: "现金还款", },
-        { Code: "薪资抵扣", Name: "薪资抵扣", },
-        { Code: "奖金抵扣", Name: "奖金抵扣", },
+        { Code: "Bank", Name: "银行转账", },
+        { Code: "Business", Name: "业务成本支出", },
+        { Code: "Cash", Name: "现金还款", },
     ]),
 
     //支付方式

@@ -372,8 +372,8 @@ namespace MagicBox.BusinessLogic
                                     repayment.Creator = repaymentrequest.Creator;
                                     repayment.CreatorId = repaymentrequest.CreatorId;
                                     repayment.DocDate = repaymentrequest.DocDate;
-                                    repayment.RePayType = repaymentrequest.RePayType;
-                                    repayment.RepaymentAmount = repaymentrequest.RepaymentAmount;
+                                    //repayment.RePayType = repaymentrequest.RePayType;
+                                    //repayment.RepaymentAmount = repaymentrequest.RepaymentAmount;
                                     repayment.OrganizationCode = repaymentrequest.OrganizationCode;
                                     repayment.OrganizationName = repaymentrequest.OrganizationName;
                                     repayment.InvOrganizationCode = repaymentrequest.InvOrganizationCode;
@@ -387,7 +387,7 @@ namespace MagicBox.BusinessLogic
                                     repayment.BaseEntry = repaymentrequest.DocEntry;
                                     repayment._IsApproving = repaymentrequest._IsApproving;
                                     repayment.ApprovalCount = repaymentrequest.ApprovalCount;
-                                    repayment.OriginalDocEntry = repaymentrequest.OriginalDocEntry;
+                                    //repayment.OriginalDocEntry = repaymentrequest.OriginalDocEntry;
                                     foreach (var item in repaymentrequest.RepaymentRequestLines)//还款明细
                                     {
                                         var newItem = repayment.RepaymentLines.New();
@@ -402,10 +402,10 @@ namespace MagicBox.BusinessLogic
                                         newItem.Canceled = item.Canceled;
                                         newItem.Amount = item.Amount;
                                         newItem.BorrowDate = item.BorrowDate;
-                                        newItem.BorrowReason = item.BorrowReason;
-                                        newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
-                                        newItem.LastAmount = item.LastAmount;
-                                        newItem.RepaymentAmount = item.RepaymentAmount;
+                                        //newItem.BorrowReason = item.BorrowReason;
+                                        //newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
+                                        //newItem.LastAmount = item.LastAmount;
+                                        //newItem.RepaymentAmount = item.RepaymentAmount;
                                         newItem.TotalAmount = item.TotalAmount;
                                     }
 

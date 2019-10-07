@@ -218,6 +218,26 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 还款方式
+        /// </summary>
+        public enum emRePayType
+        {
+
+            [Value("B")]
+            [Description("银行转账")]
+            Bank,
+
+            [Value("D")]
+            [Description("业务成本支出")]
+            Business,
+
+            [Value("C")]
+            [Description("现金还款")]
+            Cash,
+
+        }
+
+        /// <summary>
         /// 明细分类
         /// </summary>
         public enum emDetailType

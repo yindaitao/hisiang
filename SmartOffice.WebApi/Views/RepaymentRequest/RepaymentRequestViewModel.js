@@ -29,6 +29,9 @@ define(['Enumerator', 'RepaymentRequestModel'],
             //收款核销
             self.RepaymentRequest = new myModel.RepaymentRequest({});
 
+            //子表集合
+            self.RepaymentRequestLines = ko.observableArray();
+
             //列表
             self.RepaymentRequestLineGridView = new MagicBox.GridView();
 
@@ -41,30 +44,6 @@ define(['Enumerator', 'RepaymentRequestModel'],
                 self.OrderDisable(false);
                 self.ApproveFlag(options.ApproveFlag);
             }
-
-            //请求基础数据
-            {
-                self.BaseDataDictionaryDetail = ko.observableArray([]);
-                var criteriaDataBase = {
-                    type: "Search",
-                    Parameter: {
-                        Conditions: [
-                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: "RepaymentPayType" }
-                        ]
-                    },
-                    Sort: [
-                        { FieldName: "SortCode", type: "Descending" }
-                    ]
-                };
-                Common.Utilities.ajax("api/DataDictionaryDetail/GetRecordsByCategory", JSON.stringify(criteriaDataBase), function (response) {
-                    if (response.RecordCount >= 1) {
-                        self.BaseDataDictionaryDetail(response.data);
-                        console.log(self.BaseDataDictionaryDetail());
-                    }
-                }, function (error) {
-                    throw error;
-                });
-            };
 
 
             //ViewModel初始化
@@ -189,38 +168,23 @@ define(['Enumerator', 'RepaymentRequestModel'],
                     /*=================================================================================*/
                     //TODO
                     //监控子表集合，判断是否有删除行的行为
-                    var isCalculateRunning = true;
                     {
-                        //总计金额
+                        //行数据计算
                         ko.computed(function () {
-                            self.sum.amount(0);//金额
-                            self.sum.amountJK(0);
-                            var _uiStatus = ""; var _status = "";
-                            //冲销总金额合计
-                            ko.utils.arrayForEach(self.RepaymentRequest.RepaymentRequestLines(), function (item, index) {
-                                if (Common.Utilities.isEmpty(item.TotalAmount())) {
-                                    item.RepaymentAmount(0);
-                                    item._LastAmount(0);
-                                }
-                                else {
-                                    if (parseFloat(item.Amount()).toString() === 'NaN') {
-                                        item.Amount(0);
-                                        item._LastAmount(parseFloat(item.LastAmount()).toFixed(2));
-                                    }
-                                    else {
-                                        self.sum.amountJK(parseFloat(parseFloat(item.Amount()) + parseFloat(self.sum.amountJK())).toFixed(2));//借款总金额
-                                        item._LastAmount(parseFloat(parseFloat(item.LastAmount()) - parseFloat(item.Amount())).toFixed(2));//单条明细剩余
-                                    }
+                            console.log("line computed");
+
+                            self.RepaymentRequestLines([]);
+                            self.RepaymentRequest.Amount(0);
+                            self.RepaymentRequest.RepaymentRequestLines().forEach(function (line) {
+                                console.log("line computed salesOrderLine");
+                                if (line.UIStatus() !== "Delete") {
+                                    self.RepaymentRequestLines.push(line);
+                                    self.RepaymentRequest.Amount(Common.Convert.ToDouble(self.RepaymentRequest.Amount()).Digits2() + Common.Convert.ToDouble(line.Amount()).Digits2());
                                 }
                             });
-                            //记录状态
-                            if (options.Method === "New") {
-                                self.RepaymentRequest.Amount(self.sum.amountJK());
-                                self.RepaymentRequest.UIStatus(_uiStatus);
-                                self.RepaymentRequest.Status(_status);
-                            }
 
                         });
+
                     }
 
                     /*-------------------------------------------------------------*/
@@ -229,13 +193,6 @@ define(['Enumerator', 'RepaymentRequestModel'],
                 catch (e) {
                     app.message(e);
                 }
-            };
-            /*=================================================================================================*/
-
-            self.sum = {
-                //金额
-                amount: ko.observable(0),
-                amountJK: ko.observable(0),//借款总金额
             }
 
             //关闭
@@ -253,8 +210,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                 else {
                     app.RepaymentRequestClose(args);
                 }
-            };
-            /*==============================================================================*/
+            }
 
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
@@ -278,18 +234,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
 
             //事件处理
             {
-                //图片展示
-                self.imgShowEvent = function (value) {
-                    var args = {
-                        url: value.Imgs(),
-                        isSingle: true,
-                        title: "图片展示",
-                        searchField: "",
-                        primaryKey: "ImageListShow",
-                        init: {}
-                    };
-                    Common.ImageListShow.show(app, args);
-                };
+
                 //删除事件
                 self.cancelEvent = function () {
                     try {
@@ -407,16 +352,70 @@ define(['Enumerator', 'RepaymentRequestModel'],
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            self.RepaymentRequestLineGridView.addRow({
-                                DocEntry: self.RepaymentRequest.DocEntry(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
-                                UIStatus: "New"
-                            });
+
+                            var conds = [];
+                            var args = {
+                                url: "api/Borrow/GetOpenBorrowList",
+                                isSingle: false,
+                                title: "未清的借款单",
+                                searchField: "名称",
+                                primaryKey: "DocEntry",
+                                init: {
+                                    fields: [
+                                        { name: "DocEntry", description: "借款单号", width: 100 },
+                                        { name: "CreateDate", description: "借款日期", width: 80 },
+                                        { name: "Amount", description: "借款金额", width: 100 },
+                                        { name: "OpenAmount", description: "未还金额", width: 100 },
+                                        { name: "Remarks", description: "借款用途", width: 100 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ObjType = ko.observable(entity.ObjType);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.CreateDate = ko.observable(entity.CreateDate);
+                                    myself.Amount = ko.observable(entity.Amount);
+                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.Remarks = ko.observable(entity.Remarks);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedDatas) {
+                                    selectedDatas.forEach(function (selectedData) {
+                                        self.RepaymentRequestLineGridView.addRow({
+                                            DocEntry: self.RepaymentRequest.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
+                                            VisOrder: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
+                                            BaseType: selectedData.ObjType,
+                                            BaseEntry: selectedData.DocEntry,
+                                            TotalAmount: selectedData.Amount,
+                                            Amount: selectedData.OpenAmount,
+                                            BorrowDate: selectedData.CreateDate,
+                                            BorrowReason: selectedData.Remarks,
+                                            UIStatus: "New"
+                                        }, false, {
+                                                AmountChanged: function (newValue) {
+                                                    console.log(newValue);
+                                                }
+                                            });
+                                    });
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+
                         } catch (e) {
                             app.message(e);
                         }
-                    };
+                    }
 
 
                     //删除行-销售订单行
@@ -440,6 +439,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                         }
                     }
                 }
+
                 //审批过程
                 self.approveProcessEvent = function () {
                     try {
@@ -453,63 +453,16 @@ define(['Enumerator', 'RepaymentRequestModel'],
                     }
                 }
 
-                self.printEvent = function () {
+                //上传文件
+                self.uploadComplatedEvent = function (fileObject) {
                     try {
-                        app.loading(true);
-                        //获取打印服务的地址
-                        $.ajax({
-                            url: "api/ReportViewer/GetPrintServicesURL",
-                            async: false,
-                            type: "GET",
-                        }).done(function (url) {
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: [
-                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
-                                        { FieldName: "ReportType", Operation: "EQUAL", ConditionValue: "D", Relationship: "AND" },
-                                        { FieldName: "DocType", Operation: "EQUAL", ConditionValue: self.RepaymentRequest.ObjectType() },
-                                    ],
-                                },
-                            };
-                            //获取当前订单的打印模板
-
-                            Common.Utilities.ajax("api/PrintServices/GetPrintReport", JSON.stringify(criteria), function (result) {
-                                if (result.RecordCount <= 0) {
-                                    app.message("报表模板不存在，请联系管理员");
-                                    return;
-                                }
-                                var reportId = result.data[0].ReportId;
-                                var queryString = {
-                                    "timelint": (new Date()).getTime(),
-                                    "ReportId": reportId,
-                                    "CurrentUserId": app.user.userId(),
-                                    "branchId": app.user.company(),
-                                    "Parameters": JSON.stringify({
-                                        'ReportId': reportId,
-                                        'ReportParameters': [
-                                            {
-                                                'PlainData': '{DocEntry}',
-                                                'ParameterValue': self.RepaymentRequest.DocEntry(),
-                                            }
-                                        ]
-                                    })
-                                };
-                                queryString = Common.Utilities.Base64_Encode(JSON.stringify(queryString));
-                                app.loading(false);
-                                window.open(url + "?" + queryString);
-                            }, function (error) {
-                                app.message(error);
-                            })
-                        }).fail(function (error) {
-                            app.message(error);
-                        });
+                        console.log(fileObject);
+                        self.RepaymentRequest.Attachments(fileObject[0].filePath);
                     } catch (e) {
                         app.message(e);
                     }
-                };
+                }
+
             }
 
             //-------------- 漏斗选择框 -----------------------------------------------------------------------------------------------------------\\
@@ -652,114 +605,114 @@ define(['Enumerator', 'RepaymentRequestModel'],
 
                 /////////////选择借款单/////////////////////////////////////////////////////////
                 {
-                    //获取执行人
-                    self.selectBorrowRequestEvent = function (line, conditions) {
-                        try {
+                    ////选择借款单
+                    //self.selectBorrowRequestEvent = function (line, conditions) {
+                    //    try {
 
-                            var conds = [];
-                            //ko.utils.arrayForEach(res.data, function (item, index) {
-                            //    conds.push({ FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: item.DocEntry, Relationship: "OR" });
-                            //});
-                            var args = {
-                                url: "api/Borrow/GetOpenBorrowList",
-                                isSingle: true,
-                                title: "未清的借款单",
-                                searchField: "名称",
-                                primaryKey: "DocEntry",
-                                init: {
-                                    fields: [
-                                        { name: "DocEntry", description: "借款单号", width: 100 },
-                                        { name: "CreateDate", description: "借款日期", width: 80 },
-                                        { name: "Amount", description: "借款金额", width: 100 },
-                                        { name: "OpenAmount", description: "未还金额", width: 100 },
-                                        { name: "Remarks", description: "借款用途", width: 100 },
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.CreateDate = ko.observable(entity.CreateDate);
-                                    myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
-                                    myself.Remarks = ko.observable(entity.Remarks);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                   
-                                    line.BorrowDate(selectedData.BorrowDate);
-                                    line.BorrowRequestDocEntry(selectedData.DocEntry);
-                                    line.BorrowReason(selectedData.BorrowReason);
-                                    line.TotalAmount(selectedData.Amount);
-                                    line.RepaymentAmount(selectedData.CloseAmount);
-                                    line.LastAmount(selectedData.OpenAmount);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
+                    //        var conds = [];
+                    //        //ko.utils.arrayForEach(res.data, function (item, index) {
+                    //        //    conds.push({ FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: item.DocEntry, Relationship: "OR" });
+                    //        //});
+                    //        var args = {
+                    //            url: "api/Borrow/GetOpenBorrowList",
+                    //            isSingle: true,
+                    //            title: "未清的借款单",
+                    //            searchField: "名称",
+                    //            primaryKey: "DocEntry",
+                    //            init: {
+                    //                fields: [
+                    //                    { name: "DocEntry", description: "借款单号", width: 100 },
+                    //                    { name: "CreateDate", description: "借款日期", width: 80 },
+                    //                    { name: "Amount", description: "借款金额", width: 100 },
+                    //                    { name: "OpenAmount", description: "未还金额", width: 100 },
+                    //                    { name: "Remarks", description: "借款用途", width: 100 },
+                    //                ]
+                    //            },
+                    //            model: function (entity) {
+                    //                var myself = this;
+                    //                myself.Choosed = ko.observable(false);
+                    //                myself.DocEntry = ko.observable(entity.DocEntry);
+                    //                myself.CreateDate = ko.observable(entity.CreateDate);
+                    //                myself.Amount = ko.observable(entity.Amount);
+                    //                myself.OpenAmount = ko.observable(entity.OpenAmount);
+                    //                myself.Remarks = ko.observable(entity.Remarks);
+                    //            },
+                    //            searchCriteria: {
+                    //                LoadChildren: "NoLoad",
+                    //                Conditions: conds
+                    //            },
+                    //            selectedCallBack: function (selectedData) {
 
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
+                    //                line.BorrowDate(selectedData.BorrowDate);
+                    //                line.BorrowRequestDocEntry(selectedData.DocEntry);
+                    //                line.BorrowReason(selectedData.BorrowReason);
+                    //                line.TotalAmount(selectedData.Amount);
+                    //                line.RepaymentAmount(selectedData.CloseAmount);
+                    //                line.LastAmount(selectedData.OpenAmount);
+                    //            },
+                    //            noSelectedValueCallBack: function () {
+                    //                //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                    //                //    line.InvCompanyId(null);
+                    //                //    line.InvCompanyName(null);
+                    //                //}
+                    //            }
+                    //        };
+                    //        Common.ChooseFormList.show(app, args);
 
-                    //执行人的值改变时触发
-                    self.changeBorrowRequestEvent = function (line, value) {
-                        try {
-                            app.loading(true);
-                            var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
-                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
-                                { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/BorrowRequest/GetRecords", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    line.BorrowDate(selectedData.BorrowDate);
-                                    line.BorrowRequestDocEntry(selectedData.BorrowRequestDocEntry);
-                                    line.BorrowReason(selectedData.BorrowReason);
-                                    line.TotalAmount(selectedData.TotalAmount);
-                                    //self.sum.amountJK();
-                                    self.sum.amountJK(0);
-                                } else {
-                                    self.selectBorrowRequestEvent(line, conditions)
-                                }
-                            } else {
-                                line.BorrowDate(null);
-                                line.BorrowRequestDocEntry(null);
-                                line.BorrowReason(null);
-                                line.TotalAmount(null);
-                                //self.sum.amountJK();
-                                self.sum.amountJK(0);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
-                        }
-                    }
+                    //    } catch (e) {
+                    //        app.message(e);
+                    //    }
+                    //};
+
+                    ////执行人的值改变时触发
+                    //self.changeBorrowRequestEvent = function (line, value) {
+                    //    try {
+                    //        app.loading(true);
+                    //        var conds = [
+                    //            { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                    //            { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
+                    //            { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                    //            { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
+                    //            { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
+                    //            { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                    //            { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                    //        ];
+                    //        //获取执行人
+                    //        var criteria = {
+                    //            type: "Search",
+                    //            Parameter: {
+                    //                LoadChildren: "NoLoad",
+                    //                Conditions: conditions,
+                    //            },
+                    //        };
+                    //        var response = Common.Utilities.ajaxAsync("api/BorrowRequest/GetRecords", criteria);
+                    //        if (response.RecordCount >= 1) {
+                    //            if (response.RecordCount === 1) {
+                    //                line.BorrowDate(selectedData.BorrowDate);
+                    //                line.BorrowRequestDocEntry(selectedData.BorrowRequestDocEntry);
+                    //                line.BorrowReason(selectedData.BorrowReason);
+                    //                line.TotalAmount(selectedData.TotalAmount);
+                    //                //self.sum.amountJK();
+                    //                self.sum.amountJK(0);
+                    //            } else {
+                    //                self.selectBorrowRequestEvent(line, conditions)
+                    //            }
+                    //        } else {
+                    //            line.BorrowDate(null);
+                    //            line.BorrowRequestDocEntry(null);
+                    //            line.BorrowReason(null);
+                    //            line.TotalAmount(null);
+                    //            //self.sum.amountJK();
+                    //            self.sum.amountJK(0);
+                    //            app.message("您输入的值不存在，请重新输入");
+                    //        }
+                    //    }
+                    //    catch (e) {
+                    //        app.message(e);
+                    //    } finally {
+                    //        app.loading(false);
+                    //    }
+                    //}
                 }
             }
 
