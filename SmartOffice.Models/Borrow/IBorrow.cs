@@ -54,7 +54,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 审批次数
         /// </summary>
-        System.Int32 ApprovalCount { get; set; }
+        System.Int32? ApprovalCount { get; set; }
 
         /// <summary>
         /// 标记审批中

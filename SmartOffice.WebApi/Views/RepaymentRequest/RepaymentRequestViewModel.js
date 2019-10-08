@@ -323,6 +323,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                         self.RepaymentRequest.Approve("Yes");
                         self.RepaymentRequest.UIStatus("Modify");
                         self.RepaymentRequest.ApproveStatus("Pending");
+                        self.RepaymentRequest.ApprovalCount(parseInt(self.RepaymentRequest.ApprovalCount()) + 1);
                         self.saveEvent('approvalyes', null, null);
                     } catch (e) {
                         app.message(e);

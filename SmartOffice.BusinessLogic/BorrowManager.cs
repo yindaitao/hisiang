@@ -77,25 +77,6 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
-        /// 获取冲销明细记录
-        /// </summary>
-        /// <param name="request">参数</param>
-        /// <returns>WebApiResponse</returns>
-        public WebApiResponse GetRepmentDetailRecords(WebApiRequest request)
-        {
-            var parser = new BusinessObjectParser();
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-
-            var response = parser.Search<IRepaymentBorrowDetailLine>(cri);
-            if (!response.ResultFlag) { throw new Exception("错误:" + response.ResultMessage); }
-            return new WebApiResponse()
-            {
-                RecordCount = response.BusinessObjects.ToList().Count,
-                data = response.BusinessObjects.ToList()
-            };
-        }
-
-        /// <summary>
         /// 作废、完结操作
         /// </summary>
         /// <param name="Entity">实体</param>
@@ -167,95 +148,5 @@ namespace SmartOffice.BusinessLogic
             };
         }
 
-
-        public WebApiResponse CanRepaymentBorrow(WebApiRequest request, int currentUserId)
-        {
-            var parser = new BusinessObjectParser();
-            try
-            {
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "CreatorId";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = currentUserId;
-                con.Relationship = Relationship.AND;
-
-                con = cri.Conditions.New();
-                con.FieldName = "Canceled";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = "N";
-                con.Relationship = Relationship.AND;
-
-                con = cri.Conditions.New();
-                con.FieldName = "Closed";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = "Y";
-                con.Relationship = Relationship.AND;
-
-                con = cri.Conditions.New();
-                con.FieldName = "DocStatus";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = "C";
-                con.Relationship = Relationship.AND;
-
-                con = cri.Conditions.New();
-                con.FieldName = "ApproveStatus";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = "A";
-                con.Relationship = Relationship.AND;
-
-                con = cri.Conditions.New();
-                con.FieldName = "FinalState";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = "F";
-                con.Relationship = Relationship.AND;
-
-                con = cri.Conditions.New();
-                con.FieldName = "ItemStatus";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = "O";
-                con.Relationship = Relationship.AND;
-
-                var result = parser.Search<IBorrowRequest>(cri);
-                if (!result.ResultFlag)
-                {
-                    throw new Exception("错误:" + result.ResultMessage);
-                }
-                var borrowReqList = result.BusinessObjects.ToList();//已完结、未还清的借款
-
-                DataTable _IsBackingData = MagicBox.BusinessLogic.Common.GetDataByViewName("V_GET_ISBACKING", "CreatorId", currentUserId, "Int32");
-
-                List<BorrowRequest> _canUseList = new List<BorrowRequest>();
-                foreach (BorrowRequest item in borrowReqList)
-                {
-                    if (_IsBackingData == null || _IsBackingData.Rows.Count <= 0)
-                    {
-                        _canUseList.Add(item); continue;
-                    }
-                    else
-                    {
-                        var isbackinghave = _IsBackingData.AsEnumerable().Where(c => Convert.ToInt32(c.Field<string>("BorrowRequestDocEntry")) == item.DocEntry).ToList().Count > 0;
-                        if (isbackinghave)
-                        {
-                            continue;
-                        }
-                        else
-                        {
-                            _canUseList.Add(item);
-                        }
-                    }
-                }
-                return new WebApiResponse()
-                {
-                    RecordCount = _canUseList.Count,
-                    data = _canUseList
-                };
-
-            }
-            catch (Exception exx)
-            {
-                throw new Exception("异常:" + exx.Message.ToString());
-            }
-        }
     }
 }
