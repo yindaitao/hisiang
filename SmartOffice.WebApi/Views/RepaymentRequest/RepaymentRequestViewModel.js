@@ -444,15 +444,14 @@ define(['Enumerator', 'RepaymentRequestModel'],
                 //审批过程
                 self.approveProcessEvent = function () {
                     try {
-                        var request = {
-                            businessType: self.RepaymentRequest.ObjectType(),
-                            businessOrderNo: self.RepaymentRequest.DocEntry()
+                        var criteria = {
+                            approveNoteEntry: self.RepaymentRequest.ApproveNoteEntry()
                         };
-                        Common.BusinessLogic.approveFlow(request);
+                        Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //上传文件
                 self.uploadComplatedEvent = function (fileObject) {
