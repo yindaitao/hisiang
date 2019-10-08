@@ -3,12 +3,11 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        RepaymentModel: "Views/Models/RepaymentModel",
-        //ImageShowFormViewModel: 'Views/Repayment/ImageShowFormViewModel'
+        RepaymentModel: "Views/Models/RepaymentModel"
     },
 });
-define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
-    function (Enumerator, RepaymentModel, ChooseFormList, ImageListShow) {
+define(['Enumerator', 'RepaymentModel'],
+    function (Enumerator, RepaymentModel) {
         var RepaymentViewModel = function (app, options) {
             var self = this;
 
@@ -31,8 +30,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
             }
 
             //单据是否可编辑
-            self.OrderEdit = ko.observable(false);
-            self.OrderEdit1 = ko.observable(false);
+            self.OrderDisable = ko.observable(false);
 
             //收款核销
             self.Repayment = new myModel.Repayment({});
@@ -93,7 +91,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
-                                    CreateNewObject(myModel.Repayment, "", self.Repayment);
+                                    //CreateNewObject(myModel.Repayment, "", self.Repayment);
 
                                     flagData(true);
                                 }
@@ -112,6 +110,17 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Repayment, response.data[0], self.Repayment);
 
+
+                                            //可用不可用状态控制
+                                            if (self.Repayment.Canceled() === "Yes"//单据已取消
+                                                || self.Repayment.DocStatus() === "Close"//单据已关闭
+                                                || (self.Repayment.UIStatus() !== "New"
+                                                    && self.Repayment.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                                            ) {
+                                                self.OrderDisable(true);  //
+                                            } else {
+                                                self.OrderDisable(false);
+                                            }
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -142,83 +151,23 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                             if (flagData() === true && State === false) {
                                 if (self.Repayment.Canceled() === "Yes"//单据已取消
                                     || self.Repayment.DocStatus() === "Close"//单据已关闭
-                                    || (self.Repayment.DocStatus() === "Open"
-                                        && self.Repayment.Approve() === "Yes"
-                                        && self.Repayment.ApproveStatus() !== "Rejected")
                                     || (self.Repayment.UIStatus() !== "New"
                                         && self.Repayment.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                 ) {
-                                    self.OrderEdit(true);  //只读
+                                    self.OrderDisable(true);  //只读
                                 } else {
-                                    self.OrderEdit(false);
+                                    self.OrderDisable(false);
 
                                 }
                                 app.loading(false);
                             }
                             else {
                                 app.loading(true);
-                                self.OrderEdit(true);
+                                self.OrderDisable(true);
                             }
                             if (self.Repayment.IsInspectAgain() === "Yes" || self.Repayment.IsInspectAgain() === "Y") {
                                 self.IsInspectAgainFlag(true);
                             }
-                        });
-                    }
-
-                    /*=================================================================================*/
-                    //TODO
-                    //监控子表集合，判断是否有删除行的行为
-                    var isCalculateRunning = true;
-                    {
-                        //总计金额
-                        ko.computed(function () {
-                            self.sum.amount(0);//金额
-                            var _uiStatus = ""; var _status = "";
-                            //冲销总金额合计
-                            ko.utils.arrayForEach(self.Repayment.RepaymentLines(), function (item, index) {
-
-                                if (parseFloat(item.RepaymentAmount()).toString() === 'NaN') {
-                                    item.RepaymentAmount(0);
-                                    item._LastAmount(0);//剩余金额
-                                    _uiStatus = item.UIStatus(); _status = item.Status();
-                                }
-                                else {
-
-                                    if (parseFloat(item.Amount()).toString() === 'NaN') {
-                                        item.Amount(0);
-                                        item._LastAmount(parseFloat(item.LastAmount()).toFixed(2));
-                                    }
-                                    else {
-                                        self.sum.amountJK(parseFloat(parseFloat(item.Amount()) + parseFloat(self.sum.amountJK())).toFixed(2));//借款总金额
-                                        item._LastAmount(parseFloat(parseFloat(item.LastAmount()) - parseFloat(item.Amount())).toFixed(2));//单条明细剩余
-                                    }
-
-                                    //self.sum.amountJK(parseFloat(item.RepaymentAmount()).toFixed(2));
-                                    //self.Repayment.Amount(parseFloat(item.RepaymentAmount()).toFixed(2));//还款金额
-                                    //item._LastAmount(parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2));
-                                    //item.LastAmount(item._LastAmount());
-                                    //if (self.Repayment.UIStatus() !== "Original") {
-                                    //    //self.Repayment.Amount(self.sum.amountJK());//还款金额
-                                    //    var LastAmount = parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2) === "NaN" ? 0 : parseFloat(parseFloat(item.TotalAmount()) - parseFloat(item.RepaymentAmount())).toFixed(2);
-                                    //    item._LastAmount(LastAmount);
-                                    //    item.LastAmount(item._LastAmount());
-                                    //    _uiStatus = item.UIStatus(); _status = item.Status();
-                                    //}
-                                }
-                                //if (parseFloat(item.LastAmount()).toString() !== 'NaN' && parseFloat(item.Amount()).toString() !== 'NaN') {
-                                //    item._LastAmount(parseFloat(parseFloat(item.LastAmount()) - parseFloat(item.Amount())).toFixed(2));
-                                //}
-
-                            });
-                            //记录状态
-                            //var uiStatus = self.Repayment.UIStatus();
-                            //var status = self.Repayment.Status();
-                            //回写状态 更新的单据再次打开，保存状态为true，需修复
-                            //if (self.Repayment.UIStatus() !== "Original") {
-                            //    self.Repayment.UIStatus(_uiStatus);
-                            //    self.Repayment.Status(_status);
-                            //    self.isSave = myModel.Status;
-                            //}
                         });
                     }
 
@@ -231,11 +180,6 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
             };
             /*=================================================================================================*/
 
-            self.sum = {
-                //金额
-                amount: ko.observable(0),
-                amountJK: ko.observable(0),//借款总金额
-            }
             //关闭
             self.closing = function (data, event) {
                 self.isSave(false);
@@ -255,57 +199,44 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
             };
             /*==============================================================================*/
 
-            //新对象初始化赋值
-            var CreateNewObject = function (jsModel, data, bindUIModel) {
-                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
-                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Repayment"));
-                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Repayment"));
-                bindUIModel.CreatorId(app.user.userId());
-                bindUIModel.UIStatus("New");
-                bindUIModel.Canceled("No");
-                bindUIModel.DocStatus("Open");
-                bindUIModel.Creator(app.user.userName());
-                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                bindUIModel.OrganizationCode(app.user.organization());
-                bindUIModel.OrganizationName(app.user.organizationname());
-                bindUIModel.CompanyId(app.user.company());
-                bindUIModel.CompanyName(app.user.companyname());
-            };
-
             //事件处理
             {
-                //图片展示
-                self.imgShowEvent = function (value) {
-                    var args = {
-                        url: value.Imgs(),
-                        isSingle: true,
-                        title: "图片展示",
-                        searchField: "",
-                        primaryKey: "ImageListShow",
-                        init: {}
-                    };
-                    Common.ImageListShow.show(app, args);
-                };
                 //完结事件(完结处理)
-                self.finalEvent = function () {
-                    if (Common.Utilities.isEmpty(self.Repayment.ImgName())) {
-                        app.message("请上传票据");
-                        return false;
-                    }
+                self.finalEvent = function () {                    
                     try {
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
-                                //完结前验证
-                                if (Common.Utilities.isEmpty(self.Repayment.VoucherNo())) {
-                                    app.message("凭证号不能为空！");
+
+                                if (Common.Utilities.isEmpty(self.Repayment.Amount())) {
+                                    app.message("请输入金额");
                                     return false;
                                 }
+                                if (Common.Utilities.isEmpty(self.Repayment.RePayType())) {
+                                    app.message("请选择支付方式");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Repayment.VoucherNo())) {
+                                    app.message("请输入凭证号");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Repayment.PaymentType())) {
+                                    app.message("请输选择收款账户");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Repayment.InvCompanyName())) {
+                                    app.message("请输选择所属公司");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.Repayment.InvOrganizationName())) {
+                                    app.message("请输选择所属部门");
+                                    return false;
+                                }
+
                                 app.loading(true);
                                 self.Repayment.Canceled("No");
                                 self.Repayment.Closed("Yes");
                                 self.Repayment.DocStatus("Close");
-                                self.Repayment.ApproveStatus("Approved");
+                                //self.Repayment.ApproveStatus("Approved");
                                 self.Repayment.FinalState("Finish");
                                 self.Repayment.UIStatus("Modify");
                                 self.saveEvent();
@@ -318,7 +249,6 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
 
                 //复核处理
                 self.DoInspectAgain = function () {
-
                     app.loading(true);
                     self.Repayment.IsInspectAgain("Yes");
                     self.Repayment.InspectUserId(app.user.userId());
@@ -327,17 +257,17 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                     self.saveEvent();
                 };
 
-                //删除事件
+                //作废事件
                 self.cancelEvent = function () {
                     try {
                         app.message("确认要作废此数据？", "YesNo", function (result) {
                             if (result) {
                                 app.loading(true);
                                 self.Repayment.Canceled("Yes");
-                                self.Repayment.ApproveStatus("Rejected");
+                                //self.Repayment.ApproveStatus("Rejected");
                                 self.Repayment.FinalState("Finish");
-                                self.Repayment.UpdatorId(app.user.userId());
-                                self.Repayment.UpdateDate(new Date().format("yyyy-MM-dd"));
+                                //self.Repayment.UpdatorId(app.user.userId());
+                                //self.Repayment.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Repayment.UIStatus("Modify");
                                 self.saveEvent();
                             }
@@ -347,13 +277,35 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                     }
                 };
 
-                //被删除行的集合
-                var DeleteDataList = [];
-
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
+                        if (Common.Utilities.isEmpty(self.Repayment.Amount())) {
+                            app.message("请输入金额");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Repayment.RePayType())) {
+                            app.message("请选择支付方式");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Repayment.VoucherNo())) {
+                            app.message("请输入凭证号");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Repayment.PaymentType())) {
+                            app.message("请输选择收款账户");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Repayment.InvCompanyName())) {
+                            app.message("请输选择所属公司");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Repayment.InvOrganizationName())) {
+                            app.message("请输选择所属部门");
+                            return false;
+                        }
+
                         Common.Utilities.ajax("api/Repayment/Save", ko.toJSON(self.Repayment),
                             //执行成功
                             function (response) {
@@ -366,7 +318,7 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.Repayment(response.data));
-                                        self.newEvent();
+                                        //self.newEvent();
                                     }
                                     toastr.success('保存成功!'); app.loading(false);
                                     if (options.callback) {
@@ -386,200 +338,8 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                         app.message(e);
                     }
                 };
-                //提交审批
-                self.submitApproveEvent = function () {
-                    try {
-                        app.loading(true);
-                        self.OrderEdit(false);
-                        self.Repayment.Approve("Yes");
-                        self.saveEvent(null, null, null);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
 
-                //添加事件
-                self.newEvent = function () {
-                    try {
-                        CreateNewObject(myModel.Repayment, "", self.Repayment);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //添加行
-                self.newLineEvent = function () {
-                    try {
-                        self.RepaymentLineGridView.addRow({
-                            DocEntry: self.Repayment.DocEntry(),
-                            LineNum: Common.Utilities.GetNextLineNum(self.Repayment.RepaymentLines().concat(DeleteDataList)),
-                            VisOrder: Common.Utilities.GetNextLineNum(self.Repayment.RepaymentLines().concat(DeleteDataList)),
-                            UIStatus: "New",
-                            LineStatus: "Open"
-                        });
-                        self.Repayment.UIStatus("Modify");
-
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-
-                //删除行
-                self.deleteLineEvent = function () {
-                    try {
-                        self.RepaymentLineGridView.deleteRow();
-                        self.Repayment.UIStatus("Modify");
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-
-                //上传附件操作
-                {
-
-                    {
-
-                        //下载文件
-                        self.downloadFileEvent = function (line) {
-                            try {
-                                for (var i in line.Imgs().split("|")) {
-                                    var filePath = line.Imgs().split("|")[i];
-                                    if (Common.Utilities.isEmpty(filePath)) { continue; }
-                                    Common.Utilities.myXhr({
-                                        url: "api/download/file",
-                                        type: 'POST',
-                                        data: JSON.stringify(filePath),
-                                        dataType: "json",
-                                        contentType: "application/json",
-                                        async: true,
-                                        fileName: "template" + i + "." + filePath.split('.')[1],
-                                        done: function (result, fileName) {
-                                            app.loading(false);
-                                            Common.Utilities.saveFile(result, fileName);
-                                        },
-                                        fail: function (error) {
-                                            app.loading(false);
-                                            app.message(error);
-                                        }
-                                    });
-                                }
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-
-                        //下载文件另存为
-                        self.downloadFileSaveAsEvent = function (line) {
-                            try {
-                                let href = line.Imgs();
-                                var a = document.createElement('a');
-                                var event = new MouseEvent('click');
-
-                                a.download = '附件名称';
-                                a.href = href
-
-                                a.dispatchEvent(event)
-
-
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        }
-
-
-                        //上传文件
-                        self.uploadComplatedEvent = function (fileObject) {
-                            try {
-                                var files = "";
-                                if (Common.Utilities.isEmpty(self.Repayment.Imgs()) === false) {
-                                    files = self.Repayment.Imgs();
-                                }
-                                self.Repayment.Imgs(files + fileObject[0].filePath);
-                                self.Repayment.ImgName(files + fileObject[0].rawFileName);
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-                    }
-
-                    //上传附件操作
-                    {
-                        //上传图片
-                        self.uploadComplated = function (fileObject) {
-                            try {
-                                var files = "";
-                                if (Common.Utilities.isEmpty(self.Repayment.Imgs()) === false) {
-                                    files = self.Repayment.Imgs();
-                                }
-                                self.Repayment.Imgs(files + fileObject[0].filePath + "|");
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-                        //下载文件
-                        self.downloadAttachmentEvent = function () {
-                            try {
-                                for (var i in self.Repayment.Imgs().split(";")) {
-                                    var filePath = self.Repayment.Imgs().split(";")[i];
-                                    if (Common.Utilities.isEmpty(filePath)) { continue; }
-                                    debugger
-                                    Common.Utilities.myXhr({
-                                        url: "api/download/file",
-                                        type: 'POST',
-                                        data: JSON.stringify(filePath),
-                                        dataType: "json",
-                                        contentType: "application/json",
-                                        async: true,
-                                        fileName: "template" + i + "." + filePath.split('.')[1],
-                                        done: function (result, fileName) {
-                                            app.loading(false);
-                                            Common.Utilities.saveFile(result, fileName);
-                                        },
-                                        fail: function (error) {
-                                            app.loading(false);
-                                            app.message(error);
-                                        }
-                                    });
-                                }
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-
-                        //显示图片
-                        self.showAttaEvent = function (args) {
-                            try {
-
-                                var img = $(args).attr("id");
-                                $("body #" + img).zoomify();
-
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-                    }
-
-                }
-
-
-                //审批过程
-                self.approveProcessEvent = function () {
-                    try {
-                        var criteria = {
-                            approveNoteEntry: self.Repayment.ApproveNoteEntry()
-                        };
-                        Common.BusinessLogic.approveFlow(criteria);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                }
-
+                //打印
                 self.printEvent = function () {
                     try {
                         app.loading(true);
@@ -600,193 +360,267 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                         app.message(e);
                     }
                 };
+
+                //上传文件
+                self.uploadComplatedEvent = function (fileObject) {
+                    try {
+                        console.log(fileObject);
+                        self.RepaymentRequest.Attachments(fileObject[0].filePath);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                self.OtherCash = ko.observable(false);
+                self.PaymentTypeChangeEvent = function (value) {
+                    try {
+                        console.log(value);
+                        if (value === "OtherCash") {
+                            self.OtherCash(true);
+                        } else {
+                            self.OtherCash(false);
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
             }
 
             //-------------- 漏斗选择框 -----------------------------------------------------------------------------------------------------------\\
-
             {
 
                 /////////////所属公司/////////////////////////////////////////////////////////
                 {
-                    //获取执行人
-                    self.selectOrganizationNameEvent = function (line, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
-                            ];
-                            //if (conditions) {
-                            //    conds = conditions;
-                            //}
-                            var args = {
-                                url: "api/BusinessPartner/GetRecords",
-                                isSingle: true,
-                                title: "所属公司",
-                                searchField: "名称",
-                                primaryKey: "InvCompanyName",
-                                init: {
-                                    fields: [
-                                        { name: "BPCode", description: "公司编码", width: 80 },
-                                        { name: "ShortName", description: "公司简称", width: 120 },
-                                        { name: "BPName", description: "公司名称", width: 250 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.InvCompanyId = ko.observable(entity.DocEntry);
-                                    myself.InvCompanyName = ko.observable(entity.BPName);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    self.Repayment.InvCompanyId(selectedData.InvCompanyId);
-                                    self.Repayment.InvCompanyName(selectedData.InvCompanyName);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //执行人的值改变时触发
-                    self.changeOrganizationNameEvent = function (line, value) {
+                    //选择部门
+                    self.selectCompanyEvent = function (obj) {
                         try {
                             app.loading(true);
-                            var conditions = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+                            var cons = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" }
                             ];
-                            //获取执行人
+
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
+                                    Conditions: cons,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    line.InvCompanyId(response.data[0].DocEntry);
-                                    line.InvCompanyName(response.data[0].BPName);
-                                } else {
-                                    self.selectOrganizationNameEvent(line, conditions)
+
+                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "所属公司",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+                                        obj.InvCompanyId(line.code());
+                                        obj.InvCompanyName(line.name());
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
                                 }
-                            } else {
-                                line.InvCompanyId(null);
-                                line.InvCompanyName(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        } catch (e) {
                             app.message(e);
-                        } finally {
-                            app.loading(false);
+                        }
+                    }
+
+                    //清理选择部门
+                    self.changeCompanyEvent = function (obj, value) {
+                        if (Common.Utilities.isEmpty(value)) {
+                            obj.InvCompanyId(null);
+                            obj.InvCompanyName(null);
+                            return;
                         }
                     }
                 }
 
-                /////////////选择借款单/////////////////////////////////////////////////////////
+                /////////////部门/////////////////////////////////////////////////////////
                 {
-                    //获取执行人
-                    self.selectBorrowRequestEvent = function (line, conditions) {
+                    //选择部门
+                    self.selectDepartmentEvent = function (obj) {
+                        try {
+                            app.loading(true);
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                    ],
+                                },
+                            };
+
+                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+                                        obj.InvOrganizationCode(line.code());
+                                        obj.InvOrganizationName(line.name());
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //清理选择部门
+                    self.changeDepartmentEvent = function (obj, value) {
+                        if (Common.Utilities.isEmpty(value)) {
+                            obj.InvOrganizationCode(null);
+                            obj.InvOrganizationName(null);
+                            return;
+                        }
+                    }
+                }
+
+                ////////////银行//////////////////////////////////////////////////////////
+                {
+                    //获取银行
+                    self.selectedBankNameEvent = function (conditions, arg1, arg2, arg3) {
                         try {
                             var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
-                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" }];
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            ];
 
-                            if (conditions.length > 0) {
+                            if (self.Repayment.PaymentType() === "Company") {
+                                conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                            } else {
+                                conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                            }
+
+                            if (conditions) {
                                 conds = conditions;
                             }
-
                             var args = {
-                                url: "api/BorrowRequest/GetRecords",
+                                url: "api/Bank/GetRecords",
                                 isSingle: true,
-                                title: "选择借款单",
+                                title: "请选择银行",
                                 searchField: "名称",
-                                primaryKey: "BorrowRequestDocEntry",
+                                primaryKey: "BankName",
                                 init: {
                                     fields: [
-                                        { name: "BorrowDate", description: "借款日期", width: 80 },
-                                        { name: "BorrowRequestDocEntry", description: "借款单号", width: 100 },
-                                        { name: "BorrowReason", description: "借款用途", width: 100 },
-                                        { name: "TotalAmount", description: "借款金额", width: 100 },
+                                        { name: "Code", description: "编码", width: 40 },
+                                        { name: "Name", description: "简码", width: 60 },
+                                        { name: "BankName", description: "银行", width: 100 },
+                                        { name: "Currency", description: "币种", width: 50 },
+                                        { name: "Account", description: "账户", width: 100 },
+                                        { name: "UserName", description: "开户名", width: 100 },
                                     ]
                                 },
-                                model: function (entity) {
+                                model: function (Bank) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.BorrowDate = ko.observable(entity.CreateDate);
-                                    myself.BorrowRequestDocEntry = ko.observable(entity.DocEntry);
-                                    myself.BorrowReason = ko.observable(entity.Remarks);
-                                    myself.TotalAmount = ko.observable(entity.Amount);
+                                    myself.Code = ko.observable(Bank.Code);
+                                    myself.Name = ko.observable(Bank.Name);
+                                    myself.BankName = ko.observable(Bank.BankName);
+                                    myself.Currency = ko.observable(Bank.Currency);
+                                    myself.Account = ko.observable(Bank.Account);
+                                    myself.UserName = ko.observable(Bank.UserName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    //验证是否已选
-                                    var ReadySelect = false;
-                                    ko.utils.arrayForEach(self.Repayment.RepaymentLines(), function (item, index) {
-                                        if (item.BorrowRequestDocEntry() === selectedData.BorrowRequestDocEntry) {
-                                            ReadySelect = true;
-                                        }
-                                    });
-                                    if (ReadySelect) {
-                                        app.message("已选择该借款单据");
-                                        return false;
-                                    }
-                                    line.BorrowDate(selectedData.BorrowDate);
-                                    line.BorrowRequestDocEntry(selectedData.BorrowRequestDocEntry);
-                                    line.BorrowReason(selectedData.BorrowReason);
-                                    line.TotalAmount(selectedData.TotalAmount);
-                                    //self.sum.amountJK();
-                                    self.sum.amountJK(0);
-                                    ko.utils.arrayForEach(self.Repayment.RepaymentLines(), function (item, index) {
-                                        self.sum.amountJK((parseFloat(item.TotalAmount()) + parseFloat(self.sum.amountJK())).toFixed(2));
-                                    });
+                                    self.Repayment.BankCode(selectedData.Code);
+                                    self.Repayment.BankName(selectedData.BankName);
+                                    self.Repayment.BankAccount(selectedData.Account);
+                                    self.Repayment.CommiessionCurrency(selectedData.Currency);
                                 },
                                 noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        self.Repayment.BankCode(null);
+                                        self.Repayment.BankName(null);
+                                        self.Repayment.BankAccount(null);
+                                        self.Repayment.CommiessionCurrency(null);
+                                    }
                                 }
                             };
                             Common.ChooseFormList.show(app, args);
                         } catch (e) {
                             app.message(e);
                         }
-                    };
+                    }
 
-                    //执行人的值改变时触发
-                    self.changeBorrowRequestEvent = function (line, value) {
+                    //银行值发生改变时触发
+                    self.changeBankNameEvent = function (value) {
                         try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                self.Repayment.BankCode(null);
+                                self.Repayment.BankName(null);
+                                self.Repayment.BankAccount(null);
+                                self.Repayment.CommiessionCurrency(null);
+                                return;
+                            }
                             app.loading(true);
-                            var conds = [
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
-                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND" },
                             ];
-                            //获取执行人
+                            //判断是否是备用金借款
+                            if (self.Repayment.IsPettyCash() === "Yes") {
+                                conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                            } else {
+                                //判断借款费用是否从备用金账户出
+                                if (self.Repayment.PaymentType() === "Company") {
+                                    conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                                } else {
+                                    conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                }
+                            }
+                            //获取数据
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
@@ -794,25 +628,21 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/BorrowRequest/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Bank/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.BorrowDate(selectedData.BorrowDate);
-                                    line.BorrowRequestDocEntry(selectedData.BorrowRequestDocEntry);
-                                    line.BorrowReason(selectedData.BorrowReason);
-                                    line.TotalAmount(selectedData.TotalAmount);
-                                    //self.sum.amountJK();
-                                    self.sum.amountJK(0);
+                                    self.Repayment.BankCode(response.data[0].Code);
+                                    self.Repayment.BankName(response.data[0].BankName);
+                                    self.Repayment.BankAccount(response.data[0].Account);
+                                    self.Repayment.CommiessionCurrency(response.data[0].Currency);
                                 } else {
-                                    self.selectBorrowRequestEvent(line, conditions)
+                                    self.selectedBankNameEvent(conditions);
                                 }
                             } else {
-                                line.BorrowDate(null);
-                                line.BorrowRequestDocEntry(null);
-                                line.BorrowReason(null);
-                                line.TotalAmount(null);
-                                //self.sum.amountJK();
-                                self.sum.amountJK(0);
+                                self.Repayment.BankCode(null);
+                                self.Repayment.BankName(null);
+                                self.Repayment.BankAccount(null);
+                                self.Repayment.CommiessionCurrency(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -823,63 +653,105 @@ define(['Enumerator', 'RepaymentModel', 'ChooseFormList', 'ImageListShow'],
                         }
                     }
                 }
-            }
 
-
-            //选择部门
-            self.OrganizationParentEvent = function () {
-                try {
-                    app.loading(true);
-                    var treeId = "#" + self.modelId + "-Organizationtree";
-                    MagicBox.Tree.initializer(treeId);
-                    var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
-                    //使用正则全部匹配
-                    var reg = new RegExp("HtmlStringTemplate", "g");
-                    var newString = self.modelId;
-                    htmlContent = htmlContent.replace(reg, newString);
-
-                    var criteria = {
-                        type: "Search",
-                        Parameter: {
-                            LoadChildren: "NoLoad",
-                            Conditions: [
+                /////////////备用金账户/////////////////////////////////////////////////////////
+                {
+                    //获取备用金账户
+                    self.selectPettyCashNameEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
-                            ],
-                        },
-                    };
+                                { FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
-                    var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
-                    var organizationUser = ko.mapping.fromJS(result);
-
-                    var args = {
-                        init: {
-                            title: "组织机构",
-                            data: {
-                                organizationUser: organizationUser,
-                            },
-                            htmlContent: htmlContent
-                        },
-                        bindEventHandle: {
-                            confirm: function () {
-                                var thisSelf = this;
-                                var element = $(treeId + ".tree .selectedItem");
-                                var line = ko.dataFor(element[0]);
-                                self.Repayment.InvOrganizationCode(line.code());
-                                self.Repayment.InvOrganizationName(line.name());
-                                thisSelf.closing();
-                            },
-                            cancel: function () {
-                                var thisSelf = this;
-                                thisSelf.closing();
+                            ];
+                            if (conditions) {
+                                conds = conditions;
                             }
+                            var args = {
+                                url: "api/Bank/GetRecords",
+                                isSingle: true,
+                                title: "费用类型",
+                                searchField: "费用名称",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 80 },
+                                        { name: "Name", description: "名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.PettyCashCode(selectedData.Code);
+                                    obj.PettyCashName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.PettyCashCode(null);
+                                        obj.PettyCashName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
                         }
                     };
-                    Common.message.ShowCustomer(app, args);
-                } catch (e) {
-                    app.message(e);
+
+                    //备用金账户的值改变时触发
+                    self.changePettyCashNameEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.PettyCashCode(null);
+                                obj.PettyCashName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Bank/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.PettyCashCode(response.data[0].Code);
+                                    obj.PettyCashName(response.data[0].Name);
+                                } else {
+                                    self.selectPettyCashNameEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.PettyCashCode(null);
+                                obj.PettyCashName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
                 }
+
             }
+
         };
         return RepaymentViewModel;
     });

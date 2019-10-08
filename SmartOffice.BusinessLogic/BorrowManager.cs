@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
+using static MagicBox.BusinessLogic.Common;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -44,7 +45,7 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse GetOpenBorrowList(WebApiRequest request,int currentUserId)
+        public WebApiResponse GetOpenBorrowList(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
 
@@ -94,12 +95,6 @@ namespace SmartOffice.BusinessLogic
             };
         }
 
-        public enum emBorrowMethod
-        {
-            Canceled,
-            Finish
-        }
-
         /// <summary>
         /// 作废、完结操作
         /// </summary>
@@ -107,7 +102,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="currentUserId">当前用户</param>
         /// <param name="method">多态标志：1、作废    2、完结</param>
         /// <returns></returns>
-        public WebApiResponse Save(Borrow Entity, int currentUserId, emBorrowMethod method)
+        public WebApiResponse Save(Borrow Entity, int currentUserId, emSaveMethod method)
         {
             var parser = new BusinessObjectParser();
             try
@@ -129,14 +124,14 @@ namespace SmartOffice.BusinessLogic
                 var requestEntity = searResult.BusinessObjects.FirstOrDefault();
                 if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
                 #region 作废
-                if (method == emBorrowMethod.Canceled)
+                if (method == emSaveMethod.Canceled)
                 {
                     (requestEntity as BorrowRequest).FinalState = Enumerator.emFinalState.Delete;
                     (requestEntity as BorrowRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                 }
                 #endregion
                 #region 完结
-                if (method == emBorrowMethod.Finish)
+                if (method == emSaveMethod.Finish)
                 {
                     requestEntity.Attachments = Entity.Attachments;
                     requestEntity.FinalState = Enumerator.emFinalState.Finish;
@@ -144,65 +139,13 @@ namespace SmartOffice.BusinessLogic
                     #region 备用金入账
                     if (Entity.IsPettyCash == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                     {
-                        #region 备用金账户
-                        var criPC = new Criteria();
-                        var conPC = criPC.Conditions.New();
-                        conPC.FieldName = "PettyCashCode";
-                        conPC.Operation = emOperateSymbol.EQUAL;
-                        conPC.ConditionValue = Entity.PettyCashCode;
-                        var resultPC = parser.Search<IPettyCash>(criPC);
-                        if (resultPC.ResultFlag == false) throw new Exception(resultPC.ResultMessage);
-                        var pettyCash = resultPC.BusinessObjects.FirstOrDefault();
-                        if (pettyCash == null)
-                        {
-                            pettyCash = new PettyCash();
-                            pettyCash.PettyCashCode = Entity.PettyCashCode;
-                            pettyCash.PettyCashName = Entity.PettyCashName;
-                        }
-                        pettyCash.Balance += Entity.Amount;
-                        var resultSavePC = parser.Save<IPettyCash>(pettyCash);
-                        if (resultSavePC.ResultFlag == false) throw new Exception(resultSavePC.ResultMessage);
-                        #endregion
-                        #region 备用金明细
-                        var pettyCashDetail = new PettyCashDetails();
-                        pettyCashDetail.BaseType = Entity.ObjectType;
-                        pettyCashDetail.BaseEntry = Entity.DocEntry.ToString();
-                        pettyCashDetail.PettyCashCode = pettyCash.PettyCashCode;
-                        pettyCashDetail.Amount = Entity.Amount;
-                        pettyCashDetail.Direction = Enumerator.emDirection.In;
-                        var resultSavePCD = parser.Save<IPettyCashDetails>(pettyCashDetail);
-                        if (resultSavePCD.ResultFlag == false) throw new Exception(resultSavePCD.ResultMessage);
-                        #endregion
+                        PettyCashIn(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), parser);
                     }
                     #endregion
                     #region 使用备用金
                     if (Entity.PaymentType != Enumerator.emPaymentType.Company)
                     {
-                        #region 备用金账户
-                        var criPC = new Criteria();
-                        var conPC = criPC.Conditions.New();
-                        conPC.FieldName = "PettyCashCode";
-                        conPC.Operation = emOperateSymbol.EQUAL;
-                        conPC.ConditionValue = Entity.BankCode;
-                        var resultPC = parser.Search<IPettyCash>(criPC);
-                        if (resultPC.ResultFlag == false) throw new Exception(resultPC.ResultMessage);
-                        var pettyCash = resultPC.BusinessObjects.FirstOrDefault();
-                        if (pettyCash == null) throw new Exception("备用金账户不存在，请检查");
-                        pettyCash.Balance -= Entity.Amount;
-                        if (pettyCash.Balance < 0) throw new Exception("备用金余额不足，请检查");
-                        var resultSavePC = parser.Save<IPettyCash>(pettyCash);
-                        if (resultSavePC.ResultFlag == false) throw new Exception(resultSavePC.ResultMessage);
-                        #endregion
-                        #region 备用金明细
-                        var pettyCashDetail = new PettyCashDetails();
-                        pettyCashDetail.BaseType = Entity.ObjectType;
-                        pettyCashDetail.BaseEntry = Entity.DocEntry.ToString();
-                        pettyCashDetail.PettyCashCode = pettyCash.PettyCashCode;
-                        pettyCashDetail.Amount = Entity.Amount;
-                        pettyCashDetail.Direction = Enumerator.emDirection.Out;
-                        var resultSavePCD = parser.Save<IPettyCashDetails>(pettyCashDetail);
-                        if (resultSavePCD.ResultFlag == false) throw new Exception(resultSavePCD.ResultMessage);
-                        #endregion
+                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), parser);
                     }
                     #endregion
                 }

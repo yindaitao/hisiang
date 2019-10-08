@@ -184,7 +184,6 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
             self.sum = {
                 //金额
                 amount: ko.observable(0),
-                //diffamount: ko.observable(0)
             };
 
             //关闭
@@ -296,12 +295,7 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                             app.message("请输选择所属部门");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Borrow.CostTypeName())) {
-                            app.message("请输选择费用类型");
-                            return false;
-                        }
 
-                        self.Borrow.DocNum(self.Borrow.DocEntry());
                         self.Borrow.OpenAmount(self.Borrow.Amount());
                         Common.Utilities.ajax("api/Borrow/Save", ko.toJSON(self.Borrow),
                             //执行成功
@@ -333,18 +327,6 @@ define(['Enumerator', 'BorrowModel', 'RepaymentBorrowDetailLineModel', 'ChooseFo
                                 app.message(e);
                             }
                         );
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //审批过程
-                self.approveProcessEvent = function () {
-                    try {
-                        var criteria = {
-                            approveNoteEntry: self.Borrow.ApproveNoteEntry()
-                        };
-                        Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {
                         app.message(e);
                     }

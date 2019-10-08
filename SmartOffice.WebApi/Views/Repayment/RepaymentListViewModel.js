@@ -54,7 +54,7 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
 
                     //gridView 加载数据
                     self.RepaymentListGridView.dataLoading({
-                        url: "api/Repayment/GetRepayments",
+                        url: "api/Repayment/GetRecords",
                         model: myRepaymentModel.Repayment,
                         models: self.RepaymentList,
                         data: {
@@ -142,7 +142,7 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
                     //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.RepaymentListGridView.dataLoading({
-                        url: "api/Repayment/GetRepayments",
+                        url: "api/Repayment/GetRecords",
                         model: myRepaymentModel.Repayment,
                         models: self.RepaymentList,
                         data: {
@@ -164,7 +164,7 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.RepaymentListGridView.dataLoading({
-                        url: "api/Repayment/GetRepayments",
+                        url: "api/Repayment/GetRecords",
                         model: myRepaymentModel.Repayment,
                         models: self.RepaymentList,
                         data: {
