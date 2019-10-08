@@ -90,31 +90,6 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <!--ko if:BorrowRequest.FinalState()==='Finish'-->
-                                    <div class="row">
-                                        <div class="col-sm-2 col-sm-offset-6">
-                                            <label class="control-label">还款状态</label>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <div class="input-class">
-                                                <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emItemStatus,optionsText:'Name',optionsValue:'Code',value:BorrowRequest.ItemStatus" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-2 col-sm-offset-6">
-                                            <label class="control-label">待还金额</label>
-                                        </div>
-                                        <div class="col-sm-4">
-                                            <div class="input-class">
-                                                <input disabled class="form-control input-text input-xs" type="text" placeholder="待还金额" data-bind="value:BorrowRequest.OpenAmount,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- /ko -->
-                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-6">
