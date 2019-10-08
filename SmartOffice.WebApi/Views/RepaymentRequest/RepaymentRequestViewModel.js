@@ -38,12 +38,12 @@ define(['Enumerator', 'RepaymentRequestModel'],
             //标记审批阶段可以修改数据
             self.canEditData = ko.observable(false);
             self.ApproveFlag = ko.observable(false);
-            if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                self.isSave(true);
-                self.canEditData(true);
-                self.OrderDisable(false);
-                self.ApproveFlag(options.ApproveFlag);
-            }
+            //if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
+            //    self.isSave(true);
+            //    self.canEditData(true);
+            //    self.OrderDisable(false);
+            //    self.ApproveFlag(options.ApproveFlag);
+            //}
 
 
             //ViewModel初始化
@@ -174,15 +174,17 @@ define(['Enumerator', 'RepaymentRequestModel'],
                             console.log("line computed");
 
                             self.RepaymentRequestLines([]);
-                            self.RepaymentRequest.Amount(0);
-                            self.RepaymentRequest.RepaymentRequestLines().forEach(function (line) {
-                                console.log("line computed salesOrderLine");
-                                if (line.UIStatus() !== "Delete") {
-                                    self.RepaymentRequestLines.push(line);
-                                    self.RepaymentRequest.Amount(Common.Convert.ToDouble(self.RepaymentRequest.Amount()).Digits2() + Common.Convert.ToDouble(line.Amount()).Digits2());
-                                }
-                            });
 
+                            if (self.RepaymentRequest.UIStatus() !== "Original") {
+                                self.RepaymentRequest.Amount(0);
+                                self.RepaymentRequest.RepaymentRequestLines().forEach(function (line) {
+                                    console.log("line computed salesOrderLine");
+                                    if (line.UIStatus() !== "Delete") {
+                                        self.RepaymentRequestLines.push(line);
+                                        self.RepaymentRequest.Amount(Common.Convert.ToDouble(self.RepaymentRequest.Amount()).Digits2() + Common.Convert.ToDouble(line.Amount()).Digits2());
+                                    }
+                                });
+                            }
                         });
 
                     }
@@ -215,6 +217,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
+                bindUIModel.UIStatus("New");
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("RepaymentRequest"));
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
@@ -267,33 +270,24 @@ define(['Enumerator', 'RepaymentRequestModel'],
                             app.message("还款金额不能为空！");
                             return false;
                         }
-                        //if (!Common.Utilities.isEmpty(self.RepaymentRequest.Amount()) && self.RepaymentRequest.Amount() >= 0) {
-                        //    if (self.RepaymentRequest.Amount() !== self.sum.amountJK()) {
-                        //        app.message("还款金额必须与添加行的还款合计相同！");
-                        //        return false;
-                        //    }
-                        //}
+
                         if (self.RepaymentRequest.RepaymentRequestLines().length <= 0) {
                             app.message("请添加要核销的借款信息");
                             return false;
                         }
-                        //删除重组
-                        ko.utils.arrayForEach(DeleteDataList, function (item, index) {
-                            self.RepaymentRequest.RepaymentRequestLines().push(item);
+
+                        //子对象删除行处理
+                        DeleteDataList.forEach(function (line) {
+                            self.RepaymentRequest.RepaymentRequestLines().push(line);
                         });
 
-                        self.RepaymentRequest.Amount(self.sum.amountJK());
-                        var submitUrl = "api/RepaymentRequest/Add";
-                        if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                            submitUrl = "api/RepaymentRequest/ManagerAdd";
-                        }
-                        Common.Utilities.ajax(submitUrl, ko.toJSON(self.RepaymentRequest),
+
+                        Common.Utilities.ajax("api/RepaymentRequest/Save", ko.toJSON(self.RepaymentRequest),
 
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
                                     Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data, self.RepaymentRequest);
-                                    //self.RepaymentRequest.UIStatus("Modify");
                                     if (options.Method === "Search") {
                                         app.loading(false);
                                         self.isSave(false);
@@ -372,7 +366,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.ObjType = ko.observable(entity.ObjType);
+                                    myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
@@ -389,16 +383,23 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                             DocEntry: self.RepaymentRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
                                             VisOrder: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
-                                            BaseType: selectedData.ObjType,
+                                            BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
                                             TotalAmount: selectedData.Amount,
+                                            OpenAmount: selectedData.OpenAmount,
                                             Amount: selectedData.OpenAmount,
                                             BorrowDate: selectedData.CreateDate,
                                             BorrowReason: selectedData.Remarks,
                                             UIStatus: "New"
                                         }, false, {
-                                                AmountChanged: function (newValue) {
+                                                AmountChanged: function (line, newValue, arg2, arg3, arg4) {
+                                                    if (line.OpenAmount() < newValue) {
+                                                        app.message("本次还款金额不能大于未还的金额");
+                                                        line.Amount(line.AmountOldValue);
+                                                        return false;
+                                                    }
                                                     console.log(newValue);
+                                                    return true;
                                                 }
                                             });
                                     });
@@ -432,7 +433,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                 DeleteDataList.push(line);
                                 self.RepaymentRequest.UIStatus("Modify");
                             }
-                            self.isSave(true);
+                            //self.isSave(true);
                             self.RepaymentRequestLineGridView.deleteRow();
                         } catch (e) {
                             app.message(e);

@@ -129,7 +129,7 @@
       <Field Name="Amount" Description="还款金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="TotalAmount" Description="借款总额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="Amount" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
       <Field Name="BorrowDate" Description="借款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="CreateDate" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
-      <Field Name="BorrowReason" Description="借款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="Remarks" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
+      <Field Name="BorrowReason" Description="借款原因" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="Remarks" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
 
     </Table>
   </TableStructure>

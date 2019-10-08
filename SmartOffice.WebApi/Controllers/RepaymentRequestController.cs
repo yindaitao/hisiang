@@ -49,14 +49,14 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new RepaymentRequestManager();
-                return manager.GetRecords(request, CurrentUserId);
+                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
             }
             catch (Exception ex)
             {
                 throw new MyHttpException(ex);
             }
         }
-        
+
         /// <summary>
         /// 保存
         /// </summary>

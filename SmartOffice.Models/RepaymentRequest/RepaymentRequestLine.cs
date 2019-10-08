@@ -168,14 +168,13 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 借款日期
+        /// 借款原因
         /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "BorrowReason", DbType = typeof(DateTime), IsLink = true, LinkTable = "Borrow", ShowField = "Remarks", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
-        public System.DateTime BorrowReason
+        [PropertyMapping(FieldName = "BorrowReason", DbType = typeof(String), IsLink = true, LinkTable = "Borrow", ShowField = "Remarks", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String BorrowReason
         {
-            get { return this.GetPropertyValue<System.DateTime>("BorrowReason"); }
-            set { this.SetPropertyValue<System.DateTime>("BorrowReason", value); }
+            get { return this.GetPropertyValue<System.String>("BorrowReason"); }
+            set { this.SetPropertyValue<System.String>("BorrowReason", value); }
         }
         
         /// <summary>
