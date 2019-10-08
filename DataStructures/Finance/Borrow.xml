@@ -113,7 +113,12 @@
       <Field Name="CommiessionCurrency" Description="手续费币种" DbType="nvarchar" PSize="10" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Commiession" Description="手续费" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Attachments" Description="支付水单" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
+      <Field Name="ItemStatus" Description="单据还款状态" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="ItemStatus" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emItemStatus" Description="单据还款状态">
+          <ValidValue Name="Open" Value="O" Description="未清"/>
+          <ValidValue Name="Close" Value="C" Description="已清"/>
+        </ValidDataType>
+      </Field>
     </Table>
   </TableStructure>
   <ObjectStructure>

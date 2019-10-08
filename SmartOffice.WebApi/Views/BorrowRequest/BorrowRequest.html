@@ -15,18 +15,17 @@
                     <div class="BorrowRequest-frame">
                         <div class="row">
                             <!--ko if:BorrowRequest.Canceled()!=='Yes'-->
-                            <div class="col-sm-9">
+                            <div class="col-sm-6">
                                 <!-- ko if:BorrowRequest.Approve()!=="Yes"||(BorrowRequest.Approve()==="Yes"&&BorrowRequest.ApproveStatus()==='Rejected'&&ApproveFlag()===false&&canEditData()===false) -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,visible:(ApproveFlag()===false&&canEditData()===true)">保 存</button>
                             </div>
                             <!-- /ko -->
                             <!--ko if:BorrowRequest.Canceled()==='Yes'-->
-                            <div class="col-sm-9"></div>
+                            <div class="col-sm-6"></div>
                             <!-- /ko -->
                             <div class="col-sm-3">
                                 <!-- ko if:(BorrowRequest.Canceled()==='Yes'||BorrowRequest.FinalState()==='Delete')-->
@@ -60,7 +59,7 @@
                                 <!-- /ko -->
                             </div>
                             <!--ko if:BorrowRequest.ApprovalCount()>=2 -->
-                            <div class="col-sm-2">
+                            <div class="col-sm-3">
                                 <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:BorrowRequest.ApprovalCount()"></span>次审批</span>
                             </div>
                             <!-- /ko -->

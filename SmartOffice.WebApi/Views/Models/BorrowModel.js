@@ -774,7 +774,22 @@ define([], function () {
 					}
 				}
 			}, self.Attachments);
-					
+
+            //单据还款状态
+            self.ItemStatus = ko.observable(entity.ItemStatus);
+            self.ItemStatus.subscribe(function (oldValue) {
+                //todo
+            }, self.ItemStatus, "beforeChange");
+            self.ItemStatus.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ItemStatus);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

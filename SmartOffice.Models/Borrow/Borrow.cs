@@ -524,7 +524,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Attachments"); }
             set { this.SetPropertyValue<System.String>("Attachments", value); }
         }
-        
+
+        /// <summary>
+        /// 单据还款状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ItemStatus", DbType = typeof(String), DefaultValue = "O")]
+        public Enumerator.emItemStatus ItemStatus
+        {
+            get { return this.GetPropertyValue<Enumerator.emItemStatus>("ItemStatus"); }
+            set { this.SetPropertyValue<Enumerator.emItemStatus>("ItemStatus", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>
