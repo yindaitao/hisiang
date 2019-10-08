@@ -81,6 +81,7 @@
     <Compile Include="AdvancePayRequestManager.cs" />
     <Compile Include="AdvPayRqtUseLogManager.cs" />
     <Compile Include="BacklogManager.cs" />
+    <Compile Include="WriteOffForBorrowManager.cs" />
     <Compile Include="BusinesstravelManager.cs" />
     <Compile Include="BusinesstravelRequestManager.cs" />
     <Compile Include="Common\Common.cs" />
@@ -93,6 +94,7 @@
     <Compile Include="Common\MasterData.cs" />
     <Compile Include="Common\MasterDataList.cs" />
     <Compile Include="Common\ObjectData.cs" />
+    <Compile Include="Common\ObjectSearch.cs" />
     <Compile Include="Common\OpenXMl\Attr.cs" />
     <Compile Include="Common\OpenXMl\CreateJSon.cs" />
     <Compile Include="Common\OpenXMl\ErrorMessage.cs" />

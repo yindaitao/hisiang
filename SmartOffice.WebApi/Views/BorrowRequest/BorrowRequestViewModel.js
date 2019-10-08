@@ -1,16 +1,14 @@
-﻿
-
-require.config({
+﻿require.config({
     //版本号 => 日期
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
         BorrowRequestModel: "Views/Models/BorrowRequestModel",
-        RepaymentBorrowDetailLineModel: "Views/Models/RepaymentBorrowDetailLineModel"
+        WriteOffForBorrowModel: "Views/Models/WriteOffForBorrowModel"
     },
 });
-define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
-    function (Enumerator, BorrowRequestModel, RepaymentBorrowDetailLineModel) {
+define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
+    function (Enumerator, BorrowRequestModel, WriteOffForBorrowModel) {
         var BorrowRequestViewModel = function (app, options) {
             var self = this;
 
@@ -24,7 +22,7 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
             var myModel = new BorrowRequestModel();
 
             //业务冲销明细Model
-            var myDetailModel = new RepaymentBorrowDetailLineModel();
+            var myDetailModel = new WriteOffForBorrowModel();
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -36,10 +34,10 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
             self.BorrowRequest = new myModel.BorrowRequest({});
 
             //列表
-            self.RepaymentBorrowDetailLineGridView = new MagicBox.GridView();
+            self.WriteOffForBorrowGridView = new MagicBox.GridView();
 
             //冲销明细
-            self.RepaymentBorrowDetailLines = ko.observableArray();
+            self.WriteOffForBorrowList = ko.observableArray();
 
             //标记审批阶段可以修改数据
             self.canEditData = ko.observable(false);
@@ -59,12 +57,12 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                     app.loading(false);
                     /*-------------------------------------------------------------*/
                     //gridView 初始化
-                    self.RepaymentBorrowDetailLineGridView.initializer({
-                        objectName: "RepaymentBorrowDetailLineGridView",
+                    self.WriteOffForBorrowGridView.initializer({
+                        objectName: "WriteOffForBorrowGridView",
                         tableId: self.modelId + "-gridview",
-                        isNavigator: false,
-                        model: myDetailModel.RepaymentBorrowDetailLine,
-                        models: self.RepaymentBorrowDetailLines,
+                        model: myDetailModel.WriteOffForBorrow,
+                        models: self.WriteOffForBorrowList,
+                        isNavigator: false
                     });
                     //初始化数据
                     {
@@ -90,11 +88,8 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                                         }
                                     };
                                     Common.Utilities.ajax("api/BorrowRequest/GetRecords", JSON.stringify(criteria), function (response) {
-
-
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data[0], self.BorrowRequest);
-
 
                                             //可用不可用状态控制
                                             if (self.BorrowRequest.Canceled() === "Yes"//单据已取消
@@ -113,16 +108,15 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                                                 self.OrderDisable(false);
                                             }
 
-                                            //表格加载数据
-                                            self.RepaymentBorrowDetailLineGridView.dataLoading({
-                                                url: "api/BorrowRequest/GetRepmentDetailRecords",
-                                                model: myDetailModel.RepaymentBorrowDetailLine,
-                                                models: self.RepaymentBorrowDetailLines,
+                                            //加载借款冲销明细
+                                            self.WriteOffForBorrowGridView.dataLoading({
+                                                url: "api/WriteOffForBorrow/GetRecords",
+                                                model: myDetailModel.WriteOffForBorrow,
+                                                models: self.WriteOffForBorrowList,
                                                 data: {
                                                     LoadChildren: "NoLoad",
                                                     Conditions: [
-                                                        { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: self.BorrowRequest.DocEntry(), Relationship: "AND" },
-                                                        { FieldName: "BFinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" }
+                                                        { FieldName: "BorrowRequestEntry", Operation: "EQUAL", ConditionValue: self.BorrowRequest.DocEntry(), Relationship: "AND" },
                                                     ],
                                                     Sorts: [
                                                         { FieldName: "DocEntry", type: "Descending" }
@@ -141,14 +135,13 @@ define(['Enumerator', 'BorrowRequestModel', 'RepaymentBorrowDetailLineModel'],
                     }
 
                     //还款金额
-                    var isCalculateRunning = true;
                     {
                         //还款金额
                         ko.computed(function () {
                             self.sum.amount(0);
                             //总冲销金额
-                            ko.utils.arrayForEach(self.RepaymentBorrowDetailLines(), function (item, index) {
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.ARepaymentAmount())).toFixed(2));
+                            ko.utils.arrayForEach(self.WriteOffForBorrowList(), function (item, index) {
+                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.Amount())).toFixed(2));
                             });
 
                         });

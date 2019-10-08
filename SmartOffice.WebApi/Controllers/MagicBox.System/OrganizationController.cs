@@ -42,7 +42,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new OrganizationManager();
-                return manager.GetRecords(request, CurrentUserId);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {

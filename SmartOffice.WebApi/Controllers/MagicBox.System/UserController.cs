@@ -30,7 +30,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new UserManager();
-                return manager.GetRecords(request, CurrentUserId);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {

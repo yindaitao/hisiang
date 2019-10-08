@@ -248,6 +248,8 @@
     <Compile Include="VehicleManagement\VehicleManagement.cs" />
     <Compile Include="WorkRecord\IWorkRecord.cs" />
     <Compile Include="WorkRecord\WorkRecord.cs" />
+    <Compile Include="WriteOffForBorrow\IWriteOffForBorrow.cs" />
+    <Compile Include="WriteOffForBorrow\WriteOffForBorrow.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

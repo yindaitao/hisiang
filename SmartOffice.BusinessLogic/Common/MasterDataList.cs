@@ -17,7 +17,7 @@ namespace MagicBox.BusinessLogic
     /// </summary>
     /// <typeparam name="DI"></typeparam>
     public abstract class MasterDataList<DI> : MasterData<DI>
-        where DI : BusinessObjectBase
+        where DI : BusinessObjectBase, new()
     {
         /// <summary>
         /// 保存集合对象

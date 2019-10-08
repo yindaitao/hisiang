@@ -634,7 +634,6 @@
     <Content Include="Views\Models\MeetingRoomModel.js" />
     <Content Include="Views\Models\PettyCashDetailsModel.js" />
     <Content Include="Views\Models\PettyCashModel.js" />
-    <Content Include="Views\Models\RepaymentBorrowDetailLineModel.js" />
     <Content Include="Views\Models\RepaymentModel.js" />
     <Content Include="Views\Models\RepaymentRequestModel.js" />
     <Content Include="Views\Models\VatModel.js" />
@@ -642,6 +641,7 @@
     <Content Include="Views\MeetingRoom\MeetingRoom.css" />
     <Content Include="Views\MeetingRoom\MeetingRoomList.html" />
     <Content Include="Views\MeetingRoom\MeetingRoomListViewModel.js" />
+    <Content Include="Views\Models\WriteOffForBorrowModel.js" />
     <Content Include="Views\RepaymentRequest\RepaymentRequest.css" />
     <Content Include="Views\RepaymentRequest\RepaymentRequest.html" />
     <Content Include="Views\RepaymentRequest\RepaymentRequestList.html" />
@@ -791,6 +791,7 @@
     <Compile Include="Controllers\AdvancePayRequestController.cs" />
     <Compile Include="Controllers\AdvPayRqtUseLogController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
+    <Compile Include="Controllers\WriteOffForBorrowController.cs" />
     <Compile Include="Controllers\BorrowController.cs" />
     <Compile Include="Controllers\BorrowRequestController.cs" />
     <Compile Include="Controllers\BusinesstravelController.cs" />
