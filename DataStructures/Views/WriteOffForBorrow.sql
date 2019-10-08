@@ -1,7 +1,7 @@
 
 alter View WriteOffForBorrow
 AS
-Select T0.DocEntry,T0.ObjType,T0.CreateDate,T0.CreatorId,T0.CompanyId,T0.OrganizationCode,T0.InvCompanyId,T0.InvOrganizationCode
+Select T0.DocEntry,'»¹¿îµ¥' ObjType,T0.CreateDate,T0.CreatorId,T0.CompanyId,T0.OrganizationCode,T0.InvCompanyId,T0.InvOrganizationCode
 	,T1.BaseEntry BorrowEntry
 	,T2.BaseEntry BorrowRequestEntry
 	,T1.Amount

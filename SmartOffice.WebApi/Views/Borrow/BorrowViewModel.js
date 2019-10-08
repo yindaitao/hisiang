@@ -43,7 +43,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
             self.WriteOffForBorrowGridView = new MagicBox.GridView();
 
             //冲销明细
-            self.WriteOffForBorrows = ko.observableArray();
+            self.WriteOffForBorrowList = ko.observableArray();
 
             //是否复核
             self.IsInspectAgainFlag = ko.observable(false);
@@ -74,7 +74,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                         tableId: self.modelId + "-gridview",
                         isNavigator: false,
                         model: myDetailModel.WriteOffForBorrow,
-                        models: self.WriteOffForBorrows,
+                        models: self.WriteOffForBorrowList,
                     });
                     //初始化数据
                     {
@@ -119,14 +119,13 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
 
                                             //表格加载数据
                                             self.WriteOffForBorrowGridView.dataLoading({
-                                                url: "api/Borrow/GetRepmentDetailRecords",
+                                                url: "api/WriteOffForBorrow/GetRecords",
                                                 model: myDetailModel.WriteOffForBorrow,
-                                                models: self.WriteOffForBorrows,
+                                                models: self.WriteOffForBorrowList,
                                                 data: {
                                                     LoadChildren: "NoLoad",
                                                     Conditions: [
-                                                        { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: self.Borrow.BaseEntry(), Relationship: "AND" },
-                                                        { FieldName: "BFinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" }
+                                                        { FieldName: "BorrowEntry", Operation: "EQUAL", ConditionValue: self.Borrow.DocEntry(), Relationship: "AND" },
                                                     ],
                                                     Sorts: [
                                                         { FieldName: "DocEntry", type: "Descending" }
@@ -152,25 +151,14 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                     }
 
                     //未清金额
-                    var isCalculateRunning = true;
                     {
                         //总计金额
                         ko.computed(function () {
                             self.sum.amount(0);//总冲销金额
 
-                            //for (var i in self.WriteOffForBorrows()) {
-                            //    var line = self.Borrow.WriteOffForBorrows()[i];
-
-                            //    self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(line.ARepaymentAmount())).toFixed(2));
-
-                            //}
-
-                            ko.utils.arrayForEach(self.WriteOffForBorrows(), function (item, index) {
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.ARepaymentAmount())).toFixed(2));
+                            ko.utils.arrayForEach(self.WriteOffForBorrowList(), function (item, index) {
+                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.Amount())).Digits2());
                             });
-
-
-                            self.isSave = myModel.Status;
                         });
                     }
 
