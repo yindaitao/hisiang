@@ -3,12 +3,11 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ReimbursementRequestModel: "Views/Models/ReimbursementRequestModel",
-        //ImageShowFormViewModel: 'Views/ReimbursementRequest/ImageShowFormViewModel'
-    },
+        ReimbursementRequestModel: "Views/Models/ReimbursementRequestModel"
+    }
 });
-define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListShow'],
-    function (Enumerator, ReimbursementRequestModel, ChooseFormList, ImageListShow) {
+define(['Enumerator', 'ReimbursementRequestModel'],
+    function (Enumerator, ReimbursementRequestModel) {
         var ReimbursementRequestViewModel = function (app, options) {
             var self = this;
 
@@ -25,15 +24,13 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
             self.isSave = myModel.Status;
 
             //单据是否可编辑
-            self.OrderEdit = ko.observable(false);
+            self.OrderDisable = ko.observable(false);
 
             //收款核销
             self.ReimbursementRequest = new myModel.ReimbursementRequest({});
 
-            //列表
-            self.ReimbursementRequestLineGridView = new MagicBox.GridView();
             //列表1【报销明细】
-            //self.ReimbursementRequestLineGridView1 = new MagicBox.GridView();
+            self.ReimbursementRequestLineGridView = new MagicBox.GridView();
             //列表2【冲销明细】
             self.ReimbursementRequestLineGridView2 = new MagicBox.GridView();
             //列表3【分摊明细】
@@ -45,7 +42,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
             if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
                 self.isSave(true);
                 self.canEditData(true);
-                self.OrderEdit(false);
+                self.OrderDisable(false);
                 self.ApproveFlag(options.ApproveFlag);
             }
 
@@ -103,10 +100,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             Conditions: conds
                         }
                     };
-                    Common.Utilities.ajax("api/Borrow/CanRepaymentBorrow",
-                        JSON.stringify(criteria),
+                    Common.Utilities.ajax("api/Borrow/GetBorrowBalance",
+                        JSON.stringify(""),
                         function (res) {
-                            if (res.RecordCount >= 1) {
+                            if (res.data >= 1) {
                                 //self.ReimbursementRequest.IsRepaymentBorrow("Y");
                                 return true;
                             }
@@ -234,7 +231,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
 
                     //gridView 初始化
                     {
-                        //gridView 初始化
+                        //gridView1 初始化【报销明细】
                         self.ReimbursementRequestLineGridView.initializer({
                             objectName: "ReimbursementRequestLineGridView",
                             tableId: self.modelId + "-gridview",
@@ -242,15 +239,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                             model: myModel.ReimbursementRequestLine,
                             models: self.ReimbursementRequest.ReimbursementRequestLines,
                         });
-
-                        //gridView1 初始化【报销明细】
-                        //self.ReimbursementRequestLineGridView1.initializer({
-                        //    objectName: "ReimbursementRequestLineGridView1",
-                        //    tableId: self.modelId + "-gridview1",
-                        //    isNavigator: false,
-                        //    model: myModel.ReimbursementRequestLine,
-                        //    models: self.ReimbursementRequest.ReimbursementRequestLines,
-                        //});
 
                         //gridView2 初始化【冲销明细】
                         self.ReimbursementRequestLineGridView2.initializer({
@@ -283,12 +271,12 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                     || (self.ReimbursementRequest.UIStatus() !== "New"
                                         && self.ReimbursementRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
                                     || self.ApproveFlag()) {
-                                    self.OrderEdit(true);
+                                    self.OrderDisable(true);
                                     if (self.canEditData() && !self.ApproveFlag()) {
-                                        self.OrderEdit(false);
+                                        self.OrderDisable(false);
                                     }
                                 } else {
-                                    self.OrderEdit(false);
+                                    self.OrderDisable(false);
 
                                 }
                                 app.loading(false);
@@ -420,20 +408,22 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
+                bindUIModel.UIStatus("New");
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("ReimbursementRequest"));
                 bindUIModel.CreatorId(app.user.userId());
-                bindUIModel.UIStatus("New");
-                bindUIModel.Canceled("No");
-                bindUIModel.DocStatus("Open");
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                bindUIModel.OrganizationCode(app.user.organization());
-                bindUIModel.OrganizationName(app.user.organizationname());
+
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                //bindUIModel.CostTypeName("差旅费");
-                //bindUIModel.CostTypeCode("CLF");
+                bindUIModel.OrganizationCode(app.user.organization());
+                bindUIModel.OrganizationName(app.user.organizationname());
+
+                bindUIModel.InvCompanyId(app.user.company());
+                bindUIModel.InvCompanyName(app.user.companyname());
+                bindUIModel.InvOrganizationCode(app.user.organization());
+                bindUIModel.InvOrganizationName(app.user.organizationname());
 
             };
 
@@ -643,10 +633,10 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                                         Conditions: conds
                                     }
                                 };
-                                Common.Utilities.ajax("api/Borrow/CanRepaymentBorrow",
-                                    JSON.stringify(criteria),
+                                Common.Utilities.ajax("api/Borrow/GetBorrowBalance",
+                                    JSON.stringify(""),
                                     function (res) {
-                                        if (res.RecordCount >= 1) {
+                                        if (res.data >= 1) {
                                             app.message("您当前有借款未还清，是否要冲销？", "YesNo", function (result) {
                                                 if (result) {
                                                     self.ReimbursementRequest.IsRepaymentBorrow("Y");
@@ -883,7 +873,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 self.submitApproveEvent = function () {
                     try {
                         app.loading(true);
-                        self.OrderEdit(false);
+                        self.OrderDisable(false);
                         self.ReimbursementRequest.Approve("Yes");
                         self.ReimbursementRequest.ApproveStatus("Pending");
                         self.saveEvent('approvalyes', null, null);
@@ -922,26 +912,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     }
                 };
 
-                //添加行(其他费)
-                //self.newLineEvent1 = function () {
-                //    try {
-                //        self.ReimbursementRequestLineGridView1.addRow({
-                //            DocEntry: self.ReimbursementRequest.DocEntry(),
-                //            LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                //            VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                //            DetailType: "O",
-                //            Amount: 0,
-                //            DocDate: (new Date()).format("yyyy-MM-dd"),
-                //            Currency: "CNY",
-                //            UIStatus: "New",
-                //            LineStatus: "Open"
-                //        });
-                //        //self.ReimbursementRequest.UIStatus("Modify");
-
-                //    } catch (e) {
-                //        app.message(e);
-                //    }
-                //};
 
                 //添加行(冲销明细)
                 self.newLineEvent2 = function () {
@@ -1002,19 +972,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     }
                 };
 
-                //删除行(其他费)
-                //self.deleteLineEvent1 = function () {
-                //    try {
-                //        var line = self.ReimbursementRequest.ReimbursementRequestLines()[self.ReimbursementRequestLineGridView1.selectedRowIndex];
-                //        line.UIStatus("Delete");
-                //        DeleteDataList.push(line);
-                //        self.ReimbursementRequestLineGridView1.deleteRow();
-                //        //self.ReimbursementRequest.UIStatus("Modify");
-                //    } catch (e) {
-                //        app.message(e);
-                //    }
-                //};
-
                 //删除行(冲销明细)
                 self.deleteLineEvent2 = function () {
                     try {
@@ -1041,197 +998,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         app.message(e);
                     }
                 };
-
-                {
-                    /////////////费用类型/////////////////////////////////////////////////////////
-                    {
-                        //获取执行人
-                        self.selectCostTypeNameEvent = function (line, conditions) {
-                            try {
-                                var conds = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-
-                                ];
-                                if (conditions.length > 0) {
-                                    conds = conditions;
-                                }
-                                var args = {
-                                    url: "api/CostType/GetRecords",
-                                    isSingle: true,
-                                    title: "费用类型",
-                                    searchField: "名称",
-                                    primaryKey: "Name",
-                                    init: {
-                                        fields: [
-                                            { name: "Code", description: "费用编码", width: 80 },
-                                            { name: "Name", description: "费用名称", width: 250 }
-                                        ]
-                                    },
-                                    model: function (entity) {
-                                        var myself = this;
-                                        myself.Choosed = ko.observable(false);
-                                        myself.Code = ko.observable(entity.Code);
-                                        myself.Name = ko.observable(entity.Name);
-                                    },
-                                    searchCriteria: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conds
-                                    },
-                                    selectedCallBack: function (selectedData) {
-                                        self.ReimbursementRequest.CostTypeCode(selectedData.Code);
-                                        self.ReimbursementRequest.CostTypeName(selectedData.Name);
-                                        //当选择类型为车辆费用时
-                                        if (self.ReimbursementRequest.CostTypeCode() === "QCFY") {
-                                            self.isSelectVehicleManent(true);
-                                        }
-                                        else {
-                                            self.isSelectVehicleManent(false);
-                                            self.ReimbursementRequest.VehicleManagementCode(null);
-                                            self.ReimbursementRequest.VehicleManagementName(null);
-                                        }
-                                    },
-                                    noSelectedValueCallBack: function () {
-                                        //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        //    line.InvCompanyId(null);
-                                        //    line.InvCompanyName(null);
-                                        //}
-                                    }
-                                };
-                                Common.ChooseFormList.show(app, args);
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-                        //执行人的值改变时触发
-                        self.changeCostTypeNameEvent = function (line, value) {
-                            try {
-                                app.loading(true);
-                                var conditions = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-
-                                ];
-                                //获取执行人
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conditions,
-                                    },
-                                };
-                                var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
-                                if (response.RecordCount >= 1) {
-                                    if (response.RecordCount === 1) {
-                                        line.CostTypeCode(response.data[0].Code);
-                                        line.CostTypeName(response.data[0].Name);
-                                    } else {
-                                        self.selectCostTypeNameEvent(line, conditions);
-                                    }
-                                } else {
-                                    line.CostTypeCode(null);
-                                    line.CostTypeName(null);
-                                    app.message("您输入的值不存在，请重新输入");
-                                }
-                            }
-                            catch (e) {
-                                app.message(e);
-                            } finally {
-                                app.loading(false);
-                            }
-                        }
-                    }
-
-                    /////////////费用车辆/////////////////////////////////////////////////////////
-                    {
-                        //获取执行人
-                        self.selectVehicleManagementEvent = function (line, conditions) {
-                            try {
-                                var conds = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-
-                                ];
-                                if (conditions.length > 0) {
-                                    conds = conditions;
-                                }
-                                var args = {
-                                    url: "api/VehicleManagement/GetRecords",
-                                    isSingle: true,
-                                    title: "请选择费用车辆",
-                                    searchField: "名称",
-                                    primaryKey: "VehicleManagementName",
-                                    init: {
-                                        fields: [
-                                            { name: "Name", description: "费用车辆名称", width: 250 },
-                                            { name: "PlateNumber", description: "车牌号", width: 250 },
-                                            { name: "Code", description: "费用车辆编码", width: 80 },
-                                        ]
-                                    },
-                                    model: function (entity) {
-                                        var myself = this;
-                                        myself.Choosed = ko.observable(false);
-                                        myself.Code = ko.observable(entity.Code);
-                                        myself.Name = ko.observable(entity.Name);
-                                        myself.PlateNumber = ko.observable(entity.PlateNumber);
-                                    },
-                                    searchCriteria: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conds
-                                    },
-                                    selectedCallBack: function (selectedData) {
-                                        self.ReimbursementRequest.VehicleManagementCode(selectedData.Code);
-                                        self.ReimbursementRequest.VehicleManagementName(selectedData.PlateNumber);
-                                    },
-                                    noSelectedValueCallBack: function () {
-                                        //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        //    line.InvCompanyId(null);
-                                        //    line.InvCompanyName(null);
-                                        //}
-                                    }
-                                };
-                                Common.ChooseFormList.show(app, args);
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-                        //执行人的值改变时触发
-                        self.changeVehicleManagementEvent = function (line, value) {
-                            try {
-                                app.loading(true);
-                                var conditions = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "PlateNumber", Operation: "CONTAIN", ConditionValue: value },
-                                ];
-                                //获取执行人
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conditions,
-                                    },
-                                };
-                                var response = Common.Utilities.ajaxAsync("api/VehicleManagement/GetRecords", criteria);
-                                if (response.RecordCount >= 1) {
-                                    if (response.RecordCount === 1) {
-                                        self.ReimbursementRequest.VehicleManagementCode(response.data[0].Code);
-                                        self.ReimbursementRequest.VehicleManagementName(response.data[0].PlateNumber);
-                                    } else {
-                                        self.selectVehicleManagementEvent(line, conditions);
-                                    }
-                                } else {
-                                    self.ReimbursementRequest.VehicleManagementCode(null);
-                                    self.ReimbursementRequest.VehicleManagementName(null);
-                                    app.message("您输入的值不存在，请重新输入");
-                                }
-                            }
-                            catch (e) {
-                                app.message(e);
-                            } finally {
-                                app.loading(false);
-                            }
-                        }
-                    }
-                }
 
                 //选择组织机构
                 {
@@ -1757,10 +1523,92 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         app.message(e);
                     }
                 };
+
+
+                //分摊报销功能按钮
+                {
+                    self.EditText = ko.observable(0);
+                    self.EditCount3 = function () {
+                        if (Common.Validate.isDouble(self.EditText())) {
+                            app.message("输入内容的格式不正确"); return false;
+                        }
+                        ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (item, index) {
+                            item.Count(self.EditText());
+                        });
+                    };
+                    self.EditAmount3 = function () {
+                        if (Common.Validate.isDouble(self.EditText())) {
+                            app.message("输入内容的格式不正确"); return false;
+                        }
+                        ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (item, index) {
+                            item.Amount(self.EditText());
+                        });
+                        self.sum.amountFT((parseFloat(self.EditText()) * self.ReimbursementRequest.ReimbursementRequestDividingLines().length).toFixed(2));
+                    };
+                    self.EditDate3 = function () {
+                        if (Common.Validate.IsDate(self.EditText())) {
+                            app.message("输入内容的格式不正确"); return false;
+                        }
+                        ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (item, index) {
+                            item.DocDate(self.EditText());
+                        });
+                    };
+                }
+
+
+                //失去焦点计算
+                {
+                    self.BlurRepaymentAmount = function (line) {
+                        if (parseFloat(line.Amount()).toString() === 'NaN') {
+                            toastr.error("请输入正确的本次冲销金额");
+                            line.Amount(0);
+                            return true;
+                        }
+                        if (parseFloat(line.Amount()) > parseFloat(line.LastAmount())) {
+                            toastr.error("冲销金额不得大于未清金额");
+                            line.Amount(0);
+                            return true;
+                        }
+                    };
+                }
             }
 
-            //报销类型、发票类型选择
+
+            //公司、人员、借款单选择
             {
+
+                //支付方式选择
+                {
+                    //支付方式选择改变
+                    self.PayTypeSelectChange = function (e) {
+                        if (self.ReimbursementRequest.PayType() !== undefined && self.ReimbursementRequest.PayType() !== "银行转账") {
+                            self.ReimbursementRequest.AcceptingUnit(self.ReimbursementRequest.PayType());
+                        }
+                        else {
+                            self.ReimbursementRequest.AcceptingUnit("");
+                            self.ReimbursementRequest.AccountNumber("");
+                        }
+                    };
+                    //报销类型选择改变
+                    self.ItemTypeSelectChange = function (e) {
+                        if (self.ReimbursementRequest.ItemType() !== undefined && (self.ReimbursementRequest.ItemType() !== "Share" || self.ReimbursementRequest.ItemType() !== "S")) {
+                            if ($("#Terms").hasClass('active')) {
+                                $("#ApprovalTemplate").addClass('active');
+                                $("#Terms").removeClass('active');
+                                $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
+                                $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                            }
+                        }
+                        if (self.ReimbursementRequest.ItemType() === undefined) {
+                            if ($("#Terms").hasClass('active')) {
+                                $("#ApprovalTemplate").addClass('active');
+                                $("#Terms").removeClass('active');
+                                $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
+                                $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                            }
+                        }
+                    };
+                }
 
                 /////////////报销类型/////////////////////////////////////////////////////////
                 {
@@ -1946,43 +1794,195 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                         }
                     }
                 }
-            }
 
-            //支付方式选择
-            {
-                //支付方式选择改变
-                self.PayTypeSelectChange = function (e) {
-                    if (self.ReimbursementRequest.PayType() !== undefined && self.ReimbursementRequest.PayType() !== "银行转账") {
-                        self.ReimbursementRequest.AcceptingUnit(self.ReimbursementRequest.PayType());
-                    }
-                    else {
-                        self.ReimbursementRequest.AcceptingUnit("");
-                        self.ReimbursementRequest.AccountNumber("");
-                    }
-                };
-                //报销类型选择改变
-                self.ItemTypeSelectChange = function (e) {
-                    if (self.ReimbursementRequest.ItemType() !== undefined && (self.ReimbursementRequest.ItemType() !== "Share" || self.ReimbursementRequest.ItemType() !== "S")) {
-                        if ($("#Terms").hasClass('active')) {
-                            $("#ApprovalTemplate").addClass('active');
-                            $("#Terms").removeClass('active');
-                            $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
-                            $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                /////////////费用类型/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectCostTypeNameEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions.length > 0) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/CostType/GetRecords",
+                                isSingle: true,
+                                title: "费用类型",
+                                searchField: "名称",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "费用编码", width: 80 },
+                                        { name: "Name", description: "费用名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    self.ReimbursementRequest.CostTypeCode(selectedData.Code);
+                                    self.ReimbursementRequest.CostTypeName(selectedData.Name);
+                                    //当选择类型为车辆费用时
+                                    if (self.ReimbursementRequest.CostTypeCode() === "QCFY") {
+                                        self.isSelectVehicleManent(true);
+                                    }
+                                    else {
+                                        self.isSelectVehicleManent(false);
+                                        self.ReimbursementRequest.VehicleManagementCode(null);
+                                        self.ReimbursementRequest.VehicleManagementName(null);
+                                    }
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeCostTypeNameEvent = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.CostTypeCode(response.data[0].Code);
+                                    line.CostTypeName(response.data[0].Name);
+                                } else {
+                                    self.selectCostTypeNameEvent(line, conditions);
+                                }
+                            } else {
+                                line.CostTypeCode(null);
+                                line.CostTypeName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
                         }
                     }
-                    if (self.ReimbursementRequest.ItemType() === undefined) {
-                        if ($("#Terms").hasClass('active')) {
-                            $("#ApprovalTemplate").addClass('active');
-                            $("#Terms").removeClass('active');
-                            $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
-                            $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                }
+
+                /////////////费用车辆/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectVehicleManagementEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions.length > 0) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/VehicleManagement/GetRecords",
+                                isSingle: true,
+                                title: "请选择费用车辆",
+                                searchField: "名称",
+                                primaryKey: "VehicleManagementName",
+                                init: {
+                                    fields: [
+                                        { name: "Name", description: "费用车辆名称", width: 250 },
+                                        { name: "PlateNumber", description: "车牌号", width: 250 },
+                                        { name: "Code", description: "费用车辆编码", width: 80 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                    myself.PlateNumber = ko.observable(entity.PlateNumber);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    self.ReimbursementRequest.VehicleManagementCode(selectedData.Code);
+                                    self.ReimbursementRequest.VehicleManagementName(selectedData.PlateNumber);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeVehicleManagementEvent = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "PlateNumber", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/VehicleManagement/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    self.ReimbursementRequest.VehicleManagementCode(response.data[0].Code);
+                                    self.ReimbursementRequest.VehicleManagementName(response.data[0].PlateNumber);
+                                } else {
+                                    self.selectVehicleManagementEvent(line, conditions);
+                                }
+                            } else {
+                                self.ReimbursementRequest.VehicleManagementCode(null);
+                                self.ReimbursementRequest.VehicleManagementName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
                         }
                     }
-                };
-            }
-
-            //公司、人员、借款单选择
-            {
+                }
 
                 /////////////所属公司/////////////////////////////////////////////////////////
                 {
@@ -2417,8 +2417,8 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                     //获取执行人
                     self.selectBorrowRequestEvent = function (line, conditions) {
                         try {
-                            Common.Utilities.ajax("api/Borrow/CanRepaymentBorrow", {}, function (res) {
-                                if (res.RecordCount >= 1) {
+                            Common.Utilities.ajax("api/Borrow/GetBorrowBalance", {}, function (res) {
+                                if (res.data >= 1) {
                                     var conds = [];
                                     ko.utils.arrayForEach(res.data, function (item, index) {
                                         conds.push({ FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: item.DocEntry, Relationship: "OR" });
@@ -2546,52 +2546,6 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ChooseFormList', 'ImageListS
                 }
             }
 
-            //分摊报销功能按钮
-            {
-                self.EditText = ko.observable(0);
-                self.EditCount3 = function () {
-                    if (Common.Validate.isDouble(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (item, index) {
-                        item.Count(self.EditText());
-                    });
-                };
-                self.EditAmount3 = function () {
-                    if (Common.Validate.isDouble(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (item, index) {
-                        item.Amount(self.EditText());
-                    });
-                    self.sum.amountFT((parseFloat(self.EditText()) * self.ReimbursementRequest.ReimbursementRequestDividingLines().length).toFixed(2));
-                };
-                self.EditDate3 = function () {
-                    if (Common.Validate.IsDate(self.EditText())) {
-                        app.message("输入内容的格式不正确"); return false;
-                    }
-                    ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (item, index) {
-                        item.DocDate(self.EditText());
-                    });
-                };
-            }
-
-
-            //失去焦点计算
-            {
-                self.BlurRepaymentAmount = function (line) {
-                    if (parseFloat(line.Amount()).toString() === 'NaN') {
-                        toastr.error("请输入正确的本次冲销金额");
-                        line.Amount(0);
-                        return true;
-                    }
-                    if (parseFloat(line.Amount()) > parseFloat(line.LastAmount())) {
-                        toastr.error("冲销金额不得大于未清金额");
-                        line.Amount(0);
-                        return true;
-                    }
-                };
-            }
         };
         return ReimbursementRequestViewModel;
     });

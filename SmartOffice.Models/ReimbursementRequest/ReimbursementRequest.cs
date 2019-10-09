@@ -470,21 +470,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 收款公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "PayToCompanyId", DbType = typeof(String))]
-        public System.String PayToCompanyId
+        [PropertyMapping(FieldName = "BPCode", DbType = typeof(String))]
+        public System.String BPCode
         {
-            get { return this.GetPropertyValue<System.String>("PayToCompanyId"); }
-            set { this.SetPropertyValue<System.String>("PayToCompanyId", value); }
+            get { return this.GetPropertyValue<System.String>("BPCode"); }
+            set { this.SetPropertyValue<System.String>("BPCode", value); }
         }
 
         /// <summary>
         /// 收款公司
         /// </summary>
-        [PropertyMapping(FieldName = "PayToCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "PayToCompanyId", RightField = "BPCode")]
-        public System.String PayToCompanyName
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
+        public System.String BPName
         {
-            get { return this.GetPropertyValue<System.String>("PayToCompanyName"); }
-            set { this.SetPropertyValue<System.String>("PayToCompanyName", value); }
+            get { return this.GetPropertyValue<System.String>("BPName"); }
+            set { this.SetPropertyValue<System.String>("BPName", value); }
         }
 
         /// <summary>

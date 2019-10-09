@@ -149,12 +149,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 收款公司Id
         /// </summary>
-        System.String PayToCompanyId { get; set; }
+        System.String BPCode { get; set; }
 
         /// <summary>
         /// 收款公司
         /// </summary>
-        System.String PayToCompanyName { get; set; }
+        System.String BPName { get; set; }
 
         /// <summary>
         /// 所属部门Id
