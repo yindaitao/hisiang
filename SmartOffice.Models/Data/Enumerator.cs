@@ -9,9 +9,9 @@ namespace SmartOffice
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
         /// <summary>
-        /// 车辆类型
+        /// 车辆归属
         /// </summary>
-        public enum emDTVehicleManagement
+        public enum emVehicleBelong
         {
 
             [Value("P")]
@@ -79,16 +79,16 @@ namespace SmartOffice
         /// <summary>
         /// 支付方式
         /// </summary>
-        public enum emFenTanType
+        public enum emShareType
         {
 
             [Value("A")]
             [Description("全员分摊")]
-            全员分摊,
+            All,
 
             [Value("G")]
             [Description("指定分摊")]
-            指定分摊,
+            Part,
 
         }
 
@@ -149,29 +149,6 @@ namespace SmartOffice
             [Description("已作废")]
             Delete,
 
-        }
-
-        /// <summary>
-        /// 报销类型
-        /// </summary>
-        public enum emDTReimbursementType
-        {
-
-            [Value("P")]
-            [Description("私人费用")]
-            Person,
-
-            [Value("S")]
-            [Description("分摊费用")]
-            Share,
-
-            [Value("O")]
-            [Description("部门费用")]
-            Other,
-
-            [Value("T")]
-            [Description("内部往来费用")]
-            Internal,
         }
 
         /// <summary>
@@ -256,7 +233,7 @@ namespace SmartOffice
         /// <summary>
         /// 报销类型
         /// </summary>
-        public enum emItemType
+        public enum emReimbursementType
         {
 
             [Value("P")]
@@ -303,6 +280,9 @@ namespace SmartOffice
             [Description("备用金")]
             BackupCash,
 
+            [Value("V")]
+            [Description("车辆费用")]
+            Vehicle,
         }
 
         /// <summary>

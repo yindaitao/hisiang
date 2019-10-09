@@ -340,12 +340,12 @@ define([], function () {
 				}
 			}, self.BelongToUserName);
 			
-			//类型
-			self.DataType = ko.observable(entity.DataType);
-			self.DataType.subscribe(function (oldValue) {
+			//车辆归属
+            self.VehicleBelong = ko.observable(entity.VehicleBelong);
+            self.VehicleBelong.subscribe(function (oldValue) {
 				//todo
-			}, self.DataType, "beforeChange");
-			self.DataType.subscribe(function (newValue) {
+            }, self.VehicleBelong, "beforeChange");
+            self.VehicleBelong.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -353,7 +353,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.DataType);
+            }, self.VehicleBelong);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

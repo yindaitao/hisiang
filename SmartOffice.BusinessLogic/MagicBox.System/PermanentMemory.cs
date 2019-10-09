@@ -57,32 +57,32 @@ namespace MagicBox.BusinessLogic
                                     newObj.Remarks = request.Remarks;
                                     newObj.OrganizationCode = request.OrganizationCode;
                                     newObj.Amount = request.Amount;
-                                    newObj.BorrowAmount = request.BorrowAmount;
-                                    newObj.ReceiveAmount = request.ReceiveAmount;
-                                    newObj.ReturnAmount = request.ReturnAmount;
+                                    //newObj.BorrowAmount = request.BorrowAmount;
+                                    //newObj.ReceiveAmount = request.ReceiveAmount;
+                                    //newObj.ReturnAmount = request.ReturnAmount;
 
-                                    newObj.Imgs = request.Imgs;
+                                    //newObj.Imgs = request.Imgs;
                                     newObj.DocDate = request.DocDate;
-                                    newObj.ReimbursementTypeCode = request.ReimbursementTypeCode;
+                                    //newObj.ReimbursementTypeCode = request.ReimbursementTypeCode;
                                     newObj.BaseType = request.ObjectType;
                                     newObj.BaseEntry = request.DocEntry;
                                     newObj.InvCompanyId = request.InvCompanyId;
                                     newObj.PayToCompanyId = request.BPCode;
                                     newObj.CompanyId = request.CompanyId;
                                     newObj.InvOrganizationCode = request.InvOrganizationCode;
-                                    newObj.InvDepartment = request.InvDepartment;
+                                    //newObj.InvDepartment = request.InvDepartment;
                                     newObj.CostTypeCode = request.CostTypeCode;
-                                    newObj.ItemType = request.ItemType;
+                                    //newObj.ItemType = request.ItemType;
                                     newObj.PayType = request.PayType;
-                                    newObj.AccountNumber = request.AccountNumber;
-                                    newObj.AcceptingUnit = request.AcceptingUnit;
-                                    newObj.VehicleManagementCode = request.VehicleManagementCode;
+                                    //newObj.AccountNumber = request.AccountNumber;
+                                    //newObj.AcceptingUnit = request.AcceptingUnit;
+                                    //newObj.VehicleManagementCode = request.VehicleManagementCode;
                                     newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
-                                    newObj.RepaymentAmount = request.RepaymentAmount;
-                                    newObj.FenTanType = request.FenTanType;
+                                    //newObj.RepaymentAmount = request.RepaymentAmount;
+                                    //newObj.FenTanType = request.FenTanType;
                                     newObj._IsApproving = request._IsApproving;
-                                    newObj.ApprovalCount = request.ApprovalCount;
-                                    newObj.OriginalDocEntry = request.OriginalDocEntry;
+                                    //newObj.ApprovalCount = request.ApprovalCount;
+                                    //newObj.OriginalDocEntry = request.OriginalDocEntry;
                                     foreach (var oldLine in request.ReimbursementRequestLines)
                                     {
                                         var newLine = newObj.ReimbursementLines.New();
@@ -115,10 +115,10 @@ namespace MagicBox.BusinessLogic
                                         newItem.Canceled = item.Canceled;
                                         newItem.Amount = item.Amount;
                                         newItem.TotalAmount = item.TotalAmount;
-                                        newItem.RepaymentAmount = item.RepaymentAmount;
-                                        newItem.LastAmount = item.LastAmount;
+                                        //newItem.RepaymentAmount = item.RepaymentAmount;
+                                        //newItem.LastAmount = item.LastAmount;
                                         newItem.BorrowDate = item.BorrowDate;
-                                        newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
+                                        //newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
                                         newItem.BorrowReason = item.BorrowReason;
                                     }
                                     foreach (var item in request.ReimbursementRequestDividingLines)//分摊明细
@@ -135,7 +135,7 @@ namespace MagicBox.BusinessLogic
                                         newItem.Canceled = item.Canceled;
                                         newItem.Amount = item.Amount;
                                         newItem.Count = item.Count;
-                                        newItem.CompanyCode = item.CompanyCode;
+                                        //newItem.CompanyCode = item.CompanyCode;
                                         newItem.InvOrganizationCode = item.InvOrganizationCode;
                                         newItem.UserId = item.UserId;
                                         newItem.DocDate = item.DocDate;
@@ -210,7 +210,7 @@ namespace MagicBox.BusinessLogic
                                     _newObj._IsApproving = btr_request._IsApproving;
                                     _newObj.IsRepaymentBorrow = btr_request.IsRepaymentBorrow;
                                     _newObj.RepaymentAmount = btr_request.RepaymentAmount;
-                                    _newObj.FenTanType = btr_request.FenTanType;
+                                    _newObj.FenTanType = btr_request.ShareType;
                                     _newObj.ApprovalCount = btr_request.ApprovalCount;
                                     _newObj.OriginalDocEntry = btr_request.OriginalDocEntry;
                                     _newObj.AllowanceAmount = btr_request.AllowanceAmount;

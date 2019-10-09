@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 税码
     /// </summary>
-    public interface IVat : IBusinessObjectBase , IMasterData, IUsed
+    public interface IVat : IBusinessObjectBase, IMasterData, IUsed
     {
         #region properties
 
@@ -25,36 +25,31 @@ namespace SmartOffice.Models
         /// <summary>
         /// 编码
         /// </summary>
-        System.String  Code { get; set; }
-        
+        System.String Code { get; set; }
+
         /// <summary>
         /// 名称
         /// </summary>
-        System.String  Name { get; set; }
-        
+        System.String Name { get; set; }
+
         /// <summary>
         /// 税率
         /// </summary>
-        System.Decimal  Rate { get; set; }
-        
-        /// <summary>
-        /// 是否可用
-        /// </summary>
-        Enumerator.emYesOrNo?  IsDisable { get; set; }
-        
+        System.Decimal Rate { get; set; }
+
         /// <summary>
         /// 发票类型
         /// </summary>
-        Enumerator.emInvoiceType?  InvoiceType { get; set; }
-        
+        Enumerator.emInvoiceType? InvoiceType { get; set; }
+
         /// <summary>
         /// 税种
         /// </summary>
-        Enumerator.emVatCategory?  VatCategory { get; set; }
-        
+        Enumerator.emVatCategory? VatCategory { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

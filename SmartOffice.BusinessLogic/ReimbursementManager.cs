@@ -99,7 +99,7 @@ namespace SmartOffice.BusinessLogic
                             foreach (var item in _Entity.ReimbursementRequestRepaymentLines)
                             {
                                 #region 借款单回写
-                                var _entityBorrow = MagicBox.BusinessLogic.Common.GetBorrowInfo(item.BorrowRequestDocEntry, parser);
+                                var _entityBorrow = MagicBox.BusinessLogic.Common.GetBorrowInfo(item.BaseEntry, parser);
                                 if (_entityBorrow == null) { throw new Exception("查询借款对象为Null"); }
                                 if (String.IsNullOrEmpty(_entityBorrow.OpenAmount.ToString()))
                                 {

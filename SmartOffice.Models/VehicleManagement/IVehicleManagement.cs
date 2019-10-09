@@ -74,7 +74,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 类型
         /// </summary>
-        Enumerator.emDTVehicleManagement  DataType { get; set; }
+        Enumerator.emVehicleBelong  VehicleBelong { get; set; }
         
         #endregion
         #region Collection

@@ -164,12 +164,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        Enumerator.emItemType ItemType { get; set; }
+        Enumerator.emReimbursementType ItemType { get; set; }
 
         /// <summary>
         /// 分摊类型
         /// </summary>
-        Enumerator.emFenTanType? FenTanType { get; set; }
+        Enumerator.emShareType? ShareType { get; set; }
 
         /// <summary>
         /// 所属部门Id

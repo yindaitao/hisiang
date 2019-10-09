@@ -228,14 +228,14 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 类型
+        /// 车辆归属
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "DataType", DbType = typeof(String), DefaultValue = "C")]
-        public Enumerator.emDTVehicleManagement DataType
+        [PropertyMapping(FieldName = "VehicleBelong", DbType = typeof(String), DefaultValue = "C")]
+        public Enumerator.emVehicleBelong VehicleBelong
         {
-            get { return this.GetPropertyValue<Enumerator.emDTVehicleManagement>("DataType"); }
-            set { this.SetPropertyValue<Enumerator.emDTVehicleManagement>("DataType", value); }
+            get { return this.GetPropertyValue<Enumerator.emVehicleBelong>("VehicleBelong"); }
+            set { this.SetPropertyValue<Enumerator.emVehicleBelong>("VehicleBelong", value); }
         }
         
         /// <summary>

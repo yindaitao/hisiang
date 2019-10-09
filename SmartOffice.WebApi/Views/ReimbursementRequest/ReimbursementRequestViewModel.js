@@ -1579,35 +1579,35 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                 //支付方式选择
                 {
-                    //支付方式选择改变
-                    self.PayTypeSelectChange = function (e) {
-                        if (self.ReimbursementRequest.PayType() !== undefined && self.ReimbursementRequest.PayType() !== "银行转账") {
-                            self.ReimbursementRequest.AcceptingUnit(self.ReimbursementRequest.PayType());
-                        }
-                        else {
-                            self.ReimbursementRequest.AcceptingUnit("");
-                            self.ReimbursementRequest.AccountNumber("");
-                        }
-                    };
-                    //报销类型选择改变
-                    self.ItemTypeSelectChange = function (e) {
-                        if (self.ReimbursementRequest.ItemType() !== undefined && (self.ReimbursementRequest.ItemType() !== "Share" || self.ReimbursementRequest.ItemType() !== "S")) {
-                            if ($("#Terms").hasClass('active')) {
-                                $("#ApprovalTemplate").addClass('active');
-                                $("#Terms").removeClass('active');
-                                $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
-                                $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
-                            }
-                        }
-                        if (self.ReimbursementRequest.ItemType() === undefined) {
-                            if ($("#Terms").hasClass('active')) {
-                                $("#ApprovalTemplate").addClass('active');
-                                $("#Terms").removeClass('active');
-                                $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
-                                $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
-                            }
-                        }
-                    };
+                    ////支付方式选择改变
+                    //self.PayTypeSelectChange = function (e) {
+                    //    if (self.ReimbursementRequest.PayType() !== undefined && self.ReimbursementRequest.PayType() !== "银行转账") {
+                    //        self.ReimbursementRequest.AcceptingUnit(self.ReimbursementRequest.PayType());
+                    //    }
+                    //    else {
+                    //        self.ReimbursementRequest.AcceptingUnit("");
+                    //        self.ReimbursementRequest.AccountNumber("");
+                    //    }
+                    //};
+                    ////报销类型选择改变
+                    //self.ReimbursementTypeSelectChange = function (e) {
+                    //    if (self.ReimbursementRequest.ReimbursementType() !== undefined && (self.ReimbursementRequest.ReimbursementType() !== "Share" || self.ReimbursementRequest.ReimbursementType() !== "S")) {
+                    //        if ($("#Terms").hasClass('active')) {
+                    //            $("#ApprovalTemplate").addClass('active');
+                    //            $("#Terms").removeClass('active');
+                    //            $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
+                    //            $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                    //        }
+                    //    }
+                    //    if (self.ReimbursementRequest.ReimbursementType() === undefined) {
+                    //        if ($("#Terms").hasClass('active')) {
+                    //            $("#ApprovalTemplate").addClass('active');
+                    //            $("#Terms").removeClass('active');
+                    //            $("#" + self.modelId + "-ApprovalTemplate-tabinfo").addClass('in active');
+                    //            $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
+                    //        }
+                    //    }
+                    //};
                 }
 
                 /////////////报销类型/////////////////////////////////////////////////////////
@@ -1824,6 +1824,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.Code = ko.observable(entity.Code);
                                     myself.Name = ko.observable(entity.Name);
+                                    myself.Type = ko.observable(entity.Type);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1832,21 +1833,14 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 selectedCallBack: function (selectedData) {
                                     self.ReimbursementRequest.CostTypeCode(selectedData.Code);
                                     self.ReimbursementRequest.CostTypeName(selectedData.Name);
-                                    //当选择类型为车辆费用时
-                                    if (self.ReimbursementRequest.CostTypeCode() === "QCFY") {
-                                        self.isSelectVehicleManent(true);
-                                    }
-                                    else {
-                                        self.isSelectVehicleManent(false);
-                                        self.ReimbursementRequest.VehicleManagementCode(null);
-                                        self.ReimbursementRequest.VehicleManagementName(null);
-                                    }
+                                    self.ReimbursementRequest.CostTypeType(selectedData.Type);
                                 },
                                 noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        self.ReimbursementRequest.CostTypeCode(null);
+                                        self.ReimbursementRequest.CostTypeName(null);
+                                        self.ReimbursementRequest.CostTypeType(null);
+                                    }
                                 }
                             };
                             Common.ChooseFormList.show(app, args);
@@ -1876,12 +1870,14 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 if (response.RecordCount === 1) {
                                     line.CostTypeCode(response.data[0].Code);
                                     line.CostTypeName(response.data[0].Name);
+                                    line.CostTypeType(response.data[0].Type);
                                 } else {
                                     self.selectCostTypeNameEvent(line, conditions);
                                 }
                             } else {
                                 line.CostTypeCode(null);
                                 line.CostTypeName(null);
+                                line.CostTypeType(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

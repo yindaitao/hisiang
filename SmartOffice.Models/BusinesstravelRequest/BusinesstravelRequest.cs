@@ -500,21 +500,21 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "ItemType", DbType = typeof(String), DefaultValue = "P")]
-        public Enumerator.emItemType ItemType
+        public Enumerator.emReimbursementType ItemType
         {
-            get { return this.GetPropertyValue<Enumerator.emItemType>("ItemType"); }
-            set { this.SetPropertyValue<Enumerator.emItemType>("ItemType", value); }
+            get { return this.GetPropertyValue<Enumerator.emReimbursementType>("ItemType"); }
+            set { this.SetPropertyValue<Enumerator.emReimbursementType>("ItemType", value); }
         }
 
         /// <summary>
         /// 分摊类型
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "FenTanType", DbType = typeof(String))]
-        public Enumerator.emFenTanType? FenTanType
+        [PropertyMapping(FieldName = "ShareType", DbType = typeof(String))]
+        public Enumerator.emShareType? ShareType
         {
-            get { return this.GetPropertyValue<Enumerator.emFenTanType?>("FenTanType"); }
-            set { this.SetPropertyValue<Enumerator.emFenTanType?>("FenTanType", value); }
+            get { return this.GetPropertyValue<Enumerator.emShareType?>("ShareType"); }
+            set { this.SetPropertyValue<Enumerator.emShareType?>("ShareType", value); }
         }
 
         /// <summary>

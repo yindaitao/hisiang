@@ -29,6 +29,7 @@
           <ValidValue Name="Other" Value="O" Description="部门费用"/>
           <ValidValue Name="Internal" Value="T" Description="内部往来费用"/>
           <ValidValue Name="BackupCash" Value="B" Description="备用金"/>
+          <ValidValue Name="Vehicle" Value="V" Description=" 车辆费用"/>
         </ValidDataType>
       </Field>
 
