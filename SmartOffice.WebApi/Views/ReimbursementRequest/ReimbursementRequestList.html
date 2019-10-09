@@ -15,7 +15,6 @@
                     <div class="ReimbursementRequestList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,newEvent:newEvent
-                                            ,approvalAgainEvent:approvalAgainEvent
                                             ,searchEvent:searchEvent
                                             ,advancedSearchEvent:advancedSearchEvent
                                             ,exportEvent:exportEvent"></my-listfromtoolbar>
@@ -26,9 +25,6 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <!--<th width="23">
-                                                <input type="checkbox">
-                                            </th>-->
                                             <th width="70" data-field="DocEntry">申请单号</th>
                                             <th width="80" data-field="CostTypeName">费用类型</th>
                                             <th width="80" data-field="ItemType" data-emtype="Yes" data-emname="emItemType">报销类型</th>
@@ -49,9 +45,6 @@
                                     <tbody data-bind="foreach:ReimbursementRequestList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <!--<th width="23">
-                                                <input type="checkbox" data-bind="checked:Choosed">
-                                            </th>-->
                                             <td width="80">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>

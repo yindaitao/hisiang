@@ -686,10 +686,8 @@
     <Content Include="Views\ReimbursementRequest\ReimbursementRequestListViewModel.js" />
     <Content Include="Views\ReimbursementRequest\ReimbursementRequestViewModel.js" />
     <Content Include="Views\VehicleManagement\VehicleManagement.css" />
-    <Content Include="Views\VehicleManagement\VehicleManagement.html" />
     <Content Include="Views\VehicleManagement\VehicleManagementList.html" />
     <Content Include="Views\VehicleManagement\VehicleManagementListViewModel.js" />
-    <Content Include="Views\VehicleManagement\VehicleManagementViewModel.js" />
     <Content Include="fonts\glyphicons-halflings-regular.eot" />
     <Content Include="fonts\glyphicons-halflings-regular.ttf" />
     <Content Include="fonts\glyphicons-halflings-regular.woff" />

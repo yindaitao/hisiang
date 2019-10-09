@@ -28,7 +28,7 @@ define(['Enumerator', 'BankModel'],
 
             //通用查询条件
             self.Conditions = [
-                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
             ];
 
             ////有需要保存的数据
@@ -85,7 +85,7 @@ define(['Enumerator', 'BankModel'],
                                         //self.ExpendTypeGridView.deleteRow();
                                     } else {
                                         data.UIStatus("Delete");
-                                        data.Activated = "No";
+                                        data.Activated("No");
                                         cacheArr.push(data);
                                     }
                                 });
@@ -93,7 +93,7 @@ define(['Enumerator', 'BankModel'],
                                 //line.UIStatus("Delete");
                                 Common.Utilities.ajax("api/Bank/Save", ko.toJSON(cacheArr), function (response) {
                                     self.BankGridView.refresh();
-                                    toastr.success('删除成功!'); app.loading(false);
+                                    toastr.success('删除成功!');
                                     app.loading(false);
                                 }, function (error) {
                                     app.message(error);
@@ -127,10 +127,7 @@ define(['Enumerator', 'BankModel'],
             //保存事件
             self.saveEvent = function (myself, event, callback) {
                 try {
-                    var sp = self.BankList();
-                    for (var item in sp) {
-                        //debugger;
-
+                    for (var item in self.BankList()) {
                         if (Common.Utilities.isEmpty(sp[item].Code()) || Common.Utilities.isEmpty(sp[item].Name())) {
                             app.message("编号与名称不能为空！！");
                             return;
@@ -139,8 +136,6 @@ define(['Enumerator', 'BankModel'],
 
                     app.loading(true);
                     var handleDataList = [];
-
-
                     for (var i in self.BankList()) {
                         var line = self.BankList()[i];
                         if (line.UIStatus() === "New" || line.UIStatus() === "Modify") {
@@ -154,7 +149,7 @@ define(['Enumerator', 'BankModel'],
                         self.BankGridView.refresh();
 
                         app.loading(false);
-                        toastr.success('保存成功!'); app.loading(false);
+                        toastr.success('保存成功!'); 
                     }, function (error) {
                         app.message(error);
                     });
@@ -175,6 +170,8 @@ define(['Enumerator', 'BankModel'],
                         CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
                         Remarks: null,
                         UIStatus: "New",
+                        CompanyId: app.user.company(),
+                        Activated: "Yes"
                     });
                 } catch (e) {
                     app.message(e);
@@ -194,7 +191,7 @@ define(['Enumerator', 'BankModel'],
                     }
 
                     var fieldName = columnName.Code;
-         
+
                     self.Conditions.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.BankGridView.dataLoading({

@@ -9,12 +9,11 @@ using System.Web.Http;
 namespace SmartOffice.Controllers
 {
     /// <summary>
-    /// 报销类型
+    /// 车辆管理
     /// </summary>
     [Authorize]
     public class VehicleManagementController : ApiControllerManager
     {
-
 
         /// <summary>
         /// 获取数据（报销类型）
@@ -24,12 +23,12 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/VehicleManagement/GetRecords")]
-        public WebApiResponse GetCustomerList(WebApiRequest request)
+        public WebApiResponse GetRecords(WebApiRequest request)
         {
             try
             {
                 var manager = new VehicleManagementManager();
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {

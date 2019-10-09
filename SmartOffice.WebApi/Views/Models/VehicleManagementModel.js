@@ -175,6 +175,36 @@ define([], function () {
 				}
 			}, self.Version);
 			
+			//付费的客户公司Id
+			self.CompanyId = ko.observable(entity.CompanyId);
+			self.CompanyId.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyId, "beforeChange");
+			self.CompanyId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyId);
+			
+			//付费的客户公司
+			self.CompanyName = ko.observable(entity.CompanyName);
+			self.CompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyName, "beforeChange");
+			self.CompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyName);
+			
 			//备注
 			self.Remarks = ko.observable(entity.Remarks);
 			self.Remarks.subscribe(function (oldValue) {
@@ -189,6 +219,21 @@ define([], function () {
 					}
 				}
 			}, self.Remarks);
+			
+			//已使用
+			self.Used = ko.observable(entity.Used);
+			self.Used.subscribe(function (oldValue) {
+				//todo
+			}, self.Used, "beforeChange");
+			self.Used.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Used);
 			
 			//代码
 			self.Code = ko.observable(entity.Code);

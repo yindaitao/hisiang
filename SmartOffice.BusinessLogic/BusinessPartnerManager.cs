@@ -42,28 +42,6 @@ namespace SmartOffice.BusinessLogic
         /// <param name="request"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
-        {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            var user = UserManager.GetUser(currentUserId);
-            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
-            {
-                var con = cri.Conditions.New();
-                con.FieldName = "CompanyId";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = user.CompanyId;
-                con.Relationship = Relationship.AND;
-            }
-            var response = Search(cri);
-            return response;
-        }
-
-        /// <summary>
-        /// 根据当前用户获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
         public WebApiResponse Save(BusinessPartner entity, int currentUserId)
         {
             if (entity.UIStatus == Enumerator.emUIStatus.Delete)

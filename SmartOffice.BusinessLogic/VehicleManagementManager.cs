@@ -15,23 +15,6 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class VehicleManagementManager : MasterData<IVehicleManagement>
     {
-        /// <summary>
-        /// 获取当前组织下的数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
-        {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            var con = cri.Conditions.New();
-            con.FieldName = "CompanyId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = UserManager.GetUser(currentUserId).CompanyId;
-            con.Relationship = Relationship.AND;
-            var response = Search(cri);
-            return response;
-        }
 
         /// <summary>
         /// 集合保存
@@ -47,6 +30,13 @@ namespace SmartOffice.BusinessLogic
                 parser.BeginTransaction();
                 foreach (var entity in EntityList)
                 {
+                    if (entity.UIStatus == Enumerator.emUIStatus.Delete)
+                    {
+                        if (entity.Used == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                        {
+                            throw new Exception("此数据已使用，不允许删除");
+                        }
+                    }
                     var result = Save(entity, currentUserId, parser);
                     if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
                 }

@@ -22,6 +22,21 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
+        
+        /// <summary>
+        /// 已使用
+        /// </summary>
+        Enumerator.emYesOrNo  Used { get; set; }
+        
+        /// <summary>
         /// 代码
         /// </summary>
         System.String  Code { get; set; }
