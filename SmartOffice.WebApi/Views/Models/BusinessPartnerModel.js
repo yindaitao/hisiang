@@ -17,7 +17,7 @@ define([], function () {
 		//Model状态
 		myModel.Status = ko.observable(false);
 		
-		//银行账户明细表
+		//银行账户信息表
 		myModel.BusinessPartnerLine = function (entity) {
 			var self = this;
 			
@@ -130,11 +130,11 @@ define([], function () {
 			}, self.Name);
 			
 			//银行
-			self.BankName = ko.observable(entity.BankName);
-			self.BankName.subscribe(function (oldValue) {
+			self.Bank = ko.observable(entity.Bank);
+			self.Bank.subscribe(function (oldValue) {
 				//todo
-			}, self.BankName, "beforeChange");
-			self.BankName.subscribe(function (newValue) {
+			}, self.Bank, "beforeChange");
+			self.Bank.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -142,29 +142,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BankName);
-			
-			//账户
-			self.Account = ko.observable(entity.Account);
-			self.Account.subscribe(function (oldValue) {
-				//todo
-			}, self.Account, "beforeChange");
-			self.Account.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Account);
+			}, self.Bank);
 			
 			//开户名
-			self.UserName = ko.observable(entity.UserName);
-			self.UserName.subscribe(function (oldValue) {
+			self.AccountName = ko.observable(entity.AccountName);
+			self.AccountName.subscribe(function (oldValue) {
 				//todo
-			}, self.UserName, "beforeChange");
-			self.UserName.subscribe(function (newValue) {
+			}, self.AccountName, "beforeChange");
+			self.AccountName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -172,14 +157,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.UserName);
+			}, self.AccountName);
 			
-			//标识
-			self.Identify = ko.observable(entity.Identify);
-			self.Identify.subscribe(function (oldValue) {
+			//账号
+			self.AccountCode = ko.observable(entity.AccountCode);
+			self.AccountCode.subscribe(function (oldValue) {
 				//todo
-			}, self.Identify, "beforeChange");
-			self.Identify.subscribe(function (newValue) {
+			}, self.AccountCode, "beforeChange");
+			self.AccountCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -187,7 +172,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Identify);
+			}, self.AccountCode);
 			
 			//币种
 			self.Currency = ko.observable(entity.Currency);
@@ -203,6 +188,21 @@ define([], function () {
 					}
 				}
 			}, self.Currency);
+			
+			//标识
+			self.Identify = ko.observable(entity.Identify);
+			self.Identify.subscribe(function (oldValue) {
+				//todo
+			}, self.Identify, "beforeChange");
+			self.Identify.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Identify);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -566,7 +566,7 @@ define([], function () {
 
 			/***************************************************************************/
 			
-			//银行账户明细表 - 集合
+			//银行账户信息表 - 集合
 			self.BusinessPartnerLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.BusinessPartnerLines, myModel.BusinessPartnerLine));
 			self.BusinessPartnerLines.subscribe(function (oldValue) {
 				//todo

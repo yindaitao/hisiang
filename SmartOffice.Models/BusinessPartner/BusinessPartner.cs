@@ -276,11 +276,11 @@ namespace SmartOffice.Models
         #region Collection
         
         /// <summary>
-        /// 银行账户明细表集合
+        /// 银行账户信息表集合
         /// </summary>
         private IBusinessPartnerLines _BusinessPartnerLines;
         /// <summary>
-        /// 银行账户明细表集合
+        /// 银行账户信息表集合
         /// </summary>
         public IBusinessPartnerLines BusinessPartnerLines { get { return _BusinessPartnerLines; } }
         

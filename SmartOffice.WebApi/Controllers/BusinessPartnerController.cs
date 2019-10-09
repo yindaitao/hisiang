@@ -35,6 +35,28 @@ namespace SmartOffice.Controllers
             }
         }
 
+
+        /// <summary>
+        /// 获取账户信息
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/BusinessPartner/GetBusinessPartnerAccounts")]
+        public WebApiResponse GetBusinessPartnerAccounts(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new BusinessPartnerManager();
+                return manager.GetBusinessPartnerAccounts(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
         /// <summary>
         /// 保存
         /// </summary>

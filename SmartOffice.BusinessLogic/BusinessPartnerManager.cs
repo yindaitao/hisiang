@@ -37,6 +37,29 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 获取账户信息
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetBusinessPartnerAccounts(WebApiRequest request)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            if (cri.Conditions.Where(key => key.FieldName == "BPCode").Count() <= 0)
+            {
+                throw new Exception("请选择业务伙伴");
+            }
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IBusinessPartnerLine>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            return new WebApiResponse
+            {
+                RecordCount = result.BusinessObjects.Count,
+                data = result.BusinessObjects
+            };
+        }
+
+
+        /// <summary>
         /// 根据当前用户获取数据
         /// </summary>
         /// <param name="request"></param>

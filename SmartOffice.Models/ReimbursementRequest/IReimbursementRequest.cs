@@ -89,12 +89,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 费用车辆Code
         /// </summary>
-        System.String  VchicleCode { get; set; }
+        System.String  VehicleCode { get; set; }
         
         /// <summary>
         /// 费用车辆名称
         /// </summary>
-        System.String  VchicleName { get; set; }
+        System.String  VehicleName { get; set; }
         
         /// <summary>
         /// 支付方式

@@ -8,12 +8,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 银行账户明细表
+    /// 银行账户信息表
     /// </summary>
     public class BusinessPartnerLine : BusinessObjectBase, IBusinessPartnerLine
     {
         /// <summary>
-        /// 银行账户明细表
+        /// 银行账户信息表
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
 		[PropertyMapping(PropertyType = true, TableName = "BusinessPartnerLine")]
@@ -96,41 +96,31 @@ namespace SmartOffice.Models
         /// <summary>
         /// 银行
         /// </summary>
-        [PropertyMapping(FieldName = "BankName", DbType = typeof(String))]
-        public System.String BankName
+        [PropertyMapping(FieldName = "Bank", DbType = typeof(String))]
+        public System.String Bank
         {
-            get { return this.GetPropertyValue<System.String>("BankName"); }
-            set { this.SetPropertyValue<System.String>("BankName", value); }
-        }
-        
-        /// <summary>
-        /// 账户
-        /// </summary>
-        [PropertyMapping(FieldName = "Account", DbType = typeof(String))]
-        public System.String Account
-        {
-            get { return this.GetPropertyValue<System.String>("Account"); }
-            set { this.SetPropertyValue<System.String>("Account", value); }
+            get { return this.GetPropertyValue<System.String>("Bank"); }
+            set { this.SetPropertyValue<System.String>("Bank", value); }
         }
         
         /// <summary>
         /// 开户名
         /// </summary>
-        [PropertyMapping(FieldName = "UserName", DbType = typeof(String))]
-        public System.String UserName
+        [PropertyMapping(FieldName = "AccountName", DbType = typeof(String))]
+        public System.String AccountName
         {
-            get { return this.GetPropertyValue<System.String>("UserName"); }
-            set { this.SetPropertyValue<System.String>("UserName", value); }
+            get { return this.GetPropertyValue<System.String>("AccountName"); }
+            set { this.SetPropertyValue<System.String>("AccountName", value); }
         }
         
         /// <summary>
-        /// 标识
+        /// 账号
         /// </summary>
-        [PropertyMapping(FieldName = "Identify", DbType = typeof(String))]
-        public System.String Identify
+        [PropertyMapping(FieldName = "AccountCode", DbType = typeof(String))]
+        public System.String AccountCode
         {
-            get { return this.GetPropertyValue<System.String>("Identify"); }
-            set { this.SetPropertyValue<System.String>("Identify", value); }
+            get { return this.GetPropertyValue<System.String>("AccountCode"); }
+            set { this.SetPropertyValue<System.String>("AccountCode", value); }
         }
         
         /// <summary>
@@ -141,6 +131,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Currency"); }
             set { this.SetPropertyValue<System.String>("Currency", value); }
+        }
+        
+        /// <summary>
+        /// 标识
+        /// </summary>
+        [PropertyMapping(FieldName = "Identify", DbType = typeof(String))]
+        public System.String Identify
+        {
+            get { return this.GetPropertyValue<System.String>("Identify"); }
+            set { this.SetPropertyValue<System.String>("Identify", value); }
         }
         
         /// <summary>
@@ -193,7 +193,7 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 银行账户明细表构造函数
+        /// 银行账户信息表构造函数
         /// </summary>
         public BusinessPartnerLine()
         {

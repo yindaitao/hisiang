@@ -436,7 +436,7 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                     }
                 }
 
-                /////////////部门/////////////////////////////////////////////////////////
+                /////////////所属部门/////////////////////////////////////////////////////////
                 {
                     //选择部门
                     self.selectDepartmentEvent = function (obj) {
@@ -505,7 +505,7 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
 
                 /////////////费用类型/////////////////////////////////////////////////////////
                 {
-                    //获取执行人
+                    //费用类型
                     self.selectCostTypeNameEvent = function (obj, conditions) {
                         try {
                             var conds = [
@@ -561,7 +561,7 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                         }
                     };
 
-                    //执行人的值改变时触发
+                    //值改变时触发
                     self.changeCostTypeNameEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {

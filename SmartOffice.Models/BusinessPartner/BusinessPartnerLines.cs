@@ -7,12 +7,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 银行账户明细表集合
+    /// 银行账户信息表集合
     /// </summary>
     public class BusinessPartnerLines : BusinessObjectListBase<IBusinessPartner, BusinessPartnerLine>, IBusinessPartnerLines
     {
         /// <summary>
-        /// 银行账户明细表集合构造函数
+        /// 银行账户信息表集合构造函数
         /// </summary>
         public BusinessPartnerLines(IBusinessPartner parent)
             : base(parent)
