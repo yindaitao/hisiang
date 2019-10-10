@@ -393,23 +393,36 @@
                                         <div class="row">
                                             <div class="row">
                                                 <div class="col-sm-8">
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent3">添加行</button>
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent3">删除行</button>
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:EditCount3">改数量</button>
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:EditAmount3">改金额</button>
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:EditDate3">改日期</button>
-                                                    <div style="display: inline-block;">
-                                                        <my-upload id="HtmlStringTemplate-upload6"
-                                                                   params="element:'HtmlStringTemplate-upload6'
-                                                                           ,title:'批量导入'
-                                                                           ,uploadOptions:{url:'api/ReimbursementRequest/PostFileCheckUserInfo'}
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,ismultiple:false
-                                                                           ,successCallback:uploadComplatedEvent1">
-                                                        </my-upload>
+                                                    <div class="col-sm-3">
+                                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent3">添加行</button>
+                                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent3">删除行</button>
                                                     </div>
-                                                    <input class="input-xs" type="text" placeholder="" data-bind="value:EditText" />
+                                                    <div class="col-sm-3">
+                                                        <my-buttonfile id="HtmlStringTemplate-upload"
+                                                                       params="element:'HtmlStringTemplate-upload'
+                                                                           ,title:'导入数据'
+                                                                           ,gridViewId:'HtmlStringTemplate-gridview3'
+                                                                           ,successCallback:excelImportToGridView3Event" style="display:inline-block">
+                                                            上传附件
+                                                        </my-buttonfile>
+                                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
+                                                    </div>
+                                                    <div class="col-sm-4">
+                                                        <div class="input-group">
+                                                            <input class="form-control input-xs" type="text" placeholder="" data-bind="value:EditText" />
+                                                            <div class="input-group-btn">
+                                                                <button type="button" class="btn btn-xs btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                                    改数量
+                                                                    <span class="caret"></span>
+                                                                </button>
+                                                                <ul class="dropdown-menu dropdown-menu-right">
+                                                                    <li><a href="#" data-bind="click:EditCount3">改数量</a></li>
+                                                                    <li><a href="#" data-bind="click:EditAmount3">改金额</a></li>
+                                                                    <li><a href="#" data-bind="click:EditDate3">改日期</a></li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <hr />
@@ -470,6 +483,14 @@
                                                             </td>
                                                         </tr>
                                                     </tbody>
+                                                    <tfoot>
+                                                        <tr>
+                                                            <td colspan="4"></td>
+                                                            <td data-bind="text:sum.qtyTotal"></td>
+                                                            <td data-bind="text:sum.amountTotal"></td>
+                                                            <td></td>
+                                                        </tr>
+                                                    </tfoot>
                                                 </table>
                                             </div>
                                         </div>
