@@ -1671,6 +1671,21 @@ define([], function () {
                 }
             }, self.InvOrganizationName);
 
+            //支付水单
+            self.Attachments = ko.observable(entity.Attachments);
+            self.Attachments.subscribe(function (oldValue) {
+                //todo
+            }, self.Attachments, "beforeChange");
+            self.Attachments.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Attachments);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

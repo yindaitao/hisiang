@@ -168,7 +168,6 @@ define(['Enumerator', 'ReimbursementModel'],
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Reimbursement, response.data[0], self.Reimbursement);
                                             self.Reimbursement.Approve("No");
-                                            self.Reimbursement.ApproveStatus(null);
                                             self.Reimbursement.Canceled("No");
                                             self.Reimbursement.Closed("No");
                                             self.Reimbursement.DocStatus("Open");
@@ -236,12 +235,6 @@ define(['Enumerator', 'ReimbursementModel'],
                         else {
                             app.loading(true);
                         }
-
-
-                        if (self.Reimbursement.FinalState() === "Finish") {
-                            self._FinalState(false);
-                        }
-
                     });
 
                     /*=================================================================================*/
@@ -362,7 +355,6 @@ define(['Enumerator', 'ReimbursementModel'],
                             if (result) {
                                 app.loading(true);
                                 self.Reimbursement.Canceled("Yes");
-                                self.Reimbursement.ApproveStatus("Rejected");
                                 self.Reimbursement.FinalState("Finish");
                                 self.Reimbursement.UpdatorId(app.user.userId());
                                 self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
@@ -389,7 +381,6 @@ define(['Enumerator', 'ReimbursementModel'],
                                 self.Reimbursement.Canceled("No");
                                 self.Reimbursement.Closed("Yes");
                                 self.Reimbursement.DocStatus("Close");
-                                self.Reimbursement.ApproveStatus("Approved");
                                 self.Reimbursement.FinalState("Finish");
                                 self.Reimbursement.UpdatorId(app.user.userId());
                                 self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));

@@ -524,38 +524,48 @@
                             </div>
                             <hr />
                             <div class="row">
-                                <div class="col-sm-8">
+                                <div class="col-sm-6">
                                     <div class="col-sm-1">
                                         <label class="control-label">备注</label>
                                     </div>
-                                    <div class="col-sm-8">
+                                    <div class="col-sm-10">
                                         <textarea class="form-control input-xs" rows="4" data-bind="value:ReimbursementRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="row">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">报销金额</label>
+                                <div class="col-md-6 text-right">
+                                    <div class="col-sm-10" data-bind="attr:{class:Common.Utilities.isEmpty(ReimbursementRequest.Attachments())?'col-sm-10 col-sm-offset-2':'col-sm-10'}">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">报销金额</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs" type="text" placeholder="报销金额" data-bind="value:ReimbursementRequest.ReimbursmentAmount,disable:true">
+                                            </div>
                                         </div>
-                                        <div class="col-sm-8">
-                                            <input class="form-control input-xs" type="text" placeholder="报销金额" data-bind="value:ReimbursementRequest.ReimbursmentAmount,disable:true">
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">冲销总额</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs" type="text" placeholder="冲销总额" data-bind="value:ReimbursementRequest.WriteOffAmount,disable:true">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">需支付金额</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs" type="text" placeholder="需支付金额" data-bind="value:ReimbursementRequest.Amount,disable:true">
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">冲销总额</label>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <input class="form-control input-xs" type="text" placeholder="冲销总额" data-bind="value:ReimbursementRequest.WriteOffAmount,disable:true">
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">需支付金额</label>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <input class="form-control input-xs" type="text" placeholder="需支付金额" data-bind="value:ReimbursementRequest.Amount,disable:true">
-                                        </div>
+                                    <div class="col-sm-2"
+                                         data-bind="visible:Common.Utilities.isEmpty(ReimbursementRequest.Attachments())===false"
+                                         style="height: 78px;width: 78px;">
+                                        <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'},visible:Common.Utilities.isEmpty(ReimbursementRequest.Attachments())===false"
+                                                      params="element:'HtmlStringTemplate-imgshow'
+                                                                ,bindField:ReimbursementRequest.Attachments">
+                                        </my-imageshow>
                                     </div>
                                 </div>
                             </div>

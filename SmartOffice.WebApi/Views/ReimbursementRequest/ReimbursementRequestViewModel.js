@@ -232,12 +232,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         else {
                             app.loading(true);
                         }
-
-
-                        if (self.ReimbursementRequest.FinalState() === "Finish") {
-                            self._FinalState(false);
-                        }
-
                     });
 
                     /*=================================================================================*/

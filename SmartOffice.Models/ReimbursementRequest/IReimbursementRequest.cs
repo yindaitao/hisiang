@@ -170,10 +170,15 @@ namespace SmartOffice.Models
         /// 所属部门名称
         /// </summary>
         System.String  InvOrganizationName { get; set; }
-        
+
+        /// <summary>
+        /// 支付水单
+        /// </summary>
+        System.String Attachments { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 费用报销申请明细集合
         /// </summary>

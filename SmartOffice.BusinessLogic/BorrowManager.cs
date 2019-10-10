@@ -107,8 +107,8 @@ namespace SmartOffice.BusinessLogic
                 #region 作废
                 if (method == emSaveMethod.Canceled)
                 {
-                    (requestEntity as BorrowRequest).FinalState = Enumerator.emFinalState.Delete;
-                    (requestEntity as BorrowRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    requestEntity.FinalState = Enumerator.emFinalState.Delete;
+                    requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                 }
                 #endregion
                 #region 完结
@@ -132,7 +132,7 @@ namespace SmartOffice.BusinessLogic
                 }
                 #endregion
                 var secResult = parser.Save<IBorrowRequest>(requestEntity);
-                if (!secResult.ResultFlag) { throw new Exception("错误:" + secResult.ResultMessage); }
+                if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
