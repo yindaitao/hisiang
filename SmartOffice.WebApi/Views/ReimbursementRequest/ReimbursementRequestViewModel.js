@@ -49,6 +49,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 self.ApproveFlag(options.ApproveFlag);
             }
 
+            //合计计算
             self.sum = {
                 qtyTotal: ko.observable(0),
                 amountTotal: ko.observable(0)
@@ -116,12 +117,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
-                                            if (self.ReimbursementRequest.IsRepaymentBorrow() === "Yes" || self.ReimbursementRequest.IsRepaymentBorrow() === "Y") {
-                                                self.checkStatus.ischecked(true);
-                                            }
-                                            if (self.ReimbursementRequest.Code() === "QCFY") {
-                                                self.isSelectVehicleManent(true);
-                                            }
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -245,7 +240,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             console.log("line computed");
 
                             if (self.ReimbursementRequest.UIStatus() !== "Original") {
-                                self.ReimbursementRequest.ReimbursmentAmount(0);
+                                //self.ReimbursementRequest.ReimbursmentAmount(0);
                                 self.ReimbursementRequest.ReimbursementRequestLines().forEach(function (line) {
                                     console.log("line computed ReimbursementRequestLine");
                                     if (line.UIStatus() !== "Delete") {
@@ -253,7 +248,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     }
                                 });
 
-                                self.ReimbursementRequest.WriteOffAmount(0);
+                                //self.ReimbursementRequest.WriteOffAmount(0);
                                 self.ReimbursementRequest.ReimbursementRequestRepaymentLines().forEach(function (line) {
                                     console.log("line computed ReimbursementRequestRepaymentLine");
                                     if (line.UIStatus() !== "Delete") {
@@ -338,322 +333,152 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     try {
                         app.loading(true);
                         //保存前验证
-                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.Code())) {
-                            app.message("请选择费用类型");
-                            return false;
-                        }
-                        if (self.ReimbursementRequest.Code() === "QCFY") {
-                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.VehicleManagementCode())) {
-                                app.message("请选择费用车辆");
+                        {
+                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.ReimbursementType())) {
+                                app.message("请选择报销类型");
                                 return false;
                             }
-                        }
-                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvCompanyName())) {
-                            app.message("请选择所属分公司");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvOrganizationName())) {
-                            app.message("请选择所属部门");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.ReimbursementRequest.ItemType())) {
-                            app.message("请选择报销类型");
-                            return false;
-                        }
-                        if (self.ReimbursementRequest.ItemType() === "Share" || self.ReimbursementRequest.ItemType() === "S") {
-                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.FenTanType())) {
-                                app.message("请选择分摊类型");
-                                return false;
+                            if (self.ReimbursementRequest.ReimbursementType() === "Share") {
+                                if (Common.Utilities.isEmpty(self.ReimbursementRequest.ShareType())) {
+                                    app.message("请选择分摊类型");
+                                    return false;
+                                }
                             }
-                        }
-                        if (self.sum.amountBL() > 0) {
                             if (Common.Utilities.isEmpty(self.ReimbursementRequest.PayType())) {
                                 app.message("请选择分支付方式");
                                 return false;
                             }
-                        }
-                        if (self.ReimbursementRequest.ReimbursementRequestLines().length <= 0) {
-                            app.message("请添加报销明细");
-                            return false;
-                        }
-                        if (self.ReimbursementRequest.ItemType() === "Share" || self.ReimbursementRequest.ItemType() === "S") {
-                            if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
-                                app.message("请添加分摊明细");
+                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.CostTypeCode())) {
+                                app.message("请选择费用类型");
                                 return false;
                             }
-                        }
-                        if (self.checkStatus.ischecked()) {
-                            if (self.ReimbursementRequest.ReimbursementRequestRepaymentLines().length <= 0) {
-                                app.message("请添加冲销明细");
+
+                            if (self.ReimbursementRequest.CostTypeType() === "Car") {
+                                if (Common.Utilities.isEmpty(self.ReimbursementRequest.VehicleCode())) {
+                                    app.message("请选择费用车辆");
+                                    return false;
+                                }
+                            }
+                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvCompanyId())) {
+                                app.message("请选择所属分公司");
                                 return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvOrganizationCode())) {
+                                app.message("请选择所属部门");
+                                return false;
+                            }
+
+                            if (self.ReimbursementRequest.ReimbursementRequestLines().length <= 0) {
+                                app.message("请添加报销明细");
+                                return false;
+                            }
+                            if (self.ReimbursementRequest.ReimbursementType() === "Share") {
+                                if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
+                                    app.message("请添加分摊明细");
+                                    return false;
+                                }
+                            }
+                            if (self.ReimbursementRequest.IsRepaymentBorrow() === "Yes") {
+                                if (self.ReimbursementRequest.ReimbursementRequestRepaymentLines().length <= 0) {
+                                    app.message("请添加冲销明细");
+                                    return false;
+                                }
                             }
                         }
                         //验证明细内容-报销明细
-                        var isNull = false;
-                        $.each(self.ReimbursementRequest.ReimbursementRequestLines(), function (index, data) {
-                            if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
-                                app.message("费用明细,第" + (index + 1) + "行，请选择费用名称");
-                                isNull = true;
+                        {
+                            var isNull = false;
+                            $.each(self.ReimbursementRequest.ReimbursementRequestLines(), function (index, data) {
+                                if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
+                                    app.message("费用明细,第" + (index + 1) + "行，请选择费用名称");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.DocDate())) {
+                                    app.message("费用明细,第" + (index + 1) + "行，请选择费用日期");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.Amount())) {
+                                    app.message("费用明细,第" + (index + 1) + "行，请输入金额");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.Count())) {
+                                    app.message("费用明细,第" + (index + 1) + "行，请填写单据数量");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.VatName())) {
+                                    app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
+                                    isNull = true;
+                                    return false;
+                                }
+                            });
+                            if (isNull) {
                                 return false;
                             }
-                            if (Common.Utilities.isEmpty(data.DocDate())) {
-                                app.message("费用明细,第" + (index + 1) + "行，请选择费用日期");
-                                isNull = true;
-                                return false;
-                            }
-                            if (Common.Utilities.isEmpty(data.Amount())) {
-                                app.message("费用明细,第" + (index + 1) + "行，请输入金额");
-                                isNull = true;
-                                return false;
-                            }
-                            if (Common.Utilities.isEmpty(data.Count())) {
-                                app.message("费用明细,第" + (index + 1) + "行，请填写单据数量");
-                                isNull = true;
-                                return false;
-                            }
-                            if (Common.Utilities.isEmpty(data.VatName())) {
-                                app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
-                                isNull = true;
-                                return false;
-                            }
-                            //if (Common.Utilities.isEmpty(data.ImgName())) {
-                            //    app.message("费用明细,第" + (index + 1) + "行，请上传电子发票,格式仅为：PDF");
-                            //    isNull = true;
-                            //    return false;
-                            //}
-                        });
-                        if (isNull) {
-                            return false;
                         }
                         //验证明细内容-冲销明细
-                        ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (data, index) {
-                            if (Common.Utilities.isEmpty(data.BorrowRequestDocEntry())) {
-                                app.message("冲销明细,第" + (index + 1) + "行，请选择借款单据");
-                                isNull = true;
+                        {
+                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (data, index) {
+                                if (Common.Utilities.isEmpty(data.BaseEntry())) {
+                                    app.message("冲销明细,第" + (index + 1) + "行，请选择借款单据");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.Amount())) {
+                                    app.message("冲销明细,第" + (index + 1) + "行，请输入冲销金额");
+                                    isNull = true;
+                                    return false;
+                                }
+                            });
+                            if (isNull) {
                                 return false;
                             }
-                            if (Common.Utilities.isEmpty(data.Amount())) {
-                                app.message("冲销明细,第" + (index + 1) + "行，请输入冲销金额");
-                                isNull = true;
-                                return false;
-                            }
-                            //if (parseFloat(data.Amount()) > parseFloat(data.LastAmount())) {
-                            //    app.message("冲销明细,第" + (index + 1) + "行，本次冲销不允许大于未清借款金额");
-                            //    isNull = true;
-                            //    return false;
-                            //}
-                        });
-                        if (isNull) {
-                            return false;
                         }
                         //验证明细内容-分摊明细
-                        ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (data, index) {
-                            if (Common.Utilities.isEmpty(data.InvOrganizationCode())) {
-                                app.message("分摊明细,第" + (index + 1) + "行，请选择分摊部门");
-                                isNull = true;
+                        {
+                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (data, index) {
+                                if (Common.Utilities.isEmpty(data.InvOrganizationCode())) {
+                                    app.message("分摊明细,第" + (index + 1) + "行，请选择分摊部门");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.Amount())) {
+                                    app.message("分摊明细,第" + (index + 1) + "行，请输入分摊金额");
+                                    isNull = true;
+                                    return false;
+                                }
+                            });
+                            if (isNull) {
                                 return false;
                             }
-                            if (Common.Utilities.isEmpty(data.Amount())) {
-                                app.message("分摊明细,第" + (index + 1) + "行，请输入分摊金额");
-                                isNull = true;
-                                return false;
-                            }
-                        });
-                        if (isNull) {
-                            return false;
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.ReimbursementRequest.ItemType() === "Share" || self.ReimbursementRequest.ItemType() === "S") {
-                            if (self.sum.amountFT().toString() !== self.sum.amount().toString()) {
-                                app.message("分摊总金额不等于报销总金额");
-                                return false;
-                            }
-                        }
-                        //验证明细表格是否有其他（费用名称）
-                        var firstName = "";
-                        ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestLines(), function (item, index) {
-                            if (index === 0) {
-                                firstName = item.ReimbursementTypeCode();
-                            }
-                            if (firstName !== item.ReimbursementTypeCode()) {
-                                app.message("费用明细不允许选择多种费用名称");
-                                isNull = true;
-                                return false;
-                            }
-                        });
-                        if (isNull) {
+                        if (self.ReimbursementRequest.ReimbursmentAmount() - self.ReimbursementRequest.WriteOffAmount() !== self.ReimbursementRequest.Amount()) {
+                            app.message("报销金额 - 冲销金额 ！= 需支付金额");
                             return false;
                         }
-
-                        //验证完毕检查是否有借款
-                        if (!self.checkStatus.ischecked() && options.Method === "New" && !self.isOtherSave()) {
-                            try {
-                                var conds = [
-                                    { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                    { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
-                                    { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                    { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
-                                    { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                    { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                                ];
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        Conditions: conds
-                                    }
-                                };
-                                Common.Utilities.ajax("api/Borrow/GetBorrowBalance",
-                                    JSON.stringify(""),
-                                    function (res) {
-                                        if (res.data >= 1) {
-                                            app.message("您当前有借款未还清，是否要冲销？", "YesNo", function (result) {
-                                                if (result) {
-                                                    self.ReimbursementRequest.IsRepaymentBorrow("Y");
-                                                    self.checkStatus.ischecked(true);
-                                                    $("#ApprovalTemplate").removeClass("active");
-                                                    $("#Terms").removeClass("active");
-                                                    $("#Stages").addClass("active");
-                                                    $("#" + self.modelId + "-ApprovalTemplate-tabinfo").removeClass('active in');
-                                                    $("#" + self.modelId + "-Terms-tabinfo").removeClass('active in');
-                                                    $("#" + self.modelId + "-Stages-tabinfo").addClass('active in');
-                                                    self.ReimbursementRequestLineGridView2.addRow({
-                                                        DocEntry: self.ReimbursementRequest.DocEntry(),
-                                                        LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestRepaymentLines().concat(DeleteDataList)),
-                                                        VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestRepaymentLines().concat(DeleteDataList)),
-                                                        Canceled: "No",
-                                                        Closed: "No",
-                                                        UserId: app.user.userId(),
-                                                        //DetailType: "O",
-                                                        RepaymentAmount: 0,
-                                                        DocDate: (new Date()).format("yyyy-MM-dd"),
-                                                        UIStatus: "New",
-                                                        LineStatus: "Open"
-                                                    });
-                                                    //self.selectBorrowRequestEvent(self.ReimbursementRequestLineGridView2()[0], null);
-                                                    //弹出选择借款-开始
-                                                    try {
-                                                        conds = [];
-                                                        ko.utils.arrayForEach(res.data, function (item, index) {
-                                                            conds.push({ FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: item.DocEntry, Relationship: "OR" });
-                                                        });
-                                                        //    { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                                        //    { FieldName: "ApproveStatus", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" },
-                                                        //    { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                                        //    { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-                                                        //    { FieldName: "FinalState", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
-                                                        //    { FieldName: "isBack", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                                                        //    { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                                                        //];
-                                                        //if (conditions) {
-                                                        //    conds = conditions;
-                                                        //}
-                                                        var args = {
-                                                            url: "api/BorrowRequest/GetRecords",
-                                                            isSingle: true,
-                                                            title: "选择借款单",
-                                                            searchField: "名称",
-                                                            primaryKey: "BorrowRequestDocEntry",
-                                                            init: {
-                                                                fields: [
-                                                                    { name: "BorrowDate", description: "借款日期", width: 80 },
-                                                                    { name: "BorrowRequestDocEntry", description: "借款单号", width: 100 },
-                                                                    { name: "BorrowReason", description: "借款用途", width: 100 },
-                                                                    { name: "TotalAmount", description: "借款金额", width: 100 },
-                                                                    { name: "RepaymentAmount", description: "已还金额", width: 100 },
-                                                                    { name: "LastAmount", description: "未还金额", width: 100 }
-                                                                ]
-                                                            },
-                                                            model: function (entity) {
-                                                                var myself = this;
-                                                                myself.Choosed = ko.observable(false);
-                                                                myself.BorrowDate = ko.observable(entity.CreateDate);
-                                                                myself.BorrowRequestDocEntry = ko.observable(entity.DocEntry);
-                                                                myself.BorrowReason = ko.observable(entity.Remarks);
-                                                                myself.TotalAmount = ko.observable(entity.Amount);
-                                                                myself.RepaymentAmount = ko.observable(entity.CloseAmount);
-                                                                myself.LastAmount = ko.observable(entity.OpenAmount);
-                                                            },
-                                                            searchCriteria: {
-                                                                LoadChildren: "NoLoad",
-                                                                Conditions: conds
-                                                            },
-                                                            selectedCallBack: function (selectedData) {
-                                                                //验证是否已选
-                                                                var ReadySelect = false;
-                                                                ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (item, index) {
-                                                                    if (item.BorrowRequestDocEntry() === selectedData.BorrowRequestDocEntry) {
-                                                                        ReadySelect = true;
-                                                                    }
-                                                                });
-                                                                if (ReadySelect) {
-                                                                    app.message("已选择该借款单据");
-                                                                    return false;
-                                                                }
-                                                                self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[0].BorrowDate(selectedData.BorrowDate);
-                                                                self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[0].BorrowRequestDocEntry(selectedData.BorrowRequestDocEntry);
-                                                                self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[0].BorrowReason(selectedData.BorrowReason);
-                                                                self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[0].TotalAmount(selectedData.TotalAmount);
-                                                                //self.sum.amountJK();
-                                                                self.sum.amountJK(0);
-                                                                ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (item, index) {
-                                                                    self.sum.amountJK((parseFloat(item.TotalAmount()) + parseFloat(self.sum.amountJK())).toFixed(2));
-                                                                });
-                                                                self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[0].RepaymentAmount(selectedData.RepaymentAmount);
-                                                                self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[0].LastAmount(selectedData.LastAmount);
-                                                            },
-                                                            noSelectedValueCallBack: function () {
-                                                                //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                                                //    line.InvCompanyId(null);
-                                                                //    line.InvCompanyName(null);
-                                                                //}
-                                                            }
-                                                        };
-                                                        Common.ChooseFormList.show(app, args);
-                                                    } catch (e) {
-                                                        app.message(e);
-                                                    }
-                                                    //弹出选择借款-结束
-                                                    return false;
-                                                }
-                                                else {
-                                                    self.isOtherSave(true);
-                                                    self.DoSave();
-                                                    return true;
-                                                }
-                                            });
-                                        } else {
-                                            self.DoSave();
-                                            return true;
-                                        }
-                                    },
-                                    function (err) {
-                                        app.message("查询借款异常");
-                                        self.checkStatus.ischecked(false);
-                                        self.ReimbursementRequest.IsRepaymentBorrow("N");
-                                    }
-                                );
-
-                            } catch (e) {
-                                app.message(e.message);
+                        //验证明细表格是否有其他（费用名称）
+                        {
+                            var ReimbursementType = "";
+                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestLines(), function (item, index) {
+                                if (index === 0) {
+                                    ReimbursementType = item.ReimbursementTypeCode();
+                                }
+                                if (ReimbursementType !== item.ReimbursementTypeCode()) {
+                                    app.message("费用明细不允许选择多种费用名称");
+                                    isNull = true;
+                                    return false;
+                                }
+                            });
+                            if (isNull) {
+                                return false;
                             }
                         }
-                        if (!self.checkStatus.ischecked() && options.Method === "Search") {
-                            self.DoSave();
-                            return true;
-                        }
-                        if (!self.checkStatus.ischecked() && options.Method === "SearchNew") {
-                            self.DoSave();
-                            return true;
-                        }
-                        if (self.checkStatus.ischecked()) {
-                            self.DoSave();
-                            return true;
-                        }
-                        if (self.isOtherSave()) {
-                            self.DoSave();
-                            return true;
-                        }
+
+                        self.DoSave();
                     } catch (e) {
                         app.message(e);
                     }
@@ -661,66 +486,30 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                 //执行保存
                 self.DoSave = function () {
-                    //继续保存-开始
 
-                    if (options.Method === "Search") {
-                        //分摊删除重组
-                        ko.utils.arrayForEach(DeleteDataList3, function (item, index) {
-                            self.ReimbursementRequest.ReimbursementRequestDividingLines().push(item);
-                        });
-                        //冲销删除重组
-                        ko.utils.arrayForEach(DeleteDataList2, function (item, index) {
-                            self.ReimbursementRequest.ReimbursementRequestRepaymentLines().push(item);
-                        });
-                        //报销删除重组
-                        ko.utils.arrayForEach(DeleteDataList, function (item, index) {
-                            self.ReimbursementRequest.ReimbursementRequestLines().push(item);
-                        });
-                    }
+                    //子对象删除行处理
+                    DeleteDataList.forEach(function (line) {
+                        self.ReimbursementRequest.ReimbursementRequestLines().push(line);
+                    });
+                    DeleteDataList2.forEach(function (line) {
+                        self.ReimbursementRequest.ReimbursementRequestRepaymentLines().push(line);
+                    });
+                    DeleteDataList3.forEach(function (line) {
+                        self.ReimbursementRequest.ReimbursementRequestDividingLines().push(line);
+                    });
 
-                    //冲销必填字段赋值
-                    //ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (data, index) {
-                    //    data.LastAmount(data._LastAmount());
-                    //});
-                    //是否冲销重新赋值
-                    self.ReimbursementRequest.IsRepaymentBorrow("No");
-                    if (self.checkStatus.ischecked()) {
-                        self.ReimbursementRequest.IsRepaymentBorrow("Yes");
-                    }
-                    if (!self.checkStatus.ischecked()) {
-                        ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (data, index) {
-                            data.UIStatus = "Delete";
-                        });
-                    }
-                    //主表金额重新赋值
-                    self.ReimbursementRequest.Amount(self.sum.amount());//报销总金额
-                    self.ReimbursementRequest.RepaymentAmount(self.sum.amountCX());//冲销总金额
-                    self.ReimbursementRequest.RepaymentAmount(self.sum.amountCX());//预借总金额
-                    self.ReimbursementRequest.BorrowAmount(self.sum.amountJK());//预借总金额
-                    self.ReimbursementRequest.ReceiveAmount(self.sum.amountBL());//补领总金额
-                    self.ReimbursementRequest.ReturnAmount(self.sum.amountSY());//剩余未还金额
-                    self.ReimbursementRequest.IsRepaymentBorrow("No");
-                    if (self.checkStatus.ischecked()) {
-                        self.ReimbursementRequest.IsRepaymentBorrow("Yes");
-                    }
-                    var submitUrl = "api/ReimbursementRequest/Add";
-                    if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                        submitUrl = "api/ReimbursementRequest/ManagerAdd";
-                    }
-                    Common.Utilities.ajax(submitUrl, ko.toJSON(self.ReimbursementRequest),
+                    Common.Utilities.ajax("api/ReimbursementRequest/Save", ko.toJSON(self.ReimbursementRequest),
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
                                 Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data, self.ReimbursementRequest);
                                 if (options.Method === "Search") {
-                                    //Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data, options.baseObject);
                                     app.loading(false);
                                     self.isSave(false);
                                 }
                                 else {
                                     options.Models.splice(0, 0, new myModel.ReimbursementRequest(response.data));
                                     self.isSave(false);
-                                    //self.newEvent();
                                 }
                                 toastr.success('保存成功!'); app.loading(false);
                                 if (options.callback) {
@@ -736,8 +525,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             app.message(e);
                         }
                     );
-                    //继续保存-结束
-                };
+
+                }
 
                 //提交审批
                 self.submitApproveEvent = function () {
@@ -995,7 +784,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (item, index) {
                             item.Amount(self.EditText());
                         });
-                        self.sum.amountFT((parseFloat(self.EditText()) * self.ReimbursementRequest.ReimbursementRequestDividingLines().length).toFixed(2));
                     };
                     self.EditDate3 = function () {
                         if (Common.Validate.IsDate(self.EditText())) {

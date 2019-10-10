@@ -54,7 +54,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
 
                     //gridView 加载数据
                     self.ReimbursementRequestListGridView.dataLoading({
-                        url: "api/ReimbursementRequest/GetReimbursementRequests",
+                        url: "api/ReimbursementRequest/GetRecords",
                         model: myReimbursementRequestModel.ReimbursementRequest,
                         models: self.ReimbursementRequestList,
                         data: {
