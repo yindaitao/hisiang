@@ -51,8 +51,18 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
             //合计计算
             self.sum = {
+                //分摊明细数量
                 qtyTotal: ko.observable(0),
-                amountTotal: ko.observable(0)
+                //分摊明细金额
+                amountTotal: ko.observable(0),
+                //费用明细金额
+                costAmountTotal: ko.observable(0),
+                //费用明细单据张数
+                costQtyTotal: ko.observable(0),
+                //冲销明细
+                writeOffBorrowTotal: ko.observable(0),
+                //还款金额
+                writeOffAmountTotal: ko.observable(0)
             }
 
 
@@ -236,28 +246,56 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     {
                         //总计金额
                         ko.computed(function () {
-
                             console.log("line computed");
 
-                            if (self.ReimbursementRequest.UIStatus() !== "Original") {
-                                //self.ReimbursementRequest.ReimbursmentAmount(0);
-                                self.ReimbursementRequest.ReimbursementRequestLines().forEach(function (line) {
-                                    console.log("line computed ReimbursementRequestLine");
-                                    if (line.UIStatus() !== "Delete") {
-                                        self.ReimbursementRequest.ReimbursmentAmount(Common.Convert.ToDouble(self.ReimbursementRequest.ReimbursmentAmount()).Digits2() + Common.Convert.ToDouble(line.Amount()).Digits2());
-                                    }
-                                });
+                            self.sum.qtyTotal(0)
+                            self.sum.amountTotal(0);
+                            self.sum.costAmountTotal(0);
+                            self.sum.costQtyTotal(0);
+                            self.sum.writeOffBorrowTotal(0);
+                            self.sum.writeOffAmountTotal(0);
 
-                                //self.ReimbursementRequest.WriteOffAmount(0);
-                                self.ReimbursementRequest.ReimbursementRequestRepaymentLines().forEach(function (line) {
-                                    console.log("line computed ReimbursementRequestRepaymentLine");
-                                    if (line.UIStatus() !== "Delete") {
-                                        self.ReimbursementRequest.WriteOffAmount(Common.Convert.ToDouble(self.ReimbursementRequest.WriteOffAmount()).Digits2() + Common.Convert.ToDouble(line.Amount()).Digits2());
-                                    }
-                                });
-
-                                self.ReimbursementRequest.Amount(self.ReimbursementRequest.ReimbursmentAmount() - self.ReimbursementRequest.WriteOffAmount());
+                            //费用明细
+                            for (var i in self.ReimbursementRequest.ReimbursementRequestLines()) {
+                                var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
+                                console.log("line computed ReimbursementRequestLine");
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                    self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                }
                             }
+
+                            //分摊明细
+                            for (var i in self.ReimbursementRequest.ReimbursementRequestDividingLines()) {
+                                var line = self.ReimbursementRequest.ReimbursementRequestDividingLines()[i];
+                                console.log("line computed ReimbursementRequestDividingLines");
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                    self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
+
+                            //冲销明细
+                            for (var i in self.ReimbursementRequest.ReimbursementRequestRepaymentLines()) {
+                                var line = self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[i];
+                                console.log("line computed ReimbursementRequestRepaymentLines");
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.writeOffBorrowTotal((self.sum.writeOffBorrowTotal() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                                    self.sum.writeOffAmountTotal((self.sum.writeOffAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
+
+                            //记录状态
+                            var uiStatus = self.ReimbursementRequest.UIStatus();
+                            var status = self.ReimbursementRequest.Status();
+
+                            self.ReimbursementRequest.ReimbursmentAmount(self.sum.costAmountTotal());
+                            self.ReimbursementRequest.WriteOffAmount(self.sum.writeOffAmountTotal());
+                            self.ReimbursementRequest.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
+
+                            //回写状态
+                            self.ReimbursementRequest.UIStatus(uiStatus);
+                            self.ReimbursementRequest.Status(status);
 
                         });
                     }
@@ -534,7 +572,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         app.loading(true);
                         self.ReimbursementRequest.Approve("Yes");
                         self.ReimbursementRequest.ApproveStatus("Pending");
-                        self.RepaymentRequest.ApprovalCount(parseInt(self.RepaymentRequest.ApprovalCount()) + 1);
+                        self.ReimbursementRequest.ApprovalCount(parseInt(self.ReimbursementRequest.ApprovalCount()) + 1);
                         self.saveEvent('approvalyes', null, null);
                     } catch (e) {
                         app.message(e);

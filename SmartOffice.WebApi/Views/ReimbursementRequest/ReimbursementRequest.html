@@ -176,6 +176,7 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
+                                    <!-- ko if:ReimbursementRequest.Amount() > 0 -->
                                     <div class="row">
                                         <div class="col-sm-2">
                                             <label class="control-label">支付方式</label>
@@ -235,6 +236,7 @@
                                             <input class="form-control input-xs" type="text" placeholder="账号" data-bind="value:ReimbursementRequest.AccountCode">
                                         </div>
                                     </div>
+                                    <!-- /ko -->
                                 </div>
                             </div>
                             <div class="row">
@@ -287,9 +289,7 @@
                                                             <th width="80">金额</th>
                                                             <th width="100">单据张数</th>
                                                             <th width="180">发票类型</th>
-                                                            <th width="100">上传发票</th>
-                                                            <th width="100">文件名称</th>
-
+                                                            <th width="100">附件</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="_tbody" data-bind="foreach:ReimbursementRequest.ReimbursementRequestLines">
@@ -329,19 +329,25 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
-                                                                <my-upload data-bind="visible:($parent.ReimbursementRequest.Approve()!=='Yes'&&$parent.ReimbursementRequest.Canceled()!=='Yes'),attr:{id:'HtmlStringTemplate-upload-'+$index()}"
+                                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Imgs())"
                                                                            params="element:'HtmlStringTemplate-upload-'+$index()
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
                                                                 </my-upload>
-                                                            </td>
-                                                            <td width="100">
-                                                                <a data-bind="text:ImgName,attr:{href:Imgs()}" target="view_window"></a>
+                                                                <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
                                                             </td>
                                                         </tr>
                                                     </tbody>
+                                                    <tfoot>
+                                                        <tr>
+                                                            <td colspan="4"></td>
+                                                            <td data-bind="text:sum.costAmountTotal"></td>
+                                                            <td data-bind="text:sum.costQtyTotal"></td>
+                                                            <td colspan="2"></td>
+                                                        </tr>
+                                                    </tfoot>
                                                 </table>
                                             </div>
                                         </div>
@@ -381,6 +387,14 @@
                                                             <td width="150" data-bind="text:BorrowReason"></td>
                                                         </tr>
                                                     </tbody>
+                                                    <tfoot>
+                                                        <tr>
+                                                            <td colspan="3"></td>
+                                                            <td data-bind="text:sum.writeOffBorrowTotal"></td>
+                                                            <td data-bind="text:sum.writeOffAmountTotal"></td>
+                                                            <td></td>
+                                                        </tr>
+                                                    </tfoot>
                                                 </table>
                                             </div>
                                         </div>
