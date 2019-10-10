@@ -622,6 +622,33 @@ define(['Enumerator', 'ReimbursementModel'],
                         app.message(e);
                     }
                 };
+
+
+                //上传文件
+                self.uploadComplatedEvent = function (fileObject) {
+                    try {
+                        console.log(fileObject);
+                        self.Borrow.Attachments(fileObject[0].filePath);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                self.OtherCash = ko.observable(false);
+                self.PaymentTypeChangeEvent = function (value) {
+                    try {
+                        console.log(value);
+                        if (value === "OtherCash") {
+                            self.OtherCash(true);
+                        } else {
+                            self.OtherCash(false);
+                        }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+
             }
 
             //漏斗事件
@@ -1148,6 +1175,138 @@ define(['Enumerator', 'ReimbursementModel'],
                                 obj.AccountName(null);
                                 obj.AccountCode(null);
                                 obj.Currency(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+
+                ////////////银行//////////////////////////////////////////////////////////
+                {
+                    //获取银行
+                    self.selectedBankNameEvent = function (conditions, arg1, arg2, arg3) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            ];
+                            if (self.Borrow.IsPettyCash() === "Yes") {
+                                conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                            } else {
+                                if (self.Borrow.PaymentType() === "Company") {
+                                    conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                                } else {
+                                    conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                }
+                            }
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Bank/GetRecords",
+                                isSingle: true,
+                                title: "请选择银行",
+                                searchField: "名称",
+                                primaryKey: "BankName",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 40 },
+                                        { name: "Name", description: "简码", width: 60 },
+                                        { name: "BankName", description: "银行", width: 100 },
+                                        { name: "Currency", description: "币种", width: 50 },
+                                        { name: "Account", description: "账户", width: 100 },
+                                        { name: "UserName", description: "开户名", width: 100 },
+                                    ]
+                                },
+                                model: function (Bank) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(Bank.Code);
+                                    myself.Name = ko.observable(Bank.Name);
+                                    myself.BankName = ko.observable(Bank.BankName);
+                                    myself.Currency = ko.observable(Bank.Currency);
+                                    myself.Account = ko.observable(Bank.Account);
+                                    myself.UserName = ko.observable(Bank.UserName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    self.Borrow.BankCode(selectedData.Code);
+                                    self.Borrow.BankName(selectedData.BankName);
+                                    self.Borrow.BankAccount(selectedData.Account);
+                                    self.Borrow.CommiessionCurrency(selectedData.Currency);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        self.Borrow.BankCode(null);
+                                        self.Borrow.BankName(null);
+                                        self.Borrow.BankAccount(null);
+                                        self.Borrow.CommiessionCurrency(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //银行值发生改变时触发
+                    self.changeBankNameEvent = function (value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                self.Borrow.BankCode(null);
+                                self.Borrow.BankName(null);
+                                self.Borrow.BankAccount(null);
+                                self.Borrow.CommiessionCurrency(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND" },
+                            ];
+                            //判断是否是备用金借款
+                            if (self.Borrow.IsPettyCash() === "Yes") {
+                                conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                            } else {
+                                //判断借款费用是否从备用金账户出
+                                if (self.Borrow.PaymentType() === "Company") {
+                                    conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                                } else {
+                                    conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                }
+                            }
+                            //获取数据
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Bank/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    self.Borrow.BankCode(response.data[0].Code);
+                                    self.Borrow.BankName(response.data[0].BankName);
+                                    self.Borrow.BankAccount(response.data[0].Account);
+                                    self.Borrow.CommiessionCurrency(response.data[0].Currency);
+                                } else {
+                                    self.selectedBankNameEvent(conditions);
+                                }
+                            } else {
+                                self.Borrow.BankCode(null);
+                                self.Borrow.BankName(null);
+                                self.Borrow.BankAccount(null);
+                                self.Borrow.CommiessionCurrency(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

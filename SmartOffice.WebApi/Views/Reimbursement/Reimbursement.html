@@ -103,7 +103,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <div class="row">
                                         <div class="col-sm-2">
                                             <label class="control-label">报销类型</label>
@@ -189,7 +189,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-6">
+                                <div class="col-sm-4">
                                     <!-- ko if:Reimbursement.Amount() > 0 -->
                                     <div class="row">
                                         <div class="col-sm-2">
@@ -253,6 +253,88 @@
                                         </div>
                                     </div>
                                     <!-- /ko -->
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">从哪里付</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <select id="_payType" class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emPaymentType
+                                                            ,optionsText:'Name',optionsValue:'Code'
+                                                            ,value:Reimbursement.PaymentType
+                                                            ,event: {change: PaymentTypeChangeEvent.bind(Reimbursement.PaymentType(),Reimbursement.PaymentType())}
+                                                            ,optionsCaption:'请选择'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">凭证号</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:Reimbursement.VoucherNo,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">受理账户</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                        ,bindField:Reimbursement.BankName
+                                                                        ,bindTitle:'受理账户'
+                                                                        ,selectEvent:selectedBankNameEvent.bind(null,null)
+                                                                        ,changedEvent:changeBankNameEvent"></my-inputselectbox>
+                                        </div>
+                                    </div>
+                                    <!-- ko if:OtherCash()===false -->
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">银行账户</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="银行账户" data-bind="value:Reimbursement.BankAccount,disable:true">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">币种</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="币种" data-bind="value:Reimbursement.CommiessionCurrency,disable:true">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">手续费</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs isNumber" type="text" placeholder="手续费" data-bind="value:Reimbursement.Commiession">
+                                        </div>
+                                    </div>
+                                    <!-- /ko -->
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="col-sm-4 col-sm-offset-2">
+                                                <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Reimbursement.Attachments())"
+                                                           params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'付款水单'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                                </my-upload>
+
+                                                <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'
+                                                                ,visible:Common.Utilities.isEmpty(Reimbursement.Attachments())===false}"
+                                                              params="element:'HtmlStringTemplate-imgshow'
+                                                                ,bindField:Reimbursement.Attachments"></my-imageshow>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="row">
@@ -397,7 +479,7 @@
                                                     <tfoot>
                                                         <tr>
                                                             <td colspan="3"></td>
-                                                            <td data-bind="text:sum.writeOffBorrowTotal"></td>
+                                                            <td data-bind="text:sum.writeOffReimbursementTotal"></td>
                                                             <td data-bind="text:sum.writeOffAmountTotal"></td>
                                                             <td></td>
                                                         </tr>
