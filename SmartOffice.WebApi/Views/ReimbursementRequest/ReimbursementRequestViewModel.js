@@ -1040,8 +1040,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
 
                     //分摊明细选择组织机构
-                    self.selectOrganizationEvent1 = function (columnline, param) {
+                    self.selectOrganizationEvent = function (columnline, param) {
                         try {
+
                             app.loading(true);
                             var treeId = "#" + self.modelId + "-Organizationtree";
                             MagicBox.Tree.initializer(treeId);
@@ -1057,7 +1058,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: [
                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                                     ],
                                 },
                             };
@@ -1078,13 +1078,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         var thisSelf = this;
                                         var element = $(treeId + ".tree .selectedItem");
                                         var line = ko.dataFor(element[0]);
-                                        //columnline.InvOrganizationCode(line.code());
-                                        //columnline.InvOrganizationName(line.name());
+
 
                                         var conds = [
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                             { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
-                                            //{ FieldName: "ParentId", Operation: "EQUAL", ConditionValue: line.code(), Relationship: "OR", BracketOpenNum: "1" },
                                             { FieldName: "Code", Operation: "EQUAL", ConditionValue: line.code(), Relationship: "AND" }
                                         ];
                                         var criteria = {
@@ -1102,12 +1100,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                     var _searchUserConds = [
                                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                                     ];
-
-                                                    //var conditions = [
-                                                    //    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                                    //    { FieldName: "EmployeeId", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: "1" },
-                                                    //    { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value, BracketCloseNum: "1" },
-                                                    //];
 
                                                     ko.utils.arrayForEach(res, function (el, index) {
                                                         if (res.length <= 1) {
@@ -1150,34 +1142,28 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                             ko.utils.arrayForEach(ret.data, function (item, index) {
                                                                 self.ReimbursementRequestLineGridView3.addRow({
                                                                     DocEntry: self.ReimbursementRequest.DocEntry(),
-                                                                    LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList)),
-                                                                    VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList)),
-                                                                    //DetailType: "O",
-                                                                    Canceled: "No",
-                                                                    Closed: "No",
-                                                                    Count: 1,
-                                                                    Amount: 0,
-                                                                    CompanyCode: _companyid,
-                                                                    CompanyName: _companyname,
+                                                                    LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                                    VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                                    InvCompanyCode: _companyid,
+                                                                    InvCompanyName: _companyname,
                                                                     InvOrganizationCode: item.OrganizationCode,
                                                                     InvOrganizationName: item.OrganizationName,
                                                                     UserId: item.UserId,
                                                                     UserName: item.UserName,
-                                                                    //DetailType: "O",
                                                                     DocDate: (new Date()).format("yyyy-MM-dd"),
                                                                     UIStatus: "New",
-                                                                    LineStatus: "Open"
                                                                 });
                                                             });
-                                                            //self.ReimbursementRequest.UIStatus("Modify");
                                                         }
                                                     }, function (err) {
-
+                                                        app.message(err);
                                                     });
                                                 }
                                             },
                                             function (err) {
+                                                app.message(err);
                                             });
+
 
 
                                         thisSelf.closing();
@@ -1189,6 +1175,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 }
                             };
                             Common.message.ShowCustomer(app, args);
+
                         } catch (e) {
                             app.message(e);
                         }
@@ -1929,6 +1916,74 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 app.message(e);
                             } finally {
                                 app.loading(false);
+                            }
+                        }
+                    }
+
+                    /////////////分摊明细选择所属公司/////////////////////////////////////////////////////////
+                    {
+                        //选择部门
+                        self.selectLineCompanyEvent = function (obj) {
+                            try {
+                                app.loading(true);
+                                var treeId = "#" + self.modelId + "-Organizationtree";
+                                MagicBox.Tree.initializer(treeId);
+                                var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                                //使用正则全部匹配
+                                var reg = new RegExp("HtmlStringTemplate", "g");
+                                var newString = self.modelId;
+                                htmlContent = htmlContent.replace(reg, newString);
+                                var cons = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" }
+                                ];
+
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: cons,
+                                    },
+                                };
+
+                                var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                                var organizationUser = ko.mapping.fromJS(result);
+
+                                var args = {
+                                    init: {
+                                        title: "所属公司",
+                                        data: {
+                                            organizationUser: organizationUser,
+                                        },
+                                        htmlContent: htmlContent
+                                    },
+                                    bindEventHandle: {
+                                        confirm: function () {
+                                            var thisSelf = this;
+                                            var element = $(treeId + ".tree .selectedItem");
+                                            var line = ko.dataFor(element[0]);
+                                            obj.InvCompanyId(line.code());
+                                            obj.InvCompanyName(line.name());
+                                            thisSelf.closing();
+                                        },
+                                        cancel: function () {
+                                            var thisSelf = this;
+                                            thisSelf.closing();
+                                        }
+                                    }
+                                };
+                                Common.message.ShowCustomer(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+
+                        //清理选择部门
+                        self.changeLineCompanyEvent = function (obj, value) {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
+                                return;
                             }
                         }
                     }

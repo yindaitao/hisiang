@@ -395,7 +395,7 @@
                                                 <div class="col-sm-8">
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent3">添加行</button>
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent3">删除行</button>
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent1">按部门</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent1">按组织机构</button>
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:EditCount3">改数量</button>
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:EditAmount3">改金额</button>
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:EditDate3">改日期</button>
@@ -429,7 +429,15 @@
                                                     <tbody data-bind="foreach:ReimbursementRequest.ReimbursementRequestDividingLines">
                                                         <tr>
                                                             <td width="30" data-bind="text:$index()+1"></td>
-                                                            <td width="100" data-bind="text:InvCompanyName"></td>
+                                                            <td width="100" data-bind="text:InvCompanyName">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-InvOrganizationName-'+($index()+1)
+                                                                                   ,bindField:$data.InvCompanyName
+                                                                                   ,bindTitle:'选择公司'
+                                                                                   ,selectEvent:$parent.selectLineCompanyEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeLineCompanyEvent.bind($data,$data)
+                                                                                   ">
+                                                                </my-inputselectbox>
+                                                            </td>
                                                             <td width="120">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-InvOrganizationName-'+($index()+1)
                                                                                    ,bindField:$data.InvOrganizationName
