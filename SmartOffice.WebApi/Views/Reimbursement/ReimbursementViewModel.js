@@ -226,7 +226,7 @@ define(['Enumerator', 'ReimbursementModel'],
                                 || (self.Reimbursement.UIStatus() !== "New"
                                     && self.Reimbursement.UIStatus() === "Orignal")//进入审核并且示被拒绝
                             ) {
-                                self.OrderDisable(true);                                
+                                self.OrderDisable(true);
                             } else {
                                 self.OrderDisable(false);
 
@@ -628,7 +628,7 @@ define(['Enumerator', 'ReimbursementModel'],
                 self.uploadComplatedEvent = function (fileObject) {
                     try {
                         console.log(fileObject);
-                        self.Borrow.Attachments(fileObject[0].filePath);
+                        self.Reimbursement.Attachments(fileObject[0].filePath);
                     } catch (e) {
                         app.message(e);
                     }
@@ -1195,15 +1195,13 @@ define(['Enumerator', 'ReimbursementModel'],
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
-                            if (self.Borrow.IsPettyCash() === "Yes") {
+
+                            if (self.Reimbursement.PaymentType() === "Company") {
                                 conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
                             } else {
-                                if (self.Borrow.PaymentType() === "Company") {
-                                    conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
-                                } else {
-                                    conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                }
+                                conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
                             }
+
                             if (conditions) {
                                 conds = conditions;
                             }
@@ -1238,17 +1236,17 @@ define(['Enumerator', 'ReimbursementModel'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    self.Borrow.BankCode(selectedData.Code);
-                                    self.Borrow.BankName(selectedData.BankName);
-                                    self.Borrow.BankAccount(selectedData.Account);
-                                    self.Borrow.CommiessionCurrency(selectedData.Currency);
+                                    self.Reimbursement.BankCode(selectedData.Code);
+                                    self.Reimbursement.BankName(selectedData.BankName);
+                                    self.Reimbursement.BankAccount(selectedData.Account);
+                                    self.Reimbursement.CommiessionCurrency(selectedData.Currency);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        self.Borrow.BankCode(null);
-                                        self.Borrow.BankName(null);
-                                        self.Borrow.BankAccount(null);
-                                        self.Borrow.CommiessionCurrency(null);
+                                        self.Reimbursement.BankCode(null);
+                                        self.Reimbursement.BankName(null);
+                                        self.Reimbursement.BankAccount(null);
+                                        self.Reimbursement.CommiessionCurrency(null);
                                     }
                                 }
                             };
@@ -1262,10 +1260,10 @@ define(['Enumerator', 'ReimbursementModel'],
                     self.changeBankNameEvent = function (value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
-                                self.Borrow.BankCode(null);
-                                self.Borrow.BankName(null);
-                                self.Borrow.BankAccount(null);
-                                self.Borrow.CommiessionCurrency(null);
+                                self.Reimbursement.BankCode(null);
+                                self.Reimbursement.BankName(null);
+                                self.Reimbursement.BankAccount(null);
+                                self.Reimbursement.CommiessionCurrency(null);
                                 return;
                             }
                             app.loading(true);
@@ -1274,11 +1272,11 @@ define(['Enumerator', 'ReimbursementModel'],
                                 { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND" },
                             ];
                             //判断是否是备用金借款
-                            if (self.Borrow.IsPettyCash() === "Yes") {
+                            if (self.Reimbursement.IsPettyCash() === "Yes") {
                                 conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
                             } else {
                                 //判断借款费用是否从备用金账户出
-                                if (self.Borrow.PaymentType() === "Company") {
+                                if (self.Reimbursement.PaymentType() === "Company") {
                                     conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
                                 } else {
                                     conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
@@ -1295,18 +1293,18 @@ define(['Enumerator', 'ReimbursementModel'],
                             var response = Common.Utilities.ajaxAsync("api/Bank/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    self.Borrow.BankCode(response.data[0].Code);
-                                    self.Borrow.BankName(response.data[0].BankName);
-                                    self.Borrow.BankAccount(response.data[0].Account);
-                                    self.Borrow.CommiessionCurrency(response.data[0].Currency);
+                                    self.Reimbursement.BankCode(response.data[0].Code);
+                                    self.Reimbursement.BankName(response.data[0].BankName);
+                                    self.Reimbursement.BankAccount(response.data[0].Account);
+                                    self.Reimbursement.CommiessionCurrency(response.data[0].Currency);
                                 } else {
                                     self.selectedBankNameEvent(conditions);
                                 }
                             } else {
-                                self.Borrow.BankCode(null);
-                                self.Borrow.BankName(null);
-                                self.Borrow.BankAccount(null);
-                                self.Borrow.CommiessionCurrency(null);
+                                self.Reimbursement.BankCode(null);
+                                self.Reimbursement.BankName(null);
+                                self.Reimbursement.BankAccount(null);
+                                self.Reimbursement.CommiessionCurrency(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
