@@ -1062,119 +1062,63 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 },
                             };
 
-                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
-                            var organizationUser = ko.mapping.fromJS(result);
+                            Common.Utilities.ajax("api/Organization/GetOrganizationTree", JSON.stringify(criteria), function (result) {
+                                var organizationUser = ko.mapping.fromJS(result);
 
-                            var args = {
-                                init: {
-                                    title: "组织机构",
-                                    data: {
-                                        organizationUser: organizationUser,
+                                var args = {
+                                    init: {
+                                        title: "组织机构",
+                                        data: {
+                                            organizationUser: organizationUser,
+                                        },
+                                        htmlContent: htmlContent
                                     },
-                                    htmlContent: htmlContent
-                                },
-                                bindEventHandle: {
-                                    confirm: function () {
-                                        var thisSelf = this;
-                                        var element = $(treeId + ".tree .selectedItem");
-                                        var line = ko.dataFor(element[0]);
+                                    bindEventHandle: {
+                                        confirm: function () {
+                                            var thisSelf = this;
+                                            var element = $(treeId + ".tree .selectedItem");
+                                            var line = ko.dataFor(element[0]);
 
+                                            Common.Utilities.ajax("api/User/GetUserListForOrganization", JSON.stringify(line.code()),
+                                                function (res) {
+                                                    if (res.RecordCount > 0) {
 
-                                        var conds = [
-                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
-                                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: line.code(), Relationship: "AND" }
-                                        ];
-                                        var criteria = {
-                                            type: "Search",
-                                            Parameter: {
-                                                Conditions: conds
-                                            },
-                                            Sort: [
-                                                { FieldName: "VisOrder", type: "Descending" }
-                                            ]
-                                        };
-                                        Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(criteria),
-                                            function (res) {
-                                                if (res.length > 0) {
-                                                    var _searchUserConds = [
-                                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                                    ];
-
-                                                    ko.utils.arrayForEach(res, function (el, index) {
-                                                        if (res.length <= 1) {
-                                                            _searchUserConds.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: el.Code, Relationship: "AND" });
-                                                        } else {
-                                                            if (index === 0) {
-                                                                _searchUserConds.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: el.Code, Relationship: "OR", BracketOpenNum: "1" });
-                                                            }
-                                                            else if (index === (res.length - 1)) {
-                                                                _searchUserConds.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: el.Code, BracketCloseNum: "1" });
-                                                            }
-                                                            else {
-                                                                _searchUserConds.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: el.Code, Relationship: "OR" });
-                                                            }
-                                                        }
-                                                    });
-                                                    var _criteria = {
-                                                        type: "Search",
-                                                        Parameter: {
-                                                            Conditions: _searchUserConds
-                                                        }
-                                                    };
-                                                    Common.Utilities.ajax("api/User/GetUsers", JSON.stringify(_criteria), function (ret) {
-                                                        if (ret.RecordCount > 0) {
-                                                            //请求分支机构
-                                                            var criteria = {
-                                                                type: "Search",
-                                                                Parameter: {
-                                                                    LoadChildren: "NoLoad",
-                                                                    Conditions: [{ FieldName: "Code", Operation: "EQUAL", ConditionValue: line.code(), Relationship: "AND" }],
-                                                                },
-                                                            };
-                                                            var _companyid = "", _companyname = "";
-                                                            var response = Common.Utilities.ajaxAsync("api/Organization/GetBranchCompanyEntity", criteria);
-                                                            if (response.RecordCount >= 1) {
-                                                                _companyid = response.data.Code;
-                                                                _companyname = response.data.Name;
-                                                            }
-                                                            //自动添加行
-                                                            ko.utils.arrayForEach(ret.data, function (item, index) {
-                                                                self.ReimbursementRequestLineGridView3.addRow({
-                                                                    DocEntry: self.ReimbursementRequest.DocEntry(),
-                                                                    LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                                    VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                                    InvCompanyCode: _companyid,
-                                                                    InvCompanyName: _companyname,
-                                                                    InvOrganizationCode: item.OrganizationCode,
-                                                                    InvOrganizationName: item.OrganizationName,
-                                                                    UserId: item.UserId,
-                                                                    UserName: item.UserName,
-                                                                    DocDate: (new Date()).format("yyyy-MM-dd"),
-                                                                    UIStatus: "New",
-                                                                });
+                                                        //自动添加行
+                                                        ko.utils.arrayForEach(res.data, function (item, index) {
+                                                            self.ReimbursementRequestLineGridView3.addRow({
+                                                                DocEntry: self.ReimbursementRequest.DocEntry(),
+                                                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                                VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                                InvCompanyCode: item.CompanyId,
+                                                                InvCompanyName: item.CompanyName,
+                                                                InvOrganizationCode: item.OrganizationCode,
+                                                                InvOrganizationName: item.OrganizationName,
+                                                                UserId: item.UserId,
+                                                                UserName: item.UserName,
+                                                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                                                UIStatus: "New"
                                                             });
-                                                        }
-                                                    }, function (err) {
-                                                        app.message(err);
-                                                    });
-                                                }
-                                            },
-                                            function (err) {
-                                                app.message(err);
-                                            });
+                                                        });
+                                                    }
 
+                                                },
+                                                function (err) {
+                                                    app.message(err);
+                                                });
 
-
-                                        thisSelf.closing();
-                                    },
-                                    cancel: function () {
-                                        var thisSelf = this;
-                                        thisSelf.closing();
+                                            thisSelf.closing();
+                                        },
+                                        cancel: function () {
+                                            var thisSelf = this;
+                                            thisSelf.closing();
+                                        }
                                     }
-                                }
-                            };
-                            Common.message.ShowCustomer(app, args);
+                                };
+                                Common.message.ShowCustomer(app, args);
+
+                            }, function (error) {
+                                app.message(error);
+                            });
 
                         } catch (e) {
                             app.message(e);

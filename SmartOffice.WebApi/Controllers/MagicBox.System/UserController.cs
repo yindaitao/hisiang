@@ -39,6 +39,28 @@ namespace MagicBox.Controllers
         }
 
         /// <summary>
+        /// 获取条数
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/User/GetUserListForOrganization")]
+        public WebApiResponse GetUserListForOrganization([FromBody]string organizationCode)
+        {
+            try
+            {
+                var manager = new UserManager();
+                return manager.GetUserListForOrganization(organizationCode);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
+        /// <summary>
         /// 保存数据
         /// </summary>
         /// <param name="user"></param>
