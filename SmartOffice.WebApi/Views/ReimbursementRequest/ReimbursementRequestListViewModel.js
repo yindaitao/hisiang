@@ -86,13 +86,14 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
             //打开订单详情模块
             self.showDetail = function (value) {
                 try {
+                    var method = value === null ? "New" : "Search";
                     app.loading(true);
                     var args = {
                         app: app,
-                        Method: "Search",
                         BusinessObjectName: "ReimbursementRequest",
                         BusinessObjectType: ReimbursementRequestViewModel,
                         html: "Views/ReimbursementRequest/ReimbursementRequest.html",
+                        Method: method,//New And Search
                         Models: self.ReimbursementRequestList,
                         baseObject: value,
                         callback: function () {

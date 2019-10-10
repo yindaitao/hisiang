@@ -346,7 +346,7 @@ define([], function () {
 		};
 		
 		//普通报销冲销借款明细
-        myModel.ReimbursementRequestRepaymentLine = function (entity, callbackObject) {
+		myModel.ReimbursementRequestRepaymentLine = function (entity) {
 			var self = this;
 			
 			self.Status = ko.observable(false);
@@ -516,54 +516,22 @@ define([], function () {
 					}
 				}
 			}, self.BaseEntry);
-
-            //原单未清金额
-            self.OpenAmount = ko.observable(entity.OpenAmount);
-            self.OpenAmount.subscribe(function (oldValue) {
-                //todo
-            }, self.OpenAmount, "beforeChange");
-            self.OpenAmount.subscribe(function (newValue) {
-
-                //数据变化时发生
-                if (callbackObject !== undefined) {
-                    callbackObject["OpenAmountChanged"](self, newValue);
-                }
-
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.OpenAmount);
-
-            //还款金额
-            self.Amount = ko.observable(entity.Amount);
-            self.Amount.subscribe(function (oldValue) {
-                console.log("111111111111111111111");
-                self.AmountOldValue = oldValue;
-                //todo
-            }, self.Amount, "beforeChange");
-            self.Amount.subscribe(function (newValue, arg2, arg3, arg4, arg5) {
-                console.log("222222222222222222222222");
-
-                //数据变化时发生
-                if (callbackObject !== undefined) {
-                    if (callbackObject["AmountChanged"](self, newValue) === false) {
-                        return;
-                    }
-                }
-
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.Amount);
-
+			
+			//还款金额
+			self.Amount = ko.observable(entity.Amount);
+			self.Amount.subscribe(function (oldValue) {
+				//todo
+			}, self.Amount, "beforeChange");
+			self.Amount.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Amount);
+			
 			//借款总额
 			self.TotalAmount = ko.observable(entity.TotalAmount);
 			self.TotalAmount.subscribe(function (oldValue) {
@@ -1417,11 +1385,11 @@ define([], function () {
 			}, self.CostTypeType);
 			
 			//费用车辆Code
-            self.VehicleCode = ko.observable(entity.VehicleCode);
-            self.VehicleCode.subscribe(function (oldValue) {
+			self.VchicleCode = ko.observable(entity.VchicleCode);
+			self.VchicleCode.subscribe(function (oldValue) {
 				//todo
-            }, self.VehicleCode, "beforeChange");
-            self.VehicleCode.subscribe(function (newValue) {
+			}, self.VchicleCode, "beforeChange");
+			self.VchicleCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -1429,14 +1397,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-            }, self.VehicleCode);
+			}, self.VchicleCode);
 			
 			//费用车辆名称
-            self.VehicleName = ko.observable(entity.VehicleName);
-            self.VehicleName.subscribe(function (oldValue) {
+			self.VchicleName = ko.observable(entity.VchicleName);
+			self.VchicleName.subscribe(function (oldValue) {
 				//todo
-            }, self.VehicleName, "beforeChange");
-            self.VehicleName.subscribe(function (newValue) {
+			}, self.VchicleName, "beforeChange");
+			self.VchicleName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -1444,7 +1412,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-            }, self.VehicleName);
+			}, self.VchicleName);
 			
 			//支付方式
 			self.PayType = ko.observable(entity.PayType);

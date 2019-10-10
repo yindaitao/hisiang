@@ -200,7 +200,8 @@
                                                                ,bindField:ReimbursementRequest.BPName
                                                                ,bindTitle:'收款公司'
                                                                ,selectEvent:selectBusinessPartnerEvent.bind(ReimbursementRequest,ReimbursementRequest,null)
-                                                               ,changedEvent:changeBusinessPartnerEvent.bind(ReimbursementRequest,ReimbursementRequest)">
+                                                               ,changedEvent:changeBusinessPartnerEvent.bind(ReimbursementRequest,ReimbursementRequest)
+                                                               ,enable:OrderDisable()===false">
                                             </my-inputselectbox>
                                         </div>
                                     </div>
@@ -213,7 +214,8 @@
                                                                ,bindField:ReimbursementRequest.AccountName
                                                                ,bindTitle:'开户名'
                                                                ,selectEvent:selectAccountEvent.bind(ReimbursementRequest,ReimbursementRequest,null)
-                                                               ,changedEvent:changeAccountEvent.bind(ReimbursementRequest,ReimbursementRequest)">
+                                                               ,changedEvent:changeAccountEvent.bind(ReimbursementRequest,ReimbursementRequest)
+                                                               ,enable:OrderDisable()===false">
                                             </my-inputselectbox>
                                         </div>
                                     </div>
@@ -241,18 +243,26 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-6">
+                                    <!-- ko if:borrowBalance() > 0 && ReimbursementRequest.UIStatus()==='New' -->
                                     <span class="text-danger">
                                         当前借款金额
                                         <span class="label label-success label-tag-lg" data-bind="text:borrowBalance"></span>
                                         元
                                     </span>
-
                                     <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:ReimbursementRequest.IsRepaymentBorrow,
                                                           bindTitle:'是否冲借款'">
                                     </my-inputcheckbox>
-
+                                    <!-- /ko -->
+                                    <!-- ko if:ReimbursementRequest.UIStatus()!=='New' && ReimbursementRequest.IsRepaymentBorrow() === 'Yes' -->
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'
+                                                      ,bindTrueValue:'Yes'
+                                                      ,bindField:ReimbursementRequest.IsRepaymentBorrow
+                                                      ,bindTitle:'是否冲借款'
+                                                      ,enable:OrderDisable()===false">
+                                    </my-inputcheckbox>
+                                    <!-- /ko -->
                                 </div>
                             </div>
 
@@ -334,7 +344,8 @@
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
                                                                            ,autoClosedUploadForm:true
-                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
+                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
+                                                                           ,enable:$parent.OrderDisable()===false">
                                                                 </my-upload>
                                                                 <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
                                                             </td>

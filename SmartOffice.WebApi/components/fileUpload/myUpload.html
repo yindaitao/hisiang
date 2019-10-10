@@ -1,6 +1,6 @@
 ﻿<div data-bind="if:(fileList().length<=0||myAllwaysShow()===true)">
     <button class="btn btn-info btn-xs active"
-            data-bind="click:selectedFilesEvent.bind($element,$element),text:myTitle()">
+            data-bind="click:selectedFilesEvent.bind($element,$element),text:myTitle(),enable:myEnable">
         请选择要上传的文件
     </button>
     <!--ko if:ismultiple()===true-->

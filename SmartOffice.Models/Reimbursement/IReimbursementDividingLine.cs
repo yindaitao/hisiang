@@ -24,12 +24,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 所属公司Id
         /// </summary>
-        System.String  CompanyCode { get; set; }
+        System.String  InvCompanyCode { get; set; }
         
         /// <summary>
         /// 所属公司
         /// </summary>
-        System.String  CompanyName { get; set; }
+        System.String  InvCompanyName { get; set; }
         
         /// <summary>
         /// 所属部门Id

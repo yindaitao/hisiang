@@ -133,11 +133,10 @@ define(['Enumerator', 'BorrowModel', 'BorrowViewModel'],
 
                     Common.Utilities.ajax("/api/Borrow/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
-
                             var Borrow = response.data[0];
-
-                            Borrow.Closed = "Yes";
-                            Borrow.Canceled = "Yes"
+                            Borrow.Closed("Yes");
+                            Borrow.DocStatus("Closed");
+                            Borrow.Canceled("Yes");
 
                             Common.Utilities.ajax("/api/Borrow/Save", ko.toJSON(Borrow), function (response) {
                                 if (response.RecordCount >= 1) {
@@ -172,28 +171,6 @@ define(['Enumerator', 'BorrowModel', 'BorrowViewModel'],
                 }
             }
 
-            //保存事件
-            self.saveEvent = function () { }
-
-            //添加事件
-            self.newEvent = function () {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        BusinessObjectName: "Borrow",
-                        BusinessObjectType: BorrowViewModel,
-                        html: "Views/Borrow/Borrow.html",
-                        Method: "New",//New And Search
-                        Models: self.BorrowList,
-                        baseObject: null,
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
@@ -203,26 +180,7 @@ define(['Enumerator', 'BorrowModel', 'BorrowViewModel'],
                             app.message("请选择查询依据的字段名称");
                             return;
                         }
-                        if (columnName.Code === 'ApproveStatus') {
-                            if (fieldValue === 'D') {
-                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
-                            }
-                            else if (fieldValue === 'S') {
-                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'Y', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
-                                conds.push({ FieldName: 'Closed', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'DocStatus', Operation: "CONTAIN", ConditionValue: 'O', Relationship: "AND" });
-                            }
-                            else {
-                                conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                            }
-                        } else {
-                            conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                        }
-                        //conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
                     ko.utils.arrayForEach(conds, function (item, index) {
                         self.Conditions.push(item);

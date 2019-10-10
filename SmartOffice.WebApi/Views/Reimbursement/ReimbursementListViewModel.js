@@ -53,7 +53,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
 
                     //gridView 加载数据
                     self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetReimbursements",
+                        url: "api/Reimbursement/GetRecords",
                         model: myReimbursementModel.Reimbursement,
                         models: self.ReimbursementList,
                         data: {
@@ -84,16 +84,18 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
             //打开订单详情模块
             self.showDetail = function (line) {
                 try {
-                    var method = line === null ? "New" : "Search";
                     app.loading(true);
                     var args = {
                         app: app,
+                        Method: "Search",
                         BusinessObjectName: "Reimbursement",
                         BusinessObjectType: ReimbursementViewModel,
                         html: "Views/Reimbursement/Reimbursement.html",
-                        Method: method,//New And Search
                         Models: self.ReimbursementList,
-                        baseObject: line
+                        baseObject: line,
+                        callback: function () {
+                            self.ReimbursementListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {
@@ -101,7 +103,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 }
             }
 
-            //作废事件
+            //删除事件
             self.deleteEvent = function () {
                 try {
                     var sy = self.ReimbursementListGridView.selectedRow;
@@ -125,20 +127,19 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                         },
                     };
 
-                    Common.Utilities.ajax("/api/Reimbursement/GetReimbursements", JSON.stringify(criteria), function (response) {
+                    Common.Utilities.ajax("/api/Reimbursement/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
-
                             var Reimbursement = response.data[0];
-
-                            Reimbursement.Closed = "Yes";
-                            Reimbursement.Canceled = "Yes";
+                            Reimbursement.Closed("Yes");
+                            Reimbursement.DocStatus("Closed");
+                            Reimbursement.Canceled("Yes");
 
                             Common.Utilities.ajax("/api/Reimbursement/Save", ko.toJSON(Reimbursement), function (response) {
                                 if (response.RecordCount >= 1) {
 
                                     //gridView 加载数据
                                     self.ReimbursementListGridView.dataLoading({
-                                        url: "api/Reimbursement/GetReimbursements",
+                                        url: "api/Reimbursement/GetRecords",
                                         model: myReimbursementModel.Reimbursement,
                                         models: self.ReimbursementList,
                                         data: {
@@ -166,12 +167,6 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 }
             }
 
-
-            ////添加事件
-            //self.newEvent = function () {
-            //    self.showDetail(null);
-            //};
-
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
@@ -181,26 +176,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                             app.message("请选择查询依据的字段名称");
                             return;
                         }
-                        if (columnName.Code === 'ApproveStatus') {
-                            if (fieldValue === 'D') {
-                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
-                            }
-                            else if (fieldValue === 'S') {
-                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'Y', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
-                                conds.push({ FieldName: 'Closed', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'DocStatus', Operation: "CONTAIN", ConditionValue: 'O', Relationship: "AND" });
-                            }
-                            else {
-                                conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                            }
-                        } else {
-                            conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                        }
-                        //conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
                     ko.utils.arrayForEach(conds, function (item, index) {
                         self.Conditions.push(item);
