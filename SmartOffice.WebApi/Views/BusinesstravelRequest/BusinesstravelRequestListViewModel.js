@@ -55,7 +55,7 @@ define(['Enumerator', 'BusinessTravelRequestModel', 'BusinessTravelRequestViewMo
 
                     //gridView 加载数据
                     self.BusinessTravelRequestListGridView.dataLoading({
-                        url: "api/BusinessTravelRequest/GetBusinessTravelRequests",
+                        url: "api/BusinessTravelRequest/GetRecords",
                         model: myBusinessTravelRequestModel.BusinessTravelRequest,
                         models: self.BusinessTravelRequestList,
                         data: {
@@ -149,7 +149,7 @@ define(['Enumerator', 'BusinessTravelRequestModel', 'BusinessTravelRequestViewMo
                     //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.BusinessTravelRequestListGridView.dataLoading({
-                        url: "api/BusinessTravelRequest/GetBusinessTravelRequests",
+                        url: "api/BusinessTravelRequest/GetRecords",
                         model: myBusinessTravelRequestModel.BusinessTravelRequest,
                         models: self.BusinessTravelRequestList,
                         data: {
@@ -171,7 +171,7 @@ define(['Enumerator', 'BusinessTravelRequestModel', 'BusinessTravelRequestViewMo
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.BusinessTravelRequestListGridView.dataLoading({
-                        url: "api/BusinessTravelRequest/GetBusinessTravelRequests",
+                        url: "api/BusinessTravelRequest/GetRecords",
                         model: myBusinessTravelRequestModel.BusinessTravelRequest,
                         models: self.BusinessTravelRequestList,
                         data: {

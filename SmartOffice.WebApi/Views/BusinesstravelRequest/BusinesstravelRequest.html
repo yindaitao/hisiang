@@ -308,10 +308,10 @@
                                                         <tr>
                                                             <th width="30">#</th>
                                                             <th width="80">费用名称</th>
-                                                            <th width="120">出发日期</th>
-                                                            <th width="120">出发地点</th>
-                                                            <th width="120">到达日期</th>
-                                                            <th width="120">到达地点</th>
+                                                            <th width="130">出发日期</th>
+                                                            <th width="90">出发地点</th>
+                                                            <th width="130">到达日期</th>
+                                                            <th width="90">到达地点</th>
                                                             <th width="90">交通工具</th>
                                                             <th width="80">金额</th>
                                                             <th width="60">张数</th>
@@ -335,7 +335,7 @@
                                                                 </my-inputselectbox>
                                                             </td>
 
-                                                            <td width="120">
+                                                            <td width="130">
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1-'+($index()+1)
                                                                                  ,bindField:DocDateStart
                                                                                  ,bindTitle:'出发日期'
@@ -343,10 +343,10 @@
                                                                                  ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputdatebox>
                                                             </td>
-                                                            <td width="120">
+                                                            <td width="90">
                                                                 <input type="text" class="input-xs" data-bind="value:StartPlace,valueUpdate:'afterkeydown'">
                                                             </td>
-                                                            <td width="120">
+                                                            <td width="130">
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1)
                                                                                  ,bindField:DocDateArrive
                                                                                  ,bindTitle:'到达日期'
@@ -354,7 +354,7 @@
                                                                                  ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputdatebox>
                                                             </td>
-                                                            <td width="120">
+                                                            <td width="90">
                                                                 <input type="text" class="input-xs" data-bind="value:ArrivePlace,valueUpdate:'afterkeydown'">
                                                             </td>
                                                             <td width="90">
@@ -381,8 +381,8 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
-                                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Imgs())"
-                                                                           params="element:'HtmlStringTemplate-upload-'+$index()
+                                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+($index()+1)},visible:Common.Utilities.isEmpty(Imgs())"
+                                                                           params="element:'HtmlStringTemplate-upload-'+($index()+1)
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
                                                                            ,autoClosedUploadForm:true
@@ -450,8 +450,8 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
-                                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Imgs())"
-                                                                           params="element:'HtmlStringTemplate-upload-'+$index()
+                                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+($index()+1)},visible:Common.Utilities.isEmpty(Imgs())"
+                                                                           params="element:'HtmlStringTemplate-upload-'+($index()+1)
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
                                                                            ,autoClosedUploadForm:true

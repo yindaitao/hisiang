@@ -4,11 +4,10 @@
     paths: {
         Enumerator: "Common/Enumerator",
         BusinessTravelRequestModel: "Views/Models/BusinessTravelRequestModel",
-        //ImageShowFormViewModel: 'Views/BusinessTravelRequest/ImageShowFormViewModel'
     },
 });
-define(['Enumerator', 'BusinessTravelRequestModel', 'ChooseFormList', 'ImageListShow'],
-    function (Enumerator, BusinessTravelRequestModel, ChooseFormList, ImageListShow) {
+define(['Enumerator', 'BusinessTravelRequestModel'],
+    function (Enumerator, BusinessTravelRequestModel) {
         var BusinessTravelRequestViewModel = function (app, options) {
             var self = this;
 
@@ -289,7 +288,7 @@ define(['Enumerator', 'BusinessTravelRequestModel', 'ChooseFormList', 'ImageList
                             //记录状态
                             var uiStatus = self.BusinessTravelRequest.UIStatus();
                             var status = self.BusinessTravelRequest.Status();
-
+                            self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(self.BusinessTravelRequest.AllowanceAmount())).Digits2());
                             self.BusinessTravelRequest.ReimbursmentAmount(self.sum.costAmountTotal());
                             self.BusinessTravelRequest.WriteOffAmount(self.sum.writeOffAmountTotal());
                             self.BusinessTravelRequest.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
@@ -517,23 +516,23 @@ define(['Enumerator', 'BusinessTravelRequestModel', 'ChooseFormList', 'ImageList
                             app.message("报销金额 - 冲销金额 ！= 需支付金额");
                             return false;
                         }
-                        //验证明细表格是否有其他（费用名称）
-                        {
-                            var ReimbursementType = "";
-                            ko.utils.arrayForEach(self.BusinessTravelRequest.BusinessTravelRequestLines(), function (item, index) {
-                                if (index === 0) {
-                                    ReimbursementType = item.ReimbursementTypeCode();
-                                }
-                                if (ReimbursementType !== item.ReimbursementTypeCode()) {
-                                    app.message("费用明细不允许选择多种费用名称");
-                                    isNull = true;
-                                    return false;
-                                }
-                            });
-                            if (isNull) {
-                                return false;
-                            }
-                        }
+                        ////验证明细表格是否有其他（费用名称）
+                        //{
+                        //    var ReimbursementType = "";
+                        //    ko.utils.arrayForEach(self.BusinessTravelRequest.BusinessTravelRequestLines(), function (item, index) {
+                        //        if (index === 0) {
+                        //            ReimbursementType = item.ReimbursementTypeCode();
+                        //        }
+                        //        if (ReimbursementType !== item.ReimbursementTypeCode()) {
+                        //            app.message("费用明细不允许选择多种费用名称");
+                        //            isNull = true;
+                        //            return false;
+                        //        }
+                        //    });
+                        //    if (isNull) {
+                        //        return false;
+                        //    }
+                        //}
 
                         self.DoSave();
                     } catch (e) {
