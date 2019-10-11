@@ -4,11 +4,10 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ReimbursementTypeModel: "Views/Models/ReimbursementTypeModel",
-        ReimbursementTypeViewModel: "Views/ReimbursementType/ReimbursementTypeViewModel",
     },
 });
-define(['Enumerator', 'ReimbursementTypeModel', 'ReimbursementTypeViewModel'],
-    function (Enumerator, ReimbursementTypeModel, ReimbursementTypeViewModel) {
+define(['Enumerator', 'ReimbursementTypeModel'],
+    function (Enumerator, ReimbursementTypeModel) {
         var ReimbursementTypeListViewModel = function (app, options) {
             var self = this;
 

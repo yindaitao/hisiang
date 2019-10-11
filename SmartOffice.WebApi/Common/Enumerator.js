@@ -66,6 +66,14 @@ var Enumerator = {
         { Code: "Vehicle", Name: "车辆费用", },
     ]),
 
+    //报销类型
+    emReimbursementType: ko.observableArray([
+        { Code: "Person", Name: "私人费用", },
+        { Code: "Share", Name: "分摊费用", },
+        { Code: "Other", Name: "部门费用", },
+        { Code: "Internal", Name: "内部往来费用", },
+    ]),
+
     //用户类型
     emUserType: ko.observableArray([
         { Code: "Manager", Name: "超级账号", },

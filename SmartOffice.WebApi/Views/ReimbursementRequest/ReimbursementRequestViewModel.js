@@ -130,7 +130,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         }
                                         flagData(true);
                                     }, function (error) {
-                                        throw error;
+                                        app.message(error);
                                     });
                                 }
                                 break;

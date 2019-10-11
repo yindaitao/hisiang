@@ -73,3 +73,7 @@ input.icontree {
 .my-checkbox {
     display: inline;
 }
+
+.text-right .control-label {
+    padding-right: 5px;
+}
