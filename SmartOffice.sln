@@ -106,7 +106,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Request", "Request", "{1789
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Request\AdvancePayRequest.xml = DataStructures\Request\AdvancePayRequest.xml
 		DataStructures\Request\BorrowRequest.xml = DataStructures\Request\BorrowRequest.xml
-		DataStructures\Request\BusinesstravelRequest.xml = DataStructures\Request\BusinesstravelRequest.xml
+		DataStructures\Request\BusinessTravelRequest.xml = DataStructures\Request\BusinessTravelRequest.xml
 		DataStructures\Request\ReimbursementRequest.xml = DataStructures\Request\ReimbursementRequest.xml
 		DataStructures\Request\RepaymentRequest.xml = DataStructures\Request\RepaymentRequest.xml
 	EndProjectSection

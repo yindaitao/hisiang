@@ -109,7 +109,7 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
                 });
 
                 //差旅报销
-                Common.Utilities.ajax("api/Businesstravel/GetBuainessTravelBalance", JSON.stringify(""), function (response) {
+                Common.Utilities.ajax("api/BusinessTravel/GetBuainessTravelBalance", JSON.stringify(""), function (response) {
                     self.requestBalance(self.requestBalance() + response.data);
                 }, function (error) {
                     app.message(error);
@@ -120,7 +120,7 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
                     if (self.requestBalance <= 0) return;
                     parentPlatform.menuClick({
                         Code: "303",
-                        MenuDataCode: "BusinesstravelRequestList",
+                        MenuDataCode: "BusinessTravelRequestList",
                         MenuDataType: "Object",
                         MenuType: "System",
                     });

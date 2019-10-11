@@ -80,7 +80,7 @@
       <Field Name="AcceptingUnit" Description="受理单位(银行)" DbType="nvarchar" PSize="100" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>-->
 
       <Field Name="IsRepaymentBorrow" Description="是否冲借款" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="IsRepaymentBorrow" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emIsRepaymentBorrow" Description="是否冲借款">
+        <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
@@ -166,10 +166,10 @@
         </ValidDataType>
       </Field>
 
-      <Field Name="DetailType" Description="明细分类" DbType="char" PSize="1" SSize="" DefaultValue="T" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emDetailType" Description="明细分类">
-          <ValidValue Name="交通费用" Value="T" Description="交通费用"/>
-          <ValidValue Name="其他费用" Value="O" Description="其他费用"/>
+      <Field Name="DetailType" Description="费用类型" DbType="char" PSize="1" SSize="" DefaultValue="T" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emDetailType" Description="费用类型">
+          <ValidValue Name="Traffic" Value="T" Description="交通费用"/>
+          <ValidValue Name="Other" Value="O" Description="其他费用"/>
         </ValidDataType>
       </Field>
       <Field Name="DocDateStart" Description="出发日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

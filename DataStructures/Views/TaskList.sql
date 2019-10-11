@@ -22,7 +22,7 @@ AS
 	SELECT T0.ObjType BaseType, T0.DocEntry, T0.CreateDate, T0.Remarks, T0.CreatorId, 
 					T0.OrganizationCode, '' IsInspectAgain, '' FinalState, '' isCFO, Cast(T0.DocEntry as nvarchar(max)) FirstDocEntry, T0.Amount AllAmount
 					,T0.CompanyId
-	FROM BusinesstravelRequest T0
+	FROM BusinessTravelRequest T0
 	WHERE t0.Canceled = 'N' AND ISNULL(T0.Approve, 'N') = 'N' AND T0.Closed = 'N' AND T0.DocStatus = 'O'
 	UNION ALL
 	/*差旅报销(财务)待处理项*/ 
@@ -30,7 +30,7 @@ AS
 					T0.OrganizationCode, T0.IsInspectAgain, T0.FinalState, 'Y' isCFO, Cast(T0.BaseEntry as nvarchar(max)) FirstDocEntry, 
 					T0.Amount AllAmount
 					,T0.CompanyId
-	FROM Businesstravel T0
+	FROM BusinessTravel T0
 	WHERE t0.Canceled = 'N' AND ISNULL(T0.Approve, 'N') = 'N' AND T0.Closed = 'N' AND T0.DocStatus = 'O'
 	UNION ALL
 	/*借款申请待处理项*/ 

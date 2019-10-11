@@ -14,20 +14,20 @@ using System.Threading.Tasks;
 
 namespace SmartOffice.BusinessLogic
 {
-    public class BusinesstravelRequestManager : DocumentData<BusinesstravelRequest>
+    public class BusinessTravelRequestManager : DocumentData<BusinessTravelRequest>
     {
-        public BusinesstravelRequestManager()
+        public BusinessTravelRequestManager()
         {
-            ApproveObjectEvent += BusinesstravelRequestManager_ApproveObjectEvent;
+            ApproveObjectEvent += BusinessTravelRequestManager_ApproveObjectEvent;
         }
 
-        private void BusinesstravelRequestManager_ApproveObjectEvent(BusinesstravelRequest diEntity, FlowEntity approveNote)
+        private void BusinessTravelRequestManager_ApproveObjectEvent(BusinessTravelRequest diEntity, FlowEntity approveNote)
         {
             try
             {
-                approveNote.BusinessObjectName = "BusinesstravelRequest";
-                approveNote.BusinessObjectType = "BusinesstravelRequestViewModel";
-                approveNote.BusienssObjectHtml = "Views/BusinesstravelRequest/BusinesstravelRequest.html";
+                approveNote.BusinessObjectName = "BusinessTravelRequest";
+                approveNote.BusinessObjectType = "BusinessTravelRequestViewModel";
+                approveNote.BusienssObjectHtml = "Views/BusinessTravelRequest/BusinessTravelRequest.html";
 
             }
             catch (Exception ex)
@@ -142,7 +142,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse Save(BusinesstravelRequest entity, int currentUserId)
+        public WebApiResponse Save(BusinessTravelRequest entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
             SaveInApprove(parser, entity, currentUserId);
@@ -159,7 +159,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="diEntity"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse ManagerSave(BusinesstravelRequest entity, int currentUserId)
+        public WebApiResponse ManagerSave(BusinessTravelRequest entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
 
@@ -181,7 +181,7 @@ namespace SmartOffice.BusinessLogic
             #endregion
             entity.UpdatorId = currentUserId;
             entity.UpdateDate = DateTime.Now;
-            var result = parser.Save<BusinesstravelRequest>(entity);
+            var result = parser.Save<BusinessTravelRequest>(entity);
             if (!result.ResultFlag) { throw new Exception("失败:" + result.ResultMessage); }
             return new WebApiResponse()
             {
@@ -197,7 +197,7 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public WebApiResponse Update(BusinesstravelRequest entity, int currentUserId)
+        public WebApiResponse Update(BusinessTravelRequest entity, int currentUserId)
         {
             try
             {
@@ -207,17 +207,17 @@ namespace SmartOffice.BusinessLogic
                 con.FieldName = "DocEntry";
                 con.Operation = emOperateSymbol.EQUAL;
                 con.ConditionValue = entity.DocEntry;
-                var resultSearch = parser.Search<IBusinesstravelRequest>(cri);
+                var resultSearch = parser.Search<IBusinessTravelRequest>(cri);
                 if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
                 try
                 {
                     parser.BeginTransaction();
                     var oldEntity = resultSearch.BusinessObjects.FirstOrDefault();
                     oldEntity.Delete();
-                    var resultSave = parser.Save<IBusinesstravelRequest>(oldEntity);
+                    var resultSave = parser.Save<IBusinessTravelRequest>(oldEntity);
                     if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
                     entity.UIStatus = Enumerator.emUIStatus.New;
-                    foreach (var item in entity.BusinesstravelRequestLines)
+                    foreach (var item in entity.BusinessTravelRequestLines)
                         item.UIStatus = Enumerator.emUIStatus.New;
 
 
@@ -248,7 +248,7 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public WebApiResponse Delete(BusinesstravelRequest entity)
+        public WebApiResponse Delete(BusinessTravelRequest entity)
         {
             if (entity.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
             {
@@ -256,7 +256,7 @@ namespace SmartOffice.BusinessLogic
             }
             entity.Delete();
             var parser = new BusinessObjectParser();
-            var result = parser.Save<IBusinesstravelRequest>(entity);
+            var result = parser.Save<IBusinessTravelRequest>(entity);
             if (result.ResultFlag == false)
             {
                 throw new Exception(result.ResultMessage);

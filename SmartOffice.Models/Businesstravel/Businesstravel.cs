@@ -10,16 +10,16 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费申请
     /// </summary>
-    public class Businesstravel : BusinessObjectBase, IBusinesstravel
+    public class BusinessTravel : BusinessObjectBase, IBusinessTravel
     {
         /// <summary>
         /// 差旅费申请
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-        [PropertyMapping(PropertyType = true, TableName = "Businesstravel")]
+        [PropertyMapping(PropertyType = true, TableName = "BusinessTravel")]
         public override string TableName
         {
-            get { return "Businesstravel"; }
+            get { return "BusinessTravel"; }
         }
         #region properties
 
@@ -244,10 +244,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "IsRepaymentBorrow", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emIsRepaymentBorrow IsRepaymentBorrow
+        public Enumerator.emYesOrNo IsRepaymentBorrow
         {
-            get { return this.GetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsRepaymentBorrow"); }
-            set { this.SetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsRepaymentBorrow", value); }
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentBorrow"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentBorrow", value); }
         }
 
         /// <summary>
@@ -255,10 +255,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "IsInspectAgain", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emIsRepaymentBorrow IsInspectAgain
+        public Enumerator.emYesOrNo IsInspectAgain
         {
-            get { return this.GetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsInspectAgain"); }
-            set { this.SetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsInspectAgain", value); }
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsInspectAgain"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsInspectAgain", value); }
         }
 
         /// <summary>
@@ -740,47 +740,47 @@ namespace SmartOffice.Models
         /// <summary>
         /// 差旅费申请明细集合
         /// </summary>
-        private IBusinesstravelLines _BusinesstravelLines;
+        private IBusinessTravelLines _BusinessTravelLines;
         /// <summary>
         /// 差旅费申请明细集合
         /// </summary>
-        public IBusinesstravelLines BusinesstravelLines { get { return _BusinesstravelLines; } }
+        public IBusinessTravelLines BusinessTravelLines { get { return _BusinessTravelLines; } }
 
         /// <summary>
         /// 差旅费报销冲销借款明细集合
         /// </summary>
-        private IBusinesstravelRepaymentLines _BusinesstravelRepaymentLines;
+        private IBusinessTravelRepaymentLines _BusinessTravelRepaymentLines;
         /// <summary>
         /// 差旅费报销冲销借款明细集合
         /// </summary>
-        public IBusinesstravelRepaymentLines BusinesstravelRepaymentLines { get { return _BusinesstravelRepaymentLines; } }
+        public IBusinessTravelRepaymentLines BusinessTravelRepaymentLines { get { return _BusinessTravelRepaymentLines; } }
 
         /// <summary>
         /// 差旅费报销分摊指定明细集合
         /// </summary>
-        private IBusinesstravelDividingLines _BusinesstravelDividingLines;
+        private IBusinessTravelDividingLines _BusinessTravelDividingLines;
         /// <summary>
         /// 差旅费报销分摊指定明细集合
         /// </summary>
-        public IBusinesstravelDividingLines BusinesstravelDividingLines { get { return _BusinesstravelDividingLines; } }
+        public IBusinessTravelDividingLines BusinessTravelDividingLines { get { return _BusinessTravelDividingLines; } }
 
         #endregion
         /// <summary>
         /// 差旅费申请构造函数
         /// </summary>
-        public Businesstravel()
+        public BusinessTravel()
         {
 
-            _BusinesstravelLines = new BusinesstravelLines(this);
-            base.SetPropertyValue<IBusinesstravelLines>("BusinesstravelLines", _BusinesstravelLines);
+            _BusinessTravelLines = new BusinessTravelLines(this);
+            base.SetPropertyValue<IBusinessTravelLines>("BusinessTravelLines", _BusinessTravelLines);
 
-            _BusinesstravelRepaymentLines = new BusinesstravelRepaymentLines(this);
-            base.SetPropertyValue<IBusinesstravelRepaymentLines>("BusinesstravelRepaymentLines", _BusinesstravelRepaymentLines);
+            _BusinessTravelRepaymentLines = new BusinessTravelRepaymentLines(this);
+            base.SetPropertyValue<IBusinessTravelRepaymentLines>("BusinessTravelRepaymentLines", _BusinessTravelRepaymentLines);
 
-            _BusinesstravelDividingLines = new BusinesstravelDividingLines(this);
-            base.SetPropertyValue<IBusinesstravelDividingLines>("BusinesstravelDividingLines", _BusinesstravelDividingLines);
+            _BusinessTravelDividingLines = new BusinessTravelDividingLines(this);
+            base.SetPropertyValue<IBusinessTravelDividingLines>("BusinessTravelDividingLines", _BusinessTravelDividingLines);
 
-            this.ObjectType = "Businesstravel";
+            this.ObjectType = "BusinessTravel";
         }
     }
 }

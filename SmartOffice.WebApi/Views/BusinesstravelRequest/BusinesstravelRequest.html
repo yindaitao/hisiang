@@ -12,12 +12,12 @@
                     <h4 class="viewform-title" id="HtmlStringTemplate">差旅费报销申请</h4>
                 </div>
                 <div class="viewform-body small">
-                    <div class="BusinesstravelRequest-frame">
+                    <div class="BusinessTravelRequest-frame">
                         <div class="row">
-                            <!--<input data-bind="value:BusinesstravelRequest.ApproveStatus()"/>-->
-                            <!--ko if:BusinesstravelRequest.Canceled()!=='Yes'-->
+                            <!--<input data-bind="value:BusinessTravelRequest.ApproveStatus()"/>-->
+                            <!--ko if:BusinessTravelRequest.Canceled()!=='Yes'-->
                             <div class="col-sm-9">
-                                <!-- ko if:BusinesstravelRequest.Approve()!=="Yes"||(BusinesstravelRequest.Approve()==="Yes"&&BusinesstravelRequest.ApproveStatus()==='Rejected'&&ApproveFlag()===false&&canEditData()===false) -->
+                                <!-- ko if:BusinessTravelRequest.Approve()!=="Yes"||(BusinessTravelRequest.Approve()==="Yes"&&BusinessTravelRequest.ApproveStatus()==='Rejected'&&ApproveFlag()===false&&canEditData()===false) -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
@@ -26,43 +26,43 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,visible:(ApproveFlag()===false&&canEditData()===true)">保 存</button>
                             </div>
                             <!-- /ko -->
-                            <!--ko if:BusinesstravelRequest.Canceled()==='Yes'-->
+                            <!--ko if:BusinessTravelRequest.Canceled()==='Yes'-->
                             <div class="col-sm-9"></div>
                             <!-- /ko -->
                             <div class="col-sm-3">
-                                <!-- ko if:(BusinesstravelRequest.Canceled()==='Yes'||BusinesstravelRequest.FinalState()==='Delete')-->
+                                <!-- ko if:(BusinessTravelRequest.Canceled()==='Yes'||BusinessTravelRequest.FinalState()==='Delete')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:(BusinesstravelRequest.Approve()==="Yes"&&BusinesstravelRequest.FinalState()==='Waitting') -->
-                                <!-- ko if:BusinesstravelRequest.Approve()==="Yes" &&BusinesstravelRequest.ApproveStatus()==='Pending'&&BusinesstravelRequest._IsApproving()!='Yes'-->
+                                <!-- ko if:(BusinessTravelRequest.Approve()==="Yes"&&BusinessTravelRequest.FinalState()==='Waitting') -->
+                                <!-- ko if:BusinessTravelRequest.Approve()==="Yes" &&BusinessTravelRequest.ApproveStatus()==='Pending'&&BusinessTravelRequest._IsApproving()!='Yes'-->
                                 <span class="label label-info label-tag-lg">待审核</span>
                                 <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
                                     <span class="glyphicon glyphicon-paperclip"></span>
                                 </button>
                                 <!-- /ko -->
-                                <!-- ko if:BusinesstravelRequest.Approve()==='Yes'&&BusinesstravelRequest.ApproveStatus()==='Pending'&&BusinesstravelRequest._IsApproving()==='Yes' -->
+                                <!-- ko if:BusinessTravelRequest.Approve()==='Yes'&&BusinessTravelRequest.ApproveStatus()==='Pending'&&BusinessTravelRequest._IsApproving()==='Yes' -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
                                     <span class="glyphicon glyphicon-paperclip"></span>
                                 </button>
                                 <!-- /ko -->
-                                <!-- ko if: (BusinesstravelRequest.Closed()==='Yes' && BusinesstravelRequest.DocStatus()==='Close')-->
+                                <!-- ko if: (BusinessTravelRequest.Closed()==='Yes' && BusinessTravelRequest.DocStatus()==='Close')-->
                                 <span class="label label-success label-tag-lg">审批完成</span>
-                                <span data-bind="text:BusinesstravelRequest.ApproveComments"></span>
+                                <span data-bind="text:BusinessTravelRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!-- /ko -->
-                                <!-- ko if: BusinesstravelRequest.ApproveStatus()==='Rejected'&&(BusinesstravelRequest.Closed()==='No' && BusinesstravelRequest.DocStatus()==='Open') -->
+                                <!-- ko if: BusinessTravelRequest.ApproveStatus()==='Rejected'&&(BusinessTravelRequest.Closed()==='No' && BusinessTravelRequest.DocStatus()==='Open') -->
                                 <span class="label label-danger label-tag-lg">已拒绝</span>
-                                <span data-bind="text:BusinesstravelRequest.ApproveComments"></span>
+                                <span data-bind="text:BusinessTravelRequest.ApproveComments"></span>
                                 <!-- /ko -->
-                                <!-- ko if:BusinesstravelRequest.FinalState()==='Finish' -->
+                                <!-- ko if:BusinessTravelRequest.FinalState()==='Finish' -->
                                 <span class="label label-success label-tag-lg">已结案</span>
-                                <span data-bind="text:BusinesstravelRequest.ApproveComments"></span>
+                                <span data-bind="text:BusinessTravelRequest.ApproveComments"></span>
                                 <!-- /ko -->
                             </div>
-                            <!--ko if:BusinesstravelRequest.ApprovalCount()>=2 -->
+                            <!--ko if:BusinessTravelRequest.ApprovalCount()>=2 -->
                             <div class="col-sm-2">
-                                <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:BusinesstravelRequest.ApprovalCount()"></span>次审批</span>
+                                <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:BusinessTravelRequest.ApprovalCount()"></span>次审批</span>
                             </div>
                             <!-- /ko -->
                         </div>
@@ -78,7 +78,7 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:BusinesstravelRequest.DocEntry,valueUpdate:'afterkeydown'" />
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:BusinessTravelRequest.DocEntry,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
                                         </div>
@@ -90,7 +90,7 @@
                                                 <label class="control-label">报销日期</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="报销日期" data-bind="value:BusinesstravelRequest.DocDate,valueUpdate:'afterkeydown'" />
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="报销日期" data-bind="value:BusinessTravelRequest.DocDate,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                     </div>
@@ -105,7 +105,7 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="费用类型" data-bind="value:BusinesstravelRequest.CostTypeName,valueUpdate:'afterkeydown'" />
+                                                    <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="费用类型" data-bind="value:BusinessTravelRequest.CostTypeName,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
                                         </div>
@@ -118,7 +118,7 @@
                                             <div class="col-sm-10">
                                                 <div class="input-class">
                                                     <select id="_payType" class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:BusinesstravelRequest.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
+                                                            data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:BusinessTravelRequest.PayType,event: { change: PayTypeSelectChange},optionsCaption:'请选择'" />
                                                 </div>
                                             </div>
                                         </div>
@@ -134,7 +134,7 @@
                                                 <label class="control-label">所属公司</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:BusinesstravelRequest.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:BusinessTravelRequest.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
                                                                            changedEvent:changeOrganizationNameEvent"></my-inputselectbox>
                                             </div>
                                         </div>
@@ -146,7 +146,7 @@
                                             </div>
                                             <div class="col-sm-10">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
-                                                                           bindField:BusinesstravelRequest.InvOrganizationName,
+                                                                           bindField:BusinessTravelRequest.InvOrganizationName,
                                                                            bindTitle:'部门',
                                                                            selectEvent:selectOrganizationEvent.bind(null,null),
                                                                            changedEvent:selectOrganizationEvent.bind(null,null)">
@@ -166,7 +166,7 @@
                                             <div class="col-sm-10">
                                                 <div class="input-class">
                                                     <select class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emItemType,optionsText:'Name',optionsValue:'Code',value:BusinesstravelRequest.ItemType,optionsCaption:'请选择',event: { change: ItemTypeSelectChange}" />
+                                                            data-bind="options:Enumerator.emItemType,optionsText:'Name',optionsValue:'Code',value:BusinessTravelRequest.ItemType,optionsCaption:'请选择',event: { change: ItemTypeSelectChange}" />
                                                 </div>
                                             </div>
                                         </div>
@@ -178,7 +178,7 @@
                                             </div>
                                             <div class="col-sm-2">
                                                 <div class="input-class">
-                                                    <input type="text" class="form-control input-text input-xs" data-bind="value:BusinesstravelRequest.Days,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                    <input type="text" class="form-control input-text input-xs" data-bind="value:BusinessTravelRequest.Days,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </div>
                                             </div>
                                             <div class="col-sm-3">
@@ -186,14 +186,14 @@
                                             </div>
                                             <div class="col-sm-5">
                                                 <div class="input-class">
-                                                    <input type="text" class="form-control input-text input-xs" data-bind="value:BusinesstravelRequest.AllowanceAmount,valueUpdate:'afterkeydown',event:{blur:AllowanceAmountblur}" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                    <input type="text" class="form-control input-text input-xs" data-bind="value:BusinessTravelRequest.AllowanceAmount,valueUpdate:'afterkeydown',event:{blur:AllowanceAmountblur}" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="row" data-bind="visible:BusinesstravelRequest.ItemType()==='Share'||BusinesstravelRequest.ItemType()==='S'">
+                            <div class="row" data-bind="visible:BusinessTravelRequest.ItemType()==='Share'||BusinessTravelRequest.ItemType()==='S'">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="row">
@@ -202,7 +202,7 @@
                                             </div>
                                             <div class="col-sm-11">
                                                 <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emFenTanType,optionsText:'Name',optionsValue:'Code',value:BusinesstravelRequest.FenTanType,optionsCaption:'请选择'" />
+                                                        data-bind="options:Enumerator.emFenTanType,optionsText:'Name',optionsValue:'Code',value:BusinessTravelRequest.FenTanType,optionsCaption:'请选择'" />
                                             </div>
                                         </div>
                                     </div>
@@ -243,9 +243,9 @@
                                                 <label class="control-label">出差事由</label>
                                             </div>
                                             <div class="col-sm-11">
-                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:BusinesstravelRequest.PayToCompanyName,bindTitle:'收款公司',selectEvent:selectOrganizationNameEvent4PayTo.bind(null,null),
+                                                <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',bindField:BusinessTravelRequest.PayToCompanyName,bindTitle:'收款公司',selectEvent:selectOrganizationNameEvent4PayTo.bind(null,null),
                                                 changedEvent:changeOrganizationNameEvent4PayTo"></my-inputselectbox>-->
-                                                <input type="text" class="form-control input-text input-xs" data-bind="value:BusinesstravelRequest.Reasons,valueUpdate:'afterkeydown'">
+                                                <input type="text" class="form-control input-text input-xs" data-bind="value:BusinessTravelRequest.Reasons,valueUpdate:'afterkeydown'">
                                             </div>
                                         </div>
                                     </div>
@@ -308,7 +308,7 @@
                                 <li id="Stages" data-bind="visible:checkStatus.ischecked">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo">冲销明细</a>
                                 </li>
-                                <li id="Terms" data-bind="visible:BusinesstravelRequest.ItemType()==='Share'||BusinesstravelRequest.ItemType()==='S'">
+                                <li id="Terms" data-bind="visible:BusinessTravelRequest.ItemType()==='Share'||BusinessTravelRequest.ItemType()==='S'">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                 </li>
                             </ul>
@@ -328,7 +328,7 @@
                                                 </span>
                                             </div>
                                             <hr />
-                                            <div id="HtmlStringTemplate-gridview" class="BusinesstravelRequestLines-gridview">
+                                            <div id="HtmlStringTemplate-gridview" class="BusinessTravelRequestLines-gridview">
                                                 <table>
                                                     <thead>
                                                         <tr>
@@ -349,7 +349,7 @@
 
                                                         </tr>
                                                     </thead>
-                                                    <tbody data-bind="foreach:BusinesstravelRequest.BusinesstravelRequestLines">
+                                                    <tbody data-bind="foreach:BusinessTravelRequest.BusinessTravelRequestLines">
                                                         <tr data-bind="visible:$data.DetailType()==='T'||$data.DetailType()==='交通费用'">
                                                             <th width="30" data-bind="text:$index()+1"></th>
 
@@ -400,7 +400,7 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
-                                                                <my-upload data-bind="visible:($parent.BusinesstravelRequest.Approve()!=='Yes'&&$parent.BusinesstravelRequest.Canceled()!=='Yes'),attr:{id:'HtmlStringTemplate-upload1'+$index()}"
+                                                                <my-upload data-bind="visible:($parent.BusinessTravelRequest.Approve()!=='Yes'&&$parent.BusinessTravelRequest.Canceled()!=='Yes'),attr:{id:'HtmlStringTemplate-upload1'+$index()}"
                                                                            params="element:'HtmlStringTemplate-upload1'+$index()
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
@@ -428,7 +428,7 @@
                                                 </span>
                                             </div>
                                             <hr />
-                                            <div id="HtmlStringTemplate-gridview1" class="BusinesstravelRequestLines-gridview">
+                                            <div id="HtmlStringTemplate-gridview1" class="BusinessTravelRequestLines-gridview">
                                                 <table>
                                                     <thead>
                                                         <tr>
@@ -443,7 +443,7 @@
 
                                                         </tr>
                                                     </thead>
-                                                    <tbody data-bind="foreach:BusinesstravelRequest.BusinesstravelRequestLines">
+                                                    <tbody data-bind="foreach:BusinessTravelRequest.BusinessTravelRequestLines">
                                                         <tr data-bind="visible:$data.DetailType()==='O'||$data.DetailType()==='其他费用'">
                                                             <th width="30" data-bind="text:$index()+1"></th>
                                                             <td width="100">
@@ -474,7 +474,7 @@
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
-                                                                <my-upload data-bind="visible:($parent.BusinesstravelRequest.Approve()!=='Yes'&&$parent.BusinesstravelRequest.Canceled()!=='Yes'),attr:{id:'HtmlStringTemplate-upload2'+$index()}"
+                                                                <my-upload data-bind="visible:($parent.BusinessTravelRequest.Approve()!=='Yes'&&$parent.BusinessTravelRequest.Canceled()!=='Yes'),attr:{id:'HtmlStringTemplate-upload2'+$index()}"
                                                                            params="element:'HtmlStringTemplate-upload2'+$index()
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
@@ -505,7 +505,7 @@
                                                 </span>
                                             </div>
                                             <hr />
-                                            <div id="HtmlStringTemplate-gridview2" class="BusinesstravelRequestLines-gridview">
+                                            <div id="HtmlStringTemplate-gridview2" class="BusinessTravelRequestLines-gridview">
                                                 <table>
                                                     <thead>
                                                         <tr>
@@ -519,7 +519,7 @@
                                                             <th width="120">未清金额</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody data-bind="foreach:BusinesstravelRequest.BusinesstravelRequestRepaymentLines">
+                                                    <tbody data-bind="foreach:BusinessTravelRequest.BusinessTravelRequestRepaymentLines">
                                                         <tr>
                                                             <th width="30" data-bind="text:$index()+1"></th>
 
@@ -554,7 +554,7 @@
                                     </div>
                                 </div>
                                 <!--分摊明细-->
-                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" data-bind="visible:BusinesstravelRequest.ItemType()==='Share'||BusinesstravelRequest.ItemType()==='S'">
+                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" data-bind="visible:BusinessTravelRequest.ItemType()==='Share'||BusinessTravelRequest.ItemType()==='S'">
                                     <!---->
                                     <div class="panel-tab">
                                         <div class="row">
@@ -569,7 +569,7 @@
                                                     <my-upload id="HtmlStringTemplate-upload5"
                                                                params="element:'HtmlStringTemplate-upload5'
                                                                            ,title:'批量导入'
-                                                                           ,uploadOptions:{url:'api/BusinesstravelRequest/PostFileCheckUserInfo'}
+                                                                           ,uploadOptions:{url:'api/BusinessTravelRequest/PostFileCheckUserInfo'}
                                                                            ,autoClosedUploadForm:true
                                                                            ,ismultiple:false
                                                                            ,successCallback:uploadComplatedEvent1">
@@ -583,7 +583,7 @@
                                                 </span>
                                             </div>
                                             <hr />
-                                            <div id="HtmlStringTemplate-gridview3" class="BusinesstravelRequestLines-gridview">
+                                            <div id="HtmlStringTemplate-gridview3" class="BusinessTravelRequestLines-gridview">
                                                 <table>
                                                     <thead>
                                                         <tr>
@@ -596,7 +596,7 @@
                                                             <th width="120">分摊日期</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody data-bind="foreach:BusinesstravelRequest.BusinesstravelRequestDividingLines">
+                                                    <tbody data-bind="foreach:BusinessTravelRequest.BusinessTravelRequestDividingLines">
                                                         <tr>
                                                             <th width="30" data-bind="text:$index()+1"></th>
 
@@ -636,7 +636,7 @@
                             <br />
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <textarea class="form-control input-xs" rows="2" data-bind="value:BusinesstravelRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    <textarea class="form-control input-xs" rows="2" data-bind="value:BusinessTravelRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                 </div>
                             </div>
                             <div class="row">
@@ -648,7 +648,7 @@
                                                 <label class="control-label">创建人</label>
                                             </div>
                                             <div class="col-sm-7">
-                                                <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:BusinesstravelRequest.Creator,disable:true">
+                                                <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:BusinessTravelRequest.Creator,disable:true">
                                             </div>
                                         </div>
                                         <div class="col-sm-4">
@@ -656,7 +656,7 @@
                                                 <label class="control-label">创建时间</label>
                                             </div>
                                             <div class="col-sm-8">
-                                                <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:BusinesstravelRequest.CreateDate,disable:true">
+                                                <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:BusinessTravelRequest.CreateDate,disable:true">
                                             </div>
                                         </div>
                                         <div class="col-sm-2">
@@ -664,7 +664,7 @@
                                                 <label class="control-label">修改人</label>
                                             </div>
                                             <div class="col-sm-7">
-                                                <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:BusinesstravelRequest.Updator,disable:true">
+                                                <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:BusinessTravelRequest.Updator,disable:true">
                                             </div>
                                         </div>
                                         <div class="col-sm-4">
@@ -672,7 +672,7 @@
                                                 <label class="control-label">修改时间</label>
                                             </div>
                                             <div class="col-sm-8">
-                                                <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:BusinesstravelRequest.UpdateDate,disable:true">
+                                                <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:BusinessTravelRequest.UpdateDate,disable:true">
                                             </div>
                                         </div>
                                     </div>
@@ -684,7 +684,7 @@
                                                 </div>
                                                 <div class="col-sm-10">
                                                     <div class="input-class">
-                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:BusinesstravelRequest.CompanyName,valueUpdate:'afterkeydown'" />
+                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:BusinessTravelRequest.CompanyName,valueUpdate:'afterkeydown'" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -696,7 +696,7 @@
                                                 </div>
                                                 <div class="col-sm-10">
                                                     <div class="input-class">
-                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:BusinesstravelRequest.OrganizationName,valueUpdate:'afterkeydown'" />
+                                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:BusinessTravelRequest.OrganizationName,valueUpdate:'afterkeydown'" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -705,9 +705,9 @@
                                 </div>
 
                                 <!--<div class="col-sm-2 col-sm-offset-1">
-                                    <div class="BusinesstravelRequestImage">
-                                        <img id="HtmlStringTemplate-Attachment" class="BusinesstravelRequestImage"
-                                             data-bind="attr:{src:BusinesstravelRequest.Imgs},click:showAttaEvent.bind($element,$element)" />
+                                    <div class="BusinessTravelRequestImage">
+                                        <img id="HtmlStringTemplate-Attachment" class="BusinessTravelRequestImage"
+                                             data-bind="attr:{src:BusinessTravelRequest.Imgs},click:showAttaEvent.bind($element,$element)" />
                                     </div>
                                 </div>-->
                                 <!--<div class="col-sm-1">-->
@@ -719,9 +719,9 @@
                                                         ,successCallback:uploadComplated
                                                         ,allwaysShow:true" style="display:inline-block">上传</my-upload>
                                 </div>-->
-                                <!-- ko if:Common.Utilities.isEmpty(BusinesstravelRequest.Imgs())===false-->
+                                <!-- ko if:Common.Utilities.isEmpty(BusinessTravelRequest.Imgs())===false-->
                                 <!--<div class="row">
-                                    <div class="col-sm-6" data-bind="visible:BusinesstravelRequest.Imgs()">
+                                    <div class="col-sm-6" data-bind="visible:BusinessTravelRequest.Imgs()">
                                         <button type="button" class="btn btn-default btn-xs btn-block NoAuthorziation"
                                                 data-bind="click:downloadAttachmentEvent">
                                             下载

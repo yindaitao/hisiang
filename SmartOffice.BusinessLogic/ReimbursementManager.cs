@@ -89,7 +89,7 @@ namespace SmartOffice.BusinessLogic
                         #endregion
 
                         #region 有冲销借款，重新计算借款剩余情况
-                        if (requestEntity.IsRepaymentBorrow == Enumerator.emIsRepaymentBorrow.Yes)
+                        if (requestEntity.IsRepaymentBorrow == Enumerator.emYesOrNo.Yes)
                         {
                             foreach (var item in requestEntity.ReimbursementRequestRepaymentLines)
                             {

@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费报销冲销借款明细
     /// </summary>
-    public interface IBusinesstravelRepaymentLine : IBusinessObjectBase , IDocumentLine
+    public interface IBusinessTravelRepaymentLine : IBusinessObjectBase , IDocumentLine
     {
         #region properties
         

@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费报销分摊指定明细
     /// </summary>
-    public interface IBusinesstravelDividingLine : IBusinessObjectBase , IDocumentLine
+    public interface IBusinessTravelDividingLine : IBusinessObjectBase , IDocumentLine
     {
         #region properties
         

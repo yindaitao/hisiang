@@ -9,7 +9,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费报销分摊指定明细集合
     /// </summary>
-    public interface IBusinesstravelRequestDividingLines : IBusinessObjectListBaseT<BusinesstravelRequestDividingLine>
+    public interface IBusinessTravelRequestDividingLines : IBusinessObjectListBaseT<BusinessTravelRequestDividingLine>
     {
     }
 }

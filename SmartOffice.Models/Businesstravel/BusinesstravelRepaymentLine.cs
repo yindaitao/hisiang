@@ -10,16 +10,16 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费报销冲销借款明细
     /// </summary>
-    public class BusinesstravelRepaymentLine : BusinessObjectBase, IBusinesstravelRepaymentLine
+    public class BusinessTravelRepaymentLine : BusinessObjectBase, IBusinessTravelRepaymentLine
     {
         /// <summary>
         /// 差旅费报销冲销借款明细
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "BusinesstravelRepaymentLine")]
+		[PropertyMapping(PropertyType = true, TableName = "BusinessTravelRepaymentLine")]
         public override string TableName
         {
-            get { return "BusinesstravelRepaymentLine"; }
+            get { return "BusinessTravelRepaymentLine"; }
         }
         #region properties
         
@@ -239,10 +239,10 @@ namespace SmartOffice.Models
         /// <summary>
         /// 差旅费报销冲销借款明细构造函数
         /// </summary>
-        public BusinesstravelRepaymentLine()
+        public BusinessTravelRepaymentLine()
         {
             
-            this.ObjectType = "Businesstravel";
+            this.ObjectType = "BusinessTravel";
         }
     }
 }

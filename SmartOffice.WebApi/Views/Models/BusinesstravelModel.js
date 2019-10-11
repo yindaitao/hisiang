@@ -1,6 +1,6 @@
 /**************************************************************
     MagicBox自动生成
-    "Businesstravel" - 差旅费申请
+    "BusinessTravel" - 差旅费申请
 ***************************************************************/
 require.config({
     //版本号
@@ -18,7 +18,7 @@ define([], function () {
 		myModel.Status = ko.observable(false);
 		
 		//差旅费申请明细
-		myModel.BusinesstravelLine = function (entity) {
+		myModel.BusinessTravelLine = function (entity) {
 			var self = this;
 			
 			self.Status = ko.observable(false);
@@ -451,7 +451,7 @@ define([], function () {
 		};
 		
 		//差旅费报销冲销借款明细
-		myModel.BusinesstravelRepaymentLine = function (entity) {
+		myModel.BusinessTravelRepaymentLine = function (entity) {
 			var self = this;
 			
 			self.Status = ko.observable(false);
@@ -721,7 +721,7 @@ define([], function () {
 		};
 		
 		//差旅费报销分摊指定明细
-		myModel.BusinesstravelDividingLine = function (entity) {
+		myModel.BusinessTravelDividingLine = function (entity) {
 			var self = this;
 			
 			self.Status = ko.observable(false);
@@ -1020,7 +1020,7 @@ define([], function () {
 		
 
 		//差旅费申请
-		myModel.Businesstravel = function (entity) {
+		myModel.BusinessTravel = function (entity) {
 			var self = this;		
 			
 			self.Status = ko.observable(false);
@@ -2035,11 +2035,11 @@ define([], function () {
 			/***************************************************************************/
 			
 			//差旅费申请明细 - 集合
-			self.BusinesstravelLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.BusinesstravelLines, myModel.BusinesstravelLine));
-			self.BusinesstravelLines.subscribe(function (oldValue) {
+			self.BusinessTravelLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.BusinessTravelLines, myModel.BusinessTravelLine));
+			self.BusinessTravelLines.subscribe(function (oldValue) {
 				//todo
-			}, self.BusinesstravelLines, "beforeChange");
-			self.BusinesstravelLines.subscribe(function (newValue) {
+			}, self.BusinessTravelLines, "beforeChange");
+			self.BusinessTravelLines.subscribe(function (newValue) {
                 for (var i in newValue) {
                     var line = newValue[i];
                     if (line.Status() === true || line.UIStatus() !== "Original") {
@@ -2052,14 +2052,14 @@ define([], function () {
                         }
                     }
                 }
-			}, self.BusinesstravelLines);
+			}, self.BusinessTravelLines);
 			
 			//差旅费报销冲销借款明细 - 集合
-			self.BusinesstravelRepaymentLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.BusinesstravelRepaymentLines, myModel.BusinesstravelRepaymentLine));
-			self.BusinesstravelRepaymentLines.subscribe(function (oldValue) {
+			self.BusinessTravelRepaymentLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.BusinessTravelRepaymentLines, myModel.BusinessTravelRepaymentLine));
+			self.BusinessTravelRepaymentLines.subscribe(function (oldValue) {
 				//todo
-			}, self.BusinesstravelRepaymentLines, "beforeChange");
-			self.BusinesstravelRepaymentLines.subscribe(function (newValue) {
+			}, self.BusinessTravelRepaymentLines, "beforeChange");
+			self.BusinessTravelRepaymentLines.subscribe(function (newValue) {
                 for (var i in newValue) {
                     var line = newValue[i];
                     if (line.Status() === true || line.UIStatus() !== "Original") {
@@ -2072,14 +2072,14 @@ define([], function () {
                         }
                     }
                 }
-			}, self.BusinesstravelRepaymentLines);
+			}, self.BusinessTravelRepaymentLines);
 			
 			//差旅费报销分摊指定明细 - 集合
-			self.BusinesstravelDividingLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.BusinesstravelDividingLines, myModel.BusinesstravelDividingLine));
-			self.BusinesstravelDividingLines.subscribe(function (oldValue) {
+			self.BusinessTravelDividingLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.BusinessTravelDividingLines, myModel.BusinessTravelDividingLine));
+			self.BusinessTravelDividingLines.subscribe(function (oldValue) {
 				//todo
-			}, self.BusinesstravelDividingLines, "beforeChange");
-			self.BusinesstravelDividingLines.subscribe(function (newValue) {
+			}, self.BusinessTravelDividingLines, "beforeChange");
+			self.BusinessTravelDividingLines.subscribe(function (newValue) {
                 for (var i in newValue) {
                     var line = newValue[i];
                     if (line.Status() === true || line.UIStatus() !== "Original") {
@@ -2092,7 +2092,7 @@ define([], function () {
                         }
                     }
                 }
-			}, self.BusinesstravelDividingLines);
+			}, self.BusinessTravelDividingLines);
 			
 			/***************************************************************************/
 		};

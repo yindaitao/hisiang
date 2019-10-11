@@ -29,5 +29,5 @@ CAST(BL.Amount AS decimal(18,2)) AS Amount,
 '' AS SEDays,
 --CAST(BL.AllowanceAmount AS decimal(18,2)) AS AllowanceAmount
 '' AS AllowanceAmount
-FROM BusinesstravelLine BL
+FROM BusinessTravelLine BL
 WHERE BL.DetailType='T'

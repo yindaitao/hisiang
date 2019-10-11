@@ -198,24 +198,24 @@ define(['Enumerator', 'BacklogModel'],
                                 BaseForm: "Backlog"
                             };
                             break;
-                        case "BusinesstravelRequest":
+                        case "BusinessTravelRequest":
                             args = {
                                 app: app,
                                 Method: "Search",
-                                BusinessObjectName: "BusinesstravelRequest",
-                                BusinessObjectType: requirejs("BusinesstravelRequestViewModel"),
-                                html: "Views/BusinesstravelRequest/BusinesstravelRequest.html",
+                                BusinessObjectName: "BusinessTravelRequest",
+                                BusinessObjectType: requirejs("BusinessTravelRequestViewModel"),
+                                html: "Views/BusinessTravelRequest/BusinessTravelRequest.html",
                                 Models: self.BacklogList,
                                 baseObject: value
                             };
                             break;
-                        case "Businesstravel":
+                        case "BusinessTravel":
                             args = {
                                 app: app,
                                 Method: "Search",
-                                BusinessObjectName: "Businesstravel",
-                                BusinessObjectType: requirejs("BusinesstravelViewModel"),
-                                html: "Views/Businesstravel/Businesstravel.html",
+                                BusinessObjectName: "BusinessTravel",
+                                BusinessObjectType: requirejs("BusinessTravelViewModel"),
+                                html: "Views/BusinessTravel/BusinessTravel.html",
                                 Models: self.BacklogList,
                                 baseObject: value
                             };

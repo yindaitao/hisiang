@@ -10,16 +10,16 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费报销分摊指定明细
     /// </summary>
-    public class BusinesstravelDividingLine : BusinessObjectBase, IBusinesstravelDividingLine
+    public class BusinessTravelDividingLine : BusinessObjectBase, IBusinessTravelDividingLine
     {
         /// <summary>
         /// 差旅费报销分摊指定明细
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "BusinesstravelDividingLine")]
+		[PropertyMapping(PropertyType = true, TableName = "BusinessTravelDividingLine")]
         public override string TableName
         {
-            get { return "BusinesstravelDividingLine"; }
+            get { return "BusinessTravelDividingLine"; }
         }
         #region properties
         
@@ -259,10 +259,10 @@ namespace SmartOffice.Models
         /// <summary>
         /// 差旅费报销分摊指定明细构造函数
         /// </summary>
-        public BusinesstravelDividingLine()
+        public BusinessTravelDividingLine()
         {
             
-            this.ObjectType = "Businesstravel";
+            this.ObjectType = "BusinessTravel";
         }
     }
 }

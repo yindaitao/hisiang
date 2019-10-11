@@ -14,8 +14,8 @@
         VatListViewModel: "Views/Vat/VatListViewModel",
         BusinessPartnerListViewModel: "Views/BusinessPartner/BusinessPartnerListViewModel",
         ReimbursementTypeListViewModel: "Views/ReimbursementType/ReimbursementTypeListViewModel",
-        BusinesstravelListViewModel: "Views/Businesstravel/BusinesstravelListViewModel",
-        BusinesstravelRequestListViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestListViewModel",
+        BusinessTravelListViewModel: "Views/BusinessTravel/BusinessTravelListViewModel",
+        BusinessTravelRequestListViewModel: "Views/BusinessTravelRequest/BusinessTravelRequestListViewModel",
         RepaymentRequestListViewModel: "Views/RepaymentRequest/RepaymentRequestListViewModel",
         RepaymentListViewModel: "Views/Repayment/RepaymentListViewModel",
         VehicleManagementListViewModel: "Views/VehicleManagement/VehicleManagementListViewModel",
@@ -41,8 +41,8 @@ define([
     'VatListViewModel',
     'BusinessPartnerListViewModel',
     'ReimbursementTypeListViewModel',
-    'BusinesstravelListViewModel',
-    'BusinesstravelRequestListViewModel',
+    'BusinessTravelListViewModel',
+    'BusinessTravelRequestListViewModel',
     'RepaymentRequestListViewModel',
     'RepaymentListViewModel',
     'VehicleManagementListViewModel',
@@ -67,8 +67,8 @@ define([
     VatListViewModel,
     BusinessPartnerListViewModel,
     ReimbursementTypeListViewModel,
-    BusinesstravelListViewModel,
-    BusinesstravelRequestListViewModel,
+    BusinessTravelListViewModel,
+    BusinessTravelRequestListViewModel,
     RepaymentRequestListViewModel,
     RepaymentListViewModel,
     VehicleManagementListViewModel,
@@ -231,25 +231,25 @@ define([
                             }
                         });
                         break;
-                    case "BusinesstravelRequestList":
+                    case "BusinessTravelRequestList":
                         //支出类型
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
-                            htmlURL: "Views/BusinesstravelRequest/BusinesstravelRequestList.html",
-                            factory: BusinesstravelRequestListViewModel,
+                            htmlURL: "Views/BusinessTravelRequest/BusinessTravelRequestList.html",
+                            factory: BusinessTravelRequestListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }
                         });
                         break;
-                    case "BusinesstravelList":
+                    case "BusinessTravelList":
                         //支出类型
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
-                            htmlURL: "Views/Businesstravel/BusinesstravelList.html",
-                            factory: BusinesstravelListViewModel,
+                            htmlURL: "Views/BusinessTravel/BusinessTravelList.html",
+                            factory: BusinessTravelListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

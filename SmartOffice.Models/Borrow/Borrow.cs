@@ -418,10 +418,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "IsInspectAgain", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emIsRepaymentBorrow IsInspectAgain
+        public Enumerator.emYesOrNo IsInspectAgain
         {
-            get { return this.GetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsInspectAgain"); }
-            set { this.SetPropertyValue<Enumerator.emIsRepaymentBorrow>("IsInspectAgain", value); }
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsInspectAgain"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsInspectAgain", value); }
         }
 
         /// <summary>

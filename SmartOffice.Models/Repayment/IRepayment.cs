@@ -114,7 +114,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 是否复核
         /// </summary>
-        Enumerator.emIsRepaymentBorrow IsInspectAgain { get; set; }
+        Enumerator.emYesOrNo IsInspectAgain { get; set; }
 
         /// <summary>
         /// 复核人Id

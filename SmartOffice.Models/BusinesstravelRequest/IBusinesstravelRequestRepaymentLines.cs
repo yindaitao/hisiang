@@ -9,7 +9,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费报销冲销借款明细集合
     /// </summary>
-    public interface IBusinesstravelRequestRepaymentLines : IBusinessObjectListBaseT<BusinesstravelRequestRepaymentLine>
+    public interface IBusinessTravelRequestRepaymentLines : IBusinessObjectListBaseT<BusinessTravelRequestRepaymentLine>
     {
     }
 }

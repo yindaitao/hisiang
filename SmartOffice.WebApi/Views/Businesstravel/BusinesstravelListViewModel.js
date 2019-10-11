@@ -3,32 +3,32 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        BusinesstravelModel: "Views/Models/BusinesstravelModel",
-        BusinesstravelViewModel: "Views/Businesstravel/BusinesstravelViewModel"
+        BusinessTravelModel: "Views/Models/BusinessTravelModel",
+        BusinessTravelViewModel: "Views/BusinessTravel/BusinessTravelViewModel"
     },
 });
-define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
-    function (Enumerator, BusinesstravelModel, BusinesstravelViewModel) {
-        var BusinesstravelListViewModel = function (app, options) {
+define(['Enumerator', 'BusinessTravelModel', 'BusinessTravelViewModel'],
+    function (Enumerator, BusinessTravelModel, BusinessTravelViewModel) {
+        var BusinessTravelListViewModel = function (app, options) {
             var self = this;
 
             //模块信息
-            self.myName = "BusinesstravelListInfo";
+            self.myName = "BusinessTravelListInfo";
 
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var myBusinesstravelModel = new BusinesstravelModel();
+            var myBusinessTravelModel = new BusinessTravelModel();
 
             //列表
-            self.BusinesstravelListGridView = new MagicBox.GridView();
+            self.BusinessTravelListGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.BusinesstravelList = ko.observableArray();
+            self.BusinessTravelList = ko.observableArray();
 
             //计算审批状态-需要审批中状态
-            //self.Businesstravel.ApproveStatus = ko.observable();
+            //self.BusinessTravel.ApproveStatus = ko.observable();
 
             //通用查询条件
             self.Conditions = [
@@ -41,14 +41,14 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                 try {
 
                     //gridView 初始化
-                    self.BusinesstravelListGridView.initializer({
-                        objectName: "BusinesstravelListGridView",
+                    self.BusinessTravelListGridView.initializer({
+                        objectName: "BusinessTravelListGridView",
                         tableId: self.modelId + "-gridview",
                     });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.BusinesstravelListGridView.loading();
+                        var State = self.BusinessTravelListGridView.loading();
 
                         if (State === false)
                             app.loading(false);
@@ -57,10 +57,10 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                     });
 
                     //gridView 加载数据
-                    self.BusinesstravelListGridView.dataLoading({
-                        url: "api/Businesstravel/GetBusinesstravels",
-                        model: myBusinesstravelModel.Businesstravel,
-                        models: self.BusinesstravelList,
+                    self.BusinessTravelListGridView.dataLoading({
+                        url: "api/BusinessTravel/GetBusinessTravels",
+                        model: myBusinessTravelModel.BusinessTravel,
+                        models: self.BusinessTravelList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions,
@@ -83,7 +83,7 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                app.BusinesstravelListClose(args);
+                app.BusinessTravelListClose(args);
             };
 
 
@@ -94,13 +94,13 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                     var args = {
                         app: app,
                         Method: "Search",
-                        BusinessObjectName: "Businesstravel",
-                        BusinessObjectType: BusinesstravelViewModel,
-                        html: "Views/Businesstravel/Businesstravel.html",
-                        Models: self.BusinesstravelList,
+                        BusinessObjectName: "BusinessTravel",
+                        BusinessObjectType: BusinessTravelViewModel,
+                        html: "Views/BusinessTravel/BusinessTravel.html",
+                        Models: self.BusinessTravelList,
                         baseObject: value,
                         callback: function () {
-                            self.BusinesstravelListGridView.refresh();
+                            self.BusinessTravelListGridView.refresh();
                         }
                     };
                     Common.Utilities.show(args);
@@ -114,14 +114,14 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    var sy = self.BusinesstravelListGridView.selectedRow;
+                    var sy = self.BusinessTravelListGridView.selectedRow;
                     if (sy.Approve() == "Yes" && sy.ApproveStatus() !== "Rejected") {
                         app.message("单据已提交 不允许作废！");
                         return;
                     }
                     app.loading(true);
                     //获取选中行的 DocEntry
-                    var docEntry = self.BusinesstravelListGridView.selectedRow.DocEntry();
+                    var docEntry = self.BusinessTravelListGridView.selectedRow.DocEntry();
                     //根据选中行的 DocEntry 获取数据
                     var criteria = {
                         type: "Search",
@@ -135,22 +135,22 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                         }
                     };
 
-                    Common.Utilities.ajax("/api/Businesstravel/GetBusinesstravels", JSON.stringify(criteria), function (response) {
+                    Common.Utilities.ajax("/api/BusinessTravel/GetBusinessTravels", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
 
-                            var Businesstravel = response.data[0];
+                            var BusinessTravel = response.data[0];
 
-                            Businesstravel.Closed = "Yes";
-                            Businesstravel.Canceled = "Yes";
+                            BusinessTravel.Closed = "Yes";
+                            BusinessTravel.Canceled = "Yes";
 
-                            Common.Utilities.ajax("/api/Businesstravel/Delete", ko.toJSON(Businesstravel), function (response) {
+                            Common.Utilities.ajax("/api/BusinessTravel/Delete", ko.toJSON(BusinessTravel), function (response) {
                                 if (response.RecordCount >= 1) {
 
                                     //gridView 加载数据
-                                    self.BusinesstravelListGridView.dataLoading({
-                                        url: "api/Businesstravel/GetBusinesstravels",
-                                        model: myBusinesstravelModel.Businesstravel,
-                                        models: self.BusinesstravelList,
+                                    self.BusinessTravelListGridView.dataLoading({
+                                        url: "api/BusinessTravel/GetBusinessTravels",
+                                        model: myBusinessTravelModel.BusinessTravel,
+                                        models: self.BusinessTravelList,
                                         data: {
                                             LoadChildren: "NoLoad",
                                             Conditions: self.Conditions,
@@ -185,11 +185,11 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                     app.loading(true);
                     var args = {
                         app: app,
-                        BusinessObjectName: "Businesstravel",
-                        BusinessObjectType: BusinesstravelViewModel,
-                        html: "Views/Businesstravel/Businesstravel.html",
+                        BusinessObjectName: "BusinessTravel",
+                        BusinessObjectType: BusinessTravelViewModel,
+                        html: "Views/BusinessTravel/BusinessTravel.html",
                         Method: "New",//New And Search
-                        Models: self.BusinesstravelList,
+                        Models: self.BusinessTravelList,
                         baseObject: null,
                     };
                     Common.Utilities.show(args);
@@ -233,10 +233,10 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                     });
                     //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
-                    self.BusinesstravelListGridView.dataLoading({
-                        url: "api/Businesstravel/GetBusinesstravels",
-                        model: myBusinesstravelModel.Businesstravel,
-                        models: self.BusinesstravelList,
+                    self.BusinessTravelListGridView.dataLoading({
+                        url: "api/BusinessTravel/GetBusinessTravels",
+                        model: myBusinessTravelModel.BusinessTravel,
+                        models: self.BusinessTravelList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: conds,
@@ -255,10 +255,10 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
-                    self.BusinesstravelListGridView.dataLoading({
-                        url: "api/Businesstravel/GetBusinesstravels",
-                        model: myBusinesstravelModel.Businesstravel,
-                        models: self.BusinesstravelList,
+                    self.BusinessTravelListGridView.dataLoading({
+                        url: "api/BusinessTravel/GetBusinessTravels",
+                        model: myBusinessTravelModel.BusinessTravel,
+                        models: self.BusinessTravelList,
                         data: {
 
                             LoadChildren: "NoLoad",
@@ -308,7 +308,7 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
             self.openOrder = function (line) {
                 var BusinessOrderType = line.BaseType();
                 var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "Businesstravel") {
+                if (BusinessOrderType === "BusinessTravel") {
                     args = { DocEntry: line.BaseEntry }
                 }
                 self.openDocument(app, BusinessOrderType, args);
@@ -318,7 +318,7 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
             self.exportEvent = function () {
                 try {
                     /* get array of arrays */
-                    var data = ko.toJS(self.BusinesstravelList());
+                    var data = ko.toJS(self.BusinessTravelList());
 
                     Common.Utilities.downloadForJS(data);
 
@@ -343,8 +343,8 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                 self.allSelectedEvent = function (obj, element, context) {
                     try {
                         if (self.AllSelectedCheckbox() === "Yes") {
-                            for (var i in self.BusinesstravelList()) {
-                                var line = self.BusinesstravelList()[i];
+                            for (var i in self.BusinessTravelList()) {
+                                var line = self.BusinessTravelList()[i];
                                 if (line.Choosed() !== "Yes") {
                                     line.Choosed("Yes");
                                     self.selectedList.push(line);
@@ -397,7 +397,7 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
                         var options = {
                             userId: app.user.userId(),
                             companyId: app.user.company(),
-                            objectType: self.BusinesstravelList()[0].ObjectType(),
+                            objectType: self.BusinessTravelList()[0].ObjectType(),
                             reportPars: [
                                 {
                                     'PlainData': '{DocEntry}',
@@ -416,5 +416,5 @@ define(['Enumerator', 'BusinesstravelModel', 'BusinesstravelViewModel'],
 
 
         }
-        return BusinesstravelListViewModel;
+        return BusinessTravelListViewModel;
     });

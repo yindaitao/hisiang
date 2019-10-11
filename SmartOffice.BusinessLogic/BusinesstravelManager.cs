@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace SmartOffice.BusinessLogic
 {
-    public class BusinesstravelManager : DocumentData<Businesstravel>
+    public class BusinessTravelManager : DocumentData<BusinessTravel>
     {
         /// <summary>
         /// 请求列表
@@ -40,8 +40,8 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse GetBuainessTravelBalance(int currentUserId)
         {
             var sql = $@"Select SUM(ISNULL(T0.Amount,0)) Amount
-                                    From Businesstravel T0
-	                                    INNER JOIN BusinesstravelRequest T1 On T0.BaseType = T1.ObjType And T0.BaseEntry = T1.DocEntry
+                                    From BusinessTravel T0
+	                                    INNER JOIN BusinessTravelRequest T1 On T0.BaseType = T1.ObjType And T0.BaseEntry = T1.DocEntry
                                     where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
 	                                    And T1.CreatorId = {currentUserId}";
             var parser = new BusinessObjectParser();
@@ -61,7 +61,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="currentUserId">当前用户</param>
         /// <param name="flag">多态标志：1、作废    2、完结</param>
         /// <returns></returns>
-        public WebApiResponse Save(Businesstravel Entity, int currentUserId, int flag)
+        public WebApiResponse Save(BusinessTravel Entity, int currentUserId, int flag)
         {
             var parser = new BusinessObjectParser();
             parser.BeginTransaction();
@@ -77,7 +77,7 @@ namespace SmartOffice.BusinessLogic
                     con.Operation = emOperateSymbol.EQUAL;
                     con.ConditionValue = Entity.BaseEntry;
                     con.Relationship = Relationship.AND;
-                    var searResult = parser.Search<IBusinesstravelRequest>(cri);
+                    var searResult = parser.Search<IBusinessTravelRequest>(cri);
                     if (!searResult.ResultFlag)
                     {
                         throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
@@ -85,19 +85,19 @@ namespace SmartOffice.BusinessLogic
                     var _Entity = searResult.BusinessObjects.FirstOrDefault();
                     if (flag == 1)
                     {
-                        (_Entity as BusinesstravelRequest).FinalState = Enumerator.emFinalState.Delete;
-                        (_Entity as BusinesstravelRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        (_Entity as BusinessTravelRequest).FinalState = Enumerator.emFinalState.Delete;
+                        (_Entity as BusinessTravelRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                     }
                     if (flag == 2)
                     {
-                        (_Entity as BusinesstravelRequest).FinalState = Enumerator.emFinalState.Finish;
+                        (_Entity as BusinessTravelRequest).FinalState = Enumerator.emFinalState.Finish;
                         #region 有冲销借款，重新计算借款剩余情况
-                        if (_Entity.IsRepaymentBorrow == Enumerator.emIsRepaymentBorrow.Yes)
+                        if (_Entity.IsRepaymentBorrow == Enumerator.emYesOrNo.Yes)
                         {
-                            foreach (var item in _Entity.BusinesstravelRequestRepaymentLines)
+                            foreach (var item in _Entity.BusinessTravelRequestRepaymentLines)
                             {
                                 #region 借款单回写
-                                var _entityBorrow = MagicBox.BusinessLogic.Common.GetBorrowInfo(item.BorrowRequestDocEntry, parser);
+                                var _entityBorrow = MagicBox.BusinessLogic.Common.GetBorrowInfo(item.BaseEntry, parser);
                                 if (_entityBorrow == null) { throw new Exception("查询借款对象为Null"); }
                                 if (String.IsNullOrEmpty(_entityBorrow.OpenAmount.ToString()))
                                 {
@@ -124,7 +124,7 @@ namespace SmartOffice.BusinessLogic
                         }
                         #endregion
                     }
-                    var secResult = parser.Save<IBusinesstravelRequest>(_Entity);
+                    var secResult = parser.Save<IBusinessTravelRequest>(_Entity);
                     if (!secResult.ResultFlag) { throw new Exception("错误:" + secResult.ResultMessage); }
                 }
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);

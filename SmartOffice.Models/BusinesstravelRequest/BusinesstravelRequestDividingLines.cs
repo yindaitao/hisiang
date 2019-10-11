@@ -9,12 +9,12 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费报销分摊指定明细集合
     /// </summary>
-    public class BusinesstravelRequestDividingLines : BusinessObjectListBase<IBusinesstravelRequest, BusinesstravelRequestDividingLine>, IBusinesstravelRequestDividingLines
+    public class BusinessTravelRequestDividingLines : BusinessObjectListBase<IBusinessTravelRequest, BusinessTravelRequestDividingLine>, IBusinessTravelRequestDividingLines
     {
         /// <summary>
         /// 差旅费报销分摊指定明细集合构造函数
         /// </summary>
-        public BusinesstravelRequestDividingLines(IBusinesstravelRequest parent)
+        public BusinessTravelRequestDividingLines(IBusinessTravelRequest parent)
             : base(parent)
         {
 
@@ -22,9 +22,9 @@ namespace SmartOffice.Models
         /// <summary>
         /// 创建对象
         /// </summary>
-        public override BusinesstravelRequestDividingLine New()
+        public override BusinessTravelRequestDividingLine New()
         {
-            var line = new BusinesstravelRequestDividingLine();
+            var line = new BusinessTravelRequestDividingLine();
             this.Add(line);
             return line;
         }

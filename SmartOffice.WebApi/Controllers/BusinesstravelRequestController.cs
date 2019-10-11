@@ -23,7 +23,7 @@ namespace SmartOffice.WebApi.Controllers
     /// 差旅费申请单
     /// </summary>
     [Authorize]
-    public class BusinesstravelRequestController : ApiControllerManager
+    public class BusinessTravelRequestController : ApiControllerManager
     {
         /// <summary>
         /// 分摊批量上传人员验证
@@ -31,7 +31,7 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         [Zip]
         [HttpPost]
-        [Route("api/BusinesstravelRequest/PostFileCheckUserInfo")]
+        [Route("api/BusinessTravelRequest/PostFileCheckUserInfo")]
         public async Task<WebApiResponse> PostFileCheckUserInfo()
         {
             #region check
@@ -67,7 +67,7 @@ namespace SmartOffice.WebApi.Controllers
                         rawFileName = file.OldFileName,
                         newFileName = fileInfo.Name
                     });
-                    var manager = new BusinesstravelRequestManager();
+                    var manager = new BusinessTravelRequestManager();
                     var list = manager.GetFullUserInfo(fileInfo.FullName);
                     return new WebApiResponse()
                     {
@@ -99,12 +99,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpGet]
-        [Route("api/BusinesstravelRequest/GetMaxDocEntry")]
+        [Route("api/BusinessTravelRequest/GetMaxDocEntry")]
         public int GetMaxDocEntry()
         {
             try
             {
-                var manager = new BusinesstravelRequestManager();
+                var manager = new BusinessTravelRequestManager();
                 return manager.GetMaxDocEntry();
             }
             catch (Exception ex)
@@ -121,12 +121,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BusinesstravelRequest/GetRecords")]
-        public WebApiResponse GetBusinesstravelRequestList(WebApiRequest request)
+        [Route("api/BusinessTravelRequest/GetRecords")]
+        public WebApiResponse GetBusinessTravelRequestList(WebApiRequest request)
         {
             try
             {
-                var manager = new BusinesstravelRequestManager();
+                var manager = new BusinessTravelRequestManager();
                 return manager.GetRecords(request);
             }
             catch (Exception ex)
@@ -142,12 +142,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BusinesstravelRequest/Add")]
-        public WebApiResponse Add(BusinesstravelRequest Entity)
+        [Route("api/BusinessTravelRequest/Add")]
+        public WebApiResponse Add(BusinessTravelRequest Entity)
         {
             try
             {
-                var manager = new BusinesstravelRequestManager();
+                var manager = new BusinessTravelRequestManager();
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
@@ -163,12 +163,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BusinesstravelRequest/ManagerAdd")]
-        public WebApiResponse ManagerAdd(BusinesstravelRequest Entity)
+        [Route("api/BusinessTravelRequest/ManagerAdd")]
+        public WebApiResponse ManagerAdd(BusinessTravelRequest Entity)
         {
             try
             {
-                var manager = new BusinesstravelRequestManager();
+                var manager = new BusinessTravelRequestManager();
                 return manager.ManagerSave(Entity, CurrentUserId);
             }
             catch (Exception ex)
@@ -184,12 +184,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BusinesstravelRequest/Update")]
-        public WebApiResponse Update(BusinesstravelRequest Entity)
+        [Route("api/BusinessTravelRequest/Update")]
+        public WebApiResponse Update(BusinessTravelRequest Entity)
         {
             try
             {
-                var manager = new BusinesstravelRequestManager();
+                var manager = new BusinessTravelRequestManager();
                 return manager.Update(Entity, CurrentUserId);
             }
             catch (Exception ex)
@@ -206,12 +206,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BusinesstravelRequest/Delete")]
-        public WebApiResponse Delete(BusinesstravelRequest Entity)
+        [Route("api/BusinessTravelRequest/Delete")]
+        public WebApiResponse Delete(BusinessTravelRequest Entity)
         {
             try
             {
-                var manager = new BusinesstravelRequestManager();
+                var manager = new BusinessTravelRequestManager();
                 return manager.Delete(Entity);
             }
             catch (Exception ex)
@@ -227,12 +227,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BusinesstravelRequest/GetBusinesstravelRequests")]
+        [Route("api/BusinessTravelRequest/GetBusinessTravelRequests")]
         public WebApiResponse GetRecords(WebApiRequest request)
         {
             try
             {
-                var manager = new BusinesstravelRequestManager();
+                var manager = new BusinessTravelRequestManager();
                 return manager.GetRecords(request, CurrentUserId);
             }
             catch (Exception ex)
@@ -248,12 +248,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/BusinesstravelRequest/GetBusinesstravelRequestDetail")]
-        public WebApiResponse GetBusinesstravelRequestDetail(WebApiRequest request)
+        [Route("api/BusinessTravelRequest/GetBusinessTravelRequestDetail")]
+        public WebApiResponse GetBusinessTravelRequestDetail(WebApiRequest request)
         {
             try
             {
-                var manager = new BusinesstravelRequestManager();
+                var manager = new BusinessTravelRequestManager();
                 return manager.GetRecords(request);
             }
             catch (Exception ex)

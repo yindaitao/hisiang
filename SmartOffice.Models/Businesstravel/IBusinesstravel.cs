@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费申请
     /// </summary>
-    public interface IBusinesstravel : IBusinessObjectBase, IDocument, IApprove
+    public interface IBusinessTravel : IBusinessObjectBase, IDocument, IApprove
     {
         #region properties
 
@@ -54,12 +54,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 是否冲借款
         /// </summary>
-        Enumerator.emIsRepaymentBorrow IsRepaymentBorrow { get; set; }
+        Enumerator.emYesOrNo IsRepaymentBorrow { get; set; }
 
         /// <summary>
         /// 是否复核
         /// </summary>
-        Enumerator.emIsRepaymentBorrow IsInspectAgain { get; set; }
+        Enumerator.emYesOrNo IsInspectAgain { get; set; }
 
         /// <summary>
         /// 复核人Id
@@ -264,17 +264,17 @@ namespace SmartOffice.Models
         /// <summary>
         /// 差旅费申请明细集合
         /// </summary>
-        IBusinesstravelLines BusinesstravelLines { get; }
+        IBusinessTravelLines BusinessTravelLines { get; }
 
         /// <summary>
         /// 差旅费报销冲销借款明细集合
         /// </summary>
-        IBusinesstravelRepaymentLines BusinesstravelRepaymentLines { get; }
+        IBusinessTravelRepaymentLines BusinessTravelRepaymentLines { get; }
 
         /// <summary>
         /// 差旅费报销分摊指定明细集合
         /// </summary>
-        IBusinesstravelDividingLines BusinesstravelDividingLines { get; }
+        IBusinessTravelDividingLines BusinessTravelDividingLines { get; }
 
         #endregion
     }

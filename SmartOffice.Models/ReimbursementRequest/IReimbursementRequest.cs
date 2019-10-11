@@ -104,7 +104,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 是否冲借款
         /// </summary>
-        Enumerator.emIsRepaymentBorrow  IsRepaymentBorrow { get; set; }
+        Enumerator.emYesOrNo  IsRepaymentBorrow { get; set; }
         
         /// <summary>
         /// 报销金额

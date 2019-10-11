@@ -15,7 +15,7 @@ namespace SmartOffice.WebApi.Controllers
     /// 差旅费
     /// </summary>
     [Authorize]
-    public class BusinesstravelController : ApiControllerManager
+    public class BusinessTravelController : ApiControllerManager
     {
         /// <summary>
         /// 获取数据（报销类型）
@@ -24,12 +24,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/Businesstravel/GetRecords")]
-        public WebApiResponse GetBusinesstravelList(WebApiRequest request)
+        [Route("api/BusinessTravel/GetRecords")]
+        public WebApiResponse GetBusinessTravelList(WebApiRequest request)
         {
             try
             {
-                var manager = new BusinesstravelManager();
+                var manager = new BusinessTravelManager();
                 return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
@@ -45,12 +45,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/Businesstravel/GetBuainessTravelBalance")]
+        [Route("api/BusinessTravel/GetBuainessTravelBalance")]
         public WebApiResponse GetBuainessTravelBalance(WebApiRequest request)
         {
             try
             {
-                var manager = new BusinesstravelManager();
+                var manager = new BusinessTravelManager();
                 return manager.GetBuainessTravelBalance(CurrentUserId);
             }
             catch (Exception ex)
@@ -66,12 +66,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/Businesstravel/Save")]
-        public WebApiResponse Save(Businesstravel Entity)
+        [Route("api/BusinessTravel/Save")]
+        public WebApiResponse Save(BusinessTravel Entity)
         {
             try
             {
-                var manager = new BusinesstravelManager();
+                var manager = new BusinessTravelManager();
                 if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
                     return manager.Save(Entity, CurrentUserId, 1);//作废处理
@@ -94,12 +94,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/Businesstravel/GetBusinesstravels")]
+        [Route("api/BusinessTravel/GetBusinessTravels")]
         public WebApiResponse GetRecords(WebApiRequest request)
         {
             try
             {
-                var manager = new BusinesstravelManager();
+                var manager = new BusinessTravelManager();
                 return manager.GetRecords(request);
             }
             catch (Exception ex)
@@ -115,12 +115,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/Businesstravel/GetBusinesstravelDetail")]
-        public WebApiResponse GetBusinesstravelDetail(WebApiRequest request)
+        [Route("api/BusinessTravel/GetBusinessTravelDetail")]
+        public WebApiResponse GetBusinessTravelDetail(WebApiRequest request)
         {
             try
             {
-                var manager = new BusinesstravelManager();
+                var manager = new BusinessTravelManager();
                 return manager.GetRecords(request);
             }
             catch (Exception ex)

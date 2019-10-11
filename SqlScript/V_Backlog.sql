@@ -19,14 +19,14 @@ UNION ALL
 
 --差旅报销待处理项
 select T0.ObjType BaseType,T0.DocEntry,T0.CreateDate,T0.Remarks,T0.CreatorId,T0.OrganizationCode,'' IsInspectAgain,'' FinalState,'' isCFO,T0.DocEntry FirstDocEntry,T0.Amount AllAmount
-	from BusinesstravelRequest T0
+	from BusinessTravelRequest T0
 	where t0.Canceled = 'N' And ISNULL(T0.Approve,'N') = 'N' And T0.Closed = 'N' And T0.DocStatus = 'O'
 
 UNION ALL
 
 --差旅报销(财务)待处理项
 select T0.ObjType BaseType,T0.DocEntry,T0.CreateDate,T0.Remarks,'' CreatorId,T0.OrganizationCode,T0.IsInspectAgain,T0.FinalState,'Y' isCFO,T0.BaseEntry FirstDocEntry,T0.Amount AllAmount
-	from Businesstravel T0
+	from BusinessTravel T0
 	where t0.Canceled = 'N' And ISNULL(T0.Approve,'N') = 'N' And T0.Closed = 'N' And T0.DocStatus = 'O'
 
 UNION ALL

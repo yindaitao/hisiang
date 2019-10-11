@@ -9,12 +9,12 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费报销冲销借款明细集合
     /// </summary>
-    public class BusinesstravelRequestRepaymentLines : BusinessObjectListBase<IBusinesstravelRequest, BusinesstravelRequestRepaymentLine>, IBusinesstravelRequestRepaymentLines
+    public class BusinessTravelRequestRepaymentLines : BusinessObjectListBase<IBusinessTravelRequest, BusinessTravelRequestRepaymentLine>, IBusinessTravelRequestRepaymentLines
     {
         /// <summary>
         /// 差旅费报销冲销借款明细集合构造函数
         /// </summary>
-        public BusinesstravelRequestRepaymentLines(IBusinesstravelRequest parent)
+        public BusinessTravelRequestRepaymentLines(IBusinessTravelRequest parent)
             : base(parent)
         {
 
@@ -22,9 +22,9 @@ namespace SmartOffice.Models
         /// <summary>
         /// 创建对象
         /// </summary>
-        public override BusinesstravelRequestRepaymentLine New()
+        public override BusinessTravelRequestRepaymentLine New()
         {
-            var line = new BusinesstravelRequestRepaymentLine();
+            var line = new BusinessTravelRequestRepaymentLine();
             this.Add(line);
             return line;
         }

@@ -52,7 +52,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                     if (val) {
                         app.message("确定复核?", "YesNo", function (result) {
                             if (result) {
-                                //app.BusinesstravelClose(args);
+                                //app.BusinessTravelClose(args);
                                 self.DoInspectAgain();
                             }
                             else {

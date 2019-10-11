@@ -12,7 +12,7 @@
                     <h4 class="viewform-title" id="HtmlStringTemplate">差旅费报销单列表</h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="BusinesstravelList">
+                    <div class="BusinessTravelList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,searchEvent:searchEvent
                                             ,advancedSearchEvent:advancedSearchEvent
@@ -20,7 +20,7 @@
                                             ,printEvent:printEvent,enablePrint:enablePrint"></my-listfromtoolbar>
                         <hr>
                         <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="BusinesstravelList-gridview">
+                            <div id="HtmlStringTemplate-gridview" class="BusinessTravelList-gridview">
                                 <table>
                                     <thead>
                                         <tr>
@@ -55,7 +55,7 @@
                                             <th width="80" data-field="UpdateDate">更新时间</th>
                                         </tr>
                                     </thead>
-                                    <tbody data-bind="foreach:BusinesstravelList">
+                                    <tbody data-bind="foreach:BusinessTravelList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
                                             <th width="23">

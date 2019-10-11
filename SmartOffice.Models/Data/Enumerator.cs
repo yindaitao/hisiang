@@ -25,22 +25,6 @@ namespace SmartOffice
         }
 
         /// <summary>
-        /// 是否冲借款
-        /// </summary>
-        public enum emIsRepaymentBorrow
-        {
-
-            [Value("Y")]
-            [Description("是")]
-            Yes,
-
-            [Value("N")]
-            [Description("否")]
-            No,
-
-        }
-
-        /// <summary>
         /// 支付方式
         /// </summary>
         public enum emPaymentType
@@ -215,22 +199,6 @@ namespace SmartOffice
         }
 
         /// <summary>
-        /// 明细分类
-        /// </summary>
-        public enum emDetailType
-        {
-
-            [Value("T")]
-            [Description("交通费用")]
-            交通费用,
-
-            [Value("O")]
-            [Description("其他费用")]
-            其他费用,
-
-        }
-
-        /// <summary>
         /// 报销类型
         /// </summary>
         public enum emReimbursementType
@@ -322,6 +290,22 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 费用类型
+        /// </summary>
+        public enum emDetailType
+        {
+
+            [Value("T")]
+            [Description("交通费用")]
+            Traffic,
+
+            [Value("O")]
+            [Description("其他费用")]
+            Other,
+
+        }
+
+        /// <summary>
         /// 交通工具类型
         /// </summary>
         public enum emTrafficType
@@ -329,47 +313,47 @@ namespace SmartOffice
 
             [Value("A")]
             [Description("飞机-aircraft")]
-            飞机,
+            Aircraft,
 
             [Value("G")]
             [Description("高铁-gaotie")]
-            高铁,
+            Gaotie,
 
             [Value("H")]
             [Description("火车-huoche")]
-            火车,
+            Huoche,
 
             [Value("B")]
             [Description("客车-bus")]
-            客车,
+            Bus,
 
             [Value("S")]
             [Description("轮船-ship")]
-            轮船,
+            Ship,
 
             [Value("T")]
             [Description("出租车-taxi")]
-            出租车,
+            Taxi,
 
             [Value("P")]
             [Description("公交车-public")]
-            公交车,
+            PublicBus,
 
             [Value("Z")]
             [Description("自驾租赁-zuche")]
-            自驾租赁,
+            Zuche,
 
             [Value("M")]
             [Description("自驾私车-myself")]
-            自驾私车,
+            Myself,
 
             [Value("C")]
             [Description("自驾公车-common")]
-            自驾公车,
+            Common,
 
             [Value("O")]
             [Description("其他工具-other")]
-            其他工具,
+            Other,
 
         }
 

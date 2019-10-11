@@ -12,7 +12,7 @@
                     <h4 class="viewform-title" id="HtmlStringTemplate">差旅费报销申请列表</h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="BusinesstravelRequestList">
+                    <div class="BusinessTravelRequestList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,newEvent:newEvent
                                             ,approvalAgainEvent:approvalAgainEvent
@@ -21,7 +21,7 @@
                                             ,exportEvent:exportEvent"></my-listfromtoolbar>
                         <hr>
                         <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="BusinesstravelRequestList-gridview">
+                            <div id="HtmlStringTemplate-gridview" class="BusinessTravelRequestList-gridview">
                                 <table>
                                     <thead>
                                         <tr>
@@ -45,7 +45,7 @@
                                             <th width="80" data-field="CreateDate">创建时间</th>
                                         </tr>
                                     </thead>
-                                    <tbody data-bind="foreach:BusinesstravelRequestList">
+                                    <tbody data-bind="foreach:BusinessTravelRequestList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
                                             <!--<th width="23">
