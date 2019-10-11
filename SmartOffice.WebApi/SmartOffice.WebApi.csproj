@@ -663,7 +663,7 @@
     <Content Include="Views\CostType\CostTypeListViewModel.js" />
     <Content Include="Views\Models\BusinessPartnerModel.js" />
     <Content Include="Views\Models\CostTypeModel.js" />
-    <Content Include="Views\Models\BusinesstravelModel.js" />
+    <Content Include="Views\Models\BusinessTravelModel.js" />
     <Content Include="Views\Models\BusinesstravelRequestModel.js" />
     <Content Include="Views\ReimbursementType\ReimbursementType.css" />
     <Content Include="Views\ReimbursementType\ReimbursementTypeList.html" />
