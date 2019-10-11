@@ -92,6 +92,17 @@ var myFileUploadViewModel = function (params) {
                     //把html加载到body上
                     if (self.myAllwaysShow() === false) {
                         $("#" + self.modelId).appendTo("body");
+
+
+                        //var content = $("#" + self.modelid)[0].outerhtml;
+                        //$("body #" + self.modelid).remove();
+                        //$(content).appendto("body");
+                        //var el = document.getelementbyid(self.modelid);
+                        //console.log(el);
+                        //ko.cleannode(el);
+                        //ko.applybinding(self, el);
+
+
                     }
                 }
                 catch (e) {
@@ -111,6 +122,7 @@ var myFileUploadViewModel = function (params) {
     //上传
     self.upload = function () {
         try {
+            console.log("======================");
             //debugger;
             self.fileList().forEach(function (obj) {
                 var fd = new FormData();
@@ -207,6 +219,7 @@ var myFileUploadViewModel = function (params) {
             });
 
             self.fileList([]);
+            $("body #" + self.modelId).remove();
         }
         catch (e) {
             if (params.errorCallback) params.errorCallback(e);
@@ -218,6 +231,7 @@ var myFileUploadViewModel = function (params) {
         try {
             self.fileList([]);
             self.isComplated(false);
+            $("body #" + self.modelId).remove();
         }
         catch (e) {
             if (params.errorCallback) params.errorCallback(e);

@@ -323,7 +323,7 @@
                                                     </thead>
                                                     <tbody data-bind="foreach:BusinessTravelRequest.BusinessTravelRequestLines">
                                                         <tr data-bind="visible:$data.DetailType()==='Traffic'">
-                                                            <th width="30" data-bind="text:$index()+1"></th>
+                                                            <td width="30" data-bind="text:$index()+1"></td>
 
                                                             <td width="80">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder1-'+($index()+1)
@@ -426,7 +426,7 @@
                                                     </thead>
                                                     <tbody data-bind="foreach:BusinessTravelRequest.BusinessTravelRequestLines">
                                                         <tr data-bind="visible:$data.DetailType()==='Other'">
-                                                            <th width="30" data-bind="text:$index()+1"></th>
+                                                            <td width="30" data-bind="text:$index()+1"></td>
                                                             <td width="80">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
                                                                                    ,bindField:ReimbursementTypeName
