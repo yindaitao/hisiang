@@ -109,30 +109,6 @@ define([
                             }
                         });
                         break;
-                    //case "ExpendRequestList":
-                    //    //支出申请单
-                    //    app.register({
-                    //        modelId: modelId,
-                    //        modelType: ModelCode,
-                    //        htmlURL: "Views/ExpendRequest/ExpendRequestList.html",
-                    //        factory: ExpendRequestListViewModel,
-                    //        initialize: function (mySelf) {
-                    //            mySelf.initialize();
-                    //        }
-                    //    });
-                    //    break;
-                    //case "ExpendList":
-                    //    //支出单
-                    //    app.register({
-                    //        modelId: modelId,
-                    //        modelType: ModelCode,
-                    //        htmlURL: "Views/Expend/ExpendList.html",
-                    //        factory: ExpendListViewModel,
-                    //        initialize: function (mySelf) {
-                    //            mySelf.initialize();
-                    //        }
-                    //    });
-                    //    break;
                     case "BorrowRequestList":
                         //借款申请单
                         app.register({
@@ -146,7 +122,6 @@ define([
                         });
                         break;
                     case "BorrowList":
-
                         //借款单
                         app.register({
                             modelId: modelId,
@@ -208,7 +183,7 @@ define([
                         });
                         break;
                     case "ReimbursementType":
-                        //支出类型
+                        //费用明细
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -232,7 +207,7 @@ define([
                         });
                         break;
                     case "BusinessTravelRequestList":
-                        //支出类型
+                        //差旅报销申请
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -244,7 +219,7 @@ define([
                         });
                         break;
                     case "BusinessTravelList":
-                        //支出类型
+                        //差旅报销
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,

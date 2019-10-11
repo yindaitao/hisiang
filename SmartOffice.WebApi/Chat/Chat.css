@@ -3,14 +3,14 @@
 }
 
 .chat-left-frame {
-    height: 400px;
+    height: 460px;
     border: 1px solid #999;
     padding: 2px;
     overflow: auto;
 }
 
 .chat-right-frame {
-    height: 400px;
+    height: 460px;
     border: 1px solid #999;
     padding: 2px;
     overflow: auto;

@@ -251,6 +251,10 @@ namespace SmartOffice
             [Value("V")]
             [Description("车辆费用")]
             Vehicle,
+
+            [Value("F")]
+            [Description("差旅费用")]
+            Traffic,
         }
 
         /// <summary>

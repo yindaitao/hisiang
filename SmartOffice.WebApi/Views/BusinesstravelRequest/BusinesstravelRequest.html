@@ -166,7 +166,12 @@
                                             <label class="control-label">费用类型</label>
                                         </div>
                                         <div class="col-sm-10">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="费用类型" data-bind="value:BusinessTravelRequest.CostTypeName" />
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:BusinessTravelRequest.CostTypeName
+                                                                   ,bindTitle:'费用类型'
+                                                                   ,selectEvent:selectCostTypeNameEvent.bind(BusinessTravelRequest,BusinessTravelRequest,null)
+                                                                   ,changedEvent:changeCostTypeNameEvent.bind(BusinessTravelRequest,BusinessTravelRequest)">
+                                                </my-inputselectbox>
                                         </div>
                                     </div>
                                     <!-- ko if:BusinessTravelRequest.Amount() > 0 -->
@@ -302,15 +307,15 @@
                                                     <thead>
                                                         <tr>
                                                             <th width="30">#</th>
-                                                            <th width="100">费用名称</th>
+                                                            <th width="80">费用名称</th>
                                                             <th width="120">出发日期</th>
                                                             <th width="120">出发地点</th>
                                                             <th width="120">到达日期</th>
                                                             <th width="120">到达地点</th>
-                                                            <th width="120">交通工具</th>
+                                                            <th width="90">交通工具</th>
                                                             <th width="80">金额</th>
-                                                            <th width="100">单据张数</th>
-                                                            <th width="90">发票类型</th>
+                                                            <th width="60">张数</th>
+                                                            <th width="120">发票类型</th>
                                                             <th width="100">发票</th>
                                                             <td width="50">币种</td>
                                                             <td width="150">备注</td>
@@ -320,7 +325,7 @@
                                                         <tr data-bind="visible:$data.DetailType()==='Traffic'">
                                                             <th width="30" data-bind="text:$index()+1"></th>
 
-                                                            <td width="100">
+                                                            <td width="80">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder1-'+($index()+1)
                                                                                    ,bindField:ReimbursementTypeName
                                                                                    ,bindTitle:'费用名称'
@@ -352,7 +357,7 @@
                                                             <td width="120">
                                                                 <input type="text" class="input-xs" data-bind="value:ArrivePlace,valueUpdate:'afterkeydown'">
                                                             </td>
-                                                            <td width="120">
+                                                            <td width="90">
                                                                 <select class="form-control input-xs"
                                                                         data-bind="options:Enumerator.emTrafficType
                                                                         ,optionsText:'Name'
@@ -363,10 +368,10 @@
                                                             <td width="80">
                                                                 <input type="text" class="input-xs isnumber" data-bind="value:Amount,valueUpdate:'afterkeydown'">
                                                             </td>
-                                                            <td width="100">
+                                                            <td width="60">
                                                                 <input type="text" class="input-xs isnumber" data-bind="value:Count,valueUpdate:'afterkeydown'">
                                                             </td>
-                                                            <td width="90">
+                                                            <td width="120">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder11-'+($index()+1)
                                                                                    ,bindField:VatName
                                                                                    ,bindTitle:'发票类型'
@@ -410,10 +415,10 @@
                                                     <thead>
                                                         <tr>
                                                             <th width="30">#</th>
-                                                            <th width="100">费用名称</th>
+                                                            <th width="80">费用名称</th>
                                                             <th width="80">金额</th>
-                                                            <th width="100">单据张数</th>
-                                                            <th width="90">发票类型</th>
+                                                            <th width="60">张数</th>
+                                                            <th width="120">发票类型</th>
                                                             <th width="100">发票</th>
                                                             <th width="50">币种</th>
                                                             <th width="150">备注</th>
@@ -422,7 +427,7 @@
                                                     <tbody data-bind="foreach:BusinessTravelRequest.BusinessTravelRequestLines">
                                                         <tr data-bind="visible:$data.DetailType()==='Other'">
                                                             <th width="30" data-bind="text:$index()+1"></th>
-                                                            <td width="100">
+                                                            <td width="80">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
                                                                                    ,bindField:ReimbursementTypeName
                                                                                    ,bindTitle:'费用名称'
@@ -433,10 +438,10 @@
                                                             <td width="80">
                                                                 <input type="text" class="input-xs isnumber" data-bind="value:Amount,valueUpdate:'afterkeydown'">
                                                             </td>
-                                                            <td width="100">
+                                                            <td width="60">
                                                                 <input type="text" class="input-xs isnumber" data-bind="value:Count,valueUpdate:'afterkeydown'">
                                                             </td>
-                                                            <td width="90">
+                                                            <td width="120">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
                                                                                    ,bindField:VatName
                                                                                    ,bindTitle:'发票类型'

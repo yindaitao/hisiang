@@ -64,6 +64,7 @@ var Enumerator = {
         { Code: "Internal", Name: "内部往来费用", },
         { Code: "BackupCash", Name: "备用金", },
         { Code: "Vehicle", Name: "车辆费用", },
+        { Code: "Traffic", Name: "差旅费用", },
     ]),
 
     //报销类型

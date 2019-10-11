@@ -18,10 +18,9 @@
                                             ,deleteEvent:deleteEvent
                                             ,searchEvent:searchEvent
                                             ,isSave:isSave
-                                           
                                             ,saveEvent:saveEvent"></my-listfromtoolbar>
                         <hr>
-                        
+
                         <div class="row">
                             <div id="HtmlStringTemplate-gridview" class="ReimbursementTypeList-gridview">
                                 <table>
@@ -31,49 +30,49 @@
                                             <th width="23">
                                                 <input type="checkbox">
                                             </th>
-
-
-
                                             <th width="100" data-field="ReimbursementTypeCode">代码</th>
                                             <th width="100" data-field="ReimbursementTypeName">名称</th>
-                                            <!--<th width="100" data-field="DataType">报销类型</th>-->
+                                            <th width="100" data-field="DataType">类型</th>
                                             <th width="120" data-field="Remarks">备注</th>
+                                            <th width="80" data-field="Activated" data-emtype="Yes" data-emname="emYesOrNo">可用</th>
+                                            <th width="80" data-field="Creator">创建人</th>
+                                            <th width="80" data-field="CreateDate">创建时间</th>
+                                            <th width="80" data-field="Updator">修改人</th>
+                                            <th width="80" data-field="UpdateDate">修改时间</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:ReimbursementTypeList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <th width="23">
+                                            <td width="23">
                                                 <input type="checkbox" data-bind="checked:Choosed">
-                                            </th>
-
-
+                                            </td>
                                             <td width="100">
-                                                <!--ko if:(UIStatus()==='New')-->
                                                 <input type="text" placeholder="代码" class="form-control input-sm"
-                                                       data-bind="value:ReimbursementTypeCode,valueUpdate: 'afterkeydown'">
-                                                <!-- /ko -->
-                                                <!--ko if:(UIStatus()!=='New')-->
-                                                <input type="text" placeholder="代码" class="form-control input-sm"
-                                                       data-bind="value:ReimbursementTypeCode,valueUpdate: 'afterkeydown'" disabled="disabled">
-                                                <!-- /ko -->
+                                                       data-bind="value:ReimbursementTypeCode,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
                                             </td>
                                             <td width="80">
                                                 <input type="text" placeholder="类型名字" class="form-control input-sm"
                                                        data-bind="value:ReimbursementTypeName,valueUpdate: 'afterkeydown'">
                                             </td>
-                                            <!--<td width="100">
+                                            <td width="100">
                                                 <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emDTReimbursementType,optionsText:'Name',optionsValue:'Code',value:DataType" />
-                                            </td>-->
+                                                        data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',optionsValue:'Code',value:DataType" />
+                                            </td>
                                             <td width="120">
                                                 <input type="text" placeholder="备注" class="form-control input-sm"
                                                        data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
                                             </td>
 
+                                            <td width="80">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
+                                            </td>
 
-
-
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="60" data-bind="text:CreateDate"></td>
+                                            <td width="60" data-bind="text:Updator"></td>
+                                            <td width="60" data-bind="text:UpdateDate"></td>
                                         </tr>
                                     </tbody>
                                 </table>
