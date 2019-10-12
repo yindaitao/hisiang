@@ -74,7 +74,7 @@
                                             <div class="col-sm-2">
                                                 <label class="control-label">单据号</label>
                                             </div>
-                                            <div class="col-sm-10">
+                                            <div class="col-sm-9">
                                                 <div class="input-class">
                                                     <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Repayment.DocEntry,valueUpdate:'afterkeydown'" />
                                                 </div>
@@ -87,7 +87,7 @@
                                             <div class="col-sm-2">
                                                 <label class="control-label">还款日期</label>
                                             </div>
-                                            <div class="col-sm-10">
+                                            <div class="col-sm-9">
                                                 <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="还款日期" data-bind="value:Repayment.DocDate,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
@@ -100,7 +100,7 @@
                                         <div class="col-sm-2">
                                             <label class="control-label">还款方式</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-9">
                                             <div class="input-class">
                                                 <select class="form-control input-xs"
                                                         data-bind="options:Enumerator.emRePayType
@@ -114,7 +114,7 @@
                                         <div class="col-sm-2">
                                             <label class="control-label">还款金额</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-9">
                                             <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="还款金额" data-bind="value:Repayment.Amount,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
@@ -122,29 +122,32 @@
                                         <div class="col-sm-2">
                                             <label class="control-label">所属公司</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-9">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                        ,bindField:Repayment.InvCompanyName
-                                                                        ,bindTitle:'所属公司'
-                                                                        ,selectEvent:selectCompanyEvent.bind(Repayment,Repayment,null)
-                                                                        ,changedEvent:changeCompanyEvent.bind(Repayment,Repayment)"></my-inputselectbox>
+                                                               ,bindField:Repayment.InvCompanyName
+                                                               ,bindTitle:'所属公司'
+                                                               ,selectEvent:selectCompanyEvent.bind(Repayment,Repayment,null)
+                                                               ,changedEvent:changeCompanyEvent.bind(Repayment,Repayment)
+                                                               ,enable:OrderDisable()===false">
+                                            </my-inputselectbox>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-2">
                                             <label class="control-label">所属部门</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-9">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                   ,bindField:Repayment.InvOrganizationName
-                                                                   ,bindTitle:'所属部门'
-                                                                   ,selectEvent:selectDepartmentEvent.bind(Repayment,Repayment,null)
-                                                                   ,changedEvent:changeDepartmentEvent.bind(Repayment,Repayment)"></my-inputselectbox>
+                                                               ,bindField:Repayment.InvOrganizationName
+                                                               ,bindTitle:'所属部门'
+                                                               ,selectEvent:selectDepartmentEvent.bind(Repayment,Repayment,null)
+                                                               ,changedEvent:changeDepartmentEvent.bind(Repayment,Repayment)
+                                                               ,enable:OrderDisable()===false"></my-inputselectbox>
 
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-6 text-right">
                                     <div class="row">
                                         <div class="col-sm-2">
                                             <label class="control-label">收到哪里</label>
@@ -176,10 +179,11 @@
                                         </div>
                                         <div class="col-sm-10">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                        ,bindField:Repayment.BankName
-                                                                        ,bindTitle:'受理账户'
-                                                                        ,selectEvent:selectedBankNameEvent.bind(null,null)
-                                                                        ,changedEvent:changeBankNameEvent"></my-inputselectbox>
+                                                               ,bindField:Repayment.BankName
+                                                               ,bindTitle:'受理账户'
+                                                               ,selectEvent:selectedBankNameEvent.bind(null,null)
+                                                               ,changedEvent:changeBankNameEvent
+                                                               ,enable:OrderDisable()===false"></my-inputselectbox>
                                         </div>
                                     </div>
                                     <!-- ko if:OtherCash()===false -->
