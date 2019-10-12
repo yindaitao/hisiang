@@ -12,6 +12,19 @@
       <Field Name="Updator" Description="更新人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UpdatorId"  RightField="UserId"/>
       <Field Name="UpdateDate" Description="更新时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Version" Description="数据版本" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Approve" Description="审批" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Approve" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="ApproveStatus" Description="审批状态" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emApproveStatus" Description="审批类型">
+          <ValidValue Name="Pending" Value="P" Description="待审核"/>
+          <ValidValue Name="Approved" Value="A" Description="已批准"/>
+          <ValidValue Name="Rejected" Value="R" Description="已拒绝"/>
+        </ValidDataType>
+      </Field>
       <Field Name="ApproveComments" Description="审批意见" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="ApproveNoteEntry" Description="审批流水号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Canceled" Description="取消" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Canceled" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
@@ -151,7 +164,7 @@
       <Field Name="Attachments" Description="支付水单" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
     </Table>
     <!---报销明细子表-->
-    <Table Name="BusinessTravelLine" Description="差旅费申请明细" Type="DocumentLine"  ClassName="BusinessTravelLine" CollectionClassName="BusinessTravelLines">
+    <Table Name="BusinessTravelLine" Description="差旅报销明细" Type="DocumentLine"  ClassName="BusinessTravelLine" CollectionClassName="BusinessTravelLines">
       <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="LineNum" Description="行号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ObjType" Description="对象" DbType="nvarchar(30)" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -178,10 +191,10 @@
         </ValidDataType>
       </Field>
 
-      <Field Name="DetailType" Description="明细分类" DbType="char" PSize="1" SSize="" DefaultValue="T" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emDetailType" Description="明细分类">
-          <ValidValue Name="交通费用" Value="T" Description="交通费用"/>
-          <ValidValue Name="其他费用" Value="O" Description="其他费用"/>
+      <Field Name="DetailType" Description="费用类型" DbType="char" PSize="1" SSize="" DefaultValue="T" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emDetailType" Description="费用类型">
+          <ValidValue Name="Traffic" Value="T" Description="交通费用"/>
+          <ValidValue Name="Other" Value="O" Description="其他费用"/>
         </ValidDataType>
       </Field>
       <Field Name="DocDateStart" Description="出发日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
@@ -223,7 +236,7 @@
 
     </Table>
     <!---冲销明细子表-->
-    <Table Name="BusinessTravelRepaymentLine" Description="差旅费报销冲销借款明细" Type="DocumentLine"  ClassName="BusinessTravelRepaymentLine" CollectionClassName="BusinessTravelRepaymentLines">
+    <Table Name="BusinessTravelRepaymentLine" Description="差旅报销冲销借款明细" Type="DocumentLine"  ClassName="BusinessTravelRepaymentLine" CollectionClassName="BusinessTravelRepaymentLines">
       <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="LineNum" Description="行号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ObjType" Description="对象" DbType="nvarchar(30)" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -258,7 +271,7 @@
       <Field Name="BorrowReason" Description="借款原因" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Borrow" ShowField="Remarks" LeftField="BaseType,BaseEntry"  RightField="ObjType,DocEntry"/>
     </Table>
     <!---分摊明细子表-->
-    <Table Name="BusinessTravelDividingLine" Description="差旅费报销分摊指定明细" Type="DocumentLine"  ClassName="BusinessTravelDividingLine" CollectionClassName="BusinessTravelDividingLines">
+    <Table Name="BusinessTravelDividingLine" Description="差旅报销分摊指定明细" Type="DocumentLine"  ClassName="BusinessTravelDividingLine" CollectionClassName="BusinessTravelDividingLines">
       <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="LineNum" Description="行号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ObjType" Description="对象" DbType="nvarchar(30)" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -297,7 +310,7 @@
     </Table>
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="BusinessTravel" ObjectName="差旅报销" TableName="BusinessTravel" NameSpace="BusinessTravel" IsLog="Yes">
+    <Object ObjectType="Document" ObjectCode="BusinessTravel" ObjectName="差旅报销" TableName="BusinessTravel" NameSpace="BusinessTravel" IsLog="Yes" IsApprove="Yes">
       <ChildTables>
         <ChildTable ParentTableName="BusinessTravel" ChildTableName="BusinessTravelLine">
           <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>

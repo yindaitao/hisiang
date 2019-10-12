@@ -143,55 +143,55 @@ namespace MagicBox.BusinessLogic
                                     btr_request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
                                     var ret = parser.Save<IBusinessTravelRequest>(btr_request);
                                     if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
-                                    var _newObj = new BusinessTravel();
-                                    _newObj.DocNum = btr_request.DocNum;
-                                    _newObj.CreatorId = btr_request.CreatorId;
-                                    _newObj.CreateDate = btr_request.CreateDate;
-                                    _newObj.Remarks = btr_request.Remarks;
-                                    _newObj.OrganizationCode = btr_request.OrganizationCode;
-                                    _newObj.Amount = btr_request.Amount;
+                                    var newObj = new BusinessTravel();
+                                    newObj.DocNum = btr_request.DocNum;
+                                    newObj.CreatorId = btr_request.CreatorId;
+                                    newObj.CreateDate = btr_request.CreateDate;
+                                    newObj.Remarks = btr_request.Remarks;
+                                    newObj.OrganizationCode = btr_request.OrganizationCode;
+                                    newObj.Amount = btr_request.Amount;
                                     //_newObj.BorrowAmount = btr_request.BorrowAmount;
                                     //_newObj.ReceiveAmount = btr_request.ReceiveAmount;
                                     //_newObj.ReturnAmount = btr_request.ReturnAmount;
                                     //_newObj.Imgs = btr_request.Imgs;
-                                    _newObj.DocDate = btr_request.DocDate;
+                                    newObj.DocDate = btr_request.DocDate;
                                     //_newObj.ReimbursementTypeCode = btr_request.ReimbursementTypeCode;
-                                    _newObj.BaseType = btr_request.ObjectType;
-                                    _newObj.BaseEntry = btr_request.DocEntry;
-                                    _newObj.InvCompanyId = btr_request.InvCompanyId;
+                                    newObj.BaseType = btr_request.ObjectType;
+                                    newObj.BaseEntry = btr_request.DocEntry;
+                                    newObj.InvCompanyId = btr_request.InvCompanyId;
                                     //_newObj.PayToCompanyId = btr_request.PayToCompanyId;
-                                    _newObj.CompanyId = btr_request.CompanyId;
-                                    _newObj.InvOrganizationCode = btr_request.InvOrganizationCode;
+                                    newObj.CompanyId = btr_request.CompanyId;
+                                    newObj.InvOrganizationCode = btr_request.InvOrganizationCode;
                                     //_newObj.InvDepartment = btr_request.InvDepartment;
-                                    _newObj.CostTypeCode = btr_request.CostTypeCode;
+                                    newObj.CostTypeCode = btr_request.CostTypeCode;
                                     //_newObj.ItemType = btr_request.ItemType;
-                                    _newObj.Days = btr_request.Days;
+                                    newObj.Days = btr_request.Days;
                                     //_newObj.ReimbursementTypeCode = btr_request.ReimbursementTypeCode;
-                                    _newObj.ApproveStatus = btr_request.ApproveStatus;
-                                    _newObj.ApproveComments = btr_request.ApproveComments;
-                                    _newObj.PayType = btr_request.PayType;
+                                    newObj.ApproveStatus = btr_request.ApproveStatus;
+                                    newObj.ApproveComments = btr_request.ApproveComments;
+                                    newObj.PayType = btr_request.PayType;
                                     //_newObj.AccountNumber = btr_request.AccountNumber;
                                     //_newObj.AcceptingUnit = btr_request.AcceptingUnit;
-                                    _newObj.OrganizationCode = btr_request.OrganizationCode;
+                                    newObj.OrganizationCode = btr_request.OrganizationCode;
                                     //_newObj.BorrowAmount = btr_request.BorrowAmount;
                                     //_newObj.ReceiveAmount = btr_request.ReceiveAmount;
                                     //_newObj.ReturnAmount = btr_request.ReturnAmount;
-                                    _newObj.CompanyId = btr_request.CompanyId;
-                                    _newObj.InvCompanyId = btr_request.InvCompanyId;
-                                    _newObj.InvOrganizationCode = btr_request.InvOrganizationCode;
+                                    newObj.CompanyId = btr_request.CompanyId;
+                                    newObj.InvCompanyId = btr_request.InvCompanyId;
+                                    newObj.InvOrganizationCode = btr_request.InvOrganizationCode;
                                     //_newObj.ItemType = btr_request.ItemType;
                                     //_newObj.InvDepartment = btr_request.InvDepartment;
-                                    _newObj.Reasons = btr_request.Reasons;
-                                    _newObj._IsApproving = btr_request._IsApproving;
-                                    _newObj.IsRepaymentBorrow = btr_request.IsRepaymentBorrow;
+                                    newObj.Reasons = btr_request.Reasons;
+                                    newObj._IsApproving = btr_request._IsApproving;
+                                    newObj.IsRepaymentBorrow = btr_request.IsRepaymentBorrow;
                                     //_newObj.RepaymentAmount = btr_request.RepaymentAmount;
-                                    _newObj.FenTanType = btr_request.ShareType;
-                                    _newObj.ApprovalCount = btr_request.ApprovalCount;
+                                    newObj.FenTanType = btr_request.ShareType;
+                                    newObj.ApprovalCount = btr_request.ApprovalCount;
                                     //_newObj.OriginalDocEntry = btr_request.OriginalDocEntry;
-                                    _newObj.AllowanceAmount = btr_request.AllowanceAmount;
+                                    newObj.AllowanceAmount = btr_request.AllowanceAmount;
                                     foreach (var oldLine in btr_request.BusinessTravelRequestLines)//报销明细
                                     {
-                                        var newLine = _newObj.BusinessTravelLines.New();
+                                        var newLine = newObj.BusinessTravelLines.New();
                                         newLine.LineNum = oldLine.LineNum;
                                         newLine.Remarks = oldLine.Remarks;
                                         newLine.Amount = oldLine.Amount;
@@ -215,7 +215,7 @@ namespace MagicBox.BusinessLogic
                                     }
                                     foreach (var item in btr_request.BusinessTravelRequestRepaymentLines)//冲销明细
                                     {
-                                        var newItem = _newObj.BusinessTravelRepaymentLines.New();
+                                        var newItem = newObj.BusinessTravelRepaymentLines.New();
                                         newItem.DocEntry = item.DocEntry; newItem.LineNum = item.LineNum;
                                         //;newItem.ObjType=item.ObjectType
                                         //;newItem.VisOrder=item.VisibleOrder
@@ -234,7 +234,7 @@ namespace MagicBox.BusinessLogic
                                     }
                                     foreach (var item in btr_request.BusinessTravelRequestDividingLines)//分摊明细
                                     {
-                                        var newItem = _newObj.BusinessTravelDividingLines.New();
+                                        var newItem = newObj.BusinessTravelDividingLines.New();
                                         newItem.DocEntry = item.DocEntry;
                                         newItem.LineNum = item.LineNum;
                                         //newItem.ObjType = item.ObjectType;
@@ -251,7 +251,7 @@ namespace MagicBox.BusinessLogic
                                         newItem.UserId = item.UserId.Value;
                                         newItem.DocDate = item.DocDate;
                                     }
-                                    var result = parser.Save<IBusinessTravel>(_newObj);
+                                    var result = parser.Save<IBusinessTravel>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                     break;
                                 case Core.Data.Enumerator.emApproveStatus.Pending:
