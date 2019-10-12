@@ -8,6 +8,7 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Web.Http;
+using static MagicBox.BusinessLogic.Common;
 
 namespace SmartOffice.WebApi.Controllers
 {
@@ -74,11 +75,11 @@ namespace SmartOffice.WebApi.Controllers
                 var manager = new BusinessTravelManager();
                 if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
-                    return manager.Save(Entity, CurrentUserId, 1);//作废处理
+                    return manager.Save(Entity, CurrentUserId, emSaveMethod.Canceled);//作废处理
                 }
                 if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No && Entity.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && Entity.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close)
                 {
-                    return manager.Save(Entity, CurrentUserId, 2);//完结处理
+                    return manager.Save(Entity, CurrentUserId, emSaveMethod.Finish);//完结处理
                 }
                 return manager.Save(Entity, CurrentUserId);
             }
@@ -87,46 +88,6 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
-        /// <summary>
-        /// 获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/BusinessTravel/GetBusinessTravels")]
-        public WebApiResponse GetRecords(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BusinessTravelManager();
-                return manager.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
 
-        /// <summary>
-        /// 获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/BusinessTravel/GetBusinessTravelDetail")]
-        public WebApiResponse GetBusinessTravelDetail(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BusinessTravelManager();
-                return manager.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
     }
 }

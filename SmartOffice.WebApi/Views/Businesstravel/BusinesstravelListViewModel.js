@@ -27,9 +27,6 @@ define(['Enumerator', 'BusinessTravelModel', 'BusinessTravelViewModel'],
             //绑定对象到UI
             self.BusinessTravelList = ko.observableArray();
 
-            //计算审批状态-需要审批中状态
-            //self.BusinessTravel.ApproveStatus = ko.observable();
-
             //通用查询条件
             self.Conditions = [
                 //{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
@@ -58,7 +55,7 @@ define(['Enumerator', 'BusinessTravelModel', 'BusinessTravelViewModel'],
 
                     //gridView 加载数据
                     self.BusinessTravelListGridView.dataLoading({
-                        url: "api/BusinessTravel/GetBusinessTravels",
+                        url: "api/BusinessTravel/GetRecords",
                         model: myBusinessTravelModel.BusinessTravel,
                         models: self.BusinessTravelList,
                         data: {
@@ -135,20 +132,20 @@ define(['Enumerator', 'BusinessTravelModel', 'BusinessTravelViewModel'],
                         }
                     };
 
-                    Common.Utilities.ajax("/api/BusinessTravel/GetBusinessTravels", JSON.stringify(criteria), function (response) {
+                    Common.Utilities.ajax("/api/BusinessTravel/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
 
                             var BusinessTravel = response.data[0];
-
-                            BusinessTravel.Closed = "Yes";
-                            BusinessTravel.Canceled = "Yes";
+                            BusinessTravel.Closed("Yes");
+                            BusinessTravel.DocStatus("Closed");
+                            BusinessTravel.Canceled("Yes");
 
                             Common.Utilities.ajax("/api/BusinessTravel/Delete", ko.toJSON(BusinessTravel), function (response) {
                                 if (response.RecordCount >= 1) {
 
                                     //gridView 加载数据
                                     self.BusinessTravelListGridView.dataLoading({
-                                        url: "api/BusinessTravel/GetBusinessTravels",
+                                        url: "api/BusinessTravel/GetRecords",
                                         model: myBusinessTravelModel.BusinessTravel,
                                         models: self.BusinessTravelList,
                                         data: {
@@ -176,28 +173,6 @@ define(['Enumerator', 'BusinessTravelModel', 'BusinessTravelViewModel'],
                 }
             }
 
-            //保存事件
-            self.saveEvent = function () { }
-
-            //添加事件
-            self.newEvent = function () {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        BusinessObjectName: "BusinessTravel",
-                        BusinessObjectType: BusinessTravelViewModel,
-                        html: "Views/BusinessTravel/BusinessTravel.html",
-                        Method: "New",//New And Search
-                        Models: self.BusinessTravelList,
-                        baseObject: null,
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
@@ -206,27 +181,8 @@ define(['Enumerator', 'BusinessTravelModel', 'BusinessTravelViewModel'],
                         if (Common.Utilities.isEmpty(columnName.Code)) {
                             app.message("请选择查询依据的字段名称");
                             return;
-                        }
-                        if (columnName.Code === 'ApproveStatus') {
-                            if (fieldValue === 'D') {
-                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
-                            }
-                            else if (fieldValue === 'S') {
-                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'Y', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
-                                conds.push({ FieldName: 'Closed', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'DocStatus', Operation: "CONTAIN", ConditionValue: 'O', Relationship: "AND" });
-                            }
-                            else {
-                                conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                            }
-                        } else {
-                            conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                        }
-                        //conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                        }                       
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
                     ko.utils.arrayForEach(conds, function (item, index) {
                         self.Conditions.push(item);
@@ -234,7 +190,7 @@ define(['Enumerator', 'BusinessTravelModel', 'BusinessTravelViewModel'],
                     //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.BusinessTravelListGridView.dataLoading({
-                        url: "api/BusinessTravel/GetBusinessTravels",
+                        url: "api/BusinessTravel/GetRecords",
                         model: myBusinessTravelModel.BusinessTravel,
                         models: self.BusinessTravelList,
                         data: {
@@ -256,7 +212,7 @@ define(['Enumerator', 'BusinessTravelModel', 'BusinessTravelViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.BusinessTravelListGridView.dataLoading({
-                        url: "api/BusinessTravel/GetBusinessTravels",
+                        url: "api/BusinessTravel/GetRecords",
                         model: myBusinessTravelModel.BusinessTravel,
                         models: self.BusinessTravelList,
                         data: {
@@ -271,47 +227,6 @@ define(['Enumerator', 'BusinessTravelModel', 'BusinessTravelViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
-
-            //根据指定的对象类型和对象内容，打开指定的单据
-            var openDocument = function (app, BusinessOrderType, baseObject) {
-                var registerModelId = app.newGuid(BusinessOrderType);
-                //注册业务模块
-                app.register({
-                    modelId: registerModelId,
-                    modelType: BusinessOrderType,//name
-                    htmlURL: "Views/" + BusinessOrderType + BusinessOrderType + ".html",
-                    factory: require(BusinessOrderType),
-                    initialize: function (mySelf) {
-                        mySelf.initialize();
-                    },
-                });
-                var args = {
-                    modelId: registerModelId,
-                    Method: "Search",//New And Search
-                    BaseObject: baseObject,
-                }
-                app["navigateTo" + BusinessOrderType](args);
-            }
-
-            //双击行显示对应的来源单据
-            self.sourceOrderdblClick = function (data, event) {
-                self.openOrder(data);
-
-            }
-
-            //双击行显示对应的资金主数据
-            self.statementdblClick = function (data, event) {
-                self.openOrder(data)
-            }
-
-            self.openOrder = function (line) {
-                var BusinessOrderType = line.BaseType();
-                var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "BusinessTravel") {
-                    args = { DocEntry: line.BaseEntry }
-                }
-                self.openDocument(app, BusinessOrderType, args);
             }
 
             //导出

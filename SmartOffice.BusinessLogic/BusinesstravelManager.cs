@@ -7,30 +7,15 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static MagicBox.BusinessLogic.Common;
 
 namespace SmartOffice.BusinessLogic
 {
+    /// <summary>
+    /// 差旅报销
+    /// </summary>
     public class BusinessTravelManager : DocumentData<BusinessTravel>
     {
-        /// <summary>
-        /// 请求列表
-        /// 根据当前用户获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
-        {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            var con = cri.Conditions.New();
-            con.FieldName = "CreatorId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = currentUserId;
-            con.Relationship = Relationship.AND;
-            var response = Search(cri);
-            return response;
-        }
-
 
         /// <summary>
         /// 获取当前用户未清的报销金额
@@ -61,7 +46,7 @@ namespace SmartOffice.BusinessLogic
         /// <param name="currentUserId">当前用户</param>
         /// <param name="flag">多态标志：1、作废    2、完结</param>
         /// <returns></returns>
-        public WebApiResponse Save(BusinessTravel Entity, int currentUserId, int flag)
+        public WebApiResponse Save(BusinessTravel Entity, int currentUserId, emSaveMethod method)
         {
             var parser = new BusinessObjectParser();
             parser.BeginTransaction();
@@ -70,6 +55,7 @@ namespace SmartOffice.BusinessLogic
                 var result = parser.Save(Entity);
                 if (result.ResultFlag)
                 {
+                    #region write back request order
                     var cri = new Criteria();
                     var con = cri.Conditions.New();
                     con.FieldName = "DocEntry";
@@ -78,53 +64,56 @@ namespace SmartOffice.BusinessLogic
                     con.ConditionValue = Entity.BaseEntry;
                     con.Relationship = Relationship.AND;
                     var searResult = parser.Search<IBusinessTravelRequest>(cri);
-                    if (!searResult.ResultFlag)
+                    if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
+                    #endregion
+                    var requestEntity = searResult.BusinessObjects.FirstOrDefault();
+                    #region 作废
+                    if (method == emSaveMethod.Canceled)
                     {
-                        throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
+                        requestEntity.FinalState = Enumerator.emFinalState.Delete;
+                        requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                     }
-                    var _Entity = searResult.BusinessObjects.FirstOrDefault();
-                    if (flag == 1)
+                    #endregion
+                    #region 完结
+                    if (method == emSaveMethod.Finish)
                     {
-                        (_Entity as BusinessTravelRequest).FinalState = Enumerator.emFinalState.Delete;
-                        (_Entity as BusinessTravelRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                    }
-                    if (flag == 2)
-                    {
-                        (_Entity as BusinessTravelRequest).FinalState = Enumerator.emFinalState.Finish;
-                        #region 有冲销借款，重新计算借款剩余情况
-                        if (_Entity.IsRepaymentBorrow == Enumerator.emYesOrNo.Yes)
+
+                        requestEntity.Attachments = Entity.Attachments;
+                        requestEntity.FinalState = Enumerator.emFinalState.Finish;
+
+                        #region 使用备用金
+                        if (Entity.PaymentType != Enumerator.emPaymentType.Company)
                         {
-                            foreach (var item in _Entity.BusinessTravelRequestRepaymentLines)
+                            PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), parser);
+                        }
+                        #endregion
+
+                        #region 有冲销借款，重新计算借款剩余情况
+                        if (requestEntity.IsRepaymentBorrow == Enumerator.emYesOrNo.Yes)
+                        {
+                            foreach (var item in requestEntity.BusinessTravelRequestRepaymentLines)
                             {
                                 #region 借款单回写
-                                var _entityBorrow = MagicBox.BusinessLogic.Common.GetBorrowInfo(item.BaseEntry, parser);
-                                if (_entityBorrow == null) { throw new Exception("查询借款对象为Null"); }
-                                if (String.IsNullOrEmpty(_entityBorrow.OpenAmount.ToString()))
+                                var borrowEntity = GetBorrowInfo(item.BaseEntry, parser);
+                                borrowEntity.OpenAmount -= item.Amount;
+                                if (borrowEntity.OpenAmount < 0)
                                 {
-                                    _entityBorrow.OpenAmount = Convert.ToDecimal("0");
+                                    throw new Exception("本次还款金额大于未还金额，请检查");
                                 }
-                                //if (String.IsNullOrEmpty(_entityBorrow.CloseAmount.ToString()))
-                                //{
-                                //    _entityBorrow.CloseAmount = Convert.ToDecimal("0");
-                                //}
-                                //_entityBorrow.CloseAmount = Convert.ToDecimal(_entityBorrow.CloseAmount) + Convert.ToDecimal(item.Amount);//已清金额
-                                _entityBorrow.OpenAmount = Convert.ToDecimal(_entityBorrow.Amount) - Convert.ToDecimal(_entityBorrow.OpenAmount);//未清金额
-                                if (_entityBorrow.OpenAmount <= 0)
+                                if (borrowEntity.OpenAmount == 0)
                                 {
-                                    //还款完成
-                                    //_entityBorrow.isBack = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                    _entityBorrow.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                                    _entityBorrow.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                    //_entityBorrow.ItemStatus = Enumerator.emItemStatus.Close;
+                                    borrowEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                    borrowEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                                 }
-                                var _retSaveBorrow = parser.Save<IBorrow>(_entityBorrow);
-                                if (_retSaveBorrow.ResultFlag == false) { throw new Exception("错误:" + _retSaveBorrow.ResultMessage); }
+                                var _retSaveBorrow = parser.Save<IBorrow>(borrowEntity);
+                                if (_retSaveBorrow.ResultFlag == false) throw new Exception("错误:" + _retSaveBorrow.ResultMessage);
                                 #endregion
                             }
                         }
                         #endregion
                     }
-                    var secResult = parser.Save<IBusinessTravelRequest>(_Entity);
+                    #endregion
+                    var secResult = parser.Save<IBusinessTravelRequest>(requestEntity);
                     if (!secResult.ResultFlag) { throw new Exception("错误:" + secResult.ResultMessage); }
                 }
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);

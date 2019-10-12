@@ -477,11 +477,11 @@
     <Content Include="Views\BusinessTravelRequest\BusinessTravelRequestList.html" />
     <Content Include="Views\BusinessTravelRequest\BusinessTravelRequestListViewModel.js" />
     <Content Include="Views\BusinessTravelRequest\BusinessTravelRequestViewModel.js" />
-    <Content Include="Views\BusinessTravel\Businesstravel.css" />
-    <Content Include="Views\BusinessTravel\Businesstravel.html" />
-    <Content Include="Views\BusinessTravel\BusinesstravelList.html" />
-    <Content Include="Views\BusinessTravel\BusinesstravelListViewModel.js" />
-    <Content Include="Views\BusinessTravel\BusinesstravelViewModel.js" />
+    <Content Include="Views\BusinessTravel\BusinessTravel.css" />
+    <Content Include="Views\BusinessTravel\BusinessTravel.html" />
+    <Content Include="Views\BusinessTravel\BusinessTravelList.html" />
+    <Content Include="Views\BusinessTravel\BusinessTravelListViewModel.js" />
+    <Content Include="Views\BusinessTravel\BusinessTravelViewModel.js" />
     <Content Include="Views\Common.js" />
     <Content Include="MagicBox.System\Company\CompanyList.html" />
     <Content Include="MagicBox.System\Company\CompanyListViewModel.js" />

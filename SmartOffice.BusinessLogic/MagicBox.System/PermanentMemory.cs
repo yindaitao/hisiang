@@ -182,10 +182,16 @@ namespace MagicBox.BusinessLogic
                                         var newLine = newObj.BusinessTravelLines.New();
                                         newLine.LineNum = oldLine.LineNum;
                                         newLine.Remarks = oldLine.Remarks;
+                                        newLine.DetailType = oldLine.DetailType;
+                                        newLine.DocDateStart = oldLine.DocDateStart;
+                                        newLine.DocDateArrive = oldLine.DocDateArrive;
+                                        newLine.StartPlace = oldLine.StartPlace;
+                                        newLine.ArrivePlace = oldLine.ArrivePlace;
+                                        newLine.TrafficType = oldLine.TrafficType;
                                         newLine.Amount = oldLine.Amount;
+                                        newLine.Count = oldLine.Count;
                                         newLine.DocDate = oldLine.DocDate;
                                         newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
-                                        newLine.Count = oldLine.Count;
                                         newLine.VatCode = oldLine.VatCode;
                                         newLine.VatRate = oldLine.VatRate;
                                         newLine.Currency = oldLine.Currency;
