@@ -7,12 +7,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 差旅费报销冲销借款明细集合
+    /// 差旅报销冲销借款明细集合
     /// </summary>
     public class BusinessTravelRepaymentLines : BusinessObjectListBase<IBusinessTravel, BusinessTravelRepaymentLine>, IBusinessTravelRepaymentLines
     {
         /// <summary>
-        /// 差旅费报销冲销借款明细集合构造函数
+        /// 差旅报销冲销借款明细集合构造函数
         /// </summary>
         public BusinessTravelRepaymentLines(IBusinessTravel parent)
             : base(parent)
