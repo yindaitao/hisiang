@@ -8,12 +8,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 预支申请
+    /// 消耗申请
     /// </summary>
     public class AdvancePayRequest : BusinessObjectBase, IAdvancePayRequest
     {
         /// <summary>
-        /// 预支申请
+        /// 消耗申请
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
 		[PropertyMapping(PropertyType = true, TableName = "AdvancePayRequest")]
@@ -657,26 +657,26 @@ namespace SmartOffice.Models
         #region Collection
         
         /// <summary>
-        /// 预支申请-权限用户集合
+        /// 消耗申请-权限用户集合
         /// </summary>
         private IAdvancePayRequestOriginators _AdvancePayRequestOriginators;
         /// <summary>
-        /// 预支申请-权限用户集合
+        /// 消耗申请-权限用户集合
         /// </summary>
         public IAdvancePayRequestOriginators AdvancePayRequestOriginators { get { return _AdvancePayRequestOriginators; } }
         
         /// <summary>
-        /// 预支申请明细集合
+        /// 消耗申请明细集合
         /// </summary>
         private IAdvancePayRequestLines _AdvancePayRequestLines;
         /// <summary>
-        /// 预支申请明细集合
+        /// 消耗申请明细集合
         /// </summary>
         public IAdvancePayRequestLines AdvancePayRequestLines { get { return _AdvancePayRequestLines; } }
         
         #endregion
         /// <summary>
-        /// 预支申请构造函数
+        /// 消耗申请构造函数
         /// </summary>
         public AdvancePayRequest()
         {

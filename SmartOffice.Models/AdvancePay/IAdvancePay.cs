@@ -5,7 +5,7 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 预支申请
+    /// 消耗申请
     /// </summary>
     public interface IAdvancePay : IBusinessObjectBase , IDocument
     {
@@ -265,12 +265,12 @@ namespace SmartOffice.Models
         #region Collection
 
         /// <summary>
-        /// 预支申请-权限用户集合
+        /// 消耗申请-权限用户集合
         /// </summary>
         IAdvancePayOriginators AdvancePayOriginators { get; }
 		
         /// <summary>
-        /// 预支申请明细集合
+        /// 消耗申请明细集合
         /// </summary>
         IAdvancePayLines AdvancePayLines { get; }
 		

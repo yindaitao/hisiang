@@ -5,7 +5,7 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 预支申请-权限用户
+    /// 消耗申请-权限用户
     /// </summary>
     public interface IAdvancePayRequestOriginator : IBusinessObjectBase , IDocumentLine
     {

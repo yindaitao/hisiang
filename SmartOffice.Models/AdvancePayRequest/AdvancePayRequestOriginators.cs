@@ -7,12 +7,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 预支申请-权限用户集合
+    /// 消耗申请-权限用户集合
     /// </summary>
     public class AdvancePayRequestOriginators : BusinessObjectListBase<IAdvancePayRequest, AdvancePayRequestOriginator>, IAdvancePayRequestOriginators
     {
         /// <summary>
-        /// 预支申请-权限用户集合构造函数
+        /// 消耗申请-权限用户集合构造函数
         /// </summary>
         public AdvancePayRequestOriginators(IAdvancePayRequest parent)
             : base(parent)

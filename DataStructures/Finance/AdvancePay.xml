@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <DataStructure>
   <TableStructure>
-    <Table  Name="AdvancePay" Description="预支申请" Type="Document"  ClassName="AdvancePay">
+    <Table  Name="AdvancePay" Description="消耗申请" Type="Document"  ClassName="AdvancePay">
       <Field Name="DocEntry" Description="单据编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="DocNum" Description="单据编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -147,7 +147,7 @@
       <Field Name="ExchangeLossesOrderNo" Description="汇兑损益凭证号" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
     </Table>
-    <Table Name="AdvancePayLine" Description="预支申请明细" Type="DocumentLine"  ClassName="AdvancePayLine" CollectionClassName="AdvancePayLines">
+    <Table Name="AdvancePayLine" Description="消耗申请明细" Type="DocumentLine"  ClassName="AdvancePayLine" CollectionClassName="AdvancePayLines">
       <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="LineNum" Description="行号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ObjType" Description="对象" DbType="nvarchar(30)" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -190,7 +190,7 @@
       <Field Name="OpenTotalCount" Description="剩余可消耗数量" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="ItemName" Description="单项名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
     </Table>
-    <Table Name="AdvancePayOriginator" Description="预支申请-权限用户" Type="DocumentLine"  ClassName="AdvancePayOriginator" CollectionClassName="AdvancePayOriginators">
+    <Table Name="AdvancePayOriginator" Description="消耗申请-权限用户" Type="DocumentLine"  ClassName="AdvancePayOriginator" CollectionClassName="AdvancePayOriginators">
       <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="LineNum" Description="行号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ObjType" Description="对象" DbType="nvarchar(30)" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -227,7 +227,7 @@
     </Table>
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="AdvancePay" ObjectName="预支申请" TableName="AdvancePay" NameSpace="AdvancePay" IsLog="Yes">
+    <Object ObjectType="Document" ObjectCode="AdvancePay" ObjectName="消耗申请" TableName="AdvancePay" NameSpace="AdvancePay" IsLog="Yes">
       <ChildTables>
         <ChildTable ParentTableName="AdvancePay" ChildTableName="AdvancePayOriginator">
           <RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>

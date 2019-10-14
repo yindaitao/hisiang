@@ -267,7 +267,7 @@ define([
                         });
                         break;
                     case "AdvancePayRequestList":
-                        //预支申请
+                        //消耗申请
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -291,7 +291,7 @@ define([
                         });
                         break;
                     case "DataDictionary":
-                        //预支申请
+                        //消耗申请
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,

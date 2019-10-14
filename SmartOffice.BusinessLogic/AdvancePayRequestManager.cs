@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 预支申请管理
+    /// 消耗申请管理
     /// </summary>
     public class AdvancePayRequestManager : DocumentData<AdvancePayRequest>
     {

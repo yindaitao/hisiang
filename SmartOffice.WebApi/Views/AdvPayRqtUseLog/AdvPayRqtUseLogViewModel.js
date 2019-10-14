@@ -344,7 +344,7 @@ define(['Enumerator', 'AdvPayRqtUseLogModel', 'ChooseFormList', 'AdvancePayReque
                                 //保存
                                 self.DoSave();
                             } else {
-                                toastr.warning("获取预支申请单失败"); return false;
+                                toastr.warning("获取消耗申请单失败"); return false;
                             }
                         }, function (error) {
                             throw error;

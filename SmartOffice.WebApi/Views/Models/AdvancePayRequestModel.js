@@ -1,6 +1,6 @@
 /**************************************************************
     MagicBox自动生成
-    "AdvancePayRequest" - 预支申请
+    "AdvancePayRequest" - 消耗申请
 ***************************************************************/
 require.config({
     //版本号
@@ -17,7 +17,7 @@ define([], function () {
         //Model状态
         myModel.Status = ko.observable(false);
 
-        //预支申请-权限用户
+        //消耗申请-权限用户
         myModel.AdvancePayRequestOriginator = function (entity) {
             var self = this;
 
@@ -300,7 +300,7 @@ define([], function () {
             /***************************************************************************/
         };
 
-        //预支申请明细
+        //消耗申请明细
         myModel.AdvancePayRequestLine = function (entity) {
             var self = this;
 
@@ -614,7 +614,7 @@ define([], function () {
         };
 
 
-        //预支申请
+        //消耗申请
         myModel.AdvancePayRequest = function (entity) {
             var self = this;
 
@@ -1509,7 +1509,7 @@ define([], function () {
 
             /***************************************************************************/
 
-            //预支申请-权限用户 - 集合
+            //消耗申请-权限用户 - 集合
             self.AdvancePayRequestOriginators = ko.observableArray(Common.Utilities.arrayModelmapping(entity.AdvancePayRequestOriginators, myModel.AdvancePayRequestOriginator));
             self.AdvancePayRequestOriginators.subscribe(function (oldValue) {
                 //todo
@@ -1529,7 +1529,7 @@ define([], function () {
                 }
             }, self.AdvancePayRequestOriginators);
 
-            //预支申请明细 - 集合
+            //消耗申请明细 - 集合
             self.AdvancePayRequestLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.AdvancePayRequestLines, myModel.AdvancePayRequestLine));
             self.AdvancePayRequestLines.subscribe(function (oldValue) {
                 //todo
