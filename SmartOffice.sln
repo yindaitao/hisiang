@@ -29,7 +29,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\Base_DataDictionaryDetail.xml = DataStructures\Base_DataDictionaryDetail.xml
 		DataStructures\BusinessPartner.xml = DataStructures\BusinessPartner.xml
 		DataStructures\CardType.xml = DataStructures\CardType.xml
-		DataStructures\Company.xml = DataStructures\Company.xml
 		DataStructures\CompanyHistory.xml = DataStructures\CompanyHistory.xml
 		DataStructures\CompanyReview.xml = DataStructures\CompanyReview.xml
 		DataStructures\Contract.xml = DataStructures\Contract.xml
