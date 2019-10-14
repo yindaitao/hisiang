@@ -4,6 +4,20 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
+
+    //金额数量管理
+    emAdvanceType: ko.observableArray([
+        { Code: "Amount", Name: "金额", },
+        { Code: "Quantity", Name: "数量", },
+    ]),
+
+    //使用范围
+    emUsedLimit: ko.observableArray([
+        { Code: "Public", Name: "公用", },
+        { Code: "Department", Name: "指定部门", },
+        { Code: "User", Name: "指定人员", },
+    ]),
+
     //车辆归属
     emVehicleBelong: ko.observableArray([
         { Code: "Private", Name: "私有车辆", },
@@ -201,7 +215,7 @@ var Enumerator = {
         { Code: "Male", Name: "男", },
         { Code: "Female", Name: "女", },
     ]),
-    
+
     //最终状态类型
     emFinalState: ko.observableArray([
         { Code: "Waitting", Name: "未完结", },

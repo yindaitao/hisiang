@@ -25,7 +25,9 @@
         DataDictionaryListViewModel: "Views/DataDictionary/DataDictionaryListViewModel",
         AdvPayRqtUseLogListViewModel: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogListViewModel",
         MeetingRoomListViewModel: "Views/MeetingRoom/MeetingRoomListViewModel",
-        BankListViewModel: "Views/Bank/BankListViewModel"
+        BankListViewModel: "Views/Bank/BankListViewModel",
+        PettyCashListViewModel: "Views/PettyCash/PettyCashListViewModel",
+        DepleteListViewModel: "Views/Deplete/DepleteListViewModel"
     }
 });
 define([
@@ -53,6 +55,8 @@ define([
     'AdvPayRqtUseLogListViewModel',
     "MeetingRoomListViewModel",
     "BankListViewModel",
+    "PettyCashListViewModel",
+    "DepleteListViewModel",
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -78,7 +82,9 @@ define([
     DataDictionaryListViewModel,
     AdvPayRqtUseLogListViewModel,
     MeetingRoomListViewModel,
-    BankListViewModel) {
+    BankListViewModel,
+    PettyCashListViewModel,
+    DepleteListViewModel) {
         return new function () {
             var self = this;
 
@@ -146,18 +152,6 @@ define([
                             TaskType: "BacklogList"
                         });
                         break;
-                    //case "ExpendType":
-                    //    //支出类型
-                    //    app.register({
-                    //        modelId: modelId,
-                    //        modelType: ModelCode,
-                    //        htmlURL: "Views/ExpendType/ExpendTypeList.html",
-                    //        factory: ExpendTypeListViewModel,
-                    //        initialize: function (mySelf) {
-                    //            mySelf.initialize();
-                    //        }
-                    //    });
-                    //    break;
                     case "CostType":
                         //费用类型
                         app.register({
@@ -171,7 +165,7 @@ define([
                         });
                         break;
                     case "Vat":
-                        //税
+                        //税码
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -243,7 +237,7 @@ define([
                         });
                         break;
                     case "RepaymentRequestList":
-                        //线下还款申请
+                        //还款申请
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -255,7 +249,7 @@ define([
                         });
                         break;
                     case "RepaymentList":
-                        //还款单(财务)
+                        //还款单
                         app.register({
                             modelId: modelId,
                             modelType: ModelCode,
@@ -285,18 +279,6 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/AdvancePay/AdvancePayList.html",
                             factory: AdvancePayListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "DataDictionary":
-                        //消耗申请
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/DataDictionary/DataDictionaryList.html",
-                            factory: DataDictionaryListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }
@@ -361,6 +343,30 @@ define([
                                 mySelf.initialize("OpenPaymentList");
                             },
                             TaskType: "OpenPaymentList"
+                        });
+                        break;
+                    case "PettyCashList":
+                        //备用金管理
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/PettyCash/PettyCashList.html",
+                            factory: PettyCashListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "DepleteList":
+                        //消耗管理
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Deplete/DepleteList.html",
+                            factory: DepleteListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
                         });
                         break;
                     default:

@@ -1,0 +1,62 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">备用金账户列表</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="PettyCashList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
+                                            ,searchEvent:searchEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="PettyCashList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="60" data-field="PettyCashCode">账户编码</th>
+                                            <th width="180" data-field="PettyCashName">账户名称</th>
+                                            <th width="80" data-field="Balance">余额</th>
+                                            <th width="60" data-field="Creator">创建人</th>
+                                            <th width="80" data-field="CreateDate">创建时间</th>
+                                            <th width="120" data-field="Remarks">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:PettyCashList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <td width="60">
+                                                <a href="#" data-bind="text:PettyCashCode,click:$parent.showDetail"></a>
+                                            </td>
+
+                                            <td width="180" data-bind="text:PettyCashName"></td>
+                                            <td width="80" data-bind="text:Balance"></td>
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="80" data-bind="text:CreateDate"></td>
+                                            <td width="120" data-bind="text:Remarks"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

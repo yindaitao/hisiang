@@ -74,7 +74,7 @@ namespace SmartOffice.Controllers.Tests
             request.Remarks = "ddddddd";
 
             var manager = new ReimbursementRequestManager();
-            var result = manager.Update(request as ReimbursementRequest, 20);
+            var result = manager.Save(request as ReimbursementRequest, 20);
 
             Assert.IsTrue(result.RecordCount == 1);
 

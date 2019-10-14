@@ -78,7 +78,7 @@ namespace SmartOffice.BusinessLogic
                     #region 备用金入账
                     if (entity.PaymentType != Enumerator.emPaymentType.Company)
                     {
-                        PettyCashIn(entity.BankCode, entity.Amount, entity.ObjectType, entity.DocEntry.ToString(), parser);
+                        PettyCashIn(entity.BankCode, entity.Amount, entity.ObjectType, entity.DocEntry.ToString(),currentUserId, parser);
                     }
                     #endregion
                 }

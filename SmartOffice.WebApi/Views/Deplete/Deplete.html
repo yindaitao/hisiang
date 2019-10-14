@@ -1,0 +1,272 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">借款申请</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="Deplete-frame">
+                        <div class="row">
+                            <!--ko if:Deplete.Canceled()!=='Yes'-->
+                            <div class="col-sm-6">
+                                <!-- ko if:Deplete.Approve()!=="Yes"||(Deplete.Approve()==="Yes"&&Deplete.ApproveStatus()==='Rejected'&&ApproveFlag()===false&&canEditData()===false) -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!-- /ko -->
+                            </div>
+                            <!-- /ko -->
+                            <!--ko if:Deplete.Canceled()==='Yes'-->
+                            <div class="col-sm-6"></div>
+                            <!-- /ko -->
+                            <div class="col-sm-3">
+                                <!-- ko if:(Deplete.Canceled()==='Yes'||Deplete.FinalState()==='Delete')-->
+                                <span class="label label-danger label-tag-lg">已作废</span>
+                                <!-- /ko -->
+                                <!-- ko if:(Deplete.Approve()==="Yes"&&Deplete.FinalState()==='Waitting') -->
+                                <!-- ko if:Deplete.Approve()==="Yes"&&Deplete.ApproveStatus()==='Pending'&&Deplete._IsApproving()!='Yes' -->
+                                <span class="label label-info label-tag-lg">待审核</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if:Deplete.Approve()==='Yes'&&Deplete.ApproveStatus()==='Pending'&&Deplete._IsApproving()==='Yes' -->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if: (Deplete.Closed()==='Yes' && Deplete.DocStatus()==='Close')-->
+                                <span class="label label-success label-tag-lg">审批完成</span>
+                                <span data-bind="text:Deplete.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!-- /ko -->
+                                <!-- ko if: Deplete.ApproveStatus()==='Rejected'&&(Deplete.Closed()==='No' && Deplete.DocStatus()==='Open') -->
+                                <span class="label label-danger label-tag-lg">已拒绝</span>
+                                <span data-bind="text:Deplete.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!-- ko if:Deplete.FinalState()==='Finish' -->
+                                <span class="label label-success label-tag-lg">已结案</span>
+                                <span data-bind="text:Deplete.ApproveComments"></span>
+                                <!-- /ko -->
+                            </div>
+                            <!--ko if:Deplete.ApprovalCount()>=2 -->
+                            <div class="col-sm-3">
+                                <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:Deplete.ApprovalCount()"></span>次审批</span>
+                            </div>
+                            <!-- /ko -->
+                        </div>
+                        <hr>
+                        <div class="row" data-bind="allDisable:OrderDisable">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">单据号</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Deplete.DocEntry,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">还款日期</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:Deplete.BackDate,bindTitle:'还款日期'"></my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">费用类型</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:Deplete.CostTypeName
+                                                                   ,bindTitle:'费用类型'
+                                                                   ,selectEvent:selectCostTypeNameEvent.bind(Deplete,Deplete,null)
+                                                                   ,changedEvent:changeCostTypeNameEvent.bind(Deplete,Deplete)"></my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">所属公司</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:Deplete.InvCompanyName,bindTitle:'所属公司'
+                                                                   ,selectEvent:selectCompanyEvent.bind(Deplete,Deplete,null)
+                                                                    ,changedEvent:changeCompanyEvent.bind(Deplete,Deplete)"></my-inputselectbox>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">所属部门</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:Deplete.InvOrganizationName
+                                                                   ,bindTitle:'所属部门'
+                                                                   ,selectEvent:selectDepartmentEvent.bind(Deplete,Deplete,null)
+                                                                   ,changedEvent:changeDepartmentEvent.bind(Deplete,Deplete)"></my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">借款金额</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-text input-xs isnumber" type="text" placeholder="借款金额" data-bind="value:Deplete.Amount,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">支付方式</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <select id="_payType" class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:Deplete.PayType
+                                                        ,optionsCaption:'请选择'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <!-- ko if:Deplete.IsPettyCash()==="Yes" -->
+                                    <div class="row">
+                                        <div class="col-sm-3 text-right">
+                                            <label class="control-label">备用金账户</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <div class="input-class">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:Deplete.PettyCashName
+                                                                   ,bindTitle:'备用金账户'
+                                                                   ,selectEvent:selectPettyCashNameEvent.bind(Deplete,Deplete,null)
+                                                                   ,changedEvent:changePettyCashNameEvent.bind(Deplete,Deplete)
+                                                                   ,enable:OrderDisable()===false"></my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- /ko -->
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">备注</label>
+                                    </div>
+                                    <div class="col-sm-11">
+                                        <div class="input-class">
+                                            <textarea class="form-control input-xs" rows="4" data-bind="value:Deplete.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'
+                                                                ,visible:Common.Utilities.isEmpty(Deplete.Attachments())===false}"
+                                                  params="element:'HtmlStringTemplate-imgshow'
+                                                                ,bindField:Deplete.Attachments"></my-imageshow>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="row" data-bind="visible:WriteOffForBorrowList().length>0">
+                                <label>借款冲销明细合计(CNY):</label><span style="color:red;" data-bind="text:sum.amount()"></span>
+                            </div>
+                            <hr />
+                            <div class="row" data-bind="visible:WriteOffForBorrowList().length>0">
+                                <div id="HtmlStringTemplate-gridview" class="WriteOffForBorrows-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="100">冲销单据类型</th>
+                                                <th width="120">单据编号</th>
+                                                <th width="150">单据日期</th>
+                                                <th width="100">偿还金额</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:WriteOffForBorrowList">
+                                            <tr>
+                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                <td width="100" data-bind="text:ObjectType"></td>
+                                                <td width="120" data-bind="text:DocEntry"></td>
+                                                <td width="150" data-bind="text:CreateDate"></td>
+                                                <td width="100" data-bind="text:Amount"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Deplete.Creator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Deplete.CreateDate,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Deplete.Updator,disable:true">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Deplete.UpdateDate,disable:true">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

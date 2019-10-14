@@ -71,8 +71,9 @@ namespace MagicBox.BusinessLogic
         /// <param name="ObjectType"></param>
         /// <param name="DocEntry"></param>
         /// <param name="parser"></param>
-        public static void PettyCashIn(string BankCode, decimal Amount, string ObjectType, string DocEntry, BusinessObjectParser parser)
+        public static void PettyCashIn(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser)
         {
+            var user = UserManager.GetUser(CurrentUserId);
             #region 备用金账户
             var criPC = new Criteria();
             var conPC = criPC.Conditions.New();
@@ -85,6 +86,9 @@ namespace MagicBox.BusinessLogic
             if (pettyCash == null)
             {
                 pettyCash = new PettyCash();
+                pettyCash.CreatorId = user.UserId;
+                pettyCash.CreateDate = DateTime.Now;
+                pettyCash.CompanyId = user.CompanyId;
                 pettyCash.PettyCashCode = BankCode;
             }
             pettyCash.Balance += Amount;
@@ -93,6 +97,9 @@ namespace MagicBox.BusinessLogic
             #endregion
             #region 备用金明细
             var pettyCashDetail = new PettyCashDetails();
+            pettyCashDetail.CreatorId = user.UserId;
+            pettyCashDetail.CreateDate = DateTime.Now;
+            pettyCashDetail.CompanyId = user.CompanyId;
             pettyCashDetail.BaseType = ObjectType;
             pettyCashDetail.BaseEntry = DocEntry;
             pettyCashDetail.PettyCashCode = pettyCash.PettyCashCode;
@@ -111,8 +118,9 @@ namespace MagicBox.BusinessLogic
         /// <param name="ObjectType"></param>
         /// <param name="DocEntry"></param>
         /// <param name="parser"></param>
-        public static void PettyCashOut(string BankCode, decimal Amount, string ObjectType, string DocEntry, BusinessObjectParser parser)
+        public static void PettyCashOut(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser)
         {
+            var user = UserManager.GetUser(CurrentUserId);
             #region 备用金账户
             var criPC = new Criteria();
             var conPC = criPC.Conditions.New();
@@ -130,6 +138,9 @@ namespace MagicBox.BusinessLogic
             #endregion
             #region 备用金明细
             var pettyCashDetail = new PettyCashDetails();
+            pettyCashDetail.CreatorId = user.UserId;
+            pettyCashDetail.CreateDate = DateTime.Now;
+            pettyCashDetail.CompanyId = user.CompanyId;
             pettyCashDetail.BaseType = ObjectType;
             pettyCashDetail.BaseEntry = DocEntry;
             pettyCashDetail.PettyCashCode = pettyCash.PettyCashCode;

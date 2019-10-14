@@ -124,6 +124,14 @@
     <Compile Include="DataDictionary\IBase_DataDictionary.cs" />
     <Compile Include="DataDictionary\IBase_DataDictionaryDetail.cs" />
     <Compile Include="Data\Enumerator.cs" />
+    <Compile Include="DepleteDetails\DepleteDetails.cs" />
+    <Compile Include="DepleteDetails\IDepleteDetails.cs" />
+    <Compile Include="Deplete\Deplete.cs" />
+    <Compile Include="Deplete\DepleteOriginator.cs" />
+    <Compile Include="Deplete\DepleteOriginators.cs" />
+    <Compile Include="Deplete\IDeplete.cs" />
+    <Compile Include="Deplete\IDepleteOriginator.cs" />
+    <Compile Include="Deplete\IDepleteOriginators.cs" />
     <Compile Include="ExtraWork\ExtraWork.cs" />
     <Compile Include="ExtraWork\IExtraWork.cs" />
     <Compile Include="Goout\Goout.cs" />

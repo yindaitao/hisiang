@@ -8,6 +8,43 @@ namespace SmartOffice
 {
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
+
+        /// <summary>
+        /// 金额数量管理
+        /// </summary>
+        public enum emAdvanceType
+        {
+
+            [Value("A")]
+            [Description("金额")]
+            Amount,
+
+            [Value("Q")]
+            [Description("数量")]
+            Quantity,
+
+        }
+
+        /// <summary>
+        /// 使用范围
+        /// </summary>
+        public enum emUsedLimit
+        {
+
+            [Value("C")]
+            [Description("公用")]
+            Public,
+
+            [Value("O")]
+            [Description("指定部门")]
+            Department,
+
+            [Value("P")]
+            [Description("指定人员")]
+            User,
+
+        }
+
         /// <summary>
         /// 车辆归属
         /// </summary>

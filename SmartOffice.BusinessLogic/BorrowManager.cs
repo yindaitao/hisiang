@@ -120,13 +120,13 @@ namespace SmartOffice.BusinessLogic
                     #region 备用金入账
                     if (Entity.IsPettyCash == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                     {
-                        PettyCashIn(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), parser);
+                        PettyCashIn(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser);
                     }
                     #endregion
                     #region 使用备用金
                     if (Entity.PaymentType != Enumerator.emPaymentType.Company)
                     {
-                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), parser);
+                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser);
                     }
                     #endregion
                 }
