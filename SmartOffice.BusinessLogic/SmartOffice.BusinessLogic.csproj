@@ -81,7 +81,9 @@
     <Compile Include="AdvancePayRequestManager.cs" />
     <Compile Include="AdvPayRqtUseLogManager.cs" />
     <Compile Include="BacklogManager.cs" />
+    <Compile Include="DepleteDetailsManager.cs" />
     <Compile Include="PettyCashDetailsManager.cs" />
+    <Compile Include="DepleteManager.cs" />
     <Compile Include="PettyCashManager.cs" />
     <Compile Include="WriteOffForBorrowManager.cs" />
     <Compile Include="BusinessTravelManager.cs" />

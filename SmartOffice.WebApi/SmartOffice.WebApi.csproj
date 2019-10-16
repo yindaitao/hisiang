@@ -806,6 +806,8 @@
     <Compile Include="Controllers\AdvancePayRequestController.cs" />
     <Compile Include="Controllers\AdvPayRqtUseLogController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
+    <Compile Include="Controllers\DepleteController.cs" />
+    <Compile Include="Controllers\DepleteDetailsController.cs" />
     <Compile Include="Controllers\PettyCashDetailsController.cs" />
     <Compile Include="Controllers\PettyCashController.cs" />
     <Compile Include="Controllers\WriteOffForBorrowController.cs" />

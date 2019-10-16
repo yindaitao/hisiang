@@ -137,42 +137,17 @@ define(['Enumerator', 'DepleteModel', 'DepleteViewModel'],
                             app.message("请选择查询依据的字段名称");
                             return;
                         }
-                        if (columnName.Code === 'ApproveStatus') {
-                            if (fieldValue === 'D') {
-                                conds.push({ FieldName: 'Approve', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "EQUAL", ConditionValue: 'W', Relationship: "AND" });
-                            }
-                            else if (fieldValue === 'S') {
-                                conds.push({ FieldName: 'Approve', Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "EQUAL", ConditionValue: 'W', Relationship: "AND" });
-                                conds.push({ FieldName: 'Closed', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'DocStatus', Operation: "EQUAL", ConditionValue: 'O', Relationship: "AND" });
-                                conds.push({ FieldName: '_IsApproving', Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
-                            }
-                            else if (fieldValue === 'P') {
-                                conds.push({ FieldName: 'Approve', Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "EQUAL", ConditionValue: 'W', Relationship: "AND" });
-                                conds.push({ FieldName: 'Closed', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'DocStatus', Operation: "EQUAL", ConditionValue: 'O', Relationship: "AND" });
-                                conds.push({ FieldName: '_IsApproving', Operation: "NOT_EQUAL", ConditionValue: 'Y', Relationship: "AND" });
-                            }
-                            else {
-                                conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
-                            }
-                        } else {
-                            conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
-                        }
+
+                        conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
+
                     }
                     ko.utils.arrayForEach(conds, function (item, index) {
                         self.Conditions.push(item);
                     });
-                    //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+
                     //gridView 加载数据
                     self.DepleteListGridView.dataLoading({
-                        url: "api/Deplete/GetDeplete",
+                        url: "api/Deplete/GetRecords",
                         model: myDepleteModel.Deplete,
                         models: self.DepleteList,
                         data: {
@@ -194,7 +169,7 @@ define(['Enumerator', 'DepleteModel', 'DepleteViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.DepleteListGridView.dataLoading({
-                        url: "api/Deplete/GetDeplete",
+                        url: "api/Deplete/GetRecords",
                         model: myDepleteModel.Deplete,
                         models: self.DepleteList,
                         data: {
