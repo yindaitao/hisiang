@@ -70,6 +70,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.PayType = request.PayType;
                                     newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
                                     newObj.ReimbursementAmount = request.ReimbursementAmount;
+                                    newObj.OpenReimbursementAmount = newObj.ReimbursementAmount;
                                     newObj.WriteOffAmount = request.WriteOffAmount;
                                     newObj.Amount = request.Amount;
                                     newObj.BPCode = request.BPCode;
@@ -79,6 +80,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.Currency = request.Currency;
                                     newObj.InvCompanyId = request.InvCompanyId;
                                     newObj.InvOrganizationCode = request.InvOrganizationCode;
+                                    newObj.IsDepleteMangement = request.IsDepleteMangement;
 
                                     foreach (var oldLine in request.ReimbursementRequestLines)
                                     {

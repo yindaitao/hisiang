@@ -176,6 +176,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String Attachments { get; set; }
 
+        /// <summary>
+        /// 是否数量管理
+        /// </summary>
+        Enumerator.emYesOrNo IsDepleteMangement { get; set; }
+
         #endregion
         #region Collection
 

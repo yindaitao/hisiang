@@ -528,6 +528,17 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 是否数量管理
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsDepleteMangement", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsDepleteMangement
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsDepleteMangement"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsDepleteMangement", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
