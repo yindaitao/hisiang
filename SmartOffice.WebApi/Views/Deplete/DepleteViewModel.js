@@ -568,7 +568,8 @@ define(['Enumerator', 'DepleteModel'],
                                     fields: [
                                         { name: "DocEntry", description: "单据号", width: 80 },
                                         { name: "CostTypeName", description: "报销类型", width: 100 },
-                                        { name: "ReimbursementAmount", description: "金额", width: 100 },
+                                        { name: "ReimbursementAmount", description: "金额", width: 80 },
+                                        { name: "OpenReimbursementAmount", description: "未清金额", width: 80 },
                                         { name: "DocDate", description: "报销日期", width: 100 },
                                         { name: "InvCompanyName", description: "所属公司", width: 100 },
                                         { name: "InvOrganizationName", description: "所属部门", width: 100 },
@@ -584,6 +585,7 @@ define(['Enumerator', 'DepleteModel'],
                                     myself.CostTypeCode = ko.observable(entity.CostTypeCode);
                                     myself.CostTypeName = ko.observable(entity.CostTypeName);
                                     myself.ReimbursementAmount = ko.observable(entity.ReimbursementAmount);
+                                    myself.OpenReimbursementAmount = ko.observable(entity.OpenReimbursementAmount);
                                     myself.DocDate = ko.observable(entity.DocDate);
                                     myself.InvCompanyName = ko.observable(entity.InvCompanyName);
                                     myself.InvOrganizationName = ko.observable(entity.InvOrganizationName);
@@ -596,7 +598,7 @@ define(['Enumerator', 'DepleteModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.BaseType(selectedData.ObjectType);
                                     obj.BaseEntry(selectedData.DocEntry);
-                                    obj.Amount(selectedData.ReimbursementAmount);
+                                    obj.Amount(selectedData.OpenReimbursementAmount);
                                     obj.OpenAmount(obj.Amount());
                                     obj.CostTypeCode(selectedData.CostTypeCode);
                                     obj.CostTypeName(selectedData.CostTypeName);
@@ -652,7 +654,7 @@ define(['Enumerator', 'DepleteModel'],
                                 if (response.RecordCount === 1) {
                                     obj.BaseType(response.data[0].ObjectType);
                                     obj.BaseEntry(response.data[0].DocEntry);
-                                    obj.Amount(response.data[0].ReimbursementAmount);
+                                    obj.Amount(response.data[0].OpenReimbursementAmount);
                                     obj.OpenAmount(obj.Amount());
                                     obj.CostTypeName(response.data[0].CostTypeCode);
                                     obj.CostTypeName(response.data[0].CostTypeName);

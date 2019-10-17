@@ -23,12 +23,12 @@
 
                             </div>
                             <!-- /ko -->
-                            <!--ko if:Deplete.Canceled()==='Yes'-->
-                            <div class="col-sm-6"></div>
-                            <!-- /ko -->
-                            <div class="col-sm-3">
-                                <!-- ko if:Deplete.DocStatus()==='Finish' -->
+                            <div class="col-sm-3 col-sm-offset-3">
+                                <!-- ko if:Deplete.Canceled()==='No' && Deplete.DocStatus()==='Finish' -->
                                 <span class="label label-success label-tag-lg">已结案</span>
+                                <!-- /ko -->
+                                <!-- ko if:Deplete.Canceled()==='Yes' -->
+                                <span class="label label-success label-tag-lg">已作废</span>
                                 <!-- /ko -->
                             </div>
                         </div>
@@ -223,7 +223,7 @@
                                         </div>
                                     </div>
                                     <div class="row" data-bind="visible:Deplete.UsedLimit()!=='Public'">
-                                        
+
                                         <hr />
                                         <div class="row">
                                             <div class="row">
@@ -303,7 +303,7 @@
                                     </div>
                                 </div>
                             </div>
-                           
+
 
                         </div>
 
