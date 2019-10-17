@@ -22,12 +22,13 @@
         AdvancePayRequestListViewModel: "Views/AdvancePayRequest/AdvancePayRequestListViewModel",
         AdvancePayListViewModel: "Views/AdvancePay/AdvancePayListViewModel",
         test4devrListViewModel: "Views/test4devr/test4devrListViewModel",
-        DataDictionaryListViewModel: "Views/DataDictionary/DataDictionaryListViewModel",
+        //DataDictionaryListViewModel: "Views/DataDictionary/DataDictionaryListViewModel",
         AdvPayRqtUseLogListViewModel: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogListViewModel",
         MeetingRoomListViewModel: "Views/MeetingRoom/MeetingRoomListViewModel",
         BankListViewModel: "Views/Bank/BankListViewModel",
         PettyCashListViewModel: "Views/PettyCash/PettyCashListViewModel",
-        DepleteListViewModel: "Views/Deplete/DepleteListViewModel"
+        DepleteListViewModel: "Views/Deplete/DepleteListViewModel",
+        DepleteDetailsListViewModel: "Views/DepleteDetails/DepleteDetailsListViewModel",
     }
 });
 define([
@@ -51,12 +52,13 @@ define([
     'AdvancePayRequestListViewModel',
     'AdvancePayListViewModel',
     'test4devrListViewModel',
-    'DataDictionaryListViewModel',
+    //'DataDictionaryListViewModel',
     'AdvPayRqtUseLogListViewModel',
     "MeetingRoomListViewModel",
     "BankListViewModel",
     "PettyCashListViewModel",
     "DepleteListViewModel",
+    'DepleteDetailsListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -79,12 +81,14 @@ define([
     AdvancePayRequestListViewModel,
     AdvancePayListViewModel,
     test4devrListViewModel,
-    DataDictionaryListViewModel,
+    //DataDictionaryListViewModel,
     AdvPayRqtUseLogListViewModel,
     MeetingRoomListViewModel,
     BankListViewModel,
     PettyCashListViewModel,
-    DepleteListViewModel) {
+    DepleteListViewModel,
+    DepleteDetailsListViewModel
+) {
         return new function () {
             var self = this;
 
@@ -364,6 +368,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/Deplete/DepleteList.html",
                             factory: DepleteListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "DepleteDetailsList":
+                        //消耗申请
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/DepleteDetails/DepleteDetailsList.html",
+                            factory: DepleteDetailsListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

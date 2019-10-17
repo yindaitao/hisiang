@@ -179,6 +179,58 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 审批
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Approve", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo Approve
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Approve"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Approve", value); }
+        }
+        
+        /// <summary>
+        /// 审批状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ApproveStatus", DbType = typeof(String))]
+        public Enumerator.emApproveStatus? ApproveStatus
+        {
+            get { return this.GetPropertyValue<Enumerator.emApproveStatus?>("ApproveStatus"); }
+            set { this.SetPropertyValue<Enumerator.emApproveStatus?>("ApproveStatus", value); }
+        }
+        
+        /// <summary>
+        /// 审批意见
+        /// </summary>
+        [PropertyMapping(FieldName = "ApproveComments", DbType = typeof(String))]
+        public System.String ApproveComments
+        {
+            get { return this.GetPropertyValue<System.String>("ApproveComments"); }
+            set { this.SetPropertyValue<System.String>("ApproveComments", value); }
+        }
+        
+        /// <summary>
+        /// 审批流水号
+        /// </summary>
+        [PropertyMapping(FieldName = "ApproveNoteEntry", DbType = typeof(Int32))]
+        public System.Int32? ApproveNoteEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("ApproveNoteEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("ApproveNoteEntry", value); }
+        }
+        
+        /// <summary>
+        /// 审批次数
+        /// </summary>
+        [PropertyMapping(FieldName = "ApprovalCount", DbType = typeof(Int32))]
+        public System.Int32? ApprovalCount
+        {
+            get { return this.GetPropertyValue<System.Int32?>("ApprovalCount"); }
+            set { this.SetPropertyValue<System.Int32?>("ApprovalCount", value); }
+        }
+        
+        /// <summary>
         /// 备注
         /// </summary>
         [PropertyMapping(FieldName = "Remarks", DbType = typeof(String))]
@@ -206,6 +258,56 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("BaseEntry"); }
             set { this.SetPropertyValue<System.String>("BaseEntry", value); }
+        }
+        
+        /// <summary>
+        /// 费用类型Code
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeCode", DbType = typeof(String))]
+        public System.String CostTypeCode
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeCode"); }
+            set { this.SetPropertyValue<System.String>("CostTypeCode", value); }
+        }
+        
+        /// <summary>
+        /// 费用类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String), LinkTable = "CostType", ShowField = "Name", LeftField = "CostTypeCode", RightField = "Code")]
+        public System.String CostTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeName"); }
+            set { this.SetPropertyValue<System.String>("CostTypeName", value); }
+        }
+        
+        /// <summary>
+        /// 费用类型类型
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeType", DbType = typeof(String), LinkTable = "CostType", ShowField = "Type", LeftField = "CostTypeCode", RightField = "Code")]
+        public System.String CostTypeType
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeType"); }
+            set { this.SetPropertyValue<System.String>("CostTypeType", value); }
+        }
+        
+        /// <summary>
+        /// 费用明细编码
+        /// </summary>
+        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]
+        public System.String ReimbursementTypeCode
+        {
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
+        }
+        
+        /// <summary>
+        /// 费用明细名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementType", ShowField = "ReimbursementTypeName", LeftField = "ReimbursementTypeCode", RightField = "ReimbursementTypeCode")]
+        public System.String ReimbursementTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
+            set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
         }
         
         /// <summary>
@@ -291,43 +393,13 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 剩余金额
-        /// </summary>
-        [PropertyMapping(FieldName = "OpenAmount", DbType = typeof(Decimal))]
-        public System.Decimal OpenAmount
-        {
-            get { return this.GetPropertyValue<System.Decimal>("OpenAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("OpenAmount", value); }
-        }
-        
-        /// <summary>
         /// 金额
         /// </summary>
-        [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
-        public System.Decimal Amount
+        [PropertyMapping(FieldName = "AmountOrQuantity", DbType = typeof(Decimal))]
+        public System.Decimal AmountOrQuantity
         {
-            get { return this.GetPropertyValue<System.Decimal>("Amount"); }
-            set { this.SetPropertyValue<System.Decimal>("Amount", value); }
-        }
-        
-        /// <summary>
-        /// 剩余金额
-        /// </summary>
-        [PropertyMapping(FieldName = "OpenQuantity", DbType = typeof(Decimal))]
-        public System.Decimal OpenQuantity
-        {
-            get { return this.GetPropertyValue<System.Decimal>("OpenQuantity"); }
-            set { this.SetPropertyValue<System.Decimal>("OpenQuantity", value); }
-        }
-        
-        /// <summary>
-        /// 金额
-        /// </summary>
-        [PropertyMapping(FieldName = "Quantity", DbType = typeof(Decimal))]
-        public System.Decimal Quantity
-        {
-            get { return this.GetPropertyValue<System.Decimal>("Quantity"); }
-            set { this.SetPropertyValue<System.Decimal>("Quantity", value); }
+            get { return this.GetPropertyValue<System.Decimal>("AmountOrQuantity"); }
+            set { this.SetPropertyValue<System.Decimal>("AmountOrQuantity", value); }
         }
         
         /// <summary>
