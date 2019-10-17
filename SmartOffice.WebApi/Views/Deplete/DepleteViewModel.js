@@ -85,7 +85,7 @@ define(['Enumerator', 'DepleteModel'],
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.DepleteLineGridView.loading();
+                        var State = self.DepleteOriginatorsGridView.loading();
                         if (flagData() === true && State === false) {
                             app.loading(false);
                         }
@@ -94,18 +94,6 @@ define(['Enumerator', 'DepleteModel'],
                         }
                     });
 
-                    //还款金额
-                    {
-                        //还款金额
-                        ko.computed(function () {
-                            self.sum.amount(0);
-                            //总冲销金额
-                            ko.utils.arrayForEach(self.DepleteOriginatorsList(), function (item, index) {
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.Amount())).toFixed(2));
-                            });
-
-                        });
-                    }
 
                 }
                 catch (e) {
@@ -113,11 +101,6 @@ define(['Enumerator', 'DepleteModel'],
                 }
             };
             /*=================================================================================================*/
-
-            self.sum = {
-                //还款金额
-                amount: ko.observable(0)
-            };
 
             //关闭
             self.closing = function (data, event) {
@@ -140,11 +123,10 @@ define(['Enumerator', 'DepleteModel'],
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
-                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Deplete"));
-                bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.UIStatus("New");
-                bindUIModel.Canceled("No");
-                bindUIModel.DocStatus("Open");
+                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Deplete"));
+                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd"));
+                bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.OrganizationCode(app.user.organization());
@@ -152,6 +134,8 @@ define(['Enumerator', 'DepleteModel'],
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
 
+                bindUIModel.AdvanceType('Amount');
+                bindUIModel.UsedLimit('Public');
                 bindUIModel.InvOrganizationCode(app.user.organization());
                 bindUIModel.InvOrganizationName(app.user.organizationname());
                 bindUIModel.InvCompanyId(app.user.company());
@@ -180,20 +164,23 @@ define(['Enumerator', 'DepleteModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.Deplete.Amount())) {
-                            app.message("请输入金额");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Deplete.PayType())) {
-                            app.message("请选择支付方式");
-                            return false;
+                        if (self.Deplete.AdvanceType() === "Amount") {
+                            if (Common.Utilities.isEmpty(self.Deplete.Amount())) {
+                                app.message("请输入金额");
+                                return false;
+                            }
+                        } else {
+                            if (Common.Utilities.isEmpty(self.Deplete.Quantity())) {
+                                app.message("请输入数量");
+                                return false;
+                            }
                         }
                         if (Common.Utilities.isEmpty(self.Deplete.CostTypeName())) {
                             app.message("请输选择费用类型");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Deplete.BackDate())) {
-                            app.message("请输选择还款日期");
+                        if (Common.Utilities.isEmpty(self.Deplete.DocDate())) {
+                            app.message("请输选择单据日期");
                             return false;
                         }
                         if (Common.Utilities.isEmpty(self.Deplete.InvCompanyName())) {
@@ -204,16 +191,8 @@ define(['Enumerator', 'DepleteModel'],
                             app.message("请输选择所属部门");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Deplete.CostTypeName())) {
-                            app.message("请输选择费用类型");
-                            return false;
-                        }
 
-                        var submitUrl = "api/Deplete/Save";
-                        if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                            submitUrl = "api/Deplete/ManagerSave";
-                        }
-                        Common.Utilities.ajax(submitUrl, ko.toJSON(self.Deplete),
+                        Common.Utilities.ajax("api/Deplete/Save", ko.toJSON(self.Deplete),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
@@ -229,23 +208,7 @@ define(['Enumerator', 'DepleteModel'],
                                         options.Models.splice(0, 0, new myModel.Deplete(response.data));
                                         self.isSave(false);
                                     }
-                                    //监控是否可编辑
-                                    self.OrderDisable(false);
-                                    if (self.Deplete.Approve() === "Yes") {
-                                        self.OrderDisable(true);
-                                    }
-                                    if (self.Deplete.Canceled() === "Yes") {
-                                        self.OrderDisable(true);
-                                    }
-                                    if (self.Deplete.ApproveStatus() === "Pending" || self.Deplete.ApproveStatus() === "Approved") {
-                                        self.OrderDisable(true);
-                                    }
-                                    if (self.Deplete.Closed() === "Yes" && self.Deplete.DocStatus() === "Close") {
-                                        self.OrderDisable(true);
-                                    }
-                                    if (self.Deplete.FinalState() === "Finish") {
-                                        self.OrderDisable(true);
-                                    }
+                                    
                                     toastr.success('保存成功!'); app.loading(false);
                                     if (options.callback) {
                                         options.callback();
@@ -268,7 +231,6 @@ define(['Enumerator', 'DepleteModel'],
                 //添加事件
                 self.newEvent = function () {
                     try {
-
                         CreateNewObject(myModel.Deplete, "", self.Deplete);
                     } catch (e) {
                         app.message(e);
@@ -305,15 +267,10 @@ define(['Enumerator', 'DepleteModel'],
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            self.DepleteLineGridView.addRow({
+                            self.DepleteOriginatorsGridView.addRow({
                                 DocEntry: self.Deplete.DocEntry(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Deplete.DepleteLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteLines().concat(DeleteDataList)),
-                                Currency: "CNY",
-                                DetailType: "Traffic",
-                                ReimbursementTypeCode: "JTF",
-                                ReimbursementTypeName: "交通费",
-                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),                               
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -324,7 +281,7 @@ define(['Enumerator', 'DepleteModel'],
                     //删除行
                     self.deleteLineEvent = function () {
                         try {
-                            var line = self.DepleteLineGridView.selectedRow;
+                            var line = self.DepleteOriginatorsGridView.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
                                 app.message("未选中任何行");
                                 return;
@@ -336,7 +293,7 @@ define(['Enumerator', 'DepleteModel'],
                                 self.Deplete.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.DepleteLineGridView.deleteRow();
+                            self.DepleteOriginatorsGridView.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
@@ -389,17 +346,16 @@ define(['Enumerator', 'DepleteModel'],
 
                                                         //自动添加行
                                                         ko.utils.arrayForEach(res.data, function (item, index) {
-                                                            self.BusinessTravelRequestLineGridView3.addRow({
-                                                                DocEntry: self.BusinessTravelRequest.DocEntry(),
-                                                                LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
-                                                                VisOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
+                                                            self.DepleteOriginatorsGridView.addRow({
+                                                                DocEntry: self.Deplete.DocEntry(),
+                                                                LineNum: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
+                                                                VisOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
                                                                 InvCompanyCode: item.CompanyId,
                                                                 InvCompanyName: item.CompanyName,
                                                                 InvOrganizationCode: item.OrganizationCode,
                                                                 InvOrganizationName: item.OrganizationName,
                                                                 UserId: item.UserId,
                                                                 UserName: item.UserName,
-                                                                DocDate: (new Date()).format("yyyy-MM-dd"),
                                                                 UIStatus: "New"
                                                             });
                                                         });
@@ -464,13 +420,10 @@ define(['Enumerator', 'DepleteModel'],
                                             return;
                                         }
 
-                                        var newLine = self.BusinessTravelRequestLineGridView3.addRow({
-                                            DocEntry: self.BusinessTravelRequest.DocEntry(),
-                                            LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
-                                            Count: line["数量"],
-                                            Amount: line["金额"],
-                                            DocDate: line["分摊日期"],
+                                        var newLine = self.DepleteOriginatorsGridView.addRow({
+                                            DocEntry: self.Deplete.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
+                                            VisOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),                                            
                                             UIStatus: "New"
                                         });
 
@@ -498,7 +451,7 @@ define(['Enumerator', 'DepleteModel'],
                                         };
                                         Common.Utilities.ajaxWithData("api/User/GetUsers", criteria, requestData, function (response, requestData) {
                                             if (response.RecordCount >= 1) {
-                                                requestData.newLine.InvCompanyCode(response.data[0].CompanyId);
+                                                requestData.newLine.InvCompanyId(response.data[0].CompanyId);
                                                 requestData.newLine.InvCompanyName(response.data[0].CompanyName);
                                                 requestData.newLine.InvOrganizationCode(response.data[0].OrganizationCode);
                                                 requestData.newLine.InvOrganizationName(response.data[0].OrganizationName);
@@ -534,6 +487,50 @@ define(['Enumerator', 'DepleteModel'],
 
                 }
 
+                //数量和金额的管理
+                {
+                    self.AdvanceAmount = ko.observable(true);
+                    self.AdvanceQuantity = ko.observable(false);
+                    //数量和金额的管理
+                    self.AdvanceTypeClickEvent = function (obj, value, arg3, arg4, arg5, arg6, arg7) {
+                        if (value === "Amount") {
+                            self.AdvanceAmount(true);
+                            self.AdvanceQuantity(false);
+                            self.Deplete.AdvanceType('Amount');
+                        } else {
+                            self.Deplete.AdvanceType('Quantity');
+                            self.AdvanceAmount(false);
+                            self.AdvanceQuantity(true);
+                        }
+                    }
+                }
+
+                //使用范围
+                {
+                    self.UsedPublic = ko.observable(true);
+                    self.UsedDepartment = ko.observable(false);
+                    self.UsedUser = ko.observable(false);
+                    self.UsedLimitClickEvent = function (obj, value, arg3, arg4, arg5, arg6, arg7) {
+                        if (value === "Public") {
+                            self.UsedPublic(true);
+                            self.UsedDepartment(false);
+                            self.UsedUser(false);
+                            self.Deplete.UsedLimit('Public');
+                        }
+                        if (value === "Department") {
+                            self.UsedPublic(false);
+                            self.UsedDepartment(true);
+                            self.UsedUser(false);
+                            self.Deplete.UsedLimit('Department');
+                        }
+                        if (value === "User") {
+                            self.UsedPublic(false);
+                            self.UsedDepartment(false);
+                            self.UsedUser(true);
+                            self.Deplete.UsedLimit('User');
+                        }
+                    }
+                }
             }
 
             //漏斗选择器
@@ -545,49 +542,65 @@ define(['Enumerator', 'DepleteModel'],
                     self.selectBaseEntryEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
 
                             ];
                             if (conditions) {
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/CostType/GetRecords",
+                                url: "api/Reimbursement/GetOpenReimbursementList",
                                 isSingle: true,
-                                title: "费用类型",
-                                searchField: "费用名称",
+                                title: "报销单",
+                                searchField: "单据号",
                                 primaryKey: "Name",
                                 init: {
                                     fields: [
-                                        { name: "Code", description: "费用编码", width: 80 },
-                                        { name: "Name", description: "费用名称", width: 250 }
+                                        { name: "DocEntry", description: "单据号", width: 80 },
+                                        { name: "CostTypeName", description: "报销类型", width: 100 },
+                                        { name: "ReimbursementAmount", description: "金额", width: 100 },
+                                        { name: "DocDate", description: "报销日期", width: 100 },
+                                        { name: "InvCompanyName", description: "所属公司", width: 100 },
+                                        { name: "InvOrganizationName", description: "所属部门", width: 100 },
+                                        { name: "Creator", description: "创建人", width: 100 }
+
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.Code = ko.observable(entity.Code);
-                                    myself.Name = ko.observable(entity.Name);
-                                    myself.Type = ko.observable(entity.Type);
+                                    myself.ObjectType = ko.observable(entity.ObjectType);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.CostTypeCode = ko.observable(entity.CostTypeCode);
+                                    myself.CostTypeName = ko.observable(entity.CostTypeName);
+                                    myself.ReimbursementAmount = ko.observable(entity.ReimbursementAmount);
+                                    myself.DocDate = ko.observable(entity.DocDate);
+                                    myself.InvCompanyName = ko.observable(entity.InvCompanyName);
+                                    myself.InvOrganizationName = ko.observable(entity.InvOrganizationName);
+                                    myself.Creator = ko.observable(entity.Creator);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    obj.CostTypeCode(selectedData.Code);
-                                    obj.CostTypeName(selectedData.Name);
-                                    if (selectedData.Type === "BackupCash") {
-                                        obj.IsPettyCash("Yes");
-                                    } else {
-                                        obj.IsPettyCash("No");
-                                    }
+                                    obj.BaseType(selectedData.ObjectType);
+                                    obj.BaseEntry(selectedData.DocEntry);
+                                    obj.Amount(selectedData.ReimbursementAmount);
+                                    obj.OpenAmount(obj.Amount());
+                                    obj.CostTypeCode(selectedData.CostTypeCode);
+                                    obj.CostTypeName(selectedData.CostTypeName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.BaseType(null);
+                                        obj.BaseEntry(null);
                                         obj.CostTypeCode(null);
                                         obj.CostTypeName(null);
-                                        obj.IsPettyCash(null);
+                                        obj.Amount(null);
+                                        obj.OpenAmount(null);
                                     }
                                 }
                             };
@@ -601,15 +614,20 @@ define(['Enumerator', 'DepleteModel'],
                     self.changeBaseEntryEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
+                                obj.BaseType(null);
+                                obj.BaseEntry(null);
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
-                                obj.IsPettyCash(null);
+                                obj.Amount(null);
+                                obj.OpenAmount(null);
                                 return;
                             }
                             app.loading(true);
                             var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
+                                { FieldName: "DocEntry", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
@@ -619,23 +637,25 @@ define(['Enumerator', 'DepleteModel'],
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Reimbursement/GetOpenReimbursementList", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    obj.CostTypeCode(response.data[0].Code);
-                                    obj.CostTypeName(response.data[0].Name);
-                                    if (selectedData.Type === "BackupCash") {
-                                        obj.IsPettyCash("Yes");
-                                    } else {
-                                        obj.IsPettyCash("No");
-                                    }
+                                    obj.BaseType(response.data[0].ObjectType);
+                                    obj.BaseEntry(response.data[0].DocEntry);
+                                    obj.Amount(response.data[0].ReimbursementAmount);
+                                    obj.OpenAmount(obj.Amount());
+                                    obj.CostTypeName(response.data[0].CostTypeCode);
+                                    obj.CostTypeName(response.data[0].CostTypeName);
                                 } else {
-                                    self.selectCostTypeNameEvent(obj, conditions);
+                                    self.selectBaseEntryEvent(obj, conditions);
                                 }
                             } else {
+                                obj.BaseType(null);
+                                obj.BaseEntry(null);
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
-                                obj.IsPettyCash(null);
+                                obj.Amount(null);
+                                obj.OpenAmount(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -647,10 +667,10 @@ define(['Enumerator', 'DepleteModel'],
                     }
                 }
 
-                /////////////选择原始单据/////////////////////////////////////////////////////////
+                /////////////费用类型/////////////////////////////////////////////////////////
                 {
                     //费用类型
-                    self.selectReimbursementTypeNameEvent = function (obj, conditions) {
+                    self.selectCostTypeNameEvent = function (obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -685,17 +705,11 @@ define(['Enumerator', 'DepleteModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.CostTypeCode(selectedData.Code);
                                     obj.CostTypeName(selectedData.Name);
-                                    if (selectedData.Type === "BackupCash") {
-                                        obj.IsPettyCash("Yes");
-                                    } else {
-                                        obj.IsPettyCash("No");
-                                    }
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.CostTypeCode(null);
                                         obj.CostTypeName(null);
-                                        obj.IsPettyCash(null);
                                     }
                                 }
                             };
@@ -706,12 +720,11 @@ define(['Enumerator', 'DepleteModel'],
                     };
 
                     //值改变时触发
-                    self.changeReimbursementTypeNameEvent = function (obj, value) {
+                    self.changeCostTypeNameEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
-                                obj.IsPettyCash(null);
                                 return;
                             }
                             app.loading(true);
@@ -732,18 +745,107 @@ define(['Enumerator', 'DepleteModel'],
                                 if (response.RecordCount === 1) {
                                     obj.CostTypeCode(response.data[0].Code);
                                     obj.CostTypeName(response.data[0].Name);
-                                    if (selectedData.Type === "BackupCash") {
-                                        obj.IsPettyCash("Yes");
-                                    } else {
-                                        obj.IsPettyCash("No");
-                                    }
                                 } else {
                                     self.selectCostTypeNameEvent(obj, conditions);
                                 }
                             } else {
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
-                                obj.IsPettyCash(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+                /////////////费用明细/////////////////////////////////////////////////////////
+                {
+                    //费用类型
+                    self.selectReimbursementTypeNameEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/ReimbursementType/GetRecords",
+                                isSingle: true,
+                                title: "费用类型",
+                                searchField: "费用名称",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "ReimbursementTypeCode", description: "费用编码", width: 80 },
+                                        { name: "ReimbursementTypeName", description: "费用名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
+                                    myself.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
+                                    myself.DataType = ko.observable(entity.DataType);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.ReimbursementTypeCode(selectedData.ReimbursementTypeCode);
+                                    obj.ReimbursementTypeName(selectedData.ReimbursementTypeName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.ReimbursementTypeCode(null);
+                                        obj.ReimbursementTypeName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeReimbursementTypeNameEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.ReimbursementTypeCode(null);
+                                obj.ReimbursementTypeName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "ReimbursementTypeName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
+                                    obj.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
+                                } else {
+                                    self.selectReimbursementTypeNameEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.ReimbursementTypeCode(null);
+                                obj.ReimbursementTypeName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -890,210 +992,255 @@ define(['Enumerator', 'DepleteModel'],
                     }
                 }
 
-                /////////////费用类型/////////////////////////////////////////////////////////
                 {
-                    //费用类型
-                    self.selectCostTypeNameEvent = function (obj, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 
-                            ];
-                            if (conditions) {
-                                conds = conditions;
+                    /////////////分摊明细选择所属公司/////////////////////////////////////////////////////////
+                    {
+                        //选择部门
+                        self.selectLineCompanyEvent = function (obj) {
+                            try {
+                                app.loading(true);
+                                var treeId = "#" + self.modelId + "-Organizationtree";
+                                MagicBox.Tree.initializer(treeId);
+                                var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                                //使用正则全部匹配
+                                var reg = new RegExp("HtmlStringTemplate", "g");
+                                var newString = self.modelId;
+                                htmlContent = htmlContent.replace(reg, newString);
+                                var cons = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" }
+                                ];
+
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: cons,
+                                    },
+                                };
+
+                                var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                                var organizationUser = ko.mapping.fromJS(result);
+
+                                var args = {
+                                    init: {
+                                        title: "所属公司",
+                                        data: {
+                                            organizationUser: organizationUser,
+                                        },
+                                        htmlContent: htmlContent
+                                    },
+                                    bindEventHandle: {
+                                        confirm: function () {
+                                            var thisSelf = this;
+                                            var element = $(treeId + ".tree .selectedItem");
+                                            var line = ko.dataFor(element[0]);
+                                            obj.InvCompanyId(line.code());
+                                            obj.InvCompanyName(line.name());
+                                            thisSelf.closing();
+                                        },
+                                        cancel: function () {
+                                            var thisSelf = this;
+                                            thisSelf.closing();
+                                        }
+                                    }
+                                };
+                                Common.message.ShowCustomer(app, args);
+                            } catch (e) {
+                                app.message(e);
                             }
-                            var args = {
-                                url: "api/CostType/GetRecords",
-                                isSingle: true,
-                                title: "费用类型",
-                                searchField: "费用名称",
-                                primaryKey: "Name",
-                                init: {
-                                    fields: [
-                                        { name: "Code", description: "费用编码", width: 80 },
-                                        { name: "Name", description: "费用名称", width: 250 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.Code = ko.observable(entity.Code);
-                                    myself.Name = ko.observable(entity.Name);
-                                    myself.Type = ko.observable(entity.Type);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    obj.CostTypeCode(selectedData.Code);
-                                    obj.CostTypeName(selectedData.Name);
-                                    if (selectedData.Type === "BackupCash") {
-                                        obj.IsPettyCash("Yes");
-                                    } else {
-                                        obj.IsPettyCash("No");
-                                    }
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.CostTypeCode(null);
-                                        obj.CostTypeName(null);
-                                        obj.IsPettyCash(null);
-                                    }
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
                         }
-                    };
 
-                    //值改变时触发
-                    self.changeCostTypeNameEvent = function (obj, value) {
-                        try {
+                        //清理选择部门
+                        self.changeLineCompanyEvent = function (obj, value) {
                             if (Common.Utilities.isEmpty(value)) {
-                                obj.CostTypeCode(null);
-                                obj.CostTypeName(null);
-                                obj.IsPettyCash(null);
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
                                 return;
                             }
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    obj.CostTypeCode(response.data[0].Code);
-                                    obj.CostTypeName(response.data[0].Name);
-                                    if (selectedData.Type === "BackupCash") {
-                                        obj.IsPettyCash("Yes");
-                                    } else {
-                                        obj.IsPettyCash("No");
-                                    }
-                                } else {
-                                    self.selectCostTypeNameEvent(obj, conditions);
-                                }
-                            } else {
-                                obj.CostTypeCode(null);
-                                obj.CostTypeName(null);
-                                obj.IsPettyCash(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
                         }
                     }
-                }
 
-                /////////////备用金账户/////////////////////////////////////////////////////////
-                {
-                    //获取备用金账户
-                    self.selectPettyCashNameEvent = function (obj, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                    /////////////分摊明细选择所属部门/////////////////////////////////////////////////////////
+                    {
+                        //选择部门
+                        self.selectLineDepartmentEvent = function (obj) {
+                            try {
+                                app.loading(true);
+                                var treeId = "#" + self.modelId + "-Organizationtree";
+                                MagicBox.Tree.initializer(treeId);
+                                var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                                //使用正则全部匹配
+                                var reg = new RegExp("HtmlStringTemplate", "g");
+                                var newString = self.modelId;
+                                htmlContent = htmlContent.replace(reg, newString);
 
-                            ];
-                            if (conditions) {
-                                conds = conditions;
-                            }
-                            var args = {
-                                url: "api/Bank/GetRecords",
-                                isSingle: true,
-                                title: "费用类型",
-                                searchField: "费用名称",
-                                primaryKey: "Name",
-                                init: {
-                                    fields: [
-                                        { name: "Code", description: "编码", width: 80 },
-                                        { name: "Name", description: "名称", width: 250 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.Code = ko.observable(entity.Code);
-                                    myself.Name = ko.observable(entity.Name);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    obj.PettyCashCode(selectedData.Code);
-                                    obj.PettyCashName(selectedData.Name);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.PettyCashCode(null);
-                                        obj.PettyCashName(null);
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: [
+                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: obj.InvCompanyId() },
+                                        ],
+                                    },
+                                };
+
+                                var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                                var organizationUser = ko.mapping.fromJS(result);
+
+                                var args = {
+                                    init: {
+                                        title: "组织机构",
+                                        data: {
+                                            organizationUser: organizationUser,
+                                        },
+                                        htmlContent: htmlContent
+                                    },
+                                    bindEventHandle: {
+                                        confirm: function () {
+                                            var thisSelf = this;
+                                            var element = $(treeId + ".tree .selectedItem");
+                                            var line = ko.dataFor(element[0]);
+                                            obj.InvOrganizationCode(line.code());
+                                            obj.InvOrganizationName(line.name());
+                                            thisSelf.closing();
+                                        },
+                                        cancel: function () {
+                                            var thisSelf = this;
+                                            thisSelf.closing();
+                                        }
                                     }
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
+                                };
+                                Common.message.ShowCustomer(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
                         }
-                    };
 
-                    //备用金账户的值改变时触发
-                    self.changePettyCashNameEvent = function (obj, value) {
-                        try {
+                        //清理选择部门
+                        self.changeLineDepartmentEvent = function (obj, value) {
                             if (Common.Utilities.isEmpty(value)) {
-                                obj.PettyCashCode(null);
-                                obj.PettyCashName(null);
+                                obj.InvOrganizationCode(null);
+                                obj.InvOrganizationName(null);
                                 return;
                             }
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/Bank/GetRecords", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    obj.PettyCashCode(response.data[0].Code);
-                                    obj.PettyCashName(response.data[0].Name);
-                                } else {
-                                    self.selectPettyCashNameEvent(obj, conditions);
-                                }
-                            } else {
-                                obj.PettyCashCode(null);
-                                obj.PettyCashName(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
                         }
                     }
-                }
 
+                    /////////////分摊选择人员/////////////////////////////////////////////////////////
+                    {
+                        //获取执行人
+                        self.selectUserEvent = function (line, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                ];
+                                if (conditions) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/User/GetUsers",
+                                    isSingle: true,
+                                    title: "选择分摊人员",
+                                    searchField: "名称",
+                                    primaryKey: "UserName",
+                                    init: {
+                                        fields: [
+                                            { name: "UserName", description: "人员名称", width: 100 },
+                                            { name: "OrganizationName", description: "部门名称", width: 100 },
+                                            { name: "OrganizationCode", description: "部门编码", width: 100 },
+                                            { name: "UserId", description: "人员编码", width: 80 },
+                                            //{ name: "CompanyId", description: "公司编码", width: 100 },
+                                            //{ name: "CompanyName", description: "公司名称", width: 100 }
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.UserId = ko.observable(entity.UserId);
+                                        myself.UserName = ko.observable(entity.UserName);
+                                        myself.OrganizationCode = ko.observable(entity.OrganizationCode);
+                                        myself.OrganizationName = ko.observable(entity.OrganizationName);
+                                        //myself.CompanyId = ko.observable(entity.CompanyId);
+                                        //myself.CompanyName = ko.observable(entity.CompanyName);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        line.UserId(selectedData.UserId);
+                                        line.UserName(selectedData.UserName);
+                                        line.InvOrganizationCode(selectedData.OrganizationCode);
+                                        line.InvOrganizationName(selectedData.OrganizationName);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            line.UserId(null);
+                                            line.UserName(null);
+                                            line.InvOrganizationCode(null);
+                                            line.InvOrganizationName(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //值改变时触发
+                        self.changeUserEvent = function (line, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    line.UserId(null);
+                                    line.UserName(null);
+                                    line.InvOrganizationCode(null);
+                                    line.InvOrganizationName(null);
+                                    return;
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value },
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions,
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        line.UserId(response.data[0].UserId);
+                                        line.UserName(response.data[0].UserName);
+                                        line.InvOrganizationCode(response.data[0].OrganizationCode);
+                                        line.InvOrganizationName(response.data[0].OrganizationName);
+                                    } else {
+                                        self.selectUserEvent(line, conditions);
+                                    }
+                                } else {
+                                    line.UserId(null);
+                                    line.UserName(null);
+                                    line.InvOrganizationCode(null);
+                                    line.InvOrganizationName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        }
+                    }
+
+                }
             }
         };
 

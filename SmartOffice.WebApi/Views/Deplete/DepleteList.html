@@ -32,14 +32,14 @@
                                             <th width="80" data-field="Instructions">用途说明</th>
 
                                             <th width="80" data-field="AdvanceType" data-emtype="Yes" data-emname="emAdvanceType">管理方式</th>
+                                            <th width="100" data-field="Amount">金额</th>
+                                            <th width="100" data-field="Quantity">数量</th>
                                             <th width="70" data-field="UsedLimit" data-emtype="Yes" data-emname="emUsedLimit">使用范围</th>
                                             <th width="60" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
                                             <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
 
                                             <th width="100" data-field="CostTypeName">费用类型</th>
                                             <th width="100" data-field="ReimbursementTypeName">费用明细</th>
-                                            <th width="100" data-field="AmountAndQty">金额/数量</th>
-
                                             <th width="100" data-field="InvCompanyName">所属公司</th>
                                             <th width="100" data-field="InvOrganizationName">部门名称</th>
                                             <th width="60" data-field="Creator">创建人</th>
@@ -61,6 +61,8 @@
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emAdvanceType,optionsText:'Name',optionsValue:'Code',value:AdvanceType" />
                                             </td>
+                                            <td width="100" data-bind="text:Amount"></td>
+                                            <td width="100" data-bind="text:Quantity"></td>
                                             <td width="70">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emUsedLimit,optionsText:'Name',optionsValue:'Code',value:UsedLimit" />
@@ -75,8 +77,6 @@
                                             </td>
                                             <td width="100" data-bind="text:CostTypeName"></td>
                                             <td width="100" data-bind="text:ReimbursementTypeName"></td>
-                                            <td width="100" data-bind="text:AmountAndQty"></td>
-
                                             <td width="100" data-bind="text:InvCompanyName"></td>
                                             <td width="100" data-bind="text:InvOrganizationName"></td>
                                             <td width="60" data-bind="text:Creator"></td>

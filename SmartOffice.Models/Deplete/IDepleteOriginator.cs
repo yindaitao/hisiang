@@ -14,7 +14,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 公司编码
         /// </summary>
-        System.String  InvCompanyCode { get; set; }
+        System.String  InvCompanyId { get; set; }
         
         /// <summary>
         /// 公司名称

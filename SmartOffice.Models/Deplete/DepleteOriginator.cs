@@ -119,17 +119,17 @@ namespace SmartOffice.Models
         /// <summary>
         /// 公司编码
         /// </summary>
-        [PropertyMapping(FieldName = "InvCompanyCode", DbType = typeof(String))]
-        public System.String InvCompanyCode
+        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String))]
+        public System.String InvCompanyId
         {
-            get { return this.GetPropertyValue<System.String>("InvCompanyCode"); }
-            set { this.SetPropertyValue<System.String>("InvCompanyCode", value); }
+            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
         }
         
         /// <summary>
         /// 公司名称
         /// </summary>
-        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvCompanyCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvCompanyId", RightField = "Code")]
         public System.String InvCompanyName
         {
             get { return this.GetPropertyValue<System.String>("InvCompanyName"); }

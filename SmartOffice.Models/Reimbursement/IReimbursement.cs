@@ -119,7 +119,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销金额
         /// </summary>
-        System.Decimal  ReimbursmentAmount { get; set; }
+        System.Decimal  ReimbursementAmount { get; set; }
         
         /// <summary>
         /// 冲销总额

@@ -390,11 +390,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销金额
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursmentAmount", DbType = typeof(Decimal))]
-        public System.Decimal ReimbursmentAmount
+        [PropertyMapping(FieldName = "ReimbursementAmount", DbType = typeof(Decimal))]
+        public System.Decimal ReimbursementAmount
         {
-            get { return this.GetPropertyValue<System.Decimal>("ReimbursmentAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("ReimbursmentAmount", value); }
+            get { return this.GetPropertyValue<System.Decimal>("ReimbursementAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("ReimbursementAmount", value); }
         }
         
         /// <summary>

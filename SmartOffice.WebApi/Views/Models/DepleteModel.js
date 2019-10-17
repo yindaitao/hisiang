@@ -160,11 +160,11 @@ define([], function () {
 			}, self.Canceled);
 			
 			//公司编码
-			self.InvCompanyCode = ko.observable(entity.InvCompanyCode);
-			self.InvCompanyCode.subscribe(function (oldValue) {
+			self.InvCompanyId = ko.observable(entity.InvCompanyId);
+			self.InvCompanyId.subscribe(function (oldValue) {
 				//todo
-			}, self.InvCompanyCode, "beforeChange");
-			self.InvCompanyCode.subscribe(function (newValue) {
+			}, self.InvCompanyId, "beforeChange");
+			self.InvCompanyId.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -172,7 +172,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.InvCompanyCode);
+			}, self.InvCompanyId);
 			
 			//公司名称
 			self.InvCompanyName = ko.observable(entity.InvCompanyName);
@@ -562,6 +562,36 @@ define([], function () {
 					}
 				}
 			}, self.Remarks);
+			
+			//基础单据类型
+			self.BaseType = ko.observable(entity.BaseType);
+			self.BaseType.subscribe(function (oldValue) {
+				//todo
+			}, self.BaseType, "beforeChange");
+			self.BaseType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BaseType);
+			
+			//基础单据
+			self.BaseEntry = ko.observable(entity.BaseEntry);
+			self.BaseEntry.subscribe(function (oldValue) {
+				//todo
+			}, self.BaseEntry, "beforeChange");
+			self.BaseEntry.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BaseEntry);
 			
 			//单据日期
 			self.DocDate = ko.observable(entity.DocDate);

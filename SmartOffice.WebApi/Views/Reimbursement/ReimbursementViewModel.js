@@ -286,7 +286,7 @@ define(['Enumerator', 'ReimbursementModel'],
                             var uiStatus = self.Reimbursement.UIStatus();
                             var status = self.Reimbursement.Status();
 
-                            self.Reimbursement.ReimbursmentAmount(self.sum.costAmountTotal());
+                            self.Reimbursement.ReimbursementAmount(self.sum.costAmountTotal());
                             self.Reimbursement.WriteOffAmount(self.sum.writeOffAmountTotal());
                             self.Reimbursement.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
 
@@ -531,7 +531,7 @@ define(['Enumerator', 'ReimbursementModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.Reimbursement.ReimbursmentAmount() - self.Reimbursement.WriteOffAmount() !== self.Reimbursement.Amount()) {
+                        if (self.Reimbursement.ReimbursementAmount() - self.Reimbursement.WriteOffAmount() !== self.Reimbursement.Amount()) {
                             app.message("报销金额 - 冲销金额 ！= 需支付金额");
                             return false;
                         }

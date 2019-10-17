@@ -38,6 +38,28 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 获取财务已支付的报销数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Reimbursement/GetOpenReimbursementList")]
+        public WebApiResponse GetOpenReimbursementList(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new ReimbursementManager();
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
+        /// <summary>
         /// 获取当前用户的报销余额
         /// </summary>
         /// <returns></returns>

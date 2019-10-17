@@ -42,6 +42,16 @@ namespace SmartOffice.Models
         System.String  OrganizationName { get; set; }
         
         /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        System.String  BaseType { get; set; }
+        
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        System.String  BaseEntry { get; set; }
+        
+        /// <summary>
         /// 单据日期
         /// </summary>
         System.DateTime  DocDate { get; set; }

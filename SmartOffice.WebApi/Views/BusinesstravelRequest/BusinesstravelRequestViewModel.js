@@ -289,7 +289,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             var uiStatus = self.BusinessTravelRequest.UIStatus();
                             var status = self.BusinessTravelRequest.Status();
                             self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(self.BusinessTravelRequest.AllowanceAmount())).Digits2());
-                            self.BusinessTravelRequest.ReimbursmentAmount(self.sum.costAmountTotal());
+                            self.BusinessTravelRequest.ReimbursementAmount(self.sum.costAmountTotal());
                             self.BusinessTravelRequest.WriteOffAmount(self.sum.writeOffAmountTotal());
                             self.BusinessTravelRequest.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
 
@@ -512,7 +512,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.BusinessTravelRequest.ReimbursmentAmount() - self.BusinessTravelRequest.WriteOffAmount() !== self.BusinessTravelRequest.Amount()) {
+                        if (self.BusinessTravelRequest.ReimbursementAmount() - self.BusinessTravelRequest.WriteOffAmount() !== self.BusinessTravelRequest.Amount()) {
                             app.message("报销金额 - 冲销金额 ！= 需支付金额");
                             return false;
                         }

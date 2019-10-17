@@ -1477,11 +1477,11 @@ define([], function () {
             }, self.IsRepaymentBorrow);
 
             //报销金额
-            self.ReimbursmentAmount = ko.observable(entity.ReimbursmentAmount);
-            self.ReimbursmentAmount.subscribe(function (oldValue) {
+            self.ReimbursementAmount = ko.observable(entity.ReimbursementAmount);
+            self.ReimbursementAmount.subscribe(function (oldValue) {
                 //todo
-            }, self.ReimbursmentAmount, "beforeChange");
-            self.ReimbursmentAmount.subscribe(function (newValue) {
+            }, self.ReimbursementAmount, "beforeChange");
+            self.ReimbursementAmount.subscribe(function (newValue) {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
@@ -1489,7 +1489,7 @@ define([], function () {
                         myModel.Status(true);
                     }
                 }
-            }, self.ReimbursmentAmount);
+            }, self.ReimbursementAmount);
 
             //冲销总额
             self.WriteOffAmount = ko.observable(entity.WriteOffAmount);

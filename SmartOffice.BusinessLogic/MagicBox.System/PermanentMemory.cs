@@ -69,7 +69,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.VehicleCode = request.VehicleCode;
                                     newObj.PayType = request.PayType;
                                     newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
-                                    newObj.ReimbursmentAmount = request.ReimbursmentAmount;
+                                    newObj.ReimbursementAmount = request.ReimbursementAmount;
                                     newObj.WriteOffAmount = request.WriteOffAmount;
                                     newObj.Amount = request.Amount;
                                     newObj.BPCode = request.BPCode;
@@ -162,7 +162,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.CostTypeType = request.CostTypeType;
                                     newObj.PayType = request.PayType;
                                     newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
-                                    newObj.ReimbursmentAmount = request.ReimbursmentAmount;
+                                    newObj.ReimbursementAmount = request.ReimbursementAmount;
                                     newObj.WriteOffAmount = request.WriteOffAmount;
                                     newObj.Amount = request.Amount;
                                     newObj.BPCode = request.BPCode;
