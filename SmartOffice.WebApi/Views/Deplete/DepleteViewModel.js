@@ -94,6 +94,13 @@ define(['Enumerator', 'DepleteModel'],
                         }
                     });
 
+                    ko.computed(function () {
+                        if (self.Deplete.UIStatus() === "New") {
+                            self.OrderDisable(false);
+                        } else {
+                            self.OrderDisable(true);
+                        }
+                    });
 
                 }
                 catch (e) {
@@ -208,7 +215,7 @@ define(['Enumerator', 'DepleteModel'],
                                         options.Models.splice(0, 0, new myModel.Deplete(response.data));
                                         self.isSave(false);
                                     }
-                                    
+
                                     toastr.success('保存成功!'); app.loading(false);
                                     if (options.callback) {
                                         options.callback();
@@ -270,7 +277,7 @@ define(['Enumerator', 'DepleteModel'],
                             self.DepleteOriginatorsGridView.addRow({
                                 DocEntry: self.Deplete.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),                               
+                                VisOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -423,7 +430,7 @@ define(['Enumerator', 'DepleteModel'],
                                         var newLine = self.DepleteOriginatorsGridView.addRow({
                                             DocEntry: self.Deplete.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),                                            
+                                            VisOrder: Common.Utilities.GetNextLineNum(self.Deplete.DepleteOriginators().concat(DeleteDataList)),
                                             UIStatus: "New"
                                         });
 
@@ -545,7 +552,8 @@ define(['Enumerator', 'DepleteModel'],
                                 { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
-
+                                { FieldName: "IsDepleteMangement", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "OpenReimbursementAmount", Operation: "GRATER_THAN", ConditionValue: 0, Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -627,6 +635,8 @@ define(['Enumerator', 'DepleteModel'],
                                 { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                                 { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                 { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
+                                { FieldName: "IsDepleteMangement", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "OpenReimbursementAmount", Operation: "GRATER_THAN", ConditionValue: 0, Relationship: "AND" },
                                 { FieldName: "DocEntry", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人

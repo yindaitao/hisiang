@@ -1686,6 +1686,21 @@ define([], function () {
                 }
             }, self.Attachments);
 
+            //是否数量管理
+            self.IsDepleteMangement = ko.observable(entity.IsDepleteMangement);
+            self.IsDepleteMangement.subscribe(function (oldValue) {
+                //todo
+            }, self.IsDepleteMangement, "beforeChange");
+            self.IsDepleteMangement.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsDepleteMangement);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

@@ -46,7 +46,8 @@
                                                                    ,bindField:Deplete.BaseEntry
                                                                    ,bindTitle:'报销单'
                                                                    ,selectEvent:selectBaseEntryEvent.bind(Deplete,Deplete,null)
-                                                                   ,changedEvent:changeBaseEntryEvent.bind(Deplete,Deplete)">
+                                                                   ,changedEvent:changeBaseEntryEvent.bind(Deplete,Deplete)
+                                                                   ,enable:OrderDisable()===false">
                                                 </my-inputselectbox>
                                             </div>
                                         </div>
@@ -134,10 +135,11 @@
                                         </div>
                                         <div class="col-sm-10">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                   ,bindField:Deplete.CostTypeName
-                                                                   ,bindTitle:'费用类型'
-                                                                   ,selectEvent:selectCostTypeNameEvent.bind(Deplete,Deplete,null)
-                                                                   ,changedEvent:changeCostTypeNameEvent.bind(Deplete,Deplete)">
+                                                                ,bindField:Deplete.CostTypeName
+                                                                ,bindTitle:'费用类型'
+                                                                ,selectEvent:selectCostTypeNameEvent.bind(Deplete,Deplete,null)
+                                                                ,changedEvent:changeCostTypeNameEvent.bind(Deplete,Deplete)
+                                                                ,enable:OrderDisable()===false">
                                             </my-inputselectbox>
                                         </div>
                                     </div>
@@ -147,10 +149,11 @@
                                         </div>
                                         <div class="col-sm-10">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                   ,bindField:Deplete.ReimbursementTypeName
-                                                                   ,bindTitle:'费用明细'
-                                                                   ,selectEvent:selectReimbursementTypeNameEvent.bind(Deplete,Deplete,null)
-                                                                   ,changedEvent:changeReimbursementTypeNameEvent.bind(Deplete,Deplete)">
+                                                                ,bindField:Deplete.ReimbursementTypeName
+                                                                ,bindTitle:'费用明细'
+                                                                ,selectEvent:selectReimbursementTypeNameEvent.bind(Deplete,Deplete,null)
+                                                                ,changedEvent:changeReimbursementTypeNameEvent.bind(Deplete,Deplete)
+                                                               ,enable:OrderDisable()===false">
                                             </my-inputselectbox>
                                         </div>
                                     </div>
@@ -160,9 +163,10 @@
                                         </div>
                                         <div class="col-sm-10">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                   ,bindField:Deplete.InvCompanyName,bindTitle:'所属公司'
-                                                                   ,selectEvent:selectCompanyEvent.bind(Deplete,Deplete,null)
-                                                                    ,changedEvent:changeCompanyEvent.bind(Deplete,Deplete)">
+                                                                ,bindField:Deplete.InvCompanyName,bindTitle:'所属公司'
+                                                                ,selectEvent:selectCompanyEvent.bind(Deplete,Deplete,null)
+                                                                ,changedEvent:changeCompanyEvent.bind(Deplete,Deplete)
+                                                               ,enable:OrderDisable()===false">
                                             </my-inputselectbox>
                                         </div>
                                     </div>
@@ -176,7 +180,8 @@
                                                                    ,bindField:Deplete.InvOrganizationName
                                                                    ,bindTitle:'所属部门'
                                                                    ,selectEvent:selectDepartmentEvent.bind(Deplete,Deplete,null)
-                                                                   ,changedEvent:changeDepartmentEvent.bind(Deplete,Deplete)">
+                                                                   ,changedEvent:changeDepartmentEvent.bind(Deplete,Deplete)
+                                                                   ,enable:OrderDisable()===false">
                                                 </my-inputselectbox>
                                             </div>
                                         </div>
@@ -211,7 +216,8 @@
                                             <div class="input-class">
                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox'
                                                                  ,bindField:Deplete.DocDate
-                                                                 ,bindTitle:'单据日期'">
+                                                                 ,bindTitle:'单据日期'
+                                                                 ,enable:OrderDisable()===false">
                                                 </my-inputdatebox>
                                             </div>
                                         </div>
@@ -229,9 +235,10 @@
                                                     <div class="col-sm-6">
                                                         <my-buttonfile id="HtmlStringTemplate-upload"
                                                                        params="element:'HtmlStringTemplate-upload'
-                                                                           ,title:'导入数据'
-                                                                           ,gridViewId:'HtmlStringTemplate-gridview'
-                                                                           ,successCallback:excelImportToGridViewEvent" style="display:inline-block">
+                                                                        ,title:'导入数据'
+                                                                        ,gridViewId:'HtmlStringTemplate-gridview'
+                                                                        ,successCallback:excelImportToGridViewEvent
+                                                                       ,enable:OrderDisable()===false" style="display:inline-block">
                                                             上传附件
                                                         </my-buttonfile>
                                                         <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
@@ -255,28 +262,31 @@
                                                                 <td width="30" data-bind="text:$index()+1"></td>
                                                                 <td width="100">
                                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-InvOrganizationName-'+($index()+1)
-                                                                                   ,bindField:$data.InvCompanyName
-                                                                                   ,bindTitle:'选择公司'
-                                                                                   ,selectEvent:$parent.selectLineCompanyEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeLineCompanyEvent.bind($data,$data)
+                                                                                       ,bindField:$data.InvCompanyName
+                                                                                       ,bindTitle:'选择公司'
+                                                                                       ,selectEvent:$parent.selectLineCompanyEvent.bind($data,$data,null)
+                                                                                       ,changedEvent:$parent.changeLineCompanyEvent.bind($data,$data)
+                                                                                       ,enable:$parent.OrderDisable()===false
                                                                                    ">
                                                                     </my-inputselectbox>
                                                                 </td>
                                                                 <td width="100">
                                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-InvOrganizationName-'+($index()+1)
-                                                                                   ,bindField:$data.InvOrganizationName
-                                                                                   ,bindTitle:'选择部门'
-                                                                                   ,selectEvent:$parent.selectLineDepartmentEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeLineDepartmentEvent.bind($data,$data)
+                                                                                       ,bindField:$data.InvOrganizationName
+                                                                                       ,bindTitle:'选择部门'
+                                                                                       ,selectEvent:$parent.selectLineDepartmentEvent.bind($data,$data,null)
+                                                                                       ,changedEvent:$parent.changeLineDepartmentEvent.bind($data,$data)
+                                                                                       ,enable:$parent.OrderDisable()===false
                                                                                    ">
                                                                     </my-inputselectbox>
                                                                 </td>
                                                                 <td width="80">
                                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
-                                                                                   ,bindField:$data.UserName
-                                                                                   ,bindTitle:'选择人员'
-                                                                                   ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeUserEvent.bind($data,$data)
+                                                                                       ,bindField:$data.UserName
+                                                                                       ,bindTitle:'选择人员'
+                                                                                       ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
+                                                                                       ,changedEvent:$parent.changeUserEvent.bind($data,$data)
+                                                                                       ,enable:$parent.OrderDisable()===false
                                                                                    ">
                                                                     </my-inputselectbox>
                                                                 </td>

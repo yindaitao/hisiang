@@ -1803,7 +1803,37 @@ define([], function () {
 					}
 				}
 			}, self.Attachments);
-					
+
+            //未清报销金额
+            self.OpenReimbursementAmount = ko.observable(entity.OpenReimbursementAmount);
+            self.OpenReimbursementAmount.subscribe(function (oldValue) {
+                //todo
+            }, self.OpenReimbursementAmount, "beforeChange");
+            self.OpenReimbursementAmount.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.OpenReimbursementAmount);
+
+            //是否数量管理
+            self.IsDepleteMangement = ko.observable(entity.IsDepleteMangement);
+            self.IsDepleteMangement.subscribe(function (oldValue) {
+                //todo
+            }, self.IsDepleteMangement, "beforeChange");
+            self.IsDepleteMangement.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsDepleteMangement);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

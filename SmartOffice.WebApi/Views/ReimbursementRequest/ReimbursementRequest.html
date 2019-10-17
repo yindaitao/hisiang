@@ -70,13 +70,23 @@
                         <div class="row" data-bind="allDisable:OrderDisable">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">单据号</label>
-                                    </div>
-                                    <div class="col-sm-10">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:ReimbursementRequest.DocEntry,valueUpdate:'afterkeydown'" />
+                                    <div class="col-sm-6">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">单据号</label>
                                         </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:ReimbursementRequest.DocEntry,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsDepleteMangement'
+                                                      ,bindTrueValue:'Yes'
+                                                      ,bindField:ReimbursementRequest.IsDepleteMangement
+                                                      ,bindTitle:'是否进行数量或金额管理'
+                                                      ,enable:OrderDisable()===false">
+                                        </my-inputcheckbox>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
