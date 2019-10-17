@@ -216,7 +216,8 @@ define(['Enumerator', 'DepleteModel'],
                                         self.isSave(false);
                                     }
 
-                                    toastr.success('保存成功!'); app.loading(false);
+                                    toastr.success('保存成功!');
+                                    app.loading(false);
                                     if (options.callback) {
                                         options.callback();
                                     }
@@ -1004,6 +1005,7 @@ define(['Enumerator', 'DepleteModel'],
                     }
                 }
 
+                //行
                 {
 
                     /////////////分摊明细选择所属公司/////////////////////////////////////////////////////////

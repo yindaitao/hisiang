@@ -15,6 +15,73 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class DepleteManager : DocumentData<Deplete>
     {
+        public WebApiResponse GetOpenDepletes(WebApiRequest request, int CurrentUserId)
+        {
+            var user = UserManager.GetUser(CurrentUserId);
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            var con = cri.Conditions.New();
+            con.FieldName = "Canceled";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "N";
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                var lastCon = cri.Conditions.LastOrDefault();
+                if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
+                con.Relationship = Relationship.AND;
+            }
+            con = cri.Conditions.New();
+            con.BracketOpenNum = 2;
+            con.FieldName = "AdvanceType";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "A";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "OpenAmount";
+            con.Operation = emOperateSymbol.GRATER_THAN;
+            con.ConditionValue = 0;
+            con.BracketCloseNum = 1;
+            con.Relationship = Relationship.OR;
+            con = cri.Conditions.New();
+            con.BracketOpenNum = 1;
+            con.FieldName = "AdvanceType";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "Q";
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "OpenQuantity";
+            con.Operation = emOperateSymbol.GRATER_THAN;
+            con.ConditionValue = 0;
+            con.BracketCloseNum = 2;
+            con.Relationship = Relationship.AND;
+
+
+            con = cri.Conditions.New();
+            con.BracketOpenNum = 1;
+            con.FieldName = "UsedLimit";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "P";
+            con.Relationship = Relationship.OR;
+            con = cri.Conditions.New();
+            con.BracketOpenNum = 1;
+            con.FieldName = "UsedLimit";
+            con.Operation = emOperateSymbol.NOT_EQUAL;
+            con.ConditionValue = "P";
+            var ccri = cri.ChildCriterias.New();
+            ccri.BusinessObjectSearchType = emChildBusinessObjectSearchType.Search;
+            ccri.BusinessObjectTypeName = "DepleteOriginator";
+            con = ccri.Conditions.New();
+            con.FieldName = "UserId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = CurrentUserId;
+            con.BracketCloseNum = 2;
+            var res = Search(cri);
+            return res;
+        }
+
         /// <summary>
         /// 保存并回写
         /// </summary>

@@ -51,9 +51,9 @@
 
       <Field Name="UsedLimit" Description="指定使用范围" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emUsedLimit" Description="使用范围">
-          <ValidValue Name="Public" Value="C" Description="公用"/>
-          <ValidValue Name="Department" Value="O" Description="指定部门"/>
-          <ValidValue Name="User" Value="P" Description="指定人员"/>
+          <ValidValue Name="Public" Value="P" Description="公用"/>
+          <ValidValue Name="Department" Value="D" Description="指定部门"/>
+          <ValidValue Name="User" Value="U" Description="指定人员"/>
         </ValidDataType>
       </Field>
 

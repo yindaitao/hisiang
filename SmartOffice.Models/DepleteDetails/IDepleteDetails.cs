@@ -37,6 +37,11 @@ namespace SmartOffice.Models
         System.Int32?  ApprovalCount { get; set; }
         
         /// <summary>
+        /// 用途说明
+        /// </summary>
+        System.String  Instructions { get; set; }
+        
+        /// <summary>
         /// 基础类型
         /// </summary>
         System.String  BaseType { get; set; }

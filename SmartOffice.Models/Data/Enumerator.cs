@@ -31,15 +31,15 @@ namespace SmartOffice
         public enum emUsedLimit
         {
 
-            [Value("C")]
+            [Value("P")]
             [Description("公用")]
             Public,
 
-            [Value("O")]
+            [Value("D")]
             [Description("指定部门")]
             Department,
 
-            [Value("P")]
+            [Value("U")]
             [Description("指定人员")]
             User,
 

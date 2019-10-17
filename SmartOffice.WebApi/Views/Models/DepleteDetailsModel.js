@@ -355,6 +355,21 @@ define([], function () {
 				}
 			}, self.Remarks);
 			
+			//用途说明
+			self.Instructions = ko.observable(entity.Instructions);
+			self.Instructions.subscribe(function (oldValue) {
+				//todo
+			}, self.Instructions, "beforeChange");
+			self.Instructions.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Instructions);
+			
 			//基础类型
 			self.BaseType = ko.observable(entity.BaseType);
 			self.BaseType.subscribe(function (oldValue) {

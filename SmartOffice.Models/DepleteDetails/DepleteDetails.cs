@@ -241,6 +241,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 用途说明
+        /// </summary>
+        [PropertyMapping(FieldName = "Instructions", DbType = typeof(String))]
+        public System.String Instructions
+        {
+            get { return this.GetPropertyValue<System.String>("Instructions"); }
+            set { this.SetPropertyValue<System.String>("Instructions", value); }
+        }
+        
+        /// <summary>
         /// 基础类型
         /// </summary>
         [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]

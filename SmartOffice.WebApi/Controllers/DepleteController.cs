@@ -37,6 +37,27 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 获取可以使用的消耗品
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]   
+        [HttpPost]
+        [Route("api/Deplete/GetOpenDepletes")]
+        public WebApiResponse GetOpenDepletes(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new DepleteManager();
+                return manager.GetOpenDepletes(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>
