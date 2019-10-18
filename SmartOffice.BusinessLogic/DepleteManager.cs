@@ -97,6 +97,22 @@ namespace SmartOffice.BusinessLogic
                 #region 作废处理
                 if (entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
+                    #region 检查单据是否可以作废
+                    if (entity.AdvanceType == Enumerator.emAdvanceType.Amount)
+                    {
+                        if (entity.Amount != entity.OpenAmount)
+                        {
+                            throw new Exception("此单据已被使用，不允许作废");
+                        }
+                    }
+                    else
+                    {
+                        if (entity.Quantity != entity.OpenQuantity)
+                        {
+                            throw new Exception("此单据已被使用，不允许作废");
+                        }
+                    }
+                    #endregion
                     #region 回写金额数量管理的报销单
                     if (string.IsNullOrEmpty(entity.BaseType) == false)
                     {

@@ -515,7 +515,8 @@ namespace MagicBox.BusinessLogic
                                     if (deplete.AdvanceType == SmartOffice.Enumerator.emAdvanceType.Amount)
                                     {
                                         deplete.OpenAmount -= (bo as IDepleteDetails).AmountOrQuantity;
-                                        if (deplete.OpenAmount <= 0)
+                                        if (deplete.OpenAmount < 0) throw new Exception("申请单的金额已大于消耗单的未清金额");
+                                        if (deplete.OpenAmount == 0)
                                         {
                                             deplete.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
                                             deplete.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
@@ -524,7 +525,8 @@ namespace MagicBox.BusinessLogic
                                     else
                                     {
                                         deplete.OpenQuantity -= (bo as IDepleteDetails).AmountOrQuantity;
-                                        if (deplete.OpenQuantity <= 0)
+                                        if (deplete.OpenQuantity < 0) throw new Exception("申请单的数量已大于消耗单的未清数量");
+                                        if (deplete.OpenQuantity == 0)
                                         {
                                             deplete.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
                                             deplete.DocStatus = Core.Data.Enumerator.emDocStatus.Close;

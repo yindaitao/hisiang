@@ -3,12 +3,11 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        DepleteDetailsModel: "Views/Models/DepleteDetailsModel",
-        WriteOffForBorrowModel: "Views/Models/WriteOffForBorrowModel"
+        DepleteDetailsModel: "Views/Models/DepleteDetailsModel"
     },
 });
-define(['Enumerator', 'DepleteDetailsModel', 'WriteOffForBorrowModel'],
-    function (Enumerator, DepleteDetailsModel, WriteOffForBorrowModel) {
+define(['Enumerator', 'DepleteDetailsModel'],
+    function (Enumerator, DepleteDetailsModel) {
         var DepleteDetailsViewModel = function (app, options) {
             var self = this;
 

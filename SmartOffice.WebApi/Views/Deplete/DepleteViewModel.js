@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        DepleteModel: "Views/Models/DepleteModel"
+        DepleteModel: "Views/Models/DepleteModel",
+        DepleteDetailsModel: "Views/Models/DepleteDetailsModel",
     },
 });
-define(['Enumerator', 'DepleteModel'],
-    function (Enumerator, DepleteModel) {
+define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
+    function (Enumerator, DepleteModel, DepleteDetailsModel) {
         var DepleteViewModel = function (app, options) {
             var self = this;
 
@@ -32,6 +33,18 @@ define(['Enumerator', 'DepleteModel'],
             //列表
             self.DepleteOriginatorsGridView = new MagicBox.GridView();
 
+
+
+            //业务Model
+            var myDetailModel = new DepleteDetailsModel();
+
+            //消耗明细
+            self.DepleteDetailsList = ko.observableArray();
+
+            //消耗明细
+            self.DepleteDetailsGridView = new MagicBox.GridView();
+
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -43,6 +56,14 @@ define(['Enumerator', 'DepleteModel'],
                         tableId: self.modelId + "-gridview",
                         model: myModel.DepleteOriginator,
                         models: self.Deplete.DepleteOriginators,
+                        isNavigator: false
+                    });
+                    //gridView 初始化
+                    self.DepleteDetailsGridView.initializer({
+                        objectName: "DepleteDetailsGridView",
+                        tableId: self.modelId + "-details-gridview",
+                        model: myDetailModel.DepleteDetails,
+                        models: self.DepleteDetailsList,
                         isNavigator: false
                     });
 
@@ -72,6 +93,25 @@ define(['Enumerator', 'DepleteModel'],
                                     Common.Utilities.ajax("api/Deplete/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Deplete, response.data[0], self.Deplete);
+
+                                            //加载消耗明细
+                                            self.DepleteDetailsGridView.dataLoading({
+                                                url: "api/DepleteDetails/GetRecords",
+                                                model: myDetailModel.DepleteDetails,
+                                                models: self.DepleteDetailsList,
+                                                data: {
+                                                    LoadChildren: "NoLoad",
+                                                    Conditions: [
+                                                        { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                                        { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                        { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
+                                                        { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.Deplete.DocEntry(), Relationship: "AND" },
+                                                    ],
+                                                    Sorts: [
+                                                        { FieldName: "DocEntry", type: "Descending" }
+                                                    ]
+                                                },
+                                            });
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -86,7 +126,8 @@ define(['Enumerator', 'DepleteModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         var State = self.DepleteOriginatorsGridView.loading();
-                        if (flagData() === true && State === false) {
+                        var State1 = self.DepleteDetailsGridView.loading();
+                        if (flagData() === true && State === false && State1 === false) {
                             app.loading(false);
                         }
                         else {
@@ -94,6 +135,7 @@ define(['Enumerator', 'DepleteModel'],
                         }
                     });
 
+                    //单据状态
                     ko.computed(function () {
                         if (self.Deplete.UIStatus() === "New") {
                             self.OrderDisable(false);
