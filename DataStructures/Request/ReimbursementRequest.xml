@@ -166,7 +166,7 @@
         </ValidDataType>
       </Field>
       <Field Name="VatCode" Description="发票类型" DbType="nvarchar" PSize="30" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="VatName" Description="发票类型名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Vat" ShowField="Name" LeftField="VatCode"  RightField="Code"/>
+      <Field Name="VatName" Description="发票类型名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Vat" ShowField="Name" LeftField="VatCode"  RightField="Code"/>
       <Field Name="VatRate" Description="税率" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Currency" Description="币种" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Amount" Description="金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

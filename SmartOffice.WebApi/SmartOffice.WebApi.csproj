@@ -439,21 +439,6 @@
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
     <Content Include="Scripts\zoomify\zoomify.min.js" />
-    <Content Include="Views\AdvancePayRequest\AdvancePayRequest.css" />
-    <Content Include="Views\AdvancePayRequest\AdvancePayRequest.html" />
-    <Content Include="Views\AdvancePayRequest\AdvancePayRequestList.html" />
-    <Content Include="Views\AdvancePayRequest\AdvancePayRequestListViewModel.js" />
-    <Content Include="Views\AdvancePayRequest\AdvancePayRequestViewModel.js" />
-    <Content Include="Views\AdvancePay\AdvancePay.css" />
-    <Content Include="Views\AdvancePay\AdvancePay.html" />
-    <Content Include="Views\AdvancePay\AdvancePayList.html" />
-    <Content Include="Views\AdvancePay\AdvancePayListViewModel.js" />
-    <Content Include="Views\AdvancePay\AdvancePayViewModel.js" />
-    <Content Include="Views\AdvPayRqtUseLog\AdvPayRqtUseLog.css" />
-    <Content Include="Views\AdvPayRqtUseLog\AdvPayRqtUseLog.html" />
-    <Content Include="Views\AdvPayRqtUseLog\AdvPayRqtUseLogList.html" />
-    <Content Include="Views\AdvPayRqtUseLog\AdvPayRqtUseLogListViewModel.js" />
-    <Content Include="Views\AdvPayRqtUseLog\AdvPayRqtUseLogViewModel.js" />
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
@@ -632,22 +617,10 @@
     <Content Include="Scripts\jquery-2.2.4.min.map" />
     <Content Include="MagicBox.System\Company\company.css" />
     <Content Include="MagicBox.System\Company\Company.html" />
-    <Content Include="Views\DataDictionary\DataDictionary.html" />
-    <Content Include="Views\DataDictionary\DataDictionaryDetail.html" />
-    <Content Include="Views\DataDictionary\DataDictionaryDetailViewModel.js" />
-    <Content Include="Views\DataDictionary\DataDictionaryList.css" />
-    <Content Include="Views\DataDictionary\DataDictionaryList.html" />
-    <Content Include="Views\DataDictionary\DataDictionaryListViewModel.js" />
-    <Content Include="Views\DataDictionary\DataDictionaryViewModel.js" />
     <Content Include="Views\Bank\Bank.css" />
     <Content Include="Views\Bank\BankList.html" />
     <Content Include="Views\Bank\BankListViewModel.js" />
-    <Content Include="Views\Models\AdvancePayModel.js" />
-    <Content Include="Views\Models\AdvancePayRequestModel.js" />
-    <Content Include="Views\Models\AdvPayRqtUseLogModel.js" />
     <Content Include="Views\Models\BankModel.js" />
-    <Content Include="Views\Models\Base_DataDictionaryDetailModel.js" />
-    <Content Include="Views\Models\Base_DataDictionaryModel.js" />
     <Content Include="Views\Models\MeetingRoomModel.js" />
     <Content Include="Views\Models\PettyCashDetailsModel.js" />
     <Content Include="Views\Models\PettyCashModel.js" />
@@ -669,9 +642,6 @@
     <Content Include="Views\Repayment\RepaymentList.html" />
     <Content Include="Views\Repayment\RepaymentListViewModel.js" />
     <Content Include="Views\Repayment\RepaymentViewModel.js" />
-    <Content Include="Views\test4devr\test4devr.css" />
-    <Content Include="Views\test4devr\test4devrList.html" />
-    <Content Include="Views\test4devr\test4devrListViewModel.js" />
     <Content Include="Views\Vat\Vat.css" />
     <Content Include="Views\Vat\VatList.html" />
     <Content Include="Views\Vat\VatListViewModel.js" />
@@ -802,9 +772,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ApplicationOAuthProvider.cs" />
-    <Compile Include="Controllers\AdvancePayController.cs" />
-    <Compile Include="Controllers\AdvancePayRequestController.cs" />
-    <Compile Include="Controllers\AdvPayRqtUseLogController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\DepleteController.cs" />
     <Compile Include="Controllers\DepleteDetailsController.cs" />
@@ -815,8 +782,6 @@
     <Compile Include="Controllers\BorrowRequestController.cs" />
     <Compile Include="Controllers\BusinessTravelController.cs" />
     <Compile Include="Controllers\BusinessTravelRequestController.cs" />
-    <Compile Include="Controllers\DataDictionaryController.cs" />
-    <Compile Include="Controllers\DataDictionaryDetailController.cs" />
     <Compile Include="Controllers\MeetingController.cs" />
     <Compile Include="Controllers\BankController.cs" />
     <Compile Include="Controllers\MeetingRoomController.cs" />
@@ -867,13 +832,8 @@
       <Project>{f706a2f5-de13-4519-abc5-7c2842ce2252}</Project>
       <Name>SmartOffice.Models</Name>
     </ProjectReference>
-    <ProjectReference Include="..\SmartOffice.Utilities\SmartOffice.Utilities.csproj">
-      <Project>{4d703e97-8f0d-4473-adbc-d534625c3baf}</Project>
-      <Name>SmartOffice.Utilities</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="App_Data\" />
     <Folder Include="components\MagicBox\gridView\img\" />
   </ItemGroup>
   <PropertyGroup>

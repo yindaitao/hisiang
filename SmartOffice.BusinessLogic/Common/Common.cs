@@ -22,29 +22,6 @@ namespace MagicBox.BusinessLogic
         }
 
         /// <summary>
-        /// 获取组织架构下所有用户
-        /// </summary>
-        /// <param name="Code"></param>
-        /// <returns></returns>
-        public static DataTable GetOrganizationUserByOrgCode(string Code)
-        {
-            var cri = new Criteria();
-            StringBuilder sqlStr = new StringBuilder();
-            sqlStr.Append("with org (Code,[Name],Parent)");
-            sqlStr.Append("as (");
-            sqlStr.Append("select Code,[Name],ParentId from Organization where ParentId=(select Code from Organization where Code='" + Code + "') or Code=(select Code from Organization where Code='" + Code + "')");
-            sqlStr.Append(" union all ");
-            sqlStr.Append(" select o.Code,o.Name,o.ParentId from Organization as o ");
-            sqlStr.Append(" join org on o.ParentId=org.Code");
-            sqlStr.Append(") ");
-            sqlStr.Append(" select * from [User] where OrganizationCode in (select DISTINCT   code from org) ");
-            cri.QueryString = sqlStr.ToString();
-            var parser = new BusinessObjectParser();
-            DataTable dt = parser.Search(cri);
-            return dt;
-        }
-
-        /// <summary>
         /// 获取借款单财务信息
         /// </summary>
         /// <param name="templateFile"></param>
@@ -149,93 +126,6 @@ namespace MagicBox.BusinessLogic
             var resultSavePCD = parser.Save<IPettyCashDetails>(pettyCashDetail);
             if (resultSavePCD.ResultFlag == false) throw new Exception(resultSavePCD.ResultMessage);
             #endregion
-        }
-
-
-        public static List<Base_DataDictionary> GetDataDictionaryList()
-        {
-            var _cri = new Criteria();
-            _cri.QueryString = "select * from Base_DataDictionary ORDER BY SortCode ASC";
-            var parser = new BusinessObjectParser();
-            return parser.Search<Base_DataDictionary>(_cri).BusinessObjects.ToList();
-        }
-
-        public static int GetMaxNum(string TableName)
-        {
-            var _cri = new Criteria();
-            _cri.QueryString = "  select MAX(SortCode) from " + TableName;
-            var parser = new BusinessObjectParser();
-            DataTable tab = parser.Search(_cri);
-            if (tab == null || tab.Rows.Count <= 0)
-            {
-                return 1;
-            }
-            if (string.IsNullOrEmpty(tab.Rows[0][0].ToString()))
-            {
-                return 1;
-            }
-            return Convert.ToInt32(tab.Rows[0][0].ToString()) + 1;
-        }
-
-        /// <summary>
-        /// 删除数据
-        /// </summary>
-        /// <param name="TableName">表名</param>
-        /// <param name="PrimaryFieldName">字段名</param>
-        /// <param name="PrimaryFieldValue">字段值</param>
-        /// <returns></returns>
-        public static bool DeleteItem(string TableName, string PrimaryFieldName, string PrimaryFieldValue)
-        {
-            string QueryString = "DELETE FROM " + TableName + " WHERE " + PrimaryFieldName + "='" + PrimaryFieldValue + "'";
-            var parser = new BusinessObjectParser();
-            object i = parser.ExecuteScalar(QueryString);
-            if (string.IsNullOrEmpty(i.ToString()))
-            {
-                return false;
-            }
-            try
-            {
-                int count = Convert.ToInt32(i);
-                if (count > 0)
-                {
-                    return true;
-                }
-            }
-            catch (Exception)
-            {
-                return false;
-            }
-            return false;
-        }
-
-        public static DataTable GetDataByViewName(string ViewName, string PrimaryFieldName, object PrimaryFieldValue, string FieldDataType)
-        {
-            try
-            {
-                var cri = new Criteria();
-                cri.QueryString = "SELECT * FROM " + ViewName;
-                if (!string.IsNullOrEmpty(PrimaryFieldName) && !string.IsNullOrEmpty(PrimaryFieldValue.ToString()))
-                {
-                    string str = "";
-                    if (FieldDataType == "Int32")
-                    {
-                        str = "=" + Convert.ToInt32(PrimaryFieldValue);
-                    }
-                    else if (FieldDataType == "String")
-                    {
-                        str = "='" + PrimaryFieldValue.ToString() + "'";
-                    }
-                    cri.QueryString += " WHERE " + PrimaryFieldName + str;
-                }
-                var parser = new BusinessObjectParser();
-                DataTable result = parser.Search(cri);
-                return result;
-            }
-            catch (Exception exx)
-            {
-                return null;
-            }
-            return null;
         }
 
     }

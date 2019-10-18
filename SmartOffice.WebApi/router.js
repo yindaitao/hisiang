@@ -4,12 +4,9 @@
     paths: {
         ReimbursementRequestListViewModel: "Views/ReimbursementRequest/ReimbursementRequestListViewModel",
         ReimbursementListViewModel: "Views/Reimbursement/ReimbursementListViewModel",
-        //ExpendRequestListViewModel: "Views/ExpendRequest/ExpendRequestListViewModel",
-        //ExpendListViewModel: "Views/Expend/ExpendListViewModel",
         BorrowRequestListViewModel: "Views/BorrowRequest/BorrowRequestListViewModel",
         BorrowListViewModel: "Views/Borrow/BorrowListViewModel",
         BacklogListViewModel: "Views/BacklogList/BacklogListViewModel",
-        //ExpendTypeListViewModel: "Views/ExpendType/ExpendTypeListViewModel",
         CostTypeListViewModel: "Views/CostType/CostTypeListViewModel",
         VatListViewModel: "Views/Vat/VatListViewModel",
         BusinessPartnerListViewModel: "Views/BusinessPartner/BusinessPartnerListViewModel",
@@ -19,11 +16,6 @@
         RepaymentRequestListViewModel: "Views/RepaymentRequest/RepaymentRequestListViewModel",
         RepaymentListViewModel: "Views/Repayment/RepaymentListViewModel",
         VehicleManagementListViewModel: "Views/VehicleManagement/VehicleManagementListViewModel",
-        AdvancePayRequestListViewModel: "Views/AdvancePayRequest/AdvancePayRequestListViewModel",
-        AdvancePayListViewModel: "Views/AdvancePay/AdvancePayListViewModel",
-        test4devrListViewModel: "Views/test4devr/test4devrListViewModel",
-        //DataDictionaryListViewModel: "Views/DataDictionary/DataDictionaryListViewModel",
-        AdvPayRqtUseLogListViewModel: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogListViewModel",
         MeetingRoomListViewModel: "Views/MeetingRoom/MeetingRoomListViewModel",
         BankListViewModel: "Views/Bank/BankListViewModel",
         PettyCashListViewModel: "Views/PettyCash/PettyCashListViewModel",
@@ -34,12 +26,9 @@
 define([
     'ReimbursementRequestListViewModel',
     'ReimbursementListViewModel',
-    //'ExpendRequestListViewModel',
-    //'ExpendListViewModel',
     'BorrowRequestListViewModel',
     'BorrowListViewModel',
     'BacklogListViewModel',
-    //'ExpendTypeListViewModel',
     'CostTypeListViewModel',
     'VatListViewModel',
     'BusinessPartnerListViewModel',
@@ -49,11 +38,6 @@ define([
     'RepaymentRequestListViewModel',
     'RepaymentListViewModel',
     'VehicleManagementListViewModel',
-    'AdvancePayRequestListViewModel',
-    'AdvancePayListViewModel',
-    'test4devrListViewModel',
-    //'DataDictionaryListViewModel',
-    'AdvPayRqtUseLogListViewModel',
     "MeetingRoomListViewModel",
     "BankListViewModel",
     "PettyCashListViewModel",
@@ -63,12 +47,9 @@ define([
 ], function (
     ReimbursementRequestListViewModel,
     ReimbursementListViewModel,
-    //ExpendRequestListViewModel,
-    //ExpendListViewModel,
     BorrowRequestListViewModel,
     BorrowListViewModel,
     BacklogListViewModel,
-    //ExpendTypeListViewModel,
     CostTypeListViewModel,
     VatListViewModel,
     BusinessPartnerListViewModel,
@@ -78,11 +59,6 @@ define([
     RepaymentRequestListViewModel,
     RepaymentListViewModel,
     VehicleManagementListViewModel,
-    AdvancePayRequestListViewModel,
-    AdvancePayListViewModel,
-    test4devrListViewModel,
-    //DataDictionaryListViewModel,
-    AdvPayRqtUseLogListViewModel,
     MeetingRoomListViewModel,
     BankListViewModel,
     PettyCashListViewModel,
@@ -259,54 +235,6 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/Repayment/RepaymentList.html",
                             factory: RepaymentListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "AdvancePayRequestList":
-                        //消耗申请
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/AdvancePayRequest/AdvancePayRequestList.html",
-                            factory: AdvancePayRequestListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "AdvancePayList":
-                        //预支单（财务）
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/AdvancePay/AdvancePayList.html",
-                            factory: AdvancePayListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "test4devr":
-                        //测试页面
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/test4devr/test4devrList.html",
-                            factory: test4devrListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "AdvPayRqtUseLogList":
-                        //预支记录
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/AdvPayRqtUseLog/AdvPayRqtUseLogList.html",
-                            factory: AdvPayRqtUseLogListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

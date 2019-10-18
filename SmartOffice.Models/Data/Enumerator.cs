@@ -415,28 +415,6 @@ namespace SmartOffice
         }
 
         /// <summary>
-        /// 
-        /// </summary>
-        public enum emAdvanceUseLimitType
-        {
-
-            [Value("C")]
-            [Description("公用")]
-            Common,
-
-            [Value("O")]
-            [Description("指定部门")]
-            SomeOrganization,
-
-            [Value("P")]
-            [Description("指定人员")]
-            SomePeople,
-
-        }
-
-
-
-        /// <summary>
         /// 加班类型
         /// </summary>
         public enum emExtraWorkType
