@@ -14,7 +14,7 @@
                 <div class="viewform-body">
                     <div class="ApprovalNote-frame">
                         <div class="row">
-                            <!-- ko if:ApprovalNote.ApproveType()==="External" -->
+                            <!-- ko if:ApprovalNote.ApproveType()==="External" || (ApprovalNote.ApproveType()==="Internal" && Common.Utilities.isEmpty(ApprovalNote.RequestContent()) === false ) -->
                             <div class="row">
                                 <pre class="form-control requestContent" data-bind="text:ApprovalNote.RequestContent"></pre>
                             </div>
@@ -85,7 +85,7 @@
                                 </div>
                             </div>
                             <hr />
-                            <!-- ko if:ApprovalNote.ApproveType()==="Internal" -->
+                            <!-- ko if:ApprovalNote.ApproveType()==="Internal" && Common.Utilities.isEmpty(ApprovalNote.RequestContent()) -->
                             <div class="row">
                                 <button type="button" class="btn btn-block btn-info" data-bind="click:openSourceOrderEvent">查看原始单据</button>
                             </div>

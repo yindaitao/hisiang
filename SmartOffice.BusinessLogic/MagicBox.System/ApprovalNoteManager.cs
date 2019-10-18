@@ -424,10 +424,11 @@ group by BusinessType; ";
                                         item.SetValue(bo, MagicBoxEnumerator.emYesOrNo.No);
                                     }
                                 }
-                                var boSaveResult = parser.Save(newObj.GetType(), bo);
-                                if (boSaveResult.ResultFlag == false) throw new Exception(boSaveResult.ResultMessage);
 
                                 ApproveNoticeInteralEvent?.Invoke(parser, bo);
+
+                                var boSaveResult = parser.Save(newObj.GetType(), bo);
+                                if (boSaveResult.ResultFlag == false) throw new Exception(boSaveResult.ResultMessage);
 
                                 var BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", (bo as IField).ObjectType).ObjectName;
                                 message = "【" + BusinessObject + "】【" + sourceAppNoteEntity.BusinessOrderNo.ToString() + "】已审批完成";

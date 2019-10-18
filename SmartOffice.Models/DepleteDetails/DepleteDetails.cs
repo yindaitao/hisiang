@@ -16,13 +16,13 @@ namespace SmartOffice.Models
         /// 消耗明细
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "DepleteDetails")]
+        [PropertyMapping(PropertyType = true, TableName = "DepleteDetails")]
         public override string TableName
         {
             get { return "DepleteDetails"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 单据编号
         /// </summary>
@@ -32,7 +32,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-        
+
         /// <summary>
         /// 单据编码
         /// </summary>
@@ -42,7 +42,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("DocNum"); }
             set { this.SetPropertyValue<System.String>("DocNum", value); }
         }
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -52,7 +52,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 创建人Id
         /// </summary>
@@ -62,7 +62,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -72,7 +72,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-        
+
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -83,7 +83,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -93,7 +93,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -103,7 +103,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-        
+
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -114,7 +114,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -124,7 +124,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-        
+
         /// <summary>
         /// 取消
         /// </summary>
@@ -135,7 +135,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Canceled"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Canceled", value); }
         }
-        
+
         /// <summary>
         /// 关闭
         /// </summary>
@@ -146,7 +146,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Closed"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Closed", value); }
         }
-        
+
         /// <summary>
         /// 单据审批状态
         /// </summary>
@@ -157,7 +157,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emDocStatus>("DocStatus"); }
             set { this.SetPropertyValue<Enumerator.emDocStatus>("DocStatus", value); }
         }
-        
+
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
@@ -167,7 +167,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
             set { this.SetPropertyValue<System.String>("CompanyId", value); }
         }
-        
+
         /// <summary>
         /// 付费的客户公司
         /// </summary>
@@ -177,7 +177,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
-        
+
         /// <summary>
         /// 审批
         /// </summary>
@@ -188,7 +188,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Approve"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Approve", value); }
         }
-        
+
         /// <summary>
         /// 审批状态
         /// </summary>
@@ -199,7 +199,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emApproveStatus?>("ApproveStatus"); }
             set { this.SetPropertyValue<Enumerator.emApproveStatus?>("ApproveStatus", value); }
         }
-        
+
         /// <summary>
         /// 审批意见
         /// </summary>
@@ -209,7 +209,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ApproveComments"); }
             set { this.SetPropertyValue<System.String>("ApproveComments", value); }
         }
-        
+
         /// <summary>
         /// 审批流水号
         /// </summary>
@@ -219,7 +219,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("ApproveNoteEntry"); }
             set { this.SetPropertyValue<System.Int32?>("ApproveNoteEntry", value); }
         }
-        
+
         /// <summary>
         /// 审批次数
         /// </summary>
@@ -229,7 +229,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("ApprovalCount"); }
             set { this.SetPropertyValue<System.Int32?>("ApprovalCount", value); }
         }
-        
+
         /// <summary>
         /// 备注
         /// </summary>
@@ -239,7 +239,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 用途说明
         /// </summary>
@@ -249,7 +249,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Instructions"); }
             set { this.SetPropertyValue<System.String>("Instructions", value); }
         }
-        
+
         /// <summary>
         /// 基础类型
         /// </summary>
@@ -259,7 +259,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BaseType"); }
             set { this.SetPropertyValue<System.String>("BaseType", value); }
         }
-        
+
         /// <summary>
         /// 基础单据
         /// </summary>
@@ -269,7 +269,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BaseEntry"); }
             set { this.SetPropertyValue<System.String>("BaseEntry", value); }
         }
-        
+
         /// <summary>
         /// 费用类型Code
         /// </summary>
@@ -279,27 +279,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CostTypeCode"); }
             set { this.SetPropertyValue<System.String>("CostTypeCode", value); }
         }
-        
+
         /// <summary>
         /// 费用类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String), LinkTable = "CostType", ShowField = "Name", LeftField = "CostTypeCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Name", LeftField = "CostTypeCode", RightField = "Code")]
         public System.String CostTypeName
         {
             get { return this.GetPropertyValue<System.String>("CostTypeName"); }
             set { this.SetPropertyValue<System.String>("CostTypeName", value); }
         }
-        
+
         /// <summary>
         /// 费用类型类型
         /// </summary>
-        [PropertyMapping(FieldName = "CostTypeType", DbType = typeof(String), LinkTable = "CostType", ShowField = "Type", LeftField = "CostTypeCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "CostTypeType", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Type", LeftField = "CostTypeCode", RightField = "Code")]
         public System.String CostTypeType
         {
             get { return this.GetPropertyValue<System.String>("CostTypeType"); }
             set { this.SetPropertyValue<System.String>("CostTypeType", value); }
         }
-        
+
         /// <summary>
         /// 费用明细编码
         /// </summary>
@@ -309,7 +309,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
             set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
         }
-        
+
         /// <summary>
         /// 费用明细名称
         /// </summary>
@@ -319,7 +319,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
             set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
         }
-        
+
         /// <summary>
         /// 所属公司Id
         /// </summary>
@@ -329,17 +329,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
             set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
         }
-        
+
         /// <summary>
         /// 所属公司
         /// </summary>
-        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "InvCompanyId", RightField = "BPCode")]
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvCompanyId", RightField = "Code")]
         public System.String InvCompanyName
         {
             get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
             set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
         }
-        
+
         /// <summary>
         /// 所属部门Id
         /// </summary>
@@ -349,7 +349,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvOrganizationCode"); }
             set { this.SetPropertyValue<System.String>("InvOrganizationCode", value); }
         }
-        
+
         /// <summary>
         /// 所属部门名称
         /// </summary>
@@ -359,7 +359,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
             set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
         }
-        
+
         /// <summary>
         /// 用户Id
         /// </summary>
@@ -369,7 +369,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("UserId"); }
             set { this.SetPropertyValue<System.Int32?>("UserId", value); }
         }
-        
+
         /// <summary>
         /// 使用人名称
         /// </summary>
@@ -379,7 +379,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("UserName"); }
             set { this.SetPropertyValue<System.String>("UserName", value); }
         }
-        
+
         /// <summary>
         /// 金额数量管理
         /// </summary>
@@ -390,7 +390,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emAdvanceType>("AdvanceType"); }
             set { this.SetPropertyValue<Enumerator.emAdvanceType>("AdvanceType", value); }
         }
-        
+
         /// <summary>
         /// 单据日期
         /// </summary>
@@ -401,7 +401,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("DocDate"); }
             set { this.SetPropertyValue<System.DateTime>("DocDate", value); }
         }
-        
+
         /// <summary>
         /// 金额
         /// </summary>
@@ -411,7 +411,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("AmountOrQuantity"); }
             set { this.SetPropertyValue<System.Decimal>("AmountOrQuantity", value); }
         }
-        
+
         /// <summary>
         /// 支付水单
         /// </summary>
@@ -421,7 +421,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Attachments"); }
             set { this.SetPropertyValue<System.String>("Attachments", value); }
         }
-        
+
         /// <summary>
         /// UI状态
         /// </summary>
@@ -469,14 +469,14 @@ namespace SmartOffice.Models
         }
         #endregion
         #region Collection
-        
+
         #endregion
         /// <summary>
         /// 消耗明细构造函数
         /// </summary>
         public DepleteDetails()
         {
-            
+
             this.ObjectType = "DepleteDetails";
         }
     }

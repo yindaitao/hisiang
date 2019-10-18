@@ -19,6 +19,14 @@ Common.Convert = new function () {
             value = 0;
         return parseFloat(value);
     }
+    /*
+       转换成int类型
+   */
+    self.ToInt = function (value) {
+        if (Common.Utilities.isEmpty(value))
+            value = 0;
+        return parseInt(value);
+    }
 
     //补零
     //默认补两个零

@@ -21,13 +21,22 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += DepleteDetailsManager_ApproveObjectEvent;
         }
 
-        private void DepleteDetailsManager_ApproveObjectEvent(IDepleteDetails diEntity, FlowEntity flowEntity)
+        private void DepleteDetailsManager_ApproveObjectEvent(IDepleteDetails entity, FlowEntity flowEntity)
         {
             try
             {
-                flowEntity.BusinessObjectName = "DepleteDetails";
-                flowEntity.BusinessObjectType = "DepleteDetailsViewModel";
-                flowEntity.BusienssObjectHtml = "Views/DepleteDetails/DepleteDetails.html";
+                var content = string.Empty;
+                var approveCount = entity.ApprovalCount == null ? "" : $"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;";
+                //审核内容
+                content = $@"消耗申请：{entity.DocEntry.ToString()};{approveCount}
+申请日期：{entity.DocDate.ToString("yyyy-MM-dd")}
+用途说明：{entity.Instructions}
+费用类型：{entity.CostTypeName}；费用明细：{entity.ReimbursementTypeName}
+备注：{entity.Remarks}
+申请人：{entity.Creator}
+所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
+提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}";
+                flowEntity.RequestContent = content;
 
             }
             catch (Exception ex)
@@ -35,7 +44,7 @@ namespace SmartOffice.BusinessLogic
                 Logger.Writer(ex);
             }
         }
-        
+
         /// <summary>
         /// 添加单据
         /// 进审批流程

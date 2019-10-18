@@ -16,7 +16,7 @@
                         <div class="row">
                             <!--ko if:DepleteDetails.Canceled()!=='Yes'-->
                             <div class="col-sm-6">
-                                <!-- ko if:DepleteDetails.Approve()!=="Yes"||(DepleteDetails.Approve()==="Yes"&&DepleteDetails.ApproveStatus()==='Rejected'&&ApproveFlag()===false&&canEditData()===false) -->
+                                <!-- ko if:DepleteDetails.Approve()!=="Yes"||(DepleteDetails.Approve()==="Yes"&&DepleteDetails.ApproveStatus()==='Rejected') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
@@ -25,40 +25,34 @@
                             </div>
                             <!-- /ko -->
 
-                            <div class="col-sm-3 col-sm-offset-3">
+                            <div class="col-sm-3 col-sm-offset-2 text-right">
                                 <!-- ko if:DepleteDetails.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!-- ko if:(DepleteDetails.Approve()==="Yes") -->
-                                <!-- ko if:DepleteDetails.Approve()==="Yes"&&DepleteDetails.ApproveStatus()==='Pending'&&DepleteDetails._IsApproving()!='Yes' -->
-                                <span class="label label-info label-tag-lg">待审核</span>
-                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
-                                    <span class="glyphicon glyphicon-paperclip"></span>
-                                </button>
-                                <!-- /ko -->
-                                <!-- ko if:DepleteDetails.Approve()==='Yes'&&DepleteDetails.ApproveStatus()==='Pending'&&DepleteDetails._IsApproving()==='Yes' -->
+                                <!-- ko if:DepleteDetails.Approve()==='Yes'&&DepleteDetails.ApproveStatus()==='Pending' -->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
                                     <span class="glyphicon glyphicon-paperclip"></span>
                                 </button>
                                 <!-- /ko -->
-                                <!-- ko if: (DepleteDetails.Closed()==='Yes' && DepleteDetails.DocStatus()==='Close')-->
+                                <!-- ko if:DepleteDetails.ApproveStatus()==='Approved' && DepleteDetails.Closed()==='Yes' && DepleteDetails.DocStatus()==='Open'-->
                                 <span class="label label-success label-tag-lg">审批完成</span>
                                 <span data-bind="text:DepleteDetails.ApproveComments"></span>
                                 <!-- /ko -->
-                                <!-- /ko -->
-                                <!-- ko if: DepleteDetails.ApproveStatus()==='Rejected'&&(DepleteDetails.Closed()==='No' && DepleteDetails.DocStatus()==='Open') -->
+                                <!-- ko if:DepleteDetails.ApproveStatus()==='Rejected' -->
                                 <span class="label label-danger label-tag-lg">已拒绝</span>
                                 <span data-bind="text:DepleteDetails.ApproveComments"></span>
                                 <!-- /ko -->
-                                <!-- ko if:DepleteDetails.Closed()==='Yes' && DepleteDetails.DocState()==='Closed' -->
+                                <!-- ko if:DepleteDetails.ApproveStatus()==='Approved' && DepleteDetails.Closed()==='Yes' && DepleteDetails.DocStatus()==='Close' -->
                                 <span class="label label-success label-tag-lg">已结案</span>
                                 <span data-bind="text:DepleteDetails.ApproveComments"></span>
                                 <!-- /ko -->
+                                <!-- /ko -->
                             </div>
                             <!--ko if:DepleteDetails.ApprovalCount()>=2 -->
-                            <div class="col-sm-3">
-                                <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:DepleteDetails.ApprovalCount()"></span>次审批</span>
+                            <div class="col-sm-1 text-center">
+                                <span class="badge badge-warning" data-bind="text:DepleteDetails.ApprovalCount()"></span>
                             </div>
                             <!-- /ko -->
                         </div>

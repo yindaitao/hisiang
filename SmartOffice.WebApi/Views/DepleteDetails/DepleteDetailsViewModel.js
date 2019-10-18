@@ -21,9 +21,6 @@ define(['Enumerator', 'DepleteDetailsModel', 'WriteOffForBorrowModel'],
             //业务Model
             var myModel = new DepleteDetailsModel();
 
-            //业务冲销明细Model
-            var myDetailModel = new WriteOffForBorrowModel();
-
             //有需要保存的数据
             self.isSave = myModel.Status;
 
@@ -88,6 +85,17 @@ define(['Enumerator', 'DepleteDetailsModel', 'WriteOffForBorrowModel'],
                         }
                     });
 
+                    ko.computed(function () {
+                        if (self.DepleteDetails.Canceled() === "Yes"
+                            || self.DepleteDetails.Closed() === "Yes"
+                            || self.DepleteDetails.DocStatus() === "Closed"
+                            || (self.DepleteDetails.Approve() === "Yes" && self.DepleteDetails.ApproveStatus() !== "Rejected")
+                        ) {
+                            self.OrderDisable(true);
+                        } else {
+                            self.OrderDisable(false);
+                        }
+                    });
                 }
                 catch (e) {
                     app.message(e);
@@ -215,10 +223,9 @@ define(['Enumerator', 'DepleteDetailsModel', 'WriteOffForBorrowModel'],
                 self.submitApproveEvent = function () {
                     try {
                         app.loading(true);
-                        self.OrderDisable(false);
                         self.DepleteDetails.Approve("Yes");
                         self.DepleteDetails.ApproveStatus("Pending");
-                        self.DepleteDetails.ApprovalCount(parseInt(self.DepleteDetails.ApprovalCount()) + 1);
+                        self.DepleteDetails.ApprovalCount(Common.Convert.ToInt(self.DepleteDetails.ApprovalCount()) + 1);
                         self.DepleteDetails.UIStatus("Modify");
                         self.saveEvent('approvalyes', null, null);
                     } catch (e) {

@@ -30,26 +30,9 @@ define(['Enumerator', 'BacklogModel'],
 
             self.searchTaskCondition = [];
 
-            //if (options.TaskType === "OpenPaymentList") {
-            //    //财务未支付的单据
-            //    self.searchTaskCondition = [
-            //        { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y" }
-            //    ];
-            //}
-            //else {
-            //    if (app.user.isCFO() === "Y" || app.user.isCFO() === "Yes") {//是否是财务总监（复核的动作）
-            //        self.searchTaskCondition = [
-            //            { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "N" }
-            //        ];
-            //    }
-            //}
-
             //ViewModel初始化
-            self.initialize = function (arg1, arg2, arg3) {
+            self.initialize = function () {
                 try {
-                    console.log(arg1);
-                    console.log(arg2);
-                    console.log(arg3);
                     //gridView 初始化
                     self.BacklogListGridView.initializer({
                         objectName: "BacklogListGridView",
@@ -275,6 +258,18 @@ define(['Enumerator', 'BacklogModel'],
                                 baseObject: value
                             };
                             break;
+                        case "DepleteDetails":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "DepleteDetails",
+                                BusinessObjectType: requirejs("DepleteDetailsViewModel"),
+                                html: "Views/DepleteDetails/DepleteDetails.html",
+                                Models: self.BacklogList,
+                                baseObject: value
+                            };
+                            break;
+
                         default:
                     }
 

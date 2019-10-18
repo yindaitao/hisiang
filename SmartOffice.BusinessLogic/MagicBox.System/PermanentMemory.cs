@@ -498,6 +498,47 @@ namespace MagicBox.BusinessLogic
                             }
                             #endregion
                             break;
+                        case "DepleteDetails"://消耗申请
+                            #region 消耗申请
+                            switch ((bo as IApprove).ApproveStatus)
+                            {
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    #region 回写消耗单
+                                    var cri = new Criteria();
+                                    var con = cri.Conditions.New();
+                                    con.FieldName = "DocEntry";
+                                    con.Operation = emOperateSymbol.EQUAL;
+                                    con.ConditionValue = (bo as IDepleteDetails).BaseEntry;
+                                    var result = parser.Search<IDeplete>(cri);
+                                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                                    var deplete = result.BusinessObjects.FirstOrDefault();
+                                    if (deplete.AdvanceType == SmartOffice.Enumerator.emAdvanceType.Amount)
+                                    {
+                                        deplete.OpenAmount -= (bo as IDepleteDetails).AmountOrQuantity;
+                                        if (deplete.OpenAmount <= 0)
+                                        {
+                                            deplete.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                            deplete.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        deplete.OpenQuantity -= (bo as IDepleteDetails).AmountOrQuantity;
+                                        if (deplete.OpenQuantity <= 0)
+                                        {
+                                            deplete.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                            deplete.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                        }
+                                    }
+                                    var resultSave = parser.Save<IDeplete>(deplete);
+                                    if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
+                                    #endregion
+                                    (bo as IDepleteDetails).Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    (bo as IDepleteDetails).DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                    break;
+                            }
+                            #endregion
+                            break;
                         default:
                             break;
                     }
