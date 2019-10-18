@@ -60,52 +60,102 @@
                                             <textarea class="form-control input-xs" rows="2" placeholder="出差事由" data-bind="value:Deplete.Instructions,valueUpdate:'afterkeydown'"></textarea>
                                         </div>
                                     </div>
+                                </div>
+                                <div class="col-md-6">
                                     <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">金额/数量</label>
+                                        <div class="col-sm-2 col-sm-offset-4">
+                                            <label class="control-label">单据号</label>
                                         </div>
-                                        <div class="col-sm-10">
-                                            <div class="col-sm-5">
-                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Deplete.DocEntry,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2 col-sm-offset-4">
+                                            <label class="control-label">单据日期</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox'
+                                                                 ,bindField:Deplete.DocDate
+                                                                 ,bindTitle:'单据日期'
+                                                                 ,enable:OrderDisable()===false">
+                                                </my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">金额/数量</label>
+                                    </div>
+                                    <div class="col-sm-5">
+                                        <div class="col-sm-5">
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'
                                                       ,bindTrueValue:true
                                                       ,bindField:AdvanceAmount
                                                       ,bindTitle:'金额'
                                                       ,bindClick:AdvanceTypeClickEvent.bind($data,$data,'Amount',$element,$context)
                                                       ,enable:OrderDisable()===false">
-                                                </my-inputcheckbox>
-                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'
+                                            </my-inputcheckbox>
+                                            <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'
                                                       ,bindTrueValue:true
                                                       ,bindField:AdvanceQuantity
                                                       ,bindTitle:'数量'
                                                       ,bindClick:AdvanceTypeClickEvent.bind($data,$data,'Quantity',$element,$context)
                                                       ,enable:OrderDisable()===false">
-                                                </my-inputcheckbox>
+                                            </my-inputcheckbox>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <!-- ko if:Deplete.AdvanceType() === 'Amount' -->
+                                            <div class="col-sm-2">
+                                                <label class="control-label">金额</label>
                                             </div>
-                                            <div class="col-sm-7">
-                                                <!-- ko if:Deplete.AdvanceType() === 'Amount' -->
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">金额</label>
-                                                </div>
-                                                <div class="col-sm-8">
-                                                    <input class="form-control input-text input-xs isnumber" type="text" placeholder="金额" data-bind="value:Deplete.Amount,valueUpdate:'afterkeydown'" />
-                                                </div>
-                                                <!-- /ko -->
-                                                <!-- ko if:Deplete.AdvanceType() === 'Quantity' -->
-                                                <div class="col-sm-2">
-                                                    <label class="control-label">数量</label>
-                                                </div>
-                                                <div class="col-sm-8">
-                                                    <input class="form-control input-text input-xs isnumber" type="text" placeholder="数量" data-bind="value:Deplete.Quantity,valueUpdate:'afterkeydown'" />
-                                                </div>
-                                                <!-- /ko -->
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-text input-xs isnumber" type="text" placeholder="金额" data-bind="value:Deplete.Amount,valueUpdate:'afterkeydown'" />
                                             </div>
+                                            <!-- /ko -->
+                                            <!-- ko if:Deplete.AdvanceType() === 'Quantity' -->
+                                            <div class="col-sm-2">
+                                                <label class="control-label">数量</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-text input-xs isnumber" type="text" placeholder="数量" data-bind="value:Deplete.Quantity,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                            <!-- /ko -->
                                         </div>
                                     </div>
+                                    <div class="col-sm-5">
+                                        <!-- ko if:Deplete.AdvanceType() === 'Amount' -->
+                                        <div class="col-sm-3 text-right">
+                                            <label class="control-label">未清金额</label>
+                                        </div>
+                                        <div class="col-sm-5">
+                                            <input class="form-control input-text input-xs isnumber" type="text" disabled placeholder="未清金额" data-bind="value:Deplete.OpenAmount,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                        <!-- /ko -->
+                                        <!-- ko if:Deplete.AdvanceType() === 'Quantity' -->
+                                        <div class="col-sm-3 text-right">
+                                            <label class="control-label">未清数量</label>
+                                        </div>
+                                        <div class="col-sm-5">
+                                            <input class="form-control input-text input-xs isnumber" type="text" disabled placeholder="未清数量" data-bind="value:Deplete.OpenQuantity,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                        <!-- /ko -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-5">
                                     <div class="row">
-                                        <div class="col-sm-2">
+                                        <div class="col-sm-3">
                                             <label class="control-label">使用范围</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-8">
                                             <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'
                                                       ,bindTrueValue:true
                                                       ,bindField:UsedPublic
@@ -130,10 +180,10 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-sm-2">
+                                        <div class="col-sm-3">
                                             <label class="control-label">费用类型</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-8">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                 ,bindField:Deplete.CostTypeName
                                                                 ,bindTitle:'费用类型'
@@ -144,10 +194,10 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-sm-2">
+                                        <div class="col-sm-3">
                                             <label class="control-label">费用明细</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-8">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                 ,bindField:Deplete.ReimbursementTypeName
                                                                 ,bindTitle:'费用明细'
@@ -158,10 +208,10 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-sm-2">
+                                        <div class="col-sm-3">
                                             <label class="control-label">所属公司</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-8">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                 ,bindField:Deplete.InvCompanyName,bindTitle:'所属公司'
                                                                 ,selectEvent:selectCompanyEvent.bind(Deplete,Deplete,null)
@@ -171,10 +221,10 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-sm-2">
+                                        <div class="col-sm-3">
                                             <label class="control-label">所属部门</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-8">
                                             <div class="input-class">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:Deplete.InvOrganizationName
@@ -187,43 +237,18 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-sm-2">
+                                        <div class="col-sm-3">
                                             <label class="control-label">备注</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-8">
                                             <div class="input-class">
                                                 <textarea class="form-control input-xs" rows="4" data-bind="value:Deplete.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="row">
-                                        <div class="col-sm-2 col-sm-offfset-4">
-                                            <label class="control-label">单据号</label>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Deplete.DocEntry,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-2 col-sm-offfset-4">
-                                            <label class="control-label">单据日期</label>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="input-class">
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox'
-                                                                 ,bindField:Deplete.DocDate
-                                                                 ,bindTitle:'单据日期'
-                                                                 ,enable:OrderDisable()===false">
-                                                </my-inputdatebox>
-                                            </div>
-                                        </div>
-                                    </div>
+                                <div class="col-sm-7">
                                     <div class="row" data-bind="visible:Deplete.UsedLimit()!=='Public'">
-
                                         <hr />
                                         <div class="row">
                                             <div class="row">
@@ -301,10 +326,9 @@
                                         </div>
 
                                     </div>
+
                                 </div>
                             </div>
-
-
                         </div>
 
                         <div class="row">
