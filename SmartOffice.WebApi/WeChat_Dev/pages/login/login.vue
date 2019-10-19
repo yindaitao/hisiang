@@ -92,8 +92,8 @@ export default {
         return {
             logininfo: {
                 loading: false,
-                userCode: "",
-                password: ""
+                userCode: "vincent.yin",
+                password: "1234"
             },
             providerList: [],
             acess_token: "",

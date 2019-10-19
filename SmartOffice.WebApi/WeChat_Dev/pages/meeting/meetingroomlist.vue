@@ -121,7 +121,7 @@ export default {
         },
         openDetail(meetingroom) {
             uni.navigateTo({
-                url: "/pages/meeting/meetinglist?meetingroom=" + meetingroom.Code
+                url: "/pages/meeting/meetinglist?meetingroomCode="+ meetingroom.Code +"&meetingroomName=" + meetingroom.Name
             });
         }
     },
