@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅报销
     /// </summary>
-    public interface IBusinessTravel : IBusinessObjectBase , IDocument, IApprove
+    public interface IBusinessTravel : IBusinessObjectBase , IDocument
     {
         #region properties
         

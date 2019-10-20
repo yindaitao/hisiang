@@ -82,8 +82,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26A07B-431F-4FB6-965C-E97791938F66}"
 	ProjectSection(SolutionItems) = preProject
-		DataStructures\Finance\AdvancePay.xml = DataStructures\Finance\AdvancePay.xml
-		DataStructures\Finance\AdvPayRqtUseLog.xml = DataStructures\Finance\AdvPayRqtUseLog.xml
 		DataStructures\Finance\Bank.xml = DataStructures\Finance\Bank.xml
 		DataStructures\Finance\Borrow.xml = DataStructures\Finance\Borrow.xml
 		DataStructures\Finance\BusinessTravel.xml = DataStructures\Finance\BusinessTravel.xml

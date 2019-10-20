@@ -50,6 +50,25 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
             //初始化
             self.initialize = function () {
                 try {
+
+                    switch (app.user.userType()) {
+                        case "Manager":
+                            self.UserTypeList.push({ Code: "OPManager", Name: "运营商管理员", });
+                            self.UserTypeList.push({ Code: "OPUser", Name: "运营商账号", });
+                            self.UserTypeList.push({ Code: "UserManager", Name: "用户管理员", });
+                            self.UserTypeList.push({ Code: "User", Name: "用户账号", });
+                            break;
+                        case "OPManager":
+                            self.UserTypeList.push({ Code: "OPUser", Name: "运营商账号", });
+                            break;
+                        case "OPUser":
+                            self.UserTypeList.push({ Code: "UserManager", Name: "用户管理员", });
+                            break;
+                        case "UserManager":
+                            self.UserTypeList.push({ Code: "User", Name: "用户账号", });
+                            break;
+                    }
+
                     /////////////////////////////////////////
                     if (options.Method !== "New") {
                         var criteria = {
