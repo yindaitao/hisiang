@@ -312,7 +312,7 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                         self.OrderDisable(false);
                         self.BorrowRequest.Approve("Yes");
                         self.BorrowRequest.ApproveStatus("Pending");
-                        self.BorrowRequest.ApprovalCount(parseInt(self.BorrowRequest.ApprovalCount()) + 1);
+                        self.BorrowRequest.ApprovalCount(Common.Convert.ToInt(self.BorrowRequest.ApprovalCount()) + 1);
                         self.BorrowRequest.UIStatus("Modify");
                         self.saveEvent('approvalyes', null, null);
                     } catch (e) {

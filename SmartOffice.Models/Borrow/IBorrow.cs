@@ -159,7 +159,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emPaymentType PaymentType { get; set; }
+        Enumerator.emPaymentType? PaymentType { get; set; }
 
         /// <summary>
         /// 凭证号

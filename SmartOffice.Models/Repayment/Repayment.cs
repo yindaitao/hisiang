@@ -388,10 +388,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "PaymentType", DbType = typeof(String))]
-        public Enumerator.emPaymentType PaymentType
+        public Enumerator.emPaymentType? PaymentType
         {
-            get { return this.GetPropertyValue<Enumerator.emPaymentType>("PaymentType"); }
-            set { this.SetPropertyValue<Enumerator.emPaymentType>("PaymentType", value); }
+            get { return this.GetPropertyValue<Enumerator.emPaymentType?>("PaymentType"); }
+            set { this.SetPropertyValue<Enumerator.emPaymentType?>("PaymentType", value); }
         }
 
         /// <summary>

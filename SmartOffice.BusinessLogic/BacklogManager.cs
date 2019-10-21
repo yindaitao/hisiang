@@ -74,7 +74,7 @@ namespace SmartOffice.BusinessLogic
                     con.ConditionValue = "Y";
                 }
                 //财务总监
-                if (user.IsCFO == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                if (user.IsCFO == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && user.IsFinance != MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
                     var lastCon = cri.Conditions.LastOrDefault();
                     if (lastCon != null) lastCon.Relationship = Relationship.AND;
@@ -100,7 +100,29 @@ namespace SmartOffice.BusinessLogic
                     con.ConditionValue = emOperateSymbol.EQUAL;
                     con.ConditionValue = "N";
                 }
-
+                //既是财务总监也是财务人员
+                if (user.IsFinance == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && user.IsCFO == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                {
+                    var lastCon = cri.Conditions.LastOrDefault();
+                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                    var con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = user.CompanyId;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.BracketOpenNum = 1;
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = 0;
+                    con.Relationship = Relationship.OR;
+                    con = cri.Conditions.New();
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = currentUserId;
+                    con.BracketCloseNum = 1;
+                    con.Relationship = Relationship.AND;
+                }
                 response = Search(cri);
                 return response;
             }

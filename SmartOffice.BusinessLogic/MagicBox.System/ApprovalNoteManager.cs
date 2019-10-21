@@ -916,6 +916,7 @@ group by BusinessType; ";
                                 {
                                     #region approve note
                                     var approveNote = new ApprovalNote();
+                                    approveNote.CompanyId = Entity.CompanyId;
                                     approveNote.ApproveType = Entity.SourceType;//单据来源类型
                                     approveNote.ContentType = Entity.ContentType;
                                     approveNote.ApprovalComments = Entity.ApprovalComments;
@@ -1028,9 +1029,10 @@ group by BusinessType; ";
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
-        public WebApiResponse NewApproveNote(FlowEntity Entity)
+        public WebApiResponse NewApproveNote(FlowEntity Entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
+            Entity.CompanyId = UserManager.GetUser(currentUserId).CompanyId;
             Entity.SourceType = MagicBoxEnumerator.emApproveType.External;
             var approveOrderEntry = CreateApproveFlow(parser, Entity, Entity.Creator);
             return new WebApiResponse
@@ -1162,6 +1164,12 @@ group by BusinessType; ";
     /// </summary>
     public class FlowEntity
     {
+
+        /// <summary>
+        /// 所属公司
+        /// </summary>
+        public string CompanyId { get; set; }
+
         /// <summary>
         /// 发起人
         /// </summary>

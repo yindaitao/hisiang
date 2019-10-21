@@ -22,13 +22,37 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += ReimbursementRequestManager_ApproveObjectEvent;
         }
 
-        private void ReimbursementRequestManager_ApproveObjectEvent(ReimbursementRequest diEntity, FlowEntity approveNote)
+        private void ReimbursementRequestManager_ApproveObjectEvent(ReimbursementRequest entity, FlowEntity flowEntity)
         {
             try
             {
-                approveNote.BusinessObjectName = "ReimbursementRequest";
-                approveNote.BusinessObjectType = "ReimbursementRequestViewModel";
-                approveNote.BusienssObjectHtml = "Views/ReimbursementRequest/ReimbursementRequest.html";
+                var content = string.Empty;
+                var lineContent = string.Empty;
+                foreach (var line in entity.ReimbursementRequestLines)
+                {
+                    var countString = line.Count == null ? "" : "张数：" + line.Count.ToString() + ";";
+                    var vatString = string.IsNullOrEmpty(line.VatCode) ? "" : "发票类型：" + line.VatName + ";";
+                    var attString = string.IsNullOrEmpty(line.Imgs) ? "" : "附件：" + line.Imgs + ";";
+                    lineContent += $@"费用：{line.ReimbursementTypeName};票据日期：{line.DocDate.ToString()};金额:{countString}{vatString}{attString}
+";
+                }
+                var approveCount = entity.ApprovalCount == null ? "" : $"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;";
+                //审核内容
+                content = $@"报销申请：{entity.DocEntry.ToString()};{approveCount}
+报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
+报销类型：{entity.ReimbursementType}
+费用明细：{entity.CostTypeName}
+支付：{entity.PayType}
+金额：{entity.Amount.ToString()}
+{lineContent}
+备注：{entity.Remarks}
+申请人：{entity.Creator}
+所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
+提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}
+$att-{entity.Attachments}$
+";
+
+                flowEntity.RequestContent = content;
 
             }
             catch (Exception ex)

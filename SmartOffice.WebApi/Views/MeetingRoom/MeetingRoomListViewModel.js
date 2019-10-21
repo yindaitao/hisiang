@@ -125,11 +125,11 @@ define(['Enumerator', 'MeetingRoomModel'],
             //保存事件
             self.saveEvent = function (myself, event, callback) {
                 try {
-                    var sp = self.MeetingRoomList();
-                    for (var item in sp) {
+                    var list = self.MeetingRoomList();
+                    for (var item in list) {
                         //debugger;
 
-                        if (Common.Utilities.isEmpty(sp[item].Code()) || Common.Utilities.isEmpty(sp[item].Name())) {
+                        if (Common.Utilities.isEmpty(list[item].Code()) || Common.Utilities.isEmpty(list[item].Name())) {
                             app.message("编号与名称不能为空！！");
                             return;
                         }

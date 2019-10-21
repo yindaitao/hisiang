@@ -174,7 +174,6 @@ define(['Enumerator', 'ReimbursementModel'],
                                             self.Reimbursement._IsApproving("No");
                                             self.Reimbursement.FinalState("Waitting");
                                             self.Reimbursement.UIStatus("New");
-                                            self.Reimbursement.ApprovalCount(parseInt(self.Reimbursement.ApprovalCount()) + 1);
                                             self.Reimbursement.OriginalDocEntry(self.Reimbursement.DocEntry());
                                             self.Reimbursement.DocEntry(Common.Utilities.GetMaxDocEntry("Reimbursement"));
                                             self.Reimbursement.DocNum(self.Reimbursement.DocEntry());

@@ -304,12 +304,13 @@
                                                         <tr>
                                                             <th width="30">#</th>
                                                             <th width="100">费用名称</th>
-                                                            <th width="120">报销日期</th>
+                                                            <th width="120">票据日期</th>
                                                             <td width="50">币种</td>
                                                             <th width="80">金额</th>
                                                             <th width="100">单据张数</th>
                                                             <th width="180">发票类型</th>
                                                             <th width="100">附件</th>
+                                                            <th width="100">备注</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody id="_tbody" data-bind="foreach:ReimbursementRequest.ReimbursementRequestLines">
@@ -359,6 +360,9 @@
                                                                 </my-upload>
                                                                 <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
                                                             </td>
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'"/>
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                     <tfoot>
@@ -366,7 +370,7 @@
                                                             <td colspan="4"></td>
                                                             <td data-bind="text:sum.costAmountTotal"></td>
                                                             <td data-bind="text:sum.costQtyTotal"></td>
-                                                            <td colspan="2"></td>
+                                                            <td colspan="3"></td>
                                                         </tr>
                                                     </tfoot>
                                                 </table>

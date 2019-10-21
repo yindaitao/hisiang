@@ -155,7 +155,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             self.ReimbursementRequest._IsApproving("No");
                                             self.ReimbursementRequest.FinalState("Waitting");
                                             self.ReimbursementRequest.UIStatus("New");
-                                            self.ReimbursementRequest.ApprovalCount(parseInt(self.ReimbursementRequest.ApprovalCount()) + 1);
                                             self.ReimbursementRequest.OriginalDocEntry(self.ReimbursementRequest.DocEntry());
                                             self.ReimbursementRequest.DocEntry(Common.Utilities.GetMaxDocEntry("ReimbursementRequest"));
                                             self.ReimbursementRequest.DocNum(self.ReimbursementRequest.DocEntry());
@@ -566,7 +565,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         app.loading(true);
                         self.ReimbursementRequest.Approve("Yes");
                         self.ReimbursementRequest.ApproveStatus("Pending");
-                        self.ReimbursementRequest.ApprovalCount(parseInt(self.ReimbursementRequest.ApprovalCount()) + 1);
+                        self.ReimbursementRequest.ApprovalCount(Common.Convert.ToInt(self.ReimbursementRequest.ApprovalCount()) + 1);
                         self.saveEvent('approvalyes', null, null);
                     } catch (e) {
                         app.message(e);
