@@ -127,8 +127,9 @@ define(['Enumerator', 'BankModel'],
             //保存事件
             self.saveEvent = function (myself, event, callback) {
                 try {
-                    for (var item in self.BankList()) {
-                        if (Common.Utilities.isEmpty(sp[item].Code()) || Common.Utilities.isEmpty(sp[item].Name())) {
+                    var list = self.BankList();
+                    for (var item in list) {
+                        if (Common.Utilities.isEmpty(list[item].Code()) || Common.Utilities.isEmpty(list[item].Name())) {
                             app.message("编号与名称不能为空！！");
                             return;
                         }
@@ -149,7 +150,7 @@ define(['Enumerator', 'BankModel'],
                         self.BankGridView.refresh();
 
                         app.loading(false);
-                        toastr.success('保存成功!'); 
+                        toastr.success('保存成功!');
                     }, function (error) {
                         app.message(error);
                     });

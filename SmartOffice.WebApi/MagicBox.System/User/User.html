@@ -73,15 +73,26 @@
                                     <label class="control-label">隶属公司</label>
                                 </div>
                                 <div class="col-sm-8">
+                                    <!-- ko ifnot:app.user.userType()=== 'Manager' || app.user.userType()=== 'OPManager' || app.user.userType()=== 'OPUser' -->
                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                                            bindField:User.CompanyName,
                                                                            bindTitle:'隶属公司',
                                                                            selectEvent:selectCompanyEvent.bind(User,User,null),
                                                                            changedEvent:changeCompanyEvent.bind(User,User,null)">
                                     </my-inputselectbox>
+                                    <!-- /ko -->
+                                    <!-- ko if:app.user.userType()=== 'Manager' || app.user.userType()=== 'OPManager' || app.user.userType()=== 'OPUser' -->
+                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                                                           bindField:User.CompanyName,
+                                                                           bindTitle:'隶属公司',
+                                                                           selectEvent:selectCompanyForPayEvent.bind(User,User,null),
+                                                                           changedEvent:changeCompanyForPayEvent.bind(User,User,null)">
+                                    </my-inputselectbox>
+                                    <!-- /ko -->
                                 </div>
                             </div>
                             <!-- /ko -->
+                            <!-- ko ifnot:app.user.userType()=== 'Manager' || app.user.userType()=== 'OPManager' || app.user.userType()=== 'OPUser' -->
                             <div class="row">
                                 <div class="col-sm-2 col-sm-offset-1">
                                     <label class="control-label">隶属部门</label>
@@ -95,6 +106,7 @@
                                     </my-inputselectbox>
                                 </div>
                             </div>
+                            <!-- /ko -->
                             <div class="row">
                                 <div class="col-sm-2 col-sm-offset-1">
                                     <label class="control-label">密码</label>

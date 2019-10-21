@@ -165,7 +165,6 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                             self.BusinessTravelRequest._IsApproving("No");
                                             self.BusinessTravelRequest.FinalState("Waitting");
                                             self.BusinessTravelRequest.UIStatus("New");
-                                            self.BusinessTravelRequest.ApprovalCount(parseInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
                                             self.BusinessTravelRequest.OriginalDocEntry(self.BusinessTravelRequest.DocEntry());
                                             self.BusinessTravelRequest.DocEntry(Common.Utilities.GetMaxDocEntry("BusinessTravelRequest"));
                                             self.BusinessTravelRequest.DocNum(self.BusinessTravelRequest.DocEntry());
@@ -590,7 +589,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         app.loading(true);
                         self.BusinessTravelRequest.Approve("Yes");
                         self.BusinessTravelRequest.ApproveStatus("Pending");
-                        self.BusinessTravelRequest.ApprovalCount(parseInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
+                        self.BusinessTravelRequest.ApprovalCount(Common.Convert.ToInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
                         self.saveEvent('approvalyes', null, null);
                     } catch (e) {
                         app.message(e);

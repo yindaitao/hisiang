@@ -194,7 +194,6 @@ define(['Enumerator', 'BusinessTravelModel'],
                                             self.BusinessTravel._IsApproving("No");
                                             self.BusinessTravel.FinalState("Waitting");
                                             self.BusinessTravel.UIStatus("New");
-                                            self.BusinessTravel.ApprovalCount(parseInt(self.BusinessTravel.ApprovalCount()) + 1);
                                             self.BusinessTravel.OriginalDocEntry(self.BusinessTravel.DocEntry());
                                             self.BusinessTravel.DocEntry(Common.Utilities.GetMaxDocEntry("BusinessTravel"));
                                             self.BusinessTravel.DocNum(self.BusinessTravel.DocEntry());

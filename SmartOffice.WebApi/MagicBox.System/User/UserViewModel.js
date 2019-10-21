@@ -45,7 +45,7 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
                 }
             }, self.User.ConfirmPwd);
 
-            self.UserTypeList = ko.observableArray([{ Code: "", Name: "" }]);
+            self.UserTypeList = ko.observableArray([{ Code: "", Name: "请选择" }]);
 
             //初始化
             self.initialize = function () {
@@ -122,17 +122,17 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
-                bindUIModel.CompanyId(app.user.company());
-                bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.Activated("Yes");
-                bindUIModel.IsCFO("No");
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-
+                bindUIModel.IsCFO("No");
+                if (app.user.userType() !== "Manager" && app.user.userType() !== "OPManager" && app.user.userType() !== "OPUser") {
+                    bindUIModel.CompanyId(app.user.company());
+                    bindUIModel.CompanyName(app.user.companyname());
+                }
                 if (app.user.userType() === "UserManager") {
                     bindUIModel.UserType("User");
                 }
-
             }
 
             //添加
@@ -174,10 +174,6 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
             //保存
             self.saveEvent = function () {
                 try {
-                    if (Common.Utilities.isEmpty(self.User.OrganizationCode())) {
-                        app.message("请选择隶属组织");
-                        return;
-                    }
                     if (self.User.PasswordMask() && self.User.ConfirmPwd()) {
                         if (self.User.PasswordMask() === self.User.ConfirmPwd()) {
                             self.User.Password(hex_md5(self.User.PasswordMask()));
@@ -351,6 +347,111 @@ define(['Enumerator', 'userModel', '/Common/md5encrypt.js'],
                         }
                     }
                 }
+
+                /////////////注册公司/////////////////////////////////////////////////////////
+                {
+                    //注册公司
+                    self.selectCompanyForPayEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Company/GetCompanyList",
+                                isSingle: true,
+                                title: "注册公司",
+                                searchField: "名称",
+                                primaryKey: "CompanyName",
+                                init: {
+                                    fields: [
+                                        { name: "ShortName", description: "公司简称", width: 120 },
+                                        { name: "CompanyName", description: "公司名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.CompanyId = ko.observable(entity.CompanyId);
+                                    myself.CompanyName = ko.observable(entity.CompanyName);
+                                    myself.ShortName = ko.observable(entity.ShortName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.CompanyId(selectedData.CompanyId);
+                                    obj.CompanyName(selectedData.CompanyName);
+                                    obj.OrganizationCode(selectedData.CompanyId);
+                                    obj.OrganizationName(selectedData.CompanyName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.CompanyId(null);
+                                        obj.CompanyName(null);
+                                        obj.OrganizationCode(null);
+                                        obj.OrganizationName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeCompanyForPayEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.CompanyId(null);
+                                obj.CompanyName(null);
+                                obj.OrganizationCode(null);
+                                obj.OrganizationName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CompanyName", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.CompanyId(response.data[0].CompanyId);
+                                    obj.CompanyName(response.data[0].CompanyName);
+                                    obj.OrganizationCode(response.data[0].CompanyId);
+                                    obj.OrganizationName(response.data[0].CompanyName);
+                                } else {
+                                    self.selectCompanyForPayEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.CompanyId(null);
+                                obj.CompanyName(null);
+                                obj.OrganizationCode(null);
+                                obj.OrganizationName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
             }
             /*=====================================================================*/
         }

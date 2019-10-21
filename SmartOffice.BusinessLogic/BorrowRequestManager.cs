@@ -21,21 +21,28 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += BorrowRequestManager_ApproveObjectEvent;
         }
 
-        private void BorrowRequestManager_ApproveObjectEvent(IBorrowRequest diEntity, FlowEntity flowEntity)
+        private void BorrowRequestManager_ApproveObjectEvent(IBorrowRequest entity, FlowEntity flowEntity)
         {
             try
             {
-                flowEntity.BusinessObjectName = "BorrowRequest";
-                flowEntity.BusinessObjectType = "BorrowRequestViewModel";
-                flowEntity.BusienssObjectHtml = "Views/BorrowRequest/BorrowRequest.html";
-
+                var content = string.Empty;
+                var approveCount = entity.ApprovalCount == null ? "" : $"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;";
+                //审核内容
+                content = $@"消耗申请：{entity.DocEntry.ToString()};{approveCount}
+还款日期：{entity.BackDate.Value.ToString("yyyy-MM-dd")}
+费用类型：{entity.CostTypeName}
+备注：{entity.Remarks}
+申请人：{entity.Creator}
+所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
+提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}";
+                flowEntity.RequestContent = content;
             }
             catch (Exception ex)
             {
                 Logger.Writer(ex);
             }
         }
-        
+
         /// <summary>
         /// 添加单据
         /// 进审批流程

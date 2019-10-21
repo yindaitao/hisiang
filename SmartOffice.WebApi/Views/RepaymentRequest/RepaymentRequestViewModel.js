@@ -103,7 +103,6 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                             self.RepaymentRequest._IsApproving("No");
                                             self.RepaymentRequest.FinalState("Waitting");
                                             self.RepaymentRequest.UIStatus("New");
-                                            self.RepaymentRequest.ApprovalCount(parseInt(self.RepaymentRequest.ApprovalCount()) + 1);
                                             self.RepaymentRequest.OriginalDocEntry(self.RepaymentRequest.DocEntry());
                                             self.RepaymentRequest.DocEntry(Common.Utilities.GetMaxDocEntry("RepaymentRequest"));
                                             self.RepaymentRequest.DocNum(self.RepaymentRequest.DocEntry());
@@ -323,7 +322,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                         self.RepaymentRequest.Approve("Yes");
                         self.RepaymentRequest.UIStatus("Modify");
                         self.RepaymentRequest.ApproveStatus("Pending");
-                        self.RepaymentRequest.ApprovalCount(parseInt(self.RepaymentRequest.ApprovalCount()) + 1);
+                        self.RepaymentRequest.ApprovalCount(Common.Convert.ToInt(self.RepaymentRequest.ApprovalCount()) + 1);
                         self.saveEvent('approvalyes', null, null);
                     } catch (e) {
                         app.message(e);
