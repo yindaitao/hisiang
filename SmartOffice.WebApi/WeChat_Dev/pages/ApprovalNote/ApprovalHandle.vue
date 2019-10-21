@@ -20,7 +20,7 @@
                         <text
                             maxlength="-1"
                             disabled="disabled"
-                        >{{appNote.RequestContent}}</text>
+                        >{{this.$mbservices.isEmpty(appNote.RequestContent)? '暂无单据信息' : appNote.RequestContent}}</text>
                     </view>
                 </view>
             </view>

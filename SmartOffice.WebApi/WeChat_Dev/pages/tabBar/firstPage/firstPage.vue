@@ -263,7 +263,7 @@ export default {
                                         id: __item.Code,
                                         icon: __item.Icon,
                                         color: __item.Remarks,
-                                        badge: 0,
+                                        badge: 5,
                                         name: __item.Name
                                     });
                                 }

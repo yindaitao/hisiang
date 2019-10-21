@@ -311,10 +311,10 @@
     </view>
 </template>
 <script>
-import MagicBoxCard from "../components/magicbox/my-card.vue";
-import uniTag from "@/components/uni-tag/uni-tag.vue";
+// import MagicBoxCard from "../components/magicbox/my-card.vue";
+// import uniTag from "@/components/uni-tag/uni-tag.vue";
 export default {
-    components: { MagicBoxCard, uniTag },
+    // components: { MagicBoxCard, uniTag },
     data() {
         return {
             btns: [

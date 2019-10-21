@@ -128,8 +128,7 @@
 				console.log(e)
 			},
 			onConfirm(e) {
-				console.log(e);
-				this.searchTypeIndex = e.index;
+				this.searchTypeIndex = e.index[0];
 				this.searchTypeValue = this.searchTypeArr[this.searchTypeIndex].value;
 			},
 			showSinglePicker() {

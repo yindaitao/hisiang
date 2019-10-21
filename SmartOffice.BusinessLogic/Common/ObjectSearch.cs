@@ -1,5 +1,6 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.Core;
+using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -48,6 +49,7 @@ namespace MagicBox.BusinessLogic
                 con.Relationship = Relationship.AND;
             }
             var response = Search(cri);
+            //var response = Search<IHolidayType>(cri);
             return response;
         }
 

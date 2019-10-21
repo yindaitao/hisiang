@@ -91,7 +91,7 @@
             >
                 <view class="content">
                     <text class="icon-circlefill text-grey"></text>
-                    <text class="text-grey">清楚缓存</text>
+                    <text class="text-grey">清除缓存</text>
                 </view>
             </view>
             <view
