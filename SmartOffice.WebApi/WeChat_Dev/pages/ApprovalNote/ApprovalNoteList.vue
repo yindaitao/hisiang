@@ -126,7 +126,7 @@
                             </view>
                         </view>
                     </view>
-                    <view class="uni-tab-bar-loading">
+                    <view class="uni-tab-bar-loading" v-if="tab.data.length !== 0">
                         <uni-load-more
                             :showIcon="tab.showIcon"
                             :status="tab.status"
