@@ -652,35 +652,35 @@ export default {
                 case "ReimbursementRequest": //报销申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalNote?data=" +
+                            "/pages/ApprovalNote/ApprovalHandle?data=" +
                             item.DocEntry
                     });
                     break;
                 case "BusinesstravelRequest": //差旅报销申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalNoteBT?data=" +
+                            "/pages/ApprovalNote/ApprovalHandle?data=" +
                             item.DocEntry
                     });
                     break;
                 case "BorrowRequest": //借款申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalNoteBorrow?data=" +
+                            "/pages/ApprovalNote/ApprovalHandle?data=" +
                             item.DocEntry
                     });
                     break;
                 case "RepaymentRequest": //还款申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalNoteRepayment?data=" +
+                            "/pages/ApprovalNote/ApprovalHandle?data=" +
                             item.DocEntry
                     });
                     break;
                 case "AdvancePayRequest": //预支费用申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalNoteApr?data=" +
+                            "/pages/ApprovalNote/ApprovalHandle?data=" +
                             item.DocEntry
                     });
                     break;
