@@ -142,14 +142,7 @@ export default {
                             grant_type: "password",
                             username: __this.logininfo.userCode,
                             password: hex_md5.hxmd5(__this.logininfo.password),
-                            remember_me: true,
-                            Scope: [
-                                JSON.stringify({
-                                    Flag: 1,
-                                    Code: res.code
-                                })
-                            ],
-                            ClientId: "abcdefg"
+                          
                         },
                         success: result => {
                             if (result.statusCode != 200) {
