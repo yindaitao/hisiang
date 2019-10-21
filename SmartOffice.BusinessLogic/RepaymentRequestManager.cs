@@ -36,7 +36,7 @@ namespace SmartOffice.BusinessLogic
 申请人：{entity.Creator}
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
 提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}
-$att-{entity.Attachments}$
+{MagicBox.BusinessLogic.Common.GetLinkTag(entity.Attachments)}
 ";
                 flowEntity.RequestContent = content;
 

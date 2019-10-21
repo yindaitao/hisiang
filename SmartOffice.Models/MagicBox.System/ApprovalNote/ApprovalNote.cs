@@ -403,6 +403,16 @@ namespace MagicBox.Models
         }
 
         /// <summary>
+        /// weChat消息模板显示内容
+        /// </summary>
+        [PropertyMapping(FieldName = "MessageTemplate", DbType = typeof(String))]
+        public System.String MessageTemplate
+        {
+            get { return this.GetPropertyValue<System.String>("MessageTemplate"); }
+            set { this.SetPropertyValue<System.String>("MessageTemplate", value); }
+        }
+
+        /// <summary>
         /// 参数1
         /// </summary>
         [PropertyMapping(FieldName = "ref1", DbType = typeof(String))]

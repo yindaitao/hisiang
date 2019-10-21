@@ -128,5 +128,20 @@ namespace MagicBox.BusinessLogic
             #endregion
         }
 
+        /// <summary>
+        /// 字符串转化为链接标签
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static string GetLinkTag(string value)
+        {
+            var attString = string.Empty;
+            if (string.IsNullOrEmpty(value) == false)
+            {
+                var fileName = value.Split('/').LastOrDefault();
+                attString = "<a target='view_window' href='" + value + "'>" + fileName + "</a>";
+            }
+            return attString;
+        }
     }
 }

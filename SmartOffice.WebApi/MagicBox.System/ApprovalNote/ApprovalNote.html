@@ -16,7 +16,7 @@
                         <div class="row">
                             <!-- ko if:ApprovalNote.ApproveType()==="External" || (ApprovalNote.ApproveType()==="Internal" && Common.Utilities.isEmpty(ApprovalNote.RequestContent()) === false ) -->
                             <div class="row">
-                                <pre class="form-control requestContent" data-bind="text:ApprovalNote.RequestContent"></pre>
+                                <pre class="form-control requestContent" data-bind="html:ApprovalNote.RequestContent"></pre>
                             </div>
                             <hr />
                             <!-- /ko -->

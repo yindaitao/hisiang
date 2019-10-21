@@ -132,6 +132,11 @@ namespace MagicBox.Models
         System.String RequestContent { get; set; }
 
         /// <summary>
+        /// weChat消息模板显示内容
+        /// </summary>
+        System.String MessageTemplate { get; set; }
+
+        /// <summary>
         /// 参数1
         /// </summary>
         System.String ref1 { get; set; }
