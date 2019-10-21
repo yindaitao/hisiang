@@ -706,7 +706,6 @@
     <Content Include="WeChat_Dev\static\template.png" />
     <Content Include="WeChat_Dev\static\templateHL.png" />
     <Content Include="WeChat_Dev\store\index.js" />
-    <Content Include="libman.json" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
     <Content Include="template\ReimbursementRequest.json">
@@ -731,8 +730,6 @@
     <Content Include="WeChat_Dev\App.vue" />
     <Content Include="WeChat_Dev\components\mescroll-uni\mescroll-uni.vue" />
     <Content Include="WeChat_Dev\components\mpvue-picker\mpvuePicker.vue" />
-    <Content Include="WeChat_Dev\components\page-foot.vue" />
-    <Content Include="WeChat_Dev\components\page-head.vue" />
     <Content Include="WeChat_Dev\components\uni-fab-tag\uni-fab-tag.vue" />
     <Content Include="WeChat_Dev\components\uni-icon\uni-icon.vue" />
     <Content Include="WeChat_Dev\components\uni-load-more\uni-load-more.vue" />
