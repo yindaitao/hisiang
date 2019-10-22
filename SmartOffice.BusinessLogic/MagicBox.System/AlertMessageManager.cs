@@ -256,15 +256,17 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="templateFile"></param>
         /// <returns></returns>
-        private static string GetTemplate(string templateFile)
+        private static IWMTemplate GetTemplate(string template_id_short)
         {
-            var tempfile = AppDomain.CurrentDomain.BaseDirectory + "\\template\\" + templateFile;
-            var template = string.Empty;
-            using (var sr = new System.IO.StreamReader(tempfile))
-            {
-                template = sr.ReadToEnd();
-            }
-            return template;
+            var parser = new BusinessObjectParser();
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "template_id_short";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = template_id_short;
+            var result = parser.Search<IWMTemplate>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            return result.BusinessObjects.FirstOrDefault();
         }
 
 
@@ -277,21 +279,19 @@ namespace MagicBox.BusinessLogic
         /// <param name="ToUser">发送人</param>
         /// <param name="subject">标题</param>
         /// <param name="RequestType">申请类型</param>
-        /// <param name="templatejson">模板</param>
+        /// <param name="templatejson">模板Id</param>
         /// <param name="Remark">备注信息</param>
         public static void SendApproveMessageToWx(string sendUser, int TargetEntry, string RequestOrderNo, int ToUser,
-            string subject, string RequestType, string templatejson, string Remark = null)
+            string subject, string RequestType, string template_id, string Remark = null)
         {
             var tuple = GetWechatConfig();
-            if (string.IsNullOrEmpty(templatejson))
-            {
-                templatejson = "Request.json";
-            }
-            var template = GetTemplate(templatejson);
+            var tempObj = GetTemplate(template_id);
+            if (tempObj == null) throw new Exception("公众号的消息模板不存在，请登陆公众号进行设置");
             var user = UserManager.GetUser(ToUser, null);
-            var json = template.Replace("{WeChatOpenId}", user.WechatOpenID)
-                .Replace("{url}", tuple.Item5)
-                .Replace("{miniprogramAppId}", tuple.Item3)
+            var json = tempObj.content.Replace("{WeChatOpenId}", user.WechatOpenID)
+                .Replace("{template_id}", tempObj.template_id)
+                .Replace("{url}", tuple.Item5)//模板跳转链接（海外帐号没有跳转能力）
+                .Replace("{miniprogramAppId}", tuple.Item3)//跳小程序所需数据，不需跳小程序可不用传该数据
                 .Replace("{DocEntry}", TargetEntry.ToString())
                 .Replace("{first}", replace(subject))
                 .Replace("{keyword1}", replace(RequestType))
@@ -315,8 +315,8 @@ namespace MagicBox.BusinessLogic
         /// <param name="RequestContents">申请内容</param>
         /// <param name="approveComments">审批意见</param>
         /// <param name="ToUser"></param>
-        /// <param name="RequestType"></param>
-        /// <param name="templatejson"></param>
+        /// <param name="RequestType">请求类型</param>
+        /// <param name="template_id">模板Id</param>
         /// <param name="subject"></param>
         /// <param name="Remark"></param>
         public static void SendApproveResultMessageToWx(
@@ -324,11 +324,13 @@ namespace MagicBox.BusinessLogic
             string Status,
             string RequestContents, string approveComments,
             int ToUser, string RequestType,
-            string templatejson, string subject, string Remark = null)
+            string template_id, string subject, string Remark = null)
         {
             var tuple = GetWechatConfig();
-            var template = GetTemplate(templatejson);
-            var json = template.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
+            var tempObj = GetTemplate(template_id);
+            if (tempObj == null) throw new Exception("公众号的消息模板不存在，请登陆公众号进行设置");
+            var json = tempObj.content.Replace("{WeChatOpenId}", UserManager.GetUser(ToUser, null).WechatOpenID)
+                .Replace("{template_id}", tempObj.template_id)
                 .Replace("{url}", tuple.Item5)
                 .Replace("{miniprogramAppId}", tuple.Item3)
                 .Replace("{DocEntry}", TargetEntry.ToString())
@@ -348,7 +350,7 @@ namespace MagicBox.BusinessLogic
 
         private static string replace(string value)
         {
-            return string.IsNullOrEmpty(value) ? null : value.Replace("\r\n", "\\r\\n").Replace("\n","\\r\\n");
+            return string.IsNullOrEmpty(value) ? null : value.Replace("\r\n", "\\r\\n").Replace("\n", "\\r\\n");
         }
     }
 }

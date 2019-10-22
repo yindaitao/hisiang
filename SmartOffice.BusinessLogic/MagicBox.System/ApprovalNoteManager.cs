@@ -664,7 +664,6 @@ group by BusinessType; ";
                 approveNote.Originator = Entity.Originator;
                 approveNote.ContentType = Entity.ContentType;
                 approveNote.RequestContent = Entity.RequestContent;
-                approveNote.MessageTemplate = Entity.MessageTemplate;
                 //补充
                 approveNote.BusinessObjectName = Entity.BusinessObjectName;
                 approveNote.BusinessObjectType = Entity.BusinessObjectType;
@@ -773,15 +772,11 @@ group by BusinessType; ";
         {
             try
             {
-                //获取消息模板
-                var tuple = PermanentMemory.messageTemplate(approveNote.BusinessType);
-                var businessType = tuple.Item1;
-                if (string.IsNullOrEmpty(tuple.Item1))
-                {
-                    businessType = approveNote.BusinessTypeName;
-                }
-                PushWeiXinManager.SendApproveMessageToWx(approveNote.OriginatorName, approveNote.DocEntry, approveNote.BusinessOrderNo, approveNote.Approver,
-                    "有一个单据申请需要您审批", businessType, tuple.Item2, approveNote.MessageTemplate);
+                var businessType = BusinessObjectManager.GetBusinessObject(approveNote.BusinessType).ObjectName;
+                var template_Id = "OPENTM414066315";
+                PushWeiXinManager.SendApproveMessageToWx(approveNote.OriginatorName,
+                    approveNote.DocEntry, approveNote.BusinessOrderNo, approveNote.Approver,
+                    "有一个单据申请需要您审批", businessType, template_Id, approveNote.RequestContent);
             }
             catch (Exception exx)
             {
@@ -798,22 +793,11 @@ group by BusinessType; ";
         {
             try
             {
-
-                //获取消息模板
-                var tuple = PermanentMemory.messageTemplate(approveNote.BusinessType);
-                var businessType = tuple.Item1;
-                if (string.IsNullOrEmpty(tuple.Item1))
-                {
-                    businessType = approveNote.BusinessTypeName;
-                }
-                var templatejson = tuple.Item2;
-                if (string.IsNullOrEmpty(tuple.Item2))
-                {
-                    templatejson = "ResultMessage.json";
-                }
+                var businessType = BusinessObjectManager.GetBusinessObject(approveNote.BusinessType).ObjectName;
+                var template_Id = "OPENTM407139553";
                 PushWeiXinManager.SendApproveResultMessageToWx(approveNote.DocEntry, approveNote.BusinessOrderNo
-                    , status, approveNote.MessageTemplate, approveNote.ApprovalComments,
-                    approveNote.Originator, businessType, templatejson, subject);
+                    , status, approveNote.RequestContent, approveNote.ApprovalComments,
+                    approveNote.Originator, businessType, template_Id, subject);
 
             }
             catch (Exception exx)
@@ -922,7 +906,6 @@ group by BusinessType; ";
                                     approveNote.ContentType = Entity.ContentType;
                                     approveNote.ApprovalComments = Entity.ApprovalComments;
                                     approveNote.RequestContent = Entity.RequestContent;
-                                    approveNote.MessageTemplate = Entity.messageTemplate;
                                     approveNote.BusinessType = Entity.BusinessType;
                                     approveNote.BusinessOrderNo = Entity.BusinessOrderNo;
                                     #region 内部单据专用
@@ -1221,30 +1204,6 @@ group by BusinessType; ";
         /// 申请审批内容
         /// </summary>
         public string RequestContent { get; set; }
-
-
-        private string _messageTemplate;
-        /// <summary>
-        /// 消息模板中需要显示的内容
-        /// </summary>
-        public string messageTemplate
-        {
-            get
-            {
-                if (string.IsNullOrEmpty(_messageTemplate))
-                {
-                    return RequestContent;
-                }
-                else
-                {
-                    return _messageTemplate;
-                }
-            }
-            set
-            {
-                _messageTemplate = value;
-            }
-        }
 
         /// <summary>
         /// 参考值

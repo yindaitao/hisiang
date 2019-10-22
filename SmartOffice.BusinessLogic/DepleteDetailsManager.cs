@@ -25,6 +25,10 @@ namespace SmartOffice.BusinessLogic
         {
             try
             {
+                flowEntity.BusinessObjectName = "DepleteDetails";
+                flowEntity.BusinessObjectType = "DepleteDetailsViewModel";
+                flowEntity.BusienssObjectHtml = "Views/DepleteDetails/DepleteDetails.html";
+
                 var content = string.Empty;
                 var approveCount = entity.ApprovalCount == null ? "" : $"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;";
                 //审核内容

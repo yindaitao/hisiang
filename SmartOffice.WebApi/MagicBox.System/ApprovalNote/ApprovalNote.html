@@ -14,12 +14,15 @@
                 <div class="viewform-body">
                     <div class="ApprovalNote-frame">
                         <div class="row">
-                            <!-- ko if:ApprovalNote.ApproveType()==="External" || (ApprovalNote.ApproveType()==="Internal" && Common.Utilities.isEmpty(ApprovalNote.RequestContent()) === false ) -->
                             <div class="row">
                                 <pre class="form-control requestContent" data-bind="html:ApprovalNote.RequestContent"></pre>
                             </div>
-                            <hr />
+                            <!-- ko if:ApprovalNote.ApproveType()==="Internal" -->
+                            <div class="row">
+                                <button type="button" class="btn btn-block btn-info" data-bind="click:openSourceOrderEvent">查看原始单据</button>
+                            </div>
                             <!-- /ko -->
+                            <hr />
                             <div class="row">
                                 <div class="mt-element-step">
                                     <div class="row step-line">
@@ -85,11 +88,6 @@
                                 </div>
                             </div>
                             <hr />
-                            <!-- ko if:ApprovalNote.ApproveType()==="Internal" && Common.Utilities.isEmpty(ApprovalNote.RequestContent()) -->
-                            <div class="row">
-                                <button type="button" class="btn btn-block btn-info" data-bind="click:openSourceOrderEvent">查看原始单据</button>
-                            </div>
-                            <!-- /ko -->
                             <div class="row">
                                 <textarea class="form-control input-xs" rows="6" placeholder="审批意见"
                                           data-bind="value:ApprovalNote.ApprovalComments,valueUpdate:'afterkeydown'"></textarea>

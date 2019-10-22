@@ -231,11 +231,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 审批次数
         /// </summary>
-        [PropertyMapping(FieldName = "ApprovalCount", DbType = typeof(Int32), DefaultValue = "1")]
-        public System.Int32 ApprovalCount
+        [PropertyMapping(FieldName = "ApprovalCount", DbType = typeof(Int32))]
+        public System.Int32? ApprovalCount
         {
-            get { return this.GetPropertyValue<System.Int32>("ApprovalCount"); }
-            set { this.SetPropertyValue<System.Int32>("ApprovalCount", value); }
+            get { return this.GetPropertyValue<System.Int32?>("ApprovalCount"); }
+            set { this.SetPropertyValue<System.Int32?>("ApprovalCount", value); }
         }
         
         /// <summary>

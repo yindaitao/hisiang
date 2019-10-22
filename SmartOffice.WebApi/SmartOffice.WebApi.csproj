@@ -250,6 +250,7 @@
     <Content Include="Images\MP\man.png" />
     <Content Include="Images\MP\userbg.png" />
     <Content Include="Images\Person.png" />
+    <Content Include="MagicBox.System\Models\WMTemplateModel.js" />
     <Content Include="Platform\img\dispose.png" />
     <Content Include="Platform\img\task-1.png" />
     <Content Include="Platform\img\task-2.png" />
@@ -716,18 +717,6 @@
     <Content Include="WeChat_Dev\store\index.js" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
-    <Content Include="template\ReimbursementRequest.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="template\RepaymentRequest.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="template\AdvancePayRequest.json" />
-    <Content Include="template\BorrowRequest.json" />
-    <Content Include="template\BusinesstravelRequest.json" />
-    <Content Include="template\ExpendRequest.json" />
-    <Content Include="template\ResultMessage.json" />
-    <Content Include="template\Request.json" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

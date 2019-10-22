@@ -26,10 +26,12 @@ namespace SmartOffice.BusinessLogic
         {
             try
             {
+                flowEntity.BusinessObjectName = "ReimbursementRequest";
+                flowEntity.BusinessObjectType = "ReimbursementRequestViewModel";
+                flowEntity.BusienssObjectHtml = "Views/ReimbursementRequest/ReimbursementRequest.html";
+
                 var content = approveContent(entity);
                 flowEntity.RequestContent = content;
-                var message = approveContent(entity, true);
-                flowEntity.messageTemplate = message;
             }
             catch (Exception ex)
             {
@@ -40,52 +42,23 @@ namespace SmartOffice.BusinessLogic
         private string approveContent(ReimbursementRequest entity, bool isTemplate = false)
         {
             var ReimbursementType = entity.ReimbursementType;
-            var payType = entity.PayType;
-            var content = string.Empty;
-            #region 行字段串
-            var lineContent = string.Empty;
-            foreach (var line in entity.ReimbursementRequestLines)
-            {
-                var countString = line.Count == null ? "" : "张数：" + line.Count.ToString() + ";";
-                var vatString = string.IsNullOrEmpty(line.VatCode) ? "" : "发票类型：" + line.VatName + ";";
-                lineContent += $@"    {line.LineNum.ToString()}-费用：{line.ReimbursementTypeName};票据日期：{line.DocDate.ToString("yyyy-MM-dd")};金额:{line.Amount.ToString()};{countString}{vatString}{MagicBox.BusinessLogic.Common.GetLinkTag(line.Imgs)}<hr/>";
-            }
-            #endregion
-            var approveCount = entity.ApprovalCount == null ? "" : $"<span class='text-danger'>第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;</span><br/>";
-            //审核内容
-            content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
-报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
-报销类型：{ReimbursementType}
-费用明细：{entity.CostTypeName}
-支付：{payType}
-金额：{entity.Amount.ToString()}
-{lineContent}
-备注：{entity.Remarks}
-申请人：{entity.Creator}
-所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
-提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}
-{MagicBox.BusinessLogic.Common.GetLinkTag(entity.Attachments)}
-";
+
             #region wechat message template
-            if (isTemplate)
-            {
-                approveCount = entity.ApprovalCount == null ? "" : $@"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;
+            var approveCount = entity.ApprovalCount == null ? "" : $@"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;
 ";
-                //审核内容
-                content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
+            //审核内容
+            var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
 报销类型：{ReimbursementType}
 费用明细：{entity.CostTypeName}
-支付：{payType}
 金额：{entity.Amount.ToString()}
 备注：{entity.Remarks}
 申请人：{entity.Creator}
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
 提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}
-{MagicBox.BusinessLogic.Common.GetLinkTag(entity.Attachments)}
 ";
-                #endregion
-            }
+            #endregion
+
             return content;
         }
 
