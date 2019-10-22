@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
-using static MagicBox.BusinessLogic.Common;
+using static SmartOffice.Common;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -116,7 +116,7 @@ namespace SmartOffice.BusinessLogic
                 {
                     requestEntity.Attachments = Entity.Attachments;
                     requestEntity.FinalState = Enumerator.emFinalState.Finish;
-
+                    requestEntity.PayDate = Entity.PayDate;
                     #region 备用金入账
                     if (Entity.IsPettyCash == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                     {

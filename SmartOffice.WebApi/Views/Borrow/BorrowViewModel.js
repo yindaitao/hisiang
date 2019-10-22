@@ -224,6 +224,10 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
+                                if (Common.Utilities.isEmpty(self.Borrow.PayDate())) {
+                                    app.message("处理日期不能为空！");
+                                    return false;
+                                }
                                 if (Common.Utilities.isEmpty(self.Borrow.BankName())) {
                                     app.message("请选择受理银行！");
                                     return false;
@@ -232,11 +236,8 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                 self.Borrow.Canceled("No");
                                 self.Borrow.Closed("Yes");
                                 self.Borrow.DocStatus("Close");
-                                //self.Borrow.ApproveStatus("Approved");
                                 self.Borrow.FinalState("Finish");
                                 self.Borrow.UIStatus("Modify");
-                                //self.Borrow.UpdatorId(app.user.userId());
-                                //self.Borrow.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.saveEvent();
                             }
                         });

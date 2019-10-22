@@ -53,7 +53,7 @@
                                 <!--/ko-->
                             </div>
                             <!-- /ko -->
-                            <div class="col-sm-1">
+                            <div class="col-sm-3">
                                 <!-- ko if:BusinessTravel.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
@@ -65,21 +65,9 @@
                                 <span class="label label-success label-tag-lg">已完结</span>
                                 <!-- /ko -->
                                 <!-- /ko -->
-                            </div>
-                            <!--ko if:BusinessTravel.ApprovalCount()>=2 -->
-                            <div class="col-sm-2">
-                                <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:BusinessTravel.ApprovalCount()"></span>次审批</span>
-                            </div>
-                            <!-- /ko -->
-                            <div class="col-sm-2">
-                                <div class="col-sm-3">
-                                    <label class="control-label">凭证号</label>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:BusinessTravel.VoucherNo,valueUpdate:'afterkeydown'" />
-                                    </div>
-                                </div>
+                                <!--ko if:BusinessTravel.ApprovalCount()>=2 -->
+                                <span class="label label-warning label-tag-lg">第<span data-bind="text:BusinessTravel.ApprovalCount()"></span>次审批</span>
+                                <!-- /ko -->
                             </div>
                         </div>
                         <hr>
@@ -317,10 +305,15 @@
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">凭证号</label>
                                         </div>
-                                        <div class="col-sm-9">
+                                        <div class="col-sm-4">
                                             <div class="input-class">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:BusinessTravel.VoucherNo,valueUpdate:'afterkeydown'" />
                                             </div>
+                                        </div>
+                                        <div class="col-sm-5">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:BusinessTravel.PayDate,bindTitle:'处理日期'">
+                                            </my-inputdatebox>
                                         </div>
                                     </div>
                                     <div class="row">

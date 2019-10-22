@@ -41,11 +41,10 @@ namespace SmartOffice.BusinessLogic
 
         private string approveContent(ReimbursementRequest entity, bool isTemplate = false)
         {
-            var ReimbursementType = entity.ReimbursementType;
+            var ReimbursementType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emReimbursementType), entity.ReimbursementType);
 
             #region wechat message template
-            var approveCount = entity.ApprovalCount == null ? "" : $@"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;
-";
+            var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
             //审核内容
             var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}

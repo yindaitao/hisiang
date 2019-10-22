@@ -77,10 +77,10 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://  case  "Search"://根据单据号加载
                                 {
                                     var criteria = {
-                                        type: "Search",
+                                        type: options.Method,
                                         Parameter: {
                                             Conditions: [
                                                 { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
@@ -130,6 +130,7 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                                     });
                                 }
                                 break;
+
                         }
 
                     }

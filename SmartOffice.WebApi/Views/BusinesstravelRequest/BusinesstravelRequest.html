@@ -56,15 +56,13 @@
                                 <span data-bind="text:BusinessTravelRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!-- ko if:BusinessTravelRequest.FinalState()==='Finish' -->
-                                <span class="label label-success label-tag-lg">已结案</span>
+                                <span class="label label-success label-tag-lg">已结案<span data-bind="text:RepaymentRequest.PayDate"></span></span>
                                 <span data-bind="text:BusinessTravelRequest.ApproveComments"></span>
                                 <!-- /ko -->
+                                <!--ko if:BusinessTravelRequest.ApprovalCount()>=2 -->
+                                <span class="label label-warning label-tag-lg">第<span data-bind="text:BusinessTravelRequest.ApprovalCount()"></span>次审批</span>
+                                <!-- /ko -->
                             </div>
-                            <!--ko if:BusinessTravelRequest.ApprovalCount()>=2 -->
-                            <div class="col-sm-2">
-                                <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:BusinessTravelRequest.ApprovalCount()"></span>次审批</span>
-                            </div>
-                            <!-- /ko -->
                         </div>
                         <hr>
                         <div class="row" data-bind="allDisable:OrderDisable">
@@ -166,12 +164,12 @@
                                             <label class="control-label">费用类型</label>
                                         </div>
                                         <div class="col-sm-10">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:BusinessTravelRequest.CostTypeName
                                                                    ,bindTitle:'费用类型'
                                                                    ,selectEvent:selectCostTypeNameEvent.bind(BusinessTravelRequest,BusinessTravelRequest,null)
                                                                    ,changedEvent:changeCostTypeNameEvent.bind(BusinessTravelRequest,BusinessTravelRequest)">
-                                                </my-inputselectbox>
+                                            </my-inputselectbox>
                                         </div>
                                     </div>
                                     <!-- ko if:BusinessTravelRequest.Amount() > 0 -->
@@ -392,10 +390,10 @@
                                                                 <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
                                                             </td>
                                                             <td width="50">
-                                                                <input type="text" class="input-xs isnumber" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
+                                                                <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
                                                             </td>
                                                             <td width="150">
-                                                                <input type="text" class="input-xs isnumber" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
                                                             </td>
                                                         </tr>
                                                     </tbody>

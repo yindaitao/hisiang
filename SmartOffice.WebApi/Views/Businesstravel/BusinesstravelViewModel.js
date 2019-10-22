@@ -621,6 +621,19 @@ define(['Enumerator', 'BusinessTravelModel'],
                     try {
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
+                                //完结前验证
+                                if (Common.Utilities.isEmpty(self.BusinessTravel.VoucherNo())) {
+                                    app.message("凭证号不能为空！");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.BusinessTravel.PayDate())) {
+                                    app.message("处理日期不能为空！");
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(self.BusinessTravel.BankName())) {
+                                    app.message("请选择受理银行！");
+                                    return false;
+                                }
                                 app.loading(true);
                                 self.BusinessTravel.Canceled("No");
                                 self.BusinessTravel.Closed("Yes");

@@ -96,6 +96,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String Attachments { get; set; }
 
+        /// <summary>
+        /// 财务处理日期
+        /// </summary>
+        System.DateTime? PayDate { get; set; }
+
         #endregion
         #region Collection
 

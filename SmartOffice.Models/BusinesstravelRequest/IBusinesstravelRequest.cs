@@ -180,10 +180,15 @@ namespace SmartOffice.Models
         /// 支付水单
         /// </summary>
         System.String  Attachments { get; set; }
-        
+
+        /// <summary>
+        /// 财务处理日期
+        /// </summary>
+        System.DateTime? PayDate { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 差旅费申请明细集合
         /// </summary>

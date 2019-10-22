@@ -32,8 +32,7 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.BusienssObjectHtml = "Views/RepaymentRequest/RepaymentRequest.html";
 
                 var content = string.Empty;
-                var approveCount = entity.ApprovalCount == null ? "" : $"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;" +
-                    $"";
+                var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
                 //审核内容
                 content = $@"{approveCount}还款申请：{entity.DocEntry.ToString()};
 还款日期：{entity.DocDate.ToString("yyyy-MM-dd")}

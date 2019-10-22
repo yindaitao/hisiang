@@ -5,6 +5,7 @@ using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Web.Http;
+using static SmartOffice.Common;
 
 namespace SmartOffice.Controllers
 {
@@ -51,11 +52,11 @@ namespace SmartOffice.Controllers
                 var manager = new RepaymentManager();
                 if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
-                    return manager.Save(Entity, CurrentUserId, MagicBox.BusinessLogic.Common.emSaveMethod.Canceled);//作废处理
+                    return manager.Save(Entity, CurrentUserId, emSaveMethod.Canceled);//作废处理
                 }
                 if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No && Entity.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && Entity.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close)
                 {
-                    return manager.Save(Entity, CurrentUserId, MagicBox.BusinessLogic.Common.emSaveMethod.Finish);//完结处理
+                    return manager.Save(Entity, CurrentUserId, emSaveMethod.Finish);//完结处理
                 }
                 return manager.Save(Entity, CurrentUserId);
             }

@@ -57,12 +57,10 @@
                                 <span class="label label-success label-tag-lg">已完结</span>
                                 <!-- /ko -->
                                 <!-- /ko -->
+                                <!--ko if:Borrow.ApprovalCount()>=2 -->
+                                <span class="label label-warning label-tag-lg">第<span data-bind="text:Borrow.ApprovalCount()"></span>次审批</span>
+                                <!-- /ko -->
                             </div>
-                            <!--ko if:Borrow.ApprovalCount()>=2 -->
-                            <div class="col-sm-3">
-                                <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:Borrow.ApprovalCount()"></span>次审批</span>
-                            </div>
-                            <!-- /ko -->
                         </div>
                         <hr>
                         <div class="row" data-bind="allDisable:OrderDisable">
@@ -236,10 +234,15 @@
                                         <div class="col-sm-2">
                                             <label class="control-label">凭证号</label>
                                         </div>
-                                        <div class="col-sm-10">
+                                        <div class="col-sm-4">
                                             <div class="input-class">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:Borrow.VoucherNo,valueUpdate:'afterkeydown'" />
                                             </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-PayDate',
+                                                       bindField:Borrow.PayDate,bindTitle:'处理日期'">
+                                            </my-inputdatebox>
                                         </div>
                                     </div>
                                     <div class="row">

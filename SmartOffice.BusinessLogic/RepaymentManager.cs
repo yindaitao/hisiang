@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static MagicBox.BusinessLogic.Common;
+using static SmartOffice.Common;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -43,18 +43,20 @@ namespace SmartOffice.BusinessLogic
                 var searResult = parser.Search<IRepaymentRequest>(cri);
                 if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
 
-                var request = searResult.BusinessObjects.FirstOrDefault();
-                if (request == null) throw new Exception("申请单据不存在，请检查");
+                var requestEntity = searResult.BusinessObjects.FirstOrDefault();
+                if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
                 if (method == emSaveMethod.Canceled)
                 {
-                    (request as RepaymentRequest).FinalState = Enumerator.emFinalState.Delete;
-                    (request as RepaymentRequest).Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    requestEntity.FinalState = Enumerator.emFinalState.Delete;
+                    requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                 }
                 if (method == emSaveMethod.Finish)
                 {
-                    (request as RepaymentRequest).FinalState = Enumerator.emFinalState.Finish;
+                    requestEntity.Attachments = entity.Attachments;
+                    requestEntity.FinalState = Enumerator.emFinalState.Finish;
+                    requestEntity.PayDate = entity.PayDate;
                     #region 重新计算借款剩余情况
-                    foreach (var item in request.RepaymentRequestLines)
+                    foreach (var item in requestEntity.RepaymentRequestLines)
                     {
                         #region 借款单回写
                         var borrowEntity = GetBorrowInfo(item.BaseEntry, parser);
@@ -82,7 +84,7 @@ namespace SmartOffice.BusinessLogic
                     }
                     #endregion
                 }
-                var secResult = parser.Save<IRepaymentRequest>(request);
+                var secResult = parser.Save<IRepaymentRequest>(requestEntity);
                 if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);

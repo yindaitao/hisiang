@@ -62,13 +62,16 @@ namespace MagicBox.BusinessLogic
         public WebApiResponse GetRecordsForCurrentUser(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            var lastCon = cri.Conditions.LastOrDefault();
-            if (lastCon != null) lastCon.Relationship = Relationship.AND;
-            var con = cri.Conditions.New();
-            con.FieldName = "CreatorId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = currentUserId;
-            con.Relationship = Relationship.AND;
+            if (request.type != RequestType.SearchApproved)
+            {
+                var lastCon = cri.Conditions.LastOrDefault();
+                if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                var con = cri.Conditions.New();
+                con.FieldName = "CreatorId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = currentUserId;
+                con.Relationship = Relationship.AND;
+            }
             var response = Search(cri);
             return response;
         }
