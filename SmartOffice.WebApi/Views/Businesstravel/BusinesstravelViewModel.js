@@ -173,55 +173,6 @@ define(['Enumerator', 'BusinessTravelModel'],
                                     });
                                 }
                                 break;
-                            case "SearchNew"://根据单据号加载
-                                {
-                                    var _criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/BusinessTravel/GetRecords", JSON.stringify(_criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.BusinessTravel, response.data[0], self.BusinessTravel);
-                                            self.BusinessTravel.Approve("No");
-                                            self.BusinessTravel.ApproveStatus(null);
-                                            self.BusinessTravel.Canceled("No");
-                                            self.BusinessTravel.Closed("No");
-                                            self.BusinessTravel.DocStatus("Open");
-                                            self.BusinessTravel._IsApproving("No");
-                                            self.BusinessTravel.FinalState("Waitting");
-                                            self.BusinessTravel.UIStatus("New");
-                                            self.BusinessTravel.OriginalDocEntry(self.BusinessTravel.DocEntry());
-                                            self.BusinessTravel.DocEntry(Common.Utilities.GetMaxDocEntry("BusinessTravel"));
-                                            self.BusinessTravel.DocNum(self.BusinessTravel.DocEntry());
-
-                                            ko.utils.arrayForEach(self.BusinessTravel.BusinessTravelDividingLines(), function (item, index) {
-                                                item.DocEntry(self.BusinessTravel.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-                                            ko.utils.arrayForEach(self.BusinessTravel.BusinessTravelLines(), function (item, index) {
-                                                item.DocEntry(self.BusinessTravel.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-                                            ko.utils.arrayForEach(self.BusinessTravel.BusinessTravelRepaymentLines(), function (item, index) {
-                                                item.DocEntry(self.BusinessTravel.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-
-                                            if (self.BusinessTravel.IsRepaymentBorrow() === "Yes" || self.BusinessTravel.IsRepaymentBorrow() === "Y") {
-                                                self.checkStatus.ischecked(true);
-                                            }
-                                            self.isSave(true);
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
-                                }
-                                break;
                         }
 
                         var borrowBalanceflagData = ko.observable(false);

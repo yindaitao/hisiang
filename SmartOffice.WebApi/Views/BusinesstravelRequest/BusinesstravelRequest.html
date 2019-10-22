@@ -14,16 +14,17 @@
                 <div class="viewform-body small">
                     <div class="BusinessTravelRequest-frame">
                         <div class="row">
-                            <!--<input data-bind="value:BusinessTravelRequest.ApproveStatus()"/>-->
-                            <!--ko if:BusinessTravelRequest.Canceled()!=='Yes'-->
+                            <!--ko if:BusinessTravelRequest.Canceled()==='No'-->
                             <div class="col-sm-9">
-                                <!-- ko if:BusinessTravelRequest.Approve()!=="Yes"||(BusinessTravelRequest.Approve()==="Yes"&&BusinessTravelRequest.ApproveStatus()==='Rejected'&&ApproveFlag()===false&&canEditData()===false) -->
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false" disabled="">提交审批</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave()&&!canEditData()" disabled="">保 存</button>
+                                <!-- ko if:(BusinessTravelRequest.Approve()==="Yes"&&BusinessTravelRequest.ApproveStatus()==='Rejected') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave()&&!canEditData()">保 存</button>
                                 <!-- /ko -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,visible:(ApproveFlag()===false&&canEditData()===true)">保 存</button>
+                                <!-- ko if:(BusinessTravelRequest.Approve()==="Yes"&&BusinessTravelRequest.ApproveStatus()==='Approved') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印申请单张贴发票</button>
+                                <!-- /ko -->
                             </div>
                             <!-- /ko -->
                             <!--ko if:BusinessTravelRequest.Canceled()==='Yes'-->
