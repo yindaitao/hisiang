@@ -77,23 +77,7 @@ define(['Enumerator', 'OrganizationModel'],
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
-                //bindUIModel.ParentId("top");
-                //var criteria = {
-                //    type: "Search",
-                //    Parameter: {
-                //        LoadChildren: "NoLoad",
-                //        Conditions: [
-                //            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                //            { FieldName: "Code", Operation: "EQUAL", ConditionValue: "top" },
-                //        ],
-                //    },
-                //};
-                //var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
-                //bindUIModel.ParentName(result.data[0].Name);
-                //bindUIModel.ParentId(result.data[0].Code);
-                //bindUIModel.Code("top-");
                 bindUIModel.UIStatus("New");
-                bindUIModel.CompanyId("seajet");
                 bindUIModel.Activated("Yes");
                 bindUIModel.OrganizationType("Branch");
                 bindUIModel.CreatorId(app.user.userId());
@@ -192,14 +176,21 @@ define(['Enumerator', 'OrganizationModel'],
                     var reg = new RegExp("HtmlStringTemplate", "g");
                     var newString = self.modelId;
                     htmlContent = htmlContent.replace(reg, newString);
-
+                    //var cons = [
+                    //    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                    //];
+                    //if (app.user.userType() === "Manager" || app.user.userType() === "OPManager" || app.user.userType() === "OPUser") {
+                    //    cons.push({ FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" });
+                    //}
+                    //if (app.user.userType() === "UserManager") { }
+                    //if (app.user.userType() === "User") { }
+                   
                     var criteria = {
                         type: "Search",
                         Parameter: {
                             LoadChildren: "NoLoad",
                             Conditions: [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                             ],
                         },
                     };

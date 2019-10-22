@@ -1,12 +1,12 @@
 ﻿<div class="row">
     <div class="col-sm-3">
-        <div id="pagetask1" class="Task" style="background-color: #f36a5a;border-radius: 8px;" data-bind="click:firstPage.openTaskEvent">
+        <div id="pagetask1" class="Task" style="background-color: #f36a5a;border-radius: 8px;" data-bind="click:firstPage.openTasklistEvent">
             <i></i>
             <div class="centre">
                 <div class="icon">
                     <img src="Platform/img/task-1.png" />
                 </div>
-                <div class="Number" data-bind="text:firstPage.taskCount._task()"></div>
+                <div class="Number" data-bind="text:firstPage.tasklistCount"></div>
             </div>
             <div class="text">
                 待办事项
@@ -28,7 +28,7 @@
         </div>
     </div>
     <div class="col-sm-3">
-        <div id="pagetask1" class="Task" style="background-color: #3295e6;border-radius: 8px;" data-bind="click:firstPage.openTaskEvent">
+        <div id="pagetask1" class="Task" style="background-color: #3295e6;border-radius: 8px;" data-bind="click:firstPage.openReimbesmentEvent">
             <div class="centre">
                 <div class="icon">
                     <img src="Platform/img/task-1.png" />
@@ -41,12 +41,12 @@
         </div>
     </div>
     <div class="col-sm-3">
-        <div id="pagetask1" class="Task" style="background-color: #26c281;border-radius: 8px;" data-bind="click:firstPage.openTaskEvent">
+        <div id="pagetask1" class="Task" style="background-color: #26c281;border-radius: 8px;" data-bind="click:firstPage.openBorrowEvent">
             <div class="centre">
                 <div class="icon">
                     <img src="Platform/img/task-1.png" />
                 </div>
-                <div class="Number" data-bind="text:firstPage.borrowBalance()"></div>
+                <div class="Number" data-bind="text:firstPage.borrowBalance"></div>
             </div>
             <div class="text">
                 未清借款

@@ -28,50 +28,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new BorrowRequestManager();
-                return manager.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-        
-        /// <summary>
-        /// 获取冲销明细数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]   
-        [HttpPost]
-        [Route("api/BorrowRequest/GetRepmentDetailRecords")]
-        public WebApiResponse GetRepmentDetailRecords(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BorrowRequestManager();
-                return manager.GetRepmentDetailRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-
-        /// <summary>
-        /// 获取数据（客户主数据）
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]   
-        [HttpPost]
-        [Route("api/BorrowRequest/GetBorrowRequest")]
-        public WebApiResponse GetBorrowRequest(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BorrowRequestManager();
-                return manager.GetRecords(request, CurrentUserId);
+                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -89,32 +46,11 @@ namespace SmartOffice.Controllers
         [Route("api/BorrowRequest/Save")]
         public WebApiResponse Save(BorrowRequest Entity)
         {
-            
+
             try
             {
                 var manager = new BorrowRequestManager();
                 return manager.Save(Entity, CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 保存
-        /// </summary>
-        /// <param name="Entity"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/BorrowRequest/ManagerSave")]
-        public WebApiResponse ManagerAdd(BorrowRequest Entity)
-        {
-            try
-            {
-                var manager = new BorrowRequestManager();
-                return manager.ManagerSave(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {

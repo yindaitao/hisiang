@@ -146,23 +146,13 @@ define(['Enumerator', 'ApprovalTemplateModel'],
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
-
-                var criteria = {
-                    type: "Search",
-                    Parameter: {
-                        LoadChildren: "NoLoad",
-                        Conditions: [
-                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: "top" },
-                        ],
-                    },
-                };
-                var result = Common.Utilities.ajaxAsync("api/ApprovalTemplate/GetApprovalTemplates", criteria);
                 bindUIModel.UIStatus("New");
                 bindUIModel.Activated("Yes");
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
             }
 
             //新建
@@ -606,7 +596,7 @@ define(['Enumerator', 'ApprovalTemplateModel'],
                         app.loading(true);
                         var conditions = [
                             //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            //{ FieldName: "BranchName", Operation: "CONTAIN", ConditionValue: value },
+                            //{ FieldName: "BPName", Operation: "CONTAIN", ConditionValue: value },
                         ];
                         //获取业务对象
                         var criteria = {

@@ -204,11 +204,7 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
             //选择审批状态
             self.selectApproveStatusEvent = function (arg1, arg2) {
                 try {
-                    var cons = [
-                        { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                        { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                        { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
-                    ];
+                    var cons = [];
                     if (self.PendingCheckbox() === "Yes") {
                         if (cons.length > 0) {
                             cons[cons.length - 1]["Relationship"] = "OR";
@@ -231,6 +227,10 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
                         cons[0]["BracketOpenNum"] = 1;
                         cons[cons.length - 1]["BracketCloseNum"] = 1;
                     }
+                    if (cons.length > 0) {
+                        cons[cons.length - 1]["Relationship"] = "AND";
+                    }
+                    cons.push({ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N" });
                     gridViewLoadData(cons);
 
                 } catch (e) {
@@ -241,14 +241,6 @@ define(['Enumerator', 'ApprovalNoteModel', 'ApprovalNoteViewModel'],
             ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
             var gridViewLoadData = function (cons) {
-                //debugger;
-                if (options.baseObject !== null && Common.Utilities.isEmpty(options.baseObject.ContractType()) === false) {
-                    if (cons.length > 0) {
-                        cons[cons.length - 1]["Relationship"] = "AND";
-                    }
-                    cons.push({ FieldName: "BusinessType", Operation: "EQUAL", ConditionValue: options.baseObject.ContractType() });
-
-                }
                 //记录下条件
                 self.Conditions = cons;
                 //gridView 加载数据

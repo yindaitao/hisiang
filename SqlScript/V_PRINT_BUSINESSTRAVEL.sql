@@ -17,12 +17,12 @@ dbo.getApprovalUserAndDate(BT.BaseEntry) AS ApprovalInfo,
 BT.InspectUserId,
 _U.UserName AS InspectUserName,
 BT.InvCompanyId,
-BS.BranchName,
+BS.BPName,
 BS.Name,
 BT.Remarks,
 CAST(BT.AllowanceAmount AS decimal(18,2)) AS AllowanceAmount,
 CAST(BT.Days AS decimal(18,1))
-FROM Businesstravel BT
+FROM BusinessTravel BT
 LEFT JOIN Organization OT ON BT.InvOrganizationCode=OT.Code
 LEFT JOIN [User] U ON BT.CreatorId=U.UserId
 LEFT JOIN [User] _U ON BT.InspectUserId=_U.UserId

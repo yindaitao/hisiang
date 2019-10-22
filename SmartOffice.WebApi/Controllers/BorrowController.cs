@@ -5,6 +5,7 @@ using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Web.Http;
+using static SmartOffice.Common;
 
 namespace SmartOffice.Controllers
 {
@@ -15,9 +16,8 @@ namespace SmartOffice.Controllers
     public class BorrowController : ApiControllerManager
     {
 
-
         /// <summary>
-        /// 获取数据（报销类型）
+        /// 获取数据
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>   
@@ -29,28 +29,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new BorrowManager();
-                return manager.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 获取冲销明细数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]   
-        [HttpPost]
-        [Route("api/Borrow/GetRepmentDetailRecords")]
-        public WebApiResponse GetRepmentDetailRecords(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BorrowManager();
-                return manager.GetRepmentDetailRecords(request);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -70,16 +49,14 @@ namespace SmartOffice.Controllers
         {
             try
             {
-                //var manager = new BorrowManager();
-                //return manager.Save(Entity, CurrentUserId);
                 var manager = new BorrowManager();
                 if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
-                    return manager.Save(Entity, CurrentUserId, 1);//作废处理
+                    return manager.Save(Entity, CurrentUserId, emSaveMethod.Canceled);//作废处理
                 }
                 if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No && Entity.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && Entity.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close)
                 {
-                    return manager.Save(Entity, CurrentUserId, 2);//完结处理
+                    return manager.Save(Entity, CurrentUserId, emSaveMethod.Finish);//完结处理
                 }
                 return manager.Save(Entity, CurrentUserId);
             }
@@ -88,20 +65,21 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
         /// <summary>
-        /// 获取数据
+        /// 获取当前用户未清的借款余额
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/Borrow/GetBorrows")]
-        public WebApiResponse GetRecords(WebApiRequest request)
+        [Route("api/Borrow/GetBorrowBalance")]
+        public WebApiResponse GetBorrowBalance(WebApiRequest request)
         {
             try
             {
                 var manager = new BorrowManager();
-                return manager.GetRecords(request);
+                return manager.GetBorrowBalance(CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -110,47 +88,25 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
-        /// 获取数据
+        /// 获取当前用户未清的借款数据
         /// </summary>
         /// <param name="request"></param>
-        /// <returns></returns>
+        /// <returns></returns>   
         ///[Zip]
         [HttpPost]
-        [Route("api/Borrow/GetBorrowDetail")]
-        public WebApiResponse GetBorrowDetail(WebApiRequest request)
+        [Route("api/Borrow/GetOpenBorrowList")]
+        public WebApiResponse GetOpenBorrowList(WebApiRequest request)
         {
             try
             {
                 var manager = new BorrowManager();
-                return manager.GetRecords(request);
+                return manager.GetOpenBorrowList(request, CurrentUserId);
             }
             catch (Exception ex)
             {
                 throw new MyHttpException(ex);
             }
         }
-
-        /// <summary>
-        /// 验证是否可冲销借款
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/Borrow/CanRepaymentBorrow")]
-        public WebApiResponse CanRepaymentBorrow(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new BorrowManager();
-                return manager.CanRepaymentBorrow(request, CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
 
     }
 }

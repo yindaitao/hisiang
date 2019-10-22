@@ -10,16 +10,16 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费报销分摊指定明细
     /// </summary>
-    public class BusinesstravelRequestDividingLine : BusinessObjectBase, IBusinesstravelRequestDividingLine
+    public class BusinessTravelRequestDividingLine : BusinessObjectBase, IBusinessTravelRequestDividingLine
     {
         /// <summary>
         /// 差旅费报销分摊指定明细
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "BusinesstravelRequestDividingLine")]
+		[PropertyMapping(PropertyType = true, TableName = "BusinessTravelRequestDividingLine")]
         public override string TableName
         {
-            get { return "BusinesstravelRequestDividingLine"; }
+            get { return "BusinessTravelRequestDividingLine"; }
         }
         #region properties
         
@@ -139,21 +139,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 所属公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyCode", DbType = typeof(String))]
-        public System.String CompanyCode
+        [PropertyMapping(FieldName = "InvCompanyCode", DbType = typeof(String))]
+        public System.String InvCompanyCode
         {
-            get { return this.GetPropertyValue<System.String>("CompanyCode"); }
-            set { this.SetPropertyValue<System.String>("CompanyCode", value); }
+            get { return this.GetPropertyValue<System.String>("InvCompanyCode"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyCode", value); }
         }
         
         /// <summary>
         /// 所属公司
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "CompanyCode", RightField = "Code")]
-        public System.String CompanyName
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvCompanyCode", RightField = "Code")]
+        public System.String InvCompanyName
         {
-            get { return this.GetPropertyValue<System.String>("CompanyName"); }
-            set { this.SetPropertyValue<System.String>("CompanyName", value); }
+            get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
         }
         
         /// <summary>
@@ -180,10 +180,10 @@ namespace SmartOffice.Models
         /// 分摊人Id
         /// </summary>
         [PropertyMapping(FieldName = "UserId", DbType = typeof(Int32))]
-        public System.Int32 UserId
+        public System.Int32? UserId
         {
-            get { return this.GetPropertyValue<System.Int32>("UserId"); }
-            set { this.SetPropertyValue<System.Int32>("UserId", value); }
+            get { return this.GetPropertyValue<System.Int32?>("UserId"); }
+            set { this.SetPropertyValue<System.Int32?>("UserId", value); }
         }
         
         /// <summary>
@@ -259,10 +259,10 @@ namespace SmartOffice.Models
         /// <summary>
         /// 差旅费报销分摊指定明细构造函数
         /// </summary>
-        public BusinesstravelRequestDividingLine()
+        public BusinessTravelRequestDividingLine()
         {
             
-            this.ObjectType = "BusinesstravelRequest";
+            this.ObjectType = "BusinessTravelRequest";
         }
     }
 }

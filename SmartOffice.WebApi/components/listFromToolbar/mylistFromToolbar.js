@@ -41,14 +41,18 @@ var myListFromToolbarViewModel = function (params) {
         return params.deleteEvent();
     }
     self.myBindDeleteTitle = Common.Utilities.isEmpty(params.deleteTitle) === false ? params.deleteTitle : "删除";
-    self.isPrintButton = ko.observable(params.printEvent);
 
-    //打印
-    self.myPrintEvent = function () {
-        return params.printEvent();
+    {
+        self.isPrintButton = ko.observable(params.printEvent);
+
+        //打印
+        self.myPrintEvent = function () {
+            return params.printEvent();
+        }
+        self.myBindPrintTitle = Common.Utilities.isEmpty(params.printTitle) === false ? params.printTitle : "打印";
+
+        self.enablePrintButton = params.enablePrint;
     }
-    self.myBindPrintTitle = Common.Utilities.isEmpty(params.printTitle) === false ? params.printTitle : "打印";
-
     {
         self.isExportButton = ko.observable(params.exportEvent);
 

@@ -34,7 +34,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 类型
         /// </summary>
-        Enumerator.emDTReimbursementType  DataType { get; set; }
+        Enumerator.emReimbursementType  DataType { get; set; }
         
         #endregion
         #region Collection

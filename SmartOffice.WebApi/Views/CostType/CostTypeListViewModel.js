@@ -4,11 +4,10 @@
     paths: {
         Enumerator: "Common/Enumerator",
         CostTypeModel: "Views/Models/CostTypeModel",
-        CostTypeViewModel: "Views/CostType/CostTypeViewModel",
     },
 });
-define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
-    function (Enumerator, CostTypeModel, CostTypeViewModel) {
+define(['Enumerator', 'CostTypeModel'],
+    function (Enumerator, CostTypeModel) {
         var CostTypeListViewModel = function (app, options) {
             var self = this;
 
@@ -30,6 +29,9 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
             //有需要保存的数据
             self.isSave = true;//myModel.Status;
 
+            //通用查询条件
+            self.Conditions = [];
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -37,6 +39,17 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                     self.CostTypeGridView.initializer({
                         objectName: "CostTypeGridView",
                         tableId: self.modelId + "-gridview",
+                    });
+
+                    //gridView 加载数据
+                    self.CostTypeGridView.dataLoading({
+                        url: "api/CostType/GetRecords",
+                        model: myCostTypeModel.CostType,
+                        models: self.CostTypeList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: self.Conditions
+                        },
                     });
 
                     //gridView 加载数据状态
@@ -47,20 +60,6 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                         else
                             app.loading(true);
                     });
-                    //gridView 加载数据
-                    self.CostTypeGridView.dataLoading({
-                        url: "api/CostType/GetRecords",
-                        model: myCostTypeModel.CostType,
-                        models: self.CostTypeList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: [],//self.Conditions
-                            //Sorts: [
-                            //    { FieldName: "DocEntry", type: "Descending" }
-                            //]
-                        },
-                    });
-
                     /*-------------------------------------------------------------*/
                     //TODO
 
@@ -69,30 +68,6 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                 }
             };
 
-            //打开订单详情模块
-            self.showDetail = function (value) {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        Method: "Search",
-                        BusinessObjectName: "CostType",
-                        BusinessObjectType: CostTypeViewModel,
-                        html: "Views/CostType/CostType.html",
-                        Models: self.CostTypeList,
-                        baseObject: value,
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
-            //通用查询条件
-            self.Conditions = [
-
-
-            ];
             /*=========================================================*/
 
             //删除事件
@@ -104,9 +79,10 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                                 var cacheArr = [];
                                 $.each(self.CostTypeList(), function (index, data) {
                                     if (data.UIStatus() === "Original" || data.UIStatus() === "New") {
-                                        //self.CostTypeGridView.deleteRow();
+                                        //self.ExpendTypeGridView.deleteRow();
                                     } else {
                                         data.UIStatus("Delete");
+                                        data.Activated = "No";
                                         cacheArr.push(data);
                                     }
                                 });
@@ -114,13 +90,12 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                                 //line.UIStatus("Delete");
                                 Common.Utilities.ajax("api/CostType/Save", ko.toJSON(cacheArr), function (response) {
                                     self.CostTypeGridView.refresh();
-                                    toastr.success('删除成功!');app.loading(false);
+                                    toastr.success('删除成功!'); app.loading(false);
                                     app.loading(false);
                                 }, function (error) {
                                     app.message(error);
                                 });
                             }
-
                         });
                     } else {
                         app.message("未选中行");
@@ -128,12 +103,12 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
+
             }
 
             //选择行
             self.isSelected = ko.computed(function () {
                 return self.CostTypeGridView.isSelected();
-
             });
 
             self.isSave = ko.computed(function () {
@@ -151,17 +126,15 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                 try {
                     var sp = self.CostTypeList();
                     for (var item in sp) {
-                        //debugger;
 
-                        if (Common.Utilities.isEmpty(sp[item].CostTypeCode()) || Common.Utilities.isEmpty(sp[item].CostTypeName())) {
-                            app.message("项目编号与项目名称不能为空！！");
+                        if (Common.Utilities.isEmpty(sp[item].Code()) || Common.Utilities.isEmpty(sp[item].Name())) {
+                            app.message("编号与名称不能为空！！");
                             return;
                         }
                     }
 
                     app.loading(true);
                     var handleDataList = [];
-
 
                     for (var i in self.CostTypeList()) {
                         var line = self.CostTypeList()[i];
@@ -176,7 +149,7 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                         self.CostTypeGridView.refresh();
 
                         app.loading(false);
-                        toastr.success('保存成功!');app.loading(false);
+                        toastr.success('保存成功!'); app.loading(false);
                     }, function (error) {
                         app.message(error);
                     });
@@ -191,7 +164,6 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                     self.CostTypeGridView.addRow({
                         Code: null,
                         Name: null,
-                        Type: "项目",
                         CreatorId: app.user.userId(),
                         Creator: app.user.userName(),
                         CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
@@ -214,16 +186,10 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                         }
                         conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-                    var fieldName = columnName.Code;
-                    var a = "p";
-                    var b = "s";
-                    if (fieldName == "DataType" && fieldValue.indexOf("个") >= 0) {
-                        fieldValue = a;
-                    } else if (fieldName == "DataType" && fieldValue.indexOf("分") >= 0) {
-                        fieldValue = b;
-                    }
-                    self.Conditions.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
 
+                    var fieldName = columnName.Code;
+              
+                    self.Conditions.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.CostTypeGridView.dataLoading({
                         url: "api/CostType/GetRecords",
@@ -239,7 +205,7 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                 }
             }
 
-            //advancedSearchEvent
+            //高级查询
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
@@ -252,9 +218,9 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
 
                             LoadChildren: "NoLoad",
                             Conditions: cons,
-                            Sorts: [
-                                { FieldName: "CreateDate", type: "Descending" }
-                            ]
+                            //Sorts: [
+                            //    { FieldName: "DocEntry", type: "Descending" }
+                            //]
                         },
                     });
                 } catch (e) {
@@ -262,46 +228,6 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                 }
             }
 
-            //根据指定的对象类型和对象内容，打开指定的单据
-            var openDocument = function (app, BusinessOrderType, baseObject) {
-                var registerModelId = app.newGuid(BusinessOrderType);
-                //注册业务模块
-                app.register({
-                    modelId: registerModelId,
-                    modelType: BusinessOrderType,//name
-                    htmlURL: "Views/" + BusinessOrderType + BusinessOrderType + ".html",
-                    factory: require(BusinessOrderType),
-                    initialize: function (mySelf) {
-                        mySelf.initialize();
-                    },
-                });
-                var args = {
-                    modelId: registerModelId,
-                    Method: "Search",//New And Search
-                    BaseObject: baseObject,
-                }
-                app["navigateTo" + BusinessOrderType](args);
-            }
-
-            //双击行显示对应的来源单据
-            self.sourceOrderdblClick = function (data, event) {
-                self.openOrder(data);
-
-            }
-
-            //双击行显示对应的资金主数据
-            self.statementdblClick = function (data, event) {
-                self.openOrder(data)
-            }
-
-            self.openOrder = function (line) {
-                var BusinessOrderType = line.BaseType();
-                var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "CostType") {
-                    args = { DocEntry: line.BaseEntry }
-                }
-                self.openDocument(app, BusinessOrderType, args);
-            }
 
             //导出
             self.exportEvent = function () {
@@ -315,15 +241,17 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                     app.message(e);
                 }
             }
+
             //关闭
             self.closing = function (data, event) {
                 var args = {
                     modelId: options.modelId,
                 };
-                //app.CostTypeClose(args);
                 if (self.isSave()) {
+
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                         if (result) {
+
                             app.CostTypeClose(args);
                         }
                     });
@@ -332,8 +260,6 @@ define(['Enumerator', 'CostTypeModel', 'CostTypeViewModel'],
                     app.CostTypeClose(args);
                 }
             }
-
-
 
         }
         return CostTypeListViewModel;

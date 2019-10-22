@@ -4,11 +4,10 @@
     paths: {
         Enumerator: "Common/Enumerator",
         VehicleManagementModel: "Views/Models/VehicleManagementModel",
-        VehicleManagementViewModel: "Views/VehicleManagement/VehicleManagementViewModel",
     },
 });
-define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
-    function (Enumerator, VehicleManagementModel, VehicleManagementViewModel) {
+define(['Enumerator', 'VehicleManagementModel'],
+    function (Enumerator, VehicleManagementModel) {
         var VehicleManagementListViewModel = function (app, options) {
             var self = this;
 
@@ -29,12 +28,12 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
 
             //通用查询条件
             self.Conditions = [
-                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                 //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 
             ////有需要保存的数据
-            self.isSave = true;//myModel.Status;
+            self.isSave = true;
 
             //ViewModel初始化
             self.initialize = function () {
@@ -75,38 +74,10 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                 }
             };
 
-            //打开订单详情模块
-            self.showDetail = function (value) {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        Method: "Search",
-                        BusinessObjectName: "VehicleManagement",
-                        BusinessObjectType: VehicleManagementViewModel,
-                        html: "Views/VehicleManagement/VehicleManagement.html",
-                        Models: self.VehicleManagementList,
-                        baseObject: value,
-                        callback: function () {
-                            self.VehicleManagementGridView.refresh();
-                        }
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
-            /*=========================================================*/
-
             //删除事件
             self.deleteEvent = function () {
                 try {
                     if (self.VehicleManagementGridView.isSelected() === true) {
-                        //if (self.VehicleManagementList()[self.VehicleManagementGridView.selectedRowIndex].UIStatus() === "New") {
-                        //    self.VehicleManagementGridView.deleteRow();
-                        //    return false;
-                        //}
                         app.message("是否删除选中的行？", "YesNo", function (result) {
                             if (result) {
                                 var cacheArr = [];
@@ -114,8 +85,8 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                                     if (item.UIStatus() === "Original" || item.UIStatus() === "New") {
                                         //self.VehicleManagementGridView.deleteRow();
                                     } else {
-                                        item.UIStatus = "Delete";
-                                        item.Activated = "No";
+                                        item.UIStatus("Delete");
+                                        item.Activated("No");
                                         cacheArr.push(item);
                                     }
                                 });
@@ -123,7 +94,7 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                                 //line.UIStatus("Delete");
                                 Common.Utilities.ajax("api/VehicleManagement/Save", ko.toJSON(cacheArr), function (response) {
                                     self.VehicleManagementGridView.refresh();
-                                    toastr.success('删除成功!');app.loading(false);
+                                    toastr.success('删除成功!');
                                     app.loading(false);
                                 }, function (error) {
                                     app.message(error);
@@ -158,13 +129,6 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
             //保存事件
             self.saveEvent = function (myself, event, callback) {
                 try {
-                    //var sp = self.VehicleManagementList();
-                    //for (var item in sp) {
-                    //    if (Common.Utilities.isEmpty(sp[item].Code()) || Common.Utilities.isEmpty(sp[item].Name())) {
-                    //        app.message("项目编号与项目名称不能为空！！");
-                    //        return;
-                    //    }
-                    //}
                     var isNull = false;
                     ko.utils.arrayForEach(self.VehicleManagementList(), function (item, index) {
                         if (item.UIStatus() === "New" || item.UIStatus() === "Modify") {
@@ -196,8 +160,6 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
 
                     app.loading(true);
                     var handleDataList = [];
-
-
                     for (var i in self.VehicleManagementList()) {
                         var line = self.VehicleManagementList()[i];
                         if (line.UIStatus() === "New" || line.UIStatus() === "Modify") {
@@ -207,14 +169,9 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                     }
 
                     Common.Utilities.ajax("api/VehicleManagement/Save", ko.toJSON(handleDataList), function (response) {
-                        if (response.RecordCount > 0) {
-                            self.VehicleManagementGridView.refresh();
-                            app.loading(false);
-                            toastr.success('保存成功!');app.loading(false);
-                        } else {
-                            app.loading(false);
-                            app.message("保存失败");
-                        }
+                        self.VehicleManagementGridView.refresh();
+                        app.loading(false);
+                        toastr.success('保存成功!');
                     }, function (error) {
                         app.message(error);
                     });
@@ -229,7 +186,6 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                     self.VehicleManagementGridView.addRow({
                         Code: null,
                         Name: null,
-                        Type: "项目",
                         CreatorId: app.user.userId(),
                         Creator: app.user.userName(),
                         CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
@@ -255,13 +211,7 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                         conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
                     var fieldName = columnName.Code;
-                    var a = "p";
-                    var b = "s";
-                    if (fieldName === "DataType" && fieldValue.indexOf("个") >= 0) {
-                        fieldValue = a;
-                    } else if (fieldName === "DataType" && fieldValue.indexOf("分") >= 0) {
-                        fieldValue = b;
-                    }
+                   
                     self.Conditions.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.VehicleManagementGridView.dataLoading({
@@ -301,46 +251,6 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                 }
             }
 
-            //根据指定的对象类型和对象内容，打开指定的单据
-            var openDocument = function (app, BusinessOrderType, baseObject) {
-                var registerModelId = app.newGuid(BusinessOrderType);
-                //注册业务模块
-                app.register({
-                    modelId: registerModelId,
-                    modelType: BusinessOrderType,//name
-                    htmlURL: "Views/" + BusinessOrderType + BusinessOrderType + ".html",
-                    factory: require(BusinessOrderType),
-                    initialize: function (mySelf) {
-                        mySelf.initialize();
-                    },
-                });
-                var args = {
-                    modelId: registerModelId,
-                    Method: "Search",//New And Search
-                    BaseObject: baseObject,
-                }
-                app["navigateTo" + BusinessOrderType](args);
-            }
-
-            //双击行显示对应的来源单据
-            self.sourceOrderdblClick = function (data, event) {
-                self.openOrder(data);
-
-            }
-
-            //双击行显示对应的资金主数据
-            self.statementdblClick = function (data, event) {
-                self.openOrder(data)
-            }
-
-            self.openOrder = function (line) {
-                var BusinessOrderType = line.BaseType();
-                var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "VehicleManagement") {
-                    args = { DocEntry: line.BaseEntry }
-                }
-                self.openDocument(app, BusinessOrderType, args);
-            }
 
             //导出
             self.exportEvent = function () {
@@ -383,7 +293,7 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                         var conds = [
                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                         ];
-                        if (conditions.length > 0) {
+                        if (conditions) {
                             conds = conditions;
                         }
                         var args = {
@@ -412,7 +322,12 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                                 line.BelongToUserId(selectedData.UserCode);
                                 line.BelongToUserName(selectedData.UserName);
                             },
-                            noSelectedValueCallBack: function () { }
+                            noSelectedValueCallBack: function () {
+                                if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    line.BelongToUserId(null);
+                                    line.BelongToUserName(null);
+                                }
+                            }
                         };
                         Common.ChooseFormList.show(app, args);
                     } catch (e) {
@@ -423,6 +338,11 @@ define(['Enumerator', 'VehicleManagementModel', 'VehicleManagementViewModel'],
                 //执行人的值改变时触发
                 self.changeUserNameEvent = function (line, value) {
                     try {
+                        if (Common.Utilities.isEmpty(value)) {
+                            line.BelongToUserId(null);
+                            line.BelongToUserName(null);
+                            return;
+                        }
                         app.loading(true);
                         var conditions = [
                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },

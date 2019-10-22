@@ -7,9 +7,9 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 差旅费申请明细集合
+    /// 差旅报销明细集合
     /// </summary>
-    public interface IBusinesstravelLines : IBusinessObjectListBaseT<BusinesstravelLine>
+    public interface IBusinessTravelLines : IBusinessObjectListBaseT<BusinessTravelLine>
     {
     }
 }

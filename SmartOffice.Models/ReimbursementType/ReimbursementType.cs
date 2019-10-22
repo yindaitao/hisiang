@@ -151,10 +151,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "DataType", DbType = typeof(String), DefaultValue = "P")]
-        public Enumerator.emDTReimbursementType DataType
+        public Enumerator.emReimbursementType DataType
         {
-            get { return this.GetPropertyValue<Enumerator.emDTReimbursementType>("DataType"); }
-            set { this.SetPropertyValue<Enumerator.emDTReimbursementType>("DataType", value); }
+            get { return this.GetPropertyValue<Enumerator.emReimbursementType>("DataType"); }
+            set { this.SetPropertyValue<Enumerator.emReimbursementType>("DataType", value); }
         }
 
         /// <summary>

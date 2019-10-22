@@ -27,6 +27,9 @@ define(['Enumerator', 'CompanyModel', 'CompanyViewModel'],
             //绑定对象到UI
             self.CompanyList = ko.observableArray();
 
+            //通用查询条件
+            self.Conditions = [];
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -36,7 +39,7 @@ define(['Enumerator', 'CompanyModel', 'CompanyViewModel'],
                     self.CompanyListGridView.initializer({
                         objectName: "CompanyListGridView",
                         tableId: self.modelId + "-gridview",
-                        displayCount: 100,
+                        displayCount: 15,
                     });
 
                     //gridView 加载数据
@@ -83,8 +86,11 @@ define(['Enumerator', 'CompanyModel', 'CompanyViewModel'],
                         Method: "Search",
                         BusinessObjectName: "Company",
                         BusinessObjectType: CompanyViewModel,
-                        html: "Views/Company/Company.html",
+                        html: "MagicBox.System/Company/Company.html",
                         baseObject: value,
+                        callback: function () {
+                            self.CompanyListGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {
@@ -98,52 +104,29 @@ define(['Enumerator', 'CompanyModel', 'CompanyViewModel'],
             self.deleteEvent = function () {
                 try {
                     app.loading(true);
-                    //获取选中行的 CompanyId
-                    var CompanyId = self.CompanyListGridView.selectedRow.CompanyId();
-                    //根据选中行的 CompanyId 获取数据
-                    var criteria = {
-                        type: "Search",
-                        Parameter: {
-                            Conditions: [
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: CompanyId },
-                            ],
-                        },
-                    };
-
-                    Common.Utilities.ajax("/api/Company/GetCompanys", JSON.stringify(criteria), function (response) {
+                    //获取选中行的 DocEntry
+                    var Company = self.CompanyListGridView.selectedRow;
+                    Company.UIStatus("Delete");
+                    Common.Utilities.ajax("/api/Company/Save", ko.toJSON(Company), function (response) {
                         if (response.RecordCount >= 1) {
 
-                            var Company = response.data[0];
-
-                            Company.Activated = "No";
-
-                            Common.Utilities.ajax("/api/Company/Save", ko.toJSON(Company), function (response) {
-                                if (response.RecordCount >= 1) {
-
-                                    //gridView 加载数据
-                                    self.CompanyListGridView.dataLoading({
-                                        url: "api/Company/GetCompanyList",
-                                        model: myCompanyModel.Company,
-                                        models: self.CompanyList,
-                                        data: {
-                                            LoadChildren: "NoLoad",
-                                            Conditions: [
-                                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
-                                            ]
-                                        },
-                                    });
-                                }
-                                else {
-                                    throw response.data;
-                                }
-                            }, function (e) {
-                                app.message(e);
+                            //gridView 加载数据
+                            self.CompanyListGridView.dataLoading({
+                                url: "api/Company/GetCompanyList",
+                                model: myCompanyModel.Company,
+                                models: self.CompanyList,
+                                data: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: self.Conditions,
+                                },
                             });
                         }
-                    }, function (error) {
-                        throw error;
+                        else {
+                            throw response.data;
+                        }
+                    }, function (e) {
+                        app.message(e);
                     });
-
                 } catch (e) {
                     app.message(e);
                 }
@@ -157,7 +140,7 @@ define(['Enumerator', 'CompanyModel', 'CompanyViewModel'],
                         app: app,
                         BusinessObjectName: "Company",
                         BusinessObjectType: CompanyViewModel,
-                        html: "Views/Company/Company.html",
+                        html: "MagicBox.System/Company/Company.html",
                         Method: "New",//New And Search
                         Models: self.CompanyList,
                         baseObject: null,
@@ -169,35 +152,62 @@ define(['Enumerator', 'CompanyModel', 'CompanyViewModel'],
                     app.loading(false);
                 }
             }
+
             //搜索
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-
-                    var fieldName = null;
-                    var ths = $("#" + self.modelId + " .MagicBox-GridView-title > table > thead > tr > th");
-                    for (var i = 0; i < ths.length; i++) {
-                        var th = ths[i];
-                        var name = $(th).select(".cell-nowrap").text()
-                        if (name === columnName) {
-                            var bindvalue = $($($("#" + self.modelId + " .MagicBox-GridView-body > table > tbody > tr > td")[i]).find("[data-bind]")[0]).attr("data-bind");
-                            fieldName = bindvalue.split(',')[0].split(':')[1];
-                            break;
+                    var conds = [];
+                    if (!Common.Utilities.isEmpty(fieldValue)) {
+                        if (Common.Utilities.isEmpty(columnName.Code)) {
+                            app.message("请选择查询依据的字段名称");
+                            return;
                         }
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
-
-                    var con = [{ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue }];
-                    if (!!!fieldValue) { con = null; }
-
+                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.CompanyListGridView.dataLoading({
-                        url: "/api/Company/GetCompanyList",
+                        url: "api/Company/GetRecords",
                         model: myCompanyModel.Company,
                         models: self.CompanyList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: con,
+                            Conditions: conds,
+                        }
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+
+            //advancedSearchEvent
+            self.advancedSearchEvent = function (cons) {
+                try {
+                    cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
+                    //gridView 加载数据
+                    self.CompanyListGridView.dataLoading({
+                        url: "api/Company/GetCompanyList",
+                        model: myCompanyModel.Company,
+                        models: self.CompanyList,
+                        data: {
+
+                            LoadChildren: "NoLoad",
+                            Conditions: cons,
                         },
                     });
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //导出
+            self.exportEvent = function () {
+                try {
+                    /* get array of arrays */
+                    var data = ko.toJS(self.CompanyList());
+
+                    Common.Utilities.downloadForJS(data);
 
                 } catch (e) {
                     app.message(e);

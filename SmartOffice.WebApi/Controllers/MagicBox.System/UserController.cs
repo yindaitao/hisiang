@@ -23,21 +23,42 @@ namespace MagicBox.Controllers
         /// <param name="request"></param>
         /// <returns></returns>
         ///[Zip]
-        [Route("api/User/GetUsers")]
         [HttpPost]
+        [Route("api/User/GetUsers")]
         public WebApiResponse GetRecords(WebApiRequest request)
         {
             try
             {
                 var manager = new UserManager();
-                
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 获取条数
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/User/GetUserListForOrganization")]
+        public WebApiResponse GetUserListForOrganization([FromBody]string organizationCode)
+        {
+            try
+            {
+                var manager = new UserManager();
+                return manager.GetUserListForOrganization(organizationCode);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
 
         /// <summary>
         /// 保存数据

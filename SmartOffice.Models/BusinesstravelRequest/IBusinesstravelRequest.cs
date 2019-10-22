@@ -5,9 +5,9 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 差旅费申请
+    /// 差旅报销申请
     /// </summary>
-    public interface IBusinesstravelRequest : IBusinessObjectBase , IDocument, IApprove
+    public interface IBusinessTravelRequest : IBusinessObjectBase , IDocument, IApprove
     {
         #region properties
         
@@ -20,46 +20,16 @@ namespace SmartOffice.Models
         /// 更新人名称
         /// </summary>
         System.String  Updator { get; set; }
-
-        /// <summary>
-        /// 标记审批中
-        /// </summary>
-        Enumerator.emYesOrNo _IsApproving { get; set; }
-
-        /// <summary>
-        /// 出差事由
-        /// </summary>
-        System.String  Reasons { get; set; }
         
         /// <summary>
-        /// 出差天数
+        /// 付费的客户公司Id
         /// </summary>
-        System.Decimal  Days { get; set; }
+        System.String  CompanyId { get; set; }
         
         /// <summary>
-        /// 支付方式
+        /// 付费的客户公司
         /// </summary>
-        Enumerator.emPayType  PayType { get; set; }
-        
-        /// <summary>
-        /// 账号
-        /// </summary>
-        System.String  AccountNumber { get; set; }
-        
-        /// <summary>
-        /// 受理单位(银行)
-        /// </summary>
-        System.String  AcceptingUnit { get; set; }
-        
-        /// <summary>
-        /// 是否冲借款
-        /// </summary>
-        Enumerator.emIsRepaymentBorrow  IsRepaymentBorrow { get; set; }
-        
-        /// <summary>
-        /// 最终状态
-        /// </summary>
-        Enumerator.emFinalState  FinalState { get; set; }
+        System.String  CompanyName { get; set; }
         
         /// <summary>
         /// 部门编码
@@ -72,39 +42,9 @@ namespace SmartOffice.Models
         System.String  OrganizationName { get; set; }
         
         /// <summary>
-        /// 金额
+        /// 审批次数
         /// </summary>
-        System.Decimal  Amount { get; set; }
-
-        /// <summary>
-        /// 出差补贴金额
-        /// </summary>
-        System.Decimal AllowanceAmount { get; set; }
-
-        /// <summary>
-        /// 冲销总额
-        /// </summary>
-        System.Decimal  RepaymentAmount { get; set; }
-        
-        /// <summary>
-        /// 预借金额
-        /// </summary>
-        System.Decimal  BorrowAmount { get; set; }
-        
-        /// <summary>
-        /// 补领金额
-        /// </summary>
-        System.Decimal  ReceiveAmount { get; set; }
-        
-        /// <summary>
-        /// 退还金额
-        /// </summary>
-        System.Decimal  ReturnAmount { get; set; }
-        
-        /// <summary>
-        /// 图片路径
-        /// </summary>
-        System.String  Imgs { get; set; }
+        System.Int32?  ApprovalCount { get; set; }
         
         /// <summary>
         /// 报销日期
@@ -112,35 +52,55 @@ namespace SmartOffice.Models
         System.DateTime  DocDate { get; set; }
         
         /// <summary>
-        /// 报销类型
+        /// 出差事由
         /// </summary>
-        System.String  ReimbursementTypeCode { get; set; }
+        System.String  Reasons { get; set; }
         
         /// <summary>
-        /// 报销类型名称
+        /// 出差天数
         /// </summary>
-        System.String  ReimbursementTypeName { get; set; }
+        System.Decimal  Days { get; set; }
         
         /// <summary>
-        /// 付费的客户公司Id
+        /// 出差补贴金额
         /// </summary>
-        System.String  CompanyId { get; set; }
+        System.Decimal  AllowanceAmount { get; set; }
         
         /// <summary>
-        /// 付费的客户公司
+        /// 标记审批中
         /// </summary>
-        System.String  CompanyName { get; set; }
-
+        Enumerator.emYesOrNo  _IsApproving { get; set; }
+        
         /// <summary>
-        /// 审批次数
+        /// 支付方式
         /// </summary>
-        System.Int32 ApprovalCount { get; set; }
-
+        Enumerator.emPayType  PayType { get; set; }
+        
         /// <summary>
-        /// 原始单据编号
+        /// 是否冲借款
         /// </summary>
-        System.Int32? OriginalDocEntry { get; set; }
-
+        Enumerator.emYesOrNo IsRepaymentBorrow { get; set; }
+        
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState  FinalState { get; set; }
+        
+        /// <summary>
+        /// 报销金额
+        /// </summary>
+        System.Decimal  ReimbursementAmount { get; set; }
+        
+        /// <summary>
+        /// 冲销总额
+        /// </summary>
+        System.Decimal  WriteOffAmount { get; set; }
+        
+        /// <summary>
+        /// 需支付金额
+        /// </summary>
+        System.Decimal  Amount { get; set; }
+        
         /// <summary>
         /// 所属公司Id
         /// </summary>
@@ -150,26 +110,6 @@ namespace SmartOffice.Models
         /// 所属公司
         /// </summary>
         System.String  InvCompanyName { get; set; }
-
-        /// <summary>
-        /// 收款公司Id
-        /// </summary>
-        System.String PayToCompanyId { get; set; }
-
-        /// <summary>
-        /// 收款公司
-        /// </summary>
-        System.String PayToCompanyName { get; set; }
-
-        /// <summary>
-        /// 报销类型
-        /// </summary>
-        Enumerator.emItemType  ItemType { get; set; }
-        
-        /// <summary>
-        /// 分摊类型
-        /// </summary>
-        Enumerator.emFenTanType?  FenTanType { get; set; }
         
         /// <summary>
         /// 所属部门Id
@@ -182,6 +122,46 @@ namespace SmartOffice.Models
         System.String  InvOrganizationName { get; set; }
         
         /// <summary>
+        /// 业务伙伴编码
+        /// </summary>
+        System.String  BPCode { get; set; }
+        
+        /// <summary>
+        /// 业务伙伴名称
+        /// </summary>
+        System.String  BPName { get; set; }
+        
+        /// <summary>
+        /// 开户银行
+        /// </summary>
+        System.String  Bank { get; set; }
+        
+        /// <summary>
+        /// 开户名
+        /// </summary>
+        System.String  AccountName { get; set; }
+        
+        /// <summary>
+        /// 账号
+        /// </summary>
+        System.String  AccountCode { get; set; }
+        
+        /// <summary>
+        /// 币种
+        /// </summary>
+        System.String  Currency { get; set; }
+        
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        Enumerator.emReimbursementType  ReimbursementType { get; set; }
+        
+        /// <summary>
+        /// 分摊类型
+        /// </summary>
+        Enumerator.emShareType?  ShareType { get; set; }
+        
+        /// <summary>
         /// 费用类型Code
         /// </summary>
         System.String  CostTypeCode { get; set; }
@@ -192,9 +172,14 @@ namespace SmartOffice.Models
         System.String  CostTypeName { get; set; }
         
         /// <summary>
-        /// 所属部门
+        /// 费用类型类型
         /// </summary>
-        System.String  InvDepartment { get; set; }
+        System.String  CostTypeType { get; set; }
+        
+        /// <summary>
+        /// 支付水单
+        /// </summary>
+        System.String  Attachments { get; set; }
         
         #endregion
         #region Collection
@@ -202,17 +187,17 @@ namespace SmartOffice.Models
         /// <summary>
         /// 差旅费申请明细集合
         /// </summary>
-        IBusinesstravelRequestLines BusinesstravelRequestLines { get; }
+        IBusinessTravelRequestLines BusinessTravelRequestLines { get; }
 		
         /// <summary>
         /// 差旅费报销冲销借款明细集合
         /// </summary>
-        IBusinesstravelRequestRepaymentLines BusinesstravelRequestRepaymentLines { get; }
+        IBusinessTravelRequestRepaymentLines BusinessTravelRequestRepaymentLines { get; }
 		
         /// <summary>
         /// 差旅费报销分摊指定明细集合
         /// </summary>
-        IBusinesstravelRequestDividingLines BusinesstravelRequestDividingLines { get; }
+        IBusinessTravelRequestDividingLines BusinessTravelRequestDividingLines { get; }
 		
         #endregion
     }

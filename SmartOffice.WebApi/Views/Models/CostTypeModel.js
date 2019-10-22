@@ -191,11 +191,11 @@ define([], function () {
 			}, self.Remarks);
 			
 			//代码
-			self.CostTypeCode = ko.observable(entity.CostTypeCode);
-			self.CostTypeCode.subscribe(function (oldValue) {
+			self.Code = ko.observable(entity.Code);
+			self.Code.subscribe(function (oldValue) {
 				//todo
-			}, self.CostTypeCode, "beforeChange");
-			self.CostTypeCode.subscribe(function (newValue) {
+			}, self.Code, "beforeChange");
+			self.Code.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -203,14 +203,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.CostTypeCode);
+			}, self.Code);
 			
 			//名称
-			self.CostTypeName = ko.observable(entity.CostTypeName);
-			self.CostTypeName.subscribe(function (oldValue) {
+			self.Name = ko.observable(entity.Name);
+			self.Name.subscribe(function (oldValue) {
 				//todo
-			}, self.CostTypeName, "beforeChange");
-			self.CostTypeName.subscribe(function (newValue) {
+			}, self.Name, "beforeChange");
+			self.Name.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -218,14 +218,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.CostTypeName);
+			}, self.Name);
 			
-			//类型
-			self.DataType = ko.observable(entity.DataType);
-			self.DataType.subscribe(function (oldValue) {
+			//费用类型
+            self.Type = ko.observable(entity.Type);
+            self.Type.subscribe(function (oldValue) {
 				//todo
-			}, self.DataType, "beforeChange");
-			self.DataType.subscribe(function (newValue) {
+            }, self.Type, "beforeChange");
+            self.Type.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -233,7 +233,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.DataType);
+            }, self.Type);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

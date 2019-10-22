@@ -4,46 +4,20 @@
     paths: {
         Enumerator: "Common/Enumerator",
         BacklogModel: "Views/Models/BacklogModel",
-        ExpendRequestViewModel: "Views/ExpendRequest/ExpendRequestViewModel",
-        ReimbursementRequestViewModel: "Views/ReimbursementRequest/ReimbursementRequestViewModel",
-        ReimbursementViewModel: "Views/Reimbursement/ReimbursementViewModel",
-
-        AdvancePayRequestViewModel: "Views/AdvancePayRequest/AdvancePayRequestViewModel",
-        AdvancePayViewModel: "Views/AdvancePay/AdvancePayViewModel",
-
-        BusinesstravelRequestViewModel: "Views/BusinesstravelRequest/BusinesstravelRequestViewModel",
-        BusinesstravelViewModel: "Views/Businesstravel/BusinesstravelViewModel",
-        BorrowRequestViewModel: "Views/BorrowRequest/BorrowRequestViewModel",
-        BorrowViewModel: "Views/Borrow/BorrowViewModel",
-        RepaymentRequestViewModel: "Views/RepaymentRequest/RepaymentRequestViewModel",
-        RepaymentViewModel: "Views/Repayment/RepaymentViewModel",
-        ApprovalNoteViewModel: "MagicBox.System/ApprovalNote/ApprovalNoteViewModel",
-
-        ReimbursementRequestModel: "Views/Models/ReimbursementRequestModel",
-        ReimbursementModel: "Views/Models/ReimbursementModel",
-        BusinesstravelRequest: "Views/Models/BusinesstravelRequestModel",
-        Businesstravel: "Views/Models/BusinesstravelModel",
-        BorrowRequest: "Views/Models/BorrowRequestModel",
-        Borrow: "Views/Models/BorrowModel",
-        RepaymentRequestModel: "Views/Models/RepaymentRequestModel",
-        RepaymentModel: "Views/Models/RepaymentModel",
-        ExpendRequestModel: "Views/Models/ExpendRequestModel",
-        BorrowRequestModel: "Views/Models/BorrowRequestModel",
-
-
-
     }
 });
-define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRequestViewModel', 'BorrowRequestViewModel', 'ReimbursementRequestModel', 'ExpendRequestModel', 'BorrowRequestModel', 'ReimbursementViewModel', 'BusinesstravelRequestViewModel', 'BorrowViewModel', 'RepaymentRequestViewModel', 'RepaymentViewModel', 'ApprovalNoteViewModel', 'BusinesstravelViewModel', 'AdvancePayRequestViewModel','AdvancePayViewModel'],
-    function (Enumerator, BacklogModel, ExpendRequestViewModel, ReimbursementRequestViewModel, BorrowRequestViewModel, ReimbursementRequestModel, ExpendRequestModel, BorrowRequestModel, ReimbursementViewModel, BusinesstravelRequestViewModel, BorrowViewModel, RepaymentRequestViewModel, RepaymentViewModel, ApprovalNoteViewModel, BusinesstravelViewModel, AdvancePayRequestViewModel, AdvancePayViewModel) {
+define(['Enumerator', 'BacklogModel'],
+    function (Enumerator, BacklogModel) {
         var BacklogListViewModel = function (app, options) {
             var self = this;
-
+            console.log(options);
             //模块信息
             self.myName = "BacklogListInfo";
 
             //模块Id
             self.modelId = options.modelId;
+
+            self.title = ko.observable(options.TaskType === "OpenPaymentList" ? "待处理订单" : "待办任务");
 
             //Model
             var myBlacklogModel = new BacklogModel();
@@ -54,87 +28,28 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
             //绑定对象到UI
             self.BacklogList = ko.observableArray();
 
+            self.searchTaskCondition = [];
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     //gridView 初始化
                     self.BacklogListGridView.initializer({
                         objectName: "BacklogListGridView",
-                        tableId: self.modelId + "-gridview",
-                        displayCount: 100
+                        tableId: self.modelId + "-gridview"
                     });
-
-                    self.searchTaskCondition = [];
-                    if (app.user.userType() === "MA") {//是否是超级管理员
-                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR" });
-                    } else {
-                        if (app.user.isCFO() === "Y" || app.user.isCFO() === "Yes") {//是否是财务总监（复核的动作）
-                            self.searchTaskCondition = [
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" },
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" },
-                                { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "N", BracketCloseNum: "2" }
-                            ];
-                        }
-                        else {
-                            var _criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: [
-                                        { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                                        { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '304', Relationship: "OR", BracketOpenNum: "1" },
-                                        { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '31', Relationship: "OR" },
-                                        { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '36', Relationship: "OR" },
-                                        { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '38', BracketCloseNum: "1" }
-                                    ]
-                                }
-                            };
-                            var _response = Common.Utilities.ajaxAsync("api/Authorization/GetRecords", _criteria);
-                            if (_response.RecordCount > 0) {
-                                //有财务权限
-                                self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR" });
-                                ko.utils.arrayForEach(_response.data, function (item, index) {
-                                    if (item.AuthorizationCode === "304") {
-
-                                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                        self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Businesstravel", Relationship: "OR", BracketCloseNum: "1" });
-                                    }
-                                    if (item.AuthorizationCode === "31") {
-                                        //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                        self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Reimbursement", Relationship: "OR", BracketCloseNum: "1" });
-                                    }
-                                    if (item.AuthorizationCode === "36") {
-                                        //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                        self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Borrow", Relationship: "OR", BracketCloseNum: "1" });
-                                    }
-                                    if (item.AuthorizationCode === "38") {
-                                        //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                        self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Repayment", Relationship: "OR", BracketCloseNum: "1" });
-                                    }
-                                });
-                                //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND" });
-                                //self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                            } else {
-                                self.searchTaskCondition = [{ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" }];
-                            }
-                        }
-                    }
 
                     //gridView 加载数据
                     self.BacklogListGridView.dataLoading({
-                        url: "api/Backlog/GetRecordsAll",
+                        url: "api/Backlog/GetRecords",
                         model: myBlacklogModel.Backlog,
                         models: self.BacklogList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.searchTaskCondition
+                            Conditions: self.searchTaskCondition,
+                            Sorts: [
+                                { FieldName: "CreateDate", type: "Ascending" }
+                            ]
                         }
                     });
 
@@ -158,8 +73,9 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                 var args = {
                     modelId: options.modelId
                 };
-                app.BacklogListClose(args);
+                app[options.TaskType + "Close"](args);
             };
+
             //搜索
             self.searchEvent = function (columnName, fieldValue) {
                 try {
@@ -169,86 +85,50 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                     }
                     var fieldName = columnName.Code;
 
-                    self.searchTaskCondition = [];
                     self.searchTaskCondition.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                    if (app.user.userType() === "MA") {//是否是超级管理员
-                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "OR" });
-                    } else {
-                        if (app.user.isCFO() === "Y" || app.user.isCFO() === "Yes") {//是否是财务总监（复核的动作）
-                            self.searchTaskCondition = [
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" },
-                                { FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" },
-                                { FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "N", BracketCloseNum: "2" }
-                            ];
-                        }
-                        else {
-                            var _criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: [
-                                        { FieldName: "UserId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
-                                        { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '304', Relationship: "OR", BracketOpenNum: "1" },
-                                        { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '31', Relationship: "OR" },
-                                        { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '36', Relationship: "OR" },
-                                        { FieldName: "AuthCode", Operation: "EQUAL", ConditionValue: '38', BracketCloseNum: "1" }
-                                    ]
-                                }
-                            };
-                            var _response = Common.Utilities.ajaxAsync("api/Authorization/GetRecords", _criteria);
-                            if (_response.RecordCount > 0) {
-                                //有财务权限
-                                self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR" });
-                                ko.utils.arrayForEach(_response.data, function (item, index) {
-                                    if (item.AuthorizationCode === "304") {
-
-                                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                        self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Businesstravel", Relationship: "OR", BracketCloseNum: "1" });
-                                    }
-                                    if (item.AuthorizationCode === "31") {
-                                        //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                        self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Reimbursement", Relationship: "OR", BracketCloseNum: "1" });
-                                    }
-                                    if (item.AuthorizationCode === "36") {
-                                        //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                        self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Borrow", Relationship: "OR", BracketCloseNum: "1" });
-                                    }
-                                    if (item.AuthorizationCode === "38") {
-                                        //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "OR", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND", BracketOpenNum: "1" });
-                                        self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                        self.searchTaskCondition.push({ FieldName: "BaseType", Operation: "EQUAL", ConditionValue: "Repayment", Relationship: "OR", BracketCloseNum: "1" });
-                                    }
-                                });
-                                //self.searchTaskCondition.push({ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: 0, Relationship: "AND" });
-                                //self.searchTaskCondition.push({ FieldName: "IsInspectAgain", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                            } else {
-                                self.searchTaskCondition = [{ FieldName: "CreatorId", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" }];
-                            }
-                        }
-                    }
-
-
 
                     //gridView 加载数据
                     self.BacklogListGridView.dataLoading({
-                        url: "api/Backlog/GetRecordsAll",
+                        url: "api/Backlog/GetRecords",
                         model: myBlacklogModel.Blacklog,
                         models: self.BacklogList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.searchTaskCondition
+                            Conditions: self.searchTaskCondition,
+                            Sorts: [
+                                { FieldName: "CreateDate", type: "Ascending" }
+                            ]
                         }
                     });
                 } catch (e) {
                     app.message(e);
                 }
             };
+
+            //advancedSearchEvent
+            self.advancedSearchEvent = function (cons) {
+                try {
+
+                    cons = Common.Utilities.ConnectConditions(self.searchTaskCondition, ko.toJS(cons));
+                    //gridView 加载数据
+                    self.BorrowListGridView.dataLoading({
+                        url: "api/Borrow/GetRecords",
+                        model: myBorrowModel.Borrow,
+                        models: self.BorrowList,
+                        data: {
+
+                            LoadChildren: "NoLoad",
+                            Conditions: cons,
+                            Sorts: [
+                                { FieldName: "CreateDate", type: "Ascending" }
+                            ]
+                        },
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
             //打开详情
             self.openDetail = function (value) {
                 try {
@@ -256,14 +136,12 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                     app.loading(true);
                     var args = {};
                     switch (value.BaseType()) {
-                        //case "LeaveRequest":
-                        //    break;
                         case "ReimbursementRequest":
                             args = {
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "ReimbursementRequest",
-                                BusinessObjectType: ReimbursementRequestViewModel,
+                                BusinessObjectType: requirejs("ReimbursementRequestViewModel"),
                                 html: "Views/ReimbursementRequest/ReimbursementRequest.html",
                                 Models: self.BacklogList,
                                 baseObject: value
@@ -274,7 +152,7 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "Reimbursement",
-                                BusinessObjectType: ReimbursementViewModel,
+                                BusinessObjectType: requirejs("ReimbursementViewModel"),
                                 html: "Views/Reimbursement/Reimbursement.html",
                                 Models: self.BacklogList,
                                 baseObject: value
@@ -285,7 +163,7 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "BorrowRequest",
-                                BusinessObjectType: BorrowRequestViewModel,
+                                BusinessObjectType: requirejs("BorrowRequestViewModel"),
                                 html: "Views/BorrowRequest/BorrowRequest.html",
                                 Models: self.BacklogList,
                                 baseObject: value
@@ -296,31 +174,31 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "Borrow",
-                                BusinessObjectType: BorrowViewModel,
+                                BusinessObjectType: requirejs("BorrowViewModel"),
                                 html: "Views/Borrow/Borrow.html",
                                 Models: self.BacklogList,
                                 baseObject: value,
-                                BaseForm:"Backlog"
+                                BaseForm: "Backlog"
                             };
                             break;
-                        case "BusinesstravelRequest":
+                        case "BusinessTravelRequest":
                             args = {
                                 app: app,
                                 Method: "Search",
-                                BusinessObjectName: "BusinesstravelRequest",
-                                BusinessObjectType: BusinesstravelRequestViewModel,
-                                html: "Views/BusinesstravelRequest/BusinesstravelRequest.html",
+                                BusinessObjectName: "BusinessTravelRequest",
+                                BusinessObjectType: requirejs("BusinessTravelRequestViewModel"),
+                                html: "Views/BusinessTravelRequest/BusinessTravelRequest.html",
                                 Models: self.BacklogList,
                                 baseObject: value
                             };
                             break;
-                        case "Businesstravel":
+                        case "BusinessTravel":
                             args = {
                                 app: app,
                                 Method: "Search",
-                                BusinessObjectName: "Businesstravel",
-                                BusinessObjectType: BusinesstravelViewModel,
-                                html: "Views/Businesstravel/Businesstravel.html",
+                                BusinessObjectName: "BusinessTravel",
+                                BusinessObjectType: requirejs("BusinessTravelViewModel"),
+                                html: "Views/BusinessTravel/BusinessTravel.html",
                                 Models: self.BacklogList,
                                 baseObject: value
                             };
@@ -330,7 +208,7 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "RepaymentRequest",
-                                BusinessObjectType: RepaymentRequestViewModel,
+                                BusinessObjectType: requirejs("RepaymentRequestViewModel"),
                                 html: "Views/RepaymentRequest/RepaymentRequest.html",
                                 Models: self.BacklogList,
                                 baseObject: value
@@ -341,7 +219,7 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "Repayment",
-                                BusinessObjectType: RepaymentViewModel,
+                                BusinessObjectType: requirejs("RepaymentViewModel"),
                                 html: "Views/Repayment/Repayment.html",
                                 Models: self.BacklogList,
                                 baseObject: value
@@ -352,7 +230,7 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "ApprovalNote",
-                                BusinessObjectType: ApprovalNoteViewModel,
+                                BusinessObjectType: requirejs("ApprovalNoteViewModel"),
                                 html: "MagicBox.System/ApprovalNote/ApprovalNote.html",
                                 Models: self.BacklogList,
                                 baseObject: value
@@ -363,7 +241,7 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "AdvancePayRequest",
-                                BusinessObjectType: AdvancePayRequestViewModel,
+                                BusinessObjectType: requirejs("AdvancePayRequestViewModel"),
                                 html: "Views/AdvancePayRequest/AdvancePayRequest.html",
                                 Models: self.BacklogList,
                                 baseObject: value
@@ -374,25 +252,38 @@ define(['Enumerator', 'BacklogModel', 'ExpendRequestViewModel', 'ReimbursementRe
                                 app: app,
                                 Method: "Search",
                                 BusinessObjectName: "AdvancePay",
-                                BusinessObjectType: AdvancePayViewModel,
+                                BusinessObjectType: requirejs("AdvancePayViewModel"),
                                 html: "Views/AdvancePay/AdvancePay.html",
                                 Models: self.BacklogList,
                                 baseObject: value
                             };
                             break;
-                        //case "ExpendRequest":
-                        //    args = {
-                        //        app: app,
-                        //        Method: "Search",
-                        //        BusinessObjectName: "ExpendRequest",
-                        //        BusinessObjectType: ExpendRequestViewModel,
-                        //        html: "Views/ExpendRequest/ExpendRequest.html",
-                        //        Models: self.BacklogList,
-                        //        baseObject: value
-                        //    };
-                        //    break;
+                        case "DepleteDetails":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "DepleteDetails",
+                                BusinessObjectType: requirejs("DepleteDetailsViewModel"),
+                                html: "Views/DepleteDetails/DepleteDetails.html",
+                                Models: self.BacklogList,
+                                baseObject: value
+                            };
+                            break;
+
                         default:
                     }
+
+                    //var args = {
+                    //    app: app,
+                    //    Method: "Search",
+                    //    BusinessObjectName: businessObjectName,
+                    //    BusinessObjectType: requirejs(businessObjectType),
+                    //    html: busienssObjectHtml,// "MagicBox.System/ApprovalNote/ApprovalNote.html",
+                    //    Models: null,
+                    //    baseObject: bo,
+                    //    BaseFrom: "ApprovalNote",
+                    //    ApproveFlag: self.IsAfterApprove()
+                    //};
                     Common.Utilities.show(args);
                 } catch (e) {
                     app.message(e);

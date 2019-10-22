@@ -77,22 +77,26 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AdvancePayManager.cs" />
-    <Compile Include="AdvancePayRequestManager.cs" />
-    <Compile Include="AdvPayRqtUseLogManager.cs" />
     <Compile Include="BacklogManager.cs" />
-    <Compile Include="BusinesstravelManager.cs" />
-    <Compile Include="BusinesstravelRequestManager.cs" />
+    <Compile Include="DepleteDetailsManager.cs" />
+    <Compile Include="HolidayTypeManager.cs" />
+    <Compile Include="LeaveManager.cs" />
+    <Compile Include="PettyCashDetailsManager.cs" />
+    <Compile Include="DepleteManager.cs" />
+    <Compile Include="PettyCashManager.cs" />
+    <Compile Include="WriteOffForBorrowManager.cs" />
+    <Compile Include="BusinessTravelManager.cs" />
+    <Compile Include="BusinessTravelRequestManager.cs" />
     <Compile Include="Common\Common.cs" />
     <Compile Include="Common\CommonHelper.cs" />
     <Compile Include="Common\DESEncrypt.cs" />
     <Compile Include="Common\DocumentData.cs" />
     <Compile Include="Common\ImportExcel.cs" />
     <Compile Include="Common\JsonHelper.cs" />
-    <Compile Include="Common\LogHelper.cs" />
     <Compile Include="Common\MasterData.cs" />
     <Compile Include="Common\MasterDataList.cs" />
     <Compile Include="Common\ObjectData.cs" />
+    <Compile Include="Common\ObjectSearch.cs" />
     <Compile Include="Common\OpenXMl\Attr.cs" />
     <Compile Include="Common\OpenXMl\CreateJSon.cs" />
     <Compile Include="Common\OpenXMl\ErrorMessage.cs" />
@@ -103,8 +107,8 @@
     <Compile Include="Common\OpenXMl\XMLRead.cs" />
     <Compile Include="BorrowRequestManager.cs" />
     <Compile Include="BorrowManager.cs" />
-    <Compile Include="DataDictionaryDetailManager.cs" />
-    <Compile Include="DataDictionaryManager.cs" />
+    <Compile Include="MeetingManager.cs" />
+    <Compile Include="BankManager.cs" />
     <Compile Include="MeetingRoomManager.cs" />
     <Compile Include="VehicleManagementManager.cs" />
     <Compile Include="RepaymentManager.cs" />

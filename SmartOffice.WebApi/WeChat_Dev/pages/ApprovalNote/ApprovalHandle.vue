@@ -14,16 +14,13 @@
                     ><text :class="[isOrder?'icon-fold':'icon-unfold']"></text></button>
                 </view>
             </view>
-            <view
-                class="cu-list menu sm-border"
-                v-if="isOrder"
-            >
+            <view class="cu-list menu sm-border" v-if="isOrder" >
                 <view class="bg-white padding">
                     <view class="cu-form-group">
                         <text
                             maxlength="-1"
                             disabled="disabled"
-                        >{{appNote.RequestContent}}</text>
+                        >{{this.$mbservices.isEmpty(appNote.RequestContent)? '暂无单据信息' : appNote.RequestContent}}</text>
                     </view>
                 </view>
             </view>
@@ -111,10 +108,10 @@
 </template>
 
 <script>
-import callback from "../component/callback/callback.vue";
+import callback from "../components/callback/callback.vue";
 export default {
     components: {
-        callback,
+        callback
     },
     data() {
         return {
@@ -236,9 +233,9 @@ export default {
         }
     },
     onShow(e) {
-		// uni.navigateTo({
-		// 	url:"/pages/ApprovalNote/ApprovalNoteList/ApprovalNoteList"
-		// })
+        // uni.navigateTo({
+        // 	url:"/pages/ApprovalNote/ApprovalNoteList"
+        // })
     },
     onLoad(e) {
         try {

@@ -7,72 +7,12 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅费申请明细
     /// </summary>
-    public interface IBusinesstravelRequestLine : IBusinessObjectBase , IDocumentLine
+    public interface IBusinessTravelRequestLine : IBusinessObjectBase , IDocumentLine
     {
         #region properties
         
         /// <summary>
-        /// 发票类型
-        /// </summary>
-        System.String  VatCode { get; set; }
-        
-        /// <summary>
-        /// 发票类型名称
-        /// </summary>
-        System.String  VatName { get; set; }
-        
-        /// <summary>
-        /// 税率
-        /// </summary>
-        System.Decimal  VatRate { get; set; }
-        
-        /// <summary>
-        /// 币种
-        /// </summary>
-        System.String  Currency { get; set; }
-        
-        /// <summary>
-        /// 金额
-        /// </summary>
-        System.Decimal  Amount { get; set; }
-
-        /// <summary>
-        /// 出差补贴金额
-        /// </summary>
-        System.Decimal AllowanceAmount { get; set; }
-
-        /// <summary>
-        /// 单据张数
-        /// </summary>
-        System.Int32?  Count { get; set; }
-        
-        /// <summary>
-        /// 图片名称
-        /// </summary>
-        System.String  ImgName { get; set; }
-        
-        /// <summary>
-        /// 图片路径
-        /// </summary>
-        System.String  Imgs { get; set; }
-        
-        /// <summary>
-        /// 报销日期
-        /// </summary>
-        System.DateTime  DocDate { get; set; }
-        
-        /// <summary>
-        /// 报销类型
-        /// </summary>
-        System.String  ReimbursementTypeCode { get; set; }
-        
-        /// <summary>
-        /// 报销类型名称
-        /// </summary>
-        System.String  ReimbursementTypeName { get; set; }
-        
-        /// <summary>
-        /// 明细分类
+        /// 费用类型
         /// </summary>
         Enumerator.emDetailType  DetailType { get; set; }
         
@@ -99,7 +39,62 @@ namespace SmartOffice.Models
         /// <summary>
         /// 交通工具类型
         /// </summary>
-        Enumerator.emTrafficType?  TrafficType { get; set; }
+        Enumerator.emTrafficType  TrafficType { get; set; }
+        
+        /// <summary>
+        /// 报销日期
+        /// </summary>
+        System.DateTime  DocDate { get; set; }
+        
+        /// <summary>
+        /// 报销类型
+        /// </summary>
+        System.String  ReimbursementTypeCode { get; set; }
+        
+        /// <summary>
+        /// 报销类型名称
+        /// </summary>
+        System.String  ReimbursementTypeName { get; set; }
+        
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        System.String  VatCode { get; set; }
+        
+        /// <summary>
+        /// 发票类型名称
+        /// </summary>
+        System.String  VatName { get; set; }
+        
+        /// <summary>
+        /// 税率
+        /// </summary>
+        System.Decimal  VatRate { get; set; }
+        
+        /// <summary>
+        /// 币种
+        /// </summary>
+        System.String  Currency { get; set; }
+        
+        /// <summary>
+        /// 金额
+        /// </summary>
+        System.Decimal  Amount { get; set; }
+        
+        /// <summary>
+        /// 单据张数
+        /// </summary>
+        System.Int32?  Count { get; set; }
+        
+        /// <summary>
+        /// 图片名称
+        /// </summary>
+        System.String  ImgName { get; set; }
+        
+        /// <summary>
+        /// 图片路径
+        /// </summary>
+        System.String  Imgs { get; set; }
         
         #endregion
         #region Collection

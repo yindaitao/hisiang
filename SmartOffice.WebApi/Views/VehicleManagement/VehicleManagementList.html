@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">费用明细列表</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">车辆管理</h4>
                 </div>
                 <div class="viewform-body">
                     <div class="VehicleManagementList">
@@ -18,8 +18,9 @@
                                             ,deleteEvent:deleteEvent
                                             ,searchEvent:searchEvent
                                             ,isSave:isSave
-
-                                            ,saveEvent:saveEvent"></my-listfromtoolbar>
+                                            ,saveEvent:saveEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
                         <hr>
 
                         <div class="row">
@@ -36,9 +37,14 @@
                                             <th width="100" data-field="PlateNumber">车牌号</th>
                                             <th width="100" data-field="VehicleType">车型</th>
                                             <th width="100" data-field="GasolineCardNum">加油卡号</th>
-                                            <th width="100" data-field="BelongToUserName">所属人名称</th>
-                                            <!--<th width="100" data-field="DataType">车辆所属类型</th>-->
+                                            <th width="100" data-field="BelongToUserName">所属人</th>
+                                            <th width="80" data-field="VehicleBelong" data-emtype="Yes" data-emname="emVehicleBelong">归属</th>
                                             <th width="120" data-field="Remarks">备注</th>
+                                            <th width="80" data-field="Activated" data-emtype="Yes" data-emname="emYesOrNo">可用</th>
+                                            <th width="80" data-field="Creator">创建人</th>
+                                            <th width="80" data-field="CreateDate">创建时间</th>
+                                            <th width="80" data-field="Updator">修改人</th>
+                                            <th width="80" data-field="UpdateDate">修改时间</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:VehicleManagementList">
@@ -48,14 +54,8 @@
                                                 <input type="checkbox" data-bind="checked:Choosed">
                                             </th>
                                             <td width="100">
-                                                <!--ko if:(UIStatus()==='New')-->
                                                 <input type="text" placeholder="代码" class="form-control input-sm"
-                                                       data-bind="value:Code,valueUpdate: 'afterkeydown'">
-                                                <!-- /ko -->
-                                                <!--ko if:(UIStatus()!=='New')-->
-                                                <input type="text" placeholder="代码" class="form-control input-sm"
-                                                       data-bind="value:Code,valueUpdate: 'afterkeydown'" disabled="disabled">
-                                                <!-- /ko -->
+                                                       data-bind="value:Code,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
                                             </td>
                                             <td width="100">
                                                 <input type="text" placeholder="名称" class="form-control input-sm"
@@ -74,19 +74,33 @@
                                                        data-bind="value:GasolineCardNum,valueUpdate: 'afterkeydown'">
                                             </td>
                                             <td width="100">
-                                                <!--<input type="text" placeholder="所属人名称" class="form-control input-sm"
-                                                data-bind="value:Name,BelongToUserName: 'afterkeydown'">-->
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox3',bindField:BelongToUserName,bindTitle:'所属人名称',selectEvent:$parent.selectUserNameEvent.bind($data,$data),
-                                                                           changedEvent:$parent.changeUserNameEvent.bind($data,$data)"></my-inputselectbox>
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-'+$index
+                                                                   ,bindField:BelongToUserName
+                                                                   ,bindTitle:'所属人'
+                                                                   ,selectEvent:$parent.selectUserNameEvent.bind($data,$data,null)
+                                                                   ,changedEvent:$parent.changeUserNameEvent.bind($data,$data)"></my-inputselectbox>
                                             </td>
-                                            <!--<td width="100">
+
+                                            <td width="80">
                                                 <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emDTVehicleManagement,optionsText:'Name',optionsValue:'Code',value:DataType" />
-                                            </td>-->
+                                                        data-bind="options:Enumerator.emVehicleBelong,optionsText:'Name',optionsValue:'Code',value:VehicleBelong" />
+                                            </td>
+
                                             <td width="120">
                                                 <input type="text" placeholder="备注" class="form-control input-sm"
                                                        data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
                                             </td>
+
+                                            <td width="80">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
+                                            </td>
+
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="60" data-bind="text:CreateDate"></td>
+                                            <td width="60" data-bind="text:Updator"></td>
+                                            <td width="60" data-bind="text:UpdateDate"></td>
+
                                         </tr>
                                     </tbody>
                                 </table>

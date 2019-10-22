@@ -119,7 +119,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ApprovalNoteManager();
-                return manager.NewApproveNote(entity);
+                return manager.NewApproveNote(entity, CurrentUserId);
             }
             catch (Exception ex)
             {

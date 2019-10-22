@@ -5,9 +5,9 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 差旅费报销分摊指定明细
+    /// 差旅报销分摊指定明细
     /// </summary>
-    public interface IBusinesstravelDividingLine : IBusinessObjectBase , IDocumentLine
+    public interface IBusinessTravelDividingLine : IBusinessObjectBase , IDocumentLine
     {
         #region properties
         
@@ -24,12 +24,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 所属公司Id
         /// </summary>
-        System.String  CompanyCode { get; set; }
+        System.String  InvCompanyCode { get; set; }
         
         /// <summary>
         /// 所属公司
         /// </summary>
-        System.String  CompanyName { get; set; }
+        System.String  InvCompanyName { get; set; }
         
         /// <summary>
         /// 所属部门Id
@@ -44,7 +44,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 分摊人Id
         /// </summary>
-        System.Int32  UserId { get; set; }
+        System.Int32?  UserId { get; set; }
         
         /// <summary>
         /// 分摊人名称

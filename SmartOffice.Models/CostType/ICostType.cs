@@ -24,17 +24,17 @@ namespace SmartOffice.Models
         /// <summary>
         /// 代码
         /// </summary>
-        System.String  CostTypeCode { get; set; }
+        System.String  Code { get; set; }
         
         /// <summary>
         /// 名称
         /// </summary>
-        System.String  CostTypeName { get; set; }
+        System.String  Name { get; set; }
         
         /// <summary>
         /// 类型
         /// </summary>
-        Enumerator.emDTCostType  DataType { get; set; }
+        Enumerator.emCostType  Type { get; set; }
         
         #endregion
         #region Collection

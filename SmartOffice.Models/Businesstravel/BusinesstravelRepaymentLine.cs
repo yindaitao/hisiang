@@ -8,18 +8,18 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 差旅费报销冲销借款明细
+    /// 差旅报销冲销借款明细
     /// </summary>
-    public class BusinesstravelRepaymentLine : BusinessObjectBase, IBusinesstravelRepaymentLine
+    public class BusinessTravelRepaymentLine : BusinessObjectBase, IBusinessTravelRepaymentLine
     {
         /// <summary>
-        /// 差旅费报销冲销借款明细
+        /// 差旅报销冲销借款明细
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "BusinesstravelRepaymentLine")]
+		[PropertyMapping(PropertyType = true, TableName = "BusinessTravelRepaymentLine")]
         public override string TableName
         {
-            get { return "BusinesstravelRepaymentLine"; }
+            get { return "BusinessTravelRepaymentLine"; }
         }
         #region properties
         
@@ -117,7 +117,27 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 冲销金额
+        /// 基础单据类型
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
+        public System.String BaseType
+        {
+            get { return this.GetPropertyValue<System.String>("BaseType"); }
+            set { this.SetPropertyValue<System.String>("BaseType", value); }
+        }
+        
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(String))]
+        public System.String BaseEntry
+        {
+            get { return this.GetPropertyValue<System.String>("BaseEntry"); }
+            set { this.SetPropertyValue<System.String>("BaseEntry", value); }
+        }
+        
+        /// <summary>
+        /// 还款金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
         public System.Decimal Amount
@@ -129,7 +149,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 借款总额
         /// </summary>
-        [PropertyMapping(FieldName = "TotalAmount", DbType = typeof(Decimal))]
+        [PropertyMapping(FieldName = "TotalAmount", DbType = typeof(Decimal), IsLink = true, LinkTable = "Borrow", ShowField = "Amount", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
         public System.Decimal TotalAmount
         {
             get { return this.GetPropertyValue<System.Decimal>("TotalAmount"); }
@@ -137,30 +157,10 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 偿还金额
-        /// </summary>
-        [PropertyMapping(FieldName = "RepaymentAmount", DbType = typeof(Decimal))]
-        public System.Decimal RepaymentAmount
-        {
-            get { return this.GetPropertyValue<System.Decimal>("RepaymentAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("RepaymentAmount", value); }
-        }
-        
-        /// <summary>
-        /// 剩余未还
-        /// </summary>
-        [PropertyMapping(FieldName = "LastAmount", DbType = typeof(Decimal))]
-        public System.Decimal LastAmount
-        {
-            get { return this.GetPropertyValue<System.Decimal>("LastAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("LastAmount", value); }
-        }
-        
-        /// <summary>
         /// 借款日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "BorrowDate", DbType = typeof(DateTime))]
+        [PropertyMapping(FieldName = "BorrowDate", DbType = typeof(DateTime), IsLink = true, LinkTable = "Borrow", ShowField = "CreateDate", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
         public System.DateTime BorrowDate
         {
             get { return this.GetPropertyValue<System.DateTime>("BorrowDate"); }
@@ -168,19 +168,9 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 借款单据编号
+        /// 借款原因
         /// </summary>
-        [PropertyMapping(FieldName = "BorrowRequestDocEntry", DbType = typeof(String))]
-        public System.String BorrowRequestDocEntry
-        {
-            get { return this.GetPropertyValue<System.String>("BorrowRequestDocEntry"); }
-            set { this.SetPropertyValue<System.String>("BorrowRequestDocEntry", value); }
-        }
-        
-        /// <summary>
-        /// 借款用途
-        /// </summary>
-        [PropertyMapping(FieldName = "BorrowReason", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "BorrowReason", DbType = typeof(String), IsLink = true, LinkTable = "Borrow", ShowField = "Remarks", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
         public System.String BorrowReason
         {
             get { return this.GetPropertyValue<System.String>("BorrowReason"); }
@@ -237,12 +227,12 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 差旅费报销冲销借款明细构造函数
+        /// 差旅报销冲销借款明细构造函数
         /// </summary>
-        public BusinesstravelRepaymentLine()
+        public BusinessTravelRepaymentLine()
         {
             
-            this.ObjectType = "Businesstravel";
+            this.ObjectType = "BusinessTravel";
         }
     }
 }

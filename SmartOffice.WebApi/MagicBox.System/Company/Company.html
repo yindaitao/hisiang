@@ -23,23 +23,33 @@
                             <div class="row">
                                 <div class="col-md-8">
                                     <div class="row">
-
-                                        <div class="col-sm-2">
-                                            <label class="control-label">编码</label>
-                                        </div>
                                         <div class="col-sm-6">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="编码" data-bind="value:Company.CompanyId,valueUpdate:'afterkeydown'" />
+                                            <div class="col-sm-4">
+                                                <label class="control-label">编码</label>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="input-class">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="编码" data-bind="value:Company.CompanyId,enable:Company.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                                </div>
                                             </div>
                                         </div>
-
+                                        <div class="col-sm-6">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">简称</label>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="input-class">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="简称" data-bind="value:Company.ShortName,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row">
 
                                         <div class="col-sm-2">
                                             <label class="control-label">名称</label>
                                         </div>
-                                        <div class="col-sm-6">
+                                        <div class="col-sm-8">
                                             <div class="input-class">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="名称" data-bind="value:Company.CompanyName,valueUpdate:'afterkeydown'" />
                                             </div>
@@ -49,14 +59,13 @@
                                     <div class="row">
 
                                         <div class="col-sm-2">
-                                            <label class="control-label">简称</label>
+                                            <label class="control-label">备注</label>
                                         </div>
-                                        <div class="col-sm-6">
+                                        <div class="col-sm-8">
                                             <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="简称" data-bind="value:Company.ShortName,valueUpdate:'afterkeydown'" />
+                                                <textarea class="form-control input-text input-xs" rows="4" type="text" placeholder="备注" data-bind="value:Company.Remarks,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
-
                                     </div>
 
                                 </div>

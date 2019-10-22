@@ -27,10 +27,7 @@ define(['Enumerator', 'MeetingRoomModel'],
             self.MeetingRoomList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [
-                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
-                //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
-            ];
+            self.Conditions = [];
 
             ////有需要保存的数据
             self.isSave = true;//myModel.Status;
@@ -60,7 +57,7 @@ define(['Enumerator', 'MeetingRoomModel'],
                         models: self.MeetingRoomList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [],
+                            Conditions: self.Conditions,
                         },
                     });
 
@@ -128,11 +125,11 @@ define(['Enumerator', 'MeetingRoomModel'],
             //保存事件
             self.saveEvent = function (myself, event, callback) {
                 try {
-                    var sp = self.MeetingRoomList();
-                    for (var item in sp) {
+                    var list = self.MeetingRoomList();
+                    for (var item in list) {
                         //debugger;
 
-                        if (Common.Utilities.isEmpty(sp[item].Code()) || Common.Utilities.isEmpty(sp[item].Name())) {
+                        if (Common.Utilities.isEmpty(list[item].Code()) || Common.Utilities.isEmpty(list[item].Name())) {
                             app.message("编号与名称不能为空！！");
                             return;
                         }
@@ -249,6 +246,15 @@ define(['Enumerator', 'MeetingRoomModel'],
 
                     Common.Utilities.downloadForJS(data);
 
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //上传文件
+            self.uploadComplatedEvent = function (line, fileObject) {
+                try {
+                    line.Images(fileObject[0].filePath);
                 } catch (e) {
                     app.message(e);
                 }

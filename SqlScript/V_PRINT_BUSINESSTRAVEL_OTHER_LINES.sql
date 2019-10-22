@@ -8,6 +8,6 @@ CAST(BL.Amount AS decimal(18,2)) AS Amount,
 0 AS AllowanceAmount,
 BL.ReimbursementTypeCode,
 TR.ReimbursementTypeName
-FROM BusinesstravelLine BL
+FROM BusinessTravelLine BL
 LEFT JOIN ReimbursementType TR ON BL.ReimbursementTypeCode=TR.ReimbursementTypeCode
 WHERE BL.DetailType='O'

@@ -42,6 +42,7 @@ namespace MagicBox.BusinessLogic
             var aolresult = parser.Search<IApprovalOrderLine>(cria);
             if (aolresult.ResultFlag == false) throw new Exception(aolresult.ResultMessage);
             var aol = aolresult.BusinessObjects.FirstOrDefault();
+            if (aol == null) throw new Exception("审批单据不存在 ，请联系管理员");
             cria = new Criteria();
             conapl = cria.Conditions.New();
             conapl.FieldName = "DocEntry";

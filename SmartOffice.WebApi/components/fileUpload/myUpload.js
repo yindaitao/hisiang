@@ -2,13 +2,17 @@
 var myFileUploadViewModel = function (params) {
     var self = this;
 
-    self.modelId = params.element;
+    self.modelId = (typeof params.element).toString() === "string" ? params.element : params.element();
+    console.log(self.modelId);
 
     //文件多选单选
     self.ismultiple = ko.observable(false);
     if (params.ismultiple) {
         self.ismultiple(true);
     }
+
+    //是否可用
+    self.myEnable = ko.observable(params.enable === undefined ? true : params.enable());
 
     //上传按钮标题
     self.myTitle = ko.observable(params.title);
@@ -87,8 +91,7 @@ var myFileUploadViewModel = function (params) {
 
                     //把html加载到body上
                     if (self.myAllwaysShow() === false) {
-                        $("#" + self.modelId()).appendTo("body");
-                        //cfz  修改过  将self.modelId改为self.modelId(),解决多次上传弹出框加载异常问题
+                        $("#" + self.modelId).appendTo("body");
                     }
                 }
                 catch (e) {
@@ -108,6 +111,7 @@ var myFileUploadViewModel = function (params) {
     //上传
     self.upload = function () {
         try {
+            console.log("======================");
             //debugger;
             self.fileList().forEach(function (obj) {
                 var fd = new FormData();
@@ -169,7 +173,7 @@ var myFileUploadViewModel = function (params) {
                     if (flag) {
                         if (params.allSuccessCallback) params.allSuccessCallback();
                         self.isComplated(true);
-                        $("#" + self.modelId()).remove();
+                        $("#" + self.modelId).remove();
                         if (self.myAutoClosedUploadForm())
                             self.complated();
                     }
@@ -204,6 +208,7 @@ var myFileUploadViewModel = function (params) {
             });
 
             self.fileList([]);
+            $("body #" + self.modelId).remove();
         }
         catch (e) {
             if (params.errorCallback) params.errorCallback(e);
@@ -215,6 +220,7 @@ var myFileUploadViewModel = function (params) {
         try {
             self.fileList([]);
             self.isComplated(false);
+            $("body #" + self.modelId).remove();
         }
         catch (e) {
             if (params.errorCallback) params.errorCallback(e);

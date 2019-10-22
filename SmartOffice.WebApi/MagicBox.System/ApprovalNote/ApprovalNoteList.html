@@ -12,28 +12,30 @@
                     <h4 class="viewform-title" id="HtmlStringTemplate">审批记录列表</h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="OrganizationList">
-
-                        <!--<hr>-->
+                    <div class="ApprovalNoteList">
                         <div class="row">
                             <div class="col-sm-4">
-                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                <div class="col-sm-4">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
-                                                          bindClick:$root['HtmlStringTemplate']().selectApproveStatusEvent.bind($data,$data),
+                                                          bindClick:selectApproveStatusEvent.bind($data,$data),
                                                           bindField:PendingCheckbox,
-                                                          bindTitle:'待审核'">
-
-                                </my-inputcheckbox>
-                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTitle:'待审核'"></my-inputcheckbox>
+                                </div>
+                                <div class="col-sm-4">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
-                                                          bindClick:$root['HtmlStringTemplate']().selectApproveStatusEvent.bind($data,$data),
+                                                          bindClick:selectApproveStatusEvent.bind($data,$data),
                                                           bindField:ApprovedCheckbox,
                                                           bindTitle:'已批准'"></my-inputcheckbox>
-                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                </div>
+                                <div class="col-sm-4">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
-                                                          bindClick:$root['HtmlStringTemplate']().selectApproveStatusEvent.bind($data,$data),
+                                                          bindClick:selectApproveStatusEvent.bind($data,$data),
                                                           bindField:RejectedCheckbox,
                                                           bindTitle:'已拒绝'"></my-inputcheckbox>
+                                </div>
                             </div>
                             <div class="col-sm-1">
                                 <my-listfromtoolbar params="element:'HtmlStringTemplate2-listfromtoolbar2',exportEvent:exportEvent"></my-listfromtoolbar>

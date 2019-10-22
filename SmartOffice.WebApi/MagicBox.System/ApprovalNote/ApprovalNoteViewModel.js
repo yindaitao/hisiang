@@ -212,14 +212,12 @@ define(['Enumerator', 'ApprovalNoteModel'],
                     bo[businessObjectKey] = function () { return businessOrderNo; };
                     var args = {
                         app: app,
-                        Method: "Search",
+                        Method: "SearchApproved",
                         BusinessObjectName: businessObjectName,
                         BusinessObjectType: requirejs(businessObjectType),
                         html: busienssObjectHtml,// "MagicBox.System/ApprovalNote/ApprovalNote.html",
                         Models: null,
-                        baseObject: bo,
-                        BaseFrom: "ApprovalNote",
-                        ApproveFlag: self.IsAfterApprove()
+                        baseObject: bo
                     };
                     Common.Utilities.show(args);
                 } catch (e) {

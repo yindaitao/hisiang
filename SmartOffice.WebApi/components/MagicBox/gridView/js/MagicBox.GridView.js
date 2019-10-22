@@ -678,8 +678,8 @@ MagicBox.GridView = function () {
     };
 
     //添加行  是否插入在第一行 默认是
-    self.addRow = function (newData, ifFirst) {
-        var newRow = new parameters.model(newData);
+    self.addRow = function (newData, ifFirst, callbackObj) {
+        var newRow = new parameters.model(newData, callbackObj);
 
         if (ifFirst === true) {
             parameters.models.splice(0, 0, newRow);

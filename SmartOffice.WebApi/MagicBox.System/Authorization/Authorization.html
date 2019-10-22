@@ -36,7 +36,7 @@
                                                 <!-- /ko -->
                                                 <!-- ko if:$data.type() === 'User'-->
                                                 <i class="icon-user"></i>
-                                                <span class="tree-folder-name" data-bind="text:name,click:$root['HtmlStringTemplate']().userClickEvent.bind($data,$data)"></span>
+                                                <span class="tree-folder-name" data-bind="text:name,click:$root['HtmlStringTemplate']().userClickEvent.bind($data,$data,$element,$context)"></span>
                                                 <!-- /ko -->
                                             </div>
                                             <!-- /ko -->
@@ -57,10 +57,11 @@
                                                 <i class="icon-folder-open"></i>
                                                 <span class="tree-folder-name" data-bind="text: Name"></span>
                                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:isVisible,
-                                                          bindTitle:'可见',
-                                                          bindClick:$root['HtmlStringTemplate']().collectionClickEvent.bind($data,$data)"></my-inputcheckbox>
+                                                                  bindTrueValue:'Yes',
+                                                                  bindField:isVisible,
+                                                                  bindTitle:'可见',
+                                                                  bindTreeUsed:true,
+                                                                  bindClick:$root['HtmlStringTemplate']().collectionClickEvent.bind($data,$data,$element,$context)"></my-inputcheckbox>
                                             </div>
                                             <div class="tree-folder-content" style="display:block"
                                                  data-bind="template: { name: 'MenuBusinessTree-template-HtmlStringTemplate', foreach: children }">
@@ -72,10 +73,11 @@
                                                 <i class="icon-puzzle"></i>
                                                 <span class="tree-folder-name" data-bind="text:Name"></span>
                                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:isVisible,
-                                                          bindTitle:'可见',
-                                                          bindClick:$root['HtmlStringTemplate']().menuClickEvent.bind(null,$data)"></my-inputcheckbox>
+                                                                  bindTrueValue:'Yes',
+                                                                  bindField:isVisible,
+                                                                  bindTitle:'可见',
+                                                                  bindTreeUsed:true,
+                                                                  bindClick:$root['HtmlStringTemplate']().menuClickEvent.bind($data,$data,$element,$context)"></my-inputcheckbox>
                                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:isNew,

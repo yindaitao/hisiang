@@ -44,12 +44,12 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/RepaymentRequest/GetRecords")]
-        public WebApiResponse GetRepaymentRequestList(WebApiRequest request)
+        public WebApiResponse GetRecords(WebApiRequest request)
         {
             try
             {
                 var manager = new RepaymentRequestManager();
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -64,8 +64,8 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/RepaymentRequest/Add")]
-        public WebApiResponse Add(RepaymentRequest Entity)
+        [Route("api/RepaymentRequest/Save")]
+        public WebApiResponse Save(RepaymentRequest Entity)
         {
             try
             {
@@ -78,6 +78,7 @@ namespace SmartOffice.Controllers
             }
         }
 
+        #region
         /// <summary>
         /// 保存
         /// </summary>
@@ -142,26 +143,6 @@ namespace SmartOffice.Controllers
             }
         }
 
-        /// <summary>
-        /// 获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/RepaymentRequest/GetRepaymentRequests")]
-        public WebApiResponse GetRecords(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new RepaymentRequestManager();
-                return manager.GetRecords(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
 
         /// <summary>
         /// 获取数据
@@ -184,6 +165,6 @@ namespace SmartOffice.Controllers
             }
         }
 
-
+        #endregion
     }
 }

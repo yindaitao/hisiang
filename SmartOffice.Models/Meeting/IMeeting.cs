@@ -32,6 +32,16 @@ namespace SmartOffice.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
+        /// 会议室编码
+        /// </summary>
+        System.String  MeetingroomCode { get; set; }
+        
+        /// <summary>
+        /// 会议室名称
+        /// </summary>
+        System.String  MeetingroomName { get; set; }
+        
+        /// <summary>
         /// 申请人Id
         /// </summary>
         System.Int32  ApplicantId { get; set; }

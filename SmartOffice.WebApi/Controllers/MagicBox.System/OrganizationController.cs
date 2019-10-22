@@ -15,20 +15,6 @@ namespace MagicBox.Controllers
     public class OrganizationController : ApiControllerManager
     {
 
-        [HttpPost]
-        [Route("api/Organization/GetBranchCompanyEntity")]
-        public WebApiResponse GetBranchCompanyEntity(WebApiRequest request)
-        {
-            try
-            {
-                var manager = new OrganizationManager();
-                return manager.GetBranchCompanyEntity(request);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
         /// <summary>
         /// 获取组织机构代码
         /// </summary>
@@ -42,7 +28,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new OrganizationManager();
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -61,7 +47,7 @@ namespace MagicBox.Controllers
         {
             try
             {
-                return OrganizationManager.GetTreeOrganization(request);
+                return OrganizationManager.GetTreeOrganization(CurrentUserId, request);
             }
             catch (Exception ex)
             {
@@ -76,30 +62,11 @@ namespace MagicBox.Controllers
         [Zip]
         [HttpPost]
         [Route("api/Organization/GetOrganizationTreeByParentId")]
-        public IList<Organization> GetOrganizationTreeByParentId(WebApiRequest request)
+        public IList<OrganizationUser> GetOrganizationTreeByParentId([FromBody]string organizationCode)
         {
             try
             {
-                return new OrganizationManager().GetTreeOrganizationByParentId(request, CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
-        /// <summary>
-        /// 获取树形组织结构App
-        /// </summary>
-        /// <returns></returns>
-        ///[Zip]
-        [HttpPost]
-        [Route("api/Organization/GetOrganizationTreeApp")]
-        public IList<OrganizationUser> GetOrganizationTreeApp()
-        {
-            try
-            {
-                return OrganizationManager.GetTreeOrganizationApp();
+                return OrganizationManager.GetParent(CurrentUserId, organizationCode);
             }
             catch (Exception ex)
             {
@@ -127,25 +94,6 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
-        /// <summary>
-        /// 保存
-        /// </summary>
-        /// <param name="uiEntity"></param>
-        /// <returns></returns>
-        [Zip]
-        [HttpPost]
-        [Route("api/Organization/Delete")]
-        public WebApiResponse Delete([FromBody] string Code)
-        {
-            try
-            {
-                var manager = new OrganizationManager();
-                return manager.Delete(Code, CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
+
     }
 }

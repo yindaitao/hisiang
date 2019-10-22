@@ -189,6 +189,26 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 会议室编码
+        /// </summary>
+        [PropertyMapping(FieldName = "MeetingroomCode", DbType = typeof(String))]
+        public System.String MeetingroomCode
+        {
+            get { return this.GetPropertyValue<System.String>("MeetingroomCode"); }
+            set { this.SetPropertyValue<System.String>("MeetingroomCode", value); }
+        }
+        
+        /// <summary>
+        /// 会议室名称
+        /// </summary>
+        [PropertyMapping(FieldName = "MeetingroomName", DbType = typeof(String), IsLink = true, LinkTable = "MeetingRoom", ShowField = "Name", LeftField = "MeetingroomCode", RightField = "Code")]
+        public System.String MeetingroomName
+        {
+            get { return this.GetPropertyValue<System.String>("MeetingroomName"); }
+            set { this.SetPropertyValue<System.String>("MeetingroomName", value); }
+        }
+        
+        /// <summary>
         /// 申请人Id
         /// </summary>
         [PropertyMapping(FieldName = "ApplicantId", DbType = typeof(Int32))]

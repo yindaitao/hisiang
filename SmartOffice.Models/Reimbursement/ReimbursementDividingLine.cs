@@ -139,21 +139,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 所属公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyCode", DbType = typeof(String))]
-        public System.String CompanyCode
+        [PropertyMapping(FieldName = "InvCompanyCode", DbType = typeof(String))]
+        public System.String InvCompanyCode
         {
-            get { return this.GetPropertyValue<System.String>("CompanyCode"); }
-            set { this.SetPropertyValue<System.String>("CompanyCode", value); }
+            get { return this.GetPropertyValue<System.String>("InvCompanyCode"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyCode", value); }
         }
         
         /// <summary>
         /// 所属公司
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "CompanyCode", RightField = "Code")]
-        public System.String CompanyName
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvCompanyCode", RightField = "Code")]
+        public System.String InvCompanyName
         {
-            get { return this.GetPropertyValue<System.String>("CompanyName"); }
-            set { this.SetPropertyValue<System.String>("CompanyName", value); }
+            get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
         }
         
         /// <summary>

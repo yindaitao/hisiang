@@ -1,0 +1,11 @@
+﻿
+    <div>
+
+        <my-upload 
+                   params="element:'HtmlStringTemplate-upload-'+$index()
+                        ,title:'照片'
+                        ,autoClosedUploadForm:true
+                        ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)">
+        </my-upload>
+
+    </div>

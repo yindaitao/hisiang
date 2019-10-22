@@ -1,25 +1,24 @@
 ﻿
-.BusinesstravelList {
+.BusinessTravelList {
     width: 850px;
 }
 
-.BusinesstravelList-gridview {
+.BusinessTravelList-gridview {
     height: 500px;
 }
 
-.Businesstravel-frame {
+.BusinessTravel-frame {
     width: 950px;
 }
 
-.BusinesstravelLines-gridview {
+.BusinessTravelLines-gridview {
     height: 150px;
 }
 
-.BusinesstravelStatements-gridview {
+.BusinessTravelStatements-gridview {
     height: 150px;
 }
 
-.BusinesstravelImage {
-    height: 92px !important;
-    width: 92px !important;
+.BusinessTravelRepaymentLines-gridview {
+    height: 345px;
 }

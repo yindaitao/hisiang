@@ -7,12 +7,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 公司开户银行明细表集合
+    /// 银行账户信息表集合
     /// </summary>
     public class BusinessPartnerLines : BusinessObjectListBase<IBusinessPartner, BusinessPartnerLine>, IBusinessPartnerLines
     {
         /// <summary>
-        /// 公司开户银行明细表集合构造函数
+        /// 银行账户信息表集合构造函数
         /// </summary>
         public BusinessPartnerLines(IBusinessPartner parent)
             : base(parent)
@@ -37,7 +37,7 @@ namespace SmartOffice.Models
             {
                 var ralation = new Dictionary<string, string>();
 				
-                ralation.Add("DocEntry", "DocEntry");
+                ralation.Add("BPCode", "BPCode");
 				
                 return ralation;
             }

@@ -14,30 +14,25 @@
                 <div class="viewform-body small">
                     <div class="Repayment-frame">
                         <div class="row">
-                            <!--ko if:(Repayment.IsInspectAgain()==='No'||Repayment.IsInspectAgain()===''||Repayment.IsInspectAgain()===undefined)&&iscfo()&&Repayment.Canceled()!=='Yes'-->
-                            <div class="col-sm-9">
+                            <div class="col-sm-8">
+                                <!--复核操作控制-->
+                                <!--ko if:(Repayment.IsInspectAgain()==='No'||Repayment.IsInspectAgain()===''||Repayment.IsInspectAgain()===undefined)&&iscfo()&&Repayment.Canceled()!=='Yes'-->
                                 <!-- ko if:(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open'&&Repayment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:saveEvent,enable:isSave">保存</button>
                                 <!-- /ko -->
                                 &nbsp;&nbsp;&nbsp;&nbsp;
                                 <div class="checkbox-custom checkbox-default">
-                                    <input id="InspectAgainBox" name="InspectAgainBox" type="checkbox" data-bind="checked:IsInspectAgainFlag,attr:{disabled:IsInspectAgainFlag}" /><label for="InspectAgainBox">复核</label>
+                                    <input id="InspectAgainBox" name="InspectAgainBox" type="checkbox"
+                                           data-bind="checked:IsInspectAgainFlag,attr:{disabled:IsInspectAgainFlag}" /><label for="InspectAgainBox">复核</label>
                                 </div>
-                            </div>
-                            <!-- /ko -->
-                            <!--ko if:(Repayment.IsInspectAgain()==='No'||Repayment.IsInspectAgain()===''||Repayment.IsInspectAgain()===undefined)&&!iscfo()&&Repayment.Canceled()!=='Yes'-->
-                            <div class="col-sm-9">
+                                <!-- /ko -->
+                                <!--ko if:(Repayment.IsInspectAgain()==='No'||Repayment.IsInspectAgain()===''||Repayment.IsInspectAgain()===undefined)&&!iscfo()&&Repayment.Canceled()!=='Yes'-->
                                 <div class="checkbox-custom checkbox-default">
                                     <input id="InspectAgainBox1" name="InspectAgainBox1" disabled type="checkbox" /><label for="InspectAgainBox1">未复核</label>
                                 </div>
-                            </div>
-                            <!-- /ko -->
-                            <!--ko if:Repayment.Canceled()==='Yes'-->
-                            <div class="col-sm-9"></div>
-                            <!--/ko-->
-                            <!--ko if:Repayment.IsInspectAgain()==='Yes'-->
-                            <div class="col-sm-9">
-
+                                <!-- /ko -->
+                                <!--ko if:Repayment.IsInspectAgain()==='Yes'-->
                                 <!-- ko if:(Repayment.Closed()==='No' && Repayment.DocStatus()==='Open'&&Repayment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
@@ -48,8 +43,8 @@
                                     <input id="InspectAgainBox2" disabled type="checkbox" checked="checked" /><label for="InspectAgainBox2">已复核</label>&nbsp;&nbsp;复核人:<span data-bind="text:Repayment.InspectUserName()"></span>
                                 </div>
                                 <!--/ko-->
+                                <!-- /ko -->
                             </div>
-                            <!-- /ko -->
                             <div class="col-sm-1">
                                 <!-- ko if:Repayment.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
@@ -64,23 +59,13 @@
                                 <!-- /ko -->
                             </div>
                             <!--ko if:Repayment.ApprovalCount()>=2 -->
-                            <div class="col-sm-2">
+                            <div class="col-sm-3">
                                 <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:Repayment.ApprovalCount()"></span>次审批</span>
                             </div>
                             <!-- /ko -->
-                            <div class="col-sm-2">
-                                <div class="col-sm-3">
-                                    <label class="control-label">凭证号</label>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:Repayment.VoucherNo,valueUpdate:'afterkeydown'" />
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                         <hr>
-                        <div class="row">
+                        <div class="row" data-bind="allDisable:OrderDisable">
                             <div class="row">
                                 <div class="row">
                                     <div class="col-md-6">
@@ -89,7 +74,7 @@
                                             <div class="col-sm-2">
                                                 <label class="control-label">单据号</label>
                                             </div>
-                                            <div class="col-sm-10">
+                                            <div class="col-sm-9">
                                                 <div class="input-class">
                                                     <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Repayment.DocEntry,valueUpdate:'afterkeydown'" />
                                                 </div>
@@ -102,7 +87,7 @@
                                             <div class="col-sm-2">
                                                 <label class="control-label">还款日期</label>
                                             </div>
-                                            <div class="col-sm-10">
+                                            <div class="col-sm-9">
                                                 <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="还款日期" data-bind="value:Repayment.DocDate,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
@@ -110,155 +95,181 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">还款金额</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text" disabled placeholder="还款金额" data-bind="value:Repayment.Amount,valueUpdate:'afterkeydown'" />
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">还款方式</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <div class="input-class">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emRePayType
+                                                            ,optionsText:'Name',optionsValue:'Code'
+                                                            ,value:Repayment.RePayType
+                                                            ,optionsCaption:'请选择'" />
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">还款方式</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <div class="input-class">
-                                                    <select id="_payType" class="form-control input-xs" disabled
-                                                            data-bind="options:BaseDataDictionaryDetail(),optionsText:'FullName',optionsValue:'Code',value:Repayment.RePayType,optionsCaption:'请选择'" />
-                                                </div>
-                                            </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">还款金额</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="还款金额" data-bind="value:Repayment.Amount,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">所属公司</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:Repayment.InvCompanyName
+                                                               ,bindTitle:'所属公司'
+                                                               ,selectEvent:selectCompanyEvent.bind(Repayment,Repayment,null)
+                                                               ,changedEvent:changeCompanyEvent.bind(Repayment,Repayment)
+                                                               ,enable:OrderDisable()===false">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">所属部门</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:Repayment.InvOrganizationName
+                                                               ,bindTitle:'所属部门'
+                                                               ,selectEvent:selectDepartmentEvent.bind(Repayment,Repayment,null)
+                                                               ,changedEvent:changeDepartmentEvent.bind(Repayment,Repayment)
+                                                               ,enable:OrderDisable()===false"></my-inputselectbox>
+
                                         </div>
                                     </div>
                                 </div>
-
+                                <div class="col-md-6 text-right">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">收到哪里</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <select id="_payType" class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emPaymentType
+                                                            ,optionsText:'Name',optionsValue:'Code'
+                                                            ,value:Repayment.PaymentType
+                                                            ,event: {change: PaymentTypeChangeEvent.bind(Repayment.PaymentType(),Repayment.PaymentType())}
+                                                            ,optionsCaption:'请选择'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">凭证号</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:Repayment.VoucherNo,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">受理账户</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:Repayment.BankName
+                                                               ,bindTitle:'受理账户'
+                                                               ,selectEvent:selectedBankNameEvent.bind(null,null)
+                                                               ,changedEvent:changeBankNameEvent
+                                                               ,enable:OrderDisable()===false"></my-inputselectbox>
+                                        </div>
+                                    </div>
+                                    <!-- ko if:OtherCash()===false -->
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">银行账户</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="银行账户" data-bind="value:Repayment.BankAccount,disable:true">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">币种</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs" type="text" disabled placeholder="币种" data-bind="value:Repayment.CommiessionCurrency,disable:true">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">手续费</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-xs isNumber" type="text" placeholder="手续费" data-bind="value:Repayment.Commiession">
+                                        </div>
+                                    </div>
+                                    <!-- /ko -->
+                                </div>
                             </div>
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">所属公司</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox111',bindField:Repayment.InvCompanyName,bindTitle:'所属公司',selectEvent:selectOrganizationNameEvent.bind(null,null),
-                                                                           changedEvent:changeOrganizationNameEvent,enable:ko.observable(false)"></my-inputselectbox>
-
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">所属部门</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox222',bindField:Repayment.InvOrganizationName,bindTitle:'所属部门',selectEvent:OrganizationParentEvent,
-                                                changedEvent:OrganizationParentEvent,enable:ko.observable(false)"></my-inputselectbox>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row" data-bind="visible:Repayment.IsInspectAgain()=='Yes'">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-sm-1">
-                                                <label class="control-label">上传凭证</label>
-                                            </div>
-                                            <div class="col-sm-11">
-                                                <my-upload id="HtmlStringTemplate-upload2" data-bind="visible:Common.Utilities.isEmpty(Repayment.ImgName())"
-                                                           params="element:'HtmlStringTemplate-upload2'
-                                                                           ,title:'上传票据'
-                                                                           ,uploadType:'.pdf'
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,successCallback:uploadComplatedEvent">
-                                                </my-upload>
-                                                &nbsp;&nbsp;
-                                                <a data-bind="text:Repayment.ImgName,attr:{href:Repayment.Imgs()}" target="view_window"></a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!--<div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-sm-2">
-                                                <label class="control-label">凭证名称</label>
-                                            </div>
-                                            <div class="col-sm-10">
-                                                <a data-bind="text:Repayment.ImgName,attr:{href:Repayment.Imgs()}" target="view_window"></a>
-                                            </div>
-                                        </div>
-                                    </div>-->
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="row">
-                                    <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>-->
-                                    <span>
-                                        <label class="control-label">还款合计(CNY)</label>
-                                        <span style="color:red;" data-bind="text:sum.amountJK()"></span>
-                                    </span>
-                                </div>
-                                <hr />
                                 <div id="HtmlStringTemplate-gridview" class="RepaymentLines-gridview">
                                     <table>
                                         <thead>
                                             <tr>
                                                 <th width="30">#</th>
                                                 <th width="100">借款日期</th>
-                                                <th width="120">借款单号</th>
-                                                <th width="120">借款总额</th>
-                                                <th width="120">已还金额</th>
-                                                <th width="120">未还金额</th>
-                                                <th width="120">本次冲销</th>
-                                                <th width="120">未清金额</th>
+                                                <th width="70">借款单号</th>
+                                                <th width="80">借款总额</th>
+                                                <th width="120">本次还款销</th>
+                                                <th width="150">借款备注</th>
 
                                             </tr>
                                         </thead>
                                         <tbody id="_tbody" data-bind="foreach:Repayment.RepaymentLines">
                                             <tr>
-                                                <th width="30" data-bind="text:$index()+1"></th>
-                                                <td width="100">
-                                                    <label data-bind="text:BorrowDate"></label>
-                                                </td>
+                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                <td width="100" data-bind="text:BorrowDate"></td>
+                                                <td width="70" data-bind="text:BaseEntry"></td>
+                                                <td width="80" data-bind="text:TotalAmount"></td>
                                                 <td width="120">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox3',bindField:$data.BorrowRequestDocEntry,bindTitle:'选择借款单',selectEvent:$parent.selectBorrowRequestEvent.bind($data,$data),
-                                                                           changedEvent:$parent.changeBorrowRequestEvent,enable:$parent.OrderEdit1(),"></my-inputselectbox>
+                                                    <input type="text" class="input-xs isnumber" data-bind="value:Amount">
                                                 </td>
-                                                <td width="50">
-                                                    <label data-bind="text:TotalAmount"></label>
-                                                </td>
-                                                <td width="120">
-                                                    <label data-bind="text:RepaymentAmount"></label>
-                                                </td>
-                                                <td width="120">
-                                                    <label data-bind="text:LastAmount"></label>
-                                                </td>
-                                                <td width="120">
-                                                    <input type="text" class="input-xs" disabled data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                                </td>
-                                                <td width="120">
-                                                    <label data-bind="text:_LastAmount"></label>
-                                                </td>
+                                                <td width="150" data-bind="text:BorrowReason"></td>
                                             </tr>
                                         </tbody>
                                     </table>
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-12">
-                                    <textarea class="form-control input-xs" rows="5" disabled data-bind="value:Repayment.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                <div class="col-sm-8">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">备注</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <textarea class="form-control input-xs" rows="5" data-bind="value:Repayment.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-8 col-sm-offset-2">
+                                        <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Repayment.Attachments())"
+                                                   params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'还款凭据'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                        </my-upload>
+
+                                        <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'
+                                                                ,visible:Common.Utilities.isEmpty(Repayment.Attachments())===false}"
+                                                      params="element:'HtmlStringTemplate-imgshow'
+                                                                ,bindField:Repayment.Attachments"></my-imageshow>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
-
                             <div class="col-sm-2">
                                 <div class="col-sm-5">
                                     <label class="control-label">创建人</label>
@@ -292,32 +303,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!--<div class="row">
-                            <div class="col-sm-6">
-                                <div class="row">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">所属公司</label>
-                                    </div>
-                                    <div class="col-sm-10">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属公司" data-bind="value:Repayment.CompanyName,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="row">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">所属部门</label>
-                                    </div>
-                                    <div class="col-sm-10">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="所属部门" data-bind="value:Repayment.OrganizationName,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>-->
                     </div>
                 </div>
                 <div class="viewform-footer">

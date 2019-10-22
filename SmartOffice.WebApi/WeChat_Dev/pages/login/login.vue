@@ -15,31 +15,29 @@
                 <view class=" has-mgtb-10">
                     <input
                         type="text"
-                        maxlength="11"
-                        v-model="login.phone"
+                        v-model="logininfo.userCode"
                         placeholder="请输入账号"
-                        class="is-input1 "
-                        @input="BindInput"
-                        data-val="phone"
+                        class="is-input1"
+                        data-val="userCode"
                     />
                 </view>
                 <view class=" has-radius has-mgtb-10">
                     <input
-                        v-model="login.password"
+                        v-model="logininfo.password"
                         placeholder="请输入登录密码"
                         password
                         class="is-input1"
-                        @input="BindInput"
                         data-val="password"
+                        @confirm="handleLogin"
                     />
                 </view>
 
                 <view class=" loginbtn has-radius has-mgtb-20">
                     <button
                         open-type="getUserInfo"
-                        :loading="login.loading"
-                        @getuserinfo="defaultHandlerLogin"
-                    > {{ login.loading ? "登录中...":"登 录"}}
+                        v-bind:disabled="logininfo.loading"
+                        @click="defaultHandlerLogin"
+                    > {{ logininfo.loading ? "登录中...":"登 录"}}
                     </button>
                 </view>
             </view>
@@ -92,9 +90,9 @@ export default {
     },
     data() {
         return {
-            login: {
+            logininfo: {
                 loading: false,
-                phone: "",
+                userCode: "",
                 password: ""
             },
             providerList: [],
@@ -106,67 +104,45 @@ export default {
     },
     methods: {
         ...mapMutations(["login"]),
-        tologin(provider) {
-            uni.login({
-                provider: this.providerList[0].id,
-                success: res => {
-                    // 更新保存在 store 中的登录状态
-                    uni.showModal({
-                        title: "登录提示",
-                        content: "data: '" + JSON.stringify(res) + "'",
-                        showCancel: false
-                    });
-                    this.login(provider.id);
-                },
-                fail: err => {
-                    uni.showModal({
-                        title: "登录提示",
-                        content: "data: '" + JSON.stringify(err) + "'",
-                        showCancel: false
-                    });
-                }
-            });
+        handleLogin: function(e) {
+            console.log(e);
+            this.defaultHandlerLogin();
         },
         defaultHandlerLogin: function() {
+            let __this = this;
+            console.log("=====================");
+            __this.logininfo.loading = true;
             /* 授权 */
-            var ___this = this;
             uni.getUserInfo({
                 provider: "weixin",
                 success: function(infoRes) {
-                    ___this.headerImg = infoRes.userInfo.avatarUrl;
+                    console.log(infoRes);
+                    __this.headerImg = infoRes.userInfo.avatarUrl;
+                },
+                fail: err => {
+                    console.log(err);
+                    console.log("=============322229999999999999=============");
                 }
             });
+            console.log(hex_md5.hxmd5(__this.logininfo.password));
 
-            this.login.loading = true;
-            var __this = this;
-            setTimeout(e => {
-                __this.login.loading = false;
-            }, 1500);
             uni.login({
                 provider: __this.providerList[0].id,
                 success: res => {
+                    console.log("999999999999999999999999999");
+                    console.log(res);
                     uni.request({
                         url: __this.$webapi.login,
                         method: "POST",
                         header: {
-                            "content-type":
-                                "application/x-www-form-urlencoded;charset=utf-8",
-                            Authorization:
-                                "Basic " +
-                                __this.$mbservices.Base64Encode("magic:1234")
+                            "content-type":"application/x-www-form-urlencoded;charset=utf-8",
+                            Authorization: "Basic bWFnaWM6MTIzNA=="
                         },
                         data: {
                             grant_type: "password",
-                            username: __this.login.phone,
-                            password: hex_md5.hxmd5(__this.login.password),
-                            remember_me: true,
-                            Scope: [
-                                JSON.stringify({
-                                    Flag: 1,
-                                    Code: res.code
-                                })
-                            ],
-                            ClientId: "abcdefg"
+                            username: __this.logininfo.userCode,
+                            password: hex_md5.hxmd5(__this.logininfo.password),
+                          
                         },
                         success: result => {
                             if (result.statusCode != 200) {
@@ -174,9 +150,20 @@ export default {
                                     title: result.data.error_description,
                                     icon: "none"
                                 });
+								__this.logininfo.loading = false;
                                 return;
                             }
                             __this.acess_token = result.data.access_token;
+                            
+                            console.log(result);
+                            this.$store.state.userId = result.data.UserId;
+                            this.$store.state.companyId = result.data.CompanyId;
+                            this.$store.state.organizationCode =
+                                result.data.OrganizationCode;
+                            this.$store.state.userType = result.data.UserType;
+                            this.$store.state.access_token =
+                                result.data.access_token;
+                            
                             let _this = __this;
                             result.data.ProfilePhoto = __this.headerImg;
                             this.$mbservices.setStorageInfo(
@@ -184,30 +171,46 @@ export default {
                                 result.data,
                                 function(result) {
                                     uni.reLaunch({
-                                        url: "/pages/tabBar/firstPage/firstPage"
+                                        url:"/pages/tabBar/firstPage/firstPage",
+                                        complete: function(e) {
+                                            console.log(
+                                                "======================555555555555555555555555555=========================="
+                                            );
+                                            console.log(e);
+                                        }
                                     });
                                 }
                             );
+
+                            __this.logininfo.loading = false;
                         },
                         fail: function(error) {
+                            console.log("88888888888888888888888888888888888");
+                            __this.logininfo.loading = false;
                             uni.showModal({
                                 title: "失败:" + JSON.stringify(error)
                             });
+							__this.logininfo.loading = false;
                         }
                     });
                 },
                 fail: err => {
+                    console.log("11111111111111111111111111111111111");
+                    __this.logininfo.loading = false;
                     uni.showModal({
                         title: "登录提示",
                         content: "data: '" + JSON.stringify(err) + "'",
                         showCancel: false
                     });
+					__this.logininfo.loading = true;
                 }
             });
         },
         BindInput: function(e) {
+            console.log(e);
             var dataval = e.currentTarget.dataset.val;
-            this.login[dataval] = e.detail.value;
+            console.log(dataval);
+            this.logininfo[dataval] = e.detail.value;
         },
         mpGetUserInfo(result) {
             if (result.detail.errMsg !== "getUserInfo:ok") {

@@ -8,10 +8,47 @@ namespace SmartOffice
 {
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
+
         /// <summary>
-        /// 车辆类型
+        /// 金额数量管理
         /// </summary>
-        public enum emDTVehicleManagement
+        public enum emAdvanceType
+        {
+
+            [Value("A")]
+            [Description("金额")]
+            Amount,
+
+            [Value("Q")]
+            [Description("数量")]
+            Quantity,
+
+        }
+
+        /// <summary>
+        /// 使用范围
+        /// </summary>
+        public enum emUsedLimit
+        {
+
+            [Value("P")]
+            [Description("公用")]
+            Public,
+
+            [Value("D")]
+            [Description("指定部门")]
+            Department,
+
+            [Value("U")]
+            [Description("指定人员")]
+            User,
+
+        }
+
+        /// <summary>
+        /// 车辆归属
+        /// </summary>
+        public enum emVehicleBelong
         {
 
             [Value("P")]
@@ -25,34 +62,54 @@ namespace SmartOffice
         }
 
         /// <summary>
-        /// 是否冲借款
+        /// 支付方式
         /// </summary>
-        public enum emIsRepaymentBorrow
+        public enum emPaymentType
         {
 
-            [Value("Y")]
-            [Description("是")]
-            Yes,
+            [Value("C")]
+            [Description("公司账户")]
+            Company,
 
-            [Value("N")]
-            [Description("否")]
-            No,
+            [Value("OC")]
+            [Description("备用金-现金")]
+            OtherCash,
+
+            [Value("OB")]
+            [Description("备用金-银行")]
+            OtherBank,
+
+        }
+
+        /// <summary>
+        /// 余额方向
+        /// </summary>
+        public enum emDirection
+        {
+
+            [Value("O")]
+            [Description("出")]
+            Out,
+
+            [Value("I")]
+            [Description("入")]
+            In,
 
         }
 
         /// <summary>
         /// 支付方式
         /// </summary>
-        public enum emFenTanType
+        public enum emShareType
         {
 
             [Value("A")]
             [Description("全员分摊")]
-            全员分摊,
+            All,
 
             [Value("G")]
             [Description("指定分摊")]
-            指定分摊,
+            Part,
 
         }
 
@@ -116,44 +173,6 @@ namespace SmartOffice
         }
 
         /// <summary>
-        /// 支出类型
-        /// </summary>
-        public enum emDTExpendType
-        {
-
-            [Value("P")]
-            [Description("私人费用")]
-            Person,
-
-            [Value("S")]
-            [Description("分摊费用")]
-            Share,
-
-            [Value("O")]
-            [Description("部门费用")]
-            Other,
-
-        }
-        /// <summary>
-        /// 报销类型
-        /// </summary>
-        public enum emDTReimbursementType
-        {
-
-            [Value("P")]
-            [Description("私人费用")]
-            Person,
-
-            [Value("S")]
-            [Description("分摊费用")]
-            Share,
-
-            [Value("O")]
-            [Description("部门费用")]
-            Other,
-
-        }
-        /// <summary>
         /// 支付方式
         /// </summary>
         public enum emPayType
@@ -197,25 +216,29 @@ namespace SmartOffice
         }
 
         /// <summary>
-        /// 明细分类
+        /// 还款方式
         /// </summary>
-        public enum emDetailType
+        public enum emRePayType
         {
 
-            [Value("T")]
-            [Description("交通费用")]
-            交通费用,
+            [Value("B")]
+            [Description("银行转账")]
+            Bank,
 
-            [Value("O")]
-            [Description("其他费用")]
-            其他费用,
+            [Value("D")]
+            [Description("业务成本支出")]
+            Business,
+
+            [Value("C")]
+            [Description("现金还款")]
+            Cash,
 
         }
 
         /// <summary>
         /// 报销类型
         /// </summary>
-        public enum emItemType
+        public enum emReimbursementType
         {
 
             [Value("P")]
@@ -229,13 +252,17 @@ namespace SmartOffice
             [Value("O")]
             [Description("部门费用")]
             Other,
+
+            [Value("T")]
+            [Description("内部往来费用")]
+            Internal,
 
         }
 
         /// <summary>
-        /// 所属类型
+        /// 费用类型
         /// </summary>
-        public enum emDTCostType
+        public enum emCostType
         {
 
             [Value("P")]
@@ -250,6 +277,21 @@ namespace SmartOffice
             [Description("部门费用")]
             Other,
 
+            [Value("T")]
+            [Description("内部往来费用")]
+            Internal,
+
+            [Value("B")]
+            [Description("备用金")]
+            BackupCash,
+
+            [Value("V")]
+            [Description("车辆费用")]
+            Vehicle,
+
+            [Value("F")]
+            [Description("差旅费用")]
+            Traffic,
         }
 
         /// <summary>
@@ -289,6 +331,22 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 费用类型
+        /// </summary>
+        public enum emDetailType
+        {
+
+            [Value("T")]
+            [Description("交通费用")]
+            Traffic,
+
+            [Value("O")]
+            [Description("其他费用")]
+            Other,
+
+        }
+
+        /// <summary>
         /// 交通工具类型
         /// </summary>
         public enum emTrafficType
@@ -296,47 +354,47 @@ namespace SmartOffice
 
             [Value("A")]
             [Description("飞机-aircraft")]
-            飞机,
+            Aircraft,
 
             [Value("G")]
             [Description("高铁-gaotie")]
-            高铁,
+            Gaotie,
 
             [Value("H")]
             [Description("火车-huoche")]
-            火车,
+            Huoche,
 
             [Value("B")]
             [Description("客车-bus")]
-            客车,
+            Bus,
 
             [Value("S")]
             [Description("轮船-ship")]
-            轮船,
+            Ship,
 
             [Value("T")]
             [Description("出租车-taxi")]
-            出租车,
+            Taxi,
 
             [Value("P")]
             [Description("公交车-public")]
-            公交车,
+            PublicBus,
 
             [Value("Z")]
             [Description("自驾租赁-zuche")]
-            自驾租赁,
+            Zuche,
 
             [Value("M")]
             [Description("自驾私车-myself")]
-            自驾私车,
+            Myself,
 
             [Value("C")]
             [Description("自驾公车-common")]
-            自驾公车,
+            Common,
 
             [Value("O")]
             [Description("其他工具-other")]
-            其他工具,
+            Other,
 
         }
 
@@ -355,28 +413,6 @@ namespace SmartOffice
             ByAmount,
 
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        public enum emAdvanceUseLimitType
-        {
-
-            [Value("C")]
-            [Description("公用")]
-            Common,
-
-            [Value("O")]
-            [Description("指定部门")]
-            SomeOrganization,
-
-            [Value("P")]
-            [Description("指定人员")]
-            SomePeople,
-
-        }
-
-
 
         /// <summary>
         /// 加班类型

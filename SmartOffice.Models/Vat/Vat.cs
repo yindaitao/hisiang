@@ -16,13 +16,13 @@ namespace SmartOffice.Models
         /// 税码
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "Vat")]
+        [PropertyMapping(PropertyType = true, TableName = "Vat")]
         public override string TableName
         {
             get { return "Vat"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -32,7 +32,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 可用
         /// </summary>
@@ -43,7 +43,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
         }
-        
+
         /// <summary>
         /// 创建人Id
         /// </summary>
@@ -74,7 +74,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -105,7 +105,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-        
+
         /// <summary>
         /// 备注
         /// </summary>
@@ -115,7 +115,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -125,7 +125,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-        
+
         /// <summary>
         /// 已使用
         /// </summary>
@@ -136,7 +136,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Used"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Used", value); }
         }
-        
+
         /// <summary>
         /// 编码
         /// </summary>
@@ -146,7 +146,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Code"); }
             set { this.SetPropertyValue<System.String>("Code", value); }
         }
-        
+
         /// <summary>
         /// 名称
         /// </summary>
@@ -156,7 +156,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Name"); }
             set { this.SetPropertyValue<System.String>("Name", value); }
         }
-        
+
         /// <summary>
         /// 税率
         /// </summary>
@@ -166,18 +166,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Rate"); }
             set { this.SetPropertyValue<System.Decimal>("Rate", value); }
         }
-        
-        /// <summary>
-        /// 是否可用
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsDisable", DbType = typeof(String))]
-        public Enumerator.emYesOrNo? IsDisable
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo?>("IsDisable"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo?>("IsDisable", value); }
-        }
-        
+
         /// <summary>
         /// 发票类型
         /// </summary>
@@ -188,7 +177,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emInvoiceType?>("InvoiceType"); }
             set { this.SetPropertyValue<Enumerator.emInvoiceType?>("InvoiceType", value); }
         }
-        
+
         /// <summary>
         /// 税种
         /// </summary>
@@ -199,7 +188,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emVatCategory?>("VatCategory"); }
             set { this.SetPropertyValue<Enumerator.emVatCategory?>("VatCategory", value); }
         }
-        
+
         /// <summary>
         /// UI状态
         /// </summary>
@@ -247,14 +236,14 @@ namespace SmartOffice.Models
         }
         #endregion
         #region Collection
-        
+
         #endregion
         /// <summary>
         /// 税码构造函数
         /// </summary>
         public Vat()
         {
-            
+
             this.ObjectType = "Vat";
         }
     }

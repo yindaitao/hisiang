@@ -5,14 +5,24 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 差旅费报销冲销借款明细
+    /// 差旅报销冲销借款明细
     /// </summary>
-    public interface IBusinesstravelRepaymentLine : IBusinessObjectBase , IDocumentLine
+    public interface IBusinessTravelRepaymentLine : IBusinessObjectBase , IDocumentLine
     {
         #region properties
         
         /// <summary>
-        /// 冲销金额
+        /// 基础单据类型
+        /// </summary>
+        System.String  BaseType { get; set; }
+        
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        System.String  BaseEntry { get; set; }
+        
+        /// <summary>
+        /// 还款金额
         /// </summary>
         System.Decimal  Amount { get; set; }
         
@@ -22,27 +32,12 @@ namespace SmartOffice.Models
         System.Decimal  TotalAmount { get; set; }
         
         /// <summary>
-        /// 偿还金额
-        /// </summary>
-        System.Decimal  RepaymentAmount { get; set; }
-        
-        /// <summary>
-        /// 剩余未还
-        /// </summary>
-        System.Decimal  LastAmount { get; set; }
-        
-        /// <summary>
         /// 借款日期
         /// </summary>
         System.DateTime  BorrowDate { get; set; }
         
         /// <summary>
-        /// 借款单据编号
-        /// </summary>
-        System.String  BorrowRequestDocEntry { get; set; }
-        
-        /// <summary>
-        /// 借款用途
+        /// 借款原因
         /// </summary>
         System.String  BorrowReason { get; set; }
         

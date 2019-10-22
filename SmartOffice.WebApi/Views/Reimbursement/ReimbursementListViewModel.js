@@ -53,7 +53,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
 
                     //gridView 加载数据
                     self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetReimbursements",
+                        url: "api/Reimbursement/GetRecords",
                         model: myReimbursementModel.Reimbursement,
                         models: self.ReimbursementList,
                         data: {
@@ -81,9 +81,8 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 app.ReimbursementListClose(args);
             };
 
-
             //打开订单详情模块
-            self.showDetail = function (value) {
+            self.showDetail = function (line) {
                 try {
                     app.loading(true);
                     var args = {
@@ -93,7 +92,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                         BusinessObjectType: ReimbursementViewModel,
                         html: "Views/Reimbursement/Reimbursement.html",
                         Models: self.ReimbursementList,
-                        baseObject: value,
+                        baseObject: line,
                         callback: function () {
                             self.ReimbursementListGridView.refresh();
                         }
@@ -104,13 +103,11 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 }
             }
 
-            /*=========================================================*/
-
             //删除事件
             self.deleteEvent = function () {
                 try {
                     var sy = self.ReimbursementListGridView.selectedRow;
-                    if (sy.Approve() == "Yes" && sy.ApproveStatus() !== "Rejected") {
+                    if (sy.Approve() === "Yes" && sy.ApproveStatus() !== "Rejected") {
                         app.message("单据已提交 不允许作废！");
                         return;
                     }
@@ -130,20 +127,19 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                         },
                     };
 
-                    Common.Utilities.ajax("/api/Reimbursement/GetReimbursements", JSON.stringify(criteria), function (response) {
+                    Common.Utilities.ajax("/api/Reimbursement/GetRecords", JSON.stringify(criteria), function (response) {
                         if (response.RecordCount >= 1) {
-
                             var Reimbursement = response.data[0];
-
-                            Reimbursement.Closed = "Yes";
-                            Reimbursement.Canceled = "Yes"
+                            Reimbursement.Closed("Yes");
+                            Reimbursement.DocStatus("Closed");
+                            Reimbursement.Canceled("Yes");
 
                             Common.Utilities.ajax("/api/Reimbursement/Save", ko.toJSON(Reimbursement), function (response) {
                                 if (response.RecordCount >= 1) {
 
                                     //gridView 加载数据
                                     self.ReimbursementListGridView.dataLoading({
-                                        url: "api/Reimbursement/GetReimbursements",
+                                        url: "api/Reimbursement/GetRecords",
                                         model: myReimbursementModel.Reimbursement,
                                         models: self.ReimbursementList,
                                         data: {
@@ -171,28 +167,6 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 }
             }
 
-            //保存事件
-            self.saveEvent = function () { }
-
-            //添加事件
-            self.newEvent = function () {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        BusinessObjectName: "Reimbursement",
-                        BusinessObjectType: ReimbursementViewModel,
-                        html: "Views/Reimbursement/Reimbursement.html",
-                        Method: "New",//New And Search
-                        Models: self.ReimbursementList,
-                        baseObject: null,
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
@@ -202,26 +176,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                             app.message("请选择查询依据的字段名称");
                             return;
                         }
-                        if (columnName.Code === 'ApproveStatus') {
-                            if (fieldValue === 'D') {
-                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
-                            }
-                            else if (fieldValue === 'S') {
-                                conds.push({ FieldName: 'Approve', Operation: "CONTAIN", ConditionValue: 'Y', Relationship: "AND" });
-                                conds.push({ FieldName: 'Canceled', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'FinalState', Operation: "CONTAIN", ConditionValue: 'W', Relationship: "AND" });
-                                conds.push({ FieldName: 'Closed', Operation: "CONTAIN", ConditionValue: 'N', Relationship: "AND" });
-                                conds.push({ FieldName: 'DocStatus', Operation: "CONTAIN", ConditionValue: 'O', Relationship: "AND" });
-                            }
-                            else {
-                                conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                            }
-                        } else {
-                            conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
-                        }
-                        //conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     }
                     ko.utils.arrayForEach(conds, function (item, index) {
                         self.Conditions.push(item);
@@ -246,7 +201,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 }
             }
 
-            //advancedSearchEvent
+            //高级查询事件
             self.advancedSearchEvent = function (cons) {
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
@@ -269,47 +224,6 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 }
             }
 
-            //根据指定的对象类型和对象内容，打开指定的单据
-            var openDocument = function (app, BusinessOrderType, baseObject) {
-                var registerModelId = app.newGuid(BusinessOrderType);
-                //注册业务模块
-                app.register({
-                    modelId: registerModelId,
-                    modelType: BusinessOrderType,//name
-                    htmlURL: "Views/" + BusinessOrderType + BusinessOrderType + ".html",
-                    factory: require(BusinessOrderType),
-                    initialize: function (mySelf) {
-                        mySelf.initialize();
-                    },
-                });
-                var args = {
-                    modelId: registerModelId,
-                    Method: "Search",//New And Search
-                    BaseObject: baseObject,
-                }
-                app["navigateTo" + BusinessOrderType](args);
-            }
-
-            //双击行显示对应的来源单据
-            self.sourceOrderdblClick = function (data, event) {
-                self.openOrder(data);
-
-            }
-
-            //双击行显示对应的资金主数据
-            self.statementdblClick = function (data, event) {
-                self.openOrder(data)
-            }
-
-            self.openOrder = function (line) {
-                var BusinessOrderType = line.BaseType();
-                var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "Reimbursement") {
-                    args = { DocEntry: line.BaseEntry }
-                }
-                self.openDocument(app, BusinessOrderType, args);
-            }
-
             //导出
             self.exportEvent = function () {
                 try {
@@ -323,6 +237,92 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                 }
             }
 
+            //全选及打印事件
+            {
+                self.AllSelectedCheckbox = ko.observable("No");
+                self.selectedList = ko.observableArray();
+                self.enablePrint = ko.observable(false);
+                ko.computed(function () {
+                    if (self.selectedList().length > 0) {
+                        self.enablePrint(true);
+                    } else {
+                        self.enablePrint(false);
+                    }
+                });
+                //全选操作
+                self.allSelectedEvent = function (obj, element, context) {
+                    try {
+                        if (self.AllSelectedCheckbox() === "Yes") {
+                            for (var i in self.ReimbursementList()) {
+                                var line = self.ReimbursementList()[i];
+                                if (line.Choosed() !== "Yes") {
+                                    line.Choosed("Yes");
+                                    self.selectedList.push(line);
+                                }
+                            }
+                        } else {
+                            for (var i in self.selectedList()) {
+                                var line = self.selectedList()[i];
+                                line.Choosed("No");
+                            }
+                            self.selectedList([]);
+                        }
+                        console.log("选择了" + self.selectedList().length);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //行选择操作
+                self.selectedEvent = function (line, element, context) {
+                    try {
+                        if (line.Choosed() === "Yes") {
+                            self.selectedList.push(line);
+                        } else {
+                            for (var i in self.selectedList()) {
+                                var arg = self.selectedList()[i];
+                                if (arg === line) {
+                                    self.selectedList.remove(arg);
+                                }
+                            };
+                        }
+                        console.log("选择了" + self.selectedList().length);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //打印事件
+                self.printEvent = function () {
+                    try {
+                        app.loading(true);
+                        var orderList = "";
+                        for (var i in self.selectedList()) {
+                            var reimbursement = self.selectedList()[i];
+                            if (reimbursement.IsInspectAgain() === "Yes") {
+                                orderList += reimbursement.DocEntry() + ",";
+                            }
+                        }
+                        orderList = orderList.substring(0, orderList.length - 1);
+                        var options = {
+                            userId: app.user.userId(),
+                            companyId: app.user.company(),
+                            objectType: self.ReimbursementList()[0].ObjectType(),
+                            reportPars: [
+                                {
+                                    'PlainData': '{DocEntry}',
+                                    'ParameterValue': orderList,
+                                }
+                            ]
+                        };
+                        Common.BusinessLogic.print(options);
+                        app.loading(false);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+            }
 
         }
         return ReimbursementListViewModel;

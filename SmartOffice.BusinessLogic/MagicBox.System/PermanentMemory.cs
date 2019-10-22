@@ -39,8 +39,8 @@ namespace MagicBox.BusinessLogic
                     //系统内单据
                     switch ((bo as IField).ObjectType)
                     {
-                        case "ReimbursementRequest"://报销
-                            #region 报销
+                        case "ReimbursementRequest"://费用报销
+                            #region 费用报销
                             switch ((bo as IApprove).ApproveStatus)
                             {
                                 //审批通过后
@@ -51,91 +51,69 @@ namespace MagicBox.BusinessLogic
                                     var ret = parser.Save<IReimbursementRequest>(request);
                                     if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
                                     var newObj = new Reimbursement();
-                                    newObj.DocNum = request.DocNum;
                                     newObj.CreatorId = request.CreatorId;
                                     newObj.CreateDate = request.CreateDate;
                                     newObj.Remarks = request.Remarks;
-                                    newObj.OrganizationCode = request.OrganizationCode;
-                                    newObj.Amount = request.Amount;
-                                    newObj.BorrowAmount = request.BorrowAmount;
-                                    newObj.ReceiveAmount = request.ReceiveAmount;
-                                    newObj.ReturnAmount = request.ReturnAmount;
-
-                                    newObj.Imgs = request.Imgs;
-                                    newObj.DocDate = request.DocDate;
-                                    newObj.ReimbursementTypeCode = request.ReimbursementTypeCode;
-                                    newObj.BaseType = request.ObjectType;
-                                    newObj.BaseEntry = request.DocEntry;
-                                    newObj.InvCompanyId = request.InvCompanyId;
-                                    newObj.PayToCompanyId = request.PayToCompanyId;
                                     newObj.CompanyId = request.CompanyId;
-                                    newObj.InvOrganizationCode = request.InvOrganizationCode;
-                                    newObj.InvDepartment = request.InvDepartment;
-                                    newObj.CostTypeCode = request.CostTypeCode;
-                                    newObj.ItemType = request.ItemType;
-                                    newObj.PayType = request.PayType;
-                                    newObj.AccountNumber = request.AccountNumber;
-                                    newObj.AcceptingUnit = request.AcceptingUnit;
-                                    newObj.VehicleManagementCode = request.VehicleManagementCode;
-                                    newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
-                                    newObj.RepaymentAmount = request.RepaymentAmount;
-                                    newObj.FenTanType = request.FenTanType;
-                                    newObj._IsApproving = request._IsApproving;
+                                    newObj.OrganizationCode = request.OrganizationCode;
+                                    newObj.ApproveComments = request.ApproveComments;
                                     newObj.ApprovalCount = request.ApprovalCount;
-                                    newObj.OriginalDocEntry = request.OriginalDocEntry;
+                                    newObj.BaseType = request.ObjectType;
+                                    newObj.BaseEntry = request.DocEntry.ToString();
+                                    newObj.DocDate = request.DocDate;
+                                    newObj._IsApproving = request._IsApproving;
+                                    newObj.ReimbursementType = request.ReimbursementType;
+                                    newObj.ShareType = request.ShareType;
+                                    newObj.CostTypeCode = request.CostTypeCode;
+                                    newObj.CostTypeType = request.CostTypeType;
+                                    newObj.VehicleCode = request.VehicleCode;
+                                    newObj.PayType = request.PayType;
+                                    newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
+                                    newObj.ReimbursementAmount = request.ReimbursementAmount;
+                                    newObj.OpenReimbursementAmount = newObj.ReimbursementAmount;
+                                    newObj.WriteOffAmount = request.WriteOffAmount;
+                                    newObj.Amount = request.Amount;
+                                    newObj.BPCode = request.BPCode;
+                                    newObj.Bank = request.Bank;
+                                    newObj.AccountCode = request.AccountCode;
+                                    newObj.AccountName = request.AccountName;
+                                    newObj.Currency = request.Currency;
+                                    newObj.InvCompanyId = request.InvCompanyId;
+                                    newObj.InvOrganizationCode = request.InvOrganizationCode;
+                                    newObj.IsDepleteMangement = request.IsDepleteMangement;
+
                                     foreach (var oldLine in request.ReimbursementRequestLines)
                                     {
                                         var newLine = newObj.ReimbursementLines.New();
                                         newLine.LineNum = oldLine.LineNum;
                                         newLine.Remarks = oldLine.Remarks;
                                         newLine.Amount = oldLine.Amount;
-                                        newLine.Imgs = oldLine.Imgs;
                                         newLine.DocDate = oldLine.DocDate;
                                         newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
                                         newLine.Count = oldLine.Count;
-                                        newLine.LineStatus = oldLine.LineStatus;
                                         newLine.VatCode = oldLine.VatCode;
                                         newLine.VatRate = oldLine.VatRate;
                                         newLine.Currency = oldLine.Currency;
                                         newLine.ImgName = oldLine.ImgName;
-
-
-
+                                        newLine.Imgs = oldLine.Imgs;
                                     }
                                     foreach (var item in request.ReimbursementRequestRepaymentLines)//冲销明细
                                     {
                                         var newItem = newObj.ReimbursementRepaymentLines.New();
-                                        newItem.DocEntry = item.DocEntry; newItem.LineNum = item.LineNum;
-                                        //;newItem.ObjType=item.ObjectType
-                                        //;newItem.VisOrder=item.VisibleOrder
-                                        newItem.Version = item.Version;
+                                        newItem.LineNum = item.LineNum;
                                         newItem.Remarks = item.Remarks;
-                                        newItem.LineStatus = item.LineStatus;
-                                        newItem.Closed = item.Closed;
-                                        newItem.Canceled = item.Canceled;
                                         newItem.Amount = item.Amount;
-                                        newItem.TotalAmount = item.TotalAmount;
-                                        newItem.RepaymentAmount = item.RepaymentAmount;
-                                        newItem.LastAmount = item.LastAmount;
-                                        newItem.BorrowDate = item.BorrowDate;
-                                        newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
-                                        newItem.BorrowReason = item.BorrowReason;
+                                        newItem.BaseType = item.BaseType;
+                                        newItem.BaseEntry = item.BaseEntry;
                                     }
                                     foreach (var item in request.ReimbursementRequestDividingLines)//分摊明细
                                     {
                                         var newItem = newObj.ReimbursementDividingLines.New();
-                                        newItem.DocEntry = item.DocEntry;
                                         newItem.LineNum = item.LineNum;
-                                        //newItem.ObjType = item.ObjectType;
-                                        //newItem.VisOrder = item.VisibleOrder;
-                                        newItem.Version = item.Version;
                                         newItem.Remarks = item.Remarks;
-                                        newItem.LineStatus = item.LineStatus;
-                                        newItem.Closed = item.Closed;
-                                        newItem.Canceled = item.Canceled;
                                         newItem.Amount = item.Amount;
                                         newItem.Count = item.Count;
-                                        newItem.CompanyCode = item.CompanyCode;
+                                        newItem.InvCompanyCode = item.InvCompanyCode;
                                         newItem.InvOrganizationCode = item.InvOrganizationCode;
                                         newItem.UserId = item.UserId;
                                         newItem.DocDate = item.DocDate;
@@ -157,135 +135,102 @@ namespace MagicBox.BusinessLogic
                             }
                             #endregion
                             break;
-                        case "BusinesstravelRequest"://差旅
-                            #region 报销
+                        case "BusinessTravelRequest"://差旅报销
+                            #region 差旅报销
                             switch ((bo as IApprove).ApproveStatus)
                             {
                                 //审批通过后
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
-                                    var btr_request = (bo as IBusinesstravelRequest);
-                                    btr_request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
-                                    btr_request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
-                                    var ret = parser.Save<IBusinesstravelRequest>(btr_request);
+                                    var request = (bo as IBusinessTravelRequest);
+                                    request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                    var ret = parser.Save<IBusinessTravelRequest>(request);
                                     if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
-                                    var _newObj = new Businesstravel();
-                                    _newObj.DocNum = btr_request.DocNum;
-                                    _newObj.CreatorId = btr_request.CreatorId;
-                                    _newObj.CreateDate = btr_request.CreateDate;
-                                    _newObj.Remarks = btr_request.Remarks;
-                                    _newObj.OrganizationCode = btr_request.OrganizationCode;
-                                    _newObj.Amount = btr_request.Amount;
-                                    _newObj.BorrowAmount = btr_request.BorrowAmount;
-                                    _newObj.ReceiveAmount = btr_request.ReceiveAmount;
-                                    _newObj.ReturnAmount = btr_request.ReturnAmount;
-                                    _newObj.Imgs = btr_request.Imgs;
-                                    _newObj.DocDate = btr_request.DocDate;
-                                    _newObj.ReimbursementTypeCode = btr_request.ReimbursementTypeCode;
-                                    _newObj.BaseType = btr_request.ObjectType;
-                                    _newObj.BaseEntry = btr_request.DocEntry;
-                                    _newObj.InvCompanyId = btr_request.InvCompanyId;
-                                    _newObj.PayToCompanyId = btr_request.PayToCompanyId;
-                                    _newObj.CompanyId = btr_request.CompanyId;
-                                    _newObj.InvOrganizationCode = btr_request.InvOrganizationCode;
-                                    _newObj.InvDepartment = btr_request.InvDepartment;
-                                    _newObj.CostTypeCode = btr_request.CostTypeCode;
-                                    _newObj.ItemType = btr_request.ItemType;
-                                    _newObj.Days = btr_request.Days;
-                                    _newObj.ReimbursementTypeCode = btr_request.ReimbursementTypeCode;
-                                    _newObj.ApproveStatus = btr_request.ApproveStatus;
-                                    _newObj.ApproveComments = btr_request.ApproveComments;
-                                    _newObj.PayType = btr_request.PayType;
-                                    _newObj.AccountNumber = btr_request.AccountNumber;
-                                    _newObj.AcceptingUnit = btr_request.AcceptingUnit;
-                                    _newObj.OrganizationCode = btr_request.OrganizationCode;
-                                    _newObj.BorrowAmount = btr_request.BorrowAmount;
-                                    _newObj.ReceiveAmount = btr_request.ReceiveAmount;
-                                    _newObj.ReturnAmount = btr_request.ReturnAmount;
-                                    _newObj.CompanyId = btr_request.CompanyId;
-                                    _newObj.InvCompanyId = btr_request.InvCompanyId;
-                                    _newObj.InvOrganizationCode = btr_request.InvOrganizationCode;
-                                    _newObj.ItemType = btr_request.ItemType;
-                                    _newObj.InvDepartment = btr_request.InvDepartment;
-                                    _newObj.Reasons = btr_request.Reasons;
-                                    _newObj._IsApproving = btr_request._IsApproving;
-                                    _newObj.IsRepaymentBorrow = btr_request.IsRepaymentBorrow;
-                                    _newObj.RepaymentAmount = btr_request.RepaymentAmount;
-                                    _newObj.FenTanType = btr_request.FenTanType;
-                                    _newObj.ApprovalCount = btr_request.ApprovalCount;
-                                    _newObj.OriginalDocEntry = btr_request.OriginalDocEntry;
-                                    _newObj.AllowanceAmount = btr_request.AllowanceAmount;
-                                    foreach (var oldLine in btr_request.BusinesstravelRequestLines)//报销明细
+                                    var newObj = new BusinessTravel();
+                                    newObj.CreatorId = request.CreatorId;
+                                    newObj.CreateDate = request.CreateDate;
+                                    newObj.Remarks = request.Remarks;
+                                    newObj.CompanyId = request.CompanyId;
+                                    newObj.OrganizationCode = request.OrganizationCode;
+                                    newObj.ApproveComments = request.ApproveComments;
+                                    newObj.ApprovalCount = request.ApprovalCount;
+                                    newObj.BaseType = request.ObjectType;
+                                    newObj.BaseEntry = request.DocEntry.ToString();
+                                    newObj.DocDate = request.DocDate;
+                                    newObj._IsApproving = request._IsApproving;
+                                    newObj.ReimbursementType = request.ReimbursementType;
+                                    newObj.ShareType = request.ShareType;
+                                    newObj.CostTypeCode = request.CostTypeCode;
+                                    newObj.CostTypeType = request.CostTypeType;
+                                    newObj.PayType = request.PayType;
+                                    newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
+                                    newObj.ReimbursementAmount = request.ReimbursementAmount;
+                                    newObj.WriteOffAmount = request.WriteOffAmount;
+                                    newObj.Amount = request.Amount;
+                                    newObj.BPCode = request.BPCode;
+                                    newObj.Bank = request.Bank;
+                                    newObj.AccountCode = request.AccountCode;
+                                    newObj.AccountName = request.AccountName;
+                                    newObj.Currency = request.Currency;
+                                    newObj.InvCompanyId = request.InvCompanyId;
+                                    newObj.InvOrganizationCode = request.InvOrganizationCode;
+
+                                    newObj.Reasons = request.Reasons;
+                                    newObj.Days = request.Days;
+                                    newObj.AllowanceAmount = request.AllowanceAmount;
+
+                                    foreach (var oldLine in request.BusinessTravelRequestLines)
                                     {
-                                        var newLine = _newObj.BusinesstravelLines.New();
+                                        var newLine = newObj.BusinessTravelLines.New();
                                         newLine.LineNum = oldLine.LineNum;
                                         newLine.Remarks = oldLine.Remarks;
-                                        newLine.Amount = oldLine.Amount;
-                                        newLine.Imgs = oldLine.Imgs;
-                                        newLine.DocDate = oldLine.DocDate;
-                                        newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
-                                        newLine.Count = oldLine.Count;
-
                                         newLine.DetailType = oldLine.DetailType;
                                         newLine.DocDateStart = oldLine.DocDateStart;
                                         newLine.DocDateArrive = oldLine.DocDateArrive;
                                         newLine.StartPlace = oldLine.StartPlace;
                                         newLine.ArrivePlace = oldLine.ArrivePlace;
                                         newLine.TrafficType = oldLine.TrafficType;
+                                        newLine.Amount = oldLine.Amount;
+                                        newLine.Count = oldLine.Count;
+                                        newLine.DocDate = oldLine.DocDate;
+                                        newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
                                         newLine.VatCode = oldLine.VatCode;
                                         newLine.VatRate = oldLine.VatRate;
                                         newLine.Currency = oldLine.Currency;
                                         newLine.ImgName = oldLine.ImgName;
-                                        newLine.AllowanceAmount = oldLine.AllowanceAmount;
-
+                                        newLine.Imgs = oldLine.Imgs;
                                     }
-                                    foreach (var item in btr_request.BusinesstravelRequestRepaymentLines)//冲销明细
+                                    foreach (var item in request.BusinessTravelRequestRepaymentLines)//冲销明细
                                     {
-                                        var newItem = _newObj.BusinesstravelRepaymentLines.New();
-                                        newItem.DocEntry = item.DocEntry; newItem.LineNum = item.LineNum;
-                                        //;newItem.ObjType=item.ObjectType
-                                        //;newItem.VisOrder=item.VisibleOrder
-                                        newItem.Version = item.Version;
-                                        newItem.Remarks = item.Remarks;
-                                        newItem.LineStatus = item.LineStatus;
-                                        newItem.Closed = item.Closed;
-                                        newItem.Canceled = item.Canceled;
-                                        newItem.Amount = item.Amount;
-                                        newItem.TotalAmount = item.TotalAmount;
-                                        newItem.RepaymentAmount = item.RepaymentAmount;
-                                        newItem.LastAmount = item.LastAmount;
-                                        newItem.BorrowDate = item.BorrowDate;
-                                        newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
-                                        newItem.BorrowReason = item.BorrowReason;
-                                    }
-                                    foreach (var item in btr_request.BusinesstravelRequestDividingLines)//分摊明细
-                                    {
-                                        var newItem = _newObj.BusinesstravelDividingLines.New();
-                                        newItem.DocEntry = item.DocEntry;
+                                        var newItem = newObj.BusinessTravelRepaymentLines.New();
                                         newItem.LineNum = item.LineNum;
-                                        //newItem.ObjType = item.ObjectType;
-                                        //newItem.VisOrder = item.VisibleOrder;
-                                        newItem.Version = item.Version;
                                         newItem.Remarks = item.Remarks;
-                                        newItem.LineStatus = item.LineStatus;
-                                        newItem.Closed = item.Closed;
-                                        newItem.Canceled = item.Canceled;
+                                        newItem.Amount = item.Amount;
+                                        newItem.BaseType = item.BaseType;
+                                        newItem.BaseEntry = item.BaseEntry;
+                                    }
+                                    foreach (var item in request.BusinessTravelRequestDividingLines)//分摊明细
+                                    {
+                                        var newItem = newObj.BusinessTravelDividingLines.New();
+                                        newItem.LineNum = item.LineNum;
+                                        newItem.Remarks = item.Remarks;
                                         newItem.Amount = item.Amount;
                                         newItem.Count = item.Count;
-                                        newItem.CompanyCode = item.CompanyCode;
+                                        newItem.InvCompanyCode = item.InvCompanyCode;
                                         newItem.InvOrganizationCode = item.InvOrganizationCode;
                                         newItem.UserId = item.UserId;
                                         newItem.DocDate = item.DocDate;
                                     }
-                                    var result = parser.Save<IBusinesstravel>(_newObj);
+                                    var result = parser.Save<IBusinessTravel>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                     break;
                                 case Core.Data.Enumerator.emApproveStatus.Pending:
                                     break;
                                 //拒绝
                                 case Core.Data.Enumerator.emApproveStatus.Rejected:
-                                    var btr_request1 = (bo as IBusinesstravelRequest);
+                                    var btr_request1 = (bo as IBusinessTravelRequest);
                                     btr_request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
-                                    var result1 = parser.Save<IBusinesstravelRequest>(btr_request1);
+                                    var result1 = parser.Save<IBusinessTravelRequest>(btr_request1);
                                     if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
                                     break;
                                 default:
@@ -309,14 +254,15 @@ namespace MagicBox.BusinessLogic
                                     borrow.DocNum = borrowrequest.DocNum;
                                     borrow.Amount = borrowrequest.Amount;
                                     borrow.BaseType = borrowrequest.ObjectType;
+                                    borrow.BaseEntry = borrowrequest.DocEntry;
                                     borrow.CreateDate = borrowrequest.CreateDate;
                                     borrow.Creator = borrowrequest.Creator;
                                     borrow.CreatorId = borrowrequest.CreatorId;
-                                    borrow.isBack = borrowrequest.isBack;
+                                    //borrow.isBack = borrowrequest.isBack;
                                     borrow.BackDate = borrowrequest.BackDate;
                                     borrow.CostTypeCode = borrowrequest.CostTypeCode;
                                     borrow.CostTypeName = borrowrequest.CostTypeName;
-                                    borrow.BackRemark = borrowrequest.BackRemark;
+                                    //borrow.BackRemark = borrowrequest.BackRemark;
                                     borrow.CompanyId = borrowrequest.CompanyId;
                                     borrow.CompanyName = borrowrequest.CompanyName;
                                     borrow.InvCompanyId = borrowrequest.InvCompanyId;
@@ -326,12 +272,14 @@ namespace MagicBox.BusinessLogic
                                     borrow.OrganizationCode = borrowrequest.OrganizationCode;
                                     borrow.OrganizationName = borrowrequest.OrganizationName;
                                     borrow.Remarks = borrowrequest.Remarks;
-                                    borrow.BaseEntry = borrowrequest.DocEntry;
-                                    borrow.OpenAmount = borrowrequest.OpenAmount;
-                                    borrow.CloseAmount = borrowrequest.CloseAmount;
+                                    borrow.IsPettyCash = borrowrequest.IsPettyCash;
+                                    borrow.PettyCashCode = borrowrequest.PettyCashCode;
+                                    borrow.PettyCashName = borrowrequest.PettyCashName;
+                                    //borrow.OpenAmount = borrowrequest.OpenAmount;
+                                    //borrow.CloseAmount = borrowrequest.CloseAmount;
                                     borrow._IsApproving = borrowrequest._IsApproving;
                                     borrow.ApprovalCount = borrowrequest.ApprovalCount;
-                                    borrow.OriginalDocEntry = borrowrequest.OriginalDocEntry;
+                                    //borrow.OriginalDocEntry = borrowrequest.OriginalDocEntry;
                                     var result = parser.Save<Borrow>(borrow);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                     break;
@@ -365,12 +313,13 @@ namespace MagicBox.BusinessLogic
                                     repayment.DocNum = repaymentrequest.DocNum;
                                     repayment.Amount = repaymentrequest.Amount;
                                     repayment.BaseType = repaymentrequest.ObjectType;
+                                    repayment.BaseEntry = repaymentrequest.DocEntry.ToString();
                                     repayment.CreateDate = repaymentrequest.CreateDate;
                                     repayment.Creator = repaymentrequest.Creator;
                                     repayment.CreatorId = repaymentrequest.CreatorId;
                                     repayment.DocDate = repaymentrequest.DocDate;
                                     repayment.RePayType = repaymentrequest.RePayType;
-                                    repayment.RepaymentAmount = repaymentrequest.RepaymentAmount;
+                                    //repayment.RepaymentAmount = repaymentrequest.RepaymentAmount;
                                     repayment.OrganizationCode = repaymentrequest.OrganizationCode;
                                     repayment.OrganizationName = repaymentrequest.OrganizationName;
                                     repayment.InvOrganizationCode = repaymentrequest.InvOrganizationCode;
@@ -381,10 +330,9 @@ namespace MagicBox.BusinessLogic
                                     repayment.OrganizationCode = repaymentrequest.OrganizationCode;
                                     repayment.OrganizationName = repaymentrequest.OrganizationName;
                                     repayment.Remarks = repaymentrequest.Remarks;
-                                    repayment.BaseEntry = repaymentrequest.DocEntry;
                                     repayment._IsApproving = repaymentrequest._IsApproving;
                                     repayment.ApprovalCount = repaymentrequest.ApprovalCount;
-                                    repayment.OriginalDocEntry = repaymentrequest.OriginalDocEntry;
+                                    repayment.Attachments = repaymentrequest.Attachments;
                                     foreach (var item in repaymentrequest.RepaymentRequestLines)//还款明细
                                     {
                                         var newItem = repayment.RepaymentLines.New();
@@ -392,17 +340,18 @@ namespace MagicBox.BusinessLogic
                                         newItem.LineNum = item.LineNum;
                                         //newItem.ObjType = item.ObjectType;
                                         //newItem.VisOrder = item.VisibleOrder;
-                                        newItem.Version = item.Version;
+                                        //newItem.Version = item.Version;
                                         newItem.Remarks = item.Remarks;
                                         newItem.LineStatus = item.LineStatus;
                                         newItem.Closed = item.Closed;
                                         newItem.Canceled = item.Canceled;
                                         newItem.Amount = item.Amount;
-                                        newItem.BorrowDate = item.BorrowDate;
-                                        newItem.BorrowReason = item.BorrowReason;
-                                        newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
-                                        newItem.LastAmount = item.LastAmount;
-                                        newItem.RepaymentAmount = item.RepaymentAmount;
+                                        newItem.BaseType = item.BaseType;
+                                        newItem.BaseEntry = item.BaseEntry;
+                                        //newItem.BorrowReason = item.BorrowReason;
+                                        //newItem.BorrowRequestDocEntry = item.BorrowRequestDocEntry;
+                                        //newItem.LastAmount = item.LastAmount;
+                                        //newItem.RepaymentAmount = item.RepaymentAmount;
                                         newItem.TotalAmount = item.TotalAmount;
                                     }
 
@@ -423,128 +372,45 @@ namespace MagicBox.BusinessLogic
                             }
                             #endregion
                             break;
-                        case "AdvancePayRequest"://预支
-                            #region 还款
+                        case "DepleteDetails"://消耗申请
+                            #region 消耗申请
                             switch ((bo as IApprove).ApproveStatus)
                             {
-                                //审批通过后
                                 case Core.Data.Enumerator.emApproveStatus.Approved:
-                                    //保存还款单
-                                    IAdvancePayRequest AdvancePayrequest = (bo as IAdvancePayRequest);
-                                    AdvancePayrequest.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
-                                    AdvancePayrequest.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
-                                    var ret = parser.Save<IAdvancePayRequest>(AdvancePayrequest);
-                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
-                                    AdvancePay AdvancePay = new AdvancePay();
-                                    AdvancePay.DocNum = AdvancePayrequest.DocNum;
-                                    AdvancePay.Amount = AdvancePayrequest.Amount;
-                                    AdvancePay.BaseType = AdvancePayrequest.ObjectType;
-                                    AdvancePay.CreateDate = AdvancePayrequest.CreateDate;
-                                    AdvancePay.Creator = AdvancePayrequest.Creator;
-                                    AdvancePay.CreatorId = AdvancePayrequest.CreatorId;
-                                    AdvancePay.DocDate = AdvancePayrequest.DocDate;
-                                    AdvancePay.PayType = AdvancePayrequest.PayType;
-                                    AdvancePay.AdvancePayType = AdvancePayrequest.AdvancePayType;
-                                    AdvancePay.AdvancePayTypeName = AdvancePayrequest.AdvancePayTypeName;
-
-                                    AdvancePay.AccountNumber = AdvancePayrequest.AccountNumber;
-                                    AdvancePay.AcceptingUnit = AdvancePayrequest.AcceptingUnit;
-                                    AdvancePay.FinalState = AdvancePayrequest.FinalState;
-                                    AdvancePay.ImgName = AdvancePayrequest.ImgName;
-                                    AdvancePay.Imgs = AdvancePayrequest.Imgs;
-                                    AdvancePay.AdvancePayDate = AdvancePayrequest.AdvancePayDate;
-                                    AdvancePay.CostTypeCode = AdvancePayrequest.CostTypeCode;
-                                    AdvancePay.CostTypeName = AdvancePayrequest.CostTypeName;
-                                    AdvancePay.PayToCompanyId = AdvancePayrequest.PayToCompanyId;
-                                    AdvancePay.PayToCompanyName = AdvancePayrequest.PayToCompanyName;
-                                    AdvancePay.ItemStatus = AdvancePayrequest.ItemStatus;
-                                    AdvancePay.OpenAmount = AdvancePayrequest.OpenAmount;
-                                    AdvancePay.CloseAmount = AdvancePayrequest.CloseAmount;
-                                    AdvancePay.OpenCount = AdvancePayrequest.OpenCount;
-                                    AdvancePay.CloseCount = AdvancePayrequest.CloseCount;
-                                    AdvancePay.isPay = AdvancePayrequest.isPay;
-                                    AdvancePay.Instructions = AdvancePayrequest.Instructions;
-                                    AdvancePay.AdvanceUseLimitType = AdvancePayrequest.AdvanceUseLimitType;
-                                    AdvancePay.AdvanceUseLimit = AdvancePayrequest.AdvanceUseLimit;
-                                    AdvancePay.AdvanceUseLimitName = AdvancePayrequest.AdvanceUseLimitName;
-                                    AdvancePay.VatCode = AdvancePayrequest.VatCode;
-                                    AdvancePay.VatName = AdvancePayrequest.VatName;
-                                    AdvancePay.VatRate = AdvancePayrequest.VatRate;
-
-                                    AdvancePay.OrganizationCode = AdvancePayrequest.OrganizationCode;
-                                    AdvancePay.OrganizationName = AdvancePayrequest.OrganizationName;
-                                    AdvancePay.InvOrganizationCode = AdvancePayrequest.InvOrganizationCode;
-                                    AdvancePay.InvOrganizationName = AdvancePayrequest.InvOrganizationName;
-                                    AdvancePay.InvCompanyId = AdvancePayrequest.InvCompanyId;
-                                    AdvancePay.InvCompanyName = AdvancePayrequest.InvCompanyName;
-                                    AdvancePay.CompanyId = AdvancePayrequest.CompanyId;
-                                    AdvancePay.OrganizationCode = AdvancePayrequest.OrganizationCode;
-                                    AdvancePay.OrganizationName = AdvancePayrequest.OrganizationName;
-                                    AdvancePay.Remarks = AdvancePayrequest.Remarks;
-                                    AdvancePay.BaseEntry = AdvancePayrequest.DocEntry;
-                                    AdvancePay._IsApproving = AdvancePayrequest._IsApproving;
-                                    AdvancePay.ApprovalCount = AdvancePayrequest.ApprovalCount;
-                                    AdvancePay.OriginalDocEntry = AdvancePayrequest.OriginalDocEntry;
-                                    foreach (var item in AdvancePayrequest.AdvancePayRequestLines)//还款明细
-                                    {
-                                        var newItem = AdvancePay.AdvancePayLines.New();
-                                        newItem.DocEntry = item.DocEntry;
-                                        newItem.LineNum = item.LineNum;
-                                        newItem.Version = item.Version;
-                                        newItem.Remarks = item.Remarks;
-                                        newItem.LineStatus = item.LineStatus;
-                                        newItem.Closed = item.Closed;
-                                        newItem.Canceled = item.Canceled;
-                                        newItem.Amount = item.Amount;
-                                        newItem.DetailType = item.DetailType;
-                                        newItem.Currency = item.Currency;
-                                        newItem.UnitPrice = item.UnitPrice;
-                                        newItem.Amount = item.Amount;
-                                        newItem.TotalAmount = item.TotalAmount;
-                                        newItem.OpenTotalAmount = item.OpenTotalAmount;
-
-                                        newItem.Count = item.Count;
-                                        newItem.TotalCount = item.TotalCount;
-                                        newItem.OpenTotalCount = item.OpenTotalCount;
-                                        newItem.ItemName = item.ItemName;
-                                    }
-
-                                    foreach (var item in AdvancePayrequest.AdvancePayRequestOriginators)//还款明细
-                                    {
-                                        var newItem = AdvancePay.AdvancePayOriginators.New();
-                                        newItem.DocEntry = item.DocEntry;
-                                        newItem.LineNum = item.LineNum;
-                                        newItem.Version = item.Version;
-                                        newItem.Remarks = item.Remarks;
-                                        newItem.LineStatus = item.LineStatus;
-                                        newItem.Closed = item.Closed;
-                                        newItem.Canceled = item.Canceled;
-                                        newItem.Amount = item.Amount;
-                                        newItem.CompanyCode = item.CompanyCode;
-                                        newItem.CompanyName = item.CompanyName;
-                                        newItem.OrganizationCode = item.OrganizationCode;
-                                        newItem.Amount = item.Amount;
-                                        newItem.OrganizationName = item.OrganizationName;
-                                        newItem.UserId = item.UserId;
-
-                                        newItem.UserName = item.UserName;
-                                        newItem.Amount = item.Amount;
-                                        newItem.OpenCount = item.OpenCount;
-                                    }
-
-                                    var result = parser.Save<AdvancePay>(AdvancePay);
+                                    #region 回写消耗单
+                                    var cri = new Criteria();
+                                    var con = cri.Conditions.New();
+                                    con.FieldName = "DocEntry";
+                                    con.Operation = emOperateSymbol.EQUAL;
+                                    con.ConditionValue = (bo as IDepleteDetails).BaseEntry;
+                                    var result = parser.Search<IDeplete>(cri);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-                                    break;
-                                case Core.Data.Enumerator.emApproveStatus.Pending:
-                                    break;
-                                //拒绝
-                                case Core.Data.Enumerator.emApproveStatus.Rejected:
-                                    var request1 = (bo as IAdvancePayRequest);
-                                    request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
-                                    var result1 = parser.Save<IAdvancePayRequest>(request1);
-                                    if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
-                                    break;
-                                default:
+                                    var deplete = result.BusinessObjects.FirstOrDefault();
+                                    if (deplete.AdvanceType == SmartOffice.Enumerator.emAdvanceType.Amount)
+                                    {
+                                        deplete.OpenAmount -= (bo as IDepleteDetails).AmountOrQuantity;
+                                        if (deplete.OpenAmount < 0) throw new Exception("申请单的金额已大于消耗单的未清金额");
+                                        if (deplete.OpenAmount == 0)
+                                        {
+                                            deplete.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                            deplete.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        deplete.OpenQuantity -= (bo as IDepleteDetails).AmountOrQuantity;
+                                        if (deplete.OpenQuantity < 0) throw new Exception("申请单的数量已大于消耗单的未清数量");
+                                        if (deplete.OpenQuantity == 0)
+                                        {
+                                            deplete.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                            deplete.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                        }
+                                    }
+                                    var resultSave = parser.Save<IDeplete>(deplete);
+                                    if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
+                                    #endregion
+                                    (bo as IDepleteDetails).Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    (bo as IDepleteDetails).DocStatus = Core.Data.Enumerator.emDocStatus.Close;
                                     break;
                             }
                             #endregion
@@ -612,45 +478,6 @@ namespace MagicBox.BusinessLogic
 
             public int RecordCount { get; set; }
             public object data { get; set; }
-        }
-
-        /// <summary>
-        /// 获取模板
-        /// </summary>
-        /// <param name="BusinessType"></param>
-        /// <returns></returns>
-        public static Tuple<string, string> messageTemplate(string BusinessType)
-        {
-            string requestType = string.Empty;
-            string templatejson = string.Empty;
-            switch (BusinessType)
-            {
-                case "ReimbursementRequest":
-                    requestType = "普通报销";
-                    templatejson = "ReimbursementRequest.json";
-                    break;
-                case "BorrowRequest":
-                    requestType = "借款申请";
-                    templatejson = "BorrowRequest.json";
-                    break;
-                case "ExpendRequest":
-                    requestType = "分摊报销";
-                    templatejson = "ExpendRequest.json";
-                    break;
-                case "BusinesstravelRequest":
-                    requestType = "差旅费报销";
-                    templatejson = "BusinesstravelRequest.json";
-                    break;
-                case "RepaymentRequest":
-                    requestType = "还款申请";
-                    templatejson = "RepaymentRequest.json";
-                    break;
-                case "AdvancePayRequest":
-                    requestType = "预支报销申请";
-                    templatejson = "AdvancePayRequest.json";
-                    break;
-            }
-            return Tuple.Create(requestType, templatejson);
         }
 
     }

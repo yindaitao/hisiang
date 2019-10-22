@@ -4,11 +4,10 @@
     paths: {
         Enumerator: "Common/Enumerator",
         VatModel: "Views/Models/VatModel",
-        VatViewModel: "Views/Vat/VatViewModel",
     },
 });
-define(['Enumerator', 'VatModel', 'VatViewModel'],
-    function (Enumerator, VatModel, VatViewModel) {
+define(['Enumerator', 'VatModel'],
+    function (Enumerator, VatModel) {
         var VatListViewModel = function (app, options) {
             var self = this;
 
@@ -69,28 +68,6 @@ define(['Enumerator', 'VatModel', 'VatViewModel'],
                 }
             };
 
-            //打开订单详情模块
-            self.showDetail = function (value) {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        Method: "Search",
-                        BusinessObjectName: "Vat",
-                        BusinessObjectType: VatViewModel,
-                        html: "Views/Vat/Vat.html",
-                        Models: self.VatList,
-                        baseObject: value,
-                        callback: function () {
-                            self.VatGridView.refresh();
-                        }
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
             //通用查询条件
             self.Conditions = [
 
@@ -101,7 +78,7 @@ define(['Enumerator', 'VatModel', 'VatViewModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    if (self.VatGridView.isSelected() == true) {
+                    if (self.VatGridView.isSelected() === true) {
                         app.message("是否删除选中的行？", "YesNo", function (result) {
                             if (result) {
                                 var cacheArr = [];

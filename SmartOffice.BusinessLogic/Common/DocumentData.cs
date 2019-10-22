@@ -2,10 +2,11 @@
 using System;
 using System.Linq;
 using MagicBox.Models;
+using MagicBox.Common.WebApi;
 
 namespace MagicBox.BusinessLogic
 {
-    public abstract class DocumentData<IDI> : ObjectData<IDI>
+    public abstract class DocumentData<IDI> : ObjectSearch<IDI>
         where IDI : IBusinessObjectBase, new()
     {
 
@@ -40,20 +41,6 @@ namespace MagicBox.BusinessLogic
                 throw ex;
             }
         }
-
-        ///// <summary>
-        ///// 对象保存时先进入审批流
-        ///// </summary>
-        ///// <param name="parser"></param>
-        ///// <param name="diEntity"></param>
-        ///// <param name="currentUserId"></param>
-        //public void Save(BusinessObjectParser parser, IDI diEntity, int currentUserId)
-        //{
-        //    if (parser == null) parser = new BusinessObjectParser();
-
-        //    SaveApprove(parser, diEntity, currentUserId);
-
-        //}
 
     }
 }

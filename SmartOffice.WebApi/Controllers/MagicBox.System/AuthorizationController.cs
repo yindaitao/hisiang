@@ -47,7 +47,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new AuthorizationManager();
-                return manager.GetTreeOrganizationUser(request);
+                return manager.GetTreeOrganizationUser(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -76,7 +76,7 @@ namespace MagicBox.Controllers
             }
         }
 
-        
+
         /// <summary>
         /// 
         /// </summary>

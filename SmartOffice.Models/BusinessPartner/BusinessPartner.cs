@@ -24,26 +24,6 @@ namespace SmartOffice.Models
         #region properties
         
         /// <summary>
-        /// 单据编号
-        /// </summary>
-        [PropertyMapping(FieldName = "DocEntry", DbType = typeof(Int32), IsPrimary = true)]
-        public System.Int32 DocEntry
-        {
-            get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
-            set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
-        }
-        
-        /// <summary>
-        /// 单据编码
-        /// </summary>
-        [PropertyMapping(FieldName = "DocNum", DbType = typeof(String))]
-        public System.String DocNum
-        {
-            get { return this.GetPropertyValue<System.String>("DocNum"); }
-            set { this.SetPropertyValue<System.String>("DocNum", value); }
-        }
-        
-        /// <summary>
         /// 对象
         /// </summary>
         [PropertyMapping(FieldName = "ObjType", DbType = typeof(String))]
@@ -51,6 +31,17 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
+        }
+        
+        /// <summary>
+        /// 可用
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo Activated
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
         }
         
         /// <summary>
@@ -116,39 +107,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 取消
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Canceled", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo Canceled
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Canceled"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Canceled", value); }
-        }
-        
-        /// <summary>
-        /// 关闭
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Closed", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo Closed
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Closed"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Closed", value); }
-        }
-        
-        /// <summary>
-        /// 单据状态
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "DocStatus", DbType = typeof(String), DefaultValue = "O")]
-        public Enumerator.emDocStatus DocStatus
-        {
-            get { return this.GetPropertyValue<Enumerator.emDocStatus>("DocStatus"); }
-            set { this.SetPropertyValue<Enumerator.emDocStatus>("DocStatus", value); }
-        }
-        
-        /// <summary>
         /// 数据版本
         /// </summary>
         [PropertyMapping(FieldName = "Version", DbType = typeof(Int32))]
@@ -156,6 +114,26 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
+        }
+        
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        public System.String CompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+        }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
+        public System.String CompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyName"); }
+            set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
         
         /// <summary>
@@ -169,33 +147,44 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 已使用
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Used", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo Used
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Used"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Used", value); }
+        }
+        
+        /// <summary>
         /// 编码
         /// </summary>
-        [PropertyMapping(FieldName = "Code", DbType = typeof(String))]
-        public System.String Code
+        [PropertyMapping(FieldName = "BPCode", DbType = typeof(String), IsPrimary = true)]
+        public System.String BPCode
         {
-            get { return this.GetPropertyValue<System.String>("Code"); }
-            set { this.SetPropertyValue<System.String>("Code", value); }
+            get { return this.GetPropertyValue<System.String>("BPCode"); }
+            set { this.SetPropertyValue<System.String>("BPCode", value); }
         }
         
         /// <summary>
         /// 简码
         /// </summary>
-        [PropertyMapping(FieldName = "Name", DbType = typeof(String))]
-        public System.String Name
+        [PropertyMapping(FieldName = "ShortName", DbType = typeof(String))]
+        public System.String ShortName
         {
-            get { return this.GetPropertyValue<System.String>("Name"); }
-            set { this.SetPropertyValue<System.String>("Name", value); }
+            get { return this.GetPropertyValue<System.String>("ShortName"); }
+            set { this.SetPropertyValue<System.String>("ShortName", value); }
         }
         
         /// <summary>
         /// 公司名称
         /// </summary>
-        [PropertyMapping(FieldName = "BranchName", DbType = typeof(String))]
-        public System.String BranchName
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String))]
+        public System.String BPName
         {
-            get { return this.GetPropertyValue<System.String>("BranchName"); }
-            set { this.SetPropertyValue<System.String>("BranchName", value); }
+            get { return this.GetPropertyValue<System.String>("BPName"); }
+            set { this.SetPropertyValue<System.String>("BPName", value); }
         }
         
         /// <summary>
@@ -236,26 +225,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("TaxNumber"); }
             set { this.SetPropertyValue<System.String>("TaxNumber", value); }
-        }
-        
-        /// <summary>
-        /// 付费的客户公司Id
-        /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
-        public System.String CompanyId
-        {
-            get { return this.GetPropertyValue<System.String>("CompanyId"); }
-            set { this.SetPropertyValue<System.String>("CompanyId", value); }
-        }
-        
-        /// <summary>
-        /// 付费的客户公司
-        /// </summary>
-        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
-        public System.String CompanyName
-        {
-            get { return this.GetPropertyValue<System.String>("CompanyName"); }
-            set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
         
         /// <summary>
@@ -307,11 +276,11 @@ namespace SmartOffice.Models
         #region Collection
         
         /// <summary>
-        /// 公司开户银行明细表集合
+        /// 银行账户信息表集合
         /// </summary>
         private IBusinessPartnerLines _BusinessPartnerLines;
         /// <summary>
-        /// 公司开户银行明细表集合
+        /// 银行账户信息表集合
         /// </summary>
         public IBusinessPartnerLines BusinessPartnerLines { get { return _BusinessPartnerLines; } }
         

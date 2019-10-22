@@ -114,19 +114,6 @@ define(['Enumerator', 'ApprovalStageModel'],
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
 
-                //bindUIModel.ApprovalStageType("Branch");
-
-                var criteria = {
-                    type: "Search",
-                    Parameter: {
-                        LoadChildren: "NoLoad",
-                        Conditions: [
-                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: "top" },
-                        ],
-                    },
-                };
-                var result = Common.Utilities.ajaxAsync("api/ApprovalStage/GetApprovalStages", criteria);
                 bindUIModel.ApprovalQty("1");
                 bindUIModel.RejectionQty("1");
                 bindUIModel.UIStatus("New");
@@ -134,6 +121,8 @@ define(['Enumerator', 'ApprovalStageModel'],
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
             }
 
             //新建

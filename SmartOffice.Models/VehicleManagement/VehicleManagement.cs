@@ -117,6 +117,26 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        public System.String CompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+        }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
+        public System.String CompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyName"); }
+            set { this.SetPropertyValue<System.String>("CompanyName", value); }
+        }
+        
+        /// <summary>
         /// 备注
         /// </summary>
         [PropertyMapping(FieldName = "Remarks", DbType = typeof(String))]
@@ -124,6 +144,17 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
+        }
+        
+        /// <summary>
+        /// 已使用
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Used", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo Used
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Used"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Used", value); }
         }
         
         /// <summary>
@@ -197,14 +228,14 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 类型
+        /// 车辆归属
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "DataType", DbType = typeof(String), DefaultValue = "C")]
-        public Enumerator.emDTVehicleManagement DataType
+        [PropertyMapping(FieldName = "VehicleBelong", DbType = typeof(String), DefaultValue = "C")]
+        public Enumerator.emVehicleBelong VehicleBelong
         {
-            get { return this.GetPropertyValue<Enumerator.emDTVehicleManagement>("DataType"); }
-            set { this.SetPropertyValue<Enumerator.emDTVehicleManagement>("DataType", value); }
+            get { return this.GetPropertyValue<Enumerator.emVehicleBelong>("VehicleBelong"); }
+            set { this.SetPropertyValue<Enumerator.emVehicleBelong>("VehicleBelong", value); }
         }
         
         /// <summary>

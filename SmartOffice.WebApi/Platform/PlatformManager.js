@@ -44,12 +44,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
             self.CompanyName = ko.observable("麦哲克");
 
             //用户名
-            self.userName = ko.computed(function () {
-                var userNameHtml = app.user.userName();
-                if (app.OpenHandlingTasks() > 0)
-                    userNameHtml = userNameHtml + " " + "<span class='badge'>" + app.OpenHandlingTasks() + "</span>";
-                return userNameHtml;
-            });
+            self.userName = app.user.userName;
 
             //当前打开的窗体
             self.openWindows = ko.computed(function () {
@@ -232,7 +227,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                             app.register({
                                 modelId: modelId,
                                 modelType: ModelCode,
-                                htmlURL: "Views/Company/CompanyList.html",
+                                htmlURL: "MagicBox.System/Company/CompanyList.html",
                                 factory: CompanyListViewModel,
                                 initialize: function (mySelf) {
                                     mySelf.initialize();
@@ -256,7 +251,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
 
                     if (currentMenu.hasOwnProperty("ChildItems") && currentMenu.ChildItems().length <= 0) {
                         app.loading(true);
-                        Common.Utilities.ajax("api/Menu/Get", currentMenu.Code, function (response) {
+                        Common.Utilities.ajax("api/Menu/Get", JSON.stringify(currentMenu.Code), function (response) {
                             var menuList = response.data;
                             menuList.forEach(function (menu) {
                                 if (menu.MenuDataType === "Collection") {

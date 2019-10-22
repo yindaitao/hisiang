@@ -19,8 +19,8 @@ B.CreateDate AS BCreateDate,
 B.ObjType AS BObjType,
 '差旅费报销单' AS 'BObjTypeName',
 B.FinalState AS BFinalState
-FROM dbo.BusinesstravelRequestRepaymentLine AS A 
-LEFT OUTER JOIN dbo.BusinesstravelRequest AS B ON A.DocEntry = B.DocEntry 
+FROM dbo.BusinessTravelRequestRepaymentLine AS A 
+LEFT OUTER JOIN dbo.BusinessTravelRequest AS B ON A.DocEntry = B.DocEntry 
 LEFT OUTER JOIN dbo.BorrowRequest AS C ON A.BorrowRequestDocEntry = C.DocEntry
 WHERE B.Canceled='N'
 UNION ALL

@@ -22,37 +22,33 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += RepaymentRequestManager_ApproveObjectEvent;
         }
 
-        private void RepaymentRequestManager_ApproveObjectEvent(RepaymentRequest diEntity, FlowEntity approveNote)
+        private void RepaymentRequestManager_ApproveObjectEvent(RepaymentRequest entity, FlowEntity flowEntity)
         {
             try
             {
-                approveNote.BusinessObjectName = "RepaymentRequest";
-                approveNote.BusinessObjectType = "RepaymentRequestViewModel";
-                approveNote.BusienssObjectHtml = "Views/RepaymentRequest/RepaymentRequest.html";
+
+                flowEntity.BusinessObjectName = "RepaymentRequest";
+                flowEntity.BusinessObjectType = "RepaymentRequestViewModel";
+                flowEntity.BusienssObjectHtml = "Views/RepaymentRequest/RepaymentRequest.html";
+
+                var content = string.Empty;
+                var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
+                //审核内容
+                content = $@"{approveCount}还款申请：{entity.DocEntry.ToString()};
+还款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
+金额：{entity.Amount.ToString()}
+备注：{entity.Remarks}
+申请人：{entity.Creator}
+所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
+提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}
+";
+                flowEntity.RequestContent = content;
 
             }
             catch (Exception ex)
             {
                 Logger.Writer(ex);
             }
-        }
-
-        /// <summary>
-        /// 根据当前用户获取数据记录
-        /// </summary>
-        /// <param name="request"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
-        {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            var con = cri.Conditions.New();
-            con.FieldName = "CreatorId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = currentUserId;
-            con.Relationship = Relationship.AND;
-            var response = Search(cri);
-            return response;
         }
 
 

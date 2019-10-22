@@ -1,34 +1,52 @@
-﻿using SmartOffice.Models;
-using MagicBox.BusinessLogic;
+﻿using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
+using MagicBox.Log;
+using SmartOffice.Models;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
     /// 请假
     /// </summary>
-    public class LeaveManager : MasterData<ILeave>
+    public class LeaveManager : DocumentData<Leave>
     {
-        public WebApiResponse GetRecords(WebApiRequest request, int currentUserId)
+        public LeaveManager()
         {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            var con = cri.Conditions.New();
-            con.FieldName = "CreatorId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = currentUserId;
-            con.Relationship = Relationship.AND;
-            var response = Search(cri);
-            return response;
+            ApproveObjectEvent += LeaveManager_ApproveObjectEvent;
         }
-        public WebApiResponse Save(Leave entity, object currentUserId)
+
+        private void LeaveManager_ApproveObjectEvent(ILeave diEntity, FlowEntity flowEntity)
         {
-            throw new NotImplementedException();
+            try
+            {
+                flowEntity.BusinessObjectName = "Leave";
+                flowEntity.BusinessObjectType = "LeaveViewModel";
+                flowEntity.BusienssObjectHtml = "Views/Leave/Leave.html";
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
+
+        /// <summary>
+        /// 添加单据
+        /// 进审批流程
+        /// </summary>
+        /// <param name="diEntity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(Leave entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            SaveInApprove(parser, entity, currentUserId);
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = entity
+            };
         }
     }
 }

@@ -7,48 +7,43 @@ namespace SmartOffice.Models
     /// <summary>
     /// 还款明细行
     /// </summary>
-    public interface IRepaymentRequestLine : IBusinessObjectBase , IDocumentLine
+    public interface IRepaymentRequestLine : IBusinessObjectBase, IDocumentLine
     {
         #region properties
-        
+
         /// <summary>
-        /// 冲销金额
+        /// 基础单据类型
         /// </summary>
-        System.Decimal  Amount { get; set; }
-        
+        System.String BaseType { get; set; }
+
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        System.String BaseEntry { get; set; }
+
+        /// <summary>
+        /// 还款金额
+        /// </summary>
+        System.Decimal Amount { get; set; }
+
         /// <summary>
         /// 借款总额
         /// </summary>
-        System.Decimal  TotalAmount { get; set; }
-        
-        /// <summary>
-        /// 偿还金额
-        /// </summary>
-        System.Decimal  RepaymentAmount { get; set; }
-        
-        /// <summary>
-        /// 剩余未还
-        /// </summary>
-        System.Decimal  LastAmount { get; set; }
-        
+        System.Decimal TotalAmount { get; set; }
+
         /// <summary>
         /// 借款日期
         /// </summary>
-        System.DateTime  BorrowDate { get; set; }
-        
+        System.DateTime BorrowDate { get; set; }
+
         /// <summary>
-        /// 借款单据编号
+        /// 借款原因
         /// </summary>
-        System.String  BorrowRequestDocEntry { get; set; }
-        
-        /// <summary>
-        /// 借款用途
-        /// </summary>
-        System.String  BorrowReason { get; set; }
-        
+        System.String BorrowReason { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

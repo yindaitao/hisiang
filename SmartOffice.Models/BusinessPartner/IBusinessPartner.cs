@@ -7,7 +7,7 @@ namespace SmartOffice.Models
     /// <summary>
     /// 业务伙伴
     /// </summary>
-    public interface IBusinessPartner : IBusinessObjectBase , IDocument
+    public interface IBusinessPartner : IBusinessObjectBase , IMasterData
     {
         #region properties
         
@@ -22,19 +22,34 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
+        
+        /// <summary>
+        /// 已使用
+        /// </summary>
+        Enumerator.emYesOrNo  Used { get; set; }
+        
+        /// <summary>
         /// 编码
         /// </summary>
-        System.String  Code { get; set; }
+        System.String  BPCode { get; set; }
         
         /// <summary>
         /// 简码
         /// </summary>
-        System.String  Name { get; set; }
+        System.String  ShortName { get; set; }
         
         /// <summary>
         /// 公司名称
         /// </summary>
-        System.String  BranchName { get; set; }
+        System.String  BPName { get; set; }
         
         /// <summary>
         /// 注册地址
@@ -56,21 +71,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  TaxNumber { get; set; }
         
-        /// <summary>
-        /// 付费的客户公司Id
-        /// </summary>
-        System.String  CompanyId { get; set; }
-        
-        /// <summary>
-        /// 付费的客户公司
-        /// </summary>
-        System.String  CompanyName { get; set; }
-        
         #endregion
         #region Collection
 		
         /// <summary>
-        /// 公司开户银行明细表集合
+        /// 银行账户信息表集合
         /// </summary>
         IBusinessPartnerLines BusinessPartnerLines { get; }
 		

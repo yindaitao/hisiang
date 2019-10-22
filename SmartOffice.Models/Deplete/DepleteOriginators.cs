@@ -1,0 +1,46 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using MagicBox.Core;
+
+namespace SmartOffice.Models
+{
+    /// <summary>
+    /// 消耗申请-权限用户集合
+    /// </summary>
+    public class DepleteOriginators : BusinessObjectListBase<IDeplete, DepleteOriginator>, IDepleteOriginators
+    {
+        /// <summary>
+        /// 消耗申请-权限用户集合构造函数
+        /// </summary>
+        public DepleteOriginators(IDeplete parent)
+            : base(parent)
+        {
+
+        }
+        /// <summary>
+        /// 创建对象
+        /// </summary>
+        public override DepleteOriginator New()
+        {
+            var line = new DepleteOriginator();
+            this.Add(line);
+            return line;
+        }
+        /// <summary>
+        /// 主对象与子对象的关系映射
+        /// </summary>
+        public override IDictionary<string, string> RelationMapping
+        {
+            get
+            {
+                var ralation = new Dictionary<string, string>();
+				
+                ralation.Add("DocEntry", "DocEntry");
+				
+                return ralation;
+            }
+        }
+    }
+}

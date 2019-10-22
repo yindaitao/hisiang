@@ -69,3 +69,11 @@ input.icontree {
 .border {
     border: 1px solid #ccc;
 }
+
+.my-checkbox {
+    display: inline;
+}
+
+.text-right .control-label {
+    padding-right: 5px;
+}

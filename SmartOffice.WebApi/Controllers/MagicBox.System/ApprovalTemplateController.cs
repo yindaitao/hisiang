@@ -31,7 +31,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ApprovalTemplateManager();
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {

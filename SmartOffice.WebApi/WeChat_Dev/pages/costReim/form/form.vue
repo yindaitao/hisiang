@@ -157,7 +157,7 @@
 </template>
 
 <script>
-import abc from "../../../components/uni-datetimepicker.vue";
+import abc from "../../components/uni-datetimepicker.vue";
 var sourceType = [["camera"], ["album"], ["camera", "album"]];
 var sizeType = [["compressed"], ["original"], ["compressed", "original"]];
 export default {

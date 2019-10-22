@@ -7,14 +7,14 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 差旅费报销分摊指定明细集合
+    /// 差旅报销分摊指定明细集合
     /// </summary>
-    public class BusinesstravelDividingLines : BusinessObjectListBase<IBusinesstravel, BusinesstravelDividingLine>, IBusinesstravelDividingLines
+    public class BusinessTravelDividingLines : BusinessObjectListBase<IBusinessTravel, BusinessTravelDividingLine>, IBusinessTravelDividingLines
     {
         /// <summary>
-        /// 差旅费报销分摊指定明细集合构造函数
+        /// 差旅报销分摊指定明细集合构造函数
         /// </summary>
-        public BusinesstravelDividingLines(IBusinesstravel parent)
+        public BusinessTravelDividingLines(IBusinessTravel parent)
             : base(parent)
         {
 
@@ -22,9 +22,9 @@ namespace SmartOffice.Models
         /// <summary>
         /// 创建对象
         /// </summary>
-        public override BusinesstravelDividingLine New()
+        public override BusinessTravelDividingLine New()
         {
-            var line = new BusinesstravelDividingLine();
+            var line = new BusinessTravelDividingLine();
             this.Add(line);
             return line;
         }
