@@ -197,6 +197,11 @@ namespace SmartOffice.Models
         System.String Attachments { get; set; }
 
         /// <summary>
+        /// 财务处理日期
+        /// </summary>
+        System.DateTime? PayDate { get; set; }
+
+        /// <summary>
         /// 单据还款状态
         /// </summary>
         Enumerator.emItemStatus ItemStatus { get; set; }

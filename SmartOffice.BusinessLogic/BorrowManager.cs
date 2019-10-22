@@ -116,7 +116,7 @@ namespace SmartOffice.BusinessLogic
                 {
                     requestEntity.Attachments = Entity.Attachments;
                     requestEntity.FinalState = Enumerator.emFinalState.Finish;
-
+                    requestEntity.PayDate = Entity.PayDate;
                     #region 备用金入账
                     if (Entity.IsPettyCash == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                     {

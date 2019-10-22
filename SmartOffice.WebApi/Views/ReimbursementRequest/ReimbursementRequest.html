@@ -55,7 +55,7 @@
                                 <span data-bind="text:ReimbursementRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!-- ko if:ReimbursementRequest.FinalState()==='Finish' -->
-                                <span class="label label-success label-tag-lg">已结案</span>
+                                <span class="label label-success label-tag-lg">已结案<span data-bind="text:RepaymentRequest.PayDate"></span></span>
                                 <span data-bind="text:ReimbursementRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!--ko if:ReimbursementRequest.ApprovalCount()>=2 -->

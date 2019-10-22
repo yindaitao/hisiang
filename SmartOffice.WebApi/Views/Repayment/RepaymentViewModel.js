@@ -194,6 +194,10 @@ define(['Enumerator', 'RepaymentModel'],
                                     app.message("请输入凭证号");
                                     return false;
                                 }
+                                if (Common.Utilities.isEmpty(self.Repayment.PayDate())) {
+                                    app.message("处理日期不能为空！");
+                                    return false;
+                                }
                                 if (Common.Utilities.isEmpty(self.Repayment.PaymentType())) {
                                     app.message("请输选择收款账户");
                                     return false;

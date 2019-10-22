@@ -305,10 +305,15 @@
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">凭证号</label>
                                         </div>
-                                        <div class="col-sm-9">
+                                        <div class="col-sm-4">
                                             <div class="input-class">
                                                 <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:BusinessTravel.VoucherNo,valueUpdate:'afterkeydown'" />
                                             </div>
+                                        </div>
+                                        <div class="col-sm-5">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:BusinessTravel.PayDate,bindTitle:'处理日期'">
+                                            </my-inputdatebox>
                                         </div>
                                     </div>
                                     <div class="row">

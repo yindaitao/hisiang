@@ -80,7 +80,7 @@ namespace SmartOffice.BusinessLogic
                     {
                         requestEntity.Attachments = Entity.Attachments;
                         requestEntity.FinalState = Enumerator.emFinalState.Finish;
-
+                        requestEntity.PayDate = Entity.PayDate;
                         #region 使用备用金
                         if (Entity.PaymentType != Enumerator.emPaymentType.Company)
                         {

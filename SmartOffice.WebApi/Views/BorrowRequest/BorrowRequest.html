@@ -54,7 +54,7 @@
                                 <span data-bind="text:BorrowRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!-- ko if:BorrowRequest.FinalState()==='Finish' -->
-                                <span class="label label-success label-tag-lg">已结案</span>
+                                <span class="label label-success label-tag-lg">已结案<span data-bind="text:RepaymentRequest.PayDate"></span></span>
                                 <span data-bind="text:BorrowRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!--ko if:BorrowRequest.ApprovalCount()>=2 -->
