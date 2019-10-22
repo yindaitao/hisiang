@@ -368,7 +368,7 @@ namespace MagicBox.Controllers
         /// <param name="entity"></param>
         private void Follow(string qrscene, WeChatMessage entity)
         {
-            if (qrscene.StartsWith("qrscene_follow:"))
+            if (qrscene.StartsWith("qrscene_follow:") || qrscene.StartsWith("follow:"))
             {
                 var str = qrscene.Split(':')[1];
                 int userId;
