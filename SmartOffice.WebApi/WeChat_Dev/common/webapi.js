@@ -40,7 +40,7 @@ module.exports = {
 	/* 得到费用报销类型 */
 	getRemTypeList: websiteUrl + '/api/ReimbursementType/GetRecords',
 	/* 提交报销申请 */
-	submitCostForm: websiteUrl + '/api/ReimbursementRequest/Add',
+	submitCostForm: websiteUrl + '/api/ReimbursementRequest/Save',
 	/* 删除报销申请 */
 	deleteCostItem: websiteUrl + '/api/ReimbursementRequest/Delete',
 	/* 修改报销申请 */
@@ -50,7 +50,7 @@ module.exports = {
 	/* 获取审核步骤 */
 	getStages: websiteUrl + '/api/ApprovalTemplate/GetApprovalStage',
 	/* 获取待办任务列表 */
-	getTaskList: websiteUrl + '/api/ApprovalNote/GetApprovalNotes',
+	getTaskList: websiteUrl + '/api/Backlog/GetRecords',
 	/* 提交审批结果 */
 	submitApproveNote: websiteUrl + '/api/ApprovalNote/Save',
 	/* 获取支出分类 */
@@ -68,17 +68,23 @@ module.exports = {
 	/* 提交借款申请 */
 	submitBorrowRequest: websiteUrl + '/api/BorrowRequest/Save',
 	/* 获取借款申请列表 */
-	getBorrowRequestList: websiteUrl + '/api/BorrowRequest/GetBorrowRequest',
+	getBorrowRequestList: websiteUrl + '/api/BorrowRequest/GetRecords',
 	/* 借款申请单据详情 */
 	getItemBorrowRequest: websiteUrl + '/api/BorrowRequest/GetRecords',
 	/* 借款申请冲销明细 */
 	getBorrowRequestRepaymentDetail: websiteUrl + '/api/BorrowRequest/GetRepmentDetailRecords',
+	/* 获取差旅费报销申请列表 */
+	getBusinesstravelReimList: websiteUrl + '/api/BusinessTravelRequest/GetRecords',
 	/* 差旅费报销申请、详情 */
 	getBusinesstravelRequestItemDetail: websiteUrl + '/api/BusinesstravelRequest/GetBusinesstravelRequestDetail',
+	/* 获取还款申请列表 */
+	getpaymentRequestReimList: websiteUrl + '/api/RepaymentRequest/GetRecords',
 	/* 还款申请、详情 */
 	getRepaymentRequestItemDetail: websiteUrl + '/api/RepaymentRequest/GetRepaymentRequestDetail',
 	/* 预支申请、详情 */
 	getAdvancePayRequestItemDetail: websiteUrl + '/api/AdvancePayRequest/GetAdvancePayRequestDetail',
+	/* 获取消耗申请列表 */
+	getDepleteRequestList: websiteUrl + '/api/Deplete/GetRecords',
 	/* 获取我的审核列表 */
 	getApprovalNotesList: websiteUrl + '/api/ApprovalNote/GetApprovalNotes',
 	// 获取可用会议室列表
