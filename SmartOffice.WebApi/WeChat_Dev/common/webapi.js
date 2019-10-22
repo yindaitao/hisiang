@@ -21,6 +21,8 @@ module.exports = {
 	deleteOrg: websiteUrl + '/api/Organization/Delete',
 	/* 获取组织架构列表 */
 	getOrgList: websiteUrl + '/api/Organization/GetOrganizations',
+	/* 获取费用类型列表 */
+	getCostTypeList: websiteUrl + '/api/CostType/GetRecords',
 	/* 获取人员记录 */
 	getUserList: websiteUrl + '/api/User/GetUsers',
 	/* 添加、删除、修改人员记录 */

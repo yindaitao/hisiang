@@ -95,6 +95,12 @@
 		                "navigationBarTitleText": "普通报销申请"
 		            }
 		        },
+				{
+				    "path": "form/form",
+				    "style": {
+				        "navigationBarTitleText": "普通报销申请"
+				    }
+				},
 		        {
 		            "path": "detail/cadetail",
 		            "style": {
