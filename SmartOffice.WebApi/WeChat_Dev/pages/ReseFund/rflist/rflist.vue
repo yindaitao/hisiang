@@ -32,11 +32,15 @@
 						<view class="content padding-tb-sm">
 							<view>
 								<text class="icon-peoplefill text-blue margin-right-xs"></text>
-								{{list.CompanyName}}-{{list.OrganizationName}}-{{list.Creator}}
+								{{list.OrganizationName}}-{{list.Creator}}的{{list.CostTypeName}}
 							</view>
 							<view>
 								<text class="icon-title text-orange"></text>
-								{{list.DocEntry}}-{{list.BorrowTypeName}}&nbsp;&nbsp;RMB:{{list.Amount}}
+								金额:{{list.Amount}}
+							</view>
+							<view>
+								<text class="icon-title text-orange"></text>
+								还款日期:{{list.BackDate}}
 							</view>
 							<view class="text-gray text-sm">
 								<text class="icon-timefill margin-right-xs"></text>
@@ -194,6 +198,8 @@
 						} else {
 							_this.dataList = _cacheList;
 						}
+						console.log("&&&&&&&&&&&&&&&&&&&&&&&777")
+						console.log(_this.dataList)
 					},
 					function(ret) {
 						uni.showToast({
