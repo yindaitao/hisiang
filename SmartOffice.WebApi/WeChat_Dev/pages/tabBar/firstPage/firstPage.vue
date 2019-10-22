@@ -89,40 +89,34 @@
 		methods: {
 			itemClick(e) {
 				switch (e.currentTarget.id) {
-					case "leaveApp":
+					case "GeneralReim":
 						uni.navigateTo({
-							url: "/pages/workorder/wolist/wolist",
-							title: "待处理列表"
+							url: "/pages/GeneralReim/list/general",
+							title: "普通报销申请"
 						});
 						break;
-					case "costReim":
-						uni.navigateTo({
-							url: "/pages/costReim/list/list",
-							title: "费用报销"
-						});
-						break;
-					case "costApp":
-						uni.navigateTo({
-							url: "/pages/costApp/calist/calist",
-							title: "费用申请"
-						});
-						break;
-					case "payApp":
-						uni.navigateTo({
-							url: "/pages/payApp/paform/paform",
-							title: "付费申请"
-						});
-						break;
-					case "ReseFundApp":
+					case "lendmoneyReim":
 						uni.navigateTo({
 							url: "/pages/ReseFund/rflist/rflist",
 							title: "借款申请"
 						});
 						break;
-					case "userlist":
+					case "paymoneyReim":
 						uni.navigateTo({
-							url: "/pages/users/ulist/ulist",
-							title: "用户管理"
+							url: "/pages/paymoneyReim/list/list",
+							title: "还款申请"
+						});
+						break;
+					case "TravellReim":
+						uni.navigateTo({
+							url: "/pages/TravellReim/list/list",
+							title: "差旅费报销申请"
+						});
+						break;
+					case "xiaohaoReim":
+						uni.navigateTo({
+							url: "/pages/xiaohaoReim/list/list",
+							title: "消耗申请"
 						});
 						break;
 					case "deplist":
@@ -283,6 +277,7 @@
 						}
 						_this.iconList = [];
 						resultM.data.forEach(item => {
+							console.log(item)
 							item.children.forEach(_item => {
 								_item.children.forEach(__item => {
 									if (_item.isVisible === "Yes") {

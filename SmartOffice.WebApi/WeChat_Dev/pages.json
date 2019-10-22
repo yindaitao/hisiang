@@ -86,13 +86,47 @@
                 }
             ]
         },
+		{
+		    "root": "pages/GeneralReim",
+		    "pages": [
+		        {
+		            "path": "list/general",
+		            "style": {
+		                "navigationBarTitleText": "普通报销申请"
+		            }
+		        },
+		        {
+		            "path": "detail/cadetail",
+		            "style": {
+		                "navigationBarTitleText": "普通报销申请"
+		            }
+		        }
+		    ]
+		},
+		{
+		    "root": "pages/paymoneyReim",
+		    "pages": [
+		        {
+		            "path": "list/list",
+		            "style": {
+		                "navigationBarTitleText": "普通报销申请"
+		            }
+		        },
+		        {
+		            "path": "detail/detail",
+		            "style": {
+		                "navigationBarTitleText": "普通报销申请"
+		            }
+		        }
+		    ]
+		},
         {
             "root": "pages/ReseFund",
             "pages": [
                 {
                     "path": "rfform/rfform",
                     "style": {
-                        "navigationBarTitleText": "借款申请"
+                        "navigationBarTitleText": "普通报销申请"
                     }
                 },
                 {
@@ -109,6 +143,40 @@
                 }
             ]
         },
+		{
+		    "root": "pages/TravellReim",
+		    "pages": [
+		        {
+		            "path": "list/list",
+		            "style": {
+		                "navigationBarTitleText": "差旅费报销申请"
+		            }
+		        },
+		        {
+		            "path": "detail/detail",
+		            "style": {
+		                "navigationBarTitleText": "差旅费报销申请"
+		            }
+		        }
+		    ]
+		},
+		{
+		    "root": "pages/xiaohaoReim",
+		    "pages": [
+		        {
+		            "path": "list/list",
+		            "style": {
+		                "navigationBarTitleText": "消耗申请"
+		            }
+		        },
+		        {
+		            "path": "detail/detail",
+		            "style": {
+		                "navigationBarTitleText": "消耗申请"
+		            }
+		        }
+		    ]
+		},
         {
             "root": "pages/ApprovalNote",
             "pages": [
