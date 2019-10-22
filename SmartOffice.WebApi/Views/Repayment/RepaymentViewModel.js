@@ -55,31 +55,6 @@ define(['Enumerator', 'RepaymentModel'],
                 }
             });
 
-            //请求基础数据
-            {
-                self.BaseDataDictionaryDetail = ko.observableArray([]);
-                var criteriaDataBase = {
-                    type: "Search",
-                    Parameter: {
-                        Conditions: [
-                            { FieldName: "Code", Operation: "EQUAL", ConditionValue: "RepaymentPayType" }
-                        ]
-                    },
-                    Sort: [
-                        { FieldName: "SortCode", type: "Descending" }
-                    ]
-                };
-                Common.Utilities.ajax("api/DataDictionaryDetail/GetRecordsByCategory", JSON.stringify(criteriaDataBase), function (response) {
-                    if (response.RecordCount >= 1) {
-                        self.BaseDataDictionaryDetail(response.data);
-                        console.log(self.BaseDataDictionaryDetail());
-                    }
-                }, function (error) {
-                    throw error;
-                });
-            };
-
-
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -202,7 +177,7 @@ define(['Enumerator', 'RepaymentModel'],
             //事件处理
             {
                 //完结事件(完结处理)
-                self.finalEvent = function () {                    
+                self.finalEvent = function () {
                     try {
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {

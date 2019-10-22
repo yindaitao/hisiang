@@ -7,8 +7,9 @@ using System.Threading.Tasks;
 using System.Data;
 using SmartOffice.Models;
 using static SmartOffice.Enumerator;
+using MagicBox.BusinessLogic;
 
-namespace MagicBox.BusinessLogic
+namespace SmartOffice
 {
     public class Common
     {
@@ -133,15 +134,11 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="value"></param>
         /// <returns></returns>
-        public static string GetLinkTag(string value)
+        public static string GetApprovalCountString(int? ApprovalCount)
         {
-            var attString = string.Empty;
-            if (string.IsNullOrEmpty(value) == false)
-            {
-                var fileName = value.Split('/').LastOrDefault();
-                attString = "<a target='view_window' href='" + value + "'>" + fileName + "</a>";
-            }
-            return attString;
+            var str = ApprovalCount.HasValue && ApprovalCount.Value > 1 ? $@"第{ApprovalCount.Value.ToString()}次提交审批，请注意;
+" : "";
+            return str;
         }
     }
 }

@@ -124,10 +124,10 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://  case "Search"://根据单据号加载
                                 {
                                     var criteria = {
-                                        type: "Search",
+                                        type: options.Method,
                                         Parameter: {
                                             Conditions: [
                                                 { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
@@ -141,55 +141,6 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                         flagData(true);
                                     }, function (error) {
                                         app.message(error);
-                                    });
-                                }
-                                break;
-                            case "SearchNew"://根据单据号加载
-                                {
-                                    var _criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/BusinessTravelRequest/GetRecords", JSON.stringify(_criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.BusinessTravelRequest, response.data[0], self.BusinessTravelRequest);
-                                            self.BusinessTravelRequest.Approve("No");
-                                            self.BusinessTravelRequest.ApproveStatus(null);
-                                            self.BusinessTravelRequest.Canceled("No");
-                                            self.BusinessTravelRequest.Closed("No");
-                                            self.BusinessTravelRequest.DocStatus("Open");
-                                            self.BusinessTravelRequest._IsApproving("No");
-                                            self.BusinessTravelRequest.FinalState("Waitting");
-                                            self.BusinessTravelRequest.UIStatus("New");
-                                            self.BusinessTravelRequest.OriginalDocEntry(self.BusinessTravelRequest.DocEntry());
-                                            self.BusinessTravelRequest.DocEntry(Common.Utilities.GetMaxDocEntry("BusinessTravelRequest"));
-                                            self.BusinessTravelRequest.DocNum(self.BusinessTravelRequest.DocEntry());
-
-                                            ko.utils.arrayForEach(self.BusinessTravelRequest.BusinessTravelRequestDividingLines(), function (item, index) {
-                                                item.DocEntry(self.BusinessTravelRequest.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-                                            ko.utils.arrayForEach(self.BusinessTravelRequest.BusinessTravelRequestLines(), function (item, index) {
-                                                item.DocEntry(self.BusinessTravelRequest.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-                                            ko.utils.arrayForEach(self.BusinessTravelRequest.BusinessTravelRequestRepaymentLines(), function (item, index) {
-                                                item.DocEntry(self.BusinessTravelRequest.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-
-                                            if (self.BusinessTravelRequest.IsRepaymentBorrow() === "Yes" || self.BusinessTravelRequest.IsRepaymentBorrow() === "Y") {
-                                                self.checkStatus.ischecked(true);
-                                            }
-                                            self.isSave(true);
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
                                     });
                                 }
                                 break;

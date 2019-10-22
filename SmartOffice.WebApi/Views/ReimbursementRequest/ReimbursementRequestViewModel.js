@@ -114,10 +114,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default:// case "Search"://根据单据号加载
                                 {
                                     var criteria = {
-                                        type: "Search",
+                                        type: options.Method,
                                         Parameter: {
                                             Conditions: [
                                                 { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
@@ -131,58 +131,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         flagData(true);
                                     }, function (error) {
                                         app.message(error);
-                                    });
-                                }
-                                break;
-                            case "SearchNew"://根据单据号加载
-                                {
-                                    var _criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(_criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
-                                            self.ReimbursementRequest.Approve("No");
-                                            self.ReimbursementRequest.ApproveStatus(null);
-                                            self.ReimbursementRequest.Canceled("No");
-                                            self.ReimbursementRequest.Closed("No");
-                                            self.ReimbursementRequest.DocStatus("Open");
-                                            self.ReimbursementRequest._IsApproving("No");
-                                            self.ReimbursementRequest.FinalState("Waitting");
-                                            self.ReimbursementRequest.UIStatus("New");
-                                            self.ReimbursementRequest.OriginalDocEntry(self.ReimbursementRequest.DocEntry());
-                                            self.ReimbursementRequest.DocEntry(Common.Utilities.GetMaxDocEntry("ReimbursementRequest"));
-                                            self.ReimbursementRequest.DocNum(self.ReimbursementRequest.DocEntry());
-
-                                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (item, index) {
-                                                item.DocEntry(self.ReimbursementRequest.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-                                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (item, index) {
-                                                item.DocEntry(self.ReimbursementRequest.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-                                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestLines(), function (item, index) {
-                                                item.DocEntry(self.ReimbursementRequest.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-
-
-                                            if (self.ReimbursementRequest.IsRepaymentBorrow() === "Yes" || self.ReimbursementRequest.IsRepaymentBorrow() === "Y") {
-                                                self.checkStatus.ischecked(true);
-                                            }
-                                            if (self.ReimbursementRequest.Code() === "QCFY") {
-                                                self.isSelectVehicleManent(true);
-                                            }
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
                                     });
                                 }
                                 break;

@@ -30,8 +30,7 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.BusienssObjectHtml = "Views/BorrowRequest/BorrowRequest.html";
 
                 var content = string.Empty;
-                var approveCount = entity.ApprovalCount == null ? "" : $"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;" +
-                    $"";
+                var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
                 //审核内容
                 content = $@"{approveCount}借款申请：{entity.DocEntry.ToString()};
 还款日期：{entity.BackDate.Value.ToString("yyyy-MM-dd")}

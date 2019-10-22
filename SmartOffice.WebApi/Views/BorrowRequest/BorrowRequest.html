@@ -50,19 +50,17 @@
                                 <!-- /ko -->
                                 <!-- /ko -->
                                 <!-- ko if: BorrowRequest.ApproveStatus()==='Rejected'&&(BorrowRequest.Closed()==='No' && BorrowRequest.DocStatus()==='Open') -->
-                                <span class="label label-danger label-tag-lg">已拒绝</span>
+                                <span class="label label-warning label-tag-lg">已拒绝</span>
                                 <span data-bind="text:BorrowRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!-- ko if:BorrowRequest.FinalState()==='Finish' -->
                                 <span class="label label-success label-tag-lg">已结案</span>
                                 <span data-bind="text:BorrowRequest.ApproveComments"></span>
                                 <!-- /ko -->
+                                <!--ko if:BorrowRequest.ApprovalCount()>=2 -->
+                                <span class="label label-warning label-tag-lg">第<span data-bind="text:BorrowRequest.ApprovalCount()"></span>次审批</span>
+                                <!-- /ko -->
                             </div>
-                            <!--ko if:BorrowRequest.ApprovalCount()>=2 -->
-                            <div class="col-sm-3">
-                                <span class="label label-warning label-tag-lg">财务作废后<span data-bind="text:BorrowRequest.ApprovalCount()"></span>次审批</span>
-                            </div>
-                            <!-- /ko -->
                         </div>
                         <hr>
                         <div class="row" data-bind="allDisable:OrderDisable">
@@ -109,6 +107,27 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-2">
+                                            <label class="control-label">借款金额</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-text input-xs isnumber" type="text" placeholder="借款金额" data-bind="value:BorrowRequest.Amount,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">支付方式</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <div class="input-class">
+                                                <select id="_payType" class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:BorrowRequest.PayType
+                                                        ,optionsCaption:'请选择'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
                                             <label class="control-label">所属公司</label>
                                         </div>
                                         <div class="col-sm-10">
@@ -129,27 +148,6 @@
                                                                    ,bindTitle:'所属部门'
                                                                    ,selectEvent:selectDepartmentEvent.bind(BorrowRequest,BorrowRequest,null)
                                                                    ,changedEvent:changeDepartmentEvent.bind(BorrowRequest,BorrowRequest)"></my-inputselectbox>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">借款金额</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <input class="form-control input-text input-xs isnumber" type="text" placeholder="借款金额" data-bind="value:BorrowRequest.Amount,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">支付方式</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <div class="input-class">
-                                                <select id="_payType" class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code'
-                                                        ,value:BorrowRequest.PayType
-                                                        ,optionsCaption:'请选择'" />
                                             </div>
                                         </div>
                                     </div>

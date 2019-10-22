@@ -29,16 +29,17 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.BusienssObjectHtml = "Views/BusinessTravelRequest/BusinessTravelRequest.html";
 
 
-                var ReimbursementType = entity.ReimbursementType;
+                var ReimbursementType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emReimbursementType), entity.ReimbursementType);
 
                 #region wechat message template
-                var approveCount = entity.ApprovalCount == null ? "" : $@"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;
-";
+                var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
+                var days = entity.Days <= 0 ? "" : ";出差天数：" + entity.Days.ToString() + "天";
+                var AllowanceAmount = entity.AllowanceAmount <= 0 ? "" : ";补助金额：" + entity.AllowanceAmount.ToString() + ";";
                 //审核内容
                 var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
-报销类型：{ReimbursementType}
-费用明细：{entity.CostTypeName}
+报销类型：{ReimbursementType}费用明细：{entity.CostTypeName}
+出差事由：{entity.Reasons}{days}{AllowanceAmount}
 金额：{entity.Amount.ToString()}
 备注：{entity.Remarks}
 申请人：{entity.Creator}

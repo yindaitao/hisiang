@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static MagicBox.BusinessLogic.Common;
+using static SmartOffice.Common;
 
 namespace SmartOffice.BusinessLogic
 {
