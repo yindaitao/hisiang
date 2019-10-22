@@ -368,7 +368,7 @@ namespace MagicBox.Controllers
         /// <param name="entity"></param>
         private void Follow(string qrscene, WeChatMessage entity)
         {
-            if (qrscene.StartsWith("qrscene_follow:"))
+            if (qrscene.StartsWith("qrscene_follow:") || qrscene.StartsWith("follow:"))
             {
                 var str = qrscene.Split(':')[1];
                 int userId;
@@ -584,20 +584,7 @@ namespace MagicBox.Controllers
             }
 
         }
-        /// <summary>
-        /// 把整型类型转为时间
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        private DateTime ConvertDateTime(long value)
-        {
-            //设置初始时间
-            DateTime start = new DateTime(1970, 1, 1);
-
-            //根据记录开始时间的秒数，计算时间
-            DateTime datetime = start.AddSeconds(value);
-            return datetime;
-        }
+    
         /// <summary>
         /// 程序执行时间测试
         /// </summary>

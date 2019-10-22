@@ -20,14 +20,33 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += BusinessTravelRequestManager_ApproveObjectEvent;
         }
 
-        private void BusinessTravelRequestManager_ApproveObjectEvent(BusinessTravelRequest diEntity, FlowEntity approveNote)
+        private void BusinessTravelRequestManager_ApproveObjectEvent(BusinessTravelRequest entity, FlowEntity flowEntity)
         {
             try
             {
-                approveNote.BusinessObjectName = "BusinessTravelRequest";
-                approveNote.BusinessObjectType = "BusinessTravelRequestViewModel";
-                approveNote.BusienssObjectHtml = "Views/BusinessTravelRequest/BusinessTravelRequest.html";
+                flowEntity.BusinessObjectName = "BusinessTravelRequest";
+                flowEntity.BusinessObjectType = "BusinessTravelRequestViewModel";
+                flowEntity.BusienssObjectHtml = "Views/BusinessTravelRequest/BusinessTravelRequest.html";
 
+
+                var ReimbursementType = entity.ReimbursementType;
+
+                #region wechat message template
+                var approveCount = entity.ApprovalCount == null ? "" : $@"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;
+";
+                //审核内容
+                var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
+报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
+报销类型：{ReimbursementType}
+费用明细：{entity.CostTypeName}
+金额：{entity.Amount.ToString()}
+备注：{entity.Remarks}
+申请人：{entity.Creator}
+所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
+提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}
+";
+                #endregion
+                flowEntity.RequestContent = content;
             }
             catch (Exception ex)
             {

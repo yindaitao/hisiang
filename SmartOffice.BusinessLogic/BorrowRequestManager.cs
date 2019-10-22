@@ -25,10 +25,15 @@ namespace SmartOffice.BusinessLogic
         {
             try
             {
+                flowEntity.BusinessObjectName = "BorrowRequest";
+                flowEntity.BusinessObjectType = "BorrowRequestViewModel";
+                flowEntity.BusienssObjectHtml = "Views/BorrowRequest/BorrowRequest.html";
+
                 var content = string.Empty;
-                var approveCount = entity.ApprovalCount == null ? "" : $"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;";
+                var approveCount = entity.ApprovalCount == null ? "" : $"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;" +
+                    $"";
                 //审核内容
-                content = $@"消耗申请：{entity.DocEntry.ToString()};{approveCount}
+                content = $@"{approveCount}借款申请：{entity.DocEntry.ToString()};
 还款日期：{entity.BackDate.Value.ToString("yyyy-MM-dd")}
 费用类型：{entity.CostTypeName}
 备注：{entity.Remarks}

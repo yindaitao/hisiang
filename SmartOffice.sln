@@ -78,6 +78,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 		DataStructures\MagicBox.System\Report.xml = DataStructures\MagicBox.System\Report.xml
 		DataStructures\MagicBox.System\Role.xml = DataStructures\MagicBox.System\Role.xml
 		DataStructures\MagicBox.System\User.xml = DataStructures\MagicBox.System\User.xml
+		DataStructures\MagicBox.System\WMTemplate.xml = DataStructures\MagicBox.System\WMTemplate.xml
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26A07B-431F-4FB6-965C-E97791938F66}"

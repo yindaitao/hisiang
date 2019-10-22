@@ -222,6 +222,8 @@
     <Compile Include="Vat\Vat.cs" />
     <Compile Include="VehicleManagement\IVehicleManagement.cs" />
     <Compile Include="VehicleManagement\VehicleManagement.cs" />
+    <Compile Include="MagicBox.System\WMTemplate\IWMTemplate.cs" />
+    <Compile Include="MagicBox.System\WMTemplate\WMTemplate.cs" />
     <Compile Include="WorkRecord\IWorkRecord.cs" />
     <Compile Include="WorkRecord\WorkRecord.cs" />
     <Compile Include="WriteOffForBorrow\IWriteOffForBorrow.cs" />

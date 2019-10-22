@@ -26,17 +26,22 @@ namespace SmartOffice.BusinessLogic
         {
             try
             {
+
+                flowEntity.BusinessObjectName = "RepaymentRequest";
+                flowEntity.BusinessObjectType = "RepaymentRequestViewModel";
+                flowEntity.BusienssObjectHtml = "Views/RepaymentRequest/RepaymentRequest.html";
+
                 var content = string.Empty;
-                var approveCount = entity.ApprovalCount == null ? "" : $"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;";
+                var approveCount = entity.ApprovalCount == null ? "" : $"第{entity.ApprovalCount.Value.ToString()}次提交审批，请注意;" +
+                    $"";
                 //审核内容
-                content = $@"还款申请：{entity.DocEntry.ToString()};{approveCount}
+                content = $@"{approveCount}还款申请：{entity.DocEntry.ToString()};
 还款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
 金额：{entity.Amount.ToString()}
 备注：{entity.Remarks}
 申请人：{entity.Creator}
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
 提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}
-{MagicBox.BusinessLogic.Common.GetLinkTag(entity.Attachments)}
 ";
                 flowEntity.RequestContent = content;
 
