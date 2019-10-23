@@ -1,6 +1,6 @@
 <template>
     <view>
-        <custom>我的审批列表</custom>
+		<callback :baseEntry="from" :backFrom="backFrom">我的审批列表</callback>
         <scroll-view
             id="_tabBar"
             ref="_tabBar"
@@ -222,15 +222,19 @@
 </template>
 
 <script>
+	import callback from "../components/callback/callback.vue";
 import uniLoadMore from "@/components/uni-load-more/uni-load-more.vue";
 import fabTag from "@/components/uni-fab-tag/uni-fab-tag.vue";
 export default {
     components: {
         uniLoadMore,
-        fabTag
+        fabTag,
+		callback
     },
     data() {
         return {
+			backFrom:"ApprovalNoteList",
+			from:"",
             index: 0,
             picker: ["姓名", "审单号", "单据号"],
             CustomBar: this.CustomBar,
@@ -938,6 +942,7 @@ export default {
         }
     },
     onLoad(e) {
+		this.from = JSON.parse(e.data).from
         //#ifdef MP-WEIXIN
         const query = wx.createSelectorQuery();
         query.select("#_tabBar").boundingClientRect();

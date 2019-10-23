@@ -1,6 +1,6 @@
 <template>
     <view>
-        <callback>{{appNote.BusinessTypeName}} - {{appNote.BusinessOrderNo}}</callback>
+        <callback :baseEntry="from" :backFrom="backFrom">{{appNote.BusinessTypeName}} - {{appNote.BusinessOrderNo}}</callback>
         <!-- 单据信息 -->
         <view>
             <view class="cu-bar bg-white solid-bottom solid-top">
@@ -104,18 +104,6 @@
                 </view>
             </view>
         </view>
-		<view v-if="from !== 'ApprovalNoteList'">
-		    <view class="cu-bar bg-white solid-bottom solid-top">
-		        <view class="action">
-		            <button
-		                class='cu-btn bg-green shadow margin-left-sm'
-		                @click="tofirstPage()"
-		            >进入首页</button>
-		        </view>
-		    </view>
-		</view>
-		
-
     </view>
 </template>
 
@@ -127,6 +115,7 @@ export default {
     },
     data() {
         return {
+			backFrom:"ApprovalHandle",
             appNote: {}, //审批记录
             appStages: [], //审批步骤
             isOrder: true,
@@ -203,13 +192,6 @@ export default {
                 }
             });
         },
-		tofirstPage(){
-			setTimeout(()=>{
-				uni.reLaunch({
-					url: "/pages/tabBar/firstPage/firstPage"
-				});
-			},3000)
-		},
         getApprovalStages(DocEntry) {
             var _this = this;
             //请求审批流程数据

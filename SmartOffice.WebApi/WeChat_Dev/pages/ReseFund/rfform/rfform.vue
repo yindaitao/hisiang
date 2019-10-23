@@ -225,7 +225,12 @@ export default {
                 Remarks: "",
                 invoicetext: "",
 				BackDate:this.getDate({
-				format: true
+				format: true,
+				CostTypeCode:"",
+				CostTypeName:"",
+				InvOrganizationCode:"",
+				InvOrganizationName: "",
+				InvCompanyId :"",
 			}),
                 pics: [],
 				CostType: [],
@@ -422,6 +427,11 @@ export default {
                 //_this.itemData.BorrowTypeCode=_this.BaseBorrowType[_this.indexBorrowType].BorrowTypeCode;
                 _this.itemData.PayType = _this.itemData.PayType;
 				_this.itemData.BackDate = _this.itemData.BackDate;
+				_this.itemData.CostTypeCode = _this.itemData.CostTypeCode;
+				_this.itemData.CostTypeName = _this.itemData.CostTypeName;
+				_this.itemData.InvOrganizationCode = uni.getStorageSync("JSUserInfo").OrganizationCode;
+				_this.itemData.InvOrganizationName=uni.getStorageSync("JSUserInfo").OrganizationName;
+				_this.itemData.InvCompanyId = uni.getStorageSync("JSUserInfo").CompanyId,
                 _this.itemData.UIStatus = "Modify";
                 ajaxJSON = _this.itemData;
             } else {
@@ -442,6 +452,11 @@ export default {
                     CompanyId: uni.getStorageSync("JSUserInfo").CompanyId,
                     PayType: _this.itemData.PayType,
 					BackDate: _this.itemData.BackDate,
+					CostTypeCode: _this.itemData.CostTypeCode,
+					CostTypeName: _this.itemData.CostTypeName,
+					InvOrganizationCode: uni.getStorageSync("JSUserInfo").OrganizationCode,
+					InvOrganizationName: uni.getStorageSync("JSUserInfo").OrganizationName,
+					InvCompanyId:uni.getStorageSync("JSUserInfo").CompanyId,
                     AccountNumber: _this.itemData.AccountNumber,
                     AcceptingUnit: _this.itemData.AcceptingUnit,
                     //BorrowTypeCode:_this.BaseBorrowType[_this.indexBorrowType].BorrowTypeCode,
