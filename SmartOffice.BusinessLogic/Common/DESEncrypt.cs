@@ -17,6 +17,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="Text"></param>
         /// <returns></returns>
+        [Obsolete]
         public string Encrypt(string Text)
         {
             return Encrypt(Text, key);
@@ -56,6 +57,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="Text"></param>
         /// <returns></returns>
+        [Obsolete]
         public string Decrypt(string Text)
         {
             if (!string.IsNullOrEmpty(Text))
@@ -67,12 +69,14 @@ namespace MagicBox.BusinessLogic
                 return "";
             }
         }
+
         /// <summary> 
         /// 解密数据 
         /// </summary> 
         /// <param name="Text"></param> 
         /// <param name="sKey"></param> 
         /// <returns></returns> 
+        [Obsolete]
         public string Decrypt(string Text, string sKey)
         {
             DESCryptoServiceProvider des = new DESCryptoServiceProvider();
