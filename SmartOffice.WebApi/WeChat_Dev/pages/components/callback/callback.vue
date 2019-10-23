@@ -18,6 +18,7 @@
 			return {
 				StatusBar: this.StatusBar,
 				CustomBar: this.CustomBar,
+				baseEntrys:null,
 			};
 		},
 		props: {
@@ -36,6 +37,7 @@
 			back() {
 				if (this.backFrom === "ApprovalNoteList") {
 					if (this.baseEntry === "firstPage") {
+						 // && this.baseEntrys === null
 						console.log("ApprovalNoteList  返回上一层")
 						//返回到上一层页面
 						uni.navigateBack({
@@ -50,6 +52,7 @@
 					}
 				} else if (this.backFrom === "ApprovalHandle") {
 					if (this.baseEntry === "ApprovalNoteList") {
+						// && this.baseEntrys === null
 						console.log("ApprovalHandle  返回上一层")
 						//返回到上一层页面
 						uni.navigateBack({
@@ -62,15 +65,14 @@
 							url: "/pages/ApprovalNote/ApprovalNoteList"
 						});
 					}
-				} else {
-
-				}
+				} 
 			}
 		},
 		onLoad(e) {
-			// if (e.hasOwnProperty("data")) {
-			//     this.baseEntry = e.data;
-			// }
+			if (e.hasOwnProperty("data")) {
+			    this.baseEntrys = e.data;
+				console.log(this.baseEntrys)
+			}
 		}
 	};
 </script>
