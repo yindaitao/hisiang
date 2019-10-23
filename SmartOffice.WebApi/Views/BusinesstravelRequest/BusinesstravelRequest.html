@@ -9,59 +9,47 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">差旅费报销申请</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">差旅报销申请</h4>
                 </div>
                 <div class="viewform-body small">
                     <div class="BusinessTravelRequest-frame">
                         <div class="row">
-                            <!--ko if:BusinessTravelRequest.Canceled()==='No'-->
-                            <div class="col-sm-9">
-                                <!-- ko if:(BusinessTravelRequest.Approve()==="Yes"&&BusinessTravelRequest.ApproveStatus()==='Rejected') -->
+                            <div class="col-sm-6">
+                                <!--ko if:BusinessTravelRequest.Canceled()!=='Yes'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <!-- ko if:BusinessTravelRequest.Approve()==='No'||Common.Utilities.isEmpty(BusinessTravelRequest.Approve())||(BusinessTravelRequest.Approve()==='Yes'&&BusinessTravelRequest.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave()&&!canEditData()">保 存</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
-                                <!-- ko if:(BusinessTravelRequest.Approve()==="Yes"&&BusinessTravelRequest.ApproveStatus()==='Approved') -->
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印申请单张贴发票</button>
                                 <!-- /ko -->
                             </div>
-                            <!-- /ko -->
-                            <!--ko if:BusinessTravelRequest.Canceled()==='Yes'-->
-                            <div class="col-sm-9"></div>
-                            <!-- /ko -->
-                            <div class="col-sm-3">
+                            <div class="col-sm-6 text-right">
                                 <!-- ko if:(BusinessTravelRequest.Canceled()==='Yes'||BusinessTravelRequest.FinalState()==='Delete')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:(BusinessTravelRequest.Approve()==="Yes"&&BusinessTravelRequest.FinalState()==='Waitting') -->
-                                <!-- ko if:BusinessTravelRequest.Approve()==="Yes" &&BusinessTravelRequest.ApproveStatus()==='Pending'&&BusinessTravelRequest._IsApproving()!='Yes'-->
-                                <span class="label label-info label-tag-lg">待审核</span>
-                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
-                                    <span class="glyphicon glyphicon-paperclip"></span>
-                                </button>
-                                <!-- /ko -->
-                                <!-- ko if:BusinessTravelRequest.Approve()==='Yes'&&BusinessTravelRequest.ApproveStatus()==='Pending'&&BusinessTravelRequest._IsApproving()==='Yes' -->
+                                <!--ko if:BusinessTravelRequest.Canceled()==='No'-->
+                                <!-- ko if:BusinessTravelRequest.Approve()==='Yes'&&BusinessTravelRequest.ApproveStatus()==='Pending'-->
                                 <span class="label label-info label-tag-lg">审批中</span>
                                 <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
                                     <span class="glyphicon glyphicon-paperclip"></span>
                                 </button>
                                 <!-- /ko -->
-                                <!-- ko if: (BusinessTravelRequest.Closed()==='Yes' && BusinessTravelRequest.DocStatus()==='Close')-->
-                                <span class="label label-success label-tag-lg">审批完成</span>
+                                <!-- ko if:BusinessTravelRequest.Approve()==='Yes'&&BusinessTravelRequest.ApproveStatus()==='Approved'&&BusinessTravelRequest.Closed()==='Yes'&&BusinessTravelRequest.DocStatus()==='Close'&&BusinessTravelRequest.FinalState()!=='Finish'-->
                                 <span data-bind="text:BusinessTravelRequest.ApproveComments"></span>
-                                <!-- /ko -->
+                                <span class="label label-success label-tag-lg">审批通过，等待财务付款</span>
                                 <!-- /ko -->
                                 <!-- ko if: BusinessTravelRequest.ApproveStatus()==='Rejected'&&(BusinessTravelRequest.Closed()==='No' && BusinessTravelRequest.DocStatus()==='Open') -->
-                                <span class="label label-danger label-tag-lg">已拒绝</span>
+                                <span class="label label-warning label-tag-lg">已拒绝</span>
                                 <span data-bind="text:BusinessTravelRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!-- ko if:BusinessTravelRequest.FinalState()==='Finish' -->
-                                <span class="label label-success label-tag-lg">已结案<span data-bind="text:RepaymentRequest.PayDate"></span></span>
+                                <span class="label label-success label-tag-lg">已结案<span data-bind="text:BusinessTravelRequest.PayDate"></span></span>
                                 <span data-bind="text:BusinessTravelRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!--ko if:BusinessTravelRequest.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:BusinessTravelRequest.ApprovalCount()"></span>次审批</span>
+                                <!-- /ko -->
                                 <!-- /ko -->
                             </div>
                         </div>
@@ -113,7 +101,7 @@
                                                 <label class="control-label">报销类型</label>
                                             </div>
                                             <div class="col-sm-6">
-                                                <div class="input-class">
+                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BusinessTravelRequest.ReimbursementType())}">
                                                     <select class="form-control input-xs"
                                                             data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
                                                                 optionsValue:'Code',
