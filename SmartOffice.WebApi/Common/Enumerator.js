@@ -5,6 +5,12 @@ define();
 //绑定到下拉列表框
 var Enumerator = {
 
+    //单据还款状态
+    emItemStatus: ko.observableArray([
+        { Code: "Open", Name: "未清", },
+        { Code: "Close", Name: "已清", },
+    ]),
+
     //金额数量管理
     emAdvanceType: ko.observableArray([
         { Code: "Amount", Name: "金额", },
