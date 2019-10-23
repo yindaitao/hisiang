@@ -28,7 +28,7 @@ namespace SmartOffice.BusinessLogic
             var sql = $@"Select SUM(ISNULL(T0.OpenAmount,0)) OpenAmount
                         From Borrow T0
 	                        INNER JOIN BorrowRequest T1 On T0.BaseType = T1.ObjType And T0.BaseEntry = T1.DocEntry
-                        where T0.Canceled = 'N'
+                        where T0.Canceled = 'N' And ISNULL(T0.IsPettyCash,'N') = 'N'
 	                        And T1.CreatorId = {currentUserId}";
             var parser = new BusinessObjectParser();
             var result = parser.ExecuteScalar(sql);
@@ -71,6 +71,12 @@ namespace SmartOffice.BusinessLogic
             con.FieldName = "FinalState";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = "F";
+            con.Relationship = Relationship.AND;
+
+            con = cri.Conditions.New();
+            con.FieldName = "IsPettyCash";
+            con.Operation = emOperateSymbol.NOT_EQUAL;
+            con.ConditionValue = "Y";
             con.Relationship = Relationship.AND;
 
             return GetRecordsForCompany(cri, currentUserId);

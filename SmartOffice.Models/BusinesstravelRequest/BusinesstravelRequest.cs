@@ -416,26 +416,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 业务伙伴编码
-        /// </summary>
-        [PropertyMapping(FieldName = "BPCode", DbType = typeof(String))]
-        public System.String BPCode
-        {
-            get { return this.GetPropertyValue<System.String>("BPCode"); }
-            set { this.SetPropertyValue<System.String>("BPCode", value); }
-        }
-        
-        /// <summary>
-        /// 业务伙伴名称
-        /// </summary>
-        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
-        public System.String BPName
-        {
-            get { return this.GetPropertyValue<System.String>("BPName"); }
-            set { this.SetPropertyValue<System.String>("BPName", value); }
-        }
-        
-        /// <summary>
         /// 开户银行
         /// </summary>
         [PropertyMapping(FieldName = "Bank", DbType = typeof(String))]

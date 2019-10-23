@@ -23,18 +23,6 @@ define(['Enumerator', 'ReimbursementModel'],
             //有需要保存的数据
             self.isSave = myModel.Status;
 
-            //是否有复核权限
-            self.iscfo = ko.observable(false);
-            if (app.user.isCFO() === "Yes" || app.user.userType() === "Manager") {
-                self.iscfo(true);
-            }
-
-            //是否是超管
-            self.isManager = ko.observable(false);
-            if (app.user.userType() === "Manager") {
-                self.isManager(true);
-            }
-
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
@@ -67,24 +55,7 @@ define(['Enumerator', 'ReimbursementModel'],
                 writeOffAmountTotal: ko.observable(0)
             }
 
-
-            //是否复核
-            self.IsInspectAgainFlag = ko.observable(false);
-            self.IsInspectAgainFlag.subscribe(function (val) {
-                if (self.Reimbursement.IsInspectAgain() === "No" || self.Reimbursement.IsInspectAgain() === "N") {
-                    if (val) {
-                        app.message("确定复核?", "YesNo", function (result) {
-                            if (result) {
-                                //app.BusinessTravelClose(args);
-                                self.DoInspectAgain();
-                            }
-                            else {
-                                self.IsInspectAgainFlag(false);
-                            }
-                        });
-                    }
-                }
-            });
+            var flagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -124,92 +95,7 @@ define(['Enumerator', 'ReimbursementModel'],
                     /*-------------------------------------------------------------*/
 
                     //初始化数据
-                    {
-                        var flagData = ko.observable(false);
-                        switch (options.Method) {
-                            case "New"://创建新订单
-                                {
-                                    CreateNewObject(myModel.Reimbursement, "", self.Reimbursement);
-
-                                    flagData(true);
-                                }
-                                break;
-                            case "Search"://根据单据号加载
-                                {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/Reimbursement/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.Reimbursement, response.data[0], self.Reimbursement);
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
-                                }
-                                break;
-                            case "SearchNew"://根据单据号加载
-                                {
-                                    var _criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/Reimbursement/GetRecords", JSON.stringify(_criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.Reimbursement, response.data[0], self.Reimbursement);
-                                            self.Reimbursement.Approve("No");
-                                            self.Reimbursement.Canceled("No");
-                                            self.Reimbursement.Closed("No");
-                                            self.Reimbursement.DocStatus("Open");
-                                            self.Reimbursement._IsApproving("No");
-                                            self.Reimbursement.FinalState("Waitting");
-                                            self.Reimbursement.UIStatus("New");
-                                            self.Reimbursement.OriginalDocEntry(self.Reimbursement.DocEntry());
-                                            self.Reimbursement.DocEntry(Common.Utilities.GetMaxDocEntry("Reimbursement"));
-                                            self.Reimbursement.DocNum(self.Reimbursement.DocEntry());
-
-                                            ko.utils.arrayForEach(self.Reimbursement.ReimbursementDividingLines(), function (item, index) {
-                                                item.DocEntry(self.Reimbursement.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-                                            ko.utils.arrayForEach(self.Reimbursement.ReimbursementRepaymentLines(), function (item, index) {
-                                                item.DocEntry(self.Reimbursement.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-                                            ko.utils.arrayForEach(self.Reimbursement.ReimbursementLines(), function (item, index) {
-                                                item.DocEntry(self.Reimbursement.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-
-
-                                            if (self.Reimbursement.IsRepaymentBorrow() === "Yes" || self.Reimbursement.IsRepaymentBorrow() === "Y") {
-                                                self.checkStatus.ischecked(true);
-                                            }
-                                            if (self.Reimbursement.Code() === "QCFY") {
-                                                self.isSelectVehicleManent(true);
-                                            }
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
-                                }
-                                break;
-                        }
-
-
-                    }
-
+                    dataloading();
 
 
                     //gridView 加载数据状态
@@ -220,9 +106,6 @@ define(['Enumerator', 'ReimbursementModel'],
                         if (flagData() === true && State === false && State2 === false && State3 === false) {
                             if (self.Reimbursement.Canceled() === "Yes"//单据已取消
                                 || self.Reimbursement.DocStatus() === "Close"//单据已关闭
-                                || self.Reimbursement.FinalState() === 'Finish'//单据审批完成
-                                || (self.Reimbursement.UIStatus() !== "New"
-                                    && self.Reimbursement.UIStatus() === "Orignal")//进入审核并且示被拒绝
                             ) {
                                 self.OrderDisable(true);
                             } else {
@@ -303,6 +186,25 @@ define(['Enumerator', 'ReimbursementModel'],
                     app.message(e);
                 }
             };
+            var dataloading = function () {
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/Reimbursement/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.Reimbursement, response.data[0], self.Reimbursement);
+                    }
+                    flagData(true);
+                }, function (error) {
+                    flagData(false);
+                    app.message(error);
+                });
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -1431,7 +1333,7 @@ define(['Enumerator', 'ReimbursementModel'],
                                     primaryKey: "VatName",
                                     init: {
                                         fields: [
-                                            { name: "Name", description: "名称", width: 100 },
+                                            { name: "Name", description: "名称", width: 180 },
                                             { name: "Rate", description: "税率", width: 80 },
                                             { name: "Code", description: "代码", width: 60 },
                                         ]
