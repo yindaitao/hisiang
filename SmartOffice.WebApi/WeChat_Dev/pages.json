@@ -118,6 +118,12 @@
 		                "navigationBarTitleText": "还款申请"
 		            }
 		        },
+				{
+				    "path": "form/form",
+				    "style": {
+				        "navigationBarTitleText": "还款申请"
+				    }
+				},
 		        {
 		            "path": "detail/detail",
 		            "style": {

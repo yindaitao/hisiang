@@ -79,6 +79,8 @@ module.exports = {
 	getBusinesstravelReimList: websiteUrl + '/api/BusinessTravelRequest/GetRecords',
 	/* 差旅费报销申请、详情 */
 	getBusinesstravelRequestItemDetail: websiteUrl + '/api/BusinesstravelRequest/GetBusinesstravelRequestDetail',
+	/* 还款申请最大编号 */
+	maxNumpaymentRequest: websiteUrl + '/api/RepaymentRequest/GetMaxDocEntry',
 	/* 获取还款申请列表 */
 	getpaymentRequestReimList: websiteUrl + '/api/RepaymentRequest/GetRecords',
 	/* 还款申请、详情 */

@@ -243,7 +243,11 @@ export default {
     onLoad(e) {
         try {
 			this.from = JSON.parse(e.data).from;
-            this.getApprovalNoteData(JSON.parse(e.data).DocEntry);
+			if(this.from !==null){
+				this.getApprovalNoteData(JSON.parse(e.data).DocEntry);
+			}else{
+				this.getApprovalNoteData(e.data);
+			}
             return false;
             //获取
         } catch (e) {
