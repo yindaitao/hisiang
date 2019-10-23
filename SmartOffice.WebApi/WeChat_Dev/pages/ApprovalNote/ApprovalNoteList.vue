@@ -652,44 +652,56 @@ export default {
                 case "ReimbursementRequest": //报销申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                            "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+								DocEntry: item.DocEntry,
+								from: "ApprovalNoteList"
+							})
                     });
                     break;
                 case "BusinesstravelRequest": //差旅报销申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                           "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+                           	DocEntry: item.DocEntry,
+                           	from: "ApprovalNoteList"
+                           })
                     });
                     break;
                 case "BorrowRequest": //借款申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                            "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+                            	DocEntry: item.DocEntry,
+                            	from: "ApprovalNoteList"
+                            })
                     });
                     break;
                 case "RepaymentRequest": //还款申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                           "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+                           	DocEntry: item.DocEntry,
+                           	from: "ApprovalNoteList"
+                           })
                     });
                     break;
                 case "AdvancePayRequest": //预支费用申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                           "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+                           	DocEntry: item.DocEntry,
+                           	from: "ApprovalNoteList"
+                           })
                     });
                     break;
                 default:
                     //其他类型的申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                            "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+                            	DocEntry: item.DocEntry,
+                            	from: "ApprovalNoteList"
+                            })
                     });
                     break;
             }
