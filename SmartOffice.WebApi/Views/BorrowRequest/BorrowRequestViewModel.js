@@ -230,26 +230,26 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                             return false;
                         }
                         if (Common.Utilities.isEmpty(self.BorrowRequest.CostTypeName())) {
-                            app.message("请输选择费用类型");
+                            app.message("请选择费用类型");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.BorrowRequest.BackDate())) {
-                            app.message("请输选择还款日期");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.BorrowRequest.InvCompanyName())) {
-                            app.message("请输选择所属公司");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.BorrowRequest.InvOrganizationName())) {
-                            app.message("请输选择所属部门");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.BorrowRequest.CostTypeName())) {
-                            app.message("请输选择费用类型");
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.IsPettyCash()) === false && self.BorrowRequest.IsPettyCash() === "Yes" && Common.Utilities.isEmpty(self.BorrowRequest.PettyCashCode())) {
+                            app.message("请选择借款到哪个备用金账户");
                             return false;
                         }
 
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.BackDate())) {
+                            app.message("请选择还款日期");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.InvCompanyName())) {
+                            app.message("请选择所属公司");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.InvOrganizationName())) {
+                            app.message("请选择所属部门");
+                            return false;
+                        }
                         Common.Utilities.ajax("api/BorrowRequest/Save", ko.toJSON(self.BorrowRequest),
                             //执行成功
                             function (response) {

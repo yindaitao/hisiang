@@ -29,15 +29,10 @@
                                 <!-- /ko -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!--ko if:Borrow.IsInspectAgain()==='Yes'-->
-                                <span>
-                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-Yes'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:Borrow.IsInspectAgain
-                                                      ,bindTitle:'已复核'
-                                                      ,enable:OrderDisable()===false">
-                                    </my-inputcheckbox>
-                                    <span>复核人:<span data-bind="text:Borrow.InspectUserName()"></span></span>
-                                </span>
+                                <div class="checkbox-custom checkbox-default">
+                                    <input id="InspectAgainBox2" disabled type="checkbox" checked="checked" />
+                                    <label for="InspectAgainBox2">已复核</label>&nbsp;&nbsp;复核人:<span data-bind="text:Borrow.InspectUserName()"></span>
+                                </div>
                                 <!--/ko-->
                                 <!-- /ko -->
                             </div>
@@ -232,13 +227,18 @@
                                         </div>
                                         <div class="col-sm-4">
                                             <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:Borrow.VoucherNo,valueUpdate:'afterkeydown'" />
+                                                <input class="form-control input-text input-xs" type="text" placeholder="凭证号"
+                                                       data-bind="value:Borrow.VoucherNo,valueUpdate:'afterkeydown'
+                                                       ,css:{requireVerification:Common.Utilities.isEmpty(Borrow.VoucherNo())}" />
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
-                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-PayDate',
-                                                       bindField:Borrow.PayDate,bindTitle:'处理日期'">
-                                            </my-inputdatebox>
+                                            <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(Borrow.PayDate())}">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-PayDate'
+                                                             ,bindField:Borrow.PayDate,bindTitle:'处理日期'
+                                                             ">
+                                                </my-inputdatebox>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="row">
@@ -246,11 +246,15 @@
                                             <label class="control-label">受理账户</label>
                                         </div>
                                         <div class="col-sm-10">
-                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                            <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(Borrow.BankCode())}">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                         ,bindField:Borrow.BankName
                                                                         ,bindTitle:'受理账户'
                                                                         ,selectEvent:selectedBankNameEvent.bind(null,null)
-                                                                        ,changedEvent:changeBankNameEvent"></my-inputselectbox>
+                                                                        ,changedEvent:changeBankNameEvent
+                                                                        ">
+                                                </my-inputselectbox>
+                                            </div>
                                         </div>
                                     </div>
                                     <!-- ko if:OtherCash()===false -->

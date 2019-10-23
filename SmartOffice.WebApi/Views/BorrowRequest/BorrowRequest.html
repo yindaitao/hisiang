@@ -152,7 +152,7 @@
                                             <label class="control-label">备用金账户</label>
                                         </div>
                                         <div class="col-sm-9">
-                                            <div class="input-class">
+                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BorrowRequest.PettyCashCode())}">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:BorrowRequest.PettyCashName
                                                                    ,bindTitle:'备用金账户'
