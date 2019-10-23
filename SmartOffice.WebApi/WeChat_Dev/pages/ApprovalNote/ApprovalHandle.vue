@@ -84,6 +84,7 @@
                         placeholder-class='placeholder'
                         :class="textareaAValue?'value':''"
                         @input="textareaAInput"
+						:value="textareaAValue"
                     ></textarea>
                 </view>
             </view>
@@ -103,6 +104,17 @@
                 </view>
             </view>
         </view>
+		<view v-if="from !== 'ApprovalNoteList'">
+		    <view class="cu-bar bg-white solid-bottom solid-top">
+		        <view class="action">
+		            <button
+		                class='cu-btn bg-green shadow margin-left-sm'
+		                @click="tofirstPage()"
+		            >进入首页</button>
+		        </view>
+		    </view>
+		</view>
+		
 
     </view>
 </template>
@@ -118,7 +130,9 @@ export default {
             appNote: {}, //审批记录
             appStages: [], //审批步骤
             isOrder: true,
-            isFlow: true
+            isFlow: true,
+			from: "",
+			textareaAValue:"",
         };
     },
     methods: {
@@ -189,6 +203,13 @@ export default {
                 }
             });
         },
+		tofirstPage(){
+			setTimeout(()=>{
+				uni.reLaunch({
+					url: "/pages/tabBar/firstPage/firstPage"
+				});
+			},3000)
+		},
         getApprovalStages(DocEntry) {
             var _this = this;
             //请求审批流程数据
@@ -239,7 +260,8 @@ export default {
     },
     onLoad(e) {
         try {
-            this.getApprovalNoteData(e.data);
+			this.from = JSON.parse(e.data).from;
+            this.getApprovalNoteData(JSON.parse(e.data).DocEntry);
             return false;
             //获取
         } catch (e) {
