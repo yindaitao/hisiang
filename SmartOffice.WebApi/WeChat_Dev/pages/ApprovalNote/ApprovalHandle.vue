@@ -84,6 +84,7 @@
                         placeholder-class='placeholder'
                         :class="textareaAValue?'value':''"
                         @input="textareaAInput"
+						:value="textareaAValue"
                     ></textarea>
                 </view>
             </view>
@@ -130,7 +131,8 @@ export default {
             appStages: [], //审批步骤
             isOrder: true,
             isFlow: true,
-			from: ""
+			from: "",
+			textareaAValue:"",
         };
     },
     methods: {
