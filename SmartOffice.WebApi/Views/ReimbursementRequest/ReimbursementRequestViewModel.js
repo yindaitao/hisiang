@@ -207,7 +207,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     }
                                     self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                                    sumAvgAmount += avgAmount
+                                    sumAvgAmount += avgAmount;
                                 }
                             }
 

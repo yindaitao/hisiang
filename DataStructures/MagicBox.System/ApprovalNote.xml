@@ -89,7 +89,7 @@
     </Table>
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="ApprovalNote" ObjectName="审批记录" TableName="ApprovalNote" NameSpace="ApprovalNote" IsLog="Yes">
+    <Object ObjectType="Document" ObjectCode="ApprovalNote" ObjectName="审批" TableName="ApprovalNote" NameSpace="ApprovalNote" IsLog="Yes">
       <ChildTables>
       </ChildTables>
     </Object>

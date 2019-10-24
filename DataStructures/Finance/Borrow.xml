@@ -123,7 +123,7 @@
     </Table>
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="Borrow" ObjectName="费用支出" TableName="Borrow" NameSpace="Borrow" IsLog="Yes">
+    <Object ObjectType="Document" ObjectCode="Borrow" ObjectName="借款单" TableName="Borrow" NameSpace="Borrow" IsLog="Yes">
       <ChildTables>
       </ChildTables>
     </Object>

@@ -14,50 +14,33 @@
                 <div class="viewform-body small">
                     <div class="BusinessTravel-frame">
                         <div class="row">
-                            <!--ko if:(BusinessTravel.IsInspectAgain()==='No'||BusinessTravel.IsInspectAgain()===''||BusinessTravel.IsInspectAgain()===undefined)&&iscfo()&&BusinessTravel.Canceled()!=='Yes'-->
-                            <div class="col-sm-9">
+                            <div class="col-sm-6">
+                                <!--复核操作控制-->
+                                <!--ko if:(BusinessTravel.IsInspectAgain()==='No'||BusinessTravel.IsInspectAgain()===''||BusinessTravel.IsInspectAgain()===undefined)&&BusinessTravel.Canceled()!=='Yes'-->
                                 <!-- ko if:(BusinessTravel.Closed()==='No' && BusinessTravel.DocStatus()==='Open'&&BusinessTravel.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:saveEvent">保存</button>
+                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:saveEvent,enable:isSave">保存</button>
+                                <button type="button" class="btn btn-warning  btn-sm" data-bind="click:DoInspectAgain">复核</button>
                                 <!-- /ko -->
-                                &nbsp;&nbsp;&nbsp;&nbsp;
-                                <div class="checkbox-custom checkbox-default">
-                                    <input id="InspectAgainBox" name="InspectAgainBox" type="checkbox" data-bind="checked:IsInspectAgainFlag,attr:{disabled:IsInspectAgainFlag}" /><label for="InspectAgainBox">复核</label>
-                                </div>
-
-                            </div>
-                            <!-- /ko -->
-                            <!--ko if:(BusinessTravel.IsInspectAgain()==='No'||BusinessTravel.IsInspectAgain()===''||BusinessTravel.IsInspectAgain()===undefined)&&!iscfo()&&BusinessTravel.Canceled()!=='Yes'-->
-                            <div class="col-sm-9">
-                                <div class="checkbox-custom checkbox-default">
-                                    <input id="InspectAgainBox1" name="InspectAgainBox1" disabled type="checkbox" /><label for="InspectAgainBox1">未复核</label>
-                                </div>
-                            </div>
-                            <!-- /ko -->
-                            <!--ko if:BusinessTravel.Canceled()==='Yes'-->
-                            <div class="col-sm-9"></div>
-                            <!--/ko-->
-                            <!--ko if:BusinessTravel.IsInspectAgain()==='Yes'-->
-                            <div class="col-sm-9">
-
+                                <!-- /ko -->
+                                <!--ko if:BusinessTravel.IsInspectAgain()==='Yes'-->
                                 <!-- ko if:(BusinessTravel.Closed()==='No' && BusinessTravel.DocStatus()==='Open'&&BusinessTravel.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!--ko if:BusinessTravel.IsInspectAgain()==='Yes'-->
-                                &nbsp;&nbsp;
                                 <div class="checkbox-custom checkbox-default">
                                     <input id="InspectAgainBox2" disabled type="checkbox" checked="checked" />
                                     <label for="InspectAgainBox2">已复核</label>&nbsp;&nbsp;复核人:<span data-bind="text:BusinessTravel.InspectUserName()"></span>
                                 </div>
                                 <!--/ko-->
+                                <!-- /ko -->
                             </div>
-                            <!-- /ko -->
-                            <div class="col-sm-3">
+                            <div class="col-sm-6 text-right">
                                 <!-- ko if:BusinessTravel.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:BusinessTravel.Canceled()==="No" -->
+                                <!-- ko if:BusinessTravel.Canceled()==="No"&&BusinessTravel.IsInspectAgain()==='Yes' -->
                                 <!-- ko if: (BusinessTravel.Closed()==='No' && BusinessTravel.DocStatus()==='Open')-->
                                 <span class="label label-success label-tag-lg">未完结</span>
                                 <!-- /ko -->
@@ -69,6 +52,7 @@
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:BusinessTravel.ApprovalCount()"></span>次审批</span>
                                 <!-- /ko -->
                             </div>
+
                         </div>
                         <hr>
                         <div class="row" data-bind="allDisable:OrderDisable">
@@ -271,8 +255,8 @@
                                             <label class="control-label">从哪里付</label>
                                         </div>
                                         <div class="col-sm-9">
-                                            <div class="input-class">
-                                                <select id="_payType" class="form-control input-xs"
+                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BusinessTravel.PaymentType())}">
+                                                <select class="form-control input-xs"
                                                         data-bind="options:Enumerator.emPaymentType
                                                             ,optionsText:'Name',optionsValue:'Code'
                                                             ,value:BusinessTravel.PaymentType
@@ -287,13 +271,17 @@
                                         </div>
                                         <div class="col-sm-4">
                                             <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="凭证号" data-bind="value:BusinessTravel.VoucherNo,valueUpdate:'afterkeydown'" />
+                                                <input class="form-control input-text input-xs" type="text" placeholder="凭证号"
+                                                       data-bind="value:BusinessTravel.VoucherNo,valueUpdate:'afterkeydown'
+                                                       ,css:{requireVerification:Common.Utilities.isEmpty(BusinessTravel.VoucherNo())}" />
                                             </div>
                                         </div>
                                         <div class="col-sm-5">
-                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                            <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(BusinessTravel.PayDate())}">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
                                                        bindField:BusinessTravel.PayDate,bindTitle:'处理日期'">
-                                            </my-inputdatebox>
+                                                </my-inputdatebox>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="row">
@@ -301,11 +289,13 @@
                                             <label class="control-label">受理账户</label>
                                         </div>
                                         <div class="col-sm-9">
-                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                            <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(BusinessTravel.BankName())}">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                         ,bindField:BusinessTravel.BankName
                                                                         ,bindTitle:'受理账户'
                                                                         ,selectEvent:selectedBankNameEvent.bind(null,null)
                                                                         ,changedEvent:changeBankNameEvent"></my-inputselectbox>
+                                            </div>
                                         </div>
                                     </div>
                                     <!-- ko if:OtherCash()===false -->
@@ -367,14 +357,8 @@
                                 <!--报销明细-->
                                 <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active">
                                     <div class="panel-tab">
-
                                         <!--长途交通费用-->
                                         <div class="row">
-                                            <div class="row">
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-                                            </div>
-                                            <hr />
                                             <div id="HtmlStringTemplate-gridview" class="BusinessTravelLines-gridview">
                                                 <table>
                                                     <thead>
@@ -477,12 +461,7 @@
                                         </div>
                                         <hr />
                                         <!--其他费用-->
-                                        <div class="row">
-                                            <div class="row">
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent1">添加行</button>
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent1">删除行</button>
-                                            </div>
-                                            <hr />
+                                        <div class="row">                                        
                                             <div id="HtmlStringTemplate-gridview1" class="BusinessTravelLines-gridview">
                                                 <table>
                                                     <thead>
@@ -505,7 +484,8 @@
                                                                                    ,bindField:ReimbursementTypeName
                                                                                    ,bindTitle:'费用名称'
                                                                                    ,selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
+                                                                                   ,changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="80">
@@ -519,7 +499,8 @@
                                                                                    ,bindField:VatName
                                                                                    ,bindTitle:'发票类型'
                                                                                    ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)">
+                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
@@ -550,12 +531,7 @@
                                 <!--冲销明细-->
                                 <div id="HtmlStringTemplate-Stages-tabinfo" class="tab-pane fade" data-bind="visible:BusinessTravel.IsRepaymentBorrow() === 'Yes'">
                                     <div class="panel-tab">
-                                        <div class="row">
-                                            <div class="row">
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent2">添加行</button>
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent2">删除行</button>
-                                            </div>
-                                            <hr />
+                                        <div class="row">                                      
                                             <div id="HtmlStringTemplate-gridview2" class="BusinessTravelRepaymentLines-gridview">
                                                 <table>
                                                     <thead>
@@ -655,6 +631,7 @@
                                                                                    ,bindTitle:'选择公司'
                                                                                    ,selectEvent:$parent.selectLineCompanyEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeLineCompanyEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false
                                                                                    ">
                                                                 </my-inputselectbox>
                                                             </td>
@@ -664,6 +641,7 @@
                                                                                    ,bindTitle:'选择部门'
                                                                                    ,selectEvent:$parent.selectLineDepartmentEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeLineDepartmentEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false
                                                                                    ">
                                                                 </my-inputselectbox>
                                                             </td>
@@ -673,6 +651,7 @@
                                                                                    ,bindTitle:'选择人员'
                                                                                    ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeUserEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false
                                                                                    ">
                                                                 </my-inputselectbox>
                                                             </td>
@@ -685,7 +664,8 @@
                                                             <td width="120">
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1)
                                                                                  ,bindField:DocDate
-                                                                                 ,bindTitle:'分摊日期'">
+                                                                                 ,bindTitle:'分摊日期'
+                                                                                 ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputdatebox>
                                                             </td>
                                                         </tr>
