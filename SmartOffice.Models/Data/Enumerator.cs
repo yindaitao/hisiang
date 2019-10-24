@@ -486,6 +486,29 @@ namespace SmartOffice
 
         }
 
+
+        /// <summary>
+        /// 请假单位
+        /// </summary>
+        public enum emLeaveDate
+        {
+
+            [Value("H")]
+            [Description("小时")]
+            Hour,
+
+            [Value("D")]
+            [Description("天")]
+            Day,
+
+            [Value("W")]
+            [Description("周")]
+            Week,
+
+            [Value("M")]
+            [Description("月")]
+            Month,
+        }
     }
 }
 

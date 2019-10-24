@@ -55,11 +55,11 @@ namespace SmartOffice.Models
         /// 请假时长
         /// </summary>
         System.Decimal  LeaveHours { get; set; }
-        
+
         /// <summary>
         /// 请假时长文字
         /// </summary>
-        System.String  LeaveHoursText { get; set; }
+        Enumerator.emLeaveDate LeaveHoursText { get; set; }
         
         /// <summary>
         /// 请假类型
