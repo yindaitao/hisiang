@@ -317,9 +317,11 @@
     <Content Include="Views\HolidayType\HolidayType.css" />
     <Content Include="Views\HolidayType\HolidayTypeList.html" />
     <Content Include="Views\HolidayType\HolidayTypeListViewModel.js" />
+    <Content Include="Views\Leave\Leave.css" />
     <Content Include="Views\Leave\Leave.html" />
     <Content Include="Views\Leave\LeaveList.html" />
     <Content Include="Views\Leave\LeaveListViewModel.js" />
+    <Content Include="Views\Leave\LeaveViewModel.js" />
     <Content Include="Views\Models\DepleteDetailsModel.js" />
     <Content Include="Views\Models\DepleteModel.js" />
     <Content Include="Views\Models\HolidayTypeModel.js" />

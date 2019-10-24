@@ -255,4 +255,11 @@ var Enumerator = {
         { Code: "Audio", Name: "电话", },
     ]),
 
+    //请假单位
+    emLeaveDate: ko.observableArray([
+        { Code: "Hour", Name: "小时" },
+        { Code: "Day", Name: "天" },
+        { Code: "Week", Name: "周" },
+        { Code: "Month", Name: "月" }
+    ]),
 }

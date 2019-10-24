@@ -1,6 +1,7 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.WebApi;
 using SmartOffice.BusinessLogic;
+using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,6 +33,46 @@ namespace SmartOffice.WebApi.Controllers
             catch (Exception ex)
             {
                 throw ex;
+            }
+        }
+
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [Route("api/Leave/Save")]
+        [HttpPost]
+        public WebApiResponse Save(Leave Entity)
+        {
+            try
+            {
+                var manager = new LeaveManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        /// <summary>
+        /// 获取单据下一个编号
+        /// </summary>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpGet]
+        [Route("api/Leave/GetMaxDocEntry")]
+        public int GetMaxDocEntry()
+        {
+            try
+            {
+                var manager = new LeaveManager();
+                return manager.GetMaxDocEntry();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
             }
         }
     }
