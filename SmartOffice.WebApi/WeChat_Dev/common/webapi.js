@@ -75,6 +75,8 @@ module.exports = {
 	getItemBorrowRequest: websiteUrl + '/api/BorrowRequest/GetRecords',
 	/* 借款申请冲销明细 */
 	getBorrowRequestRepaymentDetail: websiteUrl + '/api/BorrowRequest/GetRepmentDetailRecords',
+	/* 差旅费报销申请最大编号 */
+	maxNumBusinessTravelRequest: websiteUrl + '/api/BusinessTravelRequest/GetMaxDocEntry',
 	/* 获取差旅费报销申请列表 */
 	getBusinesstravelReimList: websiteUrl + '/api/BusinessTravelRequest/GetRecords',
 	/* 差旅费报销申请、详情 */

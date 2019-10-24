@@ -114,7 +114,7 @@
 				<view class="cu-form-group">
 					<view class="title">费用类型</view>
 					<picker @change="bindPickerChange2" :value="indexCostType" :range="CostType">
-						<view class="picker">{{CostType[indexCostType].Name}}</view>
+						<view class="picker">{{CostType[indexCostType]}}</view>
 					</picker>
 				</view>
                 <view class="cu-form-group">
@@ -198,7 +198,8 @@ export default {
             editflag: false,
             showPicker: false,
             themeColor: "",
-			CostType:[],
+			CostType:["请选择"],
+			CostTypeList: [],
 			indexCostType: 0,
 
             /*图片*/
@@ -233,7 +234,6 @@ export default {
 				InvCompanyId :"",
 			}),
                 pics: [],
-				CostType: [],
 				CostTypeCode:"",
 				CostTypeName:""
             },
@@ -383,8 +383,12 @@ export default {
 		},
 		bindPickerChange2: function(e) {
 			this.indexCostType = e.target.value;
-			this.itemData.CostTypeCode = this.CostType[this.indexCostType].Code;
-			this.itemData.CostTypeName = this.CostType[this.indexCostType].Name;
+			for(var i in this.CostTypeList){
+				if(this.CostType[this.indexCostType] === this.CostTypeList[i].Name){
+					this.itemData.CostTypeCode = this.CostTypeList[i].Code;
+					this.itemData.CostTypeName = this.CostType[this.indexCostType];
+				}
+			}
 		},
 		getCostType:async function(){
 			var ajaxJSON={
@@ -407,10 +411,8 @@ export default {
 				if(res.data.RecordCount>0)
 				{
 					res.data.data.forEach(item =>{
-						this.CostType.push({
-							Name:item.Name,
-							Code:item.Code
-						})
+						this.CostType.push(item.Name)
+						this.CostTypeList.push(item)
 					})
 				}
 				
