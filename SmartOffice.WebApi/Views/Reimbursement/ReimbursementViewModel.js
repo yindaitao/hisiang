@@ -186,12 +186,14 @@ define(['Enumerator', 'ReimbursementModel'],
                     app.message(e);
                 }
             };
-            var dataloading = function () {
+
+            var dataloading = function (value) {
+                var docEntry = value ? value : options.baseObject.DocEntry();
                 var criteria = {
                     type: "Search",
                     Parameter: {
                         Conditions: [
-                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry }
                         ]
                     }
                 };
@@ -291,8 +293,6 @@ define(['Enumerator', 'ReimbursementModel'],
                                 self.Reimbursement.Closed("Yes");
                                 self.Reimbursement.DocStatus("Close");
                                 self.Reimbursement.FinalState("Finish");
-                                self.Reimbursement.UpdatorId(app.user.userId());
-                                self.Reimbursement.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Reimbursement.UIStatus("Modify");
                                 self.saveEvent();
                             }
@@ -471,30 +471,43 @@ define(['Enumerator', 'ReimbursementModel'],
                 //执行保存
                 self.DoSave = function () {
 
+                    //子对象删除行处理
+                    DeleteDataList.forEach(function (line) {
+                        self.Reimbursement.ReimbursementLines().push(line);
+                    });
+                    DeleteDataList2.forEach(function (line) {
+                        self.Reimbursement.ReimbursementRepaymentLines().push(line);
+                    });
+                    DeleteDataList3.forEach(function (line) {
+                        self.Reimbursement.ReimbursementDividingLines().push(line);
+                    });
+
                     Common.Utilities.ajax("api/Reimbursement/Save", ko.toJSON(self.Reimbursement),
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
-                                Common.Utilities.InitNewObject(myModel.Reimbursement, response.data, self.Reimbursement);
+                                console.log("保存");
+
                                 if (options.Method === "Search") {
-                                    app.loading(false);
-                                    self.isSave(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                 }
                                 else {
-                                    options.Models.splice(0, 0, new myModel.Reimbursement(response.data));
+                                    options.Models.splice(0, 0, new myModel.Borrow(response.data));
                                     self.isSave(false);
                                 }
-                                toastr.success('保存成功!'); app.loading(false);
-                                if (options.callback) {
-                                    options.callback();
-                                }
+                                toastr.success('保存成功!');
+                                app.loading(false);
                             }
                             else {
                                 app.message(response.data);
                             }
+                            dataloading();
                         },
                         //执行错误
                         function (e) {
+                            dataloading();
                             app.message(e);
                         }
                     );
@@ -524,7 +537,7 @@ define(['Enumerator', 'ReimbursementModel'],
                 };
 
 
-                //上传文件
+                //银行水单上传文件
                 self.uploadComplatedEvent = function (fileObject) {
                     try {
                         console.log(fileObject);
@@ -548,6 +561,231 @@ define(['Enumerator', 'ReimbursementModel'],
                     }
                 }
 
+
+                //分摊报销功能按钮
+                {
+                    self.EditText = ko.observable(0);
+                    self.EditCount3 = function () {
+                        if (Common.Validate.isDouble(self.EditText())) {
+                            app.message("输入内容的格式不正确"); return false;
+                        }
+                        ko.utils.arrayForEach(self.Reimbursement.ReimbursementDividingLines(), function (item, index) {
+                            item.Count(self.EditText());
+                        });
+                    };
+                    self.EditAmount3 = function () {
+                        if (Common.Validate.isDouble(self.EditText())) {
+                            app.message("输入内容的格式不正确"); return false;
+                        }
+                        ko.utils.arrayForEach(self.Reimbursement.ReimbursementDividingLines(), function (item, index) {
+                            item.Amount(self.EditText());
+                        });
+                    };
+                    self.EditDate3 = function () {
+                        if (Common.Validate.IsDate(self.EditText())) {
+                            app.message("输入内容的格式不正确"); return false;
+                        }
+                        ko.utils.arrayForEach(self.Reimbursement.ReimbursementDividingLines(), function (item, index) {
+                            item.DocDate(self.EditText());
+                        });
+                    };
+
+                    //分摊明细选择组织机构
+                    self.selectOrganizationEvent = function () {
+                        try {
+
+                            app.loading(true);
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    ],
+                                },
+                            };
+
+                            Common.Utilities.ajax("api/Organization/GetOrganizationTree", JSON.stringify(criteria), function (result) {
+                                var organizationUser = ko.mapping.fromJS(result);
+
+                                var args = {
+                                    init: {
+                                        title: "组织机构",
+                                        data: {
+                                            organizationUser: organizationUser,
+                                        },
+                                        htmlContent: htmlContent
+                                    },
+                                    bindEventHandle: {
+                                        confirm: function () {
+                                            var thisSelf = this;
+                                            var element = $(treeId + ".tree .selectedItem");
+                                            var line = ko.dataFor(element[0]);
+
+                                            Common.Utilities.ajax("api/User/GetUserListForOrganization", JSON.stringify(line.code()),
+                                                function (res) {
+                                                    if (res.RecordCount > 0) {
+                                                        var avgAmount = (self.Reimbursement.Amount() / res.RecordCount).Digits2();
+                                                        var sumAvgAmount = 0.0;
+                                                        //自动添加行
+                                                        ko.utils.arrayForEach(res.data, function (item, index) {
+                                                            if (res.RecordCount === (index + 1)) {
+                                                                avgAmount = (self.Reimbursement.Amount() - sumAvgAmount).Digits2();
+                                                            }
+                                                            self.ReimbursementLineGridView3.addRow({
+                                                                DocEntry: self.Reimbursement.DocEntry(),
+                                                                LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                                                VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                                                InvCompanyCode: item.CompanyId,
+                                                                InvCompanyName: item.CompanyName,
+                                                                InvOrganizationCode: item.OrganizationCode,
+                                                                InvOrganizationName: item.OrganizationName,
+                                                                UserId: item.UserId,
+                                                                UserName: item.UserName,
+                                                                Count: 1,
+                                                                Amount: avgAmount,
+                                                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                                                UIStatus: "New"
+                                                            });
+                                                            sumAvgAmount += avgAmount;
+                                                        });
+                                                    }
+
+                                                },
+                                                function (err) {
+                                                    app.message(err);
+                                                });
+
+                                            thisSelf.closing();
+                                        },
+                                        cancel: function () {
+                                            var thisSelf = this;
+                                            thisSelf.closing();
+                                        }
+                                    }
+                                };
+                                Common.message.ShowCustomer(app, args);
+
+                            }, function (error) {
+                                app.message(error);
+                            });
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //excel导入功能
+                    self.excelImportToGridView3Event = function (files, gridViewId) {
+                        try {
+                            var file = files[0];
+                            var reader = new FileReader();
+
+                            reader.onload = function (e) {
+                                try {
+                                    var data = e.target.result;
+
+                                    var wb = XLSX.read(btoa(Common.Utilities.fixdata(data)), {//手动转化
+                                        type: 'base64'
+                                    });
+                                    app.loading(true);
+                                    //wb.SheetNames[0]是获取Sheets中第一个Sheet的名字
+                                    //wb.Sheets[Sheet名]获取第一个Sheet的数据
+                                    self.cn = 0;
+                                    var dataList = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+                                    var recordCount = dataList.length;
+                                    for (var i = 0; i < recordCount; i++) {
+                                        var line = dataList[i];
+                                        if (Common.Utilities.isEmpty(line["公司"])) {
+                                            app.message("EXCEL表中不存在【公司】数据列，请检查");
+                                            return;
+                                        }
+                                        if (Common.Utilities.isEmpty(line["部门"])) {
+                                            app.message("EXCEL表中不存在【部门】数据列，请检查");
+                                            return;
+                                        }
+                                        if (Common.Utilities.isEmpty(line["姓名"])) {
+                                            app.message("EXCEL表中不存在【姓名】数据列，请检查");
+                                            return;
+                                        }
+
+                                        var newLine = self.ReimbursementLineGridView3.addRow({
+                                            DocEntry: self.Reimbursement.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                            VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
+                                            Count: line["数量"],
+                                            Amount: line["金额"],
+                                            DocDate: line["分摊日期"],
+                                            UIStatus: "New"
+                                        });
+
+                                        var InvCompanyName = line["公司"];
+                                        var InvOrganizationName = line["部门"];
+                                        var UserName = line["姓名"];
+
+                                        var conditions = [
+                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                            { FieldName: "CompanyName", Operation: "CONTAIN", ConditionValue: InvCompanyName, Relationship: "AND" },
+                                            { FieldName: "OrganizationName", Operation: "CONTAIN", ConditionValue: InvOrganizationName, Relationship: "AND" },
+                                            { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: UserName, Relationship: "AND" },
+                                        ];
+                                        //获取分支机构
+                                        var criteria = {
+                                            type: "Search",
+                                            Parameter: {
+                                                LoadChildren: "NoLoad",
+                                                Conditions: conditions
+                                            }
+                                        };
+                                        var requestData = {
+                                            newLine: newLine,
+                                            RecordCount: recordCount
+                                        };
+                                        Common.Utilities.ajaxWithData("api/User/GetUsers", criteria, requestData, function (response, requestData) {
+                                            if (response.RecordCount >= 1) {
+                                                requestData.newLine.InvCompanyCode(response.data[0].CompanyId);
+                                                requestData.newLine.InvCompanyName(response.data[0].CompanyName);
+                                                requestData.newLine.InvOrganizationCode(response.data[0].OrganizationCode);
+                                                requestData.newLine.InvOrganizationName(response.data[0].OrganizationName);
+                                                requestData.newLine.UserId(response.data[0].UserId);
+                                                requestData.newLine.UserName(response.data[0].UserName);
+                                                self.cn++;
+                                                if (requestData.RecordCount === self.cn) {
+                                                    app.loading(false);
+                                                }
+                                            }
+                                        }, function (e) {
+                                            app.message(e);
+                                        });
+                                    }
+                                }
+                                catch (e) {
+                                    app.message(e);
+                                }
+                            };
+
+                            reader.onloadend = function (arg1) {
+                                console.log(arg1);
+
+                            }
+
+                            reader.readAsArrayBuffer(file);
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+
+                    }
+
+                }
 
             }
 

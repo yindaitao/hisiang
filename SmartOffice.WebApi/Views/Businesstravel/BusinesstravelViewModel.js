@@ -23,37 +23,8 @@ define(['Enumerator', 'BusinessTravelModel'],
             //有需要保存的数据
             self.isSave = myModel.Status;
 
-            //是否有复核权限
-            self.iscfo = ko.observable(false);
-            if (app.user.isCFO() === "Yes" || app.user.userType() === "Manager") {
-                self.iscfo(true);
-            }
-
-            //是否是超管
-            self.isManager = ko.observable(false);
-            if (app.user.userType() === "Manager") {
-                self.isManager(true);
-            }
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
-
-            //是否复核
-            self.IsInspectAgainFlag = ko.observable(false);
-            self.IsInspectAgainFlag.subscribe(function (val) {
-                if (self.BusinessTravel.IsInspectAgain() === "No" || self.BusinessTravel.IsInspectAgain() === "N") {
-                    if (val) {
-                        app.message("确定复核?", "YesNo", function (result) {
-                            if (result) {
-                                //app.BusinessTravelClose(args);
-                                self.DoInspectAgain();
-                            }
-                            else {
-                                self.IsInspectAgainFlag(false);
-                            }
-                        });
-                    }
-                }
-            });
 
             //收款核销
             self.BusinessTravel = new myModel.BusinessTravel({});
@@ -70,16 +41,6 @@ define(['Enumerator', 'BusinessTravelModel'],
             //借款余额
             self.borrowBalance = ko.observable(0);
 
-            //标记审批阶段可以修改数据
-            self.canEditData = ko.observable(false);
-            self.ApproveFlag = ko.observable(false);
-            if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                self.isSave(true);
-                self.canEditData(true);
-                self.OrderDisable(false);
-                self.ApproveFlag(options.ApproveFlag);
-            }
-
             //合计计算
             self.sum = {
                 //分摊明细数量
@@ -95,6 +56,8 @@ define(['Enumerator', 'BusinessTravelModel'],
                 //还款金额
                 writeOffAmountTotal: ko.observable(0)
             }
+
+            var flagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -141,51 +104,9 @@ define(['Enumerator', 'BusinessTravelModel'],
                     }
 
                     /*-------------------------------------------------------------*/
+
                     //初始化数据
-                    {
-                        var flagData = ko.observable(false);
-
-                        switch (options.Method) {
-                            case "New"://创建新订单
-                                {
-                                    CreateNewObject(myModel.BusinessTravel, "", self.BusinessTravel);
-
-                                    flagData(true);
-                                }
-                                break;
-                            case "Search"://根据单据号加载
-                                {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/BusinessTravel/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.BusinessTravel, response.data[0], self.BusinessTravel);
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        app.message(error);
-                                    });
-                                }
-                                break;
-                        }
-
-                        var borrowBalanceflagData = ko.observable(false);
-                        //获取借款余额
-                        Common.Utilities.ajax("api/Borrow/GetBorrowBalance", JSON.stringify(""), function (response) {
-                            self.borrowBalance(response.data);
-                            borrowBalanceflagData(true);
-                        }, function (error) {
-                            app.message(error);
-                        });
-
-                    }
-
+                    dataloading();
 
                     //gridView 加载数据状态
                     ko.computed(function () {
@@ -193,20 +114,11 @@ define(['Enumerator', 'BusinessTravelModel'],
                         var State1 = self.BusinessTravelLineGridView1.loading();
                         var State2 = self.BusinessTravelLineGridView2.loading();
                         var State3 = self.BusinessTravelLineGridView3.loading();
-                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State1 === false && State2 === false && State3 === false) {
+                        if (flagData() === true && State === false && State1 === false && State2 === false && State3 === false) {
                             if (self.BusinessTravel.Canceled() === "Yes"//单据已取消
                                 || self.BusinessTravel.DocStatus() === "Close"//单据已关闭
-                                || (self.BusinessTravel.DocStatus() === "Open"
-                                    && self.BusinessTravel.Approve() === "Yes"
-                                    && self.BusinessTravel.ApproveStatus() !== "Rejected")
-                                || (self.BusinessTravel.UIStatus() !== "New"
-                                    && self.BusinessTravel.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                || self.ApproveFlag()
                             ) {
                                 self.OrderDisable(true);
-                                if (self.canEditData() && !self.ApproveFlag()) {
-                                    self.OrderDisable(false);
-                                }
                             } else {
                                 self.OrderDisable(false);
 
@@ -245,12 +157,35 @@ define(['Enumerator', 'BusinessTravelModel'],
                             }
 
                             //分摊明细
+                            var rc = 0;
+                            for (var i in self.BusinessTravel.BusinessTravelDividingLines()) {
+                                var line = self.BusinessTravel.BusinessTravelDividingLines()[i];
+
+                                if (rc === (index + 1)) {
+                                    avgAmount = (self.BusinessTravel.Amount() - sumAvgAmount).Digits2();
+                                }
+                                if (line.UIStatus() !== "Delete") {
+                                    rc++;
+                                }
+                            }
+                            var avgAmount = (self.BusinessTravel.Amount() / rc).Digits2();
+                            var sumAvgAmount = 0.0;
+                            var index = 0;
                             for (var i in self.BusinessTravel.BusinessTravelDividingLines()) {
                                 var line = self.BusinessTravel.BusinessTravelDividingLines()[i];
                                 console.log("line computed BusinessTravelDividingLines");
                                 if (line.UIStatus() !== "Delete") {
+                                    index++;
+
+                                    if (rc === index) {
+                                        avgAmount = (self.BusinessTravel.Amount() - sumAvgAmount).Digits2();
+                                    }
+                                    if (self.BusinessTravel.ShareType() === "All") {
+                                        line.Amount(avgAmount);
+                                    }
                                     self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                    sumAvgAmount += avgAmount;
                                 }
                             }
 
@@ -287,6 +222,27 @@ define(['Enumerator', 'BusinessTravelModel'],
                 }
             };
 
+            var dataloading = function (value) {
+                var docEntry = value ? value : options.baseObject.DocEntry();
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/BusinessTravel/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.BusinessTravel, response.data[0], self.BusinessTravel);
+                    }
+                    flagData(true);
+                }, function (error) {
+                    flagData(false);
+                    app.message(error);
+                });
+            }
+
             //关闭
             self.closing = function (data, event) {
                 var args = {
@@ -303,46 +259,6 @@ define(['Enumerator', 'BusinessTravelModel'],
                     app.BusinessTravelClose(args);
                 }
             };
-
-            //新对象初始化赋值
-            var CreateNewObject = function (jsModel, data, bindUIModel) {
-                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
-                bindUIModel.UIStatus("New");
-                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("BusinessTravel"));
-                bindUIModel.CreatorId(app.user.userId());
-                bindUIModel.Creator(app.user.userName());
-                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-
-                bindUIModel.CompanyId(app.user.company());
-                bindUIModel.CompanyName(app.user.companyname());
-                bindUIModel.OrganizationCode(app.user.organization());
-                bindUIModel.OrganizationName(app.user.organizationname());
-
-                bindUIModel.InvCompanyId(app.user.company());
-                bindUIModel.InvCompanyName(app.user.companyname());
-                bindUIModel.InvOrganizationCode(app.user.organization());
-                bindUIModel.InvOrganizationName(app.user.organizationname());
-
-
-                var criteria = {
-                    type: "Search",
-                    Parameter: {
-                        Conditions: [
-                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            { FieldName: "Type", Operation: "EQUAL", ConditionValue: "F", Relationship: "AND" },
-                        ]
-                    }
-                };
-                //获取借款余额
-                var res = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
-                if (res.RecordCount >= 1) {
-                    bindUIModel.CostTypeCode(res.data[0].Code);
-                    bindUIModel.CostTypeName(res.data[0].Name);
-                }
-
-            };
-
 
             //事件处理
             {
@@ -521,26 +437,28 @@ define(['Enumerator', 'BusinessTravelModel'],
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
-                                Common.Utilities.InitNewObject(myModel.BusinessTravel, response.data, self.BusinessTravel);
+                                console.log("保存");
+
                                 if (options.Method === "Search") {
-                                    app.loading(false);
-                                    self.isSave(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                 }
                                 else {
-                                    options.Models.splice(0, 0, new myModel.BusinessTravel(response.data));
+                                    options.Models.splice(0, 0, new myModel.Borrow(response.data));
                                     self.isSave(false);
                                 }
-                                toastr.success('保存成功!'); app.loading(false);
-                                if (options.callback) {
-                                    options.callback();
-                                }
+                                toastr.success('保存成功!');
+                                app.loading(false);
                             }
                             else {
                                 app.message(response.data);
                             }
+                            dataloading();
                         },
                         //执行错误
                         function (e) {
+                            dataloading();
                             app.message(e);
                         }
                     );
@@ -589,11 +507,8 @@ define(['Enumerator', 'BusinessTravelModel'],
                                 self.BusinessTravel.Canceled("No");
                                 self.BusinessTravel.Closed("Yes");
                                 self.BusinessTravel.DocStatus("Close");
-                                self.BusinessTravel.ApproveStatus("Approved");
                                 self.BusinessTravel.FinalState("Finish");
                                 self.BusinessTravel.UIStatus("Modify");
-                                self.BusinessTravel.UpdatorId(app.user.userId());
-                                self.BusinessTravel.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.saveEvent();
                             }
                         });
@@ -968,9 +883,13 @@ define(['Enumerator', 'BusinessTravelModel'],
                                             Common.Utilities.ajax("api/User/GetUserListForOrganization", JSON.stringify(line.code()),
                                                 function (res) {
                                                     if (res.RecordCount > 0) {
-
+                                                        var avgAmount = (self.BusinessTravel.Amount() / res.RecordCount).Digits2();
+                                                        var sumAvgAmount = 0.0;
                                                         //自动添加行
                                                         ko.utils.arrayForEach(res.data, function (item, index) {
+                                                            if (res.RecordCount === (index + 1)) {
+                                                                avgAmount = (self.BusinessTravel.Amount() - sumAvgAmount).Digits2();
+                                                            }
                                                             self.BusinessTravelLineGridView3.addRow({
                                                                 DocEntry: self.BusinessTravel.DocEntry(),
                                                                 LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravel.BusinessTravelDividingLines().concat(DeleteDataList3)),
@@ -981,9 +900,12 @@ define(['Enumerator', 'BusinessTravelModel'],
                                                                 InvOrganizationName: item.OrganizationName,
                                                                 UserId: item.UserId,
                                                                 UserName: item.UserName,
+                                                                Count: 1,
+                                                                Amount: avgAmount,
                                                                 DocDate: (new Date()).format("yyyy-MM-dd"),
                                                                 UIStatus: "New"
                                                             });
+                                                            sumAvgAmount += avgAmount;
                                                         });
                                                     }
 
