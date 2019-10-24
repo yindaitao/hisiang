@@ -164,6 +164,12 @@
 		                "navigationBarTitleText": "差旅费报销申请"
 		            }
 		        },
+				{
+				    "path": "form/form",
+				    "style": {
+				        "navigationBarTitleText": "差旅费报销申请"
+				    }
+				},
 		        {
 		            "path": "detail/detail",
 		            "style": {
@@ -181,6 +187,12 @@
 		                "navigationBarTitleText": "消耗申请"
 		            }
 		        },
+				{
+				    "path": "form/form",
+				    "style": {
+				        "navigationBarTitleText": "消耗申请"
+				    }
+				},
 		        {
 		            "path": "detail/detail",
 		            "style": {
