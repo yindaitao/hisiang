@@ -226,13 +226,12 @@ export default {
                 Remarks: "",
                 invoicetext: "",
 				BackDate:this.getDate({
-				format: true,
+				format: true}),
 				CostTypeCode:"",
 				CostTypeName:"",
 				InvOrganizationCode:"",
 				InvOrganizationName: "",
 				InvCompanyId :"",
-			}),
                 pics: [],
 				CostTypeCode:"",
 				CostTypeName:""
