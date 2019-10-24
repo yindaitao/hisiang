@@ -399,7 +399,8 @@
                                                                                    ,bindField:ReimbursementTypeName
                                                                                    ,bindTitle:'费用名称'
                                                                                    ,selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)">
+                                                                                   ,changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="80">
@@ -413,7 +414,8 @@
                                                                                    ,bindField:VatName
                                                                                    ,bindTitle:'发票类型'
                                                                                    ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)">
+                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputselectbox>
                                                             </td>
                                                             <td width="100">
@@ -549,6 +551,7 @@
                                                                                    ,bindTitle:'选择公司'
                                                                                    ,selectEvent:$parent.selectLineCompanyEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeLineCompanyEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false
                                                                                    ">
                                                                 </my-inputselectbox>
                                                             </td>
@@ -558,6 +561,7 @@
                                                                                    ,bindTitle:'选择部门'
                                                                                    ,selectEvent:$parent.selectLineDepartmentEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeLineDepartmentEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false
                                                                                    ">
                                                                 </my-inputselectbox>
                                                             </td>
@@ -567,6 +571,7 @@
                                                                                    ,bindTitle:'选择人员'
                                                                                    ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeUserEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false
                                                                                    ">
                                                                 </my-inputselectbox>
                                                             </td>
@@ -579,7 +584,8 @@
                                                             <td width="120">
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1)
                                                                                  ,bindField:DocDate
-                                                                                 ,bindTitle:'分摊日期'">
+                                                                                 ,bindTitle:'分摊日期'
+                                                                                 ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputdatebox>
                                                             </td>
                                                         </tr>
