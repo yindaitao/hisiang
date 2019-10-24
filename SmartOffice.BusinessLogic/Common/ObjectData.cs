@@ -50,6 +50,7 @@ namespace MagicBox.BusinessLogic
                     (diEntity as IApprove).ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
 
                     var flowEntity = new FlowEntity();
+                    flowEntity.CompanyId = diEntity.GetType().GetProperty("CompanyId").GetValue(diEntity).ToString();
                     flowEntity.SourceType = MagicBoxEnumerator.emApproveType.Internal;
                     flowEntity.BusinessType = (diEntity as IField).ObjectType;
                     flowEntity.Creator = currentUserId;

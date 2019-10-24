@@ -7,8 +7,9 @@ using System.Threading.Tasks;
 using System.Data;
 using SmartOffice.Models;
 using static SmartOffice.Enumerator;
+using MagicBox.BusinessLogic;
 
-namespace MagicBox.BusinessLogic
+namespace SmartOffice
 {
     public class Common
     {
@@ -128,5 +129,16 @@ namespace MagicBox.BusinessLogic
             #endregion
         }
 
+        /// <summary>
+        /// 字符串转化为链接标签
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static string GetApprovalCountString(int? ApprovalCount)
+        {
+            var str = ApprovalCount.HasValue && ApprovalCount.Value > 1 ? $@"第{ApprovalCount.Value.ToString()}次提交审批，请注意;
+" : "";
+            return str;
+        }
     }
 }

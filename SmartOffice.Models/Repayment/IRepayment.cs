@@ -129,7 +129,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emPaymentType PaymentType { get; set; }
+        Enumerator.emPaymentType? PaymentType { get; set; }
 
         /// <summary>
         /// 凭证号
@@ -165,6 +165,11 @@ namespace SmartOffice.Models
         /// 支付水单
         /// </summary>
         System.String Attachments { get; set; }
+
+        /// <summary>
+        /// 财务处理日期
+        /// </summary>
+        System.DateTime? PayDate { get; set; }
 
         #endregion
         #region Collection

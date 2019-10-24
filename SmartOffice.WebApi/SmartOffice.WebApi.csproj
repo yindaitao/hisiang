@@ -44,9 +44,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Antlr3.Runtime, Version=3.4.1.9004, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
-      <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
-    </Reference>
     <Reference Include="FastReport">
       <HintPath>..\Dlls\FastReport.dll</HintPath>
     </Reference>
@@ -102,9 +99,6 @@
     <Reference Include="Microsoft.Owin.Security.OAuth, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Owin.Security.OAuth.4.0.0\lib\net451\Microsoft.Owin.Security.OAuth.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
-    </Reference>
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\Dlls\Newtonsoft.Json.dll</HintPath>
     </Reference>
@@ -127,9 +121,6 @@
     <Reference Include="System.Core" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Web.Extensions" />
-    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
-    </Reference>
     <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.6\lib\net45\System.Web.Http.dll</HintPath>
     </Reference>
@@ -142,24 +133,6 @@
     <Reference Include="System.Web.Http.WebHost, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.6\lib\net45\System.Web.Http.WebHost.dll</HintPath>
     </Reference>
-    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
-    </Reference>
     <Reference Include="System.Xml">
       <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\System.Xml.dll</HintPath>
     </Reference>
@@ -169,9 +142,6 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Web.Services" />
     <Reference Include="System.EnterpriseServices" />
-    <Reference Include="WebGrease, Version=1.5.2.14234, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Content Include="app.js" />
@@ -250,6 +220,7 @@
     <Content Include="Images\MP\man.png" />
     <Content Include="Images\MP\userbg.png" />
     <Content Include="Images\Person.png" />
+    <Content Include="MagicBox.System\Models\WMTemplateModel.js" />
     <Content Include="Platform\img\dispose.png" />
     <Content Include="Platform\img\task-1.png" />
     <Content Include="Platform\img\task-2.png" />
@@ -323,118 +294,9 @@
     <Content Include="MagicBox.System\Report\html\Report.html" />
     <Content Include="MagicBox.System\Report\js\Report.js" />
     <Content Include="Platform\QRCode.html" />
-    <Content Include="Scripts\jqgrid\css\jqgrid.css" />
-    <Content Include="Scripts\jqgrid\grid.locale-cn.js" />
-    <Content Include="Scripts\jqgrid\images\pagination_icons.png" />
-    <Content Include="Scripts\jqgrid\images\sort_asc.png" />
-    <Content Include="Scripts\jqgrid\images\sort_desc.png" />
-    <Content Include="Scripts\jqgrid\images\ui-anim_basic_16x16.gif" />
-    <Content Include="Scripts\jqgrid\images\ui-bg_flat_0_aaaaaa_40x100.png" />
-    <Content Include="Scripts\jqgrid\images\ui-bg_flat_55_fbec88_40x100.png" />
-    <Content Include="Scripts\jqgrid\images\ui-bg_glass_75_d0e5f5_1x400.png" />
-    <Content Include="Scripts\jqgrid\images\ui-bg_glass_85_dfeffc_1x400.png" />
-    <Content Include="Scripts\jqgrid\images\ui-bg_glass_95_fef1ec_1x400.png" />
-    <Content Include="Scripts\jqgrid\images\ui-bg_gloss-wave_55_5c9ccc_500x100.png" />
-    <Content Include="Scripts\jqgrid\images\ui-bg_inset-hard_100_f5f8f9_1x100.png" />
-    <Content Include="Scripts\jqgrid\images\ui-bg_inset-hard_100_fcfdfd_1x100.png" />
-    <Content Include="Scripts\jqgrid\images\ui-icons_217bc0_256x240.png" />
-    <Content Include="Scripts\jqgrid\images\ui-icons_2e83ff_256x240.png" />
-    <Content Include="Scripts\jqgrid\images\ui-icons_469bdd_256x240.png" />
-    <Content Include="Scripts\jqgrid\images\ui-icons_6da8d5_256x240.png" />
-    <Content Include="Scripts\jqgrid\images\ui-icons_cd0a0a_256x240.png" />
-    <Content Include="Scripts\jqgrid\images\ui-icons_d8e7f3_256x240.png" />
-    <Content Include="Scripts\jqgrid\images\ui-icons_f9bd01_256x240.png" />
-    <Content Include="Scripts\jqgrid\jqGrid.js" />
-    <Content Include="Scripts\jqgrid\jquery-ui-custom.min.js" />
-    <Content Include="Scripts\lhgdialog\default.css" />
-    <Content Include="Scripts\lhgdialog\icons\32X32\fail.png" />
-    <Content Include="Scripts\lhgdialog\icons\32X32\hits.png" />
-    <Content Include="Scripts\lhgdialog\icons\32X32\i.png" />
-    <Content Include="Scripts\lhgdialog\icons\32X32\succ.png" />
-    <Content Include="Scripts\lhgdialog\icons\alert.gif" />
-    <Content Include="Scripts\lhgdialog\icons\confirm.gif" />
-    <Content Include="Scripts\lhgdialog\icons\discuz_bg.gif" />
-    <Content Include="Scripts\lhgdialog\icons\error.gif" />
-    <Content Include="Scripts\lhgdialog\icons\face-sad.png" />
-    <Content Include="Scripts\lhgdialog\icons\face-smile.png" />
-    <Content Include="Scripts\lhgdialog\icons\fail.png" />
-    <Content Include="Scripts\lhgdialog\icons\gb_tip_layer.png" />
-    <Content Include="Scripts\lhgdialog\icons\gb_tip_layer_ie6.png" />
-    <Content Include="Scripts\lhgdialog\icons\hits.png" />
-    <Content Include="Scripts\lhgdialog\icons\i.png" />
-    <Content Include="Scripts\lhgdialog\icons\lhgcore.gif" />
-    <Content Include="Scripts\lhgdialog\icons\loading.gif" />
-    <Content Include="Scripts\lhgdialog\icons\prompt.gif" />
-    <Content Include="Scripts\lhgdialog\icons\succ.png" />
-    <Content Include="Scripts\lhgdialog\icons\success.gif" />
-    <Content Include="Scripts\lhgdialog\icons\tips.gif" />
-    <Content Include="Scripts\lhgdialog\lhgdialog.min.js" />
     <Content Include="Scripts\toastr\toastr.css" />
+    <Content Include="Scripts\toastr\toastr.min.css" />
     <Content Include="Scripts\toastr\toastr.min.js" />
-    <Content Include="Scripts\tree\images\arrows.gif" />
-    <Content Include="Scripts\tree\images\cbs.gif" />
-    <Content Include="Scripts\tree\images\drop-yes.gif" />
-    <Content Include="Scripts\tree\images\elbow-end-minus-nl.gif" />
-    <Content Include="Scripts\tree\images\elbow-end-minus.gif" />
-    <Content Include="Scripts\tree\images\elbow-end-plus-nl.gif" />
-    <Content Include="Scripts\tree\images\elbow-end-plus.gif" />
-    <Content Include="Scripts\tree\images\elbow-end.gif" />
-    <Content Include="Scripts\tree\images\elbow-line.gif" />
-    <Content Include="Scripts\tree\images\elbow-minus-nl.gif" />
-    <Content Include="Scripts\tree\images\elbow-minus.gif" />
-    <Content Include="Scripts\tree\images\elbow-plus-nl.gif" />
-    <Content Include="Scripts\tree\images\elbow-plus.gif" />
-    <Content Include="Scripts\tree\images\elbow.gif" />
-    <Content Include="Scripts\tree\images\folder-open.gif" />
-    <Content Include="Scripts\tree\images\folder.gif" />
-    <Content Include="Scripts\tree\images\icons\add.png" />
-    <Content Include="Scripts\tree\images\icons\addStep.gif" />
-    <Content Include="Scripts\tree\images\icons\addStep_dsbl.gif" />
-    <Content Include="Scripts\tree\images\icons\btn-arrow.gif" />
-    <Content Include="Scripts\tree\images\icons\Btn.Close.gif" />
-    <Content Include="Scripts\tree\images\icons\Btn.Refresh.gif" />
-    <Content Include="Scripts\tree\images\icons\cal.gif" />
-    <Content Include="Scripts\tree\images\icons\checkbox_0.gif" />
-    <Content Include="Scripts\tree\images\icons\checkbox_1.gif" />
-    <Content Include="Scripts\tree\images\icons\checkbox_2.gif" />
-    <Content Include="Scripts\tree\images\icons\circle_animation.gif" />
-    <Content Include="Scripts\tree\images\icons\delete.png" />
-    <Content Include="Scripts\tree\images\icons\delItem.gif" />
-    <Content Include="Scripts\tree\images\icons\delItem_dsbl.gif" />
-    <Content Include="Scripts\tree\images\icons\edit.png" />
-    <Content Include="Scripts\tree\images\icons\folder_close.gif" />
-    <Content Include="Scripts\tree\images\icons\ico1.gif" />
-    <Content Include="Scripts\tree\images\icons\ico2.gif" />
-    <Content Include="Scripts\tree\images\icons\ico3.gif" />
-    <Content Include="Scripts\tree\images\icons\ico4-1-1.gif" />
-    <Content Include="Scripts\tree\images\icons\ico4-1.gif" />
-    <Content Include="Scripts\tree\images\icons\ico4-2.gif" />
-    <Content Include="Scripts\tree\images\icons\ico4-3.gif" />
-    <Content Include="Scripts\tree\images\icons\ico4-4.gif" />
-    <Content Include="Scripts\tree\images\icons\ico4.gif" />
-    <Content Include="Scripts\tree\images\icons\ico5.gif" />
-    <Content Include="Scripts\tree\images\icons\ico6-1.gif" />
-    <Content Include="Scripts\tree\images\icons\ico6-2.gif" />
-    <Content Include="Scripts\tree\images\icons\ico6.gif" />
-    <Content Include="Scripts\tree\images\icons\indicator.gif" />
-    <Content Include="Scripts\tree\images\icons\information.png" />
-    <Content Include="Scripts\tree\images\icons\Item.Add.gif" />
-    <Content Include="Scripts\tree\images\icons\Item.Delete.gif" />
-    <Content Include="Scripts\tree\images\icons\Item.Edit.gif" />
-    <Content Include="Scripts\tree\images\icons\Item.Input.gif" />
-    <Content Include="Scripts\tree\images\icons\Item.Save.gif" />
-    <Content Include="Scripts\tree\images\icons\Item.Search.gif" />
-    <Content Include="Scripts\tree\images\icons\leaf.gif" />
-    <Content Include="Scripts\tree\images\icons\none.gif" />
-    <Content Include="Scripts\tree\images\icons\note.gif" />
-    <Content Include="Scripts\tree\images\icons\rowdelete.png" />
-    <Content Include="Scripts\tree\images\icons\s.gif" />
-    <Content Include="Scripts\tree\images\icons\table_refresh.png" />
-    <Content Include="Scripts\tree\images\icons\view.png" />
-    <Content Include="Scripts\tree\images\leaf.gif" />
-    <Content Include="Scripts\tree\images\loading.gif" />
-    <Content Include="Scripts\tree\tree.css" />
-    <Content Include="Scripts\tree\tree.js" />
     <Content Include="Scripts\zoomify\zoomify.css" />
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
@@ -716,18 +578,7 @@
     <Content Include="WeChat_Dev\store\index.js" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
-    <Content Include="template\ReimbursementRequest.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="template\RepaymentRequest.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="template\AdvancePayRequest.json" />
-    <Content Include="template\BorrowRequest.json" />
-    <Content Include="template\BusinesstravelRequest.json" />
-    <Content Include="template\ExpendRequest.json" />
-    <Content Include="template\ResultMessage.json" />
-    <Content Include="template\Request.json" />
+    <Content Include="Scripts\toastr\toastr.js.map" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

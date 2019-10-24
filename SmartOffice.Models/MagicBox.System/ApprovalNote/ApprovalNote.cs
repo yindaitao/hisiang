@@ -401,7 +401,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("RequestContent"); }
             set { this.SetPropertyValue<System.String>("RequestContent", value); }
         }
-
+        
         /// <summary>
         /// 参数1
         /// </summary>

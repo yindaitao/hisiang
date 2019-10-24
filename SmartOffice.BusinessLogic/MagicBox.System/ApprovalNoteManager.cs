@@ -772,15 +772,11 @@ group by BusinessType; ";
         {
             try
             {
-                //获取消息模板
-                var tuple = PermanentMemory.messageTemplate(approveNote.BusinessType);
-                var businessType = tuple.Item1;
-                if (string.IsNullOrEmpty(tuple.Item1))
-                {
-                    businessType = approveNote.BusinessTypeName;
-                }
-                PushWeiXinManager.SendApproveMessageToWx(approveNote.OriginatorName, approveNote.DocEntry, approveNote.BusinessOrderNo, approveNote.Approver,
-                    "有一个单据申请需要您审批", businessType, tuple.Item2, approveNote.RequestContent);
+                var businessType = BusinessObjectManager.GetBusinessObject(approveNote.BusinessType).ObjectName;
+                var template_Id = "OPENTM414066315";
+                PushWeiXinManager.SendApproveMessageToWx(approveNote.OriginatorName,
+                    approveNote.DocEntry, approveNote.BusinessOrderNo, approveNote.Approver,
+                    "有一个单据申请需要您审批", businessType, template_Id, approveNote.RequestContent);
             }
             catch (Exception exx)
             {
@@ -797,22 +793,11 @@ group by BusinessType; ";
         {
             try
             {
-
-                //获取消息模板
-                var tuple = PermanentMemory.messageTemplate(approveNote.BusinessType);
-                var businessType = tuple.Item1;
-                if (string.IsNullOrEmpty(tuple.Item1))
-                {
-                    businessType = approveNote.BusinessTypeName;
-                }
-                var templatejson = tuple.Item2;
-                if (string.IsNullOrEmpty(tuple.Item2))
-                {
-                    templatejson = "ResultMessage.json";
-                }
+                var businessType = BusinessObjectManager.GetBusinessObject(approveNote.BusinessType).ObjectName;
+                var template_Id = "OPENTM407139553";
                 PushWeiXinManager.SendApproveResultMessageToWx(approveNote.DocEntry, approveNote.BusinessOrderNo
                     , status, approveNote.RequestContent, approveNote.ApprovalComments,
-                    approveNote.Originator, businessType, templatejson, subject);
+                    approveNote.Originator, businessType, template_Id, subject);
 
             }
             catch (Exception exx)
@@ -916,6 +901,7 @@ group by BusinessType; ";
                                 {
                                     #region approve note
                                     var approveNote = new ApprovalNote();
+                                    approveNote.CompanyId = Entity.CompanyId;
                                     approveNote.ApproveType = Entity.SourceType;//单据来源类型
                                     approveNote.ContentType = Entity.ContentType;
                                     approveNote.ApprovalComments = Entity.ApprovalComments;
@@ -1028,9 +1014,10 @@ group by BusinessType; ";
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
-        public WebApiResponse NewApproveNote(FlowEntity Entity)
+        public WebApiResponse NewApproveNote(FlowEntity Entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
+            Entity.CompanyId = UserManager.GetUser(currentUserId).CompanyId;
             Entity.SourceType = MagicBoxEnumerator.emApproveType.External;
             var approveOrderEntry = CreateApproveFlow(parser, Entity, Entity.Creator);
             return new WebApiResponse
@@ -1162,6 +1149,12 @@ group by BusinessType; ";
     /// </summary>
     public class FlowEntity
     {
+
+        /// <summary>
+        /// 所属公司
+        /// </summary>
+        public string CompanyId { get; set; }
+
         /// <summary>
         /// 发起人
         /// </summary>

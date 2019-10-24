@@ -142,14 +142,7 @@ export default {
                             grant_type: "password",
                             username: __this.logininfo.userCode,
                             password: hex_md5.hxmd5(__this.logininfo.password),
-                            remember_me: true,
-                            Scope: [
-                                JSON.stringify({
-                                    Flag: 1,
-                                    Code: res.code
-                                })
-                            ],
-                            ClientId: "abcdefg"
+                          
                         },
                         success: result => {
                             if (result.statusCode != 200) {
@@ -157,6 +150,7 @@ export default {
                                     title: result.data.error_description,
                                     icon: "none"
                                 });
+								__this.logininfo.loading = false;
                                 return;
                             }
                             __this.acess_token = result.data.access_token;
@@ -196,6 +190,7 @@ export default {
                             uni.showModal({
                                 title: "失败:" + JSON.stringify(error)
                             });
+							__this.logininfo.loading = false;
                         }
                     });
                 },
@@ -207,6 +202,7 @@ export default {
                         content: "data: '" + JSON.stringify(err) + "'",
                         showCancel: false
                     });
+					__this.logininfo.loading = true;
                 }
             });
         },

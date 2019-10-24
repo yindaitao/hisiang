@@ -50,10 +50,10 @@ define(['Enumerator', 'DepleteDetailsModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://  case "Search"://根据单据号加载
                                 {
                                     var criteria = {
-                                        type: "Search",
+                                        type: options.Method,
                                         Parameter: {
                                             Conditions: [
                                                 { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
@@ -252,7 +252,7 @@ define(['Enumerator', 'DepleteDetailsModel'],
                     } catch (e) {
                         app.message(e);
                     }
-                };
+                }
 
                 //打印事件
                 self.printEvent = function () {

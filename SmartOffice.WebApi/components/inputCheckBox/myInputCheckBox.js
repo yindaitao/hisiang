@@ -35,18 +35,23 @@ var myInputCheckBoxViewModel = function (params) {
 
     //按钮事件
     self.myClickEvent = function (value) {
-        if ($(this).prop("checked")) {
-            self.myBindFieldValue("Yes");
-        } else {
-            self.myBindFieldValue("No");
-        }
+        console.log("checkbox-1");
+        var flag = true;
         if (params.bindClick) {
             if (self.treeUsed()) {
-                params.bindClick()(value);
+                flag = params.bindClick()(value);
             } else {
-                params.bindClick();
+                flag = params.bindClick();
             }
         }
-        return true;
+        if (flag || flag === undefined) {
+            if ($(this).prop("checked")) {
+                self.myBindFieldValue("Yes");
+            } else {
+                self.myBindFieldValue("No");
+            }
+        }
+        console.log("checkbox-2");
+        return flag;
     }
 }

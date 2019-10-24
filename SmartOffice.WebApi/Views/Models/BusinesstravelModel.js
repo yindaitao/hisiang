@@ -1579,36 +1579,6 @@ define([], function () {
 				}
 			}, self.InvOrganizationName);
 			
-			//业务伙伴编码
-			self.BPCode = ko.observable(entity.BPCode);
-			self.BPCode.subscribe(function (oldValue) {
-				//todo
-			}, self.BPCode, "beforeChange");
-			self.BPCode.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.BPCode);
-			
-			//业务伙伴名称
-			self.BPName = ko.observable(entity.BPName);
-			self.BPName.subscribe(function (oldValue) {
-				//todo
-			}, self.BPName, "beforeChange");
-			self.BPName.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.BPName);
-			
 			//开户银行
 			self.Bank = ko.observable(entity.Bank);
 			self.Bank.subscribe(function (oldValue) {
@@ -1938,7 +1908,22 @@ define([], function () {
 					}
 				}
 			}, self.Attachments);
-					
+
+            //付款日期
+            self.PayDate = ko.observable(entity.PayDate);
+            self.PayDate.subscribe(function (oldValue) {
+                //todo
+            }, self.PayDate, "beforeChange");
+            self.PayDate.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.PayDate);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

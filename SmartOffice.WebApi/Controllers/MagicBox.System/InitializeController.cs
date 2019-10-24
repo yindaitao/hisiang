@@ -1,6 +1,4 @@
-﻿using MagicBox.Common.WebApi;
-using MagicBox.Common.WebApi;
-using MagicBox.WebApi;
+﻿using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Configuration;

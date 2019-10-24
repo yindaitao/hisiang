@@ -449,10 +449,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "PaymentType", DbType = typeof(String))]
-        public Enumerator.emPaymentType PaymentType
+        public Enumerator.emPaymentType? PaymentType
         {
-            get { return this.GetPropertyValue<Enumerator.emPaymentType>("PaymentType"); }
-            set { this.SetPropertyValue<Enumerator.emPaymentType>("PaymentType", value); }
+            get { return this.GetPropertyValue<Enumerator.emPaymentType?>("PaymentType"); }
+            set { this.SetPropertyValue<Enumerator.emPaymentType?>("PaymentType", value); }
         }
 
         /// <summary>
@@ -534,6 +534,17 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emItemStatus>("ItemStatus"); }
             set { this.SetPropertyValue<Enumerator.emItemStatus>("ItemStatus", value); }
+        }
+
+        /// <summary>
+        /// 财务处理日期
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "PayDate", DbType = typeof(DateTime))]
+        public System.DateTime? PayDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("PayDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("PayDate", value); }
         }
 
         /// <summary>

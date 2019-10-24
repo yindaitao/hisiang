@@ -1,6 +1,6 @@
 <template>
     <view>
-        <callback>{{appNote.BusinessTypeName}} - {{appNote.BusinessOrderNo}}</callback>
+        <callback :baseEntry="from" :backFrom="backFrom">{{appNote.BusinessTypeName}} - {{appNote.BusinessOrderNo}}</callback>
         <!-- 单据信息 -->
         <view>
             <view class="cu-bar bg-white solid-bottom solid-top">
@@ -84,6 +84,7 @@
                         placeholder-class='placeholder'
                         :class="textareaAValue?'value':''"
                         @input="textareaAInput"
+						:value="textareaAValue"
                     ></textarea>
                 </view>
             </view>
@@ -103,7 +104,6 @@
                 </view>
             </view>
         </view>
-
     </view>
 </template>
 
@@ -115,10 +115,13 @@ export default {
     },
     data() {
         return {
+			backFrom:"ApprovalHandle",
             appNote: {}, //审批记录
             appStages: [], //审批步骤
             isOrder: true,
-            isFlow: true
+            isFlow: true,
+			from: "",
+			textareaAValue:"",
         };
     },
     methods: {
@@ -239,7 +242,12 @@ export default {
     },
     onLoad(e) {
         try {
-            this.getApprovalNoteData(e.data);
+			this.from = JSON.parse(e.data).from;
+			if(this.from !==null){
+				this.getApprovalNoteData(JSON.parse(e.data).DocEntry);
+			}else{
+				this.getApprovalNoteData(e.data);
+			}
             return false;
             //获取
         } catch (e) {

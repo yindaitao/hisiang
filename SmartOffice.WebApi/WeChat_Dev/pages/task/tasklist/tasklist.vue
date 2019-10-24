@@ -5,10 +5,10 @@
 			
 		</scroll-view> -->
 		<view id="_tabBar" ref="_tabBar" class="cu-bar search bg-white">
-			<view class="action" @click="showSinglePicker">
+			<!-- <view class="action" @click="showSinglePicker">
 				<text>{{searchTypeArr[searchTypeIndex].label}}</text>
 				<text class="icon-triangledownfill"></text>
-			</view>
+			</view> -->
 			<view class="search-form round">
 				<text class="icon-search"></text>
 				<input :adjust-position="false" type="text" placeholder="请输入关键字"
@@ -34,7 +34,7 @@
 							<!-- <view>
 								<text class="icon-title text-orange"></text>{{list.DocNum}}</view> -->
 							<view>
-								<text class="icon-peoplefill text-blue margin-right-xs"></text> {{list.OriginatorName}}/{{list.BBusinessType}}</view>
+								<text class="icon-peoplefill text-blue margin-right-xs"></text> {{list.OriginatorName}}/{{list.BusinessTypeName}}</view>
 							<view class="text-gray text-sm">
 								<text class="icon-timefill margin-right-xs"></text> {{list.CreateDate}}</view>
 							<!-- <view class="text-gray text-sm">
@@ -104,6 +104,7 @@
 		},
 		methods: {
 			goDetail(item) {
+				console.log(item);
 				switch (item.BusinessType) {
 					case "ReimbursementRequest":
 						uni.navigateTo({

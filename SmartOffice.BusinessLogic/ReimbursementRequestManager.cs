@@ -22,19 +22,43 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += ReimbursementRequestManager_ApproveObjectEvent;
         }
 
-        private void ReimbursementRequestManager_ApproveObjectEvent(ReimbursementRequest diEntity, FlowEntity approveNote)
+        private void ReimbursementRequestManager_ApproveObjectEvent(ReimbursementRequest entity, FlowEntity flowEntity)
         {
             try
             {
-                approveNote.BusinessObjectName = "ReimbursementRequest";
-                approveNote.BusinessObjectType = "ReimbursementRequestViewModel";
-                approveNote.BusienssObjectHtml = "Views/ReimbursementRequest/ReimbursementRequest.html";
+                flowEntity.BusinessObjectName = "ReimbursementRequest";
+                flowEntity.BusinessObjectType = "ReimbursementRequestViewModel";
+                flowEntity.BusienssObjectHtml = "Views/ReimbursementRequest/ReimbursementRequest.html";
 
+                var content = approveContent(entity);
+                flowEntity.RequestContent = content;
             }
             catch (Exception ex)
             {
                 Logger.Writer(ex);
             }
+        }
+
+        private string approveContent(ReimbursementRequest entity, bool isTemplate = false)
+        {
+            var ReimbursementType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emReimbursementType), entity.ReimbursementType);
+
+            #region wechat message template
+            var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
+            //审核内容
+            var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
+报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
+报销类型：{ReimbursementType}
+费用明细：{entity.CostTypeName}
+金额：{entity.Amount.ToString()}
+备注：{entity.Remarks}
+申请人：{entity.Creator}
+所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
+提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}
+";
+            #endregion
+
+            return content;
         }
 
         /// <summary>

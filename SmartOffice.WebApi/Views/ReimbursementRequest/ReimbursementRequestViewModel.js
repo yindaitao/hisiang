@@ -39,16 +39,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
             //借款余额
             self.borrowBalance = ko.observable(0);
 
-            //标记审批阶段可以修改数据
-            self.canEditData = ko.observable(false);
-            self.ApproveFlag = ko.observable(false);
-            if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                self.isSave(true);
-                self.canEditData(true);
-                self.OrderDisable(false);
-                self.ApproveFlag(options.ApproveFlag);
-            }
-
             //合计计算
             self.sum = {
                 //分摊明细数量
@@ -65,6 +55,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 writeOffAmountTotal: ko.observable(0)
             }
 
+            var flagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -105,7 +96,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                     //初始化数据
                     {
-                        var flagData = ko.observable(false);
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -114,77 +104,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default:// case "Search"://根据单据号加载
                                 {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        app.message(error);
-                                    });
-                                }
-                                break;
-                            case "SearchNew"://根据单据号加载
-                                {
-                                    var _criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(_criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
-                                            self.ReimbursementRequest.Approve("No");
-                                            self.ReimbursementRequest.ApproveStatus(null);
-                                            self.ReimbursementRequest.Canceled("No");
-                                            self.ReimbursementRequest.Closed("No");
-                                            self.ReimbursementRequest.DocStatus("Open");
-                                            self.ReimbursementRequest._IsApproving("No");
-                                            self.ReimbursementRequest.FinalState("Waitting");
-                                            self.ReimbursementRequest.UIStatus("New");
-                                            self.ReimbursementRequest.ApprovalCount(parseInt(self.ReimbursementRequest.ApprovalCount()) + 1);
-                                            self.ReimbursementRequest.OriginalDocEntry(self.ReimbursementRequest.DocEntry());
-                                            self.ReimbursementRequest.DocEntry(Common.Utilities.GetMaxDocEntry("ReimbursementRequest"));
-                                            self.ReimbursementRequest.DocNum(self.ReimbursementRequest.DocEntry());
-
-                                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (item, index) {
-                                                item.DocEntry(self.ReimbursementRequest.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-                                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestRepaymentLines(), function (item, index) {
-                                                item.DocEntry(self.ReimbursementRequest.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-                                            ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestLines(), function (item, index) {
-                                                item.DocEntry(self.ReimbursementRequest.DocEntry());
-                                                item.UIStatus("New");
-                                            });
-
-
-                                            if (self.ReimbursementRequest.IsRepaymentBorrow() === "Yes" || self.ReimbursementRequest.IsRepaymentBorrow() === "Y") {
-                                                self.checkStatus.ischecked(true);
-                                            }
-                                            if (self.ReimbursementRequest.Code() === "QCFY") {
-                                                self.isSelectVehicleManent(true);
-                                            }
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
+                                    dataloading();
                                 }
                                 break;
                         }
@@ -217,12 +139,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     && self.ReimbursementRequest.ApproveStatus() !== 'Rejected')
                                 || (self.ReimbursementRequest.UIStatus() !== "New"
                                     && self.ReimbursementRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                || self.ApproveFlag()
                             ) {
                                 self.OrderDisable(true);
-                                if (self.canEditData() && !self.ApproveFlag()) {
-                                    self.OrderDisable(false);
-                                }
                             } else {
                                 self.OrderDisable(false);
 
@@ -260,12 +178,36 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             }
 
                             //分摊明细
+                            var rc = 0;
                             for (var i in self.ReimbursementRequest.ReimbursementRequestDividingLines()) {
                                 var line = self.ReimbursementRequest.ReimbursementRequestDividingLines()[i];
+
+                                if (rc === (index + 1)) {
+                                    avgAmount = (self.ReimbursementRequest.Amount() - sumAvgAmount).Digits2();
+                                }
+                                if (line.UIStatus() !== "Delete") {
+                                    rc++;
+                                }
+                            }
+                            var avgAmount = (self.ReimbursementRequest.Amount() / rc).Digits2();
+                            var sumAvgAmount = 0.0;
+                            var index = 0;
+                            for (var i in self.ReimbursementRequest.ReimbursementRequestDividingLines()) {
+                                var line = self.ReimbursementRequest.ReimbursementRequestDividingLines()[i];
+
                                 console.log("line computed ReimbursementRequestDividingLines");
                                 if (line.UIStatus() !== "Delete") {
+                                    index++;
+
+                                    if (rc === index) {
+                                        avgAmount = (self.ReimbursementRequest.Amount() - sumAvgAmount).Digits2();
+                                    }
+                                    if (self.ReimbursementRequest.ShareType() === "All") {
+                                        line.Amount(avgAmount);
+                                    }
                                     self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                    sumAvgAmount += avgAmount;
                                 }
                             }
 
@@ -301,6 +243,27 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     app.message(e);
                 }
             };
+
+            var dataloading = function (value) {
+                var docEntry = value ? value : options.baseObject.DocEntry();
+                var criteria = {
+                    type: options.Method,
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/ReimbursementRequest/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
+                    }
+                    flagData(true);
+                }, function (error) {
+                    flagData(false);
+                    app.message(error);
+                });
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -534,19 +497,19 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
-                                Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data, self.ReimbursementRequest);
+                                console.log("保存");
+                                dataloading(response.data.DocEntry);
                                 if (options.Method === "Search") {
-                                    app.loading(false);
-                                    self.isSave(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                 }
                                 else {
                                     options.Models.splice(0, 0, new myModel.ReimbursementRequest(response.data));
                                     self.isSave(false);
                                 }
-                                toastr.success('保存成功!'); app.loading(false);
-                                if (options.callback) {
-                                    options.callback();
-                                }
+                                toastr.success('保存成功!');
+                                app.loading(false);
                             }
                             else {
                                 app.message(response.data);
@@ -566,8 +529,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         app.loading(true);
                         self.ReimbursementRequest.Approve("Yes");
                         self.ReimbursementRequest.ApproveStatus("Pending");
-                        self.ReimbursementRequest.ApprovalCount(parseInt(self.ReimbursementRequest.ApprovalCount()) + 1);
-                        self.saveEvent('approvalyes', null, null);
+                        self.ReimbursementRequest.ApprovalCount(Common.Convert.ToInt(self.ReimbursementRequest.ApprovalCount()) + 1);
+                        self.saveEvent();
                     } catch (e) {
                         app.message(e);
                     }
@@ -869,9 +832,13 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             Common.Utilities.ajax("api/User/GetUserListForOrganization", JSON.stringify(line.code()),
                                                 function (res) {
                                                     if (res.RecordCount > 0) {
-
+                                                        var avgAmount = (self.ReimbursementRequest.Amount() / res.RecordCount).Digits2();
+                                                        var sumAvgAmount = 0.0;
                                                         //自动添加行
                                                         ko.utils.arrayForEach(res.data, function (item, index) {
+                                                            if (res.RecordCount === (index + 1)) {
+                                                                avgAmount = (self.ReimbursementRequest.Amount() - sumAvgAmount).Digits2();
+                                                            }
                                                             self.ReimbursementRequestLineGridView3.addRow({
                                                                 DocEntry: self.ReimbursementRequest.DocEntry(),
                                                                 LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
@@ -882,9 +849,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                                 InvOrganizationName: item.OrganizationName,
                                                                 UserId: item.UserId,
                                                                 UserName: item.UserName,
+                                                                Count: 1,
+                                                                Amount: avgAmount,
                                                                 DocDate: (new Date()).format("yyyy-MM-dd"),
                                                                 UIStatus: "New"
                                                             });
+                                                            sumAvgAmount += avgAmount;
                                                         });
                                                     }
 
@@ -1671,7 +1641,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     primaryKey: "VatName",
                                     init: {
                                         fields: [
-                                            { name: "Name", description: "名称", width: 100 },
+                                            { name: "Name", description: "名称", width: 150 },
                                             { name: "Rate", description: "税率", width: 80 },
                                             { name: "Code", description: "代码", width: 60 },
                                         ]

@@ -44,7 +44,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 审批次数
         /// </summary>
-        System.Int32  ApprovalCount { get; set; }
+        System.Int32?  ApprovalCount { get; set; }
         
         /// <summary>
         /// 报销日期
@@ -122,16 +122,6 @@ namespace SmartOffice.Models
         System.String  InvOrganizationName { get; set; }
         
         /// <summary>
-        /// 业务伙伴编码
-        /// </summary>
-        System.String  BPCode { get; set; }
-        
-        /// <summary>
-        /// 业务伙伴名称
-        /// </summary>
-        System.String  BPName { get; set; }
-        
-        /// <summary>
         /// 开户银行
         /// </summary>
         System.String  Bank { get; set; }
@@ -204,7 +194,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emPaymentType  PaymentType { get; set; }
+        Enumerator.emPaymentType?  PaymentType { get; set; }
         
         /// <summary>
         /// 凭证号
@@ -240,10 +230,15 @@ namespace SmartOffice.Models
         /// 支付水单
         /// </summary>
         System.String  Attachments { get; set; }
-        
+
+        /// <summary>
+        /// 财务处理日期
+        /// </summary>
+        System.DateTime? PayDate { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 差旅报销明细集合
         /// </summary>

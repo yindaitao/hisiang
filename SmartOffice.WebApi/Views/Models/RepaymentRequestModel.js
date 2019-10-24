@@ -820,6 +820,21 @@ define([], function () {
                 }
             }, self.Attachments);
 
+            //付款日期
+            self.PayDate = ko.observable(entity.PayDate);
+            self.PayDate.subscribe(function (oldValue) {
+                //todo
+            }, self.PayDate, "beforeChange");
+            self.PayDate.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.PayDate);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

@@ -37,13 +37,32 @@ namespace MagicBox.BusinessLogic
             {
                 con = cri.Conditions.LastOrDefault();
                 con.Relationship = Relationship.AND;
-                
+
             }
             con = cri.Conditions.New();
             con.FieldName = "IsApprove";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = "Y";
             return Search(cri);
+        }
+
+        /// <summary>
+        /// 获取业务对象
+        /// </summary>
+        /// <param name="objectType"></param>
+        /// <returns></returns>
+        public static IBusinessObject GetBusinessObject(string objectType)
+        {
+            var parser = new BusinessObjectParser();
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "ObjectCode";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = objectType;
+            var result = parser.Search<IBusinessObject>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            return result.BusinessObjects.FirstOrDefault();
+
         }
     }
 }
