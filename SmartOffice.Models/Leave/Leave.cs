@@ -148,7 +148,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 部门代码
         /// </summary>
-        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "Organization", LeftField = "CreatorId", RightField = "UserId")]
+        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "OrganizationCode", LeftField = "CreatorId", RightField = "UserId")]
         public System.String OrganizationCode
         {
             get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
@@ -158,7 +158,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 部门名称
         /// </summary>
-        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "Organization", RightField = "Code")]
+        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "OrganizationCode", RightField = "Code")]
         public System.String OrganizationName
         {
             get { return this.GetPropertyValue<System.String>("OrganizationName"); }
@@ -285,13 +285,15 @@ namespace SmartOffice.Models
         /// <summary>
         /// 请假时长文字
         /// </summary>
-        [PropertyMapping(FieldName = "LeaveHoursText", DbType = typeof(String))]
-        public System.String LeaveHoursText
+       
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "LeaveHoursText", DbType = typeof(String), DefaultValue = "H")]
+        public Enumerator.emLeaveDate LeaveHoursText
         {
-            get { return this.GetPropertyValue<System.String>("LeaveHoursText"); }
-            set { this.SetPropertyValue<System.String>("LeaveHoursText", value); }
+            get { return this.GetPropertyValue<Enumerator.emLeaveDate>("LeaveHoursText"); }
+            set { this.SetPropertyValue<Enumerator.emLeaveDate>("LeaveHoursText", value); }
         }
-        
+
         /// <summary>
         /// 请假类型
         /// </summary>
