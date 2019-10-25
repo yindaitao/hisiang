@@ -104,7 +104,6 @@ namespace MagicBox.BusinessLogic
                         tempModel.Canceled = line.Canceled;
                         tempModel.ChooseType = line.ChooseType;
                         tempModel.Closed = line.Closed;
-                        tempModel.DefaultValue = line.DefaultValue;
                         tempModel.DocEntry = line.DocEntry;
                         tempModel.LineStatus = line.LineStatus;
                         tempModel.ObjectType = line.ObjectType;
@@ -113,7 +112,6 @@ namespace MagicBox.BusinessLogic
                         tempModel.Remarks = line.Remarks;
                         tempModel.SelectFieldName = line.SelectFieldName;
                         tempModel.SelectValue = line.SelectValue;
-                        tempModel.SelectValueType = line.SelectValueType;
                         tempModel.Version = line.Version;
                         tempModel.VisibleOrder = line.VisibleOrder;
                         tempListPara.Add(tempModel);
@@ -286,17 +284,6 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="ReportId"></param>
         /// <returns></returns>
-        ////public IList<QueryParameter> GetReportParameters(int ReportId)
-        ////{
-        ////    IList<QueryParameter> parameters = new List<QueryParameter>();
-        ////    //获取报表的内容
-        ////    var reportContent = GetReportContent(ReportId);
-        ////    if (string.IsNullOrEmpty(reportContent) == false)
-        ////    {
-        ////        parameters = ExtractQueryParameters(reportContent);
-        ////    }
-        ////    return parameters;
-        ////}
         public WebApiResponse GetReportParameters(int ReportId)
         {
             var cri = new Criteria();
@@ -307,7 +294,22 @@ namespace MagicBox.BusinessLogic
             var parser = new BusinessObjectParser();
             var result = parser.Search<IReportParameter>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-
+            foreach (var rp in result.BusinessObjects)
+            {
+                if (rp.ParameterType == MagicBoxEnumerator.emParameterType.Reference)
+                {
+                    rp.SelectValue = null;
+                }
+                if (rp.ParameterType == MagicBoxEnumerator.emParameterType.AnyValue)
+                {
+                    if (rp.SelectValue.StartsWith("T-SQL:"))
+                    {
+                        var sql = rp.SelectValue.Substring(6);
+                        var sqlValue = parser.ExecuteScalar(sql);
+                        if (sqlValue != null) rp.SelectValue = sqlValue.ToString();
+                    }
+                }
+            }
             return new WebApiResponse
             {
                 RecordCount = result.BusinessObjects.Count,

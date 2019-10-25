@@ -94,6 +94,8 @@ define(['Enumerator', 'ReportModel', 'ReportParameterEditor'],
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
             }
 
             //保存
@@ -163,7 +165,7 @@ define(['Enumerator', 'ReportModel', 'ReportParameterEditor'],
                         app: app,
                         Method: "Open",
                         BusinessObjectName: "ReportParameterEditor",
-                        BusinessObjectType: ReportParameterEditor,// requirejs("ReportParameterEditor"),
+                        BusinessObjectType: requirejs("ReportParameterEditor"),
                         html: "MagicBox.System/ReportManager/ReportParameterEditor.html",
                         Models: null,
                         baseObject: menu,

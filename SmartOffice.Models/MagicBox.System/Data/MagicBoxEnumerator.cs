@@ -225,37 +225,6 @@ namespace MagicBox
         }
 
         /// <summary>
-        /// 可选值类型
-        /// </summary>
-        public enum emSelectValueType
-        {
-
-            [Value("S")]
-            [Description("序列")]
-            Sequence,
-
-            [Value("R")]
-            [Description("参考值")]
-            Reference,
-
-        }
-        /// <summary>
-        /// 
-        /// </summary>
-        public enum emManOrWoman
-        {
-
-            [Value("M")]
-            [Description("男")]
-            Man,
-
-            [Value("W")]
-            [Description("女")]
-            Woman,
-
-        }
-
-        /// <summary>
         /// 审批单据类型
         /// </summary>
         public enum emApproveType

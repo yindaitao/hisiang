@@ -31,8 +31,7 @@ define(['Enumerator', 'ReportModel'],
             //JS Model
             self.Report = new myModel.Report({});
 
-            //参考值
-            self.ReportParameter = new myModel.ReportParameter({});
+            //参数
             self.ReportParameters = ko.observableArray();
 
             //reportResult
@@ -52,9 +51,13 @@ define(['Enumerator', 'ReportModel'],
                         ko.utils.arrayForEach(response.data, function (line, index) {
                             var rp = new myModel.ReportParameter(line);
                             //序列参数字符串转集合
-                            if (line.ParameterType === "Sequence" && line.SelectValueType === "Sequence") {
+                            if (line.ParameterType === "Sequence") {
                                 let _SelectValue = line.SelectValue;
                                 rp.SelectValue(JSON.parse(_SelectValue));
+                            }
+                            if (line.ParameterType === "AnyValue") {
+                                let sv = line.SelectValue;
+                                rp.ParameterValue(sv);
                             }
                             self.ReportParameters.push(rp);
                         });

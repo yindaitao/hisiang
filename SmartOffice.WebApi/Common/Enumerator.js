@@ -115,12 +115,6 @@ var Enumerator = {
     ]),
 
     //
-    emYesOrNo: ko.observableArray([
-        { Code: "Yes", Name: "是", },
-        { Code: "No", Name: "否", },
-    ]),
-
-    //
     emInvoiceType: ko.observableArray([
         { Code: "Dedicated", Name: "专用发票", },
         { Code: "Common", Name: "普通发票", },
@@ -270,14 +264,6 @@ var Enumerator = {
         { Code: "Email", Name: "邮件", },
     ]),
     //==============================================//
-
-    //
-
-    //性别
-    emSex: ko.observableArray([
-        { Code: "Male", Name: "男", },
-        { Code: "Female", Name: "女", },
-    ]),
 
     //最终状态类型
     emFinalState: ko.observableArray([

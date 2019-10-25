@@ -5,21 +5,27 @@
             <label class="control-label" data-bind="text:$data.PlainData().replace('{','').replace('}','')"></label>
         </div>
         <div class="col-sm-8">
-            <!-- ko if: $data.ParameterType() == 'AnyValue' -->
+            <!-- ko if: $data.ParameterType() === 'AnyValue' -->
+            <input class="form-control input-text input-xs" type="text"
+                   data-bind="value:$data.ParameterValue" />
+            <!-- /ko -->
+            <!-- ko if: $data.ParameterType() === 'Numeric' -->
+            <input class="form-control input-text input-xs isnumber" type="text"
+                   data-bind="value:$data.ParameterValue" />
+            <!-- /ko -->
+            <!-- ko if: $data.ParameterType() === 'Reference' -->
             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                        bindField:$data.ParameterValue,
                                                        bindTitle:$data.PlainData().replace('{','').replace('}',''),
                                                        selectEvent:$parent.eventHandle.selectedParaValueEvent.bind(null,$data)">
-            </my-inputselectbox>           
+            </my-inputselectbox>
             <!-- /ko -->
-            <!-- ko if: $data.ParameterType() == 'Datatime' -->
+            <!-- ko if: $data.ParameterType() === 'Datatime' -->
             <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox'+$index(),
-                                                       bindField:$data.ParameterValue"></my-inputdatebox>
-            <!--<my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
-                                       bindField:$data.ParameterValue"></my-inputdatebox>-->
+                                                       bindField:$data.ParameterValue">
+            </my-inputdatebox>
             <!-- /ko -->
-
-            <!-- ko if: $data.ParameterType() == 'Sequence'&&$data.SelectValueType()==="Sequence" -->
+            <!-- ko if: $data.ParameterType() === 'Sequence' -->
             <select class="form-control input-xs" data-bind="options:$data.SelectValue,optionsText:'Name',optionsValue:'Code',value:$data.ParameterValue,optionsCaption:'请选择'"></select>
             <!-- /ko -->
         </div>

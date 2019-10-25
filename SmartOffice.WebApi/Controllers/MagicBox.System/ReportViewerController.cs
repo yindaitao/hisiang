@@ -153,8 +153,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ReportViewerManager();
-                var result = manager.ReportRunning(request, CurrentUserId, Organization);
-                return result;
+                return manager.ReportRunning(request, CurrentUserId, Organization);
             }
             catch (Exception ex)
             {

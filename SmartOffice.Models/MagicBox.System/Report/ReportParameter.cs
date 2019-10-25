@@ -147,28 +147,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emParameterType>("ParameterType"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emParameterType>("ParameterType", value); }
         }
-        
-        /// <summary>
-        /// 默认值
-        /// </summary>
-        [PropertyMapping(FieldName = "DefaultValue", DbType = typeof(String))]
-        public System.String DefaultValue
-        {
-            get { return this.GetPropertyValue<System.String>("DefaultValue"); }
-            set { this.SetPropertyValue<System.String>("DefaultValue", value); }
-        }
-        
-        /// <summary>
-        /// 可选值类型
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "SelectValueType", DbType = typeof(String))]
-        public MagicBoxEnumerator.emSelectValueType? SelectValueType
-        {
-            get { return this.GetPropertyValue<MagicBoxEnumerator.emSelectValueType?>("SelectValueType"); }
-            set { this.SetPropertyValue<MagicBoxEnumerator.emSelectValueType?>("SelectValueType", value); }
-        }
-        
+                
         /// <summary>
         /// 可选值
         /// </summary>
