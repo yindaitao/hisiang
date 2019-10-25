@@ -114,7 +114,7 @@
 				<view class="cu-form-group">
 					<view class="title">费用类型</view>
 					<picker @change="bindPickerChange2" :value="indexCostType" :range="CostType">
-						<view class="picker">{{CostType[indexCostType].Name}}</view>
+						<view class="picker">{{CostType[indexCostType]}}</view>
 					</picker>
 				</view>
                 <view class="cu-form-group">
@@ -164,6 +164,7 @@
                         :value="itemData.Remarks"
                     />
                     </view>
+					
 		</form>
 		</view>
 	</view>
@@ -197,7 +198,8 @@ export default {
             editflag: false,
             showPicker: false,
             themeColor: "",
-			CostType:[],
+			CostType:["请选择"],
+			CostTypeList: [],
 			indexCostType: 0,
 
             /*图片*/
@@ -224,10 +226,13 @@ export default {
                 Remarks: "",
                 invoicetext: "",
 				BackDate:this.getDate({
-				format: true
-			}),
+				format: true}),
+				CostTypeCode:"",
+				CostTypeName:"",
+				InvOrganizationCode:"",
+				InvOrganizationName: "",
+				InvCompanyId :"",
                 pics: [],
-				CostType: [],
 				CostTypeCode:"",
 				CostTypeName:""
             },
@@ -377,8 +382,12 @@ export default {
 		},
 		bindPickerChange2: function(e) {
 			this.indexCostType = e.target.value;
-			this.itemData.CostTypeCode = this.CostType[this.indexCostType].Code;
-			this.itemData.CostTypeName = this.CostType[this.indexCostType].Name;
+			for(var i in this.CostTypeList){
+				if(this.CostType[this.indexCostType] === this.CostTypeList[i].Name){
+					this.itemData.CostTypeCode = this.CostTypeList[i].Code;
+					this.itemData.CostTypeName = this.CostType[this.indexCostType];
+				}
+			}
 		},
 		getCostType:async function(){
 			var ajaxJSON={
@@ -401,10 +410,8 @@ export default {
 				if(res.data.RecordCount>0)
 				{
 					res.data.data.forEach(item =>{
-						this.CostType.push({
-							Name:item.Name,
-							Code:item.Code
-						})
+						this.CostType.push(item.Name)
+						this.CostTypeList.push(item)
 					})
 				}
 				
@@ -421,6 +428,11 @@ export default {
                 //_this.itemData.BorrowTypeCode=_this.BaseBorrowType[_this.indexBorrowType].BorrowTypeCode;
                 _this.itemData.PayType = _this.itemData.PayType;
 				_this.itemData.BackDate = _this.itemData.BackDate;
+				_this.itemData.CostTypeCode = _this.itemData.CostTypeCode;
+				_this.itemData.CostTypeName = _this.itemData.CostTypeName;
+				_this.itemData.InvOrganizationCode = uni.getStorageSync("JSUserInfo").OrganizationCode;
+				_this.itemData.InvOrganizationName=uni.getStorageSync("JSUserInfo").OrganizationName;
+				_this.itemData.InvCompanyId = uni.getStorageSync("JSUserInfo").CompanyId,
                 _this.itemData.UIStatus = "Modify";
                 ajaxJSON = _this.itemData;
             } else {
@@ -441,6 +453,11 @@ export default {
                     CompanyId: uni.getStorageSync("JSUserInfo").CompanyId,
                     PayType: _this.itemData.PayType,
 					BackDate: _this.itemData.BackDate,
+					CostTypeCode: _this.itemData.CostTypeCode,
+					CostTypeName: _this.itemData.CostTypeName,
+					InvOrganizationCode: uni.getStorageSync("JSUserInfo").OrganizationCode,
+					InvOrganizationName: uni.getStorageSync("JSUserInfo").OrganizationName,
+					InvCompanyId:uni.getStorageSync("JSUserInfo").CompanyId,
                     AccountNumber: _this.itemData.AccountNumber,
                     AcceptingUnit: _this.itemData.AcceptingUnit,
                     //BorrowTypeCode:_this.BaseBorrowType[_this.indexBorrowType].BorrowTypeCode,

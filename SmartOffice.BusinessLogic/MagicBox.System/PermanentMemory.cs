@@ -167,7 +167,6 @@ namespace MagicBox.BusinessLogic
                                     newObj.ReimbursementAmount = request.ReimbursementAmount;
                                     newObj.WriteOffAmount = request.WriteOffAmount;
                                     newObj.Amount = request.Amount;
-                                    newObj.BPCode = request.BPCode;
                                     newObj.Bank = request.Bank;
                                     newObj.AccountCode = request.AccountCode;
                                     newObj.AccountName = request.AccountName;

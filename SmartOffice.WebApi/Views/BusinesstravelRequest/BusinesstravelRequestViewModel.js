@@ -41,16 +41,6 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
             //借款余额
             self.borrowBalance = ko.observable(0);
 
-            //标记审批阶段可以修改数据
-            self.canEditData = ko.observable(false);
-            self.ApproveFlag = ko.observable(false);
-            if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                self.isSave(true);
-                self.canEditData(true);
-                self.OrderDisable(false);
-                self.ApproveFlag(options.ApproveFlag);
-            }
-
             //合计计算
             self.sum = {
                 //分摊明细数量
@@ -66,6 +56,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 //还款金额
                 writeOffAmountTotal: ko.observable(0)
             }
+
+            var flagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -114,8 +106,6 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
-                        var flagData = ko.observable(false);
-
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -126,22 +116,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 break;
                             default://  case "Search"://根据单据号加载
                                 {
-                                    var criteria = {
-                                        type: options.Method,
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/BusinessTravelRequest/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.BusinessTravelRequest, response.data[0], self.BusinessTravelRequest);
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        app.message(error);
-                                    });
+                                    dataloading();
                                 }
                                 break;
                         }
@@ -172,12 +147,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     && self.BusinessTravelRequest.ApproveStatus() !== "Rejected")
                                 || (self.BusinessTravelRequest.UIStatus() !== "New"
                                     && self.BusinessTravelRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                || self.ApproveFlag()
                             ) {
                                 self.OrderDisable(true);
-                                if (self.canEditData() && !self.ApproveFlag()) {
-                                    self.OrderDisable(false);
-                                }
                             } else {
                                 self.OrderDisable(false);
 
@@ -216,12 +187,35 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             }
 
                             //分摊明细
+                            var rc = 0;
+                            for (var i in self.BusinessTravelRequest.BusinessTravelRequestDividingLines()) {
+                                var line = self.BusinessTravelRequest.BusinessTravelRequestDividingLines()[i];
+
+                                if (rc === (index + 1)) {
+                                    avgAmount = (self.BusinessTravelRequest.Amount() - sumAvgAmount).Digits2();
+                                }
+                                if (line.UIStatus() !== "Delete") {
+                                    rc++;
+                                }
+                            }
+                            var avgAmount = (self.BusinessTravelRequest.Amount() / rc).Digits2();
+                            var sumAvgAmount = 0.0;
+                            var index = 0;
                             for (var i in self.BusinessTravelRequest.BusinessTravelRequestDividingLines()) {
                                 var line = self.BusinessTravelRequest.BusinessTravelRequestDividingLines()[i];
                                 console.log("line computed BusinessTravelRequestDividingLines");
                                 if (line.UIStatus() !== "Delete") {
+                                    index++;
+
+                                    if (rc === index) {
+                                        avgAmount = (self.BusinessTravelRequest.Amount() - sumAvgAmount).Digits2();
+                                    }
+                                    if (self.BusinessTravelRequest.ShareType() === "All") {
+                                        line.Amount(avgAmount);
+                                    }
                                     self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                    sumAvgAmount += avgAmount;
                                 }
                             }
 
@@ -257,6 +251,28 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     app.message(e);
                 }
             };
+
+            var dataloading = function (value) {
+                var docEntry = value ? value : options.baseObject.DocEntry();
+                var criteria = {
+                    type: options.Method,
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/BusinessTravelRequest/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.BusinessTravelRequest, response.data[0], self.BusinessTravelRequest);
+                    }
+                    flagData(true);
+                }, function (error) {
+                    flagData(false);
+                    app.message(error);
+                });
+
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -508,19 +524,19 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
-                                Common.Utilities.InitNewObject(myModel.BusinessTravelRequest, response.data, self.BusinessTravelRequest);
+                                console.log("保存");
+                                dataloading(response.data.DocEntry);
                                 if (options.Method === "Search") {
-                                    app.loading(false);
-                                    self.isSave(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
                                 }
                                 else {
                                     options.Models.splice(0, 0, new myModel.BusinessTravelRequest(response.data));
                                     self.isSave(false);
                                 }
-                                toastr.success('保存成功!'); app.loading(false);
-                                if (options.callback) {
-                                    options.callback();
-                                }
+                                toastr.success('保存成功!');
+                                app.loading(false);
                             }
                             else {
                                 app.message(response.data);
@@ -541,7 +557,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         self.BusinessTravelRequest.Approve("Yes");
                         self.BusinessTravelRequest.ApproveStatus("Pending");
                         self.BusinessTravelRequest.ApprovalCount(Common.Convert.ToInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
-                        self.saveEvent('approvalyes', null, null);
+                        self.saveEvent();
                     } catch (e) {
                         app.message(e);
                     }
@@ -890,9 +906,13 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                             Common.Utilities.ajax("api/User/GetUserListForOrganization", JSON.stringify(line.code()),
                                                 function (res) {
                                                     if (res.RecordCount > 0) {
-
+                                                        var avgAmount = (self.BusinessTravelRequest.Amount() / res.RecordCount).Digits2();
+                                                        var sumAvgAmount = 0.0;
                                                         //自动添加行
                                                         ko.utils.arrayForEach(res.data, function (item, index) {
+                                                            if (res.RecordCount === (index + 1)) {
+                                                                avgAmount = (self.BusinessTravelRequest.Amount() - sumAvgAmount).Digits2();
+                                                            }
                                                             self.BusinessTravelRequestLineGridView3.addRow({
                                                                 DocEntry: self.BusinessTravelRequest.DocEntry(),
                                                                 LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
@@ -903,9 +923,12 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                                                 InvOrganizationName: item.OrganizationName,
                                                                 UserId: item.UserId,
                                                                 UserName: item.UserName,
+                                                                Count: 1,
+                                                                Amount: avgAmount,
                                                                 DocDate: (new Date()).format("yyyy-MM-dd"),
                                                                 UIStatus: "New"
                                                             });
+                                                            sumAvgAmount += avgAmount;
                                                         });
                                                     }
 
@@ -1279,208 +1302,6 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     }
                 }
 
-                /////////////收款公司/////////////////////////////////////////////////////////
-                {
-                    //收款公司
-                    self.selectBusinessPartnerEvent = function (obj, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            ];
-                            if (conditions) {
-                                conds = conditions;
-                            }
-                            var args = {
-                                url: "api/BusinessPartner/GetRecords",
-                                isSingle: true,
-                                title: "收款公司",
-                                searchField: "名称",
-                                primaryKey: "BPName",
-                                init: {
-                                    fields: [
-                                        { name: "BPCode", description: "公司编码", width: 80 },
-                                        { name: "ShortName", description: "公司简称", width: 120 },
-                                        { name: "BPName", description: "公司名称", width: 250 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.BPCode = ko.observable(entity.BPCode);
-                                    myself.BPName = ko.observable(entity.BPName);
-                                    myself.ShortName = ko.observable(entity.ShortName);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    obj.BPCode(selectedData.BPCode);
-                                    obj.BPName(selectedData.BPName);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.BPCode(null);
-                                        obj.BPName(null);
-                                    }
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //值改变时触发
-                    self.changeBusinessPartnerEvent = function (obj, value) {
-                        try {
-                            if (Common.Utilities.isEmpty(value)) {
-                                obj.BPCode(null);
-                                obj.BPName(null);
-                                return;
-                            }
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "BPName", Operation: "CONTAIN", ConditionValue: value },
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    obj.BPCode(response.data[0].BPCode);
-                                    obj.BPName(response.data[0].BPName);
-                                } else {
-                                    self.selectBusinessPartnerEvent(obj, conditions);
-                                }
-                            } else {
-                                obj.BPCode(null);
-                                obj.BPName(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
-                        }
-                    }
-                }
-
-                /////////////账户信息/////////////////////////////////////////////////////////
-                {
-                    //账户信息
-                    self.selectAccountEvent = function (obj, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                            ];
-                            if (conditions) {
-                                conds = conditions;
-                            }
-                            var args = {
-                                url: "api/BusinessPartner/GetBusinessPartnerAccounts",
-                                isSingle: true,
-                                title: "业务伙伴账户信息",
-                                searchField: "账户名称",
-                                primaryKey: "AccountName",
-                                init: {
-                                    fields: [
-                                        { name: "Bank", description: "开户银行", width: 120 },
-                                        { name: "AccountName", description: "开户名", width: 160 },
-                                        { name: "AccountCode", description: "账号", width: 120 },
-                                        { name: "Currency", description: "币种", width: 50 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.Bank = ko.observable(entity.Bank);
-                                    myself.AccountName = ko.observable(entity.AccountName);
-                                    myself.AccountCode = ko.observable(entity.AccountCode);
-                                    myself.Currency = ko.observable(entity.Currency);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    obj.Bank(selectedData.Bank);
-                                    obj.AccountName(selectedData.AccountName);
-                                    obj.AccountCode(selectedData.AccountCode);
-                                    obj.Currency(selectedData.Currency);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.Bank(null);
-                                        obj.AccountName(null);
-                                        obj.AccountCode(null);
-                                        obj.Currency(null);
-                                    }
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //值改变时触发
-                    self.changeAccountEvent = function (obj, value) {
-                        try {
-                            if (Common.Utilities.isEmpty(value)) {
-                                obj.Bank(null);
-                                obj.AccountName(null);
-                                obj.AccountCode(null);
-                                obj.Currency(null);
-                                return;
-                            }
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                { FieldName: "AccountName", Operation: "CONTAIN", ConditionValue: value },
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetBusinessPartnerAccounts", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    obj.Bank(response.data[0].Bank);
-                                    obj.AccountName(response.data[0].AccountName);
-                                    obj.AccountCode(response.data[0].AccountCode);
-                                    obj.Currency(response.data[0].Currency);
-                                } else {
-                                    self.selectAccountEvent(obj, conditions);
-                                }
-                            } else {
-                                obj.Bank(null);
-                                obj.AccountName(null);
-                                obj.AccountCode(null);
-                                obj.Currency(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
-                        }
-                    }
-                }
-
 
                 //表格 - 漏斗
                 {
@@ -1598,7 +1419,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     primaryKey: "VatName",
                                     init: {
                                         fields: [
-                                            { name: "Name", description: "名称", width: 100 },
+                                            { name: "Name", description: "名称", width: 180 },
                                             { name: "Rate", description: "税率", width: 80 },
                                             { name: "Code", description: "代码", width: 60 },
                                         ]

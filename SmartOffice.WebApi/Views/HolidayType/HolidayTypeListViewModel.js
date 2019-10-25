@@ -86,31 +86,28 @@ define(['Enumerator', 'HolidayTypeModel'],
             //删除事件
             self.deleteEvent = function () {
                 try {
-                    if (self.HolidayTypeGridView.isSelected() === true) {
-                        app.message("是否删除选中的行？", "YesNo", function (result) {
-                            if (result) {
-                                var cacheArr = [];
-                                $.each(self.HolidayTypeList(), function (index, data) {
-                                    if (data.UIStatus() !== "Original" || data.UIStatus() !== "New") {
-                                        data.UIStatus("Delete");
-                                        data.Activated = "No";
-                                        cacheArr.push(data);
-                                    }
-                                });
+                    if (Common.Utilities.isEmpty(self.HolidayTypeGridView.selectedRow)) {
+                        app.message("未选中行");
+                        return;
+                    }
+                    app.message("是否删除选中的行？", "YesNo", function (result) {
+                        if (result) {
+                            var line = self.HolidayTypeGridView.selectedRow;
+                            if (line.UIStatus() === "New") {
+                                self.HolidayTypeGridView.deleteRow();
+                            } else {
                                 app.loading(true);
-                                Common.Utilities.ajax("api/HolidayType/Save", ko.toJSON(cacheArr), function (response) {
+                                line.UIStatus("Delete");
+                                Common.Utilities.ajax("api/HolidayType/Save", ko.toJSON([line]), function (response) {
                                     self.HolidayTypeGridView.refresh();
-                                    toastr.success('删除成功!');
-                                    app.loading(false);
+                                    app.message("操作成功！");
                                     app.loading(false);
                                 }, function (error) {
                                     app.message(error);
                                 });
                             }
-                        });
-                    } else {
-                        app.message("未选中行");
-                    }
+                        }
+                    });
                 } catch (e) {
                     app.message(e);
                 }
@@ -119,24 +116,15 @@ define(['Enumerator', 'HolidayTypeModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    var conds = [];
-                    if (!Common.Utilities.isEmpty(fieldValue)) {
-                        if (Common.Utilities.isEmpty(columnName.Code)) {
-                            app.message("请选择查询依据的字段名称");
-                            return;
-                        }
-                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    var fieldName = columnName.Code;
+                    var Conditions = self.Conditions;
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        Conditions;
+                    } else {
+                        var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
                     }
 
-                    var fieldName = columnName.Code;
-                    var a = "p";
-                    var b = "s";
-                    if (fieldName === "DataType" && fieldValue.indexOf("个") >= 0) {
-                        fieldValue = a;
-                    } else if (fieldName === "DataType" && fieldValue.indexOf("分") >= 0) {
-                        fieldValue = b;
-                    }
-                    self.Conditions.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.HolidayTypeGridView.dataLoading({
                         url: "api/HolidayType/GetRecords",
@@ -144,7 +132,7 @@ define(['Enumerator', 'HolidayTypeModel'],
                         models: self.HolidayTypeList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: conds
+                            Conditions: Conditions
                         }
                     });
                 } catch (e) {

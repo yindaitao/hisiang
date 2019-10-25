@@ -3,22 +3,23 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        LeaveViewModel:"Views/Models/LeaveViewModel"
+        LeaveModel: "Views/Models/LeaveModel",
+        LeaveViewModel: "Views/Leave/LeaveViewModel"
     }
 });
-define(['Enumerator','LeaveViewModel'],
-    function (Enumerator, LeaveViewModel) {
+define(['Enumerator', 'LeaveModel', 'LeaveViewModel'],
+    function (Enumerator, LeaveModel, LeaveViewModel) {
         var LeaveListViewModel = function (app, options) {
             var self = this;
 
             //模块信息
             self.myName = "LeaveListInfo";
-            
+
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var myLeaveViewModel = new LeaveViewModel();
+            var myLeaveModel = new LeaveModel();
 
             //列表
             self.LeaveListGridView = new MagicBox.GridView();
@@ -50,7 +51,7 @@ define(['Enumerator','LeaveViewModel'],
                     //gridView 加载数据
                     self.LeaveListGridView.dataLoading({
                         url: "api/Leave/GetRecords",
-                        model: myLeaveViewModel.Leave,
+                        model: myLeaveModel.Leave,
                         models: self.LeaveList,
                         data: {
                             LoadChildren: "NoLoad",
@@ -66,6 +67,116 @@ define(['Enumerator','LeaveViewModel'],
                 }
             };
 
+            //添加事件
+            self.newEvent = function () {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        BusinessObjectName: "Leave",
+                        BusinessObjectType: LeaveViewModel,
+                        html: "Views/Leave/Leave.html",
+                        Method: "New",//New And Search
+                        Models: self.LeaveList,
+                        baseObject: null,
+                        callback: function () {
+                            self.LeaveListGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //关闭
+            self.closing = function (data, event) {
+                var args = {
+                    modelId: options.modelId
+                };
+                app.LeaveListClose(args);
+            };
+
+            //查找事件
+            self.searchEvent = function (columnName, fieldValue) {
+                try {
+                    var fieldName = columnName.Code;
+                    var Conditions = self.Conditions;
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        Conditions;
+                    } else {
+                        var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
+                    }
+
+                    //gridView 加载数据
+                    self.LeaveListGridView.dataLoading({
+                        url: "api/Leave/GetRecords",
+                        model: myLeaveModel.Leave,
+                        models: self.LeaveList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: Conditions,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //advancedSearchEvent
+            self.advancedSearchEvent = function (cons) {
+                try {
+                    cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
+                    //gridView 加载数据
+                    self.LeaveListGridView.dataLoading({
+                        url: "api/Leave/GetRecords",
+                        model: myLeaveModel.Leave,
+                        models: self.LeaveList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: cons,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //导出
+            self.exportEvent = function () {
+                try {
+                    var data = ko.toJS(self.LeaveList());
+                    Common.Utilities.downloadForJS(data);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+            
+            //打开订单详情模块
+            self.showDetail = function (line) {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "Search",
+                        BusinessObjectName: "Leave",
+                        BusinessObjectType: LeaveViewModel,
+                        html: "Views/Leave/Leave.html",
+                        Models: self.LeaveList,
+                        baseObject: line
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
         };
         return LeaveListViewModel;
     });

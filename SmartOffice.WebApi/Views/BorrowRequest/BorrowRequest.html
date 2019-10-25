@@ -15,7 +15,7 @@
                     <div class="BorrowRequest-frame">
                         <div class="row">
                             <div class="col-sm-6">
-                                <!--ko if:BorrowRequest.Canceled()==='No'-->
+                                <!--ko if:BorrowRequest.Canceled()!=='Yes'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:BorrowRequest.Approve()==='No'||Common.Utilities.isEmpty(BorrowRequest.Approve())||(BorrowRequest.Approve()==='Yes'&&BorrowRequest.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>

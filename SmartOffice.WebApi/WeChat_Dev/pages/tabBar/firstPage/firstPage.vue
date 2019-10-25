@@ -148,8 +148,10 @@
 						break;
 					case "approvallist": //审批列表
 						uni.navigateTo({
-							url: "/pages/ApprovalNote/ApprovalNoteList"
-						});
+							url: "/pages/ApprovalNote/ApprovalNoteList?data=" + JSON.stringify({
+								from: "firstPage",
+								})
+							})
 						break;
 						// case "approvalNote":
 						//     uni.navigateTo({

@@ -22,21 +22,6 @@ define([], function () {
 
             self.Status = ko.observable(false);
 
-            //复选框
-            self.Choosed = ko.observable(entity.Choosed);
-            self.Choosed.subscribe(function (oldValue) {
-                //todo
-            }, self.Choosed, "beforeChange");
-            self.Choosed.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.Choosed);
-
             //单据编号
             self.DocEntry = ko.observable(entity.DocEntry);
             self.DocEntry.subscribe(function (oldValue) {
@@ -97,7 +82,7 @@ define([], function () {
                     }
                 }
             }, self.CreatorId);
-            
+
             //创建人名称
             self.Creator = ko.observable(entity.Creator);
             self.Creator.subscribe(function (oldValue) {
@@ -322,7 +307,7 @@ define([], function () {
                     }
                 }
             }, self.Approve);
-            
+
             //审批状态
             self.ApproveStatus = ko.observable(entity.Approve);
             self.ApproveStatus.subscribe(function (oldValue) {
@@ -382,7 +367,7 @@ define([], function () {
                     }
                 }
             }, self.BeginDate);
-            
+
             //结束时间
             self.EndDate = ko.observable(entity.EndDate);
             self.EndDate.subscribe(function (oldValue) {
@@ -427,7 +412,7 @@ define([], function () {
                     }
                 }
             }, self.LeaveHoursText);
-            
+
             //请假类型
             self.HolidayType = ko.observable(entity.HolidayType);
             self.HolidayType.subscribe(function (oldValue) {
@@ -504,9 +489,9 @@ define([], function () {
                 }
             }, self.UIStatus);
 
-			/***************************************************************************/
+            /***************************************************************************/
 
-			/***************************************************************************/
+            /***************************************************************************/
         };
     };
     return entityModel;
