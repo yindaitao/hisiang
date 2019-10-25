@@ -28,6 +28,9 @@ define(['Enumerator', 'EmployeeModel'],
 
             //收款核销
             self.Employee = new myModel.Employee({});
+
+            //单据是否可编辑
+            self.OrderDisable = ko.observable(false);
             
 
             //列表1(教育)
@@ -48,8 +51,6 @@ define(['Enumerator', 'EmployeeModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.Employee, "", self.Employee);
-                                    console.log("看对象");
-                                    console.log(self.Employee);
                                     flagData(true);
                                 }
                                 break;
@@ -272,6 +273,16 @@ define(['Enumerator', 'EmployeeModel'],
                             app.message(e);
                         }
                     }
+                    //上传文件
+                    self.uploadComplatedEvent = function (line, fileObject) {
+                        try {
+                            var files = "";
+                            line.Imgs(files + fileObject[0].filePath);
+                            line.ImgName(files + fileObject[0].rawFileName);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
                 }
                 {
                     //被删除行的集合

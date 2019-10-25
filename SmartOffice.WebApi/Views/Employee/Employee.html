@@ -23,727 +23,781 @@
                             </div>
                         </div>
                         <hr>
-                        <div class="row">
+                        <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                            <li class="active">
+                                <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">主数据</a>
+                            </li>
+                            <li>
+                                <a href="#HtmlStringTemplate-Stages-tabinfo">档案信息</a>
+                            </li>
+                            <li data-bind="visible:true">
+                                <a href="#HtmlStringTemplate-Terms-tabinfo">岗位信息</a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <!--主数据-->
+                            <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">工号</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="工号" data-bind="value:Employee.EmployeeId,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">姓名</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="姓名" data-bind="value:Employee.EmployeeName,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">英文名</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="英文名" data-bind="value:Employee.ForeignName,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <!--<div class="row">
+                    <div class="row">
+                        <div class="col-md-6">
                             <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">工号</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="工号" data-bind="value:Employee.EmployeeId,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">姓名</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="姓名" data-bind="value:Employee.EmployeeName,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">英文名</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="英文名" data-bind="value:Employee.ForeignName,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
+                                <div class="col-sm-2">
+                                    <label class="control-label">用户编码</label>
                                 </div>
-
-                            </div>
-
-                            <!--<div class="row">
-        <div class="row">
-            <div class="col-md-6">
-                <div class="row">
-                    <div class="col-sm-2">
-                        <label class="control-label">用户编码</label>
-                    </div>
-                    <div class="col-sm-10">
-                        <input class="form-control input-text input-xs" type="text" placeholder="用户编码" data-bind="value:Employee.UserId,valueUpdate:'afterkeydown'" />
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="row">
-                    <div class="col-sm-2">
-                        <label class="control-label">用户编码名称</label>
-                    </div>
-                    <div class="col-sm-10">
-                        <input class="form-control input-text input-xs" type="text" placeholder="用户编码名称" data-bind="value:Employee.UserName,valueUpdate:'afterkeydown'" />
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>-->
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">钉钉UserID</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="钉钉UserID" data-bind="value:Employee.DingDingId,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">移动电话1</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="移动电话1" data-bind="value:Employee.Mobile1,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">移动电话2</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="移动电话2" data-bind="value:Employee.Mobile2,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
+                                <div class="col-sm-10">
+                                    <input class="form-control input-text input-xs" type="text" placeholder="用户编码" data-bind="value:Employee.UserId,valueUpdate:'afterkeydown'" />
                                 </div>
-
                             </div>
-
-
-
+                        </div>
+                        <div class="col-md-6">
                             <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">个人邮箱</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="个人邮箱" data-bind="value:Employee.Email,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">微信1</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="微信1" data-bind="value:Employee.WeChat1,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">微信2</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="微信2" data-bind="value:Employee.WeChat2,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
+                                <div class="col-sm-2">
+                                    <label class="control-label">用户编码名称</label>
                                 </div>
-
-                            </div>
-
-
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">国籍</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="国籍" data-bind="value:Employee.Country,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">QQ1</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="QQ1" data-bind="value:Employee.QQ1,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">QQ2</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="QQ2" data-bind="value:Employee.QQ2,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
+                                <div class="col-sm-10">
+                                    <input class="form-control input-text input-xs" type="text" placeholder="用户编码名称" data-bind="value:Employee.UserName,valueUpdate:'afterkeydown'" />
                                 </div>
-
                             </div>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">性别</label>
+                        </div>
+                    </div>
+
+                </div>-->
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">钉钉UserID</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="钉钉UserID" data-bind="value:Employee.DingDingId,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">移动电话1</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="移动电话1" data-bind="value:Employee.Mobile1,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">移动电话2</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="移动电话2" data-bind="value:Employee.Mobile2,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                         </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emSex,optionsText:'Name',
+
+
+
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">个人邮箱</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="个人邮箱" data-bind="value:Employee.Email,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">微信1</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="微信1" data-bind="value:Employee.WeChat1,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">微信2</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="微信2" data-bind="value:Employee.WeChat2,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">国籍</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="国籍" data-bind="value:Employee.Country,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">QQ1</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="QQ1" data-bind="value:Employee.QQ1,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">QQ2</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="QQ2" data-bind="value:Employee.QQ2,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">性别</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <select class="form-control input-xs"
+                                                                    data-bind="options:Enumerator.emSex,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Employee.Sex,
                                                                 optionsCaption:'请选择'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">用户编码</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="用户编码" data-bind="value:Employee.UserId,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">用户编码</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="用户编码" data-bind="value:Employee.UserId,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
 
-                                </div>
-
-                            </div>
+                                        </div>
 
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">证件类型</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="证件类型" data-bind="value:Employee.CardType,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">证件号码</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="证件号码" data-bind="value:Employee.IdentityId,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">证件有效期</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <div class="input-class">
-                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">证件类型</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="证件类型" data-bind="value:Employee.CardType,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">证件号码</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="证件号码" data-bind="value:Employee.IdentityId,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">证件有效期</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <div class="input-class">
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
                                                        bindField:Employee.CardValidDate,bindTitle:'证件有效期'"></my-inputdatebox>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
 
-                            </div>
+                                        </div>
 
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">证件附件</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="证件附件" data-bind="value:Employee.CardAttachment,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">户口性质</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <div class="input-class">
-                                                    <select class="form-control input-xs"
-                                                            data-bind="options:Enumerator.emRegistStatus,optionsText:'Name',
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">证件附件</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <!--<input class="form-control input-text input-xs" type="text" placeholder="证件附件" data-bind="value:Employee.CardAttachment,valueUpdate:'afterkeydown'" />-->
+                                                        <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Employee.CardAttachment())"
+                                                                   params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'证件附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                                        </my-upload>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">户口性质</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <div class="input-class">
+                                                                <select class="form-control input-xs"
+                                                                        data-bind="options:Enumerator.emRegistStatus,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Employee.RegistStatus,
                                                                 optionsCaption:'请选择'" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">户口所在地</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="户口所在地" data-bind="value:Employee.RegisterAddress,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">户口所在地</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="户口所在地" data-bind="value:Employee.RegisterAddress,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
 
-                            </div>
+                                        </div>
 
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">住址</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="住址" data-bind="value:Employee.Address,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">出生地</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="出生地" data-bind="value:Employee.NativePlace,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">生育状况</label>
-                                        </div>
-                                        <div class="col-sm-7">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">住址</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="住址" data-bind="value:Employee.Address,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">出生地</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="出生地" data-bind="value:Employee.NativePlace,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">生育状况</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
 
 
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
+                                                        <div class="input-class">
+                                                            <select class="form-control input-xs"
+                                                                    data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Employee.ProCreativeStatus,
                                                                 optionsCaption:'请选择'" />
 
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             </div>
+
                                         </div>
-                                    </div>
-                                </div>
-
-                            </div>
 
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">出生日期</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">出生日期</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
                                                        bindField:Employee.Birthday,bindTitle:'出生日期'"></my-inputdatebox>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">年龄</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <input class="form-control input-text input-xs" type="text" placeholder="年龄" data-bind="value:Employee.Age,valueUpdate:'afterkeydown'" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">血型</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+
+
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="血型" data-bind="value:Employee.BloodType,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
                                             </div>
+
                                         </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">年龄</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="年龄" data-bind="value:Employee.Age,valueUpdate:'afterkeydown'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">血型</label>
-                                        </div>
-                                        <div class="col-sm-7">
 
 
-                                            <input class="form-control input-text input-xs" type="text" placeholder="血型" data-bind="value:Employee.BloodType,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-
-
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">民族</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="民族" data-bind="value:Employee.Nation,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">婚姻状况</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emMaritalStatus,optionsText:'Name',
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">民族</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="民族" data-bind="value:Employee.Nation,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">婚姻状况</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <div class="input-class">
+                                                            <select class="form-control input-xs"
+                                                                    data-bind="options:Enumerator.emMaritalStatus,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Employee.MaritalStatus,
                                                                 optionsCaption:'请选择'" />
 
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">紧急联系人</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+
+
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="紧急联系人" data-bind="value:Employee.EmergencyContact,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
                                             </div>
+
                                         </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">紧急联系人</label>
-                                        </div>
-                                        <div class="col-sm-7">
 
 
-                                            <input class="form-control input-text input-xs" type="text" placeholder="紧急联系人" data-bind="value:Employee.EmergencyContact,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">紧急联系人电话</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="紧急联系人电话" data-bind="value:Employee.EmergencyPhone,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
 
-                            </div>
-
-
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">紧急联系人电话</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="紧急联系人电话" data-bind="value:Employee.EmergencyPhone,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">招聘渠道</label>
-                                        </div>
-                                        <div class="col-sm-7">
+                                                <div class="col-md-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">招聘渠道</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
 
 
-                                            <input class="form-control input-text input-xs" type="text" placeholder="招聘渠道" data-bind="value:Employee.RecruitChannel,valueUpdate:'afterkeydown'" />
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="招聘渠道" data-bind="value:Employee.RecruitChannel,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
 
+                            <div id="HtmlStringTemplate-Stages-tabinfo" class="tab-pane fade">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">政治面貌</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="政治面貌" data-bind="value:Employee.PoliticalStatus,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">政治面貌</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="政治面貌" data-bind="value:Employee.PoliticalStatus,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">入党时间</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">入党时间</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
                                                        bindField:Employee.PartyDate,bindTitle:'入党时间'"></my-inputdatebox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">存档机构</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="存档机构" data-bind="value:Employee.Archive,valueUpdate:'afterkeydown'" />
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">存档机构</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="存档机构" data-bind="value:Employee.Archive,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
 
-                            </div>
-
-
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">居住证城市</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="居住证城市" data-bind="value:Employee.ResidentCity,valueUpdate:'afterkeydown'" />
-                                        </div>
                                     </div>
 
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">居住证办理日期</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">居住证城市</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="居住证城市" data-bind="value:Employee.ResidentCity,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">居住证办理日期</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
                                                        bindField:Employee.ResidentStartDate,bindTitle:'居住证办理日期'"></my-inputdatebox>
+                                                    </div>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">居住证截止日期</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">居住证截止日期</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
                                                        bindField:Employee.ResidentEndDate,bindTitle:'居住证截止日期'"></my-inputdatebox>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
 
-                            </div>
-
-
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">有无违法乱纪行为</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="有无违法乱纪行为" data-bind="value:Employee.Illegality,valueUpdate:'afterkeydown'" />
-                                        </div>
                                     </div>
 
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">有无重大病史</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="有无重大病史" data-bind="value:Employee.Hisstory,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">是否残疾烈属孤老</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="是否残疾烈属孤老" data-bind="value:Employee.SpecialBody,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
 
-                            </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">有无违法乱纪行为</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="有无违法乱纪行为" data-bind="value:Employee.Illegality,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
 
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">有无重大病史</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="有无重大病史" data-bind="value:Employee.Hisstory,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">是否残疾烈属孤老</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="是否残疾烈属孤老" data-bind="value:Employee.SpecialBody,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">残疾烈属孤老证附件</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="残疾烈属孤老证附件" data-bind="value:Employee.SpecialBodyAttachment,valueUpdate:'afterkeydown'" />
-                                        </div>
                                     </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">职位申请表</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
+
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">残疾烈属孤老证附件</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="残疾烈属孤老证附件" data-bind="value:Employee.SpecialBodyAttachment,valueUpdate:'afterkeydown'" />-->
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Employee.SpecialBodyAttachment())"
+                                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'残疾烈属孤老证附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                                    </my-upload>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">职位申请表</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Employee.isJobTable,
                                                                 optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">职位申请表附件</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="职位申请表附件" data-bind="value:Employee.JobTitleAttachment,valueUpdate:'afterkeydown'" />-->
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Employee.JobTitleAttachment())"
+                                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'职位申请表附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                                    </my-upload>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">职位申请表附件</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="职位申请表附件" data-bind="value:Employee.JobTitleAttachment,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
 
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">转正表</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">转正表</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Employee.isRecruit,
                                                                 optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">转正表附件</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="转正表附件" data-bind="value:Employee.RecruitAttachment,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">背景调查表</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">转正表附件</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="转正表附件" data-bind="value:Employee.RecruitAttachment,valueUpdate:'afterkeydown'" />-->
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Employee.RecruitAttachment())"
+                                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'转正表附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                                    </my-upload>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">背景调查表</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Employee.isCheck,
                                                                 optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
 
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">背景调查表</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">背景调查表</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Employee.isCheck,
                                                                 optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">背景调查表附件</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="背景调查表附件" data-bind="value:Employee.CheckAttachment,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">保密协议</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">背景调查表附件</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="背景调查表附件" data-bind="value:Employee.CheckAttachment,valueUpdate:'afterkeydown'" />-->
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Employee.CheckAttachment())"
+                                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'背景调查表附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                                    </my-upload>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">保密协议</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Employee.isSecrecy,
                                                                 optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
 
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">保密协议附件</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="保密协议附件" data-bind="value:Employee.SecrecyAttachment,valueUpdate:'afterkeydown'" />
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">保密协议附件</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="保密协议附件" data-bind="value:Employee.SecrecyAttachment,valueUpdate:'afterkeydown'" />-->
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Employee.SecrecyAttachment())"
+                                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'保密协议附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                                    </my-upload>
 
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">员工资料表</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">员工资料表</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Employee.isData,
                                                                 optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">员工资料表附件</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="员工资料表附件" data-bind="value:Employee.DataAttachment,valueUpdate:'afterkeydown'" />-->
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Employee.DataAttachment())"
+                                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'员工资料表附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                                    </my-upload>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">员工资料表附件</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="员工资料表附件" data-bind="value:Employee.DataAttachment,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
 
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">员工状态</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emEmployeeStatus,optionsText:'Name',
-                                                                optionsValue:'Code',
-                                                                value:Employee.EmployeeStatus,
-                                                                optionsCaption:'请选择'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">入职日期</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
-                                                       bindField:Employee.StartDate,bindTitle:'入职日期'"></my-inputdatebox>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">体检证明</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
+                                    <div class="row">
+                                        <div class="col-md-12">
+
+
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">体检证明</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Employee.isPhysical,
                                                                 optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">体检证明附件</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="体检证明附件" data-bind="value:Employee.PhysicalAttachment,valueUpdate:'afterkeydown'" />-->
+                                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Employee.PhysicalAttachment())"
+                            params="element:'HtmlStringTemplate-upload'
+                                                     ,title:'还款凭据'
+                                                     ,autoClosedUploadForm:true
+                                                     ,successCallback:uploadComplatedEvent">
+                                                    </my-upload>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -751,24 +805,180 @@
                             </div>
 
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    
-                                    <div class="col-md-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">体检证明附件</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="体检证明附件" data-bind="value:Employee.PhysicalAttachment,valueUpdate:'afterkeydown'" />-->
-                                            <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Employee.PhysicalAttachment())"
-                                                       params="element:'HtmlStringTemplate-upload'
-                                                                                ,title:'还款凭据'
-                                                                                ,autoClosedUploadForm:true
-                                                                                ,successCallback:uploadComplatedEvent">
-                                            </my-upload>
+                            <!--岗位信息-->
+                            <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" data-bind="visible:true">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">员工状态</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emEmployeeStatus,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Employee.EmployeeStatus,
+                                                                optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">入职日期</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:Employee.StartDate,bindTitle:'入职日期'"></my-inputdatebox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">离职日期</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:Employee.TermDate,bindTitle:'离职日期'"></my-inputdatebox>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
+
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">离职原因</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="离职原因" data-bind="value:Employee.TermReason,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">试用周期</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="试用周期" data-bind="value:Employee.TrialPeriod,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">转证日期</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:Employee.OfficalStartDate,bindTitle:'转证日期'"></my-inputdatebox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">工作邮箱</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="工作邮箱" data-bind="value:Employee.OfficeEmail,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">固定电话</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="固定电话" data-bind="value:Employee.Phone,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">聘用形式</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <div class="input-class">
+                                                        <select class="form-control input-xs"
+                                                                data-bind="options:Enumerator.emEmployType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Employee.EmployType,
+                                                                optionsCaption:'请选择'" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">司龄</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="司龄" data-bind="value:Employee.ComapnyAge,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">办公地点</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="办公地点" data-bind="value:Employee.OfficeLocation,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">工龄</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="工龄" data-bind="value:Employee.WorkingAge,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">首次参加工作时间</label>
+                                                </div>
+                                                <div class="col-sm-7">
+
+                                                    <div class="input-class">
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:Employee.FirstWorkTime,bindTitle:'首次参加工作时间'"></my-inputdatebox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">汇报对象</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="汇报对象" data-bind="value:Employee.SuperiorId,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+
                                 </div>
+                            </div>
                             </div>
 
 
@@ -817,12 +1027,21 @@
                                                     </td>
                                                     <td width="100">
                                                         <input type="text" class="input-xs" data-bind="value:AcademicId,valueUpdate:'afterkeydown'" />
+                                                        
                                                     </td>
                                                     <td width="100">
                                                         <input type="text" class="input-xs" data-bind="value:Certificate,valueUpdate:'afterkeydown'" />
                                                     </td>
                                                     <td width="100">
-                                                        <input type="text" class="input-xs" data-bind="value:CertificateAttachment,valueUpdate:'afterkeydown'" />
+                                                        <!--<input type="text" class="input-xs" data-bind="value:CertificateAttachment,valueUpdate:'afterkeydown'" />-->
+                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload1-'+($index()+1)},visible:Common.Utilities.isEmpty(CertificateAttachment())"
+                                                                   params="element:'HtmlStringTemplate-upload1-'+($index()+1)
+                                                                           ,title:'上传证书'
+                                                                           ,uploadType:'.pdf'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
+                                                                           ,enable:$parent.OrderDisable()===false">
+                                                        </my-upload>
                                                     </td>
                                                     <td width="100">
                                                         <input type="text" class="input-xs" data-bind="value:AcademicType,valueUpdate:'afterkeydown'" />
@@ -842,7 +1061,8 @@
                                                                                  ,bindField:EndDate
                                                                                  ,bindTitle:'毕业时间'
                                                                                  ,showMinute:true
-                                                                                 "></td>
+                                                                                 ">
+                                                    </td>
 
                                                 </tr>
                                             </tbody>
@@ -970,10 +1190,9 @@
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
-                </div>
+                    </div>
+            <div class="viewform-footer">
+                <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
             </div>
         </div>
     </div>
