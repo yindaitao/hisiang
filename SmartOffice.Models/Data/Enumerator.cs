@@ -9,6 +9,126 @@ namespace SmartOffice
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
 
+        public enum emSex
+        {
+
+            [Value("M")]
+            [Description("男")]
+            Male,
+
+            [Value("F")]
+            [Description("女")]
+            Female,
+
+        }
+
+        /// <summary>
+        /// 户口性质
+        /// </summary>
+        public enum emRegistStatus
+        {
+
+            [Value("1")]
+            [Description("本地城镇")]
+            BDCZ,
+
+            [Value("2")]
+            [Description("本地农村")]
+            BDNC,
+
+            [Value("3")]
+            [Description("外埠城镇")]
+            WBCZ,
+
+            [Value("4")]
+            [Description("外埠农业")]
+            WBNY,
+
+            [Value("5")]
+            [Description("本市征地")]
+            BSZD,
+
+            [Value("6")]
+            [Description("港澳台人员")]
+            GATRY,
+
+            [Value("7")]
+            [Description("外籍人员")]
+            WJRY,
+
+        }
+
+        /// <summary>
+        /// 婚姻状况
+        /// </summary>
+        public enum emMaritalStatus
+        {
+
+            [Value("1")]
+            [Description("未婚")]
+            WH,
+
+            [Value("2")]
+            [Description("已婚")]
+            YH,
+
+            [Value("3")]
+            [Description("离异")]
+            LY,
+
+            [Value("4")]
+            [Description("丧偶")]
+            SO,
+
+        }
+
+        /// <summary>
+        /// 员工状态
+        /// </summary>
+        public enum emEmployeeStatus
+        {
+
+            [Value("O")]
+            [Description("未转正")]
+            OnTheJobNoConfirmed,
+
+            [Value("C")]
+            [Description("在职")]
+            OnTheJobConfirmed,
+
+            [Value("L")]
+            [Description("离职")]
+            LeaveJob,
+
+            [Value("E")]
+            [Description("其他")]
+            Else,
+
+        }
+
+        /// <summary>
+        /// 聘用形式
+        /// </summary>
+        public enum emEmployType
+        {
+
+            [Value("1")]
+            [Description("劳动")]
+            LD,
+
+            [Value("2")]
+            [Description("劳务（兼职）")]
+            LWJZ,
+
+            [Value("3")]
+            [Description("劳务（退休）")]
+            LWTX,
+
+            [Value("4")]
+            [Description("实习协议")]
+            SXXY,
+
+        }
         /// <summary>
         /// 金额数量管理
         /// </summary>

@@ -1,0 +1,25 @@
+﻿
+.EmployeeList {
+    width: 700px;
+}
+
+.EmployeeList-gridview {
+    height: 460px;
+}
+
+.Employee-frame {
+    width: 800px;
+}
+
+.EmployeeLines-gridview {
+    height: 150px;
+}
+
+.EmployeeStatements-gridview {
+    height: 150px;
+}
+
+.EmployeeImage {
+    height: 92px !important;
+    width: 92px !important;
+}

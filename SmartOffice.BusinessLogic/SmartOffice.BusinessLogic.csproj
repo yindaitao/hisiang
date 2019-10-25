@@ -78,6 +78,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BacklogManager.cs" />
+    <Compile Include="EmployeeManager.cs" />
     <Compile Include="DepleteDetailsManager.cs" />
     <Compile Include="HolidayTypeManager.cs" />
     <Compile Include="LeaveManager.cs" />
