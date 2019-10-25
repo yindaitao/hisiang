@@ -99,6 +99,7 @@ define(['Enumerator', 'ReportModel'],
                                 },
                                 cancel: function () {
                                     var thisSelf = this;
+                                    console.log("reportparameter");
                                     self.closing();
                                     thisSelf.closing();
                                 },

@@ -24,6 +24,12 @@ namespace MagicBox.Controllers
             public string MenuId { get; set; }
             public Report Report { get; set; }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [Zip]
         [HttpPost]
         [Route("api/ReportViewer/GetReports")]
@@ -32,8 +38,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ReportViewerManager();
-
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -53,8 +58,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ReportViewerManager();
-                var treeMenuList = manager.GetTreeMenu();
-                return treeMenuList;
+                return manager.GetTreeMenu();
             }
             catch (Exception ex)
             {

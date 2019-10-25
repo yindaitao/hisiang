@@ -193,7 +193,7 @@ namespace MagicBox.BusinessLogic
         }
 
         /// <summary>
-        /// 
+        /// 获取报表菜单
         /// </summary>
         /// <returns></returns>
         public IList<MenuManager.TreeMenu> GetTreeMenu()
@@ -211,6 +211,7 @@ namespace MagicBox.BusinessLogic
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = "R";
             con.BracketCloseNum = 1;
+
             var result = manager.GetTreeMenu(null, "-1", cri.Conditions);
             return result;
         }

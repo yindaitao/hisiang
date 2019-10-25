@@ -7,7 +7,7 @@
         ReportParameterEditor: "/MagicBox.System/ReportManager/ReportParameterEditor",
     },
 });
-define(['Enumerator', 'ReportModel','ReportParameterEditor'],
+define(['Enumerator', 'ReportModel', 'ReportParameterEditor'],
     function (Enumerator, ReportModel, ReportParameterEditor) {
         var reportEditor = function (app, options) {
             var self = this;
@@ -20,7 +20,7 @@ define(['Enumerator', 'ReportModel','ReportParameterEditor'],
 
             //模块Id
             self.modelId = options.modelId;
-            
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -45,6 +45,8 @@ define(['Enumerator', 'ReportModel','ReportParameterEditor'],
                                 Common.Utilities.ajax("api/ReportViewer/GetReports", JSON.stringify(criteria), function (response) {
                                     if (response.RecordCount >= 1) {
                                         Common.Utilities.InitNewObject(myModel.Report, response.data[0], self.Report);
+                                    } else {
+                                        CreateNewObject(myModel.Report, "", self.Report);
                                     }
                                     app.loading(false);
                                 }, function (error) {
@@ -53,7 +55,7 @@ define(['Enumerator', 'ReportModel','ReportParameterEditor'],
                             }
                             break;
                     }
-                    
+
                     /*-------------------------------------------------------------*/
                     //TODO
 
@@ -136,75 +138,44 @@ define(['Enumerator', 'ReportModel','ReportParameterEditor'],
             }
 
             var save = function () {
-
-
-                var reportObject = {
-                    MenuId: menu.Code(),
-                    Report: ko.toJS(self.Report)
+                try {
+                    var reportObject = {
+                        MenuId: menu.Code(),
+                        Report: ko.toJS(self.Report)
+                    }
+                    app.loading(true);
+                    Common.Utilities.ajax("api/ReportViewer/Save", JSON.stringify(reportObject), function (response) {
+                        Common.Utilities.InitNewObject(myModel.Report, response.data, self.Report);
+                        app.message("successfully");
+                    }, function (error) {
+                        app.message(error);
+                    });
+                } catch (e) {
+                    app.message(e);
                 }
-                app.loading(true);
-                Common.Utilities.ajax("api/ReportViewer/Save", JSON.stringify(reportObject), function (response) {
-                    //self.isConfig = true;
-                    Common.Utilities.InitNewObject(myModel.Report, response.data, self.Report);
-                    app.message("successfully");
-                }, function (error) {
-                    app.message(error);
-                });
             }
 
             //保存参数
             self.reportParaSettingEvent = function () {
                 try {
                     //debugger
-                        var args = {
-                            app: app,
-                            Method: "Open",
-                            BusinessObjectName: "ReportParameterEditor",
-                            BusinessObjectType: requirejs("ReportParameterEditor"),
-                            html: "MagicBox.System/ReportManager/ReportParameterEditor.html",
-                            Models: null,
-                            baseObject: menu,
-                        };
+                    var args = {
+                        app: app,
+                        Method: "Open",
+                        BusinessObjectName: "ReportParameterEditor",
+                        BusinessObjectType: ReportParameterEditor,// requirejs("ReportParameterEditor"),
+                        html: "MagicBox.System/ReportManager/ReportParameterEditor.html",
+                        Models: null,
+                        baseObject: menu,
+                    };
 
-                        Common.Utilities.show(args);
-
-                    //var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/ReportManager/ReportParameterEditor.html");
-                    ////使用正则全部匹配
-                    //var reg = new RegExp("HtmlStringTemplate", "g");
-                    //var newString = self.modelId;
-                    //htmlContent = htmlContent.replace(reg, newString);
-                    //debugger
-                    //var args = {
-                    //    init: {
-                    //        title: "参数编辑器",
-                    //        data: {
-                    //            ReportParameters: self.Report.ReportParameters,
-                    //        },
-                    //        htmlContent: htmlContent,
-                    //    },
-                    //    bindEventHandle: {
-                    //        saveParameterEvent: function () {
-                    //            var thisSelf = this;
-
-                    //            self.Report.ReportName(thisSelf.reportName);
-
-                    //            save();
-
-                    //            thisSelf.closing();
-                    //        },
-                    //        cancel: function () {
-                    //            var thisSelf = this;
-                    //            thisSelf.closing();
-                    //        }
-                    //    }
-                    //};                    
-                    //Common.message.ShowCustomer(app, args);
+                    Common.Utilities.show(args);
                 } catch (e) {
                     app.message(e);
                 }
             }
 
-            
+
         }
         return reportEditor;
     });
