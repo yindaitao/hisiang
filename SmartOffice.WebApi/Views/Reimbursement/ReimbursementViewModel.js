@@ -459,7 +459,7 @@ define(['Enumerator', 'ReimbursementModel'],
                         function (response) {
                             if (response.RecordCount >= 1) {
                                 console.log("保存");
-
+                                dataloading(response.data.DocEntry);
                                 if (options.Method === "Search") {
                                     if (options.callback) {
                                         options.callback();
@@ -475,11 +475,9 @@ define(['Enumerator', 'ReimbursementModel'],
                             else {
                                 app.message(response.data);
                             }
-                            dataloading();
                         },
                         //执行错误
                         function (e) {
-                            dataloading();
                             app.message(e);
                         }
                     );

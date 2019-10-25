@@ -395,24 +395,6 @@ define(['Enumerator', 'BusinessTravelModel'],
                             app.message("报销金额 - 冲销金额 ！= 需支付金额");
                             return false;
                         }
-                        ////验证明细表格是否有其他（费用名称）
-                        //{
-                        //    var ReimbursementType = "";
-                        //    ko.utils.arrayForEach(self.BusinessTravel.BusinessTravelLines(), function (item, index) {
-                        //        if (index === 0) {
-                        //            ReimbursementType = item.ReimbursementTypeCode();
-                        //        }
-                        //        if (ReimbursementType !== item.ReimbursementTypeCode()) {
-                        //            app.message("费用明细不允许选择多种费用名称");
-                        //            isNull = true;
-                        //            return false;
-                        //        }
-                        //    });
-                        //    if (isNull) {
-                        //        return false;
-                        //    }
-                        //}
-
                         self.DoSave();
                     } catch (e) {
                         app.message(e);
@@ -438,7 +420,7 @@ define(['Enumerator', 'BusinessTravelModel'],
                         function (response) {
                             if (response.RecordCount >= 1) {
                                 console.log("保存");
-
+                                dataloading(response.data.DocEntry);
                                 if (options.Method === "Search") {
                                     if (options.callback) {
                                         options.callback();
@@ -454,11 +436,9 @@ define(['Enumerator', 'BusinessTravelModel'],
                             else {
                                 app.message(response.data);
                             }
-                            dataloading();
                         },
                         //执行错误
                         function (e) {
-                            dataloading();
                             app.message(e);
                         }
                     );
