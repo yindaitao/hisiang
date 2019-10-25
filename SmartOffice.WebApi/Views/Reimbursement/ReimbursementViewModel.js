@@ -472,12 +472,6 @@ define(['Enumerator', 'ReimbursementModel'],
                 self.DoSave = function () {
 
                     //子对象删除行处理
-                    DeleteDataList.forEach(function (line) {
-                        self.Reimbursement.ReimbursementLines().push(line);
-                    });
-                    DeleteDataList2.forEach(function (line) {
-                        self.Reimbursement.ReimbursementRepaymentLines().push(line);
-                    });
                     DeleteDataList3.forEach(function (line) {
                         self.Reimbursement.ReimbursementDividingLines().push(line);
                     });
@@ -535,6 +529,51 @@ define(['Enumerator', 'ReimbursementModel'],
                         app.message(e);
                     }
                 };
+
+
+                //gridview(分摊明细)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList3 = [];
+
+                    //添加行
+                    self.newLineEvent3 = function () {
+                        try {
+                            self.ReimbursementRequestLineGridView3.addRow({
+                                DocEntry: self.ReimbursementRequest.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                InvCompanyCode: app.user.company(),
+                                InvCompanyName: app.user.companyname(),
+                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent3 = function () {
+                        try {
+                            var line = self.ReimbursementRequestLineGridView3.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList3.push(line);
+                                self.ReimbursementRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.ReimbursementRequestLineGridView3.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
 
 
                 //银行水单上传文件
