@@ -314,6 +314,11 @@
     <Content Include="Views\Deplete\DepleteList.html" />
     <Content Include="Views\Deplete\DepleteListViewModel.js" />
     <Content Include="Views\Deplete\DepleteViewModel.js" />
+    <Content Include="Views\Employee\Employee.css" />
+    <Content Include="Views\Employee\Employee.html" />
+    <Content Include="Views\Employee\EmployeeList.html" />
+    <Content Include="Views\Employee\EmployeeListViewModel.js" />
+    <Content Include="Views\Employee\EmployeeViewModel.js" />
     <Content Include="Views\HolidayType\HolidayType.css" />
     <Content Include="Views\HolidayType\HolidayTypeList.html" />
     <Content Include="Views\HolidayType\HolidayTypeListViewModel.js" />
@@ -324,6 +329,7 @@
     <Content Include="Views\Leave\LeaveViewModel.js" />
     <Content Include="Views\Models\DepleteDetailsModel.js" />
     <Content Include="Views\Models\DepleteModel.js" />
+    <Content Include="Views\Models\EmployeeModel.js" />
     <Content Include="Views\Models\HolidayTypeModel.js" />
     <Content Include="Views\Models\LeaveViewModel.js" />
     <Content Include="Views\PettyCash\PettyCash.css" />
@@ -706,6 +712,7 @@
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\DepleteController.cs" />
     <Compile Include="Controllers\DepleteDetailsController.cs" />
+    <Compile Include="Controllers\EmployeeController.cs" />
     <Compile Include="Controllers\HolidayTypeController.cs" />
     <Compile Include="Controllers\LeaveController.cs" />
     <Compile Include="Controllers\PettyCashDetailsController.cs" />
