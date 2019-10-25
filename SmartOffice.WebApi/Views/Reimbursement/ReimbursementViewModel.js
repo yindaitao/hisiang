@@ -226,28 +226,6 @@ define(['Enumerator', 'ReimbursementModel'],
                 }
             };
 
-            //新对象初始化赋值
-            var CreateNewObject = function (jsModel, data, bindUIModel) {
-                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
-                bindUIModel.UIStatus("New");
-                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Reimbursement"));
-                bindUIModel.CreatorId(app.user.userId());
-                bindUIModel.Creator(app.user.userName());
-                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-
-                bindUIModel.CompanyId(app.user.company());
-                bindUIModel.CompanyName(app.user.companyname());
-                bindUIModel.OrganizationCode(app.user.organization());
-                bindUIModel.OrganizationName(app.user.organizationname());
-
-                bindUIModel.InvCompanyId(app.user.company());
-                bindUIModel.InvCompanyName(app.user.companyname());
-                bindUIModel.InvOrganizationCode(app.user.organization());
-                bindUIModel.InvOrganizationName(app.user.organizationname());
-
-            };
-
             //事件处理
             {
 

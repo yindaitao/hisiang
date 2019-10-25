@@ -22,6 +22,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:copyEvent,enable:isSave()===false&&ReimbursementRequest.UIStatus()!=='New'">复制</button>
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">
