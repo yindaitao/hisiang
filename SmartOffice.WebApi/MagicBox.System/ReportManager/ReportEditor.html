@@ -9,10 +9,10 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">报表编辑器</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate" data-bind="text:'报表编辑器 - '+(Report.ReportName()===undefined?'未命名':Report.ReportName())"></h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="row">
+                    <div class="ReportEditor-frame">
                         <div class="row">
                             <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
                             <button type="button" class="btn btn-default" data-bind="click:reportParaSettingEvent,enable:isSave()===false&&Report.UIStatus()!='New'">
@@ -23,17 +23,18 @@
                             <hr />
                         </div>
                         <div class="row">
-                            <textarea class="form-control input-xs ReportEditor-QueryString"
+                            <textarea class="form-control input-xs"
                                       wrap="hard" rows="20" placeholder="查询语句"
                                       data-bind="value:Report.ReportContent,valueUpdate:'afterkeydown'"></textarea>
                         </div>
                         <div class="row">
-                            {CurrentUserId}：查看报表的用户
+                            {CurrentUserId}：当前用户
                             <hr />
-                            {BranchId}：查看报表的用户分支机构
+                            {BranchId}：当前分支机构
                             <hr />
-                            {Organization}：查看报表的用户公司
-
+                            {Organization}：当前部门
+                            <hr />
+                            多选字段用IN() 且 不加''单引号 例：ResourceId IN ({编号}) OR {编号}=''
                         </div>
                     </div>
                     

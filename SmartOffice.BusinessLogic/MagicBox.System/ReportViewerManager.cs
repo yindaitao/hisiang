@@ -191,36 +191,7 @@ namespace MagicBox.BusinessLogic
                 throw ex;
             }
         }
-        //public WebApiResponse GetReport(string ReportId)
-        //{
-        //    var ReportContent = string.Empty;
-        //    var cri = new Criteria();
-        //    var con = cri.Conditions.New();
-        //    con.FieldName = "DocEntry";
-        //    con.Operation = emOperateSymbol.EQUAL;
-        //    con.ConditionValue = ReportId;
-        //    var parser = new BusinessObjectParser();
-        //    var result = parser.Search<IReport>(cri);
-        //    var rptPara = result.BusinessObjects.FirstOrDefault().ReportParameters;
-        //    if (rptPara.Count() <= 0)
-        //    {
-        //        //获取报表的内容
-        //        var reportContent = result.BusinessObjects.FirstOrDefault().ReportContent;
-        //        if (string.IsNullOrEmpty(reportContent) == false)
-        //        {
-        //            parameters = ExtractQueryParameters(reportContent);
-        //        }
-        //    }
-        //    else
-        //    {
-        //        parameters = rptPara;
-        //    }
-        //    return new WebApiResponse
-        //    {
-        //        RecordCount = 1,
-        //        data = uiEntity
-        //    };
-        //}
+
         /// <summary>
         /// 
         /// </summary>
@@ -314,16 +285,34 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="ReportId"></param>
         /// <returns></returns>
-        public IList<QueryParameter> GetReportParameters(int ReportId)
+        ////public IList<QueryParameter> GetReportParameters(int ReportId)
+        ////{
+        ////    IList<QueryParameter> parameters = new List<QueryParameter>();
+        ////    //获取报表的内容
+        ////    var reportContent = GetReportContent(ReportId);
+        ////    if (string.IsNullOrEmpty(reportContent) == false)
+        ////    {
+        ////        parameters = ExtractQueryParameters(reportContent);
+        ////    }
+        ////    return parameters;
+        ////}
+        public WebApiResponse GetReportParameters(int ReportId)
         {
-            IList<QueryParameter> parameters = new List<QueryParameter>();
-            //获取报表的内容
-            var reportContent = GetReportContent(ReportId);
-            if (string.IsNullOrEmpty(reportContent) == false)
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = ReportId;
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IReportParameter>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+
+            return new WebApiResponse
             {
-                parameters = ExtractQueryParameters(reportContent);
-            }
-            return parameters;
+                RecordCount = result.BusinessObjects.Count,
+                data = result.BusinessObjects
+            };
+
         }
 
         /// <summary>
@@ -432,7 +421,7 @@ namespace MagicBox.BusinessLogic
                 var SQL = GetReportContent(reportParameter.ReportId);
                 if (SQL == null) return null;
                 //分支
-                var branchId = UserManager.GetUser(CurrentUserId).OrganizationCode;
+                var branchId = UserManager.GetUser(CurrentUserId).CompanyId;
                 //获取报表数据
                 var table = ReportData(SQL, reportParameter.ReportParameters, CurrentUserId, branchId, Organization);
 

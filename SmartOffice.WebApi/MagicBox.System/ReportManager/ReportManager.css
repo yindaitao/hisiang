@@ -6,6 +6,6 @@
     overflow: auto;
 }
 
-.ReportEditor-QueryString {
-    width: 500px;
+.ReportEditor-frame {
+    width: 800px;
 }

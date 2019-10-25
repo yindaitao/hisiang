@@ -4,6 +4,18 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
+    //选择类型
+    emChooseType: ko.observableArray([
+        { Code: "Single", Name: "单选", },
+        { Code: "Multiple", Name: "多选", },
+    ]),
+
+    //可选值类型
+    emSelectValueType: ko.observableArray([
+        { Code: "Sequence", Name: "序列", },
+        { Code: "Reference", Name: "参考值", },
+    ]),
+
     emYesOrNo: ko.observableArray([
         { Code: "Yes", Name: "是", },
         { Code: "No", Name: "否", },

@@ -91,7 +91,7 @@ namespace MagicBox.Controllers
         [Zip]
         [HttpPost]
         [Route("api/ReportViewer/GetReportParameters")]
-        public IList<QueryParameter> GetReportParameters([FromBody]int ReportId)
+        public WebApiResponse GetReportParameters([FromBody]int ReportId)
         {
             try
             {
@@ -103,6 +103,7 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
         /// <summary>
         /// 报表查询参数对象
         /// </summary>
@@ -111,6 +112,7 @@ namespace MagicBox.Controllers
             public object ParameterRequest;
             public bool isSingle;
         }
+
         /// <summary>
         /// 根据报表参数 展示可选择表
         /// </summary>
@@ -132,6 +134,7 @@ namespace MagicBox.Controllers
             var manager = new ReportViewerManager();
             return manager.GetReportParameterSelectTable(war, CurrentUserId, BranchId, Organization, obj.isSingle);
         }
+
         /// <summary>
         /// 执行报表
         /// </summary>
