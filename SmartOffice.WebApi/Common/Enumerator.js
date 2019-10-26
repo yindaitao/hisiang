@@ -262,4 +262,17 @@ var Enumerator = {
         { Code: "Week", Name: "周" },
         { Code: "Month", Name: "月" }
     ]),
+    //请假单位
+    emExtraWorkType: ko.observableArray([
+        { Code: "Actucl", Name: "按实际加班时长计算" },
+        { Code: "Fixed", Name: "按固定加班时长计算" }
+    ]),
+    //请假单位
+    emGooutDate: ko.observableArray([
+        
+        { Code: "Day", Name: "天" },
+        { Code: "Week", Name: "周" },
+        { Code: "Month", Name: "月" },
+        { Code: "Year", Name: "年" }
+    ]),
 }

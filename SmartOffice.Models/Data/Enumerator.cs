@@ -509,6 +509,26 @@ namespace SmartOffice
             [Description("月")]
             Month,
         }
+
+        public enum emGooutDate
+        {
+            [Value("D")]
+            [Description("天")]
+            Day,
+
+            [Value("W")]
+            [Description("周")]
+            Week,
+
+            [Value("M")]
+            [Description("月")]
+            Month,
+
+            [Value("Y")]
+            [Description("年")]
+            Year
+        }
+
     }
 }
 

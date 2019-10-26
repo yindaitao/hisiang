@@ -108,6 +108,8 @@
     <Compile Include="ExtraWork\IExtraWork.cs" />
     <Compile Include="Goout\Goout.cs" />
     <Compile Include="Goout\IGoout.cs" />
+    <Compile Include="HolidaySchedule\HolidaySchedule.cs" />
+    <Compile Include="HolidaySchedule\IHolidaySchedule.cs" />
     <Compile Include="HolidayType\HolidayType.cs" />
     <Compile Include="HolidayType\IHolidayType.cs" />
     <Compile Include="Leave\ILeave.cs" />
