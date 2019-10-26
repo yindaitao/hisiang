@@ -722,6 +722,7 @@
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\DepleteController.cs" />
     <Compile Include="Controllers\DepleteDetailsController.cs" />
+    <Compile Include="Controllers\EmployeeController.cs" />
     <Compile Include="Controllers\ExtraWorkController.cs" />
     <Compile Include="Controllers\GooutController.cs" />
     <Compile Include="Controllers\HolidayScheduleController.cs" />
