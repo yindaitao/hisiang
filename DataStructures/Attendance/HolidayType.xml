@@ -26,9 +26,30 @@
       <Field Name="Name" Description="名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
 
     </Table>
+    <Table Name="HolidayTypeLine" Description="职位福利待遇" Type="MasterDataLine"  ClassName="HolidayTypeLine" CollectionClassName="HolidayTypeLines">
+      <Field Name="Code" Description="编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+
+      <Field Name="LineNum" Description="行号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="LineNum" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="VisOrder" Description="顺序号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="VisibleOrder" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Version" Description="数据版本" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="Remarks" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+      <Field Name="CompanySeniorty" Description="司龄（Y）" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="RoleId" Description="角色编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="RoleName" Description="角色名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Role" ShowField="RoleName" LeftField="RoleId"  RightField="RoleId"/>
+
+      <Field Name="Value" Description="休假天数" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+    </Table>
+
   </TableStructure>
   <ObjectStructure>
     <Object ObjectType="MasterData" ObjectCode="HolidayType" ObjectName="假期类型" TableName="HolidayType" NameSpace="HolidayType" IsLog="Yes">
+      <ChildTables>
+        <ChildTable ParentTableName="HolidayType" ChildTableName="HolidayTypeLine">
+          <RelationMapping ParentFieldName="Code" ChildFieldName="Code"/>
+        </ChildTable>
+      </ChildTables>
     </Object>
   </ObjectStructure>
 </DataStructure>

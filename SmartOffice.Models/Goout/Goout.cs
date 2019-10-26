@@ -148,7 +148,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 部门代码
         /// </summary>
-        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "Organization", LeftField = "CreatorId", RightField = "UserId")]
+        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "OrganizationCode", LeftField = "CreatorId", RightField = "UserId")]
         public System.String OrganizationCode
         {
             get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
@@ -158,7 +158,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 部门名称
         /// </summary>
-        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "Organization", RightField = "Code")]
+        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "OrganizationCode", RightField = "Code")]
         public System.String OrganizationName
         {
             get { return this.GetPropertyValue<System.String>("OrganizationName"); }
@@ -281,7 +281,21 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Hours"); }
             set { this.SetPropertyValue<System.Decimal>("Hours", value); }
         }
-        
+
+
+        /// <summary>
+        /// 请假时长文字
+        /// </summary>
+
+
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "GooutHoursText", DbType = typeof(String), DefaultValue = "D")]
+        public Enumerator.emGooutDate GooutHoursText
+        {
+            get { return this.GetPropertyValue<Enumerator.emGooutDate>("GooutHoursText"); }
+            set { this.SetPropertyValue<Enumerator.emGooutDate>("GooutHoursText", value); }
+        }
+
         /// <summary>
         /// 外出事由
         /// </summary>

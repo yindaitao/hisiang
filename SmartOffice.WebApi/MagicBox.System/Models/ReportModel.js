@@ -220,36 +220,6 @@ define([], function () {
 				}
 			}, self.ParameterType);
 			
-			//默认值
-			self.DefaultValue = ko.observable(entity.DefaultValue);
-			self.DefaultValue.subscribe(function (oldValue) {
-				//todo
-			}, self.DefaultValue, "beforeChange");
-			self.DefaultValue.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.DefaultValue);
-			
-			//可选值类型
-			self.SelectValueType = ko.observable(entity.SelectValueType);
-			self.SelectValueType.subscribe(function (oldValue) {
-				//todo
-			}, self.SelectValueType, "beforeChange");
-			self.SelectValueType.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.SelectValueType);
-			
 			//可选值
 			self.SelectValue = ko.observable(entity.SelectValue);
 			self.SelectValue.subscribe(function (oldValue) {

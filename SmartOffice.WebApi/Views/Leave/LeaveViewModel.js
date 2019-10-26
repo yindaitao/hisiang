@@ -172,6 +172,7 @@ define(['Enumerator', 'LeaveModel'],
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
+                                    self.closing();
                                     app.loading(false);
                                     if (options.callback) {
                                         options.callback();
@@ -196,10 +197,10 @@ define(['Enumerator', 'LeaveModel'],
                     try {
                         app.loading(true);
                         self.OrderDisable(false);
-                        self.BorrowRequest.Approve("Yes");
-                        self.BorrowRequest.ApproveStatus("Pending");
-                        self.BorrowRequest.ApprovalCount(parseInt(self.Leave.ApprovalCount()) + 1);
-                        self.BorrowRequest.UIStatus("Modify");
+                        self.Leave.Approve("Yes");
+                        self.Leave.ApproveStatus("Pending");
+                        self.Leave.ApprovalCount(parseInt(self.Leave.ApprovalCount()) + 1);
+                        self.Leave.UIStatus("Modify");
                         self.saveEvent('approvalyes', null, null);
                     } catch (e) {
                         app.message(e);
@@ -240,142 +241,6 @@ define(['Enumerator', 'LeaveModel'],
 
             //漏斗
             {
-
-                /////////////所属公司/////////////////////////////////////////////////////////
-                {
-                    //选择部门
-                    self.selectCompanyEvent = function (obj) {
-                        try {
-                            app.loading(true);
-                            var treeId = "#" + self.modelId + "-Organizationtree";
-                            MagicBox.Tree.initializer(treeId);
-                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
-                            //使用正则全部匹配
-                            var reg = new RegExp("HtmlStringTemplate", "g");
-                            var newString = self.modelId;
-                            htmlContent = htmlContent.replace(reg, newString);
-                            var cons = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" }
-                            ];
-
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: cons
-                                }
-                            };
-
-                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
-                            var organizationUser = ko.mapping.fromJS(result);
-
-                            var args = {
-                                init: {
-                                    title: "所属公司",
-                                    data: {
-                                        organizationUser: organizationUser
-                                    },
-                                    htmlContent: htmlContent
-                                },
-                                bindEventHandle: {
-                                    confirm: function () {
-                                        var thisSelf = this;
-                                        var element = $(treeId + ".tree .selectedItem");
-                                        var line = ko.dataFor(element[0]);
-                                        self.Leave.CompanyId(line.code());
-                                        self.Leave.CompanyName(line.name());
-                                        thisSelf.closing();
-                                    },
-                                    cancel: function () {
-                                        var thisSelf = this;
-                                        thisSelf.closing();
-                                    }
-                                }
-                            };
-                            Common.message.ShowCustomer(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //清理选择部门
-                    self.changeCompanyEvent = function (obj, value) {
-                        if (Common.Utilities.isEmpty(value)) {
-                            obj.CompanyId(null);
-                            obj.CompanyName(null);
-                            return;
-                        }
-                    };
-                }
-
-                /////////////所属部门/////////////////////////////////////////////////////////
-                {
-                    //选择部门
-                    self.selectDepartmentEvent = function (obj) {
-                        try {
-                            app.loading(true);
-                            var treeId = "#" + self.modelId + "-Organizationtree";
-                            MagicBox.Tree.initializer(treeId);
-                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
-                            //使用正则全部匹配
-                            var reg = new RegExp("HtmlStringTemplate", "g");
-                            var newString = self.modelId;
-                            htmlContent = htmlContent.replace(reg, newString);
-
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: [
-                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
-                                    ]
-                                }
-                            };
-
-                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
-                            var organizationUser = ko.mapping.fromJS(result);
-
-                            var args = {
-                                init: {
-                                    title: "组织机构",
-                                    data: {
-                                        organizationUser: organizationUser
-                                    },
-                                    htmlContent: htmlContent
-                                },
-                                bindEventHandle: {
-                                    confirm: function () {
-                                        var thisSelf = this;
-                                        var element = $(treeId + ".tree .selectedItem");
-                                        var line = ko.dataFor(element[0]);
-                                        self.Leave.OrganizationCode(line.code());
-                                        self.Leave.OrganizationName(line.name());
-                                        thisSelf.closing();
-                                    },
-                                    cancel: function () {
-                                        var thisSelf = this;
-                                        thisSelf.closing();
-                                    }
-                                }
-                            };
-                            Common.message.ShowCustomer(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //清理选择部门
-                    self.changeDepartmentEvent = function (obj, value) {
-                        if (Common.Utilities.isEmpty(value)) {
-                            obj.OrganizationCode(null);
-                            obj.OrganizationName(null);
-                            return;
-                        }
-                    };
-                }
-
                 /////////////请假类型/////////////////////////////////////////////////////////
                 {
                     //获取请假类型

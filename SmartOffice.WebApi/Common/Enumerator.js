@@ -4,6 +4,18 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
+    //选择类型
+    emChooseType: ko.observableArray([
+        { Code: "Single", Name: "单选", },
+        { Code: "Multiple", Name: "多选", },
+    ]),
+
+    //可选值类型
+    emSelectValueType: ko.observableArray([
+        { Code: "Sequence", Name: "序列", },
+        { Code: "Reference", Name: "参考值", },
+    ]),
+
     emYesOrNo: ko.observableArray([
         { Code: "Yes", Name: "是", },
         { Code: "No", Name: "否", },
@@ -100,12 +112,6 @@ var Enumerator = {
     emDetailType: ko.observableArray([
         { Code: "Traffic", Name: "交通费用", },
         { Code: "Other", Name: "其他费用", },
-    ]),
-
-    //
-    emYesOrNo: ko.observableArray([
-        { Code: "Yes", Name: "是", },
-        { Code: "No", Name: "否", },
     ]),
 
     //
@@ -259,14 +265,6 @@ var Enumerator = {
     ]),
     //==============================================//
 
-    //
-
-    //性别
-    emSex: ko.observableArray([
-        { Code: "Male", Name: "男", },
-        { Code: "Female", Name: "女", },
-    ]),
-
     //最终状态类型
     emFinalState: ko.observableArray([
         { Code: "Waitting", Name: "未完结", },
@@ -306,5 +304,18 @@ var Enumerator = {
         { Code: "Day", Name: "天" },
         { Code: "Week", Name: "周" },
         { Code: "Month", Name: "月" }
+    ]),
+    //请假单位
+    emExtraWorkType: ko.observableArray([
+        { Code: "Actucl", Name: "按实际加班时长计算" },
+        { Code: "Fixed", Name: "按固定加班时长计算" }
+    ]),
+    //请假单位
+    emGooutDate: ko.observableArray([
+        
+        { Code: "Day", Name: "天" },
+        { Code: "Week", Name: "周" },
+        { Code: "Month", Name: "月" },
+        { Code: "Year", Name: "年" }
     ]),
 }

@@ -73,11 +73,11 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new BusinessTravelManager();
-                if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                if (Entity.Canceled == Enumerator.emYesOrNo.Yes)
                 {
                     return manager.Save(Entity, CurrentUserId, emSaveMethod.Canceled);//作废处理
                 }
-                if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No && Entity.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && Entity.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close)
+                if (Entity.Canceled == Enumerator.emYesOrNo.No && Entity.Closed == Enumerator.emYesOrNo.Yes && Entity.DocStatus == Enumerator.emDocStatus.Close)
                 {
                     return manager.Save(Entity, CurrentUserId, emSaveMethod.Finish);//完结处理
                 }

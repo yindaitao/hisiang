@@ -23,7 +23,9 @@
         DepleteDetailsListViewModel: "Views/DepleteDetails/DepleteDetailsListViewModel",
         HolidayTypeListViewModel: "Views/HolidayType/HolidayTypeListViewModel",
         LeaveListViewModel: "Views/Leave/LeaveListViewModel",
-        EmployeeListViewModel: "Views/Employee/EmployeeListViewModel"
+        ExtraWorkListViewModel: "Views/ExtraWork/ExtraWorkListViewModel",
+        GooutListViewModel: "Views/Goout/GooutListViewModel",
+        HolidayScheduleListViewModel:"Views/HolidaySchedule/HolidayScheduleListViewModel"
     }
 });
 define([
@@ -48,7 +50,9 @@ define([
     'DepleteDetailsListViewModel',
     'HolidayTypeListViewModel',
     'LeaveListViewModel',
-    'EmployeeListViewModel',
+    'ExtraWorkListViewModel',
+    'GooutListViewModel',
+    'HolidayScheduleListViewModel',
     'Views/Common.js'
    
 ], function (
@@ -72,8 +76,10 @@ define([
     DepleteListViewModel,
     DepleteDetailsListViewModel,
     HolidayTypeListViewModel,
-        LeaveListViewModel,
-        EmployeeListViewModel
+    LeaveListViewModel,
+    ExtraWorkListViewModel,
+    GooutListViewModel,
+    HolidayScheduleListViewModel
 ) {
     return new function () {
         var self = this;
@@ -348,13 +354,37 @@ define([
                         }
                     });
                     break;
-                case "EmployeeList":
-                    //员工主数据
+                case "ExtraWorkList":
+                    //加班
                     app.register({
                         modelId: modelId,
                         modelType: ModelCode,
-                        htmlURL: "Views/Employee/EmployeeList.html",
-                        factory: EmployeeListViewModel,
+                        htmlURL: "Views/ExtraWork/ExtraWorkList.html",
+                        factory: ExtraWorkListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "GooutList":
+                    //外出
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Goout/GooutList.html",
+                        factory: GooutListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "HolidayScheduleList":
+                    //公休时间表
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HolidaySchedule/HolidayScheduleList.html",
+                        factory: HolidayScheduleListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
