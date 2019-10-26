@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MagicBox.Models;
 using MagicBox.Log;
+using MagicBox.Common.WebApi;
 
 namespace MagicBox.BusinessLogic
 {
@@ -101,7 +102,7 @@ namespace MagicBox.BusinessLogic
         }
     }
 
-    public class AlertMessageManager
+    public class AlertMessageManager:MasterData<AlertMessage>
     {
         /// <summary>
         /// 发送审批记录
@@ -213,6 +214,39 @@ namespace MagicBox.BusinessLogic
             catch (Exception ex)
             {
                 Logger.Writer(ex);
+            }
+        }
+
+        /// <summary>
+        /// 保存数据
+        /// </summary>
+        /// <param name="Entities"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(IList<AlertMessage> Entities, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                var newUIEntities = new List<object>();
+                foreach (var Entity in Entities)
+                {
+                    var result = SaveInApprove(Entity, currentUserId);
+                    if (result.RecordCount < 1) throw new Exception(result.data.ToString());
+                    newUIEntities.Add(result.data);
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = newUIEntities.Count,
+                    data = newUIEntities
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
             }
         }
     }

@@ -11,14 +11,12 @@
                     </div>
                     <h4 class="viewform-title" id="HtmlStringTemplate">假期类型</h4>
                 </div>
+
                 <div class="viewform-body">
                     <div class="HolidayTypeList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,newEvent:newEvent
-                                            ,deleteEvent:deleteEvent
                                             ,searchEvent:searchEvent
-                                            ,isSave:isSave
-                                            ,saveEvent:saveEvent
                                             ,advancedSearchEvent:advancedSearchEvent
                                             ,exportEvent:exportEvent"></my-listfromtoolbar>
                         <hr>
@@ -80,6 +78,7 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="viewform-footer">
                     <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
                 </div>
