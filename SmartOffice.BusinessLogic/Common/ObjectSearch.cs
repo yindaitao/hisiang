@@ -49,7 +49,6 @@ namespace MagicBox.BusinessLogic
                 con.Relationship = Relationship.AND;
             }
             var response = Search(cri);
-            //var response = Search<IHolidayType>(cri);
             return response;
         }
 
@@ -59,10 +58,10 @@ namespace MagicBox.BusinessLogic
         /// <param name="request"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse GetRecordsForCurrentUser(WebApiRequest request, int currentUserId)
+        public WebApiResponse GetRecordsForCurrentUser(Criteria cri, int currentUserId)
         {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            if (request.type != RequestType.SearchApproved)
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
             {
                 var lastCon = cri.Conditions.LastOrDefault();
                 if (lastCon != null) lastCon.Relationship = Relationship.AND;
@@ -74,6 +73,19 @@ namespace MagicBox.BusinessLogic
             }
             var response = Search(cri);
             return response;
+        }
+
+
+        /// <summary>
+        /// 根据当前用户获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForCurrentUser(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            return GetRecordsForCurrentUser(cri, currentUserId);
         }
 
     }

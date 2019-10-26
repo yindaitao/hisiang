@@ -27,16 +27,6 @@ namespace MagicBox.Models
         MagicBoxEnumerator.emParameterType  ParameterType { get; set; }
         
         /// <summary>
-        /// 默认值
-        /// </summary>
-        System.String  DefaultValue { get; set; }
-        
-        /// <summary>
-        /// 可选值类型
-        /// </summary>
-        MagicBoxEnumerator.emSelectValueType?  SelectValueType { get; set; }
-        
-        /// <summary>
         /// 可选值
         /// </summary>
         System.String  SelectValue { get; set; }

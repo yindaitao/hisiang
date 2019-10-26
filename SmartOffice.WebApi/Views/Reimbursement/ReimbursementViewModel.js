@@ -226,28 +226,6 @@ define(['Enumerator', 'ReimbursementModel'],
                 }
             };
 
-            //新对象初始化赋值
-            var CreateNewObject = function (jsModel, data, bindUIModel) {
-                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
-                bindUIModel.UIStatus("New");
-                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Reimbursement"));
-                bindUIModel.CreatorId(app.user.userId());
-                bindUIModel.Creator(app.user.userName());
-                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-
-                bindUIModel.CompanyId(app.user.company());
-                bindUIModel.CompanyName(app.user.companyname());
-                bindUIModel.OrganizationCode(app.user.organization());
-                bindUIModel.OrganizationName(app.user.organizationname());
-
-                bindUIModel.InvCompanyId(app.user.company());
-                bindUIModel.InvCompanyName(app.user.companyname());
-                bindUIModel.InvOrganizationCode(app.user.organization());
-                bindUIModel.InvOrganizationName(app.user.organizationname());
-
-            };
-
             //事件处理
             {
 
@@ -472,12 +450,6 @@ define(['Enumerator', 'ReimbursementModel'],
                 self.DoSave = function () {
 
                     //子对象删除行处理
-                    DeleteDataList.forEach(function (line) {
-                        self.Reimbursement.ReimbursementLines().push(line);
-                    });
-                    DeleteDataList2.forEach(function (line) {
-                        self.Reimbursement.ReimbursementRepaymentLines().push(line);
-                    });
                     DeleteDataList3.forEach(function (line) {
                         self.Reimbursement.ReimbursementDividingLines().push(line);
                     });
@@ -487,7 +459,7 @@ define(['Enumerator', 'ReimbursementModel'],
                         function (response) {
                             if (response.RecordCount >= 1) {
                                 console.log("保存");
-
+                                dataloading(response.data.DocEntry);
                                 if (options.Method === "Search") {
                                     if (options.callback) {
                                         options.callback();
@@ -503,11 +475,9 @@ define(['Enumerator', 'ReimbursementModel'],
                             else {
                                 app.message(response.data);
                             }
-                            dataloading();
                         },
                         //执行错误
                         function (e) {
-                            dataloading();
                             app.message(e);
                         }
                     );
@@ -535,6 +505,51 @@ define(['Enumerator', 'ReimbursementModel'],
                         app.message(e);
                     }
                 };
+
+
+                //gridview(分摊明细)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList3 = [];
+
+                    //添加行
+                    self.newLineEvent3 = function () {
+                        try {
+                            self.ReimbursementRequestLineGridView3.addRow({
+                                DocEntry: self.ReimbursementRequest.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                InvCompanyCode: app.user.company(),
+                                InvCompanyName: app.user.companyname(),
+                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent3 = function () {
+                        try {
+                            var line = self.ReimbursementRequestLineGridView3.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList3.push(line);
+                                self.ReimbursementRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.ReimbursementRequestLineGridView3.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
 
 
                 //银行水单上传文件

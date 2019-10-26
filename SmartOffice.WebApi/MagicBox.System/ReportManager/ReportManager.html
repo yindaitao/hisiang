@@ -24,7 +24,7 @@
                                     <!-- ko if : $data.children().length > 0 -->
                                     <div class="tree-item">
                                         <i class="icon-folder-open"></i>
-                                        <span class="tree-folder-name" data-bind="text: Name,click:menuClickEvent.bind(null,$data)"></span>
+                                        <span class="tree-folder-name" data-bind="text: Name,click:$root['HtmlStringTemplate']().menuClickEvent.bind(null,$data)"></span>
                                     </div>
                                     <div class="tree-folder-content" style="display:block"
                                          data-bind="template: { name: 'MenuBusinessTree-template-HtmlStringTemplate', foreach: children }">
@@ -35,12 +35,12 @@
                                         <!-- ko if : $data.MenuDataType() !== "Report" -->
                                         <i class="icon-puzzle"></i>
                                         <span class="tree-folder-name"
-                                              data-bind="text:Name,click:menuClickEvent.bind(null,$data),event: {dblclick:menuDblClickEvent.bind(null,$data)}"></span>
+                                              data-bind="text:Name,click:$root['HtmlStringTemplate']().menuClickEvent.bind(null,$data),event: {dblclick:$root['HtmlStringTemplate']().menuDblClickEvent.bind(null,$data)}"></span>
                                         <!-- /ko -->
                                         <!-- ko if : $data.MenuDataType() === "Report" -->
                                         <i class="icon-bar-chart"></i>
                                         <span class="tree-folder-name"
-                                              data-bind="text:Name,click:menuClickEvent.bind(null,$data),event: {dblclick:menuDblClickEvent.bind(null,$data)}"></span>
+                                              data-bind="text:Name,click:$root['HtmlStringTemplate']().menuClickEvent.bind(null,$data),event: {dblclick:$root['HtmlStringTemplate']().menuDblClickEvent.bind(null,$data)}"></span>
                                         <!-- /ko -->
                                     </div>
                                     <!-- /ko -->

@@ -986,6 +986,46 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                 }
 
+                //复制
+                self.copyEvent = function () {
+                    try {
+                        self.ReimbursementRequest.UIStatus("New");
+                        self.ReimbursementRequest.DocEntry(Common.Utilities.GetMaxDocEntry("ReimbursementRequest"));
+                        self.ReimbursementRequest.CreatorId(app.user.userId());
+                        self.ReimbursementRequest.Creator(app.user.userName());
+                        self.ReimbursementRequest.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                        self.ReimbursementRequest.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+
+                        self.ReimbursementRequest.CompanyId(app.user.company());
+                        self.ReimbursementRequest.CompanyName(app.user.companyname());
+                        self.ReimbursementRequest.OrganizationCode(app.user.organization());
+                        self.ReimbursementRequest.OrganizationName(app.user.organizationname());
+
+                        self.ReimbursementRequest.Canceled("No");
+                        self.ReimbursementRequest.DocStatus("Open");
+                        self.ReimbursementRequest.FinalState("Waitting");
+                        self.ReimbursementRequest.Approve(null);
+                        self.ReimbursementRequest.ApproveStatus(null);
+                        self.ReimbursementRequest.ApprovalCount(null);
+
+                        for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestLines().length; i++) {
+                            var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
+                            line.UIStatus("New");
+                        }
+                        for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestRepaymentLines().length; i++) {
+                            var line = self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[i];
+                            line.UIStatus("New");
+                        }
+                        for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestDividingLines().length; i++) {
+                            var line = self.ReimbursementRequest.ReimbursementRequestDividingLines()[i];
+                            line.UIStatus("New");
+                        }
+
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
             }
 
 

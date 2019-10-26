@@ -104,6 +104,16 @@
     <Compile Include="Deplete\IDeplete.cs" />
     <Compile Include="Deplete\IDepleteOriginator.cs" />
     <Compile Include="Deplete\IDepleteOriginators.cs" />
+    <Compile Include="Employee\Employee.cs" />
+    <Compile Include="Employee\EmployeeEduLine.cs" />
+    <Compile Include="Employee\EmployeeEduLines.cs" />
+    <Compile Include="Employee\EmployeeWorkingLine.cs" />
+    <Compile Include="Employee\EmployeeWorkingLines.cs" />
+    <Compile Include="Employee\IEmployee.cs" />
+    <Compile Include="Employee\IEmployeeEduLine.cs" />
+    <Compile Include="Employee\IEmployeeEduLines.cs" />
+    <Compile Include="Employee\IEmployeeWorkingLine.cs" />
+    <Compile Include="Employee\IEmployeeWorkingLines.cs" />
     <Compile Include="ExtraWork\ExtraWork.cs" />
     <Compile Include="ExtraWork\IExtraWork.cs" />
     <Compile Include="Goout\Goout.cs" />

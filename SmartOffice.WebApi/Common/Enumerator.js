@@ -4,6 +4,63 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
+    //选择类型
+    emChooseType: ko.observableArray([
+        { Code: "Single", Name: "单选", },
+        { Code: "Multiple", Name: "多选", },
+    ]),
+
+    //可选值类型
+    emSelectValueType: ko.observableArray([
+        { Code: "Sequence", Name: "序列", },
+        { Code: "Reference", Name: "参考值", },
+    ]),
+
+    emYesOrNo: ko.observableArray([
+        { Code: "Yes", Name: "是", },
+        { Code: "No", Name: "否", },
+    ]),
+
+    //性别
+    emSex: ko.observableArray([
+        { Code: "Male", Name: "男", },
+        { Code: "Female", Name: "女", },
+    ]),
+
+    //户口性质
+    emRegistStatus: ko.observableArray([
+        { Code: "BDCZ", Name: "本地城镇", },
+        { Code: "BDNC", Name: "本地农村", },
+        { Code: "WBCZ", Name: "外埠城镇", },
+        { Code: "WBNY", Name: "外埠农业", },
+        { Code: "BSZD", Name: "本市征地", },
+        { Code: "GATRY", Name: "港澳台人员", },
+        { Code: "WJRY", Name: "外籍人员", },
+    ]),
+
+    //婚姻状况
+    emMaritalStatus: ko.observableArray([
+        { Code: "WH", Name: "未婚", },
+        { Code: "YH", Name: "已婚", },
+        { Code: "LY", Name: "离异", },
+        { Code: "SO", Name: "丧偶", },
+    ]),
+
+    //员工状态
+    emEmployeeStatus: ko.observableArray([
+        { Code: "OnTheJobNoConfirmed", Name: "未转正", },
+        { Code: "OnTheJobConfirmed", Name: "在职", },
+        { Code: "LeaveJob", Name: "离职", },
+        { Code: "Else", Name: "其他", },
+    ]),
+
+    //聘用形式
+    emEmployType: ko.observableArray([
+        { Code: "LD", Name: "劳动", },
+        { Code: "LWJZ", Name: "劳务（兼职）", },
+        { Code: "LWTX", Name: "劳务（退休）", },
+        { Code: "SXXY", Name: "实习协议", },
+    ]),
 
     //单据还款状态
     emItemStatus: ko.observableArray([
@@ -55,12 +112,6 @@ var Enumerator = {
     emDetailType: ko.observableArray([
         { Code: "Traffic", Name: "交通费用", },
         { Code: "Other", Name: "其他费用", },
-    ]),
-
-    //
-    emYesOrNo: ko.observableArray([
-        { Code: "Yes", Name: "是", },
-        { Code: "No", Name: "否", },
     ]),
 
     //
@@ -213,14 +264,6 @@ var Enumerator = {
         { Code: "Email", Name: "邮件", },
     ]),
     //==============================================//
-
-    //
-
-    //性别
-    emSex: ko.observableArray([
-        { Code: "Male", Name: "男", },
-        { Code: "Female", Name: "女", },
-    ]),
 
     //最终状态类型
     emFinalState: ko.observableArray([
