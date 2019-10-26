@@ -348,10 +348,12 @@
     <Content Include="Views\Leave\LeaveViewModel.js" />
     <Content Include="Views\Models\DepleteDetailsModel.js" />
     <Content Include="Views\Models\DepleteModel.js" />
+    <Content Include="Views\Models\EmployeeModel.js" />
     <Content Include="Views\Models\ExtraWorkModel.js" />
     <Content Include="Views\Models\GooutModel.js" />
     <Content Include="Views\Models\HolidayScheduleModel.js" />
     <Content Include="Views\Models\HolidayTypeModel.js" />
+    <Content Include="Views\Models\LeaveModel.js" />
     <Content Include="Views\Models\LeaveViewModel.js" />
     <Content Include="Views\PettyCash\PettyCash.css" />
     <Content Include="Views\PettyCash\PettyCash.html" />
