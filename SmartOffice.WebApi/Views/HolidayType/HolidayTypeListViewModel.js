@@ -143,6 +143,9 @@ define(['Enumerator', 'HolidayTypeModel'],
                     app.HolidayTypeListClose(args);
                 }
             };
+
+            
+
         };
         return HolidayTypeListViewModel;
     });

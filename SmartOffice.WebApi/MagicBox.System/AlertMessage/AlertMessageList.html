@@ -1,0 +1,95 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">消息记录</h4>
+                </div>
+
+                <div class="viewform-body">
+                    <div class="AlertMessageList">
+                        <div class="row">
+                            <!-- ko if: isName() === "AlertMessageList"-->
+                            <div class="col-sm-4">
+                                <button type="button" class="btn btn-default" data-bind="click: ClearRead">清除未读</button>
+                                <button type="button" class="btn btn-default" data-bind="click: ClearWholeRead">全部清除</button>
+                            </div>
+                            <!-- /ko -->
+
+
+                        </div>
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,searchEvent:searchEvent">
+                        </my-listfromtoolbar>
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="AlertMessageList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="80" data-field="DocEntry">编码</th>
+                                            <th width="80" data-field="Subject">消息主题</th>
+                                            <th width="80" data-field="Content">消息内容</th>
+                                            <th width="80" data-field="Creator">创建人</th>
+                                            <th width="50" data-field="FromName">发件人</th>
+                                            <th width="60" data-field="ToName">收件人</th>
+                                            <th width="80" data-field="CreateDate">创建时间</th>
+                                            <!-- ko if: isName() === "AlertMessageList"-->
+                                            <th width="80" data-field="isRead" data-emtype="Yes" data-emname="emNo">是否阅读</th>
+                                            <!-- /ko -->
+                                            <!-- ko if: isName() === "AlertMessage"-->
+                                            <th width="80" data-field="isRead" data-emtype="Yes" data-emname="emYesOrNo">是否阅读</th>
+                                            <!-- /ko -->
+                                            <th width="60" data-field="Updator">更新人</th>
+                                            <th width="80" data-field="UpdateDate">更新时间</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:AlertMessageList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <td width="80">
+                                                <a href="#" data-bind="text:DocEntry,event:{click:$parent.showDetail.bind(event,this)}"></a>
+                                            </td>
+                                            <td width="80" data-bind="text:Subject"> </td>
+                                            <td width="80" data-bind="text:Content"> </td>
+                                            <td width="80" data-bind="text:Creator"> </td>
+                                            <td width="120" data-bind="text:FromName"> </td>
+                                            <td width="50" data-bind="text:ToName"> </td>
+                                            <td width="60" data-bind="text:CreateDate"></td>
+                                            <!-- ko if:isRead()==="No"-->
+                                            <td width="60">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:isRead" />
+                                            </td>
+                                            <!-- /ko -->
+                                            <!-- ko if:isRead()==="Yes"-->
+                                            <td width="60">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:isRead" />
+                                            </td>
+                                            <!-- /ko -->
+                                            <td width="60" data-bind="text:Updator"></td>
+                                            <td width="80" data-bind="text:UpdateDate"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

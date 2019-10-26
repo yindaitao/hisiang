@@ -336,6 +336,7 @@
     <Content Include="Views\HolidayType\HolidayType.html" />
     <Content Include="Views\HolidayType\HolidayTypeList.html" />
     <Content Include="Views\HolidayType\HolidayTypeListViewModel.js" />
+    <Content Include="Views\HolidayType\HolidayTypeViewModel.js" />
     <Content Include="Views\Leave\Leave.css" />
     <Content Include="Views\Leave\Leave.html" />
     <Content Include="Views\Leave\LeaveList.html" />
