@@ -38,14 +38,44 @@ namespace MagicBox.Providers
                 //实例化用户管理类型
                 var manager = new UserManager();
                 Models.IUser user = null;
+                string CacheOpeinId = "";
                 if (context.ClientId != "seajet")
                 {
-                    //登陆
-                    user = manager.Login(context.UserName, context.Password);
+                    //用户名密码登录
+                    if (!string.IsNullOrEmpty(context.UserName) && !string.IsNullOrEmpty(context.Password))
+                    {
+                        user = manager.Login(context.UserName, context.Password);
+                    }
+                    //OpenId自动登录
                     if (user == null)
                     {
-                        context.SetError("invalid_grant", "用户名或密码不正确。");
-                        return Task.FromResult<object>(null);
+                        //非小程序需要用户名密码登录
+                        if (Newtonsoft.Json.JsonConvert.DeserializeObject<WeChatCode>(context.Scope[0]).Flag != emWeChat.MiniProgram)
+                        {
+                            //登陆
+                            context.SetError("invalid_grant", "用户名或密码不正确。");
+                            return Task.FromResult<object>(null);
+                        }
+                        //微信小程序、openid自动登录
+                        if (Newtonsoft.Json.JsonConvert.DeserializeObject<WeChatCode>(context.Scope[0]).Flag == emWeChat.MiniProgram)
+                        {
+                            #region 查询有没有绑定1、有绑定接着往下走    2、无绑定，返回false  让用户重新输入账户密码
+                            var appId = ConfigurationManager.AppSettings["appId_MiniProgram"];
+                            var appSecret = ConfigurationManager.AppSettings["appSecret_MiniProgram"];
+                            var url = string.Format("https://api.weixin.qq.com/sns/jscode2session?appid={0}&secret={1}&js_code={2}&grant_type=authorization_code", appId, appSecret, Newtonsoft.Json.JsonConvert.DeserializeObject<WeChatCode>(context.Scope[0]).Code);
+                            var json = GetMethod(url);
+                            var obj = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+                            var openid = obj["openid"];
+                            CacheOpeinId = openid;
+                            user = UserManager.GetUser(openid, true);
+                            //无绑定
+                            if (user == null || string.IsNullOrEmpty(user.UserId.ToString()))
+                            {
+                                context.SetError("noBinding", "用户未绑定");
+                                return Task.FromResult<object>(null);
+                            }
+                            #endregion
+                        }
                     }
                 }
                 if (context.ClientId == "seajet")
@@ -67,6 +97,7 @@ namespace MagicBox.Providers
                 if (!string.IsNullOrEmpty(context.Scope[0]))
                 {
                     WeChatCode weChatCode = Newtonsoft.Json.JsonConvert.DeserializeObject<WeChatCode>(context.Scope[0]);
+                    bool SaveFlag = false;
                     //微信重定向后的code值
                     var code = weChatCode.Code;
                     //权限code值获取token                
@@ -86,20 +117,31 @@ namespace MagicBox.Providers
                             break;
                         //小程序
                         case emWeChat.MiniProgram:
-                            appId = ConfigurationManager.AppSettings["appId_MiniProgram"];
-                            appSecret = ConfigurationManager.AppSettings["appSecret_MiniProgram"];
-                            url = string.Format("https://api.weixin.qq.com/sns/jscode2session?appid={0}&secret={1}&js_code={2}&grant_type=authorization_code", appId, appSecret, code);
-                            json = GetMethod(url);
-                            obj = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
-                            openid = obj["openid"];
-                            user.WechatOpenID_MP = openid;
+                            if (user != null && string.IsNullOrEmpty(user.WechatOpenID_MP))
+                            {
+                                appId = ConfigurationManager.AppSettings["appId_MiniProgram"];
+                                appSecret = ConfigurationManager.AppSettings["appSecret_MiniProgram"];
+                                url = string.Format("https://api.weixin.qq.com/sns/jscode2session?appid={0}&secret={1}&js_code={2}&grant_type=authorization_code", appId, appSecret, code);
+                                json = GetMethod(url);
+                                obj = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+                                openid = obj["openid"];
+                                CacheOpeinId = openid;
+                                user.WechatOpenID_MP = openid;
+                            }
+                            else
+                            {
+                                SaveFlag = true;
+                            }
+                            user.Avatar = weChatCode.OtherInfo;
                             break;
                         default:
                             break;
                     }
                     //存储微信ID
-                    manager.Save(user, user.UserId);
-
+                    if (!SaveFlag)
+                    {
+                        manager.Save(user, user.UserId);
+                    }
                 }
 
                 #endregion
@@ -222,6 +264,8 @@ namespace MagicBox.Providers
             public emWeChat Flag { get; set; }
 
             public string Code { get; set; }
+
+            public string OtherInfo { get; set; }
 
         }
         public enum emWeChat
