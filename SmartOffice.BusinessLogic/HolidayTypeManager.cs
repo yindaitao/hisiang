@@ -13,7 +13,7 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 假期类型
     /// </summary>
-    public class HolidayTypeManager:MasterData<IHolidayType>
+    public class HolidayTypeManager : DocumentData<HolidayType>
     {
         /// <summary>
         /// 保存
@@ -21,36 +21,15 @@ namespace SmartOffice.BusinessLogic
         /// <param name="EntityList"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse Save(IList<HolidayType> EntityList,int currentUserId) 
+        public WebApiResponse Save(HolidayType entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
-            try
+            SaveInApprove(parser, entity, currentUserId);
+            return new WebApiResponse()
             {
-                var companyId = UserManager.GetUser(currentUserId, parser).CompanyId;
-                //开启事务
-                parser.BeginTransaction();
-                foreach (var item in EntityList)
-                {
-                    item.CompanyId = companyId;
-                    var result = Save(item, currentUserId, parser);
-                    if (result.RecordCount<=0)
-                    {
-                        throw new Exception(result.data.ToString());
-                    }
-                }
-                //结束事务
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
-                return new WebApiResponse
-                {
-                    RecordCount = EntityList.Count,
-                    data = EntityList
-                };
-            }
-            catch (Exception ex)
-            {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                throw ex;
-            }
+                RecordCount = 1,
+                data = entity
+            };
         }
     }
 }

@@ -48,7 +48,7 @@ define(['Enumerator', 'HolidayTypeModel'],
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
+                                                { FieldName: "Code", Operation: "EQUAL", ConditionValue: options.baseObject.Code(), Relationship: "AND" }
                                             ]
                                         }
                                     };
@@ -77,9 +77,9 @@ define(['Enumerator', 'HolidayTypeModel'],
                     //gridView 初始化
                     self.HolidayTypeLinesGridView.initializer({
                         objectName: "HolidayTypeLinesGridView",
-                        tableId: self.modelId + "-Statement-gridview",
+                        tableId: self.modelId + "-gridview",
                         isNavigator: false,
-                        model: myModel.HolidayType,
+                        model: myModel.HolidayTypeLine,
                         models: self.HolidayType.HolidayTypeLines
                     });
 
@@ -110,39 +110,221 @@ define(['Enumerator', 'HolidayTypeModel'],
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
-                bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("HolidayType"));
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.OrganizationCode(app.user.organization());
                 bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
+                debugger
                 bindUIModel.CompanyName(app.user.companyname());
             };
 
-            //添加行-资金
-            self.newStatementEvent = function () {
+            //添加行
+            self.newLineEvent = function () {
                 try {
+                    if (Common.Utilities.isEmpty(self.HolidayType.Code())) {
+                        app.message("请输入单据号");
+                        return false;
+                    }
                     var lineNum = Common.Utilities.GetNextLineNum(self.HolidayType.HolidayTypeLines());
                     var obj = {
-                        DocEntry: self.HolidayType.DocEntry(),
+                        Code: self.HolidayType.Code(),
                         LineNum: lineNum,
                         VisOrder: lineNum,
                         LineStatus: null,
-                        ObjType: self.HolidayType.ObjectType(),
+                        ObjType: "HolidayType",
                         Version: 1,
                         Remarks: null,
                         CompanySeniorty: null,
-                        RoleId: null,
-                        RoleName: null,
+                        //RoleName: null,
                         Value: null,
                         UIStatus: "New"
                     };
-                    self.PreDisbursePaymentStatementGridView.addRow(obj);
+                    self.HolidayTypeLinesGridView.addRow(obj);
                 } catch (e) {
                     app.message(e);
                 }
             };
+
+            //删除行
+            self.deleteLineEvent = function () {
+                try {
+                    var line = self.HolidayTypeLinesGridView.selectedRow;
+                    if (line.UIStatus() === 'New') {
+                        self.HolidayType.HolidayTypeLines.remove(line);
+                    } else {
+                        line.UIStatus("Delete");
+                    }
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+            //事件处理
+            {
+                //添加事件
+                self.newEvent = function () {
+                    try {
+                        CreateNewObject(myModel.HolidayType, "", self.HolidayType);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //作废事件
+                self.cancelEvent = function () {
+                    try {
+                        app.message("确认要作废此数据？", "YesNo", function (result) {
+                            if (result) {
+                                app.loading(true);
+                                self.HolidayType.Canceled("Yes");
+                                self.HolidayType.UIStatus("Modify");
+                                self.saveEvent();
+                            }
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //保存事件
+                self.saveEvent = function (myself, event, callback) {
+                    try {
+                        app.loading(true);
+                        if (Common.Utilities.isEmpty(self.HolidayType.Name())) {
+                            app.message("请输入请假类型名称");
+                            return false;
+                        }
+                        Common.Utilities.ajax("api/HolidayType/Save", ko.toJSON(self.HolidayType),
+                            //执行成功
+                            function (response) {
+                                if (response.RecordCount >= 1) {
+
+                                    Common.Utilities.InitNewObject(myModel.HolidayType, response.data, self.HolidayType);
+                                    if (options.Method === "Search") {
+                                        app.loading(false);
+                                        self.isSave(false);
+                                    }
+                                    else {
+                                        options.Models.splice(0, 0, new myModel.HolidayType(response.data));
+                                        self.isSave(false);
+                                    }
+                                    toastr.success('保存成功!');
+                                    self.closing();
+                                    app.loading(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
+                                }
+                                else {
+                                    app.message(response.data);
+                                }
+                            },
+                            //执行错误
+                            function (e) {
+                                app.message(e);
+                            }
+                        );
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+            }
+
+            //漏斗
+            {
+                ///////////////////////////////获取职工名称（Role）///////////////////////////////////////
+                {
+                    //获取请假类型
+                    self.selectRole = function (line,conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Role/GetRecords",
+                                isSingle: true,
+                                title: "请选择类型",
+                                searchField: "类型名称",
+                                primaryKey: "Code",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 80 },
+                                        { name: "Name", description: "名称", width: 200 }
+                                    ]
+                                },
+                                model: function (branch) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(branch.Code);
+                                    myself.Name = ko.observable(branch.Name);
+                                    myself.Type = ko.observable(branch.Type);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.RoleId(selectedData.Code);
+                                    line.RoleName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {
+                                        line.RoleId(null);
+                                        line.RoleName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //类型名称发生改变时触发
+                    self.changeRole = function (line,value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Code", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: "1" },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value, BracketCloseNum: "1" }
+                            ];
+                            //获取分支机构
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Role/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.RoleId(response.data[0].Code);
+                                    line.RoleName(response.data[0].Name);
+                                } else {
+                                    self.SelectProjectEvent(conditions);
+                                }
+                            } else {
+                                line.RoleId(null);
+                                line.RoleName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+            }
 
         };
         return HolidayTypeViewModel;

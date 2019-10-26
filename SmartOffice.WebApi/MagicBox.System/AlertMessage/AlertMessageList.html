@@ -41,12 +41,7 @@
                                             <th width="50" data-field="FromName">发件人</th>
                                             <th width="60" data-field="ToName">收件人</th>
                                             <th width="80" data-field="CreateDate">创建时间</th>
-                                            <!-- ko if: isName() === "AlertMessageList"-->
                                             <th width="80" data-field="isRead" data-emtype="Yes" data-emname="emNo">是否阅读</th>
-                                            <!-- /ko -->
-                                            <!-- ko if: isName() === "AlertMessage"-->
-                                            <th width="80" data-field="isRead" data-emtype="Yes" data-emname="emYesOrNo">是否阅读</th>
-                                            <!-- /ko -->
                                             <th width="60" data-field="Updator">更新人</th>
                                             <th width="80" data-field="UpdateDate">更新时间</th>
                                         </tr>
@@ -63,18 +58,10 @@
                                             <td width="120" data-bind="text:FromName"> </td>
                                             <td width="50" data-bind="text:ToName"> </td>
                                             <td width="60" data-bind="text:CreateDate"></td>
-                                            <!-- ko if:isRead()==="No"-->
                                             <td width="60">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:isRead" />
                                             </td>
-                                            <!-- /ko -->
-                                            <!-- ko if:isRead()==="Yes"-->
-                                            <td width="60">
-                                                <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:isRead" />
-                                            </td>
-                                            <!-- /ko -->
                                             <td width="60" data-bind="text:Updator"></td>
                                             <td width="80" data-bind="text:UpdateDate"></td>
                                         </tr>

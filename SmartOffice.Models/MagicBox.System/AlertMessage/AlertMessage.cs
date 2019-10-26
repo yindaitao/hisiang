@@ -207,7 +207,16 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32?>("From"); }
             set { this.SetPropertyValue<System.Int32?>("From", value); }
         }
-        
+
+        /// <summary>
+        /// 发件人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "FromName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "From", RightField = "UserId")]
+        public System.String FromName
+        {
+            get { return this.GetPropertyValue<System.String>("FromName"); }
+            set { this.SetPropertyValue<System.String>("FromName", value); }
+        }
         /// <summary>
         /// 收件人
         /// </summary>
@@ -217,7 +226,16 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("To"); }
             set { this.SetPropertyValue<System.Int32>("To", value); }
         }
-        
+
+        /// <summary>
+        /// 收件人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ToName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "To", RightField = "UserId")]
+        public System.String ToName
+        {
+            get { return this.GetPropertyValue<System.String>("ToName"); }
+            set { this.SetPropertyValue<System.String>("ToName", value); }
+        }
         /// <summary>
         /// 已读/已推送
         /// </summary>

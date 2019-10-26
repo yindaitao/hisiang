@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        HolidayTypeModel: "Views/Models/HolidayTypeModel"
+        HolidayTypeModel: "Views/Models/HolidayTypeModel",
+        HolidayTypeViewModel: "Views/HolidayType/HolidayTypeViewModel"
     }
 });
-define(['Enumerator', 'HolidayTypeModel'],
-    function (Enumerator, HolidayTypeModel) {
+define(['Enumerator', 'HolidayTypeModel','HolidayTypeViewModel'],
+    function (Enumerator, HolidayTypeModel, HolidayTypeViewModel) {
         var HolidayTypeListViewModel = function (app, options) {
             var self = this;
 
@@ -30,7 +31,7 @@ define(['Enumerator', 'HolidayTypeModel'],
             self.Conditions = [];
 
             //有需要保存的数据
-            self.isSave = true;//myModel.Status;
+            self.isSave = myHolidayTypeModel.Status;
 
             //ViewModel初始化
             self.initialize = function () {
@@ -68,7 +69,24 @@ define(['Enumerator', 'HolidayTypeModel'],
 
             //添加事件
             self.newEvent = function () {
-                
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "New",
+                        BusinessObjectName: "HolidayType",
+                        BusinessObjectType: HolidayTypeViewModel,
+                        html: "Views/HolidayType/HolidayType.html",
+                        Models: self.HolidayTypeList,
+                        baseObject: null,
+                        callback: function () {
+                            self.HolidayTypeGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
             };
             
             //查找事件
@@ -144,7 +162,24 @@ define(['Enumerator', 'HolidayTypeModel'],
                 }
             };
 
-            
+            //打开订单详情模块
+            self.showDetail = function (line) {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "Search",
+                        BusinessObjectName: "HolidayType",
+                        BusinessObjectType: HolidayTypeViewModel,
+                        html: "Views/HolidayType/HolidayType.html",
+                        Models: self.HolidayTypeList,
+                        baseObject: line
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
 
         };
         return HolidayTypeListViewModel;
