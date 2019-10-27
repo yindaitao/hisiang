@@ -1,4 +1,5 @@
 ﻿using MagicBox.Core;
+using MagicBox.Log;
 using MagicBox.Models;
 using SmartOffice.Models;
 using System;
@@ -437,38 +438,72 @@ namespace MagicBox.BusinessLogic
         /// <param name="entity"></param>
         private static void Manager_ApproveNoticeExternalEvent(Core.Data.Enumerator.emApproveStatus approveStatus, IApprovalNote entity)
         {
-            switch (entity.BusinessType)
+            try
             {
-                case "FRP-Payment":
+                var frpUrl = System.Configuration.ConfigurationManager.AppSettings["frpUrl"];
+                var frpUser = System.Configuration.ConfigurationManager.AppSettings["frpUser"];
+                var frpPwd = System.Configuration.ConfigurationManager.AppSettings["frpPwd"];
 
-                    var frpUrl = System.Configuration.ConfigurationManager.AppSettings["frpUrl"];
-                    var frpUser = System.Configuration.ConfigurationManager.AppSettings["frpUser"];
-                    var frpPwd = System.Configuration.ConfigurationManager.AppSettings["frpPwd"];
+                switch (entity.BusinessType)
+                {
+                    case "FRP-Payment":
 
-                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
-                    {
-                        var obj = new
+                        if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                         {
-                            DocSerialNo = entity.BusinessOrderNo,
-                            ApproveStatus = entity.ApproveStatus.ToString()
-                        };
-                        var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
-                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PaymentRequest/Approve", json, "application/json", true);
-                        try
-                        {
-                            var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
-                            if (result.RecordCount <= 0)
+                            var obj = new
                             {
-                                throw new Exception(result.data.ToString());
+                                DocSerialNo = entity.BusinessOrderNo,
+                                ApproveStatus = entity.ApproveStatus.ToString()
+                            };
+                            var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                            var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PaymentRequest/Approve", json, "application/json", true);
+                            try
+                            {
+                                var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                                if (result.RecordCount <= 0)
+                                {
+                                    throw new Exception(result.data.ToString());
+                                }
+                            }
+                            catch
+                            {
+                                throw new Exception(resultJson);
                             }
                         }
-                        catch
-                        {
-                            throw new Exception(resultJson);
-                        }
-                    }
 
-                    break;
+                        break;
+
+                    case "PrePayment":
+
+                        if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
+                        {
+                            var obj = new
+                            {
+                                DocSerialNo = entity.BusinessOrderNo,
+                                ApproveStatus = entity.ApproveStatus.ToString()
+                            };
+                            var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                            var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PrePayment/Approve", json, "application/json", true);
+                            try
+                            {
+                                var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                                if (result.RecordCount <= 0)
+                                {
+                                    throw new Exception(result.data.ToString());
+                                }
+                            }
+                            catch
+                            {
+                                throw new Exception(resultJson);
+                            }
+                        }
+
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
             }
         }
 

@@ -25,7 +25,8 @@
         LeaveListViewModel: "Views/Leave/LeaveListViewModel",
         ExtraWorkListViewModel: "Views/ExtraWork/ExtraWorkListViewModel",
         GooutListViewModel: "Views/Goout/GooutListViewModel",
-        HolidayScheduleListViewModel:"Views/HolidaySchedule/HolidayScheduleListViewModel"
+        HolidayScheduleListViewModel: "Views/HolidaySchedule/HolidayScheduleListViewModel",
+        WorkRecordListViewModel: "Views/WorkRecord/WorkRecordListViewModel"
     }
 });
 define([
@@ -53,6 +54,7 @@ define([
     'ExtraWorkListViewModel',
     'GooutListViewModel',
     'HolidayScheduleListViewModel',
+    'WorkRecordListViewModel',
     'Views/Common.js'
    
 ], function (
@@ -79,7 +81,8 @@ define([
     LeaveListViewModel,
     ExtraWorkListViewModel,
     GooutListViewModel,
-    HolidayScheduleListViewModel
+    HolidayScheduleListViewModel,
+    WorkRecordListViewModel
 ) {
     return new function () {
         var self = this;
@@ -385,6 +388,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/HolidaySchedule/HolidayScheduleList.html",
                         factory: HolidayScheduleListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "WorkRecordList":
+                    //公休时间表
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/WorkRecord/WorkRecordList.html",
+                        factory: WorkRecordListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

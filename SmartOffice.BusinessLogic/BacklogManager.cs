@@ -1,4 +1,4 @@
-﻿using MagicBox.BusinessLogic;
+﻿
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
 using Newtonsoft.Json;
@@ -8,6 +8,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using MagicBox.Models;
+using MagicBox.BusinessLogic;
 
 namespace SmartOffice.BusinessLogic
 {

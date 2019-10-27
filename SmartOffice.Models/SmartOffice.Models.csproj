@@ -165,6 +165,8 @@
     <Compile Include="MagicBox.System\Report\Report.cs" />
     <Compile Include="MagicBox.System\Report\ReportParameter.cs" />
     <Compile Include="MagicBox.System\Report\ReportParameters.cs" />
+    <Compile Include="MagicBox.System\Role\IRole.cs" />
+    <Compile Include="MagicBox.System\Role\Role.cs" />
     <Compile Include="MagicBox.System\User\IUser.cs" />
     <Compile Include="MagicBox.System\User\User.cs" />
     <Compile Include="MeetingRoom\IMeetingRoom.cs" />

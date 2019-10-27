@@ -17,9 +17,62 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
 
         //当前用户的待为事项、审批、未读消息
         {
-            //未读的警报记录
-            self.unreadRecordAlertCounter = ko.observable(0);
+            { 
+                //未读的警报记录
+                self.unreadRecordAlertCounter = ko.observable(0);
 
+                var conditions = [
+                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                    { FieldName: "To", Operation: "EQUAL", ConditionValue: app.user.userId(), Relationship: "AND" },
+                    { FieldName: "isRead", Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" }
+                ];
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        LoadChildren: "NoLoad",
+                        Conditions: conditions
+                    }
+                };
+
+                Common.Utilities.ajax("api/AlertMessage/GetAlertMessage", JSON.stringify(criteria), function (data) {
+                    if (data.RecordCount >= 1) {
+                        self.unreadRecordAlertCounter(data.RecordCount);
+                        {
+                            var args = {
+                                app: app,
+                                BusinessObjectName: "AlertMessageList",
+                                BusinessObjectType: require('AlertMessageListModel'),
+                                html: "MagicBox.System/AlertMessage/AlertMessageList.html",
+                                Method: "New",
+                                Models: null,
+                                baseObject: { ContractType: function () { return ContractType; } }
+                            };
+                            Common.Utilities.show(args);
+                        }
+                    }
+                }, function (error) {
+                    app.message(error);
+                });
+
+                self.AlertCounter = function (ContractType) {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "AlertMessageList",
+                            BusinessObjectType: require('AlertMessageListModel'),
+                            html: "MagicBox.System/AlertMessage/AlertMessageList.html",
+                            Method: "New",
+                            Models: null,
+                            baseObject: { ContractType: function () { return ContractType; } }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+            }
             //未读的审批记录
             self.unreadApproveListCounter = ko.observable(0);
 

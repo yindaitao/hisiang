@@ -66,10 +66,20 @@ namespace MagicBox.Models
         /// 已读/已推送
         /// </summary>
         Enumerator.emYesOrNo  isRead { get; set; }
-        
+
+        /// <summary>
+        /// 收件人名称
+        /// </summary>
+        System.String FromName { get; set; }
+
+        /// <summary>
+        /// 收件人名称
+        /// </summary>
+        System.String ToName { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

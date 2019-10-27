@@ -12,7 +12,7 @@ using System.Web.Http;
 namespace SmartOffice.WebApi.Controllers
 {
     /// <summary>
-    /// 外出/出差
+    /// 出勤记录
     /// </summary>
     public class WorkRecordController : ApiControllerManager
     {
@@ -41,40 +41,21 @@ namespace SmartOffice.WebApi.Controllers
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
-        [Route("api/WorkRecord/Save")]
-        [HttpPost]
-        public WebApiResponse Save(WorkRecord Entity)
-        {
-            try
-            {
-                var manager = new WorkRecordManager();
-
-                return manager.Save(Entity, CurrentUserId);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-
-        /// <summary>
-        /// 获取单据下一个编号
-        /// </summary>
-        /// <returns></returns>
         ///[Zip]
-        [HttpGet]
-        [Route("api/WorkRecord/GetMaxDocEntry")]
-        public int GetMaxDocEntry()
+        [HttpPost]
+        [Route("api/WorkRecord/Save")]
+        public WebApiResponse Save(IList<WorkRecord> Entity)
         {
             try
             {
                 var manager = new WorkRecordManager();
-                return manager.GetMaxDocEntry();
+                return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
                 throw new MyHttpException(ex);
             }
         }
+
     }
 }

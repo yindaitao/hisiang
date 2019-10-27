@@ -1,7 +1,6 @@
 ﻿using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
 using MagicBox.Core;
-using MagicBox.Log;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
@@ -12,47 +11,46 @@ using System.Threading.Tasks;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 外出/出差
+    /// 出勤记录（工作记录）
     /// </summary>
     public class WorkRecordManager : DocumentData<WorkRecord>
     {
-        public WorkRecordManager()
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="EntityList"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(IList<WorkRecord> EntityList, int currentUserId)
         {
-            ApproveObjectEvent += WorkRecordManager_ApproveObjectEvent;
-        }
-
-        private void WorkRecordManager_ApproveObjectEvent(IWorkRecord diEntity, FlowEntity flowEntity)
-        {
+            var parser = new BusinessObjectParser();
             try
             {
-                flowEntity.BusinessObjectName = "ExtraWork";
-                flowEntity.BusinessObjectType = "ExtraWorkViewModel";
-                flowEntity.BusienssObjectHtml = "Views/ExtraWork/ExtraWork.html";
+                var companyId = UserManager.GetUser(currentUserId, parser).CompanyId;
+                //开启事务
+                parser.BeginTransaction();
+                foreach (var item in EntityList)
+                {
+                    item.CompanyId = companyId;
+                    var result = Save(item, currentUserId, parser);
+                    if (result.RecordCount <= 0)
+                    {
+                        throw new Exception(result.data.ToString());
+                    }
+                }
+                //结束事务
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = EntityList.Count,
+                    data = EntityList
+                };
             }
             catch (Exception ex)
             {
-                Logger.Writer(ex);
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
             }
         }
-
-        /// <summary>
-        /// 添加单据
-        /// 进审批流程
-        /// </summary>
-        /// <param name="diEntity"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse Save(WorkRecord entity, int currentUserId)
-        {
-            var parser = new BusinessObjectParser();
-            SaveInApprove(parser, entity, currentUserId);
-            return new WebApiResponse()
-            {
-                RecordCount = 1,
-                data = entity
-            };
-        }
-
-
     }
 }
