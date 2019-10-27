@@ -553,6 +553,102 @@ define(['Enumerator', 'DepleteDetailsModel'],
                     }
                 }
 
+                /////////////费用车辆/////////////////////////////////////////////////////////
+                {
+                    //选择
+                    self.selectVehicleEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions > 0) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/VehicleManagement/GetRecords",
+                                isSingle: true,
+                                title: "请选择费用车辆",
+                                searchField: "名称",
+                                primaryKey: "PlateNumber",
+                                init: {
+                                    fields: [
+                                        { name: "Name", description: "费用车辆名称", width: 80 },
+                                        { name: "PlateNumber", description: "车牌号", width: 100 },
+                                        { name: "Code", description: "费用车辆编码", width: 50 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                    myself.PlateNumber = ko.observable(entity.PlateNumber);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.VehicleCode(selectedData.Code);
+                                    obj.VehicleName(selectedData.PlateNumber);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.VehicleCode(null);
+                                        obj.VehicleName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeVehicleEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.VehicleCode(null);
+                                obj.VehicleName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "PlateNumber", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/VehicleManagement/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.VehicleCode(response.data[0].Code);
+                                    obj.VehicleName(response.data[0].PlateNumber);
+                                } else {
+                                    self.selectVehicleEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.VehicleCode(null);
+                                obj.VehicleName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
                 /////////////费用明细/////////////////////////////////////////////////////////
                 {
                     //费用类型
@@ -779,6 +875,107 @@ define(['Enumerator', 'DepleteDetailsModel'],
                             obj.InvOrganizationCode(null);
                             obj.InvOrganizationName(null);
                             return;
+                        }
+                    }
+                }
+
+                /////////////使用人员/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectUserEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "选择分摊人员",
+                                searchField: "名称",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+                                        { name: "UserName", description: "人员名称", width: 100 },
+                                        { name: "OrganizationName", description: "部门名称", width: 100 },
+                                        { name: "OrganizationCode", description: "部门编码", width: 100 },
+                                        { name: "UserId", description: "人员编码", width: 80 },
+                                        //{ name: "CompanyId", description: "公司编码", width: 100 },
+                                        //{ name: "CompanyName", description: "公司名称", width: 100 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
+                                    myself.UserName = ko.observable(entity.UserName);
+                                    myself.OrganizationCode = ko.observable(entity.OrganizationCode);
+                                    myself.OrganizationName = ko.observable(entity.OrganizationName);
+                                    //myself.CompanyId = ko.observable(entity.CompanyId);
+                                    //myself.CompanyName = ko.observable(entity.CompanyName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.UserId(selectedData.UserId);
+                                    line.UserName(selectedData.UserName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        line.UserId(null);
+                                        line.UserName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeUserEvent = function (line, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                line.UserId(null);
+                                line.UserName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.UserId(response.data[0].UserId);
+                                    line.UserName(response.data[0].UserName);
+                                } else {
+                                    self.selectUserEvent(line, conditions);
+                                }
+                            } else {
+                                line.UserId(null);
+                                line.UserName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
                         }
                     }
                 }

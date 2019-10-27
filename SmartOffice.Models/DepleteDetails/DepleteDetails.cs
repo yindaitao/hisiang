@@ -381,6 +381,25 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 费用车辆Code
+        /// </summary>
+        [PropertyMapping(FieldName = "VehicleCode", DbType = typeof(String))]
+        public System.String VehicleCode
+        {
+            get { return this.GetPropertyValue<System.String>("VehicleCode"); }
+            set { this.SetPropertyValue<System.String>("VehicleCode", value); }
+        }
+
+        /// <summary>
+        /// 费用车辆名称
+        /// </summary>
+        [PropertyMapping(FieldName = "VehicleName", DbType = typeof(String), IsLink = true, LinkTable = "VehicleManagement", ShowField = "PlateNumber", LeftField = "VehicleCode", RightField = "Code")]
+        public System.String VehicleName
+        {
+            get { return this.GetPropertyValue<System.String>("VehicleName"); }
+            set { this.SetPropertyValue<System.String>("VehicleName", value); }
+        }
+        /// <summary>
         /// 金额数量管理
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

@@ -53,6 +53,9 @@
                                                 </my-inputselectbox>
                                             </div>
                                         </div>
+                                        <div class="col-sm-5">
+                                            <input class="form-control input-text input-xs" type="text" disabled placeholder="报销单" data-bind="value:Deplete.BaseDescription" />
+                                        </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-2">
@@ -342,7 +345,7 @@
                             <li>
                                 <a href="#HtmlStringTemplate-depleteDetailsinfo">消耗明细</a>
                             </li>
-                        </ul>                        
+                        </ul>
                         <div class="tab-content">
                             <div id="HtmlStringTemplate-baseinfo" class="tab-pane fade in active">
                                 <div class="panel-tab">
@@ -365,13 +368,16 @@
                                                             </my-inputselectbox>
                                                         </div>
                                                     </div>
+                                                    <div class="col-sm-5">
+                                                        <input class="form-control input-text input-xs" type="text" disabled placeholder="报销单" data-bind="value:Deplete.BaseDescription" />
+                                                    </div>
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-sm-2">
                                                         <label class="control-label">用途</label>
                                                     </div>
                                                     <div class="col-sm-10">
-                                                        <textarea class="form-control input-xs" rows="2" placeholder="出差事由" data-bind="value:Deplete.Instructions,valueUpdate:'afterkeydown'"></textarea>
+                                                        <textarea class="form-control input-xs" rows="2" placeholder="用途" data-bind="value:Deplete.Instructions,valueUpdate:'afterkeydown'"></textarea>
                                                     </div>
                                                 </div>
                                             </div>

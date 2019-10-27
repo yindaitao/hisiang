@@ -50,7 +50,12 @@ namespace SmartOffice.Models
         /// 基础单据
         /// </summary>
         System.String  BaseEntry { get; set; }
-        
+
+        /// <summary>
+        /// 基础单据描述
+        /// </summary>
+        System.String BaseDescription { get; set; }
+
         /// <summary>
         /// 单据日期
         /// </summary>
