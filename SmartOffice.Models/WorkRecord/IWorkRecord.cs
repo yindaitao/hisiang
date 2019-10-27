@@ -47,6 +47,21 @@ namespace SmartOffice.Models
         Enumerator.emDataFrom  DataFrom { get; set; }
         
         /// <summary>
+        /// 打卡点地址
+        /// </summary>
+        System.String  RecordAddress { get; set; }
+        
+        /// <summary>
+        /// 打卡备注图片
+        /// </summary>
+        System.String  RecordPicPath { get; set; }
+        
+        /// <summary>
+        /// 打卡备注
+        /// </summary>
+        System.String  RecordRemarks { get; set; }
+        
+        /// <summary>
         /// 打卡用户Id
         /// </summary>
         System.Int32  UserId { get; set; }
