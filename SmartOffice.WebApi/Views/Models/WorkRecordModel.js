@@ -295,6 +295,21 @@ define([], function () {
 				}
 			}, self.DocStatus);
 			
+			//数据来源
+			self.DataFrom = ko.observable(entity.DataFrom);
+			self.DataFrom.subscribe(function (oldValue) {
+				//todo
+			}, self.DataFrom, "beforeChange");
+			self.DataFrom.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DataFrom);
+			
 			//备注
 			self.Remarks = ko.observable(entity.Remarks);
 			self.Remarks.subscribe(function (oldValue) {

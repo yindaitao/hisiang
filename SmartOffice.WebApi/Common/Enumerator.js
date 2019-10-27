@@ -318,4 +318,10 @@ var Enumerator = {
         { Code: "Month", Name: "月" },
         { Code: "Year", Name: "年" }
     ]),
+    //数据来源
+    emDataFrom: ko.observableArray([
+        { Code: "BackStage", Name: "管理后台", },
+        { Code: "MiniProgram", Name: "小程序", },
+        { Code: "Other", Name: "其他来源", },
+    ]),
 }

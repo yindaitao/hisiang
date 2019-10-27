@@ -42,6 +42,11 @@ namespace SmartOffice.Models
         System.String  OrganizationName { get; set; }
         
         /// <summary>
+        /// 数据来源
+        /// </summary>
+        Enumerator.emDataFrom  DataFrom { get; set; }
+        
+        /// <summary>
         /// 打卡用户Id
         /// </summary>
         System.Int32  UserId { get; set; }
