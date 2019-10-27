@@ -154,10 +154,10 @@ define(['Enumerator', 'WorkRecordModel'],
             //保存事件
             self.saveEvent = function (myself, event, callback) {
                 try {
-                    var sp = self.HolidayScheduleList();
+                    var sp = self.WorkRecordList();
                     for (var item in sp) {
-                        if (Common.Utilities.isEmpty(sp[item].Year()) || Common.Utilities.isEmpty(sp[item].Name()) || Common.Utilities.isEmpty(sp[item].Date())) {
-                            app.message("年度、假期名称、日期不能为空！！");
+                        if (Common.Utilities.isEmpty(sp[item].UserName()) || Common.Utilities.isEmpty(sp[item].CheckDatetime()) || Common.Utilities.isEmpty(sp[item].CheckType())) {
+                            app.message("打卡用户名称、打卡时间、打卡类型不能为空！！");
                             return;
                         }
                     }
@@ -226,6 +226,100 @@ define(['Enumerator', 'WorkRecordModel'],
                     app.WorkRecordListClose(args);
                 }
             };
+
+            //漏斗
+            {
+                ///////////////////////////////获取职工名称（Role）///////////////////////////////////////
+                {
+                    //获取请假类型
+                    self.selectRole = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "请选择类型",
+                                searchField: "类型名称",
+                                primaryKey: "Code",
+                                init: {
+                                    fields: [
+                                        { name: "UserId", description: "编码", width: 80 },
+                                        { name: "UserName", description: "名称", width: 200 }
+                                    ]
+                                },
+                                model: function (branch) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(branch.UserId);
+                                    myself.UserName = ko.observable(branch.UserName);
+                                    myself.Type = ko.observable(branch.Type);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.UserId(selectedData.UserId);
+                                    line.UserName(selectedData.UserName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {
+                                        line.UserId(null);
+                                        line.UserName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //类型名称发生改变时触发
+                    self.changeRole = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "UserId", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: "1" },
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value, BracketCloseNum: "1" }
+                            ];
+                            //获取分支机构
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.UserId(response.data[0].UserId);
+                                    line.UserName(response.data[0].UserName);
+                                } else {
+                                    self.SelectProjectEvent(conditions);
+                                }
+                            } else {
+                                line.UserId(null);
+                                line.UserName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+            }
         };
         return WorkRecordListViewModel;
     });

@@ -1,2 +1,11 @@
-﻿body {
+﻿.WorkRecordList {
+    width: 700px;
+}
+
+.WorkRecordList-gridview {
+    height: 400px;
+}
+
+.WorkRecord-frame {
+    width: 800px;
 }
