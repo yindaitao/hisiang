@@ -312,7 +312,7 @@ var Enumerator = {
     ]),
     //请假单位
     emGooutDate: ko.observableArray([
-        
+
         { Code: "Day", Name: "天" },
         { Code: "Week", Name: "周" },
         { Code: "Month", Name: "月" },
@@ -323,5 +323,10 @@ var Enumerator = {
         { Code: "BackStage", Name: "管理后台", },
         { Code: "MiniProgram", Name: "小程序", },
         { Code: "Other", Name: "其他来源", },
+    ]),
+    //打卡类型
+    emCheckType: ko.observableArray([
+        { Code: "General", Name: "正常打卡" },
+        { Code: "Repair", Name: "补打" }
     ]),
 }

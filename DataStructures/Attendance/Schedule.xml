@@ -27,12 +27,12 @@
 
       <Field Name="StartValidDate" Description="排班生效日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="EndValidDate" Description="排班结束日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      
-        <Field Name="WorkType" Description="弹性工作制" DbType="char" PSize="1" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+
+      <Field Name="WorkType" Description="弹性工作制" DbType="char" PSize="1" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emWorkType" Description="">
           <ValidValue Name="First" Value="1" Description="固定工作时间"/>
           <ValidValue Name="Second" Value="2" Description="8小时工作制"/>
-        <ValidValue Name="Third" Value="3" Description="灵活时段制"/>
+          <ValidValue Name="Third" Value="3" Description="灵活时段制"/>
         </ValidDataType>
       </Field>
       <Field Name="FirstEarliestOnTime" Description="第一段最早上班时间" DbType="time" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
