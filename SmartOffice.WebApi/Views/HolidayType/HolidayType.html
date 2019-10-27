@@ -14,13 +14,14 @@
 
                 <div class="viewform-body small">
                     <div class="row">
-                        <div class="col-sm-5">
-                            <button type="button" class="btn btn-default  btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                            <button type="button" class="btn btn-default  btn-sm" data-bind="click:deleteEvent,enable:isSave()===false">取消</button>
+                        <div class="col-sm-6">
+                            <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                            <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                            <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                         </div>
                     </div>
                     <hr>
-                    <div class="PreDisbursePayment-frame" data-bind="allDisable:PreDisbursePayment.DocStatus()==='Close'">
+                    <div class="HolidayType-frame">
 
                         <div class="row">
                             <div class="row">
@@ -30,7 +31,7 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:HolidayType.DocEntry,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs" type="text" placeholder="单据号" data-bind="value:HolidayType.Code,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
@@ -52,37 +53,46 @@
                         <div class="row">
                             <ul id="HtmlStringTemplate-Payment-tabs" class="nav nav-tabs">
                                 <li class="active">
-                                    <a href="#HtmlStringTemplate-HolidayType-HolidayTypeLine">职工福利待遇</a>
+                                    <a href="#HtmlStringTemplate-HolidayTypeLine">职工福利待遇</a>
                                 </li>
                             </ul>
                             <div class="tab-content">
                                 <!-- 付款单行-资金-->
-                                <div id="HtmlStringTemplate-PreDisbursePayment-OperationLineinfo" class="tab-pane fade in active">
+                                <div id="HtmlStringTemplate-HolidayTypeLineinfo" class="tab-pane fade in active">
                                     <div class="panel-tab">
 
                                         <div class="row">
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:newStatementEvent">添加行</button>
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteStatementEvent">删除行</button>
+                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent,enable:HolidayTypeLinesGridView.isSelected()">删除行</button>
                                         </div>
                                         <hr />
-                                        <div id="HtmlStringTemplate-Statement-gridview" class="PreDisbursePaymentStatements-gridview">
+                                        <div id="HtmlStringTemplate-gridview" class="HolidayTypeLine-gridview">
                                             <table>
                                                 <thead>
                                                     <tr>
                                                         <th width="30">#</th>
-                                                        <th width="100">角色名称</th>
+                                                        <th width="150">角色名称</th>
                                                         <th width="100">工龄</th>
                                                         <th width="150">休假天数</th>
                                                         <th width="150">备注</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody data-bind="foreach:HolidayType.HolidayTypeLine">
-                                                    <tr>
+                                                <tbody data-bind="foreach:HolidayType.HolidayTypeLines">
+                                                    <tr data-bind="visible:UIStatus()!=='Delete'">
                                                         <td width="30" data-bind="text:$index()+1"></td>
-                                                        <td width="100" data-bind="text:RoleName"></td>
-                                                        <td width="100" data-bind="text:CompanySeniorty"></td>
                                                         <td width="150">
-                                                            <input type="text" data-bind="value:Balance,valueUpdate:'afterkeydown'">
+                                                            <my-inputselectbox params="vm:$parent,
+                                                                       element:'HtmlStringTemplate-inputselectbox'+($index()+1),
+                                                                       bindField:RoleId,
+                                                                       selectEvent:$parent.selectRole.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeRole.bind($data,$data)">
+                                                            </my-inputselectbox>
+                                                        </td>
+                                                        <td width="100">
+                                                            <input type="text" data-bind="value:CompanySeniorty" />
+                                                        </td>
+                                                        <td width="150">
+                                                            <input type="text" data-bind="value:Value,valueUpdate:'afterkeydown'">
                                                         </td>
                                                         <td width="150">
                                                             <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />

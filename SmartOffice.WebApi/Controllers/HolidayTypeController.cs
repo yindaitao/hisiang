@@ -45,18 +45,18 @@ namespace SmartOffice.WebApi.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/HolidayType/Save")]
-        public WebApiResponse Save(IList<HolidayType> EntityList)
+        public WebApiResponse Save(HolidayType Entity)
         {
             try
             {
                 var manager = new HolidayTypeManager();
-                return manager.Save(EntityList, CurrentUserId);
+                return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
                 throw new MyHttpException(ex);
             }
         }
-
+        
     }
 }

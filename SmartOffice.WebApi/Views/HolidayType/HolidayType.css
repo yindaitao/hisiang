@@ -9,3 +9,7 @@
 .HolidayType-frame {
     width: 800px;
 }
+
+.HolidayTypeLine-gridview {
+    height: 120px;
+}

@@ -293,7 +293,37 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.To);
+            }, self.To);
+
+            //发件人名称
+            self.FromName = ko.observable(entity.FromName);
+            self.FromName.subscribe(function (oldValue) {
+                //todo
+            }, self.FromName, "beforeChange");
+            self.FromName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.FromName);
+
+            //收件人名称
+            self.ToName = ko.observable(entity.ToName);
+            self.ToName.subscribe(function (oldValue) {
+                //todo
+            }, self.ToName, "beforeChange");
+            self.ToName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ToName);
 			
 			//已读/已推送
 			self.ReadedOrPushed = ko.observable(entity.ReadedOrPushed);
@@ -353,7 +383,22 @@ define([], function () {
 			            myModel.Status(true);
 			        }
 			    }
-			}, self.DocStatus);
+            }, self.DocStatus);
+
+            //收件人名称
+            self.isRead = ko.observable(entity.isRead);
+            self.isRead.subscribe(function (oldValue) {
+                //todo
+            }, self.isRead, "beforeChange");
+            self.isRead.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.isRead);
 
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

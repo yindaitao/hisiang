@@ -479,7 +479,7 @@ define([], function () {
             //职位福利待遇 - 集合
             self.HolidayTypeLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.HolidayTypeLines, myModel.HolidayTypeLine));
             self.HolidayTypeLines.subscribe(function (oldValue) {
-                //todo
+            //todo
             }, self.HolidayTypeLines, "beforeChange");
             self.HolidayTypeLines.subscribe(function (newValue) {
                 for (var i in newValue) {

@@ -220,6 +220,10 @@
     <Content Include="Images\MP\man.png" />
     <Content Include="Images\MP\userbg.png" />
     <Content Include="Images\Person.png" />
+    <Content Include="MagicBox.System\AlertMessage\AlertMessage.css" />
+    <Content Include="MagicBox.System\AlertMessage\AlertMessageList.html" />
+    <Content Include="MagicBox.System\AlertMessage\AlertMessageListModel.js" />
+    <Content Include="MagicBox.System\ApproveMessage\AlterShow.html" />
     <Content Include="MagicBox.System\Models\WMTemplateModel.js" />
     <Content Include="Platform\img\dispose.png" />
     <Content Include="Platform\img\task-1.png" />
@@ -668,6 +672,7 @@
     <Compile Include="Controllers\HolidayTypeController.cs" />
     <Compile Include="Controllers\LeaveController.cs" />
     <Compile Include="Controllers\MagicBox.System\AlertMessageController.cs" />
+    <Compile Include="Controllers\MagicBox.System\RoleController.cs" />
     <Compile Include="Controllers\PettyCashDetailsController.cs" />
     <Compile Include="Controllers\PettyCashController.cs" />
     <Compile Include="Controllers\WriteOffForBorrowController.cs" />

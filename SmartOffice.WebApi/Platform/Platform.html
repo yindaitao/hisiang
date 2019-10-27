@@ -28,7 +28,7 @@
                         <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true" data-bind="click:firstPage.showAlertMessageEvent">
                             <i class="icon-bell"></i>
                             <!-- ko if : firstPage.unreadRecordAlertCounter() > 0 -->
-                            <span class="badge badge-default" data-bind="text:firstPage.unreadRecordAlertCounter"> 7 </span>
+                            <span class="badge badge-default" data-bind="text:firstPage.unreadRecordAlertCounter,click:firstPage.AlertCounter.bind(null,'AlertMessageList')"> 7 </span>
                             <!-- /ko -->
                         </a>
                     </li>

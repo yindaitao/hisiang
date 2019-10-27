@@ -20,6 +20,7 @@
         ChatViewModel: "/Chat/chatViewModel",
         firstPageViewModel: "/firstPage/firstPage",
         CompanyListViewModel: "/MagicBox.System/Company/CompanyListViewModel",
+        AlertMessageListModel: "/MagicBox.System/AlertMessage/AlertMessageListModel",
         /*=====================================================================================*/
         router: "router"
     }
@@ -28,13 +29,13 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
     , 'ReportManager', 'ReportEditor', 'ReportViewer', 'InitializeViewModel', 'Debug',
     /*=====================================================================================*/
     "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
-    "ChatViewModel", "firstPageViewModel", "CompanyListViewModel"
+    "ChatViewModel", "firstPageViewModel", "CompanyListViewModel","AlertMessageListModel"
 ],
     function (Layout, MagicBoxGridview, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
         , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,
-        ChatViewModel, firstPageViewModel, CompanyListViewModel
+        ChatViewModel, firstPageViewModel, CompanyListViewModel, AlertMessageListModel
     ) {
         return function Platform(app) {
             var self = this;
@@ -229,6 +230,18 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                 modelType: ModelCode,
                                 htmlURL: "MagicBox.System/Company/CompanyList.html",
                                 factory: CompanyListViewModel,
+                                initialize: function (mySelf) {
+                                    mySelf.initialize();
+                                }
+                            });
+                            break;
+                        case "AlertMessageList":
+                            //公司
+                            app.register({
+                                modelId: modelId,
+                                modelType: ModelCode,
+                                htmlURL: "MagicBox.System/AlertMessage/AlertMessageList.html",
+                                factory: AlertMessageListModel,
                                 initialize: function (mySelf) {
                                     mySelf.initialize();
                                 }
