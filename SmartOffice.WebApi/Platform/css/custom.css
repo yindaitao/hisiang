@@ -119,3 +119,15 @@ div[class='page-content'] .page-header {
         margin-top: 5px;
         margin-bottom: 5px;
     }
+
+.Task .Number {
+    position: absolute;
+    top: 7px;
+    left: 56px;
+    margin-bottom: 5px;
+    color: #fff;
+    font-size: 35px;
+    font-family: Microsoft Yahei;
+    width: 85px;
+    text-align: center;
+}

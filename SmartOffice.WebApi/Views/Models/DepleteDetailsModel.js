@@ -399,7 +399,7 @@ define([], function () {
 					}
 				}
 			}, self.BaseEntry);
-			
+
 			//费用类型Code
 			self.CostTypeCode = ko.observable(entity.CostTypeCode);
 			self.CostTypeCode.subscribe(function (oldValue) {
@@ -564,7 +564,37 @@ define([], function () {
 					}
 				}
 			}, self.UserName);
-			
+
+            //费用车辆Code
+            self.VehicleCode = ko.observable(entity.VehicleCode);
+            self.VehicleCode.subscribe(function (oldValue) {
+                //todo
+            }, self.VehicleCode, "beforeChange");
+            self.VehicleCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.VehicleCode);
+
+            //费用车辆名称
+            self.VehicleName = ko.observable(entity.VehicleName);
+            self.VehicleName.subscribe(function (oldValue) {
+                //todo
+            }, self.VehicleName, "beforeChange");
+            self.VehicleName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.VehicleName);
+
 			//金额数量管理
 			self.AdvanceType = ko.observable(entity.AdvanceType);
 			self.AdvanceType.subscribe(function (oldValue) {
