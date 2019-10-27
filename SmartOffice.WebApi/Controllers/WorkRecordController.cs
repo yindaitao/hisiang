@@ -37,7 +37,7 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
-        /// 保存
+        /// 保存集合
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
@@ -49,6 +49,32 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new WorkRecordManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 保存实体
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/WorkRecord/SaveEntity")]
+        public WebApiResponse SaveEntity(WorkRecord Entity)
+        {
+            try
+            {
+                var manager = new WorkRecordManager();
+                //以服务器的时间为准记录打卡时间
+                if (Entity.DataFrom == Enumerator.emDataFrom.MiniProgram && Entity.UIStatus == Enumerator.emUIStatus.New)
+                {
+                    Entity.CheckDatetime = DateTime.Now;
+                }
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
