@@ -9,6 +9,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -16,6 +17,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Http;
+using static MagicBox.Common.WebApi.WebApiMethod;
 
 namespace MagicBox.Controllers
 {
@@ -212,6 +214,68 @@ namespace MagicBox.Controllers
             return null;
         }
 
+        
+
+
+
+
+        public class GetMiniProgramParams
+        {
+            public string Code { get; set; }
+        }
+
+        /// <summary>
+        /// 通过Code获取小程序Openid
+        /// </summary>
+        /// <param name="menuId"></param>
+        [AcceptVerbs("GET", "POST")]
+        [AllowAnonymous]
+        [Route("api/WeChat/GetMiniProgramOpenId")]
+        public WebApiResponse GetMiniProgramOpenId(GetMiniProgramParams Code)
+        {
+            try
+            {
+                #region 获取OpenId  获取用户信息
+                var appId = ConfigurationManager.AppSettings["appId_MiniProgram"];
+                var appSecret = ConfigurationManager.AppSettings["appSecret_MiniProgram"];
+                var url = string.Format("https://api.weixin.qq.com/sns/jscode2session?appid={0}&secret={1}&js_code={2}&grant_type=authorization_code", appId, appSecret, Code.Code);
+                var json = GetMethod(url);
+                var obj = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+                var openid = obj["openid"];
+                Models.IUser user = UserManager.GetUser(openid, true);
+                var Result = new
+                {
+                    Openid = openid,
+                    UserInfo = user
+                };
+                return new WebApiResponse()
+                {
+                    data = Result,
+                    RecordCount = string.IsNullOrEmpty(openid) ? 0 : 1
+                };
+                #endregion
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+            return null;
+        }
+
+        private string GetMethod(string uri, string ContentType = "application/json", bool isCookie = false)
+        {
+            var json = string.Empty;
+            var request = GetRequest(uri);
+            request.ContentType = ContentType;//"application/x-www-form-urlencoded; charset=UTF-8";
+            if (isCookie) request.Headers.Add("Cookie", MagicBox.Common.WebApi.WebApiMethod.Config.Cookie);
+            var response = request.GetResponse();
+            using (var stream = response.GetResponseStream())
+            {
+                var sr = new StreamReader(stream);
+                json = sr.ReadToEnd();
+            }
+            return json;
+        }
 
         /// <summary>
         /// 处理微信返回的数据
@@ -585,7 +649,7 @@ namespace MagicBox.Controllers
             }
 
         }
-    
+
         /// <summary>
         /// 程序执行时间测试
         /// </summary>

@@ -310,6 +310,51 @@ define([], function () {
 				}
 			}, self.DataFrom);
 			
+			//打卡点地址
+			self.RecordAddress = ko.observable(entity.RecordAddress);
+			self.RecordAddress.subscribe(function (oldValue) {
+				//todo
+			}, self.RecordAddress, "beforeChange");
+			self.RecordAddress.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.RecordAddress);
+			
+			//打卡备注图片
+			self.RecordPicPath = ko.observable(entity.RecordPicPath);
+			self.RecordPicPath.subscribe(function (oldValue) {
+				//todo
+			}, self.RecordPicPath, "beforeChange");
+			self.RecordPicPath.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.RecordPicPath);
+			
+			//打卡备注
+			self.RecordRemarks = ko.observable(entity.RecordRemarks);
+			self.RecordRemarks.subscribe(function (oldValue) {
+				//todo
+			}, self.RecordRemarks, "beforeChange");
+			self.RecordRemarks.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.RecordRemarks);
+			
 			//备注
 			self.Remarks = ko.observable(entity.Remarks);
 			self.Remarks.subscribe(function (oldValue) {

@@ -1,12 +1,15 @@
-﻿using MagicBox.Common.WebApi;
+﻿using MagicBox.BusinessLogic;
+using MagicBox.Common.WebApi;
 using MagicBox.WebApi;
 using SmartOffice.BusinessLogic;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Text;
 using System.Web.Http;
 
 namespace SmartOffice.WebApi.Controllers
@@ -14,6 +17,7 @@ namespace SmartOffice.WebApi.Controllers
     /// <summary>
     /// 出勤记录
     /// </summary>
+    [Authorize]
     public class WorkRecordController : ApiControllerManager
     {
         /// <summary>
@@ -35,6 +39,27 @@ namespace SmartOffice.WebApi.Controllers
                 throw ex;
             }
         }
+
+        /// <summary>
+        /// 获取数据记录
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [Route("api/WorkRecord/GetRecordsList")]
+        [HttpPost]
+        public WebApiResponse GetRecordsList(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new WorkRecordManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
 
         /// <summary>
         /// 保存集合
@@ -83,5 +108,52 @@ namespace SmartOffice.WebApi.Controllers
             }
         }
 
+
+
+        /// <summary>
+        /// 逆地址编码(腾讯地图)
+        /// </summary>
+        /// <param name="LatLongParams"></param>
+        /// <returns></returns>
+        [AcceptVerbs("GET", "POST")]
+        [AllowAnonymous]
+        [Route("api/WorkRecord/GetAddressByLatLong")]
+        public WebApiResponse GetAddressByLatLong(LatLongParams LatLong)
+        {
+            try
+            {
+                if (LatLong == null || string.IsNullOrEmpty(LatLong.Latitude) || string.IsNullOrEmpty(LatLong.Longitude))
+                {
+                    throw new Exception("参数异常");
+                }
+                try
+                {
+                    WebClient mywebclient = new WebClient();
+                    byte[] cheklist;
+                    string requestUrl = ConfigurationManager.AppSettings["MapNiurl"].ToString() + "/?location=" + LatLong.Latitude + "," + LatLong.Longitude + "&key=" + ConfigurationManager.AppSettings["MapKey"].ToString();
+                    cheklist = mywebclient.DownloadData(requestUrl);
+                    string strcheck = Encoding.UTF8.GetString(cheklist);
+                    return new WebApiResponse()
+                    {
+                        RecordCount = 1,
+                        data = strcheck
+                    };
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("异常:" + ex.Message.ToString());
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+    }
+
+    public class LatLongParams
+    {
+        public string Latitude { get; set; }
+        public string Longitude { get; set; }
     }
 }
