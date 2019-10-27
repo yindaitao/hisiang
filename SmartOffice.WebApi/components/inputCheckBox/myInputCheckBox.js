@@ -35,6 +35,7 @@ var myInputCheckBoxViewModel = function (params) {
 
     //按钮事件
     self.myClickEvent = function (value) {
+        console.log("checkbox-1");
         if ($(this).prop("checked")) {
             self.myBindFieldValue("Yes");
         } else {
@@ -47,6 +48,7 @@ var myInputCheckBoxViewModel = function (params) {
                 params.bindClick();
             }
         }
+        console.log("checkbox-2");
         return true;
     }
 }

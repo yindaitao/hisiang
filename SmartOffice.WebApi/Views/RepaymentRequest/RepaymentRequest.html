@@ -55,14 +55,14 @@
                                 <span data-bind="text:RepaymentRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!-- ko if:RepaymentRequest.FinalState()==='Finish' -->
-                                <span class="label label-success label-tag-lg">已结案</span>
+                                <span class="label label-success label-tag-lg">已结案<span data-bind="text:RepaymentRequest.PayDate"></span></span>
                                 <span data-bind="text:RepaymentRequest.ApproveComments"></span>
                                 <!-- /ko -->
                             </div>
                             <!--ko if:RepaymentRequest.ApprovalCount()>=2 -->
                             <div class="col-sm-2">
                                 <span class="label label-warning label-tag-lg">
-                                    财务作废后
+                                    第
                                     <span data-bind="text:RepaymentRequest.ApprovalCount()"></span>
                                     次审批
                                 </span>

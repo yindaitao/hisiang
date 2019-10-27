@@ -194,16 +194,20 @@ define(['Enumerator', 'RepaymentModel'],
                                     app.message("请输入凭证号");
                                     return false;
                                 }
+                                if (Common.Utilities.isEmpty(self.Repayment.PayDate())) {
+                                    app.message("处理日期不能为空！");
+                                    return false;
+                                }
                                 if (Common.Utilities.isEmpty(self.Repayment.PaymentType())) {
-                                    app.message("请输选择收款账户");
+                                    app.message("请选择收款账户");
                                     return false;
                                 }
                                 if (Common.Utilities.isEmpty(self.Repayment.InvCompanyName())) {
-                                    app.message("请输选择所属公司");
+                                    app.message("请选择所属公司");
                                     return false;
                                 }
                                 if (Common.Utilities.isEmpty(self.Repayment.InvOrganizationName())) {
-                                    app.message("请输选择所属部门");
+                                    app.message("请选择所属部门");
                                     return false;
                                 }
 
@@ -295,7 +299,8 @@ define(['Enumerator', 'RepaymentModel'],
                                         options.Models.splice(0, 0, new myModel.Repayment(response.data));
                                         //self.newEvent();
                                     }
-                                    toastr.success('保存成功!'); app.loading(false);
+                                    toastr.success('保存成功!');
+                                    app.loading(false);
                                     if (options.callback) {
                                         options.callback();
                                     }
@@ -505,6 +510,12 @@ define(['Enumerator', 'RepaymentModel'],
                     //获取银行
                     self.selectedBankNameEvent = function (conditions, arg1, arg2, arg3) {
                         try {
+
+                            if (Common.Utilities.isEmpty(self.Repayment.PaymentType())) {
+                                app.message("请输选择收款账户");
+                                return false;
+                            }
+
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
@@ -578,6 +589,11 @@ define(['Enumerator', 'RepaymentModel'],
                                 self.Repayment.BankAccount(null);
                                 self.Repayment.CommiessionCurrency(null);
                                 return;
+                            }
+
+                            if (Common.Utilities.isEmpty(self.Repayment.PaymentType())) {
+                                app.message("请输选择收款账户");
+                                return false;
                             }
                             app.loading(true);
                             var conditions = [

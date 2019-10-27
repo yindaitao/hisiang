@@ -39,21 +39,16 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
             //冲销明细
             self.WriteOffForBorrowList = ko.observableArray();
 
-            //标记审批阶段可以修改数据
-            self.canEditData = ko.observable(false);
-            self.ApproveFlag = ko.observable(false);
-            if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                self.isSave(true);
-                self.canEditData(true);
-                self.OrderDisable(false);
-                self.ApproveFlag(options.ApproveFlag);
-            }
+            self.sum = {
+                //还款金额
+                amount: ko.observable(0)
+            };
 
+            var flagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
-
                     app.loading(false);
                     /*-------------------------------------------------------------*/
                     //gridView 初始化
@@ -64,10 +59,9 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                         models: self.WriteOffForBorrowList,
                         isNavigator: false
                     });
+
                     //初始化数据
                     {
-                        var flagData = ko.observable(false);
-
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -79,55 +73,7 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                                 break;
                             default://  case  "Search"://根据单据号加载
                                 {
-                                    var criteria = {
-                                        type: options.Method,
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/BorrowRequest/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data[0], self.BorrowRequest);
-
-                                            //可用不可用状态控制
-                                            if (self.BorrowRequest.Canceled() === "Yes"//单据已取消
-                                                || self.BorrowRequest.DocStatus() === "Close"//单据已关闭
-                                                || (self.BorrowRequest.DocStatus() === "Open"
-                                                    && self.BorrowRequest.Approve() === "Yes"
-                                                    && self.BorrowRequest.ApproveStatus() !== "Rejected")
-                                                || (self.BorrowRequest.UIStatus() !== "New"
-                                                    && self.BorrowRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                                || self.ApproveFlag()) {
-                                                self.OrderDisable(true);  //
-                                                if (self.canEditData() && !self.ApproveFlag()) {
-                                                    self.OrderDisable(false);
-                                                }
-                                            } else {
-                                                self.OrderDisable(false);
-                                            }
-
-                                            //加载借款冲销明细
-                                            self.WriteOffForBorrowGridView.dataLoading({
-                                                url: "api/WriteOffForBorrow/GetRecords",
-                                                model: myDetailModel.WriteOffForBorrow,
-                                                models: self.WriteOffForBorrowList,
-                                                data: {
-                                                    LoadChildren: "NoLoad",
-                                                    Conditions: [
-                                                        { FieldName: "BorrowRequestEntry", Operation: "EQUAL", ConditionValue: self.BorrowRequest.DocEntry(), Relationship: "AND" },
-                                                    ],
-                                                    Sorts: [
-                                                        { FieldName: "DocEntry", type: "Descending" }
-                                                    ]
-                                                },
-                                            });
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
+                                    dataloading();
                                 }
                                 break;
 
@@ -135,18 +81,40 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
 
                     }
 
-                    //还款金额
-                    {
-                        //还款金额
-                        ko.computed(function () {
-                            self.sum.amount(0);
-                            //总冲销金额
-                            ko.utils.arrayForEach(self.WriteOffForBorrowList(), function (item, index) {
-                                self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.Amount())).toFixed(2));
-                            });
+                    //gridView 加载数据状态
+                    ko.computed(function () {
+                        var State = self.WriteOffForBorrowGridView.loading();
+                        if (flagData() === true && State === false) {
+                            if (self.BorrowRequest.Canceled() === "Yes"//单据已取消
+                                || self.BorrowRequest.DocStatus() === "Close"//单据已关闭
+                                || (self.BorrowRequest.DocStatus() === "Open"
+                                    && self.BorrowRequest.Approve() === "Yes"
+                                    && self.BorrowRequest.ApproveStatus() !== "Rejected")
+                                || (self.BorrowRequest.UIStatus() !== "New"
+                                    && self.BorrowRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                            ) {
+                                self.OrderDisable(true);
+                            } else {
+                                self.OrderDisable(false);
 
+                            }
+                            app.loading(false);
+                        }
+                        else {
+                            app.loading(true);
+                        }
+                    });
+
+
+                    //还款金额
+                    ko.computed(function () {
+                        self.sum.amount(0);
+                        //总冲销金额
+                        ko.utils.arrayForEach(self.WriteOffForBorrowList(), function (item, index) {
+                            self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.Amount())).toFixed(2));
                         });
-                    }
+
+                    });
 
                 }
                 catch (e) {
@@ -155,10 +123,42 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
             };
             /*=================================================================================================*/
 
-            self.sum = {
-                //还款金额
-                amount: ko.observable(0)
-            };
+            var dataloading = function (value) {
+                var docEntry = value ? value : options.baseObject.DocEntry();
+                var criteria = {
+                    type: options.Method,
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry, Relationship: "AND" }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/BorrowRequest/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data[0], self.BorrowRequest);
+
+                        //加载借款冲销明细
+                        self.WriteOffForBorrowGridView.dataLoading({
+                            url: "api/WriteOffForBorrow/GetRecords",
+                            model: myDetailModel.WriteOffForBorrow,
+                            models: self.WriteOffForBorrowList,
+                            data: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "BorrowRequestEntry", Operation: "EQUAL", ConditionValue: self.BorrowRequest.DocEntry(), Relationship: "AND" },
+                                ],
+                                Sorts: [
+                                    { FieldName: "DocEntry", type: "Descending" }
+                                ]
+                            },
+                        });
+                    }
+                    flagData(true);
+                }, function (error) {
+                    flagData(false);
+                    app.message(error);
+                });
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -230,67 +230,44 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                             return false;
                         }
                         if (Common.Utilities.isEmpty(self.BorrowRequest.CostTypeName())) {
-                            app.message("请输选择费用类型");
+                            app.message("请选择费用类型");
                             return false;
                         }
+                        if (Common.Utilities.isEmpty(self.BorrowRequest.IsPettyCash()) === false && self.BorrowRequest.IsPettyCash() === "Yes" && Common.Utilities.isEmpty(self.BorrowRequest.PettyCashCode())) {
+                            app.message("请选择借款到哪个备用金账户");
+                            return false;
+                        }
+
                         if (Common.Utilities.isEmpty(self.BorrowRequest.BackDate())) {
-                            app.message("请输选择还款日期");
+                            app.message("请选择还款日期");
                             return false;
                         }
                         if (Common.Utilities.isEmpty(self.BorrowRequest.InvCompanyName())) {
-                            app.message("请输选择所属公司");
+                            app.message("请选择所属公司");
                             return false;
                         }
                         if (Common.Utilities.isEmpty(self.BorrowRequest.InvOrganizationName())) {
-                            app.message("请输选择所属部门");
+                            app.message("请选择所属部门");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.BorrowRequest.CostTypeName())) {
-                            app.message("请输选择费用类型");
-                            return false;
-                        }
-
-                        var submitUrl = "api/BorrowRequest/Save";
-                        if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                            submitUrl = "api/BorrowRequest/ManagerSave";
-                        }
-                        Common.Utilities.ajax(submitUrl, ko.toJSON(self.BorrowRequest),
+                        Common.Utilities.ajax("api/BorrowRequest/Save", ko.toJSON(self.BorrowRequest),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-
-                                    Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data, self.BorrowRequest);
+                                    console.log("保存");
+                                    dataloading(response.data.DocEntry);
                                     if (options.Method === "Search") {
-                                        //Common.Utilities.InitNewObject(myModel.BorrowRequest, response.data, options.baseObject);
-                                        app.loading(false);
-                                        self.isSave(false);
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
                                     }
                                     else {
-
                                         options.Models.splice(0, 0, new myModel.BorrowRequest(response.data));
                                         self.isSave(false);
                                     }
-                                    //监控是否可编辑
-                                    self.OrderDisable(false);
-                                    if (self.BorrowRequest.Approve() === "Yes") {
-                                        self.OrderDisable(true);
-                                    }
-                                    if (self.BorrowRequest.Canceled() === "Yes") {
-                                        self.OrderDisable(true);
-                                    }
-                                    if (self.BorrowRequest.ApproveStatus() === "Pending" || self.BorrowRequest.ApproveStatus() === "Approved") {
-                                        self.OrderDisable(true);
-                                    }
-                                    if (self.BorrowRequest.Closed() === "Yes" && self.BorrowRequest.DocStatus() === "Close") {
-                                        self.OrderDisable(true);
-                                    }
-                                    if (self.BorrowRequest.FinalState() === "Finish") {
-                                        self.OrderDisable(true);
-                                    }
-                                    toastr.success('保存成功!'); app.loading(false);
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
+
+                                    toastr.success('保存成功!');
+                                    app.loading(false);
                                 }
                                 else {
                                     app.message(response.data);
@@ -315,7 +292,7 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                         self.BorrowRequest.ApproveStatus("Pending");
                         self.BorrowRequest.ApprovalCount(Common.Convert.ToInt(self.BorrowRequest.ApprovalCount()) + 1);
                         self.BorrowRequest.UIStatus("Modify");
-                        self.saveEvent('approvalyes', null, null);
+                        self.saveEvent();
                     } catch (e) {
                         app.message(e);
                     }

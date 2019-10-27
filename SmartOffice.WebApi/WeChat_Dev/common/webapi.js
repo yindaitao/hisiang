@@ -21,6 +21,8 @@ module.exports = {
 	deleteOrg: websiteUrl + '/api/Organization/Delete',
 	/* 获取组织架构列表 */
 	getOrgList: websiteUrl + '/api/Organization/GetOrganizations',
+	/* 获取费用类型列表 */
+	getCostTypeList: websiteUrl + '/api/CostType/GetRecords',
 	/* 获取人员记录 */
 	getUserList: websiteUrl + '/api/User/GetUsers',
 	/* 添加、删除、修改人员记录 */
@@ -73,18 +75,30 @@ module.exports = {
 	getItemBorrowRequest: websiteUrl + '/api/BorrowRequest/GetRecords',
 	/* 借款申请冲销明细 */
 	getBorrowRequestRepaymentDetail: websiteUrl + '/api/BorrowRequest/GetRepmentDetailRecords',
+	/* 差旅费报销申请最大编号 */
+	maxNumBusinessTravelRequest: websiteUrl + '/api/BusinessTravelRequest/GetMaxDocEntry',
 	/* 获取差旅费报销申请列表 */
 	getBusinesstravelReimList: websiteUrl + '/api/BusinessTravelRequest/GetRecords',
 	/* 差旅费报销申请、详情 */
 	getBusinesstravelRequestItemDetail: websiteUrl + '/api/BusinesstravelRequest/GetBusinesstravelRequestDetail',
+	/* 提交差旅费报销申请 */
+	saveBusinesstravelRequest: websiteUrl + '/api/BusinessTravelRequest/Save',
+	/* 还款申请最大编号 */
+	maxNumpaymentRequest: websiteUrl + '/api/RepaymentRequest/GetMaxDocEntry',
 	/* 获取还款申请列表 */
 	getpaymentRequestReimList: websiteUrl + '/api/RepaymentRequest/GetRecords',
+	/* 提交还款申请列表 */
+	submitpaymentRequest: websiteUrl + '/api/RepaymentRequest/Save',
+	// 在还款中获取借款单
+	GetOpenBorrowList: websiteUrl + '/api/Borrow/GetOpenBorrowList',
 	/* 还款申请、详情 */
 	getRepaymentRequestItemDetail: websiteUrl + '/api/RepaymentRequest/GetRepaymentRequestDetail',
 	/* 预支申请、详情 */
 	getAdvancePayRequestItemDetail: websiteUrl + '/api/AdvancePayRequest/GetAdvancePayRequestDetail',
 	/* 获取消耗申请列表 */
 	getDepleteRequestList: websiteUrl + '/api/Deplete/GetRecords',
+	// 在消耗申请中获取消耗管理
+	GetOpenDepletes: websiteUrl + '/api/Deplete/GetOpenDepletes',
 	/* 获取我的审核列表 */
 	getApprovalNotesList: websiteUrl + '/api/ApprovalNote/GetApprovalNotes',
 	// 获取可用会议室列表

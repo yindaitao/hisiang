@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        HolidayTypeModel: "Views/Models/HolidayTypeModel"
+        HolidayTypeModel: "Views/Models/HolidayTypeModel",
+        HolidayTypeViewModel: "Views/HolidayType/HolidayTypeViewModel"
     }
 });
-define(['Enumerator', 'HolidayTypeModel'],
-    function (Enumerator, HolidayTypeModel) {
+define(['Enumerator', 'HolidayTypeModel','HolidayTypeViewModel'],
+    function (Enumerator, HolidayTypeModel, HolidayTypeViewModel) {
         var HolidayTypeListViewModel = function (app, options) {
             var self = this;
 
@@ -30,7 +31,7 @@ define(['Enumerator', 'HolidayTypeModel'],
             self.Conditions = [];
 
             //有需要保存的数据
-            self.isSave = true;//myModel.Status;
+            self.isSave = myHolidayTypeModel.Status;
 
             //ViewModel初始化
             self.initialize = function () {
@@ -69,74 +70,37 @@ define(['Enumerator', 'HolidayTypeModel'],
             //添加事件
             self.newEvent = function () {
                 try {
-                    self.HolidayTypeGridView.addRow({
-                        Code: null,
-                        Name: null,
-                        CreatorId: app.user.userId(),
-                        Creator: app.user.userName(),
-                        CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
-                        Remarks: null,
-                        UIStatus: "New"
-                    });
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "New",
+                        BusinessObjectName: "HolidayType",
+                        BusinessObjectType: HolidayTypeViewModel,
+                        html: "Views/HolidayType/HolidayType.html",
+                        Models: self.HolidayTypeList,
+                        baseObject: null,
+                        callback: function () {
+                            self.HolidayTypeGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
                 } catch (e) {
                     app.message(e);
                 }
             };
-
-            //删除事件
-            self.deleteEvent = function () {
-                try {
-                    if (self.HolidayTypeGridView.isSelected() === true) {
-                        app.message("是否删除选中的行？", "YesNo", function (result) {
-                            if (result) {
-                                var cacheArr = [];
-                                $.each(self.HolidayTypeList(), function (index, data) {
-                                    if (data.UIStatus() !== "Original" || data.UIStatus() !== "New") {
-                                        data.UIStatus("Delete");
-                                        data.Activated = "No";
-                                        cacheArr.push(data);
-                                    }
-                                });
-                                app.loading(true);
-                                Common.Utilities.ajax("api/HolidayType/Save", ko.toJSON(cacheArr), function (response) {
-                                    self.HolidayTypeGridView.refresh();
-                                    toastr.success('删除成功!');
-                                    app.loading(false);
-                                    app.loading(false);
-                                }, function (error) {
-                                    app.message(error);
-                                });
-                            }
-                        });
-                    } else {
-                        app.message("未选中行");
-                    }
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-
+            
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    var conds = [];
-                    if (!Common.Utilities.isEmpty(fieldValue)) {
-                        if (Common.Utilities.isEmpty(columnName.Code)) {
-                            app.message("请选择查询依据的字段名称");
-                            return;
-                        }
-                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    var fieldName = columnName.Code;
+                    var Conditions = self.Conditions;
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        Conditions;
+                    } else {
+                        var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
                     }
 
-                    var fieldName = columnName.Code;
-                    var a = "p";
-                    var b = "s";
-                    if (fieldName === "DataType" && fieldValue.indexOf("个") >= 0) {
-                        fieldValue = a;
-                    } else if (fieldName === "DataType" && fieldValue.indexOf("分") >= 0) {
-                        fieldValue = b;
-                    }
-                    self.Conditions.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.HolidayTypeGridView.dataLoading({
                         url: "api/HolidayType/GetRecords",
@@ -144,54 +108,14 @@ define(['Enumerator', 'HolidayTypeModel'],
                         models: self.HolidayTypeList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: conds
+                            Conditions: Conditions
                         }
                     });
                 } catch (e) {
                     app.message(e);
                 }
             };
-
-            self.isSave = ko.computed(function () {
-                var result = false;
-                for (var i in self.HolidayTypeList()) {
-                    var line = self.HolidayTypeList()[i];
-                    if (line.Status() === true || line.UIStatus() !== "Original")
-                        result = true;
-                }
-                return result;
-            });
-
-            //保存事件
-            self.saveEvent = function (myself, event, callback) {
-                try {
-                    var sp = self.HolidayTypeList();
-                    for (var item in sp) {
-                        if (Common.Utilities.isEmpty(sp[item].Code()) || Common.Utilities.isEmpty(sp[item].Name())) {
-                            app.message("编号与名称不能为空！！");
-                            return;
-                        }
-                    }
-                    app.loading(true);
-                    var handleDataList = [];
-                    for (var i in self.HolidayTypeList()) {
-                        var line = self.HolidayTypeList()[i];
-                        if (line.UIStatus() === "New" || line.UIStatus() === "Modify") {
-                            handleDataList.push(line);
-                        }
-                    }
-                    Common.Utilities.ajax("api/HolidayType/Save", ko.toJSON(handleDataList), function (response) {
-                        self.HolidayTypeGridView.refresh();
-                        app.loading(false);
-                        toastr.success('保存成功!'); app.loading(false);
-                    }, function (error) {
-                        app.message(error);
-                    });
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-
+            
             //高级查询
             self.advancedSearchEvent = function (cons) {
                 try {
@@ -237,6 +161,26 @@ define(['Enumerator', 'HolidayTypeModel'],
                     app.HolidayTypeListClose(args);
                 }
             };
+
+            //打开订单详情模块
+            self.showDetail = function (line) {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "Search",
+                        BusinessObjectName: "HolidayType",
+                        BusinessObjectType: HolidayTypeViewModel,
+                        html: "Views/HolidayType/HolidayType.html",
+                        Models: self.HolidayTypeList,
+                        baseObject: line
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
         };
         return HolidayTypeListViewModel;
     });

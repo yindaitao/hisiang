@@ -1,6 +1,8 @@
 <template>
     <view>
-        <custom>我的审批列表</custom>
+		<callback :baseEntry="from" :backFrom="backFrom">我的审批列表</callback>
+		{{from}}<br/>
+		{{backFrom}}
         <scroll-view
             id="_tabBar"
             ref="_tabBar"
@@ -222,15 +224,19 @@
 </template>
 
 <script>
+	import callback from "../components/callback/callback.vue";
 import uniLoadMore from "@/components/uni-load-more/uni-load-more.vue";
 import fabTag from "@/components/uni-fab-tag/uni-fab-tag.vue";
 export default {
     components: {
         uniLoadMore,
-        fabTag
+        fabTag,
+		callback
     },
     data() {
         return {
+			backFrom:"ApprovalNoteList",
+			from:"",
             index: 0,
             picker: ["姓名", "审单号", "单据号"],
             CustomBar: this.CustomBar,
@@ -652,44 +658,56 @@ export default {
                 case "ReimbursementRequest": //报销申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                            "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+								DocEntry: item.DocEntry,
+								from: "ApprovalNoteList"
+							})
                     });
                     break;
                 case "BusinesstravelRequest": //差旅报销申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                           "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+                           	DocEntry: item.DocEntry,
+                           	from: "ApprovalNoteList"
+                           })
                     });
                     break;
                 case "BorrowRequest": //借款申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                            "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+                            	DocEntry: item.DocEntry,
+                            	from: "ApprovalNoteList"
+                            })
                     });
                     break;
                 case "RepaymentRequest": //还款申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                           "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+                           	DocEntry: item.DocEntry,
+                           	from: "ApprovalNoteList"
+                           })
                     });
                     break;
                 case "AdvancePayRequest": //预支费用申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                           "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+                           	DocEntry: item.DocEntry,
+                           	from: "ApprovalNoteList"
+                           })
                     });
                     break;
                 default:
                     //其他类型的申请
                     uni.navigateTo({
                         url:
-                            "/pages/ApprovalNote/ApprovalHandle?data=" +
-                            item.DocEntry
+                            "/pages/ApprovalNote/ApprovalHandle?data=" + JSON.stringify({
+                            	DocEntry: item.DocEntry,
+                            	from: "ApprovalNoteList"
+                            })
                     });
                     break;
             }
@@ -926,6 +944,7 @@ export default {
         }
     },
     onLoad(e) {
+		this.from = JSON.parse(e.data).from
         //#ifdef MP-WEIXIN
         const query = wx.createSelectorQuery();
         query.select("#_tabBar").boundingClientRect();

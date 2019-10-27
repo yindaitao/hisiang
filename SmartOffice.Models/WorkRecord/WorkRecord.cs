@@ -148,7 +148,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 部门代码
         /// </summary>
-        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "Organization", LeftField = "CreatorId", RightField = "UserId")]
+        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "OrganizationCode", LeftField = "CreatorId", RightField = "UserId")]
         public System.String OrganizationCode
         {
             get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
@@ -158,7 +158,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 部门名称
         /// </summary>
-        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "Organization", RightField = "Code")]
+        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "OrganizationCode", RightField = "Code")]
         public System.String OrganizationName
         {
             get { return this.GetPropertyValue<System.String>("OrganizationName"); }
@@ -196,6 +196,17 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emDocStatus>("DocStatus"); }
             set { this.SetPropertyValue<Enumerator.emDocStatus>("DocStatus", value); }
+        }
+        
+        /// <summary>
+        /// 数据来源
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "DataFrom", DbType = typeof(String), DefaultValue = "O")]
+        public Enumerator.emDataFrom DataFrom
+        {
+            get { return this.GetPropertyValue<Enumerator.emDataFrom>("DataFrom"); }
+            set { this.SetPropertyValue<Enumerator.emDataFrom>("DataFrom", value); }
         }
         
         /// <summary>

@@ -95,6 +95,12 @@
                         <view class="cu-tag round bg-blue light">{{itemData.bigjine}}</view>
                     </view>
                 </view>
+				<view class="cu-form-group">
+					<view class="title">还款日期</view>
+					<picker mode="date" :value="itemData.BackDate" :start="startDate" :end="endDate" @change="bindDateChange(itemData,$event)">
+						<view class="picker">{{itemData.BackDate}}</view>
+					</picker>
+				</view>
                 <view class="cu-form-group">
                     <view class="title">支付方式</view>
                     <picker
@@ -105,6 +111,12 @@
                         <view class="picker">{{PayType[indexPayType]}}</view>
                     </picker>
                 </view>
+				<view class="cu-form-group">
+					<view class="title">费用类型</view>
+					<picker @change="bindPickerChange2" :value="indexCostType" :range="CostType">
+						<view class="picker">{{CostType[indexCostType]}}</view>
+					</picker>
+				</view>
                 <view class="cu-form-group">
                     <view class="title">账户(卡号)</view>
                     <input
@@ -152,6 +164,7 @@
                         :value="itemData.Remarks"
                     />
                     </view>
+					
 		</form>
 		</view>
 	</view>
@@ -185,6 +198,9 @@ export default {
             editflag: false,
             showPicker: false,
             themeColor: "",
+			CostType:["请选择"],
+			CostTypeList: [],
+			indexCostType: 0,
 
             /*图片*/
             imageList: [],
@@ -197,6 +213,8 @@ export default {
             totalJine: "0.00",
             bigNum: "",
             itemData: {
+				id: 1,
+				name:"",
                 DocEntry: "",
                 indexBorrowType: 0,
                 Amount: "",
@@ -207,12 +225,20 @@ export default {
                 PayType: "银行转账",
                 Remarks: "",
                 invoicetext: "",
-                pics: []
+				BackDate:this.getDate({
+				format: true}),
+				CostTypeCode:"",
+				CostTypeName:"",
+				InvOrganizationCode:"",
+				InvOrganizationName: "",
+				InvCompanyId :"",
+                pics: [],
+				CostTypeCode:"",
+				CostTypeName:""
             },
             editItem: {}
         };
     },
-    computed: {},
     onLoad(e) {
         var _this = this;
         //最大编号
@@ -225,6 +251,8 @@ export default {
             },
             null
         );
+		// 费用类型
+		this.getCostType();
         //获取支出分类
         /* var conds = [{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },{ FieldName: "DataType", Operation: "EQUAL", ConditionValue: "S", Relationship: "AND" }];
 			
@@ -248,7 +276,32 @@ export default {
             this.getDetailData();
         }
     },
+	computed: {
+	  startDate() {
+	    return this.getDate("start");
+	  },
+	  endDate() {
+	    return this.getDate("end");
+	  }
+	},
     methods: {
+		getDate(type) {
+		  const date = new Date();
+		
+		  let year = date.getFullYear();
+		  let month = date.getMonth() + 1;
+		  let day = date.getDate();
+		
+		  if (type === "start") {
+		    year = year - 60;
+		  } else if (type === "end") {
+		    year = year + 2;
+		  }
+		  month = month > 9 ? month : "0" + month;
+		  day = day > 9 ? day : "0" + day;
+		
+		  return `${year}-${month}-${day}`;
+		},
         getDetailData: function() {
             this.pageIndex = parseInt(this.pageIndex) + 1;
             var ajaxJSON = {
@@ -324,6 +377,46 @@ export default {
                 }
             );
         },
+		bindDateChange: function(itemData,e) {
+		 itemData.BackDate = e.target.value
+		},
+		bindPickerChange2: function(e) {
+			this.indexCostType = e.target.value;
+			for(var i in this.CostTypeList){
+				if(this.CostType[this.indexCostType] === this.CostTypeList[i].Name){
+					this.itemData.CostTypeCode = this.CostTypeList[i].Code;
+					this.itemData.CostTypeName = this.CostType[this.indexCostType];
+				}
+			}
+		},
+		getCostType:async function(){
+			var ajaxJSON={
+				pageIndex: 1,
+				rowsPerPage: "10000",
+				type: "Initialize",
+				Parameter: {
+				  LoadChildren: "NoLoad",
+				  Conditions: [
+				    {
+				      FieldName: "Activated",
+				      Operation: "EQUAL",
+				      ConditionValue: "Y",
+				      Relationship: "AND"
+				    }
+				  ]
+				}
+			};
+			this.$mbservices.Request(this.$webapi.getCostTypeList,"POST",ajaxJSON,res=>{
+				if(res.data.RecordCount>0)
+				{
+					res.data.data.forEach(item =>{
+						this.CostType.push(item.Name)
+						this.CostTypeList.push(item)
+					})
+				}
+				
+			},err=>{})
+		},
         submitForm() {
             var _this = this;
             var ajaxJSON = {};
@@ -334,6 +427,12 @@ export default {
                 _this.itemData.Approve = _this.isDoSteps ? "Y" : "N";
                 //_this.itemData.BorrowTypeCode=_this.BaseBorrowType[_this.indexBorrowType].BorrowTypeCode;
                 _this.itemData.PayType = _this.itemData.PayType;
+				_this.itemData.BackDate = _this.itemData.BackDate;
+				_this.itemData.CostTypeCode = _this.itemData.CostTypeCode;
+				_this.itemData.CostTypeName = _this.itemData.CostTypeName;
+				_this.itemData.InvOrganizationCode = uni.getStorageSync("JSUserInfo").OrganizationCode;
+				_this.itemData.InvOrganizationName=uni.getStorageSync("JSUserInfo").OrganizationName;
+				_this.itemData.InvCompanyId = uni.getStorageSync("JSUserInfo").CompanyId,
                 _this.itemData.UIStatus = "Modify";
                 ajaxJSON = _this.itemData;
             } else {
@@ -353,6 +452,12 @@ export default {
                         .OrganizationCode,
                     CompanyId: uni.getStorageSync("JSUserInfo").CompanyId,
                     PayType: _this.itemData.PayType,
+					BackDate: _this.itemData.BackDate,
+					CostTypeCode: _this.itemData.CostTypeCode,
+					CostTypeName: _this.itemData.CostTypeName,
+					InvOrganizationCode: uni.getStorageSync("JSUserInfo").OrganizationCode,
+					InvOrganizationName: uni.getStorageSync("JSUserInfo").OrganizationName,
+					InvCompanyId:uni.getStorageSync("JSUserInfo").CompanyId,
                     AccountNumber: _this.itemData.AccountNumber,
                     AcceptingUnit: _this.itemData.AcceptingUnit,
                     //BorrowTypeCode:_this.BaseBorrowType[_this.indexBorrowType].BorrowTypeCode,

@@ -592,7 +592,22 @@ define([], function () {
 					}
 				}
 			}, self.BaseEntry);
-			
+
+            //基础单据描述
+            self.BaseDescription = ko.observable(entity.BaseDescription);
+            self.BaseDescription.subscribe(function (oldValue) {
+                //todo
+            }, self.BaseDescription, "beforeChange");
+            self.BaseDescription.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BaseDescription);
+
 			//单据日期
 			self.DocDate = ko.observable(entity.DocDate);
 			self.DocDate.subscribe(function (oldValue) {

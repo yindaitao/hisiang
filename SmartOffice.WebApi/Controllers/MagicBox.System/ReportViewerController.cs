@@ -24,6 +24,12 @@ namespace MagicBox.Controllers
             public string MenuId { get; set; }
             public Report Report { get; set; }
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [Zip]
         [HttpPost]
         [Route("api/ReportViewer/GetReports")]
@@ -32,8 +38,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ReportViewerManager();
-
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -53,8 +58,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ReportViewerManager();
-                var treeMenuList = manager.GetTreeMenu();
-                return treeMenuList;
+                return manager.GetTreeMenu();
             }
             catch (Exception ex)
             {
@@ -91,7 +95,7 @@ namespace MagicBox.Controllers
         [Zip]
         [HttpPost]
         [Route("api/ReportViewer/GetReportParameters")]
-        public IList<QueryParameter> GetReportParameters([FromBody]int ReportId)
+        public WebApiResponse GetReportParameters([FromBody]int ReportId)
         {
             try
             {
@@ -103,6 +107,7 @@ namespace MagicBox.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
         /// <summary>
         /// 报表查询参数对象
         /// </summary>
@@ -111,6 +116,7 @@ namespace MagicBox.Controllers
             public object ParameterRequest;
             public bool isSingle;
         }
+
         /// <summary>
         /// 根据报表参数 展示可选择表
         /// </summary>
@@ -132,6 +138,7 @@ namespace MagicBox.Controllers
             var manager = new ReportViewerManager();
             return manager.GetReportParameterSelectTable(war, CurrentUserId, BranchId, Organization, obj.isSingle);
         }
+
         /// <summary>
         /// 执行报表
         /// </summary>
@@ -146,8 +153,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ReportViewerManager();
-                var result = manager.ReportRunning(request, CurrentUserId, Organization);
-                return result;
+                return manager.ReportRunning(request, CurrentUserId, Organization);
             }
             catch (Exception ex)
             {

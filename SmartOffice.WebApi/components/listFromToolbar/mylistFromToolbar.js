@@ -207,6 +207,7 @@ var myListFromToolbarViewModel = function (params) {
                         emOperation: ko.observableArray([
                             { Code: "CONTAIN", Name: "包含" },
                             { Code: "EQUAL", Name: "等于" },
+                            { Code: "NOT_EQUAL", Name: "不等于" },
                             { Code: "GRATER_THAN", Name: "大于" },
                             { Code: "GRATER_EQUAL", Name: "大于等于" },
                             { Code: "LESS_THAN", Name: "小于" },

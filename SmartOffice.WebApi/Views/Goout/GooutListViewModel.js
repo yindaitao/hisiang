@@ -1,0 +1,182 @@
+﻿require.config({
+    //版本号 => 日期
+    urlArgs: "bust=" + (new Date()).getTime(),
+    paths: {
+        Enumerator: "Common/Enumerator",
+        GooutModel: "Views/Models/GooutModel",
+        GooutViewModel: "Views/Goout/GooutViewModel"
+    }
+});
+define(['Enumerator', 'GooutModel', 'GooutViewModel'],
+    function (Enumerator, GooutModel, GooutViewModel) {
+        var GooutListViewModel = function (app, options) {
+            var self = this;
+            //模块信息
+            self.myName = "GooutListInfo";
+
+            //模块Id
+            self.modelId = options.modelId;
+
+            //Model
+            var myModel = new GooutModel();
+
+            //列表
+            self.GooutListGridView = new MagicBox.GridView();
+
+            //绑定对象到UI
+            self.GooutList = ko.observableArray();
+
+            //通用查询条件
+            self.Conditions = [];
+
+            //ViewModel初始化
+            self.initialize = function () {
+                try {
+                    //gridView 初始化
+                    self.GooutListGridView.initializer({
+                        objectName: "GooutListGridView",
+                        tableId: self.modelId + "-gridview"
+                    });
+
+                    //gridView 加载数据状态
+                    ko.computed(function () {
+                        var State = self.GooutListGridView.loading();
+                        if (State === false)
+                            app.loading(false);
+                        else
+                            app.loading(true);
+                    });
+
+                    //gridView 加载数据
+                    self.GooutListGridView.dataLoading({
+                        url: "api/Goout/GetRecords",
+                        model: myModel.Goout,
+                        models: self.GooutList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: self.Conditions,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
+                    });
+
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //添加事件
+            self.newEvent = function () {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        BusinessObjectName: "Goout",
+                        BusinessObjectType: GooutViewModel,
+                        html: "Views/Goout/Goout.html",
+                        Method: "New",//New And Search
+                        Models: self.GooutList,
+                        baseObject: null,
+                        callback: function () {
+                            self.GooutListGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //关闭
+            self.closing = function (data, event) {
+                var args = {
+                    modelId: options.modelId
+                };
+                app.GooutListClose(args);
+            };
+
+            //查找事件
+            self.searchEvent = function (columnName, fieldValue) {
+                try {
+                    var fieldName = columnName.Code;
+                    var Conditions = self.Conditions;
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        Conditions;
+                    } else {
+                        var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
+                    }
+
+                    //gridView 加载数据
+                    self.GooutListGridView.dataLoading({
+                        url: "api/Goout/GetRecords",
+                        model: myModel.Goout,
+                        models: self.GooutList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: Conditions,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //advancedSearchEvent
+            self.advancedSearchEvent = function (cons) {
+                try {
+                    cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
+                    //gridView 加载数据
+                    self.GooutListGridView.dataLoading({
+                        url: "api/Goout/GetRecords",
+                        model: myModel.Coout,
+                        models: self.GooutList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: self.Conditions,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //导出
+            self.exportEvent = function () {
+                try {
+                    var data = ko.toJS(self.GooutList());
+                    Common.Utilities.downloadForJS(data);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //打开订单详情模块
+            self.showDetail = function (line) {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "Search",
+                        BusinessObjectName: "Goout",
+                        BusinessObjectType: GooutViewModel,
+                        html: "Views/Goout/Goout.html",
+                        Models: self.GooutList,
+                        baseObject: line
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+        };
+        return GooutListViewModel;
+    });

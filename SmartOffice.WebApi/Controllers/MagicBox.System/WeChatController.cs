@@ -121,6 +121,7 @@ namespace MagicBox.Controllers
         [HttpGet]
         [AllowAnonymous]
         [Route("api/WeChat/MenuClick")]
+        [Obsolete]
         public IHttpActionResult MenuClick(string menuId)
         {
             var url = System.Configuration.ConfigurationManager.AppSettings["url"];

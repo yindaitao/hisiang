@@ -15,6 +15,12 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class DepleteManager : DocumentData<Deplete>
     {
+        /// <summary>
+        /// 获取清清的消耗数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="CurrentUserId"></param>
+        /// <returns></returns>
         public WebApiResponse GetOpenDepletes(WebApiRequest request, int CurrentUserId)
         {
             var user = UserManager.GetUser(CurrentUserId);
@@ -150,6 +156,14 @@ namespace SmartOffice.BusinessLogic
                         if (resultSave.ResultFlag == false) throw new Exception(resultSave.ResultMessage);
                     }
                     #endregion
+                    if (entity.AdvanceType == Enumerator.emAdvanceType.Amount)
+                    {
+                        entity.OpenAmount = entity.Amount;
+                    }
+                    else
+                    {
+                        entity.OpenQuantity = entity.Quantity;
+                    }
                 }
                 #endregion
                 var res = base.Save(entity, CurrentUserId, parser);

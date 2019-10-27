@@ -6,8 +6,10 @@
                 <div class="viewform-content">
                     <div class="viewform-header">
                         <div class="viewform-header-btn-close" aria-hidden="true">
-                            <i class="min glyphicon glyphicon-minus"></i>
-                            <i class="max glyphicon glyphicon-unchecked"></i>
+                            <!--<i class="min glyphicon glyphicon-minus"></i>
+                            <i class="max glyphicon glyphicon-unchecked"></i>-->
+                            <i class="min-min glyphicon glyphicon-minus"></i>
+                            <i class="glyphicon glyphicon-unchecked max-min"></i>
                             <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                         </div>
                         <h4 class="viewform-title" id="HtmlStringTemplate" data-bind="text:ReportName">报表</h4>
@@ -28,7 +30,7 @@
                                             <tr>
                                                 <th width="20"></th>
                                                 <!-- ko foreach:fields-->
-                                                <th width="120" data-bind="text:Name"></th>
+                                                <th width="80" data-bind="text:Name"></th>
                                                 <!-- /ko -->
 
                                             </tr>

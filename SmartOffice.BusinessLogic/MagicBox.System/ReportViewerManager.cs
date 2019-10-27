@@ -104,7 +104,6 @@ namespace MagicBox.BusinessLogic
                         tempModel.Canceled = line.Canceled;
                         tempModel.ChooseType = line.ChooseType;
                         tempModel.Closed = line.Closed;
-                        tempModel.DefaultValue = line.DefaultValue;
                         tempModel.DocEntry = line.DocEntry;
                         tempModel.LineStatus = line.LineStatus;
                         tempModel.ObjectType = line.ObjectType;
@@ -113,7 +112,6 @@ namespace MagicBox.BusinessLogic
                         tempModel.Remarks = line.Remarks;
                         tempModel.SelectFieldName = line.SelectFieldName;
                         tempModel.SelectValue = line.SelectValue;
-                        tempModel.SelectValueType = line.SelectValueType;
                         tempModel.Version = line.Version;
                         tempModel.VisibleOrder = line.VisibleOrder;
                         tempListPara.Add(tempModel);
@@ -191,38 +189,9 @@ namespace MagicBox.BusinessLogic
                 throw ex;
             }
         }
-        //public WebApiResponse GetReport(string ReportId)
-        //{
-        //    var ReportContent = string.Empty;
-        //    var cri = new Criteria();
-        //    var con = cri.Conditions.New();
-        //    con.FieldName = "DocEntry";
-        //    con.Operation = emOperateSymbol.EQUAL;
-        //    con.ConditionValue = ReportId;
-        //    var parser = new BusinessObjectParser();
-        //    var result = parser.Search<IReport>(cri);
-        //    var rptPara = result.BusinessObjects.FirstOrDefault().ReportParameters;
-        //    if (rptPara.Count() <= 0)
-        //    {
-        //        //获取报表的内容
-        //        var reportContent = result.BusinessObjects.FirstOrDefault().ReportContent;
-        //        if (string.IsNullOrEmpty(reportContent) == false)
-        //        {
-        //            parameters = ExtractQueryParameters(reportContent);
-        //        }
-        //    }
-        //    else
-        //    {
-        //        parameters = rptPara;
-        //    }
-        //    return new WebApiResponse
-        //    {
-        //        RecordCount = 1,
-        //        data = uiEntity
-        //    };
-        //}
+
         /// <summary>
-        /// 
+        /// 获取报表菜单
         /// </summary>
         /// <returns></returns>
         public IList<MenuManager.TreeMenu> GetTreeMenu()
@@ -240,6 +209,7 @@ namespace MagicBox.BusinessLogic
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = "R";
             con.BracketCloseNum = 1;
+
             var result = manager.GetTreeMenu(null, "-1", cri.Conditions);
             return result;
         }
@@ -314,16 +284,38 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="ReportId"></param>
         /// <returns></returns>
-        public IList<QueryParameter> GetReportParameters(int ReportId)
+        public WebApiResponse GetReportParameters(int ReportId)
         {
-            IList<QueryParameter> parameters = new List<QueryParameter>();
-            //获取报表的内容
-            var reportContent = GetReportContent(ReportId);
-            if (string.IsNullOrEmpty(reportContent) == false)
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = ReportId;
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IReportParameter>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            foreach (var rp in result.BusinessObjects)
             {
-                parameters = ExtractQueryParameters(reportContent);
+                if (rp.ParameterType == MagicBoxEnumerator.emParameterType.Reference)
+                {
+                    rp.SelectValue = null;
+                }
+                if (rp.ParameterType == MagicBoxEnumerator.emParameterType.AnyValue)
+                {
+                    if (rp.SelectValue.StartsWith("T-SQL:"))
+                    {
+                        var sql = rp.SelectValue.Substring(6);
+                        var sqlValue = parser.ExecuteScalar(sql);
+                        if (sqlValue != null) rp.SelectValue = sqlValue.ToString();
+                    }
+                }
             }
-            return parameters;
+            return new WebApiResponse
+            {
+                RecordCount = result.BusinessObjects.Count,
+                data = result.BusinessObjects
+            };
+
         }
 
         /// <summary>
@@ -432,7 +424,7 @@ namespace MagicBox.BusinessLogic
                 var SQL = GetReportContent(reportParameter.ReportId);
                 if (SQL == null) return null;
                 //分支
-                var branchId = UserManager.GetUser(CurrentUserId).OrganizationCode;
+                var branchId = UserManager.GetUser(CurrentUserId).CompanyId;
                 //获取报表数据
                 var table = ReportData(SQL, reportParameter.ReportParameters, CurrentUserId, branchId, Organization);
 

@@ -79,11 +79,17 @@
   <ItemGroup>
     <Compile Include="BacklogManager.cs" />
     <Compile Include="DepleteDetailsManager.cs" />
+    <Compile Include="EmployeeManager.cs" />
+    <Compile Include="ExtraWorkManager.cs" />
+    <Compile Include="GooutManager.cs" />
+    <Compile Include="HolidayScheduleManager.cs" />
     <Compile Include="HolidayTypeManager.cs" />
     <Compile Include="LeaveManager.cs" />
+    <Compile Include="MagicBox.System\RoleManager.cs" />
     <Compile Include="PettyCashDetailsManager.cs" />
     <Compile Include="DepleteManager.cs" />
     <Compile Include="PettyCashManager.cs" />
+    <Compile Include="WorkRecordManager.cs" />
     <Compile Include="WriteOffForBorrowManager.cs" />
     <Compile Include="BusinessTravelManager.cs" />
     <Compile Include="BusinessTravelRequestManager.cs" />
@@ -148,5 +154,6 @@
       <Name>SmartOffice.Models</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

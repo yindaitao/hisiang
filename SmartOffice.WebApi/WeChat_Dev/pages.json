@@ -92,13 +92,19 @@
 		        {
 		            "path": "list/general",
 		            "style": {
-		                "navigationBarTitleText": "普通报销申请"
+		                "navigationBarTitleText": "报销申请"
 		            }
 		        },
+				{
+				    "path": "form/form",
+				    "style": {
+				        "navigationBarTitleText": "报销申请"
+				    }
+				},
 		        {
 		            "path": "detail/cadetail",
 		            "style": {
-		                "navigationBarTitleText": "普通报销申请"
+		                "navigationBarTitleText": "报销申请"
 		            }
 		        }
 		    ]
@@ -109,13 +115,19 @@
 		        {
 		            "path": "list/list",
 		            "style": {
-		                "navigationBarTitleText": "普通报销申请"
+		                "navigationBarTitleText": "还款申请"
 		            }
 		        },
+				{
+				    "path": "form/form",
+				    "style": {
+				        "navigationBarTitleText": "还款申请"
+				    }
+				},
 		        {
 		            "path": "detail/detail",
 		            "style": {
-		                "navigationBarTitleText": "普通报销申请"
+		                "navigationBarTitleText": "还款申请"
 		            }
 		        }
 		    ]
@@ -126,7 +138,7 @@
                 {
                     "path": "rfform/rfform",
                     "style": {
-                        "navigationBarTitleText": "普通报销申请"
+                        "navigationBarTitleText": "借款申请"
                     }
                 },
                 {
@@ -152,6 +164,12 @@
 		                "navigationBarTitleText": "差旅费报销申请"
 		            }
 		        },
+				{
+				    "path": "form/form",
+				    "style": {
+				        "navigationBarTitleText": "差旅费报销申请"
+				    }
+				},
 		        {
 		            "path": "detail/detail",
 		            "style": {
@@ -169,6 +187,12 @@
 		                "navigationBarTitleText": "消耗申请"
 		            }
 		        },
+				{
+				    "path": "form/form",
+				    "style": {
+				        "navigationBarTitleText": "消耗申请"
+				    }
+				},
 		        {
 		            "path": "detail/detail",
 		            "style": {
@@ -180,22 +204,6 @@
         {
             "root": "pages/ApprovalNote",
             "pages": [
-                {
-                    "path": "ApprovalNote",
-                    "style": {}
-                },
-                {
-                    "path": "ApprovalNoteBT",
-                    "style": {}
-                },
-                {
-                    "path": "ApprovalNoteBorrow",
-                    "style": {}
-                },
-                {
-                    "path": "ApprovalNoteRepayment",
-                    "style": {}
-                },
                 {
                     "path": "ApprovalNoteList",
                     "style": {}
@@ -216,10 +224,6 @@
                             }
                         }
                     }
-                },
-                {
-                    "path": "ApprovalNoteApr",
-                    "style": {}
                 },
                 {
                     //审批处理模板
@@ -271,14 +275,6 @@
                 },
                 {
                     "path": "taskdetail/taskdetail",
-                    "style": {}
-                },
-                {
-                    "path": "taskdetail/taskcadetail",
-                    "style": {}
-                },
-                {
-                    "path": "taskdetail/taskrfdetail",
                     "style": {}
                 }
             ]
