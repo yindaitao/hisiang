@@ -16,7 +16,6 @@
       <Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
       <Field Name="OrganizationCode" Description="部门代码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="Organization" LeftField="CreatorId"  RightField="UserId"/>
       <Field Name="OrganizationName" Description="部门名称" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="Organization"  RightField="Code"/>
-
       <Field Name="Canceled" Description="取消" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Canceled" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>
@@ -35,12 +34,17 @@
           <ValidValue Name="Close" Value="C" Description="已清"/>
         </ValidDataType>
       </Field>
+      <Field Name="DataFrom" Description="数据来源" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="DataFrom" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emDataFrom" Description="数据来源">
+          <ValidValue Name="BackStage" Value="S" Description="管理后台"/>
+          <ValidValue Name="MiniProgram" Value="M" Description="小程序"/>
+          <ValidValue Name="Other" Value="O" Description="其他来源"/>
+        </ValidDataType>
+      </Field>
       <Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
       <Field Name="UserId" Description="打卡用户Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="UserName" Description="打卡用户" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UserId"  RightField="UserId"/>
       <Field Name="CheckDatetime" Description="打卡时间（年月日时分秒）" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-
       <Field Name="CheckType" Description="打卡类型" DbType="char" PSize="1" SSize="" DefaultValue="G" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emCheckType" Description="打卡类型">
           <ValidValue Name="General" Value="G" Description="正常打卡"/>

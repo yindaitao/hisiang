@@ -670,6 +670,7 @@
     <Compile Include="Controllers\MagicBox.System\AlertMessageController.cs" />
     <Compile Include="Controllers\PettyCashDetailsController.cs" />
     <Compile Include="Controllers\PettyCashController.cs" />
+    <Compile Include="Controllers\WorkRecordController.cs" />
     <Compile Include="Controllers\WriteOffForBorrowController.cs" />
     <Compile Include="Controllers\BorrowController.cs" />
     <Compile Include="Controllers\BorrowRequestController.cs" />
