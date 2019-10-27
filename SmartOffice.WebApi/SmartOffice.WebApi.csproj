@@ -355,6 +355,7 @@
     <Content Include="Views\Models\HolidayTypeModel.js" />
     <Content Include="Views\Models\LeaveModel.js" />
     <Content Include="Views\Models\LeaveViewModel.js" />
+    <Content Include="Views\Models\WorkRecordModel.js" />
     <Content Include="Views\PettyCash\PettyCash.css" />
     <Content Include="Views\PettyCash\PettyCash.html" />
     <Content Include="Views\PettyCash\PettyCashList.html" />
@@ -656,6 +657,9 @@
     <Content Include="Scripts\xlsx.full.min.js" />
     <Content Include="firstPage\first.html" />
     <Content Include="firstPage\firstPage.js" />
+    <Content Include="Views\WorkRecord\WorkRecord.css" />
+    <Content Include="Views\WorkRecord\WorkRecordList.html" />
+    <Content Include="Views\WorkRecord\WorkRecordListViewModel.js" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -675,6 +679,7 @@
     <Compile Include="Controllers\MagicBox.System\RoleController.cs" />
     <Compile Include="Controllers\PettyCashDetailsController.cs" />
     <Compile Include="Controllers\PettyCashController.cs" />
+    <Compile Include="Controllers\WorkRecordController.cs" />
     <Compile Include="Controllers\WriteOffForBorrowController.cs" />
     <Compile Include="Controllers\BorrowController.cs" />
     <Compile Include="Controllers\BorrowRequestController.cs" />
