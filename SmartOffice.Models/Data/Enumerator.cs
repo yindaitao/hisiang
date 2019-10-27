@@ -649,6 +649,26 @@ namespace SmartOffice
             Year
         }
 
+        /// <summary>
+        /// 数据来源
+        /// </summary>
+        public enum emDataFrom
+        {
+
+            [Value("S")]
+            [Description("管理后台")]
+            BackStage,
+
+            [Value("M")]
+            [Description("小程序")]
+            MiniProgram,
+
+            [Value("O")]
+            [Description("其他来源")]
+            Other,
+
+        }
+
     }
 }
 
