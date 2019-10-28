@@ -39,7 +39,8 @@
                                             <th width="70" data-field="FinalState" data-emtype="Yes" data-emname="emFinalState">完结状态</th>
                                             <th width="80" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
                                             <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
-                                            <th width="80" data-field="Amount">报销金额</th>
+                                            <th width="80" data-field="ReimbursementAmount">报销金额</th>
+                                            <th width="80" data-field="Amount">需支付金额</th>
                                             <th width="80" data-field="CostTypeName">费用类型</th>
                                             <th width="80" data-field="ReimbursementType" data-emtype="Yes" data-emname="emReimbursementType">报销类型</th>
                                             <th width="160" data-field="BPName">收款公司</th>
@@ -83,6 +84,7 @@
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code',value:DocStatus" />
                                             </td>
+                                            <td width="80" data-bind="text:ReimbursementAmount"></td>
                                             <td width="80" data-bind="text:Amount"></td>
                                             <td width="80" data-bind="text:CostTypeName"></td>
                                             <td width="80">

@@ -150,7 +150,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
 
                     //gridView 加载数据
                     self.ReimbursementRequestListGridView.dataLoading({
-                        url: "api/ReimbursementRequest/GetReimbursementRequests",
+                        url: "api/ReimbursementRequest/GetRecords",
                         model: myReimbursementRequestModel.ReimbursementRequest,
                         models: self.ReimbursementRequestList,
                         data: {
@@ -172,7 +172,7 @@ define(['Enumerator', 'ReimbursementRequestModel', 'ReimbursementRequestViewMode
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.ReimbursementRequestListGridView.dataLoading({
-                        url: "api/ReimbursementRequest/GetReimbursementRequests",
+                        url: "api/ReimbursementRequest/GetRecords",
                         model: myReimbursementRequestModel.ReimbursementRequest,
                         models: self.ReimbursementRequestList,
                         data: {
