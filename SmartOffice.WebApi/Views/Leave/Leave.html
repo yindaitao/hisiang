@@ -16,145 +16,160 @@
                 <div class="viewform-body small">
                     <div class="Leave-frame">
                         <div class="row">
-                            <!--ko if:Leave.Canceled()!=='Yes'-->
                             <div class="col-sm-6">
-                                <!-- ko if:Leave.Approve()!=="Yes"||(Leave.Approve()==="Yes"&&Leave.ApproveStatus()==='Rejected'&&ApproveFlag()===false&&canEditData()===false) -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <!-- ko if:Leave.Approve()==='No'||Common.Utilities.isEmpty(Leave.Approve())||(Leave.Approve()==='Yes'&&Leave.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
                             </div>
-                            <!-- /ko -->
+                            <div class="col-sm-6 text-right">
+                                <!-- ko if:Leave.Approve()==='Yes'&&Leave.ApproveStatus()==='Pending'-->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if: Leave.ApproveStatus()==='Rejected'&&(Leave.Closed()==='No' && Leave.DocStatus()==='Open') -->
+                                <span class="label label-warning label-tag-lg">已拒绝</span>
+                                <span data-bind="text:Leave.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!-- ko if:Leave.ApproveStatus()==='Approved' -->
+                                <span class="label label-success label-tag-lg">已批准<span data-bind="text:Leave.PayDate"></span></span>
+                                <span data-bind="text:Leave.ApproveComments"></span>
+                                <!-- /ko -->
+                            </div>
                         </div>
                         <hr>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="col-sm-2">
-                                    <label class="control-label">单据号</label>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Leave.DocEntry,valueUpdate:'afterkeydown'" />
+                        <div class="row" data-bind="allDisable:OrderDisable">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">单据号</label>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Leave.DocEntry,valueUpdate:'afterkeydown'" />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="col-sm-2">
-                                    <label class="control-label">请假类型</label>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="input-class">
-                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">请假类型</label>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-class">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                                                        bindField:Leave.HolidayTypeName,
                                                                                        bindTitle:'请假类型',
                                                                                        selectEvent:selectHolidayType.bind(null,null),
                                                                                        changedEvent:changeHolidayType.bind($data)">
-                                        </my-inputselectbox>
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">请假事由</label>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="input-class">
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:Leave.Cause,valueUpdate:'afterkeydown'" placeholder="请假事由"></textarea>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">开始日期</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
+                                                       bindField:Leave.BeginDate,bindTitle:'开始日期'">
+                                        </my-inputdatebox>
+                                    </div>
+                                </div>
+                                <div class="col-sm-1">
+                                    <label class="control-label">结束日期</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
+                                                       bindField:Leave.EndDate,bindTitle:'结束日期'">
+                                        </my-inputdatebox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">请假时长</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="请假时长" data-bind="value:Leave.LeaveHours,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-1">
+                                    <label class="control-label">单位</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <select class="form-control input-xs" data-bind="options:Enumerator.emLeaveDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText"></select>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">备注</label>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="input-class">
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:Leave.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">创建人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Leave.Creator,valueUpdate:'afterkeydown'">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">创建时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Leave.CreateDate,valueUpdate:'afterkeydown'">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">修改人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Leave.Updator,valueUpdate:'afterkeydown'">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">修改时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Leave.UpdateDate,valueUpdate:'afterkeydown'">
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-sm-1">
-                                <label class="control-label">请假事由</label>
-                            </div>
-                            <div class="col-sm-11">
-                                <div class="input-class">
-                                    <textarea class="form-control input-xs" rows="4" data-bind="value:Leave.Cause,valueUpdate:'afterkeydown'" placeholder="请假事由"></textarea>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-1">
-                                <label class="control-label">开始日期</label>
-                            </div>
-                            <div class="col-sm-3">
-                                <div class="input-class">
-                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
-                                                       bindField:Leave.BeginDate,bindTitle:'开始日期'">
-                                    </my-inputdatebox>
-                                </div>
-                            </div>
-                            <div class="col-sm-1">
-                                <label class="control-label">结束日期</label>
-                            </div>
-                            <div class="col-sm-3">
-                                <div class="input-class">
-                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
-                                                       bindField:Leave.EndDate,bindTitle:'结束日期'">
-                                    </my-inputdatebox>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-1">
-                                <label class="control-label">请假时长</label>
-                            </div>
-                            <div class="col-sm-3">
-                                <div class="input-class">
-                                    <input class="form-control input-text input-xs" type="text" placeholder="请假时长" data-bind="value:Leave.LeaveHours,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                            <div class="col-sm-1">
-                                <label class="control-label">单位</label>
-                            </div>
-                            <div class="col-sm-3">
-                                <div class="input-class">
-                                    <select class="form-control input-xs" data-bind="options:Enumerator.emLeaveDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText"></select>
-                                </div>
-                            </div>
-                        </div>
-                        
-
-                        <div class="row">
-                            <div class="col-sm-1">
-                                <label class="control-label">备注</label>
-                            </div>
-                            <div class="col-sm-11">
-                                <div class="input-class">
-                                    <textarea class="form-control input-xs" rows="4" data-bind="value:Leave.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <div class="col-sm-5">
-                                    <label class="control-label">创建人</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Leave.Creator,valueUpdate:'afterkeydown'">
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">创建时间</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Leave.CreateDate,valueUpdate:'afterkeydown'">
-                                </div>
-                            </div>
-                            <div class="col-sm-2">
-                                <div class="col-sm-5">
-                                    <label class="control-label">修改人</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Leave.Updator,valueUpdate:'afterkeydown'">
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">修改时间</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Leave.UpdateDate,valueUpdate:'afterkeydown'">
-                                </div>
-                            </div>
-                        </div>
-
                     </div>
                 </div>
 

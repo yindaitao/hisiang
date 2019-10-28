@@ -65,6 +65,16 @@ define(['Enumerator', 'GooutModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         if (flagData() === true) {
+                            if (self.Goout.Canceled() === "No" && self.Goout.Closed() === "No"
+                                && ((self.Goout.Approve() === "Yes"
+                                    && self.Goout.ApproveStatus() === "Rejected")
+                                    || self.Goout.Approve() === "No"
+                                    || self.Goout.UIStatus() === "New")//进入审核并且示被拒绝
+                            ) {
+                                self.OrderDisable(false);
+                            } else {
+                                self.OrderDisable(true);
+                            }
                             app.loading(false);
                         }
                         else {
@@ -230,6 +240,17 @@ define(['Enumerator', 'GooutModel'],
                 };
             }
 
+            //审批过程
+            self.approveProcessEvent = function () {
+                try {
+                    var criteria = {
+                        approveNoteEntry: self.Goout.ApproveNoteEntry()
+                    };
+                    Common.BusinessLogic.approveFlow(criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
         };
         return GooutViewModel;
     });

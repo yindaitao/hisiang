@@ -119,10 +119,10 @@ Common.BusinessLogic = new function () {
         Common.BusinessLogic.openPrintWindow(options);
     }
 
-    /////////////所属公司/////////////////////////////////////////////////////////
+    /////////////记账公司/////////////////////////////////////////////////////////
     {
-        //获取公司
-        self.selectCompanyEvent = function (obj, conditions, arg1, arg2, arg3) {
+        //记账公司
+        self.selectCompanyEvent = function (obj, conditions) {
             try {
                 var conds = [
                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -131,32 +131,33 @@ Common.BusinessLogic = new function () {
                     conds = conditions;
                 }
                 var args = {
-                    url: "api/BusinessPartner/GetRecords",
+                    url: "api/AccountingCompany/GetRecords",
                     isSingle: true,
-                    title: "所属公司",
-                    searchField: "公司简称",
-                    primaryKey: "InvCompanyName",
+                    title: "记账公司",
+                    searchField: "记账公司名称",
+                    primaryKey: "ACName",
                     init: {
                         fields: [
-                            { name: "BPCode", description: "公司编码", width: 80 },
-                            { name: "ShortName", description: "公司简称", width: 120 },
-                            { name: "BPName", description: "公司名称", width: 250 }
+                            { name: "ShortName", description: "简称", width: 100 },
+                            { name: "ACName", description: "记账公司名称", width: 250 },
+                            { name: "FSType", description: "财务系统", width: 100 }
                         ]
                     },
                     model: function (entity) {
                         var myself = this;
                         myself.Choosed = ko.observable(false);
-                        myself.BPCode = ko.observable(entity.BPCode);
-                        myself.BPName = ko.observable(entity.BPName);
+                        myself.ACCode = ko.observable(entity.ACCode);
+                        myself.ACName = ko.observable(entity.ACName);
                         myself.ShortName = ko.observable(entity.ShortName);
+                        myself.FSType = ko.observable(entity.FSType);
                     },
                     searchCriteria: {
                         LoadChildren: "NoLoad",
                         Conditions: conds
                     },
                     selectedCallBack: function (selectedData) {
-                        obj.InvCompanyId(selectedData.BPCode);
-                        obj.InvCompanyName(selectedData.BPName);
+                        obj.InvCompanyId(selectedData.ACCode);
+                        obj.InvCompanyName(selectedData.ACName);
                     },
                     noSelectedValueCallBack: function () {
                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -171,8 +172,8 @@ Common.BusinessLogic = new function () {
             }
         };
 
-        //执行人的值改变时触发
-        self.changeCompanyEvent = function (obj, value, arg1, arg2, arg3) {
+        //值改变时触发
+        self.changeCompanyEvent = function (obj, value) {
             try {
                 if (Common.Utilities.isEmpty(value)) {
                     obj.InvCompanyId(null);
@@ -182,21 +183,21 @@ Common.BusinessLogic = new function () {
                 app.loading(true);
                 var conditions = [
                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                    { FieldName: "ShortName", Operation: "CONTAIN", ConditionValue: value }
+                    { FieldName: "ACName", Operation: "CONTAIN", ConditionValue: value }
                 ];
                 //获取执行人
                 var criteria = {
                     type: "Search",
                     Parameter: {
                         LoadChildren: "NoLoad",
-                        Conditions: conditions
-                    }
+                        Conditions: conditions,
+                    },
                 };
-                var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
+                var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
                 if (response.RecordCount >= 1) {
                     if (response.RecordCount === 1) {
-                        obj.InvCompanyId(response.data[0].BPCode);
-                        obj.InvCompanyName(response.data[0].BPName);
+                        obj.InvCompanyId(response.data[0].ACCode);
+                        obj.InvCompanyName(response.data[0].ACName);
                     } else {
                         self.selectCompanyEvent(obj, conditions);
                     }

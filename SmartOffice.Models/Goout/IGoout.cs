@@ -42,6 +42,16 @@ namespace SmartOffice.Models
         System.String OrganizationName { get; set; }
 
         /// <summary>
+        /// 审批流水号
+        /// </summary>
+        System.Int32? ApproveNoteEntry { get; set; }
+
+        /// <summary>
+        /// 类型描述
+        /// </summary>
+        Enumerator.emGooutType GooutType { get; set; }
+
+        /// <summary>
         /// 开始时间
         /// </summary>
         System.DateTime BeginDate { get; set; }
@@ -70,12 +80,6 @@ namespace SmartOffice.Models
         /// 附件
         /// </summary>
         System.String Attachment { get; set; }
-
-
-        /// <summary>
-        /// 类型描述
-        /// </summary>
-        Enumerator.emGooutType GooutType { get; set; }
 
         #endregion
         #region Collection

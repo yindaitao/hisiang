@@ -224,7 +224,11 @@
     <Content Include="MagicBox.System\AlertMessage\AlertMessageList.html" />
     <Content Include="MagicBox.System\AlertMessage\AlertMessageListModel.js" />
     <Content Include="MagicBox.System\ApproveMessage\AlterShow.html" />
+    <Content Include="MagicBox.System\Models\RoleModel.js" />
     <Content Include="MagicBox.System\Models\WMTemplateModel.js" />
+    <Content Include="MagicBox.System\Role\Role.css" />
+    <Content Include="MagicBox.System\Role\RoleList.html" />
+    <Content Include="MagicBox.System\Role\RoleListViewModel.js" />
     <Content Include="Platform\img\dispose.png" />
     <Content Include="Platform\img\task-1.png" />
     <Content Include="Platform\img\task-2.png" />
@@ -305,6 +309,11 @@
     <Content Include="Scripts\zoomify\zoomify.js" />
     <Content Include="Scripts\zoomify\zoomify.min.css" />
     <Content Include="Scripts\zoomify\zoomify.min.js" />
+    <Content Include="Views\AccountingCompany\AccountingCompany.css" />
+    <Content Include="Views\AccountingCompany\AccountingCompany.html" />
+    <Content Include="Views\AccountingCompany\AccountingCompanyList.html" />
+    <Content Include="Views\AccountingCompany\AccountingCompanyListViewModel.js" />
+    <Content Include="Views\AccountingCompany\AccountingCompanyViewModel.js" />
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
@@ -346,6 +355,7 @@
     <Content Include="Views\Leave\LeaveList.html" />
     <Content Include="Views\Leave\LeaveListViewModel.js" />
     <Content Include="Views\Leave\LeaveViewModel.js" />
+    <Content Include="Views\Models\AccountingCompanyModel.js" />
     <Content Include="Views\Models\DepleteDetailsModel.js" />
     <Content Include="Views\Models\DepleteModel.js" />
     <Content Include="Views\Models\EmployeeModel.js" />
@@ -673,6 +683,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ApplicationOAuthProvider.cs" />
+    <Compile Include="Controllers\AccountingCompanyController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\CommonController.cs" />
     <Compile Include="Controllers\DepleteController.cs" />

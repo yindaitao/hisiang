@@ -25,7 +25,7 @@ define(['Enumerator', 'LeaveModel'],
 
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
-            
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -36,7 +36,7 @@ define(['Enumerator', 'LeaveModel'],
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
-                                    CreateNewObject(myModel.Leave, "", self.Leave);
+                                    CreateNewObject(myModel.ExtraWork, "", self.ExtraWork);
                                     flagData(true);
                                 }
                                 break;
@@ -53,6 +53,7 @@ define(['Enumerator', 'LeaveModel'],
                                     Common.Utilities.ajax("api/Leave/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Leave, response.data[0], self.Leave);
+                                            debugger
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -65,6 +66,17 @@ define(['Enumerator', 'LeaveModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         if (flagData() === true) {
+                            if (self.Leave.Canceled() === "No"&& self.Leave.Closed() === "No"
+                                && ((self.Leave.Approve() === "Yes"
+                                    && self.Leave.ApproveStatus() === "Rejected")
+                                || self.Leave.Approve()==="No"
+                                || self.Leave.UIStatus() === "New")//进入审核并且示被拒绝
+                            ) {
+                                self.OrderDisable(false);
+                            } else {
+                                self.OrderDisable(true);
+
+                            }
                             app.loading(false);
                         }
                         else {
@@ -72,14 +84,12 @@ define(['Enumerator', 'LeaveModel'],
                         }
                     });
 
-                   
-
                 }
                 catch (e) {
                     app.message(e);
                 }
             };
-            
+
             //关闭
             self.closing = function (data, event) {
                 var args = {
@@ -199,14 +209,14 @@ define(['Enumerator', 'LeaveModel'],
                         self.OrderDisable(false);
                         self.Leave.Approve("Yes");
                         self.Leave.ApproveStatus("Pending");
-                        self.Leave.ApprovalCount(parseInt(self.Leave.ApprovalCount()) + 1);
+                        self.Leave.ApproveComments(parseInt(self.Leave.ApproveComments()) + 1);
                         self.Leave.UIStatus("Modify");
                         self.saveEvent('approvalyes', null, null);
                     } catch (e) {
                         app.message(e);
                     }
                 };
-                
+
                 //添加事件
                 self.newEvent = function () {
                     try {
@@ -335,7 +345,17 @@ define(['Enumerator', 'LeaveModel'],
 
             }
 
-
+            //审批过程
+            self.approveProcessEvent = function () {
+                try {
+                    var criteria = {
+                        approveNoteEntry: self.Leave.ApproveNoteEntry()
+                    };
+                    Common.BusinessLogic.approveFlow(criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
         };
         return LeaveViewModel;
     });

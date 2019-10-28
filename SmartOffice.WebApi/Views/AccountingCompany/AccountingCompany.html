@@ -1,0 +1,171 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">请假</h4>
+                </div>
+
+                <div class="viewform-body small">
+                    <div class="AccountingCompany-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row" data-bind="allDisable:OrderDisable">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">编码</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="编码" data-bind="value:AccountingCompany.ACCode,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">名称</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="名称" data-bind="value:AccountingCompany.ACName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">简称</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="简称" data-bind="value:AccountingCompany.ShortName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">
+
+                                    <div class="col-sm-4">
+                                        <label class="control-label">财务系统类型</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="财务系统类型" data-bind="value:AccountingCompany.FSType,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">财务系统接口</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="财务系统接口" data-bind="value:AccountingCompany.FSInterfase,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">财务系统账号</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="财务系统账号" data-bind="value:AccountingCompany.FSUserId,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">财务系统密码</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="财务系统密码" data-bind="value:AccountingCompany.FSPassword,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">备注</label>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="input-class">
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:AccountingCompany.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">创建人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:AccountingCompany.Creator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">创建时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:AccountingCompany.CreateDate,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">修改人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:AccountingCompany.Updator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">修改时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:AccountingCompany.UpdateDate,disable:true">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
