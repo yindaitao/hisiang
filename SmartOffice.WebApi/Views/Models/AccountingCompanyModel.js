@@ -190,6 +190,36 @@ define([], function () {
 				}
 			}, self.Remarks);
 			
+			//付费的客户公司Id
+			self.CompanyId = ko.observable(entity.CompanyId);
+			self.CompanyId.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyId, "beforeChange");
+			self.CompanyId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyId);
+			
+			//付费的客户公司
+			self.CompanyName = ko.observable(entity.CompanyName);
+			self.CompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyName, "beforeChange");
+			self.CompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyName);
+			
 			//编码
 			self.ACCode = ko.observable(entity.ACCode);
 			self.ACCode.subscribe(function (oldValue) {
@@ -234,7 +264,6 @@ define([], function () {
 					}
 				}
 			}, self.ShortName);
-			
 			
 			//财务系统类型
 			self.FSType = ko.observable(entity.FSType);

@@ -25,7 +25,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new AccountingCompanyManager();
-                return manager.GetRecords(request);
+                return manager.GetRecordsForCompany(request,CurrentUserId);
             }
             catch (Exception ex)
             {

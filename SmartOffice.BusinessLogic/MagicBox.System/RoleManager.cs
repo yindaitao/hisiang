@@ -26,10 +26,12 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             try
             {
+                var companyId = UserManager.GetUser(currentUserId, parser).CompanyId;
                 //开启事务
                 parser.BeginTransaction();
                 foreach (var item in EntityList)
                 {
+                    item.CompanyId = companyId;
                     var result = Save(item, currentUserId, parser);
                     if (result.RecordCount <= 0)
                     {

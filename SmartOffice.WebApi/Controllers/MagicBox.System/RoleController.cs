@@ -28,7 +28,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new RoleManager();
-                var result= manager.GetRecords(request);
+                var result= manager.GetRecordsForCompany(request,CurrentUserId);
                 return result;
             }
             catch (Exception ex)

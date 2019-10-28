@@ -8,12 +8,12 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 角色
+    /// 角色/职位
     /// </summary>
     public class Role : BusinessObjectBase, IRole
     {
         /// <summary>
-        /// 角色
+        /// 角色/职位
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
 		[PropertyMapping(PropertyType = true, TableName = "Role")]
@@ -37,7 +37,7 @@ namespace SmartOffice.Models
         /// 可用
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "Y")]
+        [PropertyMapping(FieldName = "Activated", DbType = typeof(String), DefaultValue = "N")]
         public Enumerator.emYesOrNo Activated
         {
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
@@ -45,7 +45,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 创建人Id
+        /// 创建人
         /// </summary>
         [PropertyMapping(FieldName = "CreatorId", DbType = typeof(Int32))]
         public System.Int32 CreatorId
@@ -127,13 +127,23 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 显示顺序
+        /// 付费的客户公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "VisOrder", DbType = typeof(Int32))]
-        public System.Int32? VisOrder
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        public System.String CompanyId
         {
-            get { return this.GetPropertyValue<System.Int32?>("VisOrder"); }
-            set { this.SetPropertyValue<System.Int32?>("VisOrder", value); }
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+        }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
+        public System.String CompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyName"); }
+            set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
         
         /// <summary>
@@ -206,7 +216,7 @@ namespace SmartOffice.Models
         
         #endregion
         /// <summary>
-        /// 角色构造函数
+        /// 角色/职位构造函数
         /// </summary>
         public Role()
         {
