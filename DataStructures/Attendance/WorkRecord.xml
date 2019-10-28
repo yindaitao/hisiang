@@ -34,7 +34,7 @@
           <ValidValue Name="Close" Value="C" Description="已清"/>
         </ValidDataType>
       </Field>
-      <Field Name="DataFrom" Description="数据来源" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="DataFrom" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+      <Field Name="DataFrom" Description="数据来源" DbType="char" PSize="1" SSize="" DefaultValue="S" PropertyName="DataFrom" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emDataFrom" Description="数据来源">
           <ValidValue Name="BackStage" Value="S" Description="管理后台"/>
           <ValidValue Name="MiniProgram" Value="M" Description="小程序"/>

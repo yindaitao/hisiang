@@ -202,7 +202,7 @@ namespace SmartOffice.Models
         /// 数据来源
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "DataFrom", DbType = typeof(String), DefaultValue = "O")]
+        [PropertyMapping(FieldName = "DataFrom", DbType = typeof(String), DefaultValue = "S")]
         public Enumerator.emDataFrom DataFrom
         {
             get { return this.GetPropertyValue<Enumerator.emDataFrom>("DataFrom"); }
