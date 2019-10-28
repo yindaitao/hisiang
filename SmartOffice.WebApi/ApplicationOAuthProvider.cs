@@ -38,11 +38,10 @@ namespace MagicBox.Providers
                 //实例化用户管理类型
                 var manager = new UserManager();
                 Models.IUser user = null;
-                string CacheOpeinId = "";
                 if (context.ClientId != "seajet")
                 {
                     user = manager.Login(context.UserName, context.Password);
-                    if (user==null)
+                    if (user == null)
                     {
                         context.SetError("invalid_grant", "用户名或密码不正确。");
                         return Task.FromResult<object>(null);
@@ -113,7 +112,7 @@ namespace MagicBox.Providers
                         default:
                             break;
                     }
-                    
+
                 }
 
                 #endregion
@@ -126,9 +125,9 @@ namespace MagicBox.Providers
                 claims.Add(new Claim("CompanyId", user.CompanyId == null ? "" : user.CompanyId));
                 claims.Add(new Claim("CompanyName", user.CompanyName == null ? "" : user.CompanyName));
                 claims.Add(new Claim("OrganizationCode", user.OrganizationCode == null ? "" : user.OrganizationCode));
-                claims.Add(new Claim("Organization", user.OrganizationCode == null ? "" : user.OrganizationCode));
+                claims.Add(new Claim("OrganizationName", user.OrganizationName == null ? "" : user.OrganizationName));
                 claims.Add(new Claim("UserType", user.UserType.ToString()));
-                claims.Add(new Claim("BranchId", ""));
+                claims.Add(new Claim("Avatar", user.Avatar == null ? "" : user.Avatar));
                 claims.Add(new Claim("IsCFO", user.IsCFO.ToString()));
 
                 //Bearer授权
@@ -141,6 +140,7 @@ namespace MagicBox.Providers
                 var companyName = user.CompanyName == null ? "" : user.CompanyName;
                 var organizationCode = user.OrganizationCode == null ? "" : user.OrganizationCode;
                 var organizationName = user.OrganizationName == null ? "" : user.OrganizationName;
+                var avatar = user.Avatar == null ? "" : user.Avatar;
                 //存储授权会话的状态；此部分值在前端是可以看到的
                 AuthenticationProperties properties = new AuthenticationProperties(new Dictionary<string, string>()
                     {
@@ -153,6 +153,7 @@ namespace MagicBox.Providers
                         { "OrganizationCode", organizationCode },
                         { "OrganizationName", organizationName },
                         { "UserType", user.UserType.ToString() },
+                        { "Avatar", avatar },
                         { "IsCFO",user.IsCFO.ToString()}
                 });
 

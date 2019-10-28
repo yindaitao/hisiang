@@ -47,6 +47,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
 
             //用户名
             self.userName = app.user.userName;
+            self.avatar = app.user.avatar;
 
             //当前打开的窗体
             self.openWindows = ko.computed(function () {

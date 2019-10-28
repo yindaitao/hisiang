@@ -194,8 +194,6 @@ define(['Enumerator', 'RepaymentRequestModel'],
 
                 bindUIModel.InvOrganizationCode(app.user.organization());
                 bindUIModel.InvOrganizationName(app.user.organizationname());
-                bindUIModel.InvCompanyId(app.user.company());
-                bindUIModel.InvCompanyName(app.user.companyname());
             };
 
             //事件处理

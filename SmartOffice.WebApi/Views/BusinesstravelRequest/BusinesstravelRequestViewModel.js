@@ -306,8 +306,6 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 bindUIModel.OrganizationCode(app.user.organization());
                 bindUIModel.OrganizationName(app.user.organizationname());
 
-                bindUIModel.InvCompanyId(app.user.company());
-                bindUIModel.InvCompanyName(app.user.companyname());
                 bindUIModel.InvOrganizationCode(app.user.organization());
                 bindUIModel.InvOrganizationName(app.user.organizationname());
 

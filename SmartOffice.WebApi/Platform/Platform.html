@@ -49,7 +49,7 @@
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-user">
                         <a class="sys-navbar-text dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
-                            <img alt="" class="img-circle" src="/Images/Person.png" />
+                            <img alt="" class="img-circle" src="/Images/Person.png" data-bind="attr:{src:Common.Utilities.isEmpty(avatar())?'/Images/Person.png':avatar()}" />
                             <span class="username username-hide-on-mobile" data-bind="text:userName"> Nick </span>
                             <i class="fa fa-angle-down"></i>
                         </a>

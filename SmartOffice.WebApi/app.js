@@ -31,6 +31,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                 organization: ko.observable(),//存储用户部门
                 organizationname: ko.observable(),//存储用户部门(名称)
                 userType: ko.observable(),//用户类型
+                avatar: ko.observable(),//用户头像
                 isCFO: ko.observable(),//是否首席财务官
             };
 
@@ -470,7 +471,7 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                 self.socketStatus = ko.observable(false);
                 //连接服务器
                 self.ConnectWebSocketServer = function (userId, userName) {
-                    var query = userId + guid() + "-" + userId + "-" +encodeURI(userName);
+                    var query = userId + guid() + "-" + userId + "-" + encodeURI(userName);
                     try {
                         var protocal = "ws://";
                         if (location.protocol === "https:") {
