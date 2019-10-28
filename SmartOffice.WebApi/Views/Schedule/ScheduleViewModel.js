@@ -1,0 +1,349 @@
+﻿require.config({
+    //版本号 => 日期
+    urlArgs: "bust=" + (new Date()).getTime(),
+    paths: {
+        Enumerator: "Common/Enumerator",
+        ScheduleModel: "Views/Models/ScheduleModel"
+    }
+});
+define(['Enumerator', 'ScheduleModel'],
+    function (Enumerator, ScheduleModel) {
+        var ScheduleViewModel = function (app, options) {
+            var self = this;
+            //对象名称
+            self.myName = "ScheduleInfo";
+            //对象的唯一Id
+            self.modelId = options.modelId;
+
+            //业务Model
+            var myModel = new ScheduleModel();
+            //收款核销
+            self.Schedule = new myModel.Schedule({});
+
+            //有需要保存的数据
+            self.isSave = myModel.Status;
+
+            //单据是否可编辑
+            self.OrderDisable = ko.observable(false);
+
+            self.ScheduleLineGridView = new MagicBox.GridView();
+
+            //ViewModel初始化
+            self.initialize = function () {
+                try {
+                    app.loading(false);
+                    //初始化数据
+                    {
+                        var flagData = ko.observable(false);
+                        switch (options.Method) {
+                            case "New"://创建新订单
+                                {
+                                    CreateNewObject(myModel.Schedule, "", self.Schedule);
+                                    flagData(true);
+                                }
+                                break;
+                            case "Search"://根据单据号加载
+                                {
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            Conditions: [
+                                                { FieldName: "ScheduleCode", Operation: "EQUAL", ConditionValue: options.baseObject.ScheduleCode(), Relationship: "AND" }
+                                            ]
+                                        }
+                                    };
+                                    Common.Utilities.ajax("api/Schedule/GetRecords", JSON.stringify(criteria), function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.Schedule, response.data[0], self.Schedule);
+                                        }
+                                        flagData(true);
+                                    }, function (error) {
+                                        throw error;
+                                    });
+                                }
+                                break;
+                        }
+                    }
+                    //gridView 加载数据状态
+                    ko.computed(function () {
+                        if (flagData() === true) {
+                            app.loading(false);
+                        }
+                        else {
+                            app.loading(true);
+                        }
+                    });
+
+                    self.ScheduleLineGridView.initializer({
+                        objectName: "ScheduleLineGridView",
+                        tableId: self.modelId + "-schedule-Line-gridview",
+                        isNavigator: false,
+                        model: myModel.ScheduleLine,
+                        models: self.Schedule.ScheduleLines
+                    });
+
+                }
+                catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //关闭
+            self.closing = function (data, event) {
+                var args = {
+                    modelId: self.modelId
+                };
+                if (self.isSave()) {
+                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
+                        if (result) {
+                            app.ScheduleClose(args);
+                        }
+                    });
+                }
+                else {
+                    app.ScheduleClose(args);
+                }
+            };
+
+            //新对象初始化赋值
+            var CreateNewObject = function (jsModel, data, bindUIModel) {
+                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
+                bindUIModel.UIStatus("New");
+                bindUIModel.Activated("Yes");
+                //bindUIModel.ScheduleCode(Common.Utilities.GetMaxDocEntry("Schedule"));
+                bindUIModel.CreatorId(app.user.userId());
+                bindUIModel.Creator(app.user.userName());
+                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.OrganizationCode(app.user.organization());
+                bindUIModel.OrganizationName(app.user.organizationname());
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
+            };
+
+            //添加行
+            self.newLineEvent = function () {
+                try {
+                    var lineNum = Common.Utilities.GetNextLineNum(self.Schedule.ScheduleLines());
+                    var obj = {
+                        ScheduleCode: self.Schedule.ScheduleCode(),
+                        LineNum: lineNum,
+                        VisOrder: lineNum,
+                        ObjType: "Schedule",
+                        Version: 1,
+                        Remarks: null,
+                        UIStatus: "New"
+                    };
+                    self.ScheduleLineGridView.addRow(obj);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //删除行
+            self.deleteLineEvent = function () {
+                try {
+                    var line = self.ScheduleLineGridView.selectedRow;
+                    if (line.UIStatus() === 'New') {
+                        self.Schedule.ScheduleLines.remove(line);
+                    } else {
+                        line.UIStatus("Delete");
+                    }
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //事件处理
+            {
+                //作废事件
+                self.cancelEvent = function () {
+                    try {
+                        app.message("确认要删除此数据？", "YesNo", function (result) {
+                            if (result) {
+                                app.loading(true);
+                                self.Schedule.UIStatus("Delete");
+                                self.saveEvent();
+                            }
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //保存事件
+                self.saveEvent = function (myself, event, callback) {
+                    try {
+                        app.loading(true);
+                        if (Common.Utilities.isEmpty(self.Schedule.ScheduleName())) {
+                            app.message("请输入排班编号");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Schedule.ScheduleCode())) {
+                            app.message("请输入排班名称");
+                            return false;
+                        }
+                        Common.Utilities.ajax("api/Schedule/Save", ko.toJSON(self.Schedule),
+                            //执行成功
+                            function (response) {
+                                if (response.RecordCount >= 1) {
+
+                                    Common.Utilities.InitNewObject(myModel.Schedule, response.data, self.Schedule);
+                                    if (options.Method === "Search") {
+                                        app.loading(false);
+                                        self.isSave(false);
+                                    }
+                                    else {
+                                        options.Models.splice(0, 0, new myModel.Schedule(response.data));
+                                        self.isSave(false);
+                                    }
+                                    toastr.success('保存成功!');
+                                    self.closing();
+                                    app.loading(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
+                                }
+                                else {
+                                    app.message(response.data);
+                                }
+                            },
+                            //执行错误
+                            function (e) {
+                                app.message(e);
+                            }
+                        );
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+                
+                //添加事件
+                self.newEvent = function () {
+                    try {
+                        CreateNewObject(myModel.Schedule, "", self.Schedule);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //打印事件
+                self.printEvent = function () {
+                    try {
+                        app.loading(true);
+                        var options = {
+                            userId: app.user.userId(),
+                            companyId: app.user.company(),
+                            objectType: self.Schedule.ObjectType(),
+                            reportPars: [
+                                {
+                                    'PlainData': '{ScheduleCode}',
+                                    'ParameterValue': self.Schedule.ScheduleCode()
+                                }
+                            ]
+                        };
+                        Common.BusinessLogic.print(options);
+                        app.loading(false);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+            }
+
+            //漏斗
+            {
+                ///////////////////////////////获取职工名称（Role）///////////////////////////////////////
+                {
+                    //获取请假类型
+                    self.selectRole = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "请选择类型",
+                                searchField: "类型名称",
+                                primaryKey: "Code",
+                                init: {
+                                    fields: [
+                                        { name: "UserId", description: "编码", width: 80 },
+                                        { name: "UserName", description: "名称", width: 200 }
+                                    ]
+                                },
+                                model: function (branch) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(branch.UserId);
+                                    myself.UserName = ko.observable(branch.UserName);
+                                    myself.Type = ko.observable(branch.Type);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.UserId(selectedData.UserId);
+                                    line.UserName(selectedData.UserName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {
+                                        line.UserId(null);
+                                        line.UserName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //类型名称发生改变时触发
+                    self.changeRole = function (line, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "UserId", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: "1" },
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value, BracketCloseNum: "1" }
+                            ];
+                            //获取分支机构
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.UserId(response.data[0].UserId);
+                                    line.UserName(response.data[0].UserName);
+                                } else {
+                                    self.SelectProjectEvent(conditions);
+                                }
+                            } else {
+                                line.UserId(null);
+                                line.UserName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+            }
+
+
+        };
+        return ScheduleViewModel;
+    });

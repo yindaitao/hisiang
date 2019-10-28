@@ -355,6 +355,7 @@
     <Content Include="Views\Models\HolidayTypeModel.js" />
     <Content Include="Views\Models\LeaveModel.js" />
     <Content Include="Views\Models\LeaveViewModel.js" />
+    <Content Include="Views\Models\ScheduleModel.js" />
     <Content Include="Views\Models\WorkRecordModel.js" />
     <Content Include="Views\PettyCash\PettyCash.css" />
     <Content Include="Views\PettyCash\PettyCash.html" />
@@ -544,6 +545,11 @@
     <Content Include="Views\Repayment\RepaymentList.html" />
     <Content Include="Views\Repayment\RepaymentListViewModel.js" />
     <Content Include="Views\Repayment\RepaymentViewModel.js" />
+    <Content Include="Views\Schedule\Schedule.css" />
+    <Content Include="Views\Schedule\Schedule.html" />
+    <Content Include="Views\Schedule\ScheduleList.html" />
+    <Content Include="Views\Schedule\ScheduleListViewModel.js" />
+    <Content Include="Views\Schedule\ScheduleViewModel.js" />
     <Content Include="Views\Vat\Vat.css" />
     <Content Include="Views\Vat\VatList.html" />
     <Content Include="Views\Vat\VatListViewModel.js" />
@@ -681,6 +687,7 @@
     <Compile Include="Controllers\MagicBox.System\RoleController.cs" />
     <Compile Include="Controllers\PettyCashDetailsController.cs" />
     <Compile Include="Controllers\PettyCashController.cs" />
+    <Compile Include="Controllers\ScheduleController.cs" />
     <Compile Include="Controllers\WorkRecordController.cs" />
     <Compile Include="Controllers\WriteOffForBorrowController.cs" />
     <Compile Include="Controllers\BorrowController.cs" />
