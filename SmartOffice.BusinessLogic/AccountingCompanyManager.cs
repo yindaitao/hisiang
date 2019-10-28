@@ -18,36 +18,15 @@ namespace SmartOffice.BusinessLogic
         /// <param name="EntityList"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse Save(IList<AccountingCompany> EntityList, int currentUserId)
+        public WebApiResponse Save(AccountingCompany entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
-            try
+            SaveInApprove(parser, entity, currentUserId);
+            return new WebApiResponse()
             {
-                var companyId = UserManager.GetUser(currentUserId, parser).CompanyId;
-                //开启事务
-                parser.BeginTransaction();
-                foreach (var item in EntityList)
-                {
-                    item.CompanyId = companyId;
-                    var result = Save(item, currentUserId, parser);
-                    if (result.RecordCount <= 0)
-                    {
-                        throw new Exception(result.data.ToString());
-                    }
-                }
-                //结束事务
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
-                return new WebApiResponse
-                {
-                    RecordCount = EntityList.Count,
-                    data = EntityList
-                };
-            }
-            catch (Exception ex)
-            {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                throw ex;
-            }
+                RecordCount = 1,
+                data = entity
+            };
         }
 
     }
