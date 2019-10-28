@@ -18,7 +18,7 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">删除</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                             </div>
                         </div>
@@ -33,6 +33,17 @@
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
                                                    placeholder="编码" data-bind="value:AccountingCompany.ACCode,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">可用</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs" 
+                                                    data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code', value:AccountingCompany.Activated"></select>
                                         </div>
                                     </div>
                                 </div>

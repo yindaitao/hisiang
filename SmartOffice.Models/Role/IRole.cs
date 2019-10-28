@@ -5,7 +5,7 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 角色
+    /// 角色/职位
     /// </summary>
     public interface IRole : IBusinessObjectBase , IMasterData
     {
@@ -22,9 +22,14 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
-        /// 显示顺序
+        /// 付费的客户公司Id
         /// </summary>
-        System.Int32?  VisOrder { get; set; }
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
         
         /// <summary>
         /// 编码

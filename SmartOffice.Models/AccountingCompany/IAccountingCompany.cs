@@ -22,6 +22,16 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
+        
+        /// <summary>
         /// 编码
         /// </summary>
         System.String  ACCode { get; set; }
@@ -35,7 +45,6 @@ namespace SmartOffice.Models
         /// 简称
         /// </summary>
         System.String  ShortName { get; set; }
-        
         
         /// <summary>
         /// 财务系统类型

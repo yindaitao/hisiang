@@ -121,7 +121,7 @@ define(['Enumerator', 'AccountingCompanyModel'],
                         app.message("确认要作废此数据？", "YesNo", function (result) {
                             if (result) {
                                 app.loading(true);
-                                self.AccountingCompany.UIStatus("Modify");
+                                self.AccountingCompany.UIStatus("Delete");
                                 self.saveEvent();
                             }
                         });

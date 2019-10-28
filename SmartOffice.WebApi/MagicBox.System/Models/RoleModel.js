@@ -18,7 +18,7 @@ define([], function () {
         myModel.Status = ko.observable(false);
 
 
-        //角色
+        //角色/职位
         myModel.Role = function (entity) {
             var self = this;
 
@@ -70,7 +70,7 @@ define([], function () {
                 }
             }, self.Activated);
 
-            //创建人Id
+            //创建人
             self.CreatorId = ko.observable(entity.CreatorId);
             self.CreatorId.subscribe(function (oldValue) {
                 //todo
@@ -190,12 +190,12 @@ define([], function () {
                 }
             }, self.Remarks);
 
-            //显示顺序
-            self.VisOrder = ko.observable(entity.VisOrder);
-            self.VisOrder.subscribe(function (oldValue) {
+            //付费的客户公司Id
+            self.CompanyId = ko.observable(entity.CompanyId);
+            self.CompanyId.subscribe(function (oldValue) {
                 //todo
-            }, self.VisOrder, "beforeChange");
-            self.VisOrder.subscribe(function (newValue) {
+            }, self.CompanyId, "beforeChange");
+            self.CompanyId.subscribe(function (newValue) {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
@@ -203,7 +203,22 @@ define([], function () {
                         myModel.Status(true);
                     }
                 }
-            }, self.VisOrder);
+            }, self.CompanyId);
+
+            //付费的客户公司
+            self.CompanyName = ko.observable(entity.CompanyName);
+            self.CompanyName.subscribe(function (oldValue) {
+                //todo
+            }, self.CompanyName, "beforeChange");
+            self.CompanyName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.CompanyName);
 
             //编码
             self.Code = ko.observable(entity.Code);
