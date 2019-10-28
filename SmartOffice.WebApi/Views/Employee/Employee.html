@@ -74,30 +74,30 @@
                                         </div>
 
                                         <!--<div class="row">
-                    <div class="row">
-                        <div class="col-md-6">
                             <div class="row">
-                                <div class="col-sm-2">
-                                    <label class="control-label">用户编码</label>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">用户编码</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="用户编码" data-bind="value:Employee.UserId,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="col-sm-10">
-                                    <input class="form-control input-text input-xs" type="text" placeholder="用户编码" data-bind="value:Employee.UserId,valueUpdate:'afterkeydown'" />
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">用户编码名称</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="用户编码名称" data-bind="value:Employee.UserName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="row">
-                                <div class="col-sm-2">
-                                    <label class="control-label">用户编码名称</label>
-                                </div>
-                                <div class="col-sm-10">
-                                    <input class="form-control input-text input-xs" type="text" placeholder="用户编码名称" data-bind="value:Employee.UserName,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
 
-                </div>-->
+                        </div>-->
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="col-md-4">
@@ -105,7 +105,7 @@
                                                         <label class="control-label">钉钉UserID</label>
                                                     </div>
                                                     <div class="col-sm-7">
-                                                        <input class="form-control input-text input-xs" type="text" placeholder="钉钉UserID" data-bind="value:Employee.DingDingId,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="钉钉UserID" data-bind="value:Employee.DingDingId,valueUpdate:'afterkeydown'" />
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4">
@@ -141,7 +141,7 @@
                                                         <label class="control-label">个人邮箱</label>
                                                     </div>
                                                     <div class="col-sm-7">
-                                                        <input class="form-control input-text input-xs" type="text" placeholder="个人邮箱" data-bind="value:Employee.Email,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="个人邮箱" data-bind="value:Employee.Email,valueUpdate:'afterkeydown'" />
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4">
@@ -176,7 +176,7 @@
                                                         <label class="control-label">国籍</label>
                                                     </div>
                                                     <div class="col-sm-7">
-                                                        <input class="form-control input-text input-xs" type="text" placeholder="国籍" data-bind="value:Employee.Country,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="国籍" data-bind="value:Employee.Country,valueUpdate:'afterkeydown'" />
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4">
@@ -241,7 +241,7 @@
                                                         <label class="control-label">证件类型</label>
                                                     </div>
                                                     <div class="col-sm-7">
-                                                        <input class="form-control input-text input-xs" type="text" placeholder="证件类型" data-bind="value:Employee.CardType,enable:Employee.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+                                                        <input class="form-control input-text input-xs" type="text" placeholder="证件类型" data-bind="value:Employee.CardType,valueUpdate:'afterkeydown'" />
                                                     </div>
                                                 </div>
                                                 <div class="col-md-4">
@@ -261,7 +261,7 @@
                                                     <div class="col-sm-7">
                                                         <div class="input-class">
                                                             <div class="input-class">
-                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1',
                                                        bindField:Employee.CardValidDate,bindTitle:'证件有效期'"></my-inputdatebox>
                                                             </div>
                                                         </div>
@@ -369,7 +369,7 @@
                                                     </div>
                                                     <div class="col-sm-7">
                                                         <div class="input-class">
-                                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2',
                                                        bindField:Employee.Birthday,bindTitle:'出生日期'"></my-inputdatebox>
                                                         </div>
                                                     </div>
@@ -486,7 +486,7 @@
                                                 </div>
                                                 <div class="col-sm-7">
                                                     <div class="input-class">
-                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3',
                                                        bindField:Employee.PartyDate,bindTitle:'入党时间'"></my-inputdatebox>
                                                     </div>
                                                 </div>
@@ -521,7 +521,7 @@
                                                 </div>
                                                 <div class="col-sm-7">
                                                     <div class="input-class">
-                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox4',
                                                        bindField:Employee.ResidentStartDate,bindTitle:'居住证办理日期'"></my-inputdatebox>
                                                     </div>
                                                 </div>
@@ -532,7 +532,7 @@
                                                 </div>
                                                 <div class="col-sm-7">
                                                     <div class="input-class">
-                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox5',
                                                        bindField:Employee.ResidentEndDate,bindTitle:'居住证截止日期'"></my-inputdatebox>
                                                     </div>
                                                 </div>
@@ -792,7 +792,7 @@
                                                 <div class="col-sm-7">
                                                     <!--<input class="form-control input-text input-xs" type="text" placeholder="体检证明附件" data-bind="value:Employee.PhysicalAttachment,valueUpdate:'afterkeydown'" />-->
                                                     <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Employee.PhysicalAttachment())"
-                            params="element:'HtmlStringTemplate-upload'
+                                                               params="element:'HtmlStringTemplate-upload'
                                                      ,title:'还款凭据'
                                                      ,autoClosedUploadForm:true
                                                      ,successCallback:uploadComplatedEvent">
@@ -830,7 +830,7 @@
                                                 </div>
                                                 <div class="col-sm-7">
                                                     <div class="input-class">
-                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox6',
                                                        bindField:Employee.StartDate,bindTitle:'入职日期'"></my-inputdatebox>
                                                     </div>
                                                 </div>
@@ -841,7 +841,7 @@
                                                 </div>
                                                 <div class="col-sm-7">
                                                     <div class="input-class">
-                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox7',
                                                        bindField:Employee.TermDate,bindTitle:'离职日期'"></my-inputdatebox>
                                                     </div>
                                                 </div>
@@ -874,7 +874,7 @@
                                                 </div>
                                                 <div class="col-sm-7">
                                                     <div class="input-class">
-                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox8',
                                                        bindField:Employee.OfficalStartDate,bindTitle:'转证日期'"></my-inputdatebox>
                                                     </div>
                                                 </div>
@@ -958,7 +958,7 @@
                                                 <div class="col-sm-7">
 
                                                     <div class="input-class">
-                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox9',
                                                        bindField:Employee.FirstWorkTime,bindTitle:'首次参加工作时间'"></my-inputdatebox>
                                                     </div>
                                                 </div>
@@ -968,7 +968,29 @@
                                                     <label class="control-label">汇报对象</label>
                                                 </div>
                                                 <div class="col-sm-7">
-                                                    <input class="form-control input-text input-xs" type="text" placeholder="汇报对象" data-bind="value:Employee.SuperiorId,valueUpdate:'afterkeydown'" />
+                                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="汇报对象" data-bind="value:Employee.SuperiorId,valueUpdate:'afterkeydown'" />-->
+                                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Employee.SuperiorId())}">
+                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                   ,bindField:Employee.SuperiorName
+                   ,bindTitle:'汇报对象'
+                   ,selectEvent:selectSuperiorNameEvent.bind(Employee,Employee,null)
+                   ,changedEvent:changeSuperiorNameEvent.bind(Employee,Employee)"></my-inputselectbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">岗位</label>
+                                                </div>
+                                                <div class="col-sm-7">
+
+                                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Employee.RoleId())}">
+        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                   ,bindField:Employee.JobTitle
+                   ,bindTitle:'岗位'
+                   ,selectEvent:selectJobTitleEvent.bind(Employee,Employee,null)
+                   ,changedEvent:changeJobTitleEvent.bind(Employee,Employee)"></my-inputselectbox>
+    </div>
                                                 </div>
                                             </div>
 
@@ -979,217 +1001,242 @@
 
                                 </div>
                             </div>
-                            </div>
+                        </div>
 
 
 
 
 
+                        <!--表格页签-->
+                        <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                            <li class="active">
+                                <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo-Edu">教育经历</a>
+                            </li>
+                            <li>
+                                <a href="#HtmlStringTemplate-Stages-tabinfo-Work">工作经历</a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <!--教育经历-->
+                            <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo-Edu" class="tab-pane fade in active">
+                                <div class="panel-tab">
 
-                            <div class="row">
 
-                                <div class="row">
-                                    <div class="row">
-                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                    
 
-                                    </div>
-                                    <hr />
-                                    <div id="HtmlStringTemplate-gridview" class="EmployeeLines-gridview">
-                                        <table>
-                                            <thead>
-                                                <tr>
-                                                    <th width="30">序号</th>
-                                                    <th width="100">专业</th>
-                                                    <th width="120">毕业院校</th>
-                                                    <th width="80">学历</th>
-                                                    <th width="100">学历号码</th>
-                                                    <th width="100">证书</th>
-                                                    <th width="100">证书附件</th>
-                                                    <th width="100">学历类型</th>
-                                                    <th width="100">入学时间</th>
-                                                    <th width="100">毕业时间</th>
+                                        <div class="row">
+                                            <div class="row">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
 
-                                                </tr>
-                                            </thead>
-                                            <tbody id="_tbody" data-bind="foreach:Employee.EmployeeEduLines">
-                                                <tr>
-                                                    <th width="30" data-bind="text:$index()+1"></th>
+                                            </div>
+                                            <hr />
+                                            <div id="HtmlStringTemplate-gridview" class="EmployeeLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">序号</th>
+                                                            <th width="100">专业</th>
+                                                            <th width="120">毕业院校</th>
+                                                            <th width="80">学历</th>
+                                                            <th width="100">学历号码</th>
+                                                            <th width="100">证书</th>
+                                                            <th width="100">证书附件</th>
+                                                            <th width="100">学历类型</th>
+                                                            <th width="100">入学时间</th>
+                                                            <th width="100">毕业时间</th>
 
-                                                    <td width="100">
-                                                        <input type="text" class="input-xs" data-bind="value:StudyWay,valueUpdate:'afterkeydown'" />
-                                                    </td>
-                                                    <td width="120">
-                                                        <input type="text" class="input-xs" data-bind="value:College,valueUpdate:'afterkeydown'" />
-                                                    </td>
-                                                    <td width="80">
-                                                        <input type="text" class="input-xs" data-bind="value:Academic,valueUpdate:'afterkeydown'" />
-                                                    </td>
-                                                    <td width="100">
-                                                        <input type="text" class="input-xs" data-bind="value:AcademicId,valueUpdate:'afterkeydown'" />
-                                                        
-                                                    </td>
-                                                    <td width="100">
-                                                        <input type="text" class="input-xs" data-bind="value:Certificate,valueUpdate:'afterkeydown'" />
-                                                    </td>
-                                                    <td width="100">
-                                                        <!--<input type="text" class="input-xs" data-bind="value:CertificateAttachment,valueUpdate:'afterkeydown'" />-->
-                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload1-'+($index()+1)},visible:Common.Utilities.isEmpty(CertificateAttachment())"
-                                                                   params="element:'HtmlStringTemplate-upload1-'+($index()+1)
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="_tbody" data-bind="foreach:Employee.EmployeeEduLines">
+                                                        <tr>
+                                                            <th width="30" data-bind="text:$index()+1"></th>
+
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:StudyWay,valueUpdate:'afterkeydown'" />
+                                                            </td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs" data-bind="value:College,valueUpdate:'afterkeydown'" />
+                                                            </td>
+                                                            <td width="80">
+                                                                <input type="text" class="input-xs" data-bind="value:Academic,valueUpdate:'afterkeydown'" />
+                                                            </td>
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:AcademicId,valueUpdate:'afterkeydown'" />
+
+                                                            </td>
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:Certificate,valueUpdate:'afterkeydown'" />
+                                                            </td>
+                                                            <td width="100">
+                                                                <!--<input type="text" class="input-xs" data-bind="value:CertificateAttachment,valueUpdate:'afterkeydown'" />-->
+                                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload1-'+($index()+1)},visible:Common.Utilities.isEmpty(CertificateAttachment())"
+                                                                           params="element:'HtmlStringTemplate-upload1-'+($index()+1)
                                                                            ,title:'上传证书'
                                                                            ,uploadType:'.pdf'
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
                                                                            ,enable:$parent.OrderDisable()===false">
-                                                        </my-upload>
-                                                    </td>
-                                                    <td width="100">
-                                                        <input type="text" class="input-xs" data-bind="value:AcademicType,valueUpdate:'afterkeydown'" />
-                                                    </td>
-                                                    <td width="100">
-                                                        <!--<input type="text" class="input-xs" data-bind="value:StartDate,valueUpdate:'afterkeydown'" />-->
-                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1-'+($index()+1)
+                                                                </my-upload>
+                                                            </td>
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:AcademicType,valueUpdate:'afterkeydown'" />
+                                                            </td>
+                                                            <td width="100">
+                                                                <!--<input type="text" class="input-xs" data-bind="value:StartDate,valueUpdate:'afterkeydown'" />-->
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1-'+($index()+1)
                                                                                  ,bindField:StartDate
                                                                                  ,bindTitle:'入学时间'
                                                                                  ,showMinute:true
                                                                                  ">
-                                                        </my-inputdatebox>
-                                                    </td>
-                                                    <td width="100">
-                                                        <!--<input type="text" class="input-xs" data-bind="value:EndDate,valueUpdate:'afterkeydown'" />-->
-                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1-'+($index()+1)
+                                                                </my-inputdatebox>
+                                                            </td>
+                                                            <td width="100">
+                                                                <!--<input type="text" class="input-xs" data-bind="value:EndDate,valueUpdate:'afterkeydown'" />-->
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1)
                                                                                  ,bindField:EndDate
                                                                                  ,bindTitle:'毕业时间'
                                                                                  ,showMinute:true
                                                                                  ">
-                                                    </td>
+                                                                </my-inputdatebox>
+                                                            </td>
 
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <div class="row">
-                                        <div class="row">
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent1">添加行</button>
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent1">删除行</button>
-
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                         </div>
-                                        <hr />
-                                        <div id="HtmlStringTemplate-gridview1" class="EmployeeLines-gridview">
-                                            <table>
-                                                <thead>
-                                                    <tr>
-                                                        <th width="30">序号</th>
-                                                        <th width="100">工号</th>
-                                                        <!--<th width="120">行号</th>
-                                <th width="80">顺序号</th>
-                                <th width="100">对象</th>
-                                <th width="100">数据版本</th>
-                                <th width="100">备注</th>-->
-                                                        <th width="100">公司名称</th>
-                                                        <th width="100">入职时间</th>
-                                                        <th width="100">离职时间</th>
+                                    
+                                </div>
+                                </div>
+                            <div id="HtmlStringTemplate-Stages-tabinfo-Work" class="tab-pane fade">
+                                        <div class="panel-tab">
 
-                                                        <th width="100">职位名称</th>
-                                                        <th width="100">离职原因</th>
+                                            <div class="row">
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent1">添加行</button>
+                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent1">删除行</button>
+
+                                            </div>
+                                            <hr />
+                                            <div id="HtmlStringTemplate-gridview1" class="EmployeeLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">序号</th>
+                                                            <th width="100">工号</th>
+                                                            <!--<th width="120">行号</th>
+                            <th width="80">顺序号</th>
+                            <th width="100">对象</th>
+                            <th width="100">数据版本</th>
+                            <th width="100">备注</th>-->
+                                                            <th width="100">公司名称</th>
+                                                            <th width="100">入职时间</th>
+                                                            <th width="100">离职时间</th>
+
+                                                            <th width="100">职位名称</th>
+                                                            <th width="100">离职原因</th>
 
 
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="_tbody" data-bind="foreach:Employee.EmployeeWorkingLines">
-                                                    <tr>
-                                                        <th width="30" data-bind="text:$index()+1"></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="_tbody" data-bind="foreach:Employee.EmployeeWorkingLines">
+                                                        <tr>
+                                                            <th width="30" data-bind="text:$index()+1"></th>
 
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:EmployeeId,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <!--<td width="120">
-                                    <input type="text" class="input-xs" data-bind="value:LineNum,valueUpdate:'afterkeydown'" />
-                                </td>
-                                <td width="80">
-                                    <input type="text" class="input-xs" data-bind="value:VisOrder,valueUpdate:'afterkeydown'" />
-                                </td>
-                                <td width="100">
-                                    <input type="text" class="input-xs" data-bind="value:ObjType,valueUpdate:'afterkeydown'" />
-                                </td>
-                                <td width="100">
-                                    <input type="text" class="input-xs" data-bind="value:Version,valueUpdate:'afterkeydown'" />
-                                </td>
-                                <td width="100">
-                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
-                                </td>-->
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:CompanyName,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:StartDate,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:EndDate,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:JobTitle,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:TermReason,valueUpdate:'afterkeydown'" />
-                                                        </td>
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:EmployeeId,valueUpdate:'afterkeydown'" />
+                                                            </td>
+                                                            <!--<td width="120">
+                                <input type="text" class="input-xs" data-bind="value:LineNum,valueUpdate:'afterkeydown'" />
+                            </td>
+                            <td width="80">
+                                <input type="text" class="input-xs" data-bind="value:VisOrder,valueUpdate:'afterkeydown'" />
+                            </td>
+                            <td width="100">
+                                <input type="text" class="input-xs" data-bind="value:ObjType,valueUpdate:'afterkeydown'" />
+                            </td>
+                            <td width="100">
+                                <input type="text" class="input-xs" data-bind="value:Version,valueUpdate:'afterkeydown'" />
+                            </td>
+                            <td width="100">
+                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                            </td>-->
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:CompanyName,valueUpdate:'afterkeydown'" />
+                                                            </td>
+                                                            <td width="100">
+                                                                <!--<input type="text" class="input-xs" data-bind="value:StartDate,valueUpdate:'afterkeydown'" />-->
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1)
+                                                                                 ,bindField:StartDate
+                                                                                 ,bindTitle:'入职时间'
+                                                                                 ,showMinute:true
+                                                                                 ">
+                                                                </my-inputdatebox>
+                                                            </td>
+                                                            <td width="100">
+                                                                <!--<input type="text" class="input-xs" data-bind="value:EndDate,valueUpdate:'afterkeydown'" />-->
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox4-'+($index()+1)
+                                                                                 ,bindField:EndDate
+                                                                                 ,bindTitle:'离职时间'
+                                                                                 ,showMinute:true
+                                                                                 ">
+                                                                </my-inputdatebox>
+                                                            </td>
 
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+
+
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:JobTitle,valueUpdate:'afterkeydown'" />
+                                                            </td>
+                                                            <td width="100">
+                                                                <input type="text" class="input-xs" data-bind="value:TermReason,valueUpdate:'afterkeydown'" />
+                                                            </td>
+
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
-
-
-                                </div>
-
-                                <!--<div class="row">
-            <div class="col-sm-1">
-                <label class="control-label">备注</label>
-            </div>
-            <div class="col-sm-11">
-                <textarea class="form-control input-xs" rows="4" data-bind="value:Employee.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
-            </div>
-        </div>-->
-
-                            </div>
-                        </div>
-                        <div class="row">
-
-                            <div class="col-sm-2">
-                                <div class="col-sm-5">
-                                    <label class="control-label">创建人</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Employee.Creator,disable:true">
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">创建时间</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Employee.CreateDate,disable:true">
-                                </div>
-                            </div>
-                            <div class="col-sm-2">
-                                <div class="col-sm-5">
-                                    <label class="control-label">修改人</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Employee.Updator,disable:true">
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">修改时间</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Employee.UpdateDate,disable:true">
-                                </div>
-                            </div>
                         </div>
                     </div>
+                                    <div class="row">
+
+                                        <div class="col-sm-2">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">创建人</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Employee.Creator,disable:true">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">创建时间</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Employee.CreateDate,disable:true">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div class="col-sm-5">
+                                                <label class="control-label">修改人</label>
+                                            </div>
+                                            <div class="col-sm-7">
+                                                <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Employee.Updator,disable:true">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">修改时间</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Employee.UpdateDate,disable:true">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                     </div>
             <div class="viewform-footer">
                 <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
