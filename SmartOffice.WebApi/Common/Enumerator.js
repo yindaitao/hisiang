@@ -328,4 +328,8 @@ var Enumerator = {
         { Code: "Second", Name: "8小时工作制" },
         { Code: "Third", Name: "灵活时段制" }
     ]),
+    emGooutType: ko.observableArray([
+        { Code: "Goout", Name: "外出" },
+        { Code: "BusinessTravel", Name: "出差" }
+    ]),
 }

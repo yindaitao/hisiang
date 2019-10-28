@@ -1,6 +1,7 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.WebApi;
 using SmartOffice.BusinessLogic;
+using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +9,7 @@ using System.Net;
 using System.Net.Http;
 using System.Web.Http;
 
-namespace SmartOffice.WebApi.Controllers.MagicBox.System
+namespace SmartOffice.WebApi.Controllers
 {
     /// <summary>
     /// 角色
@@ -29,6 +30,27 @@ namespace SmartOffice.WebApi.Controllers.MagicBox.System
                 var manager = new RoleManager();
                 var result= manager.GetRecords(request);
                 return result;
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Role/Save")]
+        public WebApiResponse Save(IList<Role> Entity)
+        {
+            try
+            {
+                var manager = new RoleManager();
+                return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
