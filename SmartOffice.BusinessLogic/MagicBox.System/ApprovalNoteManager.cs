@@ -645,6 +645,8 @@ group by BusinessType; ";
                 //写入审核记录
                 #region  Save Next ApproveNote
                 var approveNote = new ApprovalNote();
+                approveNote.CompanyId = Entity.CompanyId;
+                approveNote.CompanyName = Entity.CompanyName;
                 approveNote.ApproveType = Entity.ApproveType;
                 approveNote.Approver = stage.UserId;
                 approveNote.CreatorId = approveNote.Approver;
