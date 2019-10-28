@@ -133,12 +133,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Staff", "Staff", "{69AA744B-543F-4777-9408-BB4F1C9294E1}"
 	ProjectSection(SolutionItems) = preProject
-		DataStructures\Staff\Contract.xml = DataStructures\Staff\Contract.xml
 		DataStructures\Staff\Employee.xml = DataStructures\Staff\Employee.xml
 		DataStructures\Staff\Punish.xml = DataStructures\Staff\Punish.xml
 		DataStructures\Staff\Recruit.xml = DataStructures\Staff\Recruit.xml
 		DataStructures\Staff\RecruitRequest.xml = DataStructures\Staff\RecruitRequest.xml
 		DataStructures\Staff\Reward.xml = DataStructures\Staff\Reward.xml
+		DataStructures\Staff\StaffContract.xml = DataStructures\Staff\StaffContract.xml
 		DataStructures\Staff\Transfer.xml = DataStructures\Staff\Transfer.xml
 	EndProjectSection
 EndProject
