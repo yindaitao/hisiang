@@ -60,7 +60,7 @@ namespace MagicBox.BusinessLogic
         public WebApiResponse GetRecordsForCurrentUser(Criteria cri, int currentUserId)
         {
             var user = UserManager.GetUser(currentUserId);
-            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager && user.UserType != MagicBoxEnumerator.emUserType.UserManager)
             {
                 var lastCon = cri.Conditions.LastOrDefault();
                 if (lastCon != null) lastCon.Relationship = Relationship.AND;
@@ -84,7 +84,7 @@ namespace MagicBox.BusinessLogic
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             var user = UserManager.GetUser(currentUserId);
-            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager && user.UserType != MagicBoxEnumerator.emUserType.UserManager)
             {
                 if (request.type != RequestType.SearchApproved)
                 {

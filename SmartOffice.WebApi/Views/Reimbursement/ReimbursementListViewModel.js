@@ -184,7 +184,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetReimbursements",
+                        url: "api/Reimbursement/GetRecords",
                         model: myReimbursementModel.Reimbursement,
                         models: self.ReimbursementList,
                         data: {
@@ -207,7 +207,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetReimbursements",
+                        url: "api/Reimbursement/GetRecords",
                         model: myReimbursementModel.Reimbursement,
                         models: self.ReimbursementList,
                         data: {

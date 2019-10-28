@@ -172,7 +172,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                     //self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.BorrowRequestListGridView.dataLoading({
-                        url: "api/BorrowRequest/GetBorrowRequest",
+                        url: "api/BorrowRequest/GetRecords",
                         model: myBorrowRequestModel.BorrowRequest,
                         models: self.BorrowRequestList,
                         data: {
@@ -194,7 +194,7 @@ define(['Enumerator', 'BorrowRequestModel', 'BorrowRequestViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.BorrowRequestListGridView.dataLoading({
-                        url: "api/BorrowRequest/GetBorrowRequest",
+                        url: "api/BorrowRequest/GetRecords",
                         model: myBorrowRequestModel.BorrowRequest,
                         models: self.BorrowRequestList,
                         data: {
