@@ -1,6 +1,7 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.WebApi;
 using SmartOffice.BusinessLogic;
+using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,5 +32,27 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/AccountingCompany/Save")]
+        public WebApiResponse Save(AccountingCompany Entity)
+        {
+            try
+            {
+                var manager = new AccountingCompanyManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
     }
 }

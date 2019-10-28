@@ -7,11 +7,10 @@
         AccountingCompanyViewModel: "Views/AccountingCompany/AccountingCompanyViewModel"
     }
 });
-define(['Enumerator', 'AccountingCompanyModel', 'HolidayTypeViewModel'],
-    function (Enumerator, AccountingCompanyModel, HolidayTypeViewModel) {
+define(['Enumerator', 'AccountingCompanyModel', 'AccountingCompanyViewModel'],
+    function (Enumerator, AccountingCompanyModel, AccountingCompanyViewModel) {
         var AccountingCompanyListViewModel = function (app, options) {
             var self = this;
-
             //模块信息
             self.myName = "AccountingCompanyListInfo";
 
