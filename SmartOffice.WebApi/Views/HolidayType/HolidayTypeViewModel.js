@@ -116,7 +116,6 @@ define(['Enumerator', 'HolidayTypeModel'],
                 bindUIModel.OrganizationCode(app.user.organization());
                 bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
-                debugger
                 bindUIModel.CompanyName(app.user.companyname());
             };
 

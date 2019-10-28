@@ -669,7 +669,21 @@ namespace SmartOffice
             BusinessTravel,
 
         }
+        /// <summary>
+        /// 报表类型
+        /// </summary>
+        public enum emReportType
+        {
 
+            [Value("D")]
+            [Description("单据")]
+            Document,
+
+            [Value("R")]
+            [Description("报表")]
+            Report,
+
+        }
     }
 }
 

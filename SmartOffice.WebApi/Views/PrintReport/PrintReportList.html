@@ -1,0 +1,84 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">记账公司列表</h4>
+                </div>
+
+                <div class="viewform-body">
+                    <div class="PrintReportList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
+                                            ,searchEvent:searchEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
+                        <hr>
+
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="PrintReportList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="23">
+                                                <input type="checkbox">
+                                            </th>
+                                            <th width="100" data-field="ReportId">报表Id</th>
+                                            <th width="120" data-field="DocType">单据类型</th>
+                                            <th width="100" data-field="DocDscr">单据描述</th>
+                                            <th width="120" data-field="ReportSQL">报表SQL</th>
+                                            <th width="100" data-field="ReportPath">文件名</th>
+                                            <th width="80" data-field="Activated" data-emtype="Yes" data-emname="emYesOrNo">可用</th>
+                                            <th width="80" data-field="Creator">创建人</th>
+                                            <th width="80" data-field="CreateDate">创建时间</th>
+                                            <th width="80" data-field="Updator">修改人</th>
+                                            <th width="80" data-field="UpdateDate">修改时间</th>
+                                            <th width="100" data-field="Remarks">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:PrintReportList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <th width="23">
+                                                <input type="checkbox" data-bind="checked:Choosed">
+                                            </th>
+                                            <td width="100">
+                                                <a href="#" data-bind="text:ReportId,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="100" data-bind="text:DocType"></td>
+                                            <td width="120" data-bind="text:DocDscr"></td>
+                                            <td width="120" data-bind="text:ReportSQL"></td>
+                                            <td width="120" data-bind="text:ReportPath"></td>
+                                            <td width="80">
+                                                <select class="form-control input-xs" disabled="disabled"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
+                                            </td>
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="60" data-bind="text:CreateDate"></td>
+                                            <td width="60" data-bind="text:Updator"></td>
+                                            <td width="60" data-bind="text:UpdateDate"></td>
+                                            <th width="100" data-bind="text:Remarks"></th>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

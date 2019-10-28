@@ -545,6 +545,11 @@
     <Content Include="Views\MeetingRoom\MeetingRoomList.html" />
     <Content Include="Views\MeetingRoom\MeetingRoomListViewModel.js" />
     <Content Include="Views\Models\WriteOffForBorrowModel.js" />
+    <Content Include="Views\PrintReport\PrintReport.css" />
+    <Content Include="Views\PrintReport\PrintReport.html" />
+    <Content Include="Views\PrintReport\PrintReportList.html" />
+    <Content Include="Views\PrintReport\PrintReportListViewModel.js" />
+    <Content Include="Views\PrintReport\PrintReportViewModel.js" />
     <Content Include="Views\RepaymentRequest\RepaymentRequest.css" />
     <Content Include="Views\RepaymentRequest\RepaymentRequest.html" />
     <Content Include="Views\RepaymentRequest\RepaymentRequestList.html" />
@@ -698,6 +703,7 @@
     <Compile Include="Controllers\MagicBox.System\RoleController.cs" />
     <Compile Include="Controllers\PettyCashDetailsController.cs" />
     <Compile Include="Controllers\PettyCashController.cs" />
+    <Compile Include="Controllers\PrintReportController.cs" />
     <Compile Include="Controllers\ScheduleController.cs" />
     <Compile Include="Controllers\WorkRecordController.cs" />
     <Compile Include="Controllers\WriteOffForBorrowController.cs" />
