@@ -1,0 +1,27 @@
+﻿.ScheduleList {
+    width: 800px;
+}
+
+/*表格大小*/
+.ScheduleList-gridview {
+    height: 250px;
+}
+
+/*窗体大小*/
+.Schedule-frame {
+    width: 800px;
+    height: 270px;
+}
+
+.Schedule-panel-tab {
+    height: 185px;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+}
+
+.ScheduleLine-gridview{
+    height:141px;
+}
+

@@ -329,4 +329,10 @@ var Enumerator = {
         { Code: "General", Name: "正常打卡" },
         { Code: "Repair", Name: "补打" }
     ]),
+    //打卡类型
+    emWorkType: ko.observableArray([
+        { Code: "First", Name: "固定工作时间" },
+        { Code: "Second", Name: "8小时工作制" },
+        { Code: "Third", Name: "灵活时段制" }
+    ]),
 }
