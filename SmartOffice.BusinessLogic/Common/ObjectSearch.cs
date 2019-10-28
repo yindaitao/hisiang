@@ -1,6 +1,5 @@
 ﻿using MagicBox.Common.WebApi;
 using MagicBox.Core;
-using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -75,7 +74,6 @@ namespace MagicBox.BusinessLogic
             return response;
         }
 
-
         /// <summary>
         /// 根据当前用户获取数据
         /// </summary>
@@ -85,7 +83,22 @@ namespace MagicBox.BusinessLogic
         public WebApiResponse GetRecordsForCurrentUser(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            return GetRecordsForCurrentUser(cri, currentUserId);
+            var user = UserManager.GetUser(currentUserId);
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
+            {
+                if (request.type != RequestType.SearchApproved)
+                {
+                    var lastCon = cri.Conditions.LastOrDefault();
+                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                    var con = cri.Conditions.New();
+                    con.FieldName = "CreatorId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = currentUserId;
+                    con.Relationship = Relationship.AND;
+                }
+            }
+            var response = Search(cri);
+            return response;
         }
 
     }

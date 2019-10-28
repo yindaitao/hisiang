@@ -50,7 +50,7 @@ namespace SmartOffice.Models
         /// 基础单据
         /// </summary>
         System.String  BaseEntry { get; set; }
-        
+
         /// <summary>
         /// 费用类型Code
         /// </summary>
@@ -105,7 +105,17 @@ namespace SmartOffice.Models
         /// 使用人名称
         /// </summary>
         System.String  UserName { get; set; }
-        
+
+        /// <summary>
+        /// 费用车辆Code
+        /// </summary>
+        System.String VehicleCode { get; set; }
+
+        /// <summary>
+        /// 费用车辆名称
+        /// </summary>
+        System.String VehicleName { get; set; }
+
         /// <summary>
         /// 金额数量管理
         /// </summary>

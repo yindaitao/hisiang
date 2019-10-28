@@ -227,7 +227,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BaseEntry"); }
             set { this.SetPropertyValue<System.String>("BaseEntry", value); }
         }
-        
+
+        /// <summary>
+        /// 基础单据描述
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseDescription", DbType = typeof(String), IsLink = true, LinkTable = "Reimbursement", ShowField = "Remarks", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String BaseDescription
+        {
+            get { return this.GetPropertyValue<System.String>("BaseDescription"); }
+            set { this.SetPropertyValue<System.String>("BaseDescription", value); }
+        }
+
         /// <summary>
         /// 单据日期
         /// </summary>

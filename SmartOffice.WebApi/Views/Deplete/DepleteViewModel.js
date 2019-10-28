@@ -616,7 +616,8 @@ define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
                                         { name: "DocDate", description: "报销日期", width: 100 },
                                         { name: "InvCompanyName", description: "所属公司", width: 100 },
                                         { name: "InvOrganizationName", description: "所属部门", width: 100 },
-                                        { name: "Creator", description: "创建人", width: 100 }
+                                        { name: "Creator", description: "创建人", width: 100 },
+                                        { name: "Remarks", description: "备注", width: 100 }
 
                                     ]
                                 },
@@ -633,6 +634,7 @@ define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
                                     myself.InvCompanyName = ko.observable(entity.InvCompanyName);
                                     myself.InvOrganizationName = ko.observable(entity.InvOrganizationName);
                                     myself.Creator = ko.observable(entity.Creator);
+                                    myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -641,6 +643,7 @@ define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.BaseType(selectedData.ObjectType);
                                     obj.BaseEntry(selectedData.DocEntry);
+                                    obj.BaseDescription(selectedData.Remarks);
                                     obj.Amount(selectedData.OpenReimbursementAmount);
                                     obj.OpenAmount(obj.Amount());
                                     obj.CostTypeCode(selectedData.CostTypeCode);
@@ -650,6 +653,7 @@ define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.BaseType(null);
                                         obj.BaseEntry(null);
+                                        obj.BaseDescription(null);
                                         obj.CostTypeCode(null);
                                         obj.CostTypeName(null);
                                         obj.Amount(null);
@@ -669,6 +673,7 @@ define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.BaseType(null);
                                 obj.BaseEntry(null);
+                                obj.BaseDescription(null);
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
                                 obj.Amount(null);
@@ -697,6 +702,7 @@ define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
                                 if (response.RecordCount === 1) {
                                     obj.BaseType(response.data[0].ObjectType);
                                     obj.BaseEntry(response.data[0].DocEntry);
+                                    obj.BaseDescription(response.data[0].Remarks);
                                     obj.Amount(response.data[0].OpenReimbursementAmount);
                                     obj.OpenAmount(obj.Amount());
                                     obj.CostTypeName(response.data[0].CostTypeCode);
@@ -707,6 +713,7 @@ define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
                             } else {
                                 obj.BaseType(null);
                                 obj.BaseEntry(null);
+                                obj.BaseDescription(null);
                                 obj.CostTypeCode(null);
                                 obj.CostTypeName(null);
                                 obj.Amount(null);

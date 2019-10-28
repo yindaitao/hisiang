@@ -92,18 +92,21 @@
 
                                     <div class="row">
                                         <div class="col-sm-2">
-                                            <label class="control-label">报销单</label>
+                                            <label class="control-label">消耗单</label>
                                         </div>
                                         <div class="col-sm-5">
                                             <div class="input-class">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:DepleteDetails.BaseEntry
-                                                                   ,bindTitle:'报销单'
+                                                                   ,bindTitle:'消耗单'
                                                                    ,selectEvent:selectBaseEntryEvent.bind(DepleteDetails,DepleteDetails,null)
                                                                    ,changedEvent:changeBaseEntryEvent.bind(DepleteDetails,DepleteDetails)
                                                                    ,enable:OrderDisable()===false">
                                                 </my-inputselectbox>
                                             </div>
+                                        </div>
+                                        <div class="col-sm-5">
+                                            <input class="form-control input-text input-xs" type="text" disabled placeholder="报销单" data-bind="value:DepleteDetails.BaseDescription" />
                                         </div>
                                     </div>
                                     <div class="row">
@@ -179,6 +182,36 @@
                                                                    ,enable:OrderDisable()===false">
                                                 </my-inputselectbox>
                                             </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">使用人</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-User'
+                                                                ,bindField:DepleteDetails.UserName
+                                                                ,bindTitle:'使用人'
+                                                                ,selectEvent:selectUserEvent.bind(DepleteDetails,DepleteDetails,null)
+                                                                ,changedEvent:changeUserEvent.bind(DepleteDetails,DepleteDetails)
+                                                               ,enable:OrderDisable()===false">
+                                            </my-inputselectbox>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">使用车辆</label>
+                                        </div>
+                                        <div class="col-sm-10">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VehicleName'
+                                                                ,bindField:DepleteDetails.VehicleName
+                                                                ,bindTitle:'使用车辆'
+                                                                ,selectEvent:selectVehicleEvent.bind(DepleteDetails,DepleteDetails,null)
+                                                                ,changedEvent:changeVehicleEvent.bind(DepleteDetails,DepleteDetails)
+                                                               ,enable:OrderDisable()===false">
+                                            </my-inputselectbox>
                                         </div>
                                     </div>
                                 </div>
