@@ -27,7 +27,8 @@
         GooutListViewModel: "Views/Goout/GooutListViewModel",
         HolidayScheduleListViewModel: "Views/HolidaySchedule/HolidayScheduleListViewModel",
         WorkRecordListViewModel: "Views/WorkRecord/WorkRecordListViewModel",
-        EmployeeListViewModel: "Views/Employee/EmployeeListViewModel"
+        EmployeeListViewModel: "Views/Employee/EmployeeListViewModel",
+        ScheduleListViewModel: "Views/Schedule/ScheduleListViewModel"
     }
 });
 define([
@@ -57,6 +58,7 @@ define([
     'HolidayScheduleListViewModel',
     'WorkRecordListViewModel',
     'EmployeeListViewModel',
+    'ScheduleListViewModel',
     'Views/Common.js'
 
 ], function (
@@ -85,7 +87,8 @@ define([
     GooutListViewModel,
     HolidayScheduleListViewModel,
     WorkRecordListViewModel,
-    EmployeeListViewModel
+    EmployeeListViewModel,
+    ScheduleListViewModel
 ) {
         return new function () {
             var self = this;
@@ -415,6 +418,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/Employee/EmployeeList.html",
                             factory: EmployeeListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "ScheduleList":
+                        //人员主数据
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Schedule/ScheduleList.html",
+                            factory: ScheduleListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }
