@@ -345,49 +345,51 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
             //漏斗选择字段
             {
 
-                /////////////所属公司/////////////////////////////////////////////////////////
+                /////////////记账公司/////////////////////////////////////////////////////////
                 {
-                    //获取执行人
-                    self.selectOrganizationNameEvent = function (line, conditions) {
+                    //记账公司
+                    self.selectCompanyEvent = function (obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" },
                             ];
-                            //if (conditions) {
-                            //    conds = conditions;
-                            //}
+                            if (conditions) {
+                                conds = conditions;
+                            }
                             var args = {
-                                url: "api/Organization/GetOrganizations",
+                                url: "api/AccountingCompany/GetRecords",
                                 isSingle: true,
-                                title: "所属公司",
-                                searchField: "名称",
-                                primaryKey: "InvCompanyName",
+                                title: "记账公司",
+                                searchField: "记账公司名称",
+                                primaryKey: "ACName",
                                 init: {
                                     fields: [
-                                        { name: "InvCompanyId", description: "公司编码", width: 80 },
-                                        { name: "InvCompanyName", description: "公司名称", width: 250 }
+                                        { name: "ShortName", description: "简称", width: 100 },
+                                        { name: "ACName", description: "记账公司名称", width: 250 },
+                                        { name: "FSType", description: "财务系统", width: 100 }
                                     ]
                                 },
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.InvCompanyId = ko.observable(entity.Code);
-                                    myself.InvCompanyName = ko.observable(entity.Name);
+                                    myself.ACCode = ko.observable(entity.ACCode);
+                                    myself.ACName = ko.observable(entity.ACName);
+                                    myself.ShortName = ko.observable(entity.ShortName);
+                                    myself.FSType = ko.observable(entity.FSType);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    self.Borrow.InvCompanyId(selectedData.InvCompanyId);
-                                    self.Borrow.InvCompanyName(selectedData.InvCompanyName);
+                                    obj.InvCompanyId(selectedData.ACCode);
+                                    obj.InvCompanyName(selectedData.ACName);
                                 },
                                 noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.InvCompanyId(null);
+                                        obj.InvCompanyName(null);
+                                    }
                                 }
                             };
                             Common.ChooseFormList.show(app, args);
@@ -396,13 +398,18 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                         }
                     };
 
-                    //执行人的值改变时触发
-                    self.changeOrganizationNameEvent = function (line, value) {
+                    //值改变时触发
+                    self.changeCompanyEvent = function (obj, value) {
                         try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
+                                return;
+                            }
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "InvCompanyName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "ACName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
@@ -412,17 +419,17 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                     Conditions: conditions,
                                 },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.InvCompanyId(response.data[0].InvCompanyId);
-                                    line.InvCompanyName(response.data[0].InvCompanyName);
+                                    obj.InvCompanyId(response.data[0].ACCode);
+                                    obj.InvCompanyName(response.data[0].ACName);
                                 } else {
-                                    self.selectOrganizationNameEvent(line, conditions)
+                                    self.selectCompanyEvent(obj, conditions);
                                 }
                             } else {
-                                line.InvCompanyId(null);
-                                line.InvCompanyName(null);
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
