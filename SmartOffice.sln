@@ -76,7 +76,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 		DataStructures\MagicBox.System\Organization.xml = DataStructures\MagicBox.System\Organization.xml
 		DataStructures\MagicBox.System\PrintReport.xml = DataStructures\MagicBox.System\PrintReport.xml
 		DataStructures\MagicBox.System\Report.xml = DataStructures\MagicBox.System\Report.xml
-		DataStructures\MagicBox.System\Role.xml = DataStructures\MagicBox.System\Role.xml
 		DataStructures\MagicBox.System\User.xml = DataStructures\MagicBox.System\User.xml
 		DataStructures\MagicBox.System\WMTemplate.xml = DataStructures\MagicBox.System\WMTemplate.xml
 	EndProjectSection
@@ -114,6 +113,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Attendance", "Attendance", 
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Attendance\ExtraWork.xml = DataStructures\Attendance\ExtraWork.xml
 		DataStructures\Attendance\Goout.xml = DataStructures\Attendance\Goout.xml
+		DataStructures\Attendance\HolidayDelay.xml = DataStructures\Attendance\HolidayDelay.xml
 		DataStructures\Attendance\HolidaySchedule.xml = DataStructures\Attendance\HolidaySchedule.xml
 		DataStructures\Attendance\HolidayType.xml = DataStructures\Attendance\HolidayType.xml
 		DataStructures\Attendance\Leave.xml = DataStructures\Attendance\Leave.xml
@@ -129,6 +129,17 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF
 		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
 		DataStructures\Views\WriteOffForBorrow.sql = DataStructures\Views\WriteOffForBorrow.sql
 		DataStructures\Views\WriteOffForBorrow.xml = DataStructures\Views\WriteOffForBorrow.xml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Staff", "Staff", "{69AA744B-543F-4777-9408-BB4F1C9294E1}"
+	ProjectSection(SolutionItems) = preProject
+		DataStructures\Staff\Contract.xml = DataStructures\Staff\Contract.xml
+		DataStructures\Staff\Employee.xml = DataStructures\Staff\Employee.xml
+		DataStructures\Staff\Punish.xml = DataStructures\Staff\Punish.xml
+		DataStructures\Staff\Recruit.xml = DataStructures\Staff\Recruit.xml
+		DataStructures\Staff\RecruitRequest.xml = DataStructures\Staff\RecruitRequest.xml
+		DataStructures\Staff\Reward.xml = DataStructures\Staff\Reward.xml
+		DataStructures\Staff\Transfer.xml = DataStructures\Staff\Transfer.xml
 	EndProjectSection
 EndProject
 Global
@@ -164,6 +175,7 @@ Global
 		{101D5D9B-F2D4-4F32-A353-DEB5A2128796} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
 		{47DED581-1C90-4047-9D37-2E3E2D6E2F7A} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
 		{442715BF-41E4-4A07-B92D-10E2344E0E68} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
+		{69AA744B-543F-4777-9408-BB4F1C9294E1} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {666CEBB7-804C-4C55-83FC-7CFACC6C4C2A}
