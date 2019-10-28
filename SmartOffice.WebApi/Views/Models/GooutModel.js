@@ -458,7 +458,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Attachment);
+            }, self.Attachment);
+
+            //单据编码
+            self.GooutType = ko.observable(entity.GooutType);
+            self.GooutType.subscribe(function (oldValue) {
+                //todo
+            }, self.GooutType, "beforeChange");
+            self.GooutType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.GooutType);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

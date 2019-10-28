@@ -628,21 +628,6 @@ namespace SmartOffice
             [Value("M")]
             [Description("月")]
             Month,
-        }
-
-        public enum emGooutDate
-        {
-            [Value("D")]
-            [Description("天")]
-            Day,
-
-            [Value("W")]
-            [Description("周")]
-            Week,
-
-            [Value("M")]
-            [Description("月")]
-            Month,
 
             [Value("Y")]
             [Description("年")]
@@ -666,6 +651,22 @@ namespace SmartOffice
             [Value("O")]
             [Description("其他来源")]
             Other,
+
+        }
+
+        /// <summary>
+        /// 类型描述
+        /// </summary>
+        public enum emGooutType
+        {
+
+            [Value("G")]
+            [Description("外出")]
+            Goout,
+
+            [Value("B")]
+            [Description("出差")]
+            BusinessTravel,
 
         }
 

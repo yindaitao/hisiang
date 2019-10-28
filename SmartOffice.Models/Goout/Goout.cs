@@ -249,7 +249,20 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("ApproveNoteEntry"); }
             set { this.SetPropertyValue<System.Int32?>("ApproveNoteEntry", value); }
         }
-        
+
+        /// <summary>
+        /// 请假时长文字
+        /// </summary>
+
+
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "GooutType", DbType = typeof(String), DefaultValue = "D")]
+        public Enumerator.emGooutType GooutType
+        {
+            get { return this.GetPropertyValue<Enumerator.emGooutType>("GooutType"); }
+            set { this.SetPropertyValue<Enumerator.emGooutType>("GooutType", value); }
+        }
+
         /// <summary>
         /// 开始时间
         /// </summary>
@@ -290,10 +303,10 @@ namespace SmartOffice.Models
 
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "GooutHoursText", DbType = typeof(String), DefaultValue = "D")]
-        public Enumerator.emGooutDate GooutHoursText
+        public Enumerator.emLeaveDate GooutHoursText
         {
-            get { return this.GetPropertyValue<Enumerator.emGooutDate>("GooutHoursText"); }
-            set { this.SetPropertyValue<Enumerator.emGooutDate>("GooutHoursText", value); }
+            get { return this.GetPropertyValue<Enumerator.emLeaveDate>("GooutHoursText"); }
+            set { this.SetPropertyValue<Enumerator.emLeaveDate>("GooutHoursText", value); }
         }
 
         /// <summary>

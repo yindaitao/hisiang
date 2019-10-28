@@ -59,7 +59,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 外出时长文字
         /// </summary>
-        Enumerator.emGooutDate GooutHoursText { get; set; }
+        Enumerator.emLeaveDate GooutHoursText { get; set; }
 
         /// <summary>
         /// 外出事由
@@ -70,6 +70,12 @@ namespace SmartOffice.Models
         /// 附件
         /// </summary>
         System.String Attachment { get; set; }
+
+
+        /// <summary>
+        /// 类型描述
+        /// </summary>
+        Enumerator.emGooutType GooutType { get; set; }
 
         #endregion
         #region Collection

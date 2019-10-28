@@ -303,20 +303,13 @@ var Enumerator = {
         { Code: "Hour", Name: "小时" },
         { Code: "Day", Name: "天" },
         { Code: "Week", Name: "周" },
-        { Code: "Month", Name: "月" }
+        { Code: "Month", Name: "月" },
+        { Code: "Year", Name: "年" }
     ]),
     //请假单位
     emExtraWorkType: ko.observableArray([
         { Code: "Actucl", Name: "按实际加班时长计算" },
         { Code: "Fixed", Name: "按固定加班时长计算" }
-    ]),
-    //请假单位
-    emGooutDate: ko.observableArray([
-
-        { Code: "Day", Name: "天" },
-        { Code: "Week", Name: "周" },
-        { Code: "Month", Name: "月" },
-        { Code: "Year", Name: "年" }
     ]),
     //数据来源
     emDataFrom: ko.observableArray([

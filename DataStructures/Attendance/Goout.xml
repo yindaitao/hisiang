@@ -53,12 +53,18 @@
       </Field>
       <Field Name="ApproveComments" Description="审批意见" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="ApproveNoteEntry" Description="审批流水号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
+      <Field Name="GooutType" Description="类型描述" DbType="char" PSize="1" SSize="" DefaultValue="G" PropertyName="GooutType" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emGooutType" Description="外出类型">
+          <ValidValue Name="Goout" Value="G" Description="外出"/>
+          <ValidValue Name="BusinessTravel" Value="B" Description="出差"/>
+        </ValidDataType>
+      </Field>
       <Field Name="BeginDate" Description="开始时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="EndDate" Description="结束时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Hours" Description="外出时长" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="GooutHoursText" Description="外出时长文字" DbType="char" PSize="1" SSize="" DefaultValue="D" PropertyName="GooutHoursText" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emGooutDate" Description="请假单位">
+      <Field Name="GooutHoursText" Description="外出时长文字" DbType="char" PSize="1" SSize="" DefaultValue="H" PropertyName="GooutHoursText" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emLeaveDate" Description="请假单位">
+          <ValidValue Name="Hour" Value="H" Description="小时"/>
           <ValidValue Name="Day" Value="D" Description="天"/>
           <ValidValue Name="Week" Value="W" Description="周"/>
           <ValidValue Name="Month" Value="M" Description="月"/>
