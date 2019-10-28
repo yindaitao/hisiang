@@ -21,6 +21,7 @@
         firstPageViewModel: "/firstPage/firstPage",
         CompanyListViewModel: "/MagicBox.System/Company/CompanyListViewModel",
         AlertMessageListModel: "/MagicBox.System/AlertMessage/AlertMessageListModel",
+        RoleListViewModel: "/MagicBox.System/Role/RoleListViewModel",
         /*=====================================================================================*/
         router: "router"
     }
@@ -29,13 +30,13 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
     , 'ReportManager', 'ReportEditor', 'ReportViewer', 'InitializeViewModel', 'Debug',
     /*=====================================================================================*/
     "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
-    "ChatViewModel", "firstPageViewModel", "CompanyListViewModel","AlertMessageListModel"
+    "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "AlertMessageListModel","RoleListViewModel"
 ],
     function (Layout, MagicBoxGridview, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
         , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,
-        ChatViewModel, firstPageViewModel, CompanyListViewModel, AlertMessageListModel
+        ChatViewModel, firstPageViewModel, CompanyListViewModel, AlertMessageListModel, RoleListViewModel
     ) {
         return function Platform(app) {
             var self = this;
@@ -236,7 +237,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                             });
                             break;
                         case "AlertMessageList":
-                            //公司
+                            //警报
                             app.register({
                                 modelId: modelId,
                                 modelType: ModelCode,
@@ -247,7 +248,18 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                 }
                             });
                             break;
-
+                        case "RoleList":
+                            //公司
+                            app.register({
+                                modelId: modelId,
+                                modelType: ModelCode,
+                                htmlURL: "MagicBox.System/Role/RoleList.html",
+                                factory: RoleListViewModel,
+                                initialize: function (mySelf) {
+                                    mySelf.initialize();
+                                }
+                            });
+                            break;
                         default:
                             router.register(app, modelId, ModelCode);
                             break;

@@ -65,6 +65,16 @@ define(['Enumerator', 'ExtraWorkModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         if (flagData() === true) {
+                            if (self.ExtraWork.Canceled() === "No" && self.ExtraWork.Closed() === "No"
+                                && ((self.ExtraWork.Approve() === "Yes"
+                                && self.ExtraWork.ApproveStatus() === "Rejected")
+                                || self.ExtraWork.Approve() === "No"
+                                || self.ExtraWork.UIStatus() === "New")//进入审核并且示被拒绝
+                            ) {
+                                self.OrderDisable(false);
+                            } else {
+                                self.OrderDisable(true);
+                            }
                             app.loading(false);
                         }
                         else {
@@ -229,6 +239,18 @@ define(['Enumerator', 'ExtraWorkModel'],
                     }
                 };
             }
+
+            //审批过程
+            self.approveProcessEvent = function () {
+                try {
+                    var criteria = {
+                        approveNoteEntry: self.ExtraWork.ApproveNoteEntry()
+                    };
+                    Common.BusinessLogic.approveFlow(criteria);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
         
         };
         return ExtraWorkViewModel;

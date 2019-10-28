@@ -21,7 +21,23 @@ define([], function () {
             var self = this;
 
             self.Status = ko.observable(false);
-            
+
+            //复选框
+            self.Choosed = ko.observable(entity.Choosed);
+            self.Choosed.subscribe(function (oldValue) {
+                //todo
+            }, self.Choosed, "beforeChange");
+            self.Choosed.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Choosed);
+
+
             //单据编号
             self.DocEntry = ko.observable(entity.DocEntry);
             self.DocEntry.subscribe(function (oldValue) {
@@ -52,13 +68,12 @@ define([], function () {
                 }
             }, self.DocNum);
 
-
             //对象
-            self.ObjType = ko.observable(entity.ObjType);
-            self.ObjType.subscribe(function (oldValue) {
+            self.ObjectType = ko.observable(entity.ObjectType);
+            self.ObjectType.subscribe(function (oldValue) {
                 //todo
-            }, self.ObjType, "beforeChange");
-            self.ObjType.subscribe(function (newValue) {
+            }, self.ObjectType, "beforeChange");
+            self.ObjectType.subscribe(function (newValue) {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
@@ -66,7 +81,7 @@ define([], function () {
                         myModel.Status(true);
                     }
                 }
-            }, self.ObjType);
+            }, self.ObjectType);
 
             //创建人Id
             self.CreatorId = ko.observable(entity.CreatorId);
@@ -203,7 +218,7 @@ define([], function () {
                 }
             }, self.CompanyName);
 
-            //部门编码
+            //部门代码
             self.OrganizationCode = ko.observable(entity.OrganizationCode);
             self.OrganizationCode.subscribe(function (oldValue) {
                 //todo
@@ -263,7 +278,7 @@ define([], function () {
                 }
             }, self.Closed);
 
-            //单据审批状态
+            //单据状态
             self.DocStatus = ko.observable(entity.DocStatus);
             self.DocStatus.subscribe(function (oldValue) {
                 //todo
@@ -309,7 +324,7 @@ define([], function () {
             }, self.Approve);
 
             //审批状态
-            self.ApproveStatus = ko.observable(entity.Approve);
+            self.ApproveStatus = ko.observable(entity.ApproveStatus);
             self.ApproveStatus.subscribe(function (oldValue) {
                 //todo
             }, self.ApproveStatus, "beforeChange");
