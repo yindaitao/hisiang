@@ -377,9 +377,9 @@ define(['Enumerator', 'EmployeeModel'],
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.CostTypeCode(null);
-                                        obj.CostTypeName(null);
-                                        obj.IsPettyCash(null);
+                                        //obj.CostTypeCode(null);
+                                        //obj.CostTypeName(null);
+                                        //obj.IsPettyCash(null);
                                     }
                                 }
                             };
@@ -544,6 +544,183 @@ define(['Enumerator', 'EmployeeModel'],
                             app.message(e);
                         } finally {
                             app.loading(false);
+                        }
+                    }
+                }
+
+                /////////////用户编码/////////////////////////////////////////////////////////
+                
+                {
+                    //用户编码
+                    self.selectUserEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/User/GetUsers",
+                                isSingle: true,
+                                title: "用户编码",
+                                searchField: "用户编码",
+                                primaryKey: "UserName",
+                                init: {
+                                    fields: [
+                                        { name: "UserCode", description: "用户编码", width: 80 },
+                                        { name: "UserName", description: "用户名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.UserCode = ko.observable(entity.UserCode);
+                                    myself.UserName = ko.observable(entity.UserName);
+                                    //myself.Type = ko.observable(entity.Type);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.UserId(selectedData.UserCode);
+                                    obj.UserName(selectedData.UserName);
+                                    //if (selectedData.Type === "BackupCash") {
+                                    //    obj.IsPettyCash("Yes");
+                                    //} else {
+                                    //    obj.IsPettyCash("No");
+                                    //}
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        //obj.CostTypeCode(null);
+                                        //obj.CostTypeName(null);
+                                        //obj.IsPettyCash(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeUserEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.UserId(null);
+                                obj.UserName(null);
+                                //obj.IsPettyCash(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/User/GetRecords", criteria);
+                            //if (response.RecordCount >= 1) {
+                            //    if (response.RecordCount === 1) {
+                            //        obj.CostTypeCode(response.data[0].Code);
+                            //        obj.CostTypeName(response.data[0].Name);
+                            //        if (selectedData.Type === "BackupCash") {
+                            //            obj.IsPettyCash("Yes");
+                            //        } else {
+                            //            obj.IsPettyCash("No");
+                            //        }
+                            //    } else {
+                            //        self.selectCostTypeNameEvent(obj, conditions);
+                            //    }
+                            //} else {
+                            //    obj.CostTypeCode(null);
+                            //    obj.CostTypeName(null);
+                            //    obj.IsPettyCash(null);
+                            //    app.message("您输入的值不存在，请重新输入");
+                            //}
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+
+                /////////////所属部门/////////////////////////////////////////////////////////
+                {
+                    //选择部门
+                    self.selectDepartmentEvent = function (obj) {
+                        try {
+                            app.loading(true);
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                    ],
+                                },
+                            };
+
+                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+                                        obj.OrganizationCode(line.code());
+                                        obj.OrganizationName(line.name());
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //清理选择部门
+                    self.changeDepartmentEvent = function (obj, value) {
+                        if (Common.Utilities.isEmpty(value)) {
+                            obj.OrganizationCode(null);
+                            obj.OrganizationName(null);
+                            return;
                         }
                     }
                 }
