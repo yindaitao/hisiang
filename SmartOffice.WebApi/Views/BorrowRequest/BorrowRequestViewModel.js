@@ -85,13 +85,14 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                     ko.computed(function () {
                         var State = self.WriteOffForBorrowGridView.loading();
                         if (flagData() === true && State === false) {
-                            if (self.BorrowRequest.Canceled() === "Yes"//单据已取消
+                            if ((self.BorrowRequest.Canceled() === "Yes"//单据已取消
                                 || self.BorrowRequest.DocStatus() === "Close"//单据已关闭
                                 || (self.BorrowRequest.DocStatus() === "Open"
                                     && self.BorrowRequest.Approve() === "Yes"
                                     && self.BorrowRequest.ApproveStatus() !== "Rejected")
                                 || (self.BorrowRequest.UIStatus() !== "New"
                                     && self.BorrowRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                            ) && options.baseFrom !== "approveNote"
                             ) {
                                 self.OrderDisable(true);
                             } else {

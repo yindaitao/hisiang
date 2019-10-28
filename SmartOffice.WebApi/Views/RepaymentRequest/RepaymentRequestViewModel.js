@@ -103,14 +103,16 @@ define(['Enumerator', 'RepaymentRequestModel'],
                         ko.computed(function () {
                             var State = self.RepaymentRequestLineGridView.loading();
                             if (flagData() === true && State === false) {
-                                if (self.RepaymentRequest.Canceled() === "Yes"//单据已取消
+                                if ((self.RepaymentRequest.Canceled() === "Yes"//单据已取消
                                     || self.RepaymentRequest.DocStatus() === "Close"//单据已关闭
                                     || (self.RepaymentRequest.DocStatus() === "Open"
                                         && self.RepaymentRequest.Approve() === "Yes"
                                         && self.RepaymentRequest.ApproveStatus() !== "Rejected")
                                     || (self.RepaymentRequest.UIStatus() !== "New"
                                         && self.RepaymentRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                    || self.ApproveFlag()) {
+                                    || self.ApproveFlag()
+                                ) && options.baseFrom !== "approveNote"
+                                ) {
                                     self.OrderDisable(true);  //
                                     if (self.canEditData() && !self.ApproveFlag()) {
                                         self.OrderDisable(false);

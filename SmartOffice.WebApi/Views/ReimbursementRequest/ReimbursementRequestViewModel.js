@@ -131,7 +131,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         var State2 = self.ReimbursementRequestLineGridView2.loading();
                         var State3 = self.ReimbursementRequestLineGridView3.loading();
                         if (flagData() === true && borrowBalanceflagData() === true && State === false && State2 === false && State3 === false) {
-                            if (self.ReimbursementRequest.Canceled() === "Yes"//单据已取消
+                            if ((self.ReimbursementRequest.Canceled() === "Yes"//单据已取消
                                 || self.ReimbursementRequest.DocStatus() === "Close"//单据已关闭
                                 || self.ReimbursementRequest.FinalState() === 'Finish'//单据审批完成
                                 || (self.ReimbursementRequest.DocStatus() === "Open"
@@ -139,6 +139,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     && self.ReimbursementRequest.ApproveStatus() !== 'Rejected')
                                 || (self.ReimbursementRequest.UIStatus() !== "New"
                                     && self.ReimbursementRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                            ) && options.baseFrom !== "approveNote"
                             ) {
                                 self.OrderDisable(true);
                             } else {

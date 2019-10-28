@@ -140,13 +140,14 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         var State2 = self.BusinessTravelRequestLineGridView2.loading();
                         var State3 = self.BusinessTravelRequestLineGridView3.loading();
                         if (flagData() === true && borrowBalanceflagData() === true && State === false && State1 === false && State2 === false && State3 === false) {
-                            if (self.BusinessTravelRequest.Canceled() === "Yes"//单据已取消
+                            if ((self.BusinessTravelRequest.Canceled() === "Yes"//单据已取消
                                 || self.BusinessTravelRequest.DocStatus() === "Close"//单据已关闭
                                 || (self.BusinessTravelRequest.DocStatus() === "Open"
                                     && self.BusinessTravelRequest.Approve() === "Yes"
                                     && self.BusinessTravelRequest.ApproveStatus() !== "Rejected")
                                 || (self.BusinessTravelRequest.UIStatus() !== "New"
                                     && self.BusinessTravelRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                            ) && options.baseFrom !== "approveNote"
                             ) {
                                 self.OrderDisable(true);
                             } else {

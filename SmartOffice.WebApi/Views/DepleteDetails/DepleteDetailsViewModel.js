@@ -85,10 +85,11 @@ define(['Enumerator', 'DepleteDetailsModel'],
                     });
 
                     ko.computed(function () {
-                        if (self.DepleteDetails.Canceled() === "Yes"
+                        if ((self.DepleteDetails.Canceled() === "Yes"
                             || self.DepleteDetails.Closed() === "Yes"
                             || self.DepleteDetails.DocStatus() === "Closed"
                             || (self.DepleteDetails.Approve() === "Yes" && self.DepleteDetails.ApproveStatus() !== "Rejected")
+                        ) && options.baseFrom !== "approveNote"
                         ) {
                             self.OrderDisable(true);
                         } else {
