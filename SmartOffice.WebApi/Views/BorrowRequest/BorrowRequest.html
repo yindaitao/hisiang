@@ -149,13 +149,13 @@
                                     <!-- ko if:BorrowRequest.IsPettyCash()==="Yes" -->
                                     <div class="row">
                                         <div class="col-sm-3 text-right">
-                                            <label class="control-label">备用金账户</label>
+                                            <label class="control-label">取款账户</label>
                                         </div>
                                         <div class="col-sm-9">
                                             <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BorrowRequest.PettyCashCode())}">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:BorrowRequest.PettyCashName
-                                                                   ,bindTitle:'备用金账户'
+                                                                   ,bindTitle:'取款账户'
                                                                    ,selectEvent:selectPettyCashNameEvent.bind(BorrowRequest,BorrowRequest,null)
                                                                    ,changedEvent:changePettyCashNameEvent.bind(BorrowRequest,BorrowRequest)
                                                                    ,enable:OrderDisable()===false"></my-inputselectbox>

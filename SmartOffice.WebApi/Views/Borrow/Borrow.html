@@ -125,13 +125,13 @@
                                         <!-- ko if:Borrow.IsPettyCash()==="Yes" -->
                                         <div class="row">
                                             <div class="col-sm-3">
-                                                <label class="control-label">备用金账户</label>
+                                                <label class="control-label">取款账户</label>
                                             </div>
                                             <div class="col-sm-8">
                                                 <div class="input-class">
                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                        ,bindField:Borrow.PettyCashName
-                                                                       ,bindTitle:'备用金账户'
+                                                                       ,bindTitle:'取款账户'
                                                                        ,selectEvent:selectPettyCashNameEvent.bind(Borrow,Borrow,null)
                                                                        ,changedEvent:changePettyCashNameEvent.bind(Borrow,Borrow)
                                                                        ,enable:OrderDisable()===false">
