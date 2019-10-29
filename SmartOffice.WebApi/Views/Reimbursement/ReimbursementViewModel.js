@@ -747,7 +747,7 @@ define(['Enumerator', 'ReimbursementModel'],
                                         if (Common.Utilities.isEmpty(InvOrganizationName) === false) {
                                             conditions.push({ FieldName: "OrganizationName", Operation: "CONTAIN", ConditionValue: InvOrganizationName, Relationship: "AND" });
                                         }
-                                        if (Common.Utilities.isEmpty(InvCompanyName) === false) {
+                                        if (Common.Utilities.isEmpty(UserName) === false) {
                                             conditions.push({ FieldName: "UserName", Operation: "CONTAIN", ConditionValue: UserName, Relationship: "AND" });
                                         }
                                         //获取分支机构
