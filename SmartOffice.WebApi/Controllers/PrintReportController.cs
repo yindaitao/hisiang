@@ -1,4 +1,5 @@
 ﻿using MagicBox.Common.WebApi;
+using MagicBox.Models;
 using MagicBox.WebApi;
 using SmartOffice.BusinessLogic;
 using System;
@@ -24,7 +25,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new PrintReportManager();
-                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -32,5 +33,26 @@ namespace SmartOffice.WebApi.Controllers
             }
         }
 
+
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/PrintReport/Save")]
+        public WebApiResponse Save(PrintReport Entity)
+        {
+            try
+            {
+                var manager = new PrintReportManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }

@@ -1,2 +1,12 @@
-﻿body {
+﻿.PrintTemplateList {
+    width: 700px;
+}
+
+.PrintTemplateList-gridview {
+    height: 400px;
+}
+
+
+.PrintReport-frame {
+    width: 700px;
 }

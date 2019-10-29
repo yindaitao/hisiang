@@ -56,9 +56,14 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  ReportPath { get; set; }
         
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String CompanyName { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

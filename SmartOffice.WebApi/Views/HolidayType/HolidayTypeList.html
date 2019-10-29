@@ -13,7 +13,7 @@
                 </div>
 
                 <div class="viewform-body">
-                    <div class="HolidayTypeList">
+                    <div class="PrintTemplateList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,newEvent:newEvent
                                             ,searchEvent:searchEvent
@@ -22,7 +22,7 @@
                         <hr>
 
                         <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="HolidayTypeList-gridview">
+                            <div id="HtmlStringTemplate-gridview" class="PrintTemplateList-gridview">
                                 <table>
                                     <thead>
                                         <tr>
@@ -40,7 +40,7 @@
                                             <th width="80" data-field="UpdateDate">修改时间</th>
                                         </tr>
                                     </thead>
-                                    <tbody data-bind="foreach:HolidayTypeList">
+                                    <tbody data-bind="foreach:PrintTemplateList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
                                             <th width="23">
