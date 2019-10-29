@@ -65,12 +65,9 @@ define(['Enumerator', 'ExtraWorkModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         if (flagData() === true) {
-                            if (self.ExtraWork.Canceled() === "No" && self.ExtraWork.Closed() === "No"
-                                && ((self.ExtraWork.Approve() === "Yes"
-                                && self.ExtraWork.ApproveStatus() === "Rejected")
-                                || self.ExtraWork.Approve() === "No"
-                                || self.ExtraWork.UIStatus() === "New")//进入审核并且示被拒绝
-                            ) {
+                            if (self.ExtraWork.UIStatus() === "New" ||
+                                (self.ExtraWork.Canceled() === "No" && self.ExtraWork.Closed() === "No" && self.ExtraWork.Approve() === "No") ||
+                                (self.ExtraWork.Approve() === "Yes" && self.ExtraWork.ApproveStatus() === "Rejected") ) {
                                 self.OrderDisable(false);
                             } else {
                                 self.OrderDisable(true);
@@ -174,6 +171,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
+                                    self.closing();
                                     app.loading(false);
                                     if (options.callback) {
                                         options.callback();
@@ -251,7 +249,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                     app.message(e);
                 }
             };
-        
+
         };
         return ExtraWorkViewModel;
     });
