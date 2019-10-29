@@ -149,13 +149,28 @@
                                     <!-- ko if:BorrowRequest.IsPettyCash()==="Yes" -->
                                     <div class="row">
                                         <div class="col-sm-3 text-right">
-                                            <label class="control-label">取款账户</label>
+                                            <label class="control-label">备用金来源</label>
+                                        </div>
+                                        <div class="col-sm-9">
+                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BorrowRequest.PettyCashCode())}">
+                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                                   ,bindField:BorrowRequest.PettyCashFromName
+                                                                   ,bindTitle:'备用金来源'
+                                                                   ,selectEvent:selectPettyCashFromEvent.bind(BorrowRequest,BorrowRequest,null)
+                                                                   ,changedEvent:changePettyCashFromEvent.bind(BorrowRequest,BorrowRequest)
+                                                                   ,enable:OrderDisable()===false"></my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3 text-right">
+                                            <label class="control-label">备用金账户</label>
                                         </div>
                                         <div class="col-sm-9">
                                             <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BorrowRequest.PettyCashCode())}">
                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:BorrowRequest.PettyCashName
-                                                                   ,bindTitle:'取款账户'
+                                                                   ,bindTitle:'备用金账户'
                                                                    ,selectEvent:selectPettyCashNameEvent.bind(BorrowRequest,BorrowRequest,null)
                                                                    ,changedEvent:changePettyCashNameEvent.bind(BorrowRequest,BorrowRequest)
                                                                    ,enable:OrderDisable()===false"></my-inputselectbox>

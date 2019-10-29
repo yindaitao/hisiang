@@ -441,95 +441,6 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                     }
                 }
 
-                /////////////费用类型/////////////////////////////////////////////////////////
-                {
-                    //获取执行人
-                    self.selectCostTypeNameEvent = function (line, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-
-                            ];
-                            //if (conditions) {
-                            //    conds = conditions;
-                            //}
-                            var args = {
-                                url: "api/CostType/GetRecords",
-                                isSingle: true,
-                                title: "费用类型",
-                                searchField: "名称",
-                                primaryKey: "Name",
-                                init: {
-                                    fields: [
-                                        { name: "Code", description: "费用编码", width: 80 },
-                                        { name: "Name", description: "费用名称", width: 250 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.Code = ko.observable(entity.Code);
-                                    myself.Name = ko.observable(entity.Name);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    self.Borrow.CostTypeCode(selectedData.Code);
-                                    self.Borrow.CostTypeName(selectedData.Name);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //执行人的值改变时触发
-                    self.changeCostTypeNameEvent = function (line, value) {
-                        try {
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    line.CostTypeCode(response.data[0].Code);
-                                    line.CostTypeName(response.data[0].Name);
-                                } else {
-                                    self.selectCostTypeNameEvent(line, conditions);
-                                }
-                            } else {
-                                line.CostTypeCode(null);
-                                line.CostTypeName(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
-                        }
-                    }
-                }
-
                 /////////////选择部门/////////////////////////////////////////////////////////
                 {
                     //选择部门
@@ -708,6 +619,230 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                 self.Borrow.BankName(null);
                                 self.Borrow.BankAccount(null);
                                 self.Borrow.CommiessionCurrency(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+                /////////////费用类型/////////////////////////////////////////////////////////
+                {
+                    //费用类型
+                    self.selectCostTypeNameEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/CostType/GetRecords",
+                                isSingle: true,
+                                title: "费用类型",
+                                searchField: "费用名称",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "费用编码", width: 80 },
+                                        { name: "Name", description: "费用名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                    myself.Type = ko.observable(entity.Type);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.CostTypeCode(selectedData.Code);
+                                    obj.CostTypeName(selectedData.Name);
+                                    if (selectedData.Type === "BackupCash") {
+                                        obj.IsPettyCash("Yes");
+                                    } else {
+                                        obj.IsPettyCash("No");
+                                        obj.PettyCashFromCode(null);
+                                        obj.PettyCashFromName(null);
+                                        obj.PettyCashCode(null);
+                                        obj.PettyCashName(null);
+                                    }
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.CostTypeCode(null);
+                                        obj.CostTypeName(null);
+                                        obj.IsPettyCash(null);
+                                        obj.PettyCashFromCode(null);
+                                        obj.PettyCashFromName(null);
+                                        obj.PettyCashCode(null);
+                                        obj.PettyCashName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeCostTypeNameEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.CostTypeCode(null);
+                                obj.CostTypeName(null);
+                                obj.IsPettyCash(null);
+                                obj.PettyCashFromCode(null);
+                                obj.PettyCashFromName(null);
+                                obj.PettyCashCode(null);
+                                obj.PettyCashName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.CostTypeCode(response.data[0].Code);
+                                    obj.CostTypeName(response.data[0].Name);
+                                    if (selectedData.Type === "BackupCash") {
+                                        obj.IsPettyCash("Yes");
+                                    } else {
+                                        obj.IsPettyCash("No");
+                                        obj.PettyCashFromCode(null);
+                                        obj.PettyCashFromName(null);
+                                        obj.PettyCashCode(null);
+                                        obj.PettyCashName(null);
+                                    }
+                                } else {
+                                    self.selectCostTypeNameEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.CostTypeCode(null);
+                                obj.CostTypeName(null);
+                                obj.IsPettyCash(null);
+                                obj.PettyCashFromCode(null);
+                                obj.PettyCashFromName(null);
+                                obj.PettyCashCode(null);
+                                obj.PettyCashName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+                /////////////备用金来源账户/////////////////////////////////////////////////////////
+                {
+                    //获取备用金账户
+                    self.selectPettyCashFromEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Bank/GetRecords",
+                                isSingle: true,
+                                title: "费用类型",
+                                searchField: "费用名称",
+                                primaryKey: "Name",
+                                init: {
+                                    fields: [
+                                        { name: "Code", description: "编码", width: 80 },
+                                        { name: "Name", description: "名称", width: 250 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.PettyCashFromCode(selectedData.Code);
+                                    obj.PettyCashFromName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.PettyCashFromCode(null);
+                                        obj.PettyCashFromName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changePettyCashFromEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.PettyCashFromCode(null);
+                                obj.PettyCashFromName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Bank/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.PettyCashFromCode(response.data[0].Code);
+                                    obj.PettyCashFromName(response.data[0].Name);
+                                } else {
+                                    self.selectPettyCashFromEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.PettyCashFromCode(null);
+                                obj.PettyCashFromName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

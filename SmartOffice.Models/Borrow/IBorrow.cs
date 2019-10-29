@@ -72,6 +72,16 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo IsPettyCash { get; set; }
 
         /// <summary>
+        /// 备用金来源账户编码
+        /// </summary>
+        System.String PettyCashFromCode { get; set; }
+
+        /// <summary>
+        /// 备用金来源账户名称
+        /// </summary>
+        System.String PettyCashFromName { get; set; }
+
+        /// <summary>
         /// 备用金账户编码
         /// </summary>
         System.String PettyCashCode { get; set; }

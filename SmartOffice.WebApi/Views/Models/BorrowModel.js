@@ -399,7 +399,37 @@ define([], function () {
 					}
 				}
 			}, self.IsPettyCash);
-			
+
+            //备用金来源账户编码
+            self.PettyCashFromCode = ko.observable(entity.PettyCashFromCode);
+            self.PettyCashFromCode.subscribe(function (oldValue) {
+                //todo
+            }, self.PettyCashFromCode, "beforeChange");
+            self.PettyCashFromCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.PettyCashFromCode);
+
+            //备用金来源账户名称
+            self.PettyCashFromName = ko.observable(entity.PettyCashFromName);
+            self.PettyCashFromName.subscribe(function (oldValue) {
+                //todo
+            }, self.PettyCashFromName, "beforeChange");
+            self.PettyCashFromName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.PettyCashFromName);
+
 			//备用金账户编码
 			self.PettyCashCode = ko.observable(entity.PettyCashCode);
 			self.PettyCashCode.subscribe(function (oldValue) {

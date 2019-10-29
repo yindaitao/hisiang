@@ -295,6 +295,26 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 备用金来源账户编码
+        /// </summary>
+        [PropertyMapping(FieldName = "PettyCashFromCode", DbType = typeof(String))]
+        public System.String PettyCashFromCode
+        {
+            get { return this.GetPropertyValue<System.String>("PettyCashFromCode"); }
+            set { this.SetPropertyValue<System.String>("PettyCashFromCode", value); }
+        }
+
+        /// <summary>
+        /// 备用金来源账户名称
+        /// </summary>
+        [PropertyMapping(FieldName = "PettyCashFromName", DbType = typeof(String), IsLink = true, LinkTable = "Bank", ShowField = "Name", LeftField = "PettyCashFromCode", RightField = "Code")]
+        public System.String PettyCashFromName
+        {
+            get { return this.GetPropertyValue<System.String>("PettyCashFromName"); }
+            set { this.SetPropertyValue<System.String>("PettyCashFromName", value); }
+        }
+
+        /// <summary>
         /// 备用金账户编码
         /// </summary>
         [PropertyMapping(FieldName = "PettyCashCode", DbType = typeof(String))]
