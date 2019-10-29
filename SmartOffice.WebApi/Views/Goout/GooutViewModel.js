@@ -65,12 +65,9 @@ define(['Enumerator', 'GooutModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         if (flagData() === true) {
-                            if (self.Goout.Canceled() === "No" && self.Goout.Closed() === "No"
-                                && ((self.Goout.Approve() === "Yes"
-                                    && self.Goout.ApproveStatus() === "Rejected")
-                                    || self.Goout.Approve() === "No"
-                                    || self.Goout.UIStatus() === "New")//进入审核并且示被拒绝
-                            ) {
+                            if (self.Goout.UIStatus() === "New" ||
+                                (self.Goout.Canceled() === "No" && self.Goout.Approve() === "No" && self.Goout.Closed()==="No") ||
+                                (self.Goout.Approve() === "Yes" && self.Goout.ApproveStatus() === "Rejected")) {
                                 self.OrderDisable(false);
                             } else {
                                 self.OrderDisable(true);
@@ -174,6 +171,7 @@ define(['Enumerator', 'GooutModel'],
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
+                                    self.closing();
                                     app.loading(false);
                                     if (options.callback) {
                                         options.callback();

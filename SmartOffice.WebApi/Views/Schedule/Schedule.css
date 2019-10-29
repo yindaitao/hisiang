@@ -9,8 +9,8 @@
 
 /*窗体大小*/
 .Schedule-frame {
-    width: 800px;
-    height: 270px;
+    width: 1000px;
+    height: 400px;
 }
 
 .Schedule-panel-tab {
@@ -21,7 +21,6 @@
     border-right: 1px solid #ddd;
 }
 
-.ScheduleLine-gridview{
-    height:141px;
+.ScheduleLine-gridview {
+    height: 155px;
 }
-

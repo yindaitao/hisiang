@@ -36,7 +36,7 @@ define(['Enumerator', 'LeaveModel'],
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
-                                    CreateNewObject(myModel.ExtraWork, "", self.ExtraWork);
+                                    CreateNewObject(myModel.Leave, "", self.Leave);
                                     flagData(true);
                                 }
                                 break;
@@ -53,7 +53,6 @@ define(['Enumerator', 'LeaveModel'],
                                     Common.Utilities.ajax("api/Leave/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Leave, response.data[0], self.Leave);
-                                            debugger
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -66,11 +65,9 @@ define(['Enumerator', 'LeaveModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         if (flagData() === true) {
-                            if (self.Leave.Canceled() === "No"&& self.Leave.Closed() === "No"
-                                && ((self.Leave.Approve() === "Yes"
-                                    && self.Leave.ApproveStatus() === "Rejected")
-                                || self.Leave.Approve()==="No"
-                                || self.Leave.UIStatus() === "New")//进入审核并且示被拒绝
+                            if (self.Leave.UIStatus() === "New" ||
+                                (self.Leave.Approve() === "Yes" && self.Leave.ApproveStatus() === "Rejected") ||
+                                (self.Leave.Canceled() === "No" && self.Leave.Closed() === "No" && self.Leave.Approve() === "No")
                             ) {
                                 self.OrderDisable(false);
                             } else {
@@ -271,8 +268,7 @@ define(['Enumerator', 'LeaveModel'],
                                 init: {
                                     fields: [
                                         { name: "Code", description: "编码", width: 80 },
-                                        { name: "Name", description: "名称", width: 200 },
-                                        //{ name: "Remarks", description: "类型描述", width: 200 }
+                                        { name: "Name", description: "名称", width: 200 }
                                     ]
                                 },
                                 model: function (branch) {
