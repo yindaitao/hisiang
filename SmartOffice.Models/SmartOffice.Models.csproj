@@ -171,6 +171,8 @@
     <Compile Include="MagicBox.System\Report\ReportParameters.cs" />
     <Compile Include="MagicBox.System\User\IUser.cs" />
     <Compile Include="MagicBox.System\User\User.cs" />
+    <Compile Include="MagicBox.System\WMTemplate\IWMTemplate.cs" />
+    <Compile Include="MagicBox.System\WMTemplate\WMTemplate.cs" />
     <Compile Include="MeetingRoom\IMeetingRoom.cs" />
     <Compile Include="MeetingRoom\MeetingRoom.cs" />
     <Compile Include="Meeting\IMeeting.cs" />
@@ -242,8 +244,6 @@
     <Compile Include="Vat\Vat.cs" />
     <Compile Include="VehicleManagement\IVehicleManagement.cs" />
     <Compile Include="VehicleManagement\VehicleManagement.cs" />
-    <Compile Include="MagicBox.System\WMTemplate\IWMTemplate.cs" />
-    <Compile Include="MagicBox.System\WMTemplate\WMTemplate.cs" />
     <Compile Include="WorkRecord\IWorkRecord.cs" />
     <Compile Include="WorkRecord\WorkRecord.cs" />
     <Compile Include="WriteOffForBorrow\IWriteOffForBorrow.cs" />
@@ -252,8 +252,6 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="WMTemplate\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

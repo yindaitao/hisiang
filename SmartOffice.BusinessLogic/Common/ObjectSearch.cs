@@ -84,17 +84,31 @@ namespace MagicBox.BusinessLogic
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             var user = UserManager.GetUser(currentUserId);
-            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager && user.UserType != MagicBoxEnumerator.emUserType.UserManager)
+            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
             {
-                if (request.type != RequestType.SearchApproved)
+                //用户管理员
+                if (user.UserType != MagicBoxEnumerator.emUserType.UserManager)
                 {
                     var lastCon = cri.Conditions.LastOrDefault();
                     if (lastCon != null) lastCon.Relationship = Relationship.AND;
                     var con = cri.Conditions.New();
-                    con.FieldName = "CreatorId";
+                    con.FieldName = "CompanyId";
                     con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = currentUserId;
+                    con.ConditionValue = user.CompanyId;
                     con.Relationship = Relationship.AND;
+                }
+                else
+                {
+                    if (request.type != RequestType.SearchApproved)
+                    {
+                        var lastCon = cri.Conditions.LastOrDefault();
+                        if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                        var con = cri.Conditions.New();
+                        con.FieldName = "CreatorId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = currentUserId;
+                        con.Relationship = Relationship.AND;
+                    }
                 }
             }
             var response = Search(cri);

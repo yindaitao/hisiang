@@ -22,6 +22,16 @@ namespace MagicBox.Models
         System.String  Updator { get; set; }
         
         /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
+        
+        /// <summary>
         /// 模板简码
         /// </summary>
         System.String  template_id_short { get; set; }

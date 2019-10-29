@@ -902,14 +902,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     var recordCount = dataList.length;
                                     for (var i = 0; i < recordCount; i++) {
                                         var line = dataList[i];
-                                        if (Common.Utilities.isEmpty(line["公司"])) {
-                                            app.message("EXCEL表中不存在【公司】数据列，请检查");
-                                            return;
-                                        }
-                                        if (Common.Utilities.isEmpty(line["部门"])) {
-                                            app.message("EXCEL表中不存在【部门】数据列，请检查");
-                                            return;
-                                        }
                                         if (Common.Utilities.isEmpty(line["姓名"])) {
                                             app.message("EXCEL表中不存在【姓名】数据列，请检查");
                                             return;
@@ -931,10 +923,16 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                                         var conditions = [
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                            { FieldName: "CompanyName", Operation: "CONTAIN", ConditionValue: InvCompanyName, Relationship: "AND" },
-                                            { FieldName: "OrganizationName", Operation: "CONTAIN", ConditionValue: InvOrganizationName, Relationship: "AND" },
-                                            { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: UserName, Relationship: "AND" },
                                         ];
+                                        if (Common.Utilities.isEmpty(InvCompanyName) === false) {
+                                            conditions.push({ FieldName: "CompanyName", Operation: "CONTAIN", ConditionValue: InvCompanyName, Relationship: "AND" });
+                                        }
+                                        if (Common.Utilities.isEmpty(InvOrganizationName) === false) {
+                                            conditions.push({ FieldName: "OrganizationName", Operation: "CONTAIN", ConditionValue: InvOrganizationName, Relationship: "AND" });
+                                        }
+                                        if (Common.Utilities.isEmpty(UserName) === false) {
+                                            conditions.push({ FieldName: "UserName", Operation: "CONTAIN", ConditionValue: UserName, Relationship: "AND" });
+                                        }
                                         //获取分支机构
                                         var criteria = {
                                             type: "Search",

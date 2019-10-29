@@ -116,19 +116,15 @@ namespace MagicBox.Providers
                 }
 
                 #endregion
-                //声明
+                //声明在Controller层可以看到值
                 var claims = new List<Claim>();
                 claims.Add(new Claim(ClaimTypes.Name, user.UserId.ToString()));
                 claims.Add(new Claim("UserId", user.UserId.ToString()));
                 claims.Add(new Claim("UserCode", user.UserCode == null ? "" : user.UserCode));
                 claims.Add(new Claim("UserName", user.UserName == null ? "" : user.UserName));
-                claims.Add(new Claim("CompanyId", user.CompanyId == null ? "" : user.CompanyId));
-                claims.Add(new Claim("CompanyName", user.CompanyName == null ? "" : user.CompanyName));
-                claims.Add(new Claim("OrganizationCode", user.OrganizationCode == null ? "" : user.OrganizationCode));
-                claims.Add(new Claim("OrganizationName", user.OrganizationName == null ? "" : user.OrganizationName));
+                claims.Add(new Claim("BranchId", user.CompanyId == null ? "" : user.CompanyId));
+                claims.Add(new Claim("Organization", user.OrganizationCode == null ? "" : user.OrganizationCode));
                 claims.Add(new Claim("UserType", user.UserType.ToString()));
-                claims.Add(new Claim("Avatar", user.Avatar == null ? "" : user.Avatar));
-                claims.Add(new Claim("IsCFO", user.IsCFO.ToString()));
 
                 //Bearer授权
                 ClaimsIdentity oAuthIdentity = new ClaimsIdentity(claims, OAuthDefaults.AuthenticationType);
