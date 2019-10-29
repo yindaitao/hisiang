@@ -170,7 +170,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                     self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.BusinessPartnerListGridView.dataLoading({
-                        url: "api/BusinessPartner/GetBusinessPartners",
+                        url: "api/BusinessPartner/GetRecords",
                         model: myBusinessPartnerModel.BusinessPartner,
                         models: self.BusinessPartnerList,
                         data: {
@@ -189,7 +189,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.BusinessPartnerListGridView.dataLoading({
-                        url: "api/BusinessPartner/GetBusinessPartners",
+                        url: "api/BusinessPartner/GetRecords",
                         model: myBusinessPartnerModel.BusinessPartner,
                         models: self.BusinessPartnerList,
                         data: {
