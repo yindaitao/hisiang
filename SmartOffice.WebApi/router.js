@@ -31,8 +31,7 @@
         ScheduleListViewModel: "Views/Schedule/ScheduleListViewModel",
         AccountingCompanyListViewModel: "Views/AccountingCompany/AccountingCompanyListViewModel",
         PrintReportListViewModel: "Views/PrintReport/PrintReportListViewModel",
-        WMTemplateListViewModel: "Views/WMTemplate/WMTemplateListViewModel"
-        AccountingCompanyListViewModel: "Views/AccountingCompany/AccountingCompanyListViewModel",
+        WMTemplateListViewModel: "Views/WMTemplate/WMTemplateListViewModel",
         HolidayDelayListViewModel: "Views/HolidayDelay/HolidayDelayListViewModel",
     }
 });
@@ -65,9 +64,9 @@ define([
     'EmployeeListViewModel',
     'ScheduleListViewModel',
     'AccountingCompanyListViewModel',
-    'HolidayDelayListViewModel',
     'PrintReportListViewModel',
     'WMTemplateListViewModel',
+    'HolidayDelayListViewModel',
     'Views/Common.js'
 
 ], function (
@@ -100,8 +99,7 @@ define([
     ScheduleListViewModel,
     AccountingCompanyListViewModel,
     PrintReportListViewModel,
-    WMTemplateListViewModel
-    AccountingCompanyListViewModel,
+    WMTemplateListViewModel,
     HolidayDelayListViewModel
 ) {
         return new function () {
