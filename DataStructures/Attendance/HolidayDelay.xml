@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <DataStructure>
   <TableStructure>
-    <Table  Name="Leave" Description="请假" Type="Document"  ClassName="Leave">
+    <Table  Name="HolidayDelay" Description="年假延期申请" Type="Document"  ClassName="HolidayDelay">
       <Field Name="DocEntry" Description="单据编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="DocNum" Description="单据编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -60,7 +60,7 @@
 
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="Leave" ObjectName="请假" TableName="Leave" NameSpace="Leave" IsLog="Yes" IsApprove="Yes">
+    <Object ObjectType="Document" ObjectCode="HolidayDelay" ObjectName="年假延期" TableName="HolidayDelay" NameSpace="HolidayDelay" IsLog="Yes" IsApprove="Yes">
 
     </Object>
   </ObjectStructure>

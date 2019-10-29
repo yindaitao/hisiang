@@ -85,6 +85,7 @@
     <Compile Include="GooutManager.cs" />
     <Compile Include="HolidayScheduleManager.cs" />
     <Compile Include="HolidayTypeManager.cs" />
+    <Compile Include="HolidayDelayManager.cs" />
     <Compile Include="LeaveManager.cs" />
     <Compile Include="MagicBox.System\RoleManager.cs" />
     <Compile Include="PettyCashDetailsManager.cs" />

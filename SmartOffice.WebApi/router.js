@@ -29,7 +29,8 @@
         WorkRecordListViewModel: "Views/WorkRecord/WorkRecordListViewModel",
         EmployeeListViewModel: "Views/Employee/EmployeeListViewModel",
         ScheduleListViewModel: "Views/Schedule/ScheduleListViewModel",
-        AccountingCompanyListViewModel:"Views/AccountingCompany/AccountingCompanyListViewModel"
+        AccountingCompanyListViewModel: "Views/AccountingCompany/AccountingCompanyListViewModel",
+        HolidayDelayListViewModel: "Views/HolidayDelay/HolidayDelayListViewModel",
     }
 });
 define([
@@ -61,6 +62,7 @@ define([
     'EmployeeListViewModel',
     'ScheduleListViewModel',
     'AccountingCompanyListViewModel',
+    'HolidayDelayListViewModel',
     'Views/Common.js'
 
 ], function (
@@ -91,7 +93,8 @@ define([
     WorkRecordListViewModel,
     EmployeeListViewModel,
     ScheduleListViewModel,
-    AccountingCompanyListViewModel
+    AccountingCompanyListViewModel,
+    HolidayDelayListViewModel
 ) {
         return new function () {
             var self = this;
@@ -445,6 +448,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/AccountingCompany/AccountingCompanyList.html",
                             factory: AccountingCompanyListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "HolidayDelayList":
+                        //年假延期
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/HolidayDelay/HolidayDelayList.html",
+                            factory: HolidayDelayListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

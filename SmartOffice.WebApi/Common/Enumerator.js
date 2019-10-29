@@ -4,6 +4,26 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
+
+    //
+    emYesOrNo: ko.observableArray([
+        { Code: "Yes", Name: "是", },
+        { Code: "No", Name: "否", },
+    ]),
+
+    //账单单据状态
+    emDocStatus: ko.observableArray([
+        { Code: "Open", Name: "未清", },
+        { Code: "Close", Name: "已清", },
+    ]),
+
+    //审批类型
+    emApproveStatus: ko.observableArray([
+        { Code: "Pending", Name: "待审核", },
+        { Code: "Approved", Name: "已批准", },
+        { Code: "Rejected", Name: "已拒绝", },
+    ]),
+
     //选择类型
     emChooseType: ko.observableArray([
         { Code: "Single", Name: "单选", },
