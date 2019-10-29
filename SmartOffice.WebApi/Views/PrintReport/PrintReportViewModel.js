@@ -130,6 +130,8 @@ define(['Enumerator', 'PrintReportModel'],
                     } catch (e) {
                         app.message(e);
                     }
+
+                    
                 };
 
                 //保存事件
@@ -142,6 +144,10 @@ define(['Enumerator', 'PrintReportModel'],
                         }
                         if (Common.Utilities.isEmpty(self.PrintReport.DocType())) {
                             app.message("请输入单据类型");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.PrintReport.ReportSQL())) {
+                            app.message("请输入报表SQL");
                             return false;
                         }
                         Common.Utilities.ajax("api/PrintReport/Save", ko.toJSON(self.PrintReport),

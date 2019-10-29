@@ -80,7 +80,7 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
                         Models: self.PrintTemplateList,
                         baseObject: null,
                         callback: function () {
-                            self.HolidayTypeGridView.refresh();
+                            self.PrintReportGridView.refresh();
                         }
                     };
                     Common.Utilities.show(args);
