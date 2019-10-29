@@ -50,30 +50,49 @@ namespace MagicBox.BusinessLogic
             try
             {
                 #region 条件
-                var criteria = MagicBoxSystemUtilities.AdpaterCriteria(request);
-                if (criteria.Conditions.Count > 0)
+                var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                if (cri.Conditions.Count > 0)
                 {
-                    if (criteria.Conditions.FirstOrDefault().BracketOpenNum == null)
-                        criteria.Conditions.FirstOrDefault().BracketOpenNum = 1;
+                    if (cri.Conditions.FirstOrDefault().BracketOpenNum == null)
+                        cri.Conditions.FirstOrDefault().BracketOpenNum = 1;
                     else
-                        criteria.Conditions.FirstOrDefault().BracketOpenNum += 1;
-                    if (criteria.Conditions.LastOrDefault().BracketCloseNum == null)
-                        criteria.Conditions.LastOrDefault().BracketCloseNum = 1;
+                        cri.Conditions.FirstOrDefault().BracketOpenNum += 1;
+                    if (cri.Conditions.LastOrDefault().BracketCloseNum == null)
+                        cri.Conditions.LastOrDefault().BracketCloseNum = 1;
                     else
-                        criteria.Conditions.LastOrDefault().BracketCloseNum += 1;
+                        cri.Conditions.LastOrDefault().BracketCloseNum += 1;
                 }
                 #endregion
-                if (CurrentUserId != 1)
+                var user = UserManager.GetUser(CurrentUserId);
+                if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
                 {
-                    var lastCon = criteria.Conditions.LastOrDefault();
-                    if (lastCon != null) lastCon.Relationship = Relationship.AND;
-                    var con = criteria.Conditions.New();
-                    con.FieldName = "CreatorId";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = CurrentUserId;
+                    //用户管理员
+                    if (user.UserType == MagicBoxEnumerator.emUserType.UserManager)
+                    {
+                        var lastCon = cri.Conditions.LastOrDefault();
+                        if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                        var con = cri.Conditions.New();
+                        con.FieldName = "CompanyId";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = user.CompanyId;
+                        con.Relationship = Relationship.AND;
+                    }
+                    else
+                    {
+                        if (request.type != RequestType.SearchApproved)
+                        {
+                            var lastCon = cri.Conditions.LastOrDefault();
+                            if (lastCon != null) lastCon.Relationship = Relationship.AND;
+                            var con = cri.Conditions.New();
+                            con.FieldName = "CreatorId";
+                            con.Operation = emOperateSymbol.EQUAL;
+                            con.ConditionValue = CurrentUserId;
+                            con.Relationship = Relationship.AND;
+                        }
+                    }
                 }
                 #region 响应结果
-                var response = Search(criteria);
+                var response = Search(cri);
                 #endregion
                 return response;
             }
