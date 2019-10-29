@@ -253,7 +253,7 @@
                                 <li data-bind="visible:BusinessTravelRequest.IsRepaymentBorrow() === 'Yes'">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo">冲销明细</a>
                                 </li>
-                                <li data-bind="visible:BusinessTravelRequest.ReimbursementType()==='Share'">
+                                <li data-bind="visible:BusinessTravelRequest.ReimbursementType()==='Share'&&isDividing()">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                 </li>
                             </ul>
@@ -491,7 +491,8 @@
                                 </div>
 
                                 <!--分摊明细-->
-                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" data-bind="visible:BusinessTravelRequest.ReimbursementType()==='Share'">
+                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" 
+                                     data-bind="visible:BusinessTravelRequest.ReimbursementType()==='Share'&&isDividing()">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">

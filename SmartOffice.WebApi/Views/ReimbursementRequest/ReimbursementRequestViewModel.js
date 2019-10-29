@@ -26,6 +26,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
+            //分摊费用的权限控制
+            self.isDividing = ko.observable(true);
+
             //收款核销
             self.ReimbursementRequest = new myModel.ReimbursementRequest({});
 
@@ -146,6 +149,13 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 self.OrderDisable(false);
 
                             }
+
+                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager" || self.ReimbursementRequest.CreatorId() === app.user.userId()) {
+                                self.isDividing(true);
+                            } else {
+                                self.isDividing(false);
+                            }
+
                             app.loading(false);
                         }
                         else {
