@@ -30,7 +30,8 @@
         EmployeeListViewModel: "Views/Employee/EmployeeListViewModel",
         ScheduleListViewModel: "Views/Schedule/ScheduleListViewModel",
         AccountingCompanyListViewModel: "Views/AccountingCompany/AccountingCompanyListViewModel",
-        PrintReportListViewModel:"Views/PrintReport/PrintReportListViewModel"
+        PrintReportListViewModel: "Views/PrintReport/PrintReportListViewModel",
+        WMTemplateListViewModel: "Views/WMTemplate/WMTemplateListViewModel"
     }
 });
 define([
@@ -63,6 +64,7 @@ define([
     'ScheduleListViewModel',
     'AccountingCompanyListViewModel',
     'PrintReportListViewModel',
+    'WMTemplateListViewModel',
     'Views/Common.js'
 
 ], function (
@@ -94,7 +96,8 @@ define([
     EmployeeListViewModel,
     ScheduleListViewModel,
     AccountingCompanyListViewModel,
-    PrintReportListViewModel
+    PrintReportListViewModel,
+    WMTemplateListViewModel
 ) {
         return new function () {
             var self = this;
@@ -460,6 +463,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/PrintReport/PrintReportList.html",
                             factory: PrintReportListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "WMTemplateList":
+                        //打印
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/WMTemplate/WMTemplateList.html",
+                            factory: WMTemplateListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

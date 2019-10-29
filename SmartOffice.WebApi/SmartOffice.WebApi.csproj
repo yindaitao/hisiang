@@ -367,6 +367,7 @@
     <Content Include="Views\Models\LeaveViewModel.js" />
     <Content Include="Views\Models\PrintReportModel.js" />
     <Content Include="Views\Models\ScheduleModel.js" />
+    <Content Include="Views\Models\WMTemplateModel.js" />
     <Content Include="Views\Models\WorkRecordModel.js" />
     <Content Include="Views\PettyCash\PettyCash.css" />
     <Content Include="Views\PettyCash\PettyCash.html" />
@@ -680,6 +681,11 @@
     <Content Include="Scripts\xlsx.full.min.js" />
     <Content Include="firstPage\first.html" />
     <Content Include="firstPage\firstPage.js" />
+    <Content Include="Views\WMTemplate\WMTemplate.css" />
+    <Content Include="Views\WMTemplate\WMTemplate.html" />
+    <Content Include="Views\WMTemplate\WMTemplateList.html" />
+    <Content Include="Views\WMTemplate\WMTemplateListViewModel.js" />
+    <Content Include="Views\WMTemplate\WMTemplateViewModel.js" />
     <Content Include="Views\WorkRecord\WorkRecord.css" />
     <Content Include="Views\WorkRecord\WorkRecordList.html" />
     <Content Include="Views\WorkRecord\WorkRecordListViewModel.js" />
@@ -706,6 +712,7 @@
     <Compile Include="Controllers\PettyCashController.cs" />
     <Compile Include="Controllers\PrintReportController.cs" />
     <Compile Include="Controllers\ScheduleController.cs" />
+    <Compile Include="Controllers\WMTemplateController.cs" />
     <Compile Include="Controllers\WorkRecordController.cs" />
     <Compile Include="Controllers\WriteOffForBorrowController.cs" />
     <Compile Include="Controllers\BorrowController.cs" />

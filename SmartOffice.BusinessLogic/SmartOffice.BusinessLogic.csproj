@@ -92,6 +92,7 @@
     <Compile Include="PettyCashManager.cs" />
     <Compile Include="PrintReportManager.cs" />
     <Compile Include="ScheduleManager.cs" />
+    <Compile Include="WMTemplateManager.cs" />
     <Compile Include="WorkRecordManager.cs" />
     <Compile Include="WriteOffForBorrowManager.cs" />
     <Compile Include="BusinessTravelManager.cs" />
