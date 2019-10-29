@@ -87,7 +87,7 @@ namespace MagicBox.BusinessLogic
             if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
             {
                 //用户管理员
-                if (user.UserType != MagicBoxEnumerator.emUserType.UserManager)
+                if (user.UserType == MagicBoxEnumerator.emUserType.UserManager)
                 {
                     var lastCon = cri.Conditions.LastOrDefault();
                     if (lastCon != null) lastCon.Relationship = Relationship.AND;
