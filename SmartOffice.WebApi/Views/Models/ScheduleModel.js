@@ -142,7 +142,67 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.UserName);
+            }, self.UserName);
+
+            //公司编号
+            self.CompanyId = ko.observable(entity.CompanyId);
+            self.CompanyId.subscribe(function (oldValue) {
+                //todo
+            }, self.CompanyId, "beforeChange");
+            self.CompanyId.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.CompanyId);
+
+            //公司名称
+            self.CompanyName = ko.observable(entity.CompanyName);
+            self.CompanyName.subscribe(function (oldValue) {
+                //todo
+            }, self.CompanyName, "beforeChange");
+            self.CompanyName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.CompanyName);
+
+            //部门编号
+            self.OrganizationCode = ko.observable(entity.OrganizationCode);
+            self.OrganizationCode.subscribe(function (oldValue) {
+                //todo
+            }, self.OrganizationCode, "beforeChange");
+            self.OrganizationCode.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.OrganizationCode);
+
+            //部门名称
+            self.OrganizationName = ko.observable(entity.OrganizationName);
+            self.OrganizationName.subscribe(function (oldValue) {
+                //todo
+            }, self.OrganizationName, "beforeChange");
+            self.OrganizationName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.OrganizationName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

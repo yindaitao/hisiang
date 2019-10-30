@@ -54,6 +54,11 @@ namespace SmartOffice.Models
         #endregion
         #region Collection
 		
+        /// <summary>
+        /// 职位福利待遇集合
+        /// </summary>
+        IHolidayTypeLines HolidayTypeLines { get; }
+		
         #endregion
     }
 }

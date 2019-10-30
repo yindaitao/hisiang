@@ -234,12 +234,24 @@ namespace SmartOffice.Models
         #endregion
         #region Collection
         
+        /// <summary>
+        /// 职位福利待遇集合
+        /// </summary>
+        private IHolidayTypeLines _HolidayTypeLines;
+        /// <summary>
+        /// 职位福利待遇集合
+        /// </summary>
+        public IHolidayTypeLines HolidayTypeLines { get { return _HolidayTypeLines; } }
+        
         #endregion
         /// <summary>
         /// 假期类型构造函数
         /// </summary>
         public HolidayType()
         {
+            
+            _HolidayTypeLines = new HolidayTypeLines(this);            
+            base.SetPropertyValue<IHolidayTypeLines>("HolidayTypeLines", _HolidayTypeLines);
             
             this.ObjectType = "HolidayType";
         }

@@ -29,6 +29,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
             //收款核销
             self.BusinessTravelRequest = new myModel.BusinessTravelRequest({});
 
+            //分摊费用的权限控制
+            self.isDividing = ko.observable(true);
+
             //列表
             self.BusinessTravelRequestLineGridView = new MagicBox.GridView();
             //列表1【报销明细】
@@ -154,6 +157,13 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 self.OrderDisable(false);
 
                             }
+
+                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager" || self.BusinessTravelRequest.CreatorId() === app.user.userId()) {
+                                self.isDividing(true);
+                            } else {
+                                self.isDividing(false);
+                            }
+
                             app.loading(false);
                         }
                         else {
