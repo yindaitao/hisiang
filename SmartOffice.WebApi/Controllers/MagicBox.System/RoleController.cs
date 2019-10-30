@@ -57,5 +57,20 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        //[HttpPost]
+        //[Route("api/Role/Delete")]
+        //public WebApiResponse Delete(IList<Role> Entity)
+        //{
+        //    try
+        //    {
+        //        var manager = new RoleManager();
+        //        return manager.Delete(Entity, CurrentUserId);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw new MyHttpException(ex);
+        //    }
+        //}
     }
 }
