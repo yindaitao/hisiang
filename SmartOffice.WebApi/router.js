@@ -34,6 +34,7 @@
         WMTemplateListViewModel: "Views/WMTemplate/WMTemplateListViewModel",
         HolidayDelayListViewModel: "Views/HolidayDelay/HolidayDelayListViewModel",
         StaffContractListViewModel: "Views/StaffContract/StaffContractListViewModel",
+        ContractListViewModel: "Views/Contract/ContractListViewModel",
     }
 });
 define([
@@ -69,6 +70,7 @@ define([
     'WMTemplateListViewModel',
     'HolidayDelayListViewModel',
     'StaffContractListViewModel',
+    'ContractListViewModel',
     'Views/Common.js'
 
 ], function (
@@ -103,7 +105,8 @@ define([
     PrintReportListViewModel,
     WMTemplateListViewModel,
         HolidayDelayListViewModel,
-        StaffContractListViewModel
+        StaffContractListViewModel,
+        ContractListViewModel
 ) {
         return new function () {
             var self = this;
@@ -505,6 +508,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/StaffContract/StaffContractList.html",
                             factory: StaffContractListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "ContractList":
+                        //合同
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Contract/ContractList.html",
+                            factory: ContractListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

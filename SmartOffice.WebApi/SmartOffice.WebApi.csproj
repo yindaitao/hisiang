@@ -327,6 +327,11 @@
     <Content Include="Views\Deplete\DepleteList.html" />
     <Content Include="Views\Deplete\DepleteListViewModel.js" />
     <Content Include="Views\Deplete\DepleteViewModel.js" />
+    <Content Include="Views\Contract\Contract.css" />
+    <Content Include="Views\Contract\Contract.html" />
+    <Content Include="Views\Contract\ContractList.html" />
+    <Content Include="Views\Contract\ContractListViewModel.js" />
+    <Content Include="Views\Contract\ContractViewModel.js" />
     <Content Include="Views\Employee\Employee.css" />
     <Content Include="Views\Employee\Employee.html" />
     <Content Include="Views\Employee\EmployeeList.html" />
@@ -342,6 +347,7 @@
     <Content Include="Views\Goout\GooutList.html" />
     <Content Include="Views\Goout\GooutListViewModel.js" />
     <Content Include="Views\Goout\GooutViewModel.js" />
+    <Content Include="Views\Models\ContractModel.js" />
     <Content Include="Views\StaffContract\StaffContract.css" />
     <Content Include="Views\StaffContract\StaffContract.html" />
     <Content Include="Views\StaffContract\StaffContractList.html" />
@@ -712,6 +718,7 @@
     <Compile Include="Controllers\CommonController.cs" />
     <Compile Include="Controllers\DepleteController.cs" />
     <Compile Include="Controllers\DepleteDetailsController.cs" />
+    <Compile Include="Controllers\ContractController.cs" />
     <Compile Include="Controllers\EmployeeController.cs" />
     <Compile Include="Controllers\ExtraWorkController.cs" />
     <Compile Include="Controllers\GooutController.cs" />
