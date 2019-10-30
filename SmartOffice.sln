@@ -93,7 +93,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Request", "Request", "{1789D315-32BF-4C30-AD5D-035AAAC5FF8E}"
 	ProjectSection(SolutionItems) = preProject
-		DataStructures\Request\AdvancePayRequest.xml = DataStructures\Request\AdvancePayRequest.xml
 		DataStructures\Request\BorrowRequest.xml = DataStructures\Request\BorrowRequest.xml
 		DataStructures\Request\BusinessTravelRequest.xml = DataStructures\Request\BusinessTravelRequest.xml
 		DataStructures\Request\PaymentRequest.xml = DataStructures\Request\PaymentRequest.xml
@@ -133,9 +132,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Staff", "Staff", "{69AA744B
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Staff\Employee.xml = DataStructures\Staff\Employee.xml
 		DataStructures\Staff\Punish.xml = DataStructures\Staff\Punish.xml
-		DataStructures\Staff\Recruit.xml = DataStructures\Staff\Recruit.xml
 		DataStructures\Staff\RecruitRequest.xml = DataStructures\Staff\RecruitRequest.xml
 		DataStructures\Staff\Reward.xml = DataStructures\Staff\Reward.xml
+		DataStructures\Staff\SalaryAdjust.xml = DataStructures\Staff\SalaryAdjust.xml
 		DataStructures\Staff\StaffContract.xml = DataStructures\Staff\StaffContract.xml
 		DataStructures\Staff\Transfer.xml = DataStructures\Staff\Transfer.xml
 	EndProjectSection
