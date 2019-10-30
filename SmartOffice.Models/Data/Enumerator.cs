@@ -8,6 +8,29 @@ namespace SmartOffice
 {
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
+        /// <summary>
+        /// 合同状态
+        /// </summary>
+        public enum emContractStatus
+        {
+
+            [Value("D")]
+            [Description("草稿")]
+            Draft,
+
+            [Value("R")]
+            [Description("履约中")]
+            Run,
+
+            [Value("S")]
+            [Description("已到期")]
+            Stop,
+
+            [Value("I")]
+            [Description("作废")]
+            Invaild,
+
+        }
 
         public enum emSex
         {

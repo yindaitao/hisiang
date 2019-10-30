@@ -346,6 +346,11 @@
     <Content Include="Views\Goout\GooutList.html" />
     <Content Include="Views\Goout\GooutListViewModel.js" />
     <Content Include="Views\Goout\GooutViewModel.js" />
+    <Content Include="Views\StaffContract\StaffContract.css" />
+    <Content Include="Views\StaffContract\StaffContract.html" />
+    <Content Include="Views\StaffContract\StaffContractList.html" />
+    <Content Include="Views\StaffContract\StaffContractListViewModel.js" />
+    <Content Include="Views\StaffContract\StaffContractViewModel.js" />
     <Content Include="Views\HolidaySchedule\HolidaySchedule.css" />
     <Content Include="Views\HolidaySchedule\HolidayScheduleList.html" />
     <Content Include="Views\HolidaySchedule\HolidayScheduleListViewModel.js" />
@@ -377,6 +382,7 @@
     <Content Include="Views\Models\LeaveViewModel.js" />
     <Content Include="Views\Models\PrintReportModel.js" />
     <Content Include="Views\Models\ScheduleModel.js" />
+    <Content Include="Views\Models\StaffContractModel.js" />
     <Content Include="Views\Models\WMTemplateModel.js" />
     <Content Include="Views\Models\WorkRecordModel.js" />
     <Content Include="Views\PettyCash\PettyCash.css" />
@@ -713,6 +719,7 @@
     <Compile Include="Controllers\EmployeeController.cs" />
     <Compile Include="Controllers\ExtraWorkController.cs" />
     <Compile Include="Controllers\GooutController.cs" />
+    <Compile Include="Controllers\StaffContractController.cs" />
     <Compile Include="Controllers\HolidayScheduleController.cs" />
     <Compile Include="Controllers\HolidayTypeController.cs" />
     <Compile Include="Controllers\HolidayDelayController.cs" />
