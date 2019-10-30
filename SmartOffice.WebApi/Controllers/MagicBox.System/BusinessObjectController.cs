@@ -58,6 +58,25 @@ namespace MagicBox.Controllers
             }
         }
 
-
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/BusinessObject/Save")]
+        public WebApiResponse Save(IList<BusinessObject> Entity)
+        {
+            try
+            {
+                var manager = new BusinessObjectManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }

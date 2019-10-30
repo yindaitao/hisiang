@@ -64,5 +64,41 @@ namespace MagicBox.BusinessLogic
             return result.BusinessObjects.FirstOrDefault();
 
         }
+
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="EntityList"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(IList<BusinessObject> Entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                //开启事务
+                parser.BeginTransaction();
+                foreach (var item in Entity)
+                {
+                    var result = parser.Save<IBusinessObject>(item);
+                    if (result.ResultFlag == false)
+                    {
+                        throw new Exception(result.ResultMessage);
+                    }
+                }
+                //结束事务
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = Entity.Count,
+                    data = Entity
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+        }
     }
 }

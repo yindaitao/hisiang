@@ -224,6 +224,10 @@
     <Content Include="MagicBox.System\AlertMessage\AlertMessageList.html" />
     <Content Include="MagicBox.System\AlertMessage\AlertMessageListModel.js" />
     <Content Include="MagicBox.System\ApproveMessage\AlterShow.html" />
+    <Content Include="MagicBox.System\BusinessObject\BusinessObject.css" />
+    <Content Include="MagicBox.System\BusinessObject\BusinessObjectList.html" />
+    <Content Include="MagicBox.System\BusinessObject\BusinessObjectListViewModel.js" />
+    <Content Include="MagicBox.System\Models\BusinessObjectModel.js" />
     <Content Include="MagicBox.System\Models\RoleModel.js" />
     <Content Include="MagicBox.System\Models\WMTemplateModel.js" />
     <Content Include="MagicBox.System\Role\Role.css" />

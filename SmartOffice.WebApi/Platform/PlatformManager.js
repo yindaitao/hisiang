@@ -22,6 +22,7 @@
         CompanyListViewModel: "/MagicBox.System/Company/CompanyListViewModel",
         AlertMessageListModel: "/MagicBox.System/AlertMessage/AlertMessageListModel",
         RoleListViewModel: "/MagicBox.System/Role/RoleListViewModel",
+        BusinessObjectListViewModel:"/MagicBox.System/BusinessObject/BusinessObjectListViewModel",
         /*=====================================================================================*/
         router: "router"
     }
@@ -30,13 +31,13 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
     , 'ReportManager', 'ReportEditor', 'ReportViewer', 'InitializeViewModel', 'Debug',
     /*=====================================================================================*/
     "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
-    "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "AlertMessageListModel","RoleListViewModel"
+    "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "AlertMessageListModel", "RoleListViewModel","BusinessObjectListViewModel"
 ],
     function (Layout, MagicBoxGridview, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
         , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,
-        ChatViewModel, firstPageViewModel, CompanyListViewModel, AlertMessageListModel, RoleListViewModel
+        ChatViewModel, firstPageViewModel, CompanyListViewModel, AlertMessageListModel, RoleListViewModel, BusinessObjectListViewModel
     ) {
         return function Platform(app) {
             var self = this;
@@ -256,6 +257,18 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                 modelType: ModelCode,
                                 htmlURL: "MagicBox.System/Role/RoleList.html",
                                 factory: RoleListViewModel,
+                                initialize: function (mySelf) {
+                                    mySelf.initialize();
+                                }
+                            });
+                            break;
+                        case "ExternalList":
+                            //公司
+                            app.register({
+                                modelId: modelId,
+                                modelType: ModelCode,
+                                htmlURL: "MagicBox.System/BusinessObject/BusinessObjectList.html",
+                                factory: BusinessObjectListViewModel,
                                 initialize: function (mySelf) {
                                     mySelf.initialize();
                                 }
