@@ -17,6 +17,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
             //对象的唯一Id
             self.modelId = options.modelId;
 
+            //单据来源
+            self.baseFrom = ko.observable(options.baseFrom);
+
             //业务Model
             var myModel = new BusinessTravelRequestModel();
 
@@ -150,7 +153,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     && self.BusinessTravelRequest.ApproveStatus() !== "Rejected")
                                 || (self.BusinessTravelRequest.UIStatus() !== "New"
                                     && self.BusinessTravelRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                            ) && options.baseFrom !== "approveNote"
+                            ) && self.baseFrom() !== "approveNote"
                             ) {
                                 self.OrderDisable(true);
                             } else {
@@ -530,7 +533,14 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         self.BusinessTravelRequest.BusinessTravelRequestDividingLines().push(line);
                     });
 
-                    Common.Utilities.ajax("api/BusinessTravelRequest/Save", ko.toJSON(self.BusinessTravelRequest),
+
+                    var saveUrl = "";
+                    if (self.baseFrom() === "approveNote") {
+                        saveUrl = "api/BusinessTravelRequest/ApproveingSave";
+                    } else {
+                        saveUrl = "api/BusinessTravelRequest/Save";
+                    }
+                    Common.Utilities.ajax(saveUrl, ko.toJSON(self.BusinessTravelRequest),
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
@@ -542,7 +552,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     }
                                 }
                                 else {
-                                    options.Models.splice(0, 0, new myModel.BusinessTravelRequest(response.data));
+                                    if (self.baseFrom() !== "approveNote") {
+                                        options.Models.splice(0, 0, new myModel.BusinessTravelRequest(response.data));
+                                    }
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
@@ -715,6 +727,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
+                                        var amount = self.BusinessTravelRequest.ReimbursementAmount() <= selectedData.OpenAmount ? self.BusinessTravelRequest.ReimbursementAmount() : selectedData.OpenAmount;
+
                                         self.BusinessTravelRequestLineGridView2.addRow({
                                             DocEntry: self.BusinessTravelRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestRepaymentLines().concat(DeleteDataList)),

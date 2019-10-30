@@ -17,6 +17,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
             //对象的唯一Id
             self.modelId = options.modelId;
 
+            //单据来源
+            self.baseFrom = ko.observable(options.baseFrom);
+
             //业务Model
             var myModel = new ReimbursementRequestModel();
 
@@ -142,7 +145,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     && self.ReimbursementRequest.ApproveStatus() !== 'Rejected')
                                 || (self.ReimbursementRequest.UIStatus() !== "New"
                                     && self.ReimbursementRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                            ) && options.baseFrom !== "approveNote"
+                            ) && self.baseFrom() !== "approveNote"
                             ) {
                                 self.OrderDisable(true);
                             } else {
@@ -503,7 +506,13 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         self.ReimbursementRequest.ReimbursementRequestDividingLines().push(line);
                     });
 
-                    Common.Utilities.ajax("api/ReimbursementRequest/Save", ko.toJSON(self.ReimbursementRequest),
+                    var saveUrl = "";
+                    if (self.baseFrom() === "approveNote") {
+                        saveUrl = "api/ReimbursementRequest/ApproveingSave";
+                    } else {
+                        saveUrl = "api/ReimbursementRequest/Save";
+                    }
+                    Common.Utilities.ajax(saveUrl, ko.toJSON(self.ReimbursementRequest),
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
@@ -515,7 +524,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     }
                                 }
                                 else {
-                                    options.Models.splice(0, 0, new myModel.ReimbursementRequest(response.data));
+                                    if (self.baseFrom() !== "approveNote") {
+                                        options.Models.splice(0, 0, new myModel.ReimbursementRequest(response.data));
+                                    }
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
@@ -641,6 +652,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
+
+                                        var amount = self.ReimbursementRequest.ReimbursementAmount() <= selectedData.OpenAmount ? self.ReimbursementRequest.ReimbursementAmount() : selectedData.OpenAmount;
+
                                         self.ReimbursementRequestLineGridView2.addRow({
                                             DocEntry: self.ReimbursementRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestRepaymentLines().concat(DeleteDataList)),
@@ -649,7 +663,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             BaseEntry: selectedData.DocEntry,
                                             TotalAmount: selectedData.Amount,
                                             OpenAmount: selectedData.OpenAmount,
-                                            Amount: selectedData.OpenAmount,
+                                            Amount: amount,
                                             BorrowDate: selectedData.CreateDate,
                                             BorrowReason: selectedData.Remarks,
                                             UIStatus: "New"

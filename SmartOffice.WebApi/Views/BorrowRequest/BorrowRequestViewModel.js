@@ -21,6 +21,9 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
             //业务Model
             var myModel = new BorrowRequestModel();
 
+            //单据来源
+            self.baseFrom = ko.observable(options.baseFrom);
+
             //业务冲销明细Model
             var myDetailModel = new WriteOffForBorrowModel();
 
@@ -92,7 +95,7 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                                     && self.BorrowRequest.ApproveStatus() !== "Rejected")
                                 || (self.BorrowRequest.UIStatus() !== "New"
                                     && self.BorrowRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                            ) && options.baseFrom !== "approveNote"
+                            ) && self.baseFrom() !== "approveNote"
                             ) {
                                 self.OrderDisable(true);
                             } else {
@@ -249,7 +252,14 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                             app.message("请选择所属部门");
                             return false;
                         }
-                        Common.Utilities.ajax("api/BorrowRequest/Save", ko.toJSON(self.BorrowRequest),
+
+                        var saveUrl = "";
+                        if (self.baseFrom() === "approveNote") {
+                            saveUrl = "api/BorrowRequest/ApproveingSave";
+                        } else {
+                            saveUrl = "api/BorrowRequest/Save";
+                        }
+                        Common.Utilities.ajax(saveUrl, ko.toJSON(self.BorrowRequest),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
@@ -261,7 +271,9 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                                         }
                                     }
                                     else {
-                                        options.Models.splice(0, 0, new myModel.BorrowRequest(response.data));
+                                        if (self.baseFrom() !== "approveNote") {
+                                            options.Models.splice(0, 0, new myModel.BorrowRequest(response.data));
+                                        }
                                         self.isSave(false);
                                     }
 

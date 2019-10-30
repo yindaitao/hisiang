@@ -20,6 +20,11 @@
                                 <!-- ko if:ReimbursementRequest.Approve()==='No'||Common.Utilities.isEmpty(ReimbursementRequest.Approve())||(ReimbursementRequest.Approve()==='Yes'&&ReimbursementRequest.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <!-- /ko -->
+                                <!-- ko if:ReimbursementRequest.Approve()==='No'
+                                ||Common.Utilities.isEmpty(ReimbursementRequest.Approve())
+                                ||(ReimbursementRequest.Approve()==='Yes'&&ReimbursementRequest.ApproveStatus()==='Rejected')
+                                || baseFrom()==='approveNote' -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:copyEvent,enable:isSave()===false&&ReimbursementRequest.UIStatus()!=='New'">复制</button>
@@ -358,7 +363,7 @@
                                                                 <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
                                                             </td>
                                                             <td width="100">
-                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'"/>
+                                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
                                                             </td>
                                                         </tr>
                                                     </tbody>
@@ -424,7 +429,7 @@
                                 </div>
 
                                 <!--分摊明细-->
-                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" 
+                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade"
                                      data-bind="visible:ReimbursementRequest.ReimbursementType()==='Share'&&isDividing()">
                                     <div class="panel-tab">
                                         <div class="row">

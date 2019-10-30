@@ -59,6 +59,28 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 审批中的保存，此次保存不用再进审批流，所以单独处理
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/BorrowRequest/ApproveingSave")]
+        public WebApiResponse ApproveingSave(BorrowRequest Entity)
+        {
+
+            try
+            {
+                var manager = new BorrowRequestManager();
+                return manager.Save(Entity, CurrentUserId, null);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取单据下一个编号
         /// </summary>
         /// <returns></returns>
