@@ -158,7 +158,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
 
                             }
 
-                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager" || self.BusinessTravelRequest.CreatorId() === app.user.userId()) {
+                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
+                                || (self.BusinessTravelRequest.CreatorId() !== undefined && self.BusinessTravelRequest.CreatorId().toString() === app.user.userId())) {
                                 self.isDividing(true);
                             } else {
                                 self.isDividing(false);
@@ -995,9 +996,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                             DocEntry: self.BusinessTravelRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
                                             VisOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
-                                            Count: line["数量"],
-                                            Amount: line["金额"],
-                                            DocDate: line["分摊日期"],
+                                            Count: parseFloat(line["数量"]),
+                                            Amount: parseFloat(line["金额"]),
+                                            DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
                                             UIStatus: "New"
                                         });
 
@@ -1054,7 +1055,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
 
                             reader.onloadend = function (arg1) {
                                 console.log(arg1);
-
+                                app.loading(false);
                             }
 
                             reader.readAsArrayBuffer(file);

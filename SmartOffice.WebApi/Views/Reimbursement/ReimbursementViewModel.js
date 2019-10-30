@@ -116,7 +116,8 @@ define(['Enumerator', 'ReimbursementModel'],
 
                             }
 
-                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager" || self.Reimbursement.CreatorId() === app.user.userId()) {
+                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
+                                || (self.Reimbursement.CreatorId() !== undefined && self.Reimbursement.CreatorId().toString() === app.user.userId())) {
                                 self.isDividing(true);
                             } else {
                                 self.isDividing(false);
@@ -738,9 +739,9 @@ define(['Enumerator', 'ReimbursementModel'],
                                             DocEntry: self.Reimbursement.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
                                             VisOrder: Common.Utilities.GetNextLineNum(self.Reimbursement.ReimbursementDividingLines().concat(DeleteDataList3)),
-                                            Count: line["数量"],
-                                            Amount: line["金额"],
-                                            DocDate: line["分摊日期"],
+                                            Count: parseFloat(line["数量"]),
+                                            Amount: parseFloat(line["金额"]),
+                                            DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
                                             UIStatus: "New"
                                         });
 
@@ -797,7 +798,7 @@ define(['Enumerator', 'ReimbursementModel'],
 
                             reader.onloadend = function (arg1) {
                                 console.log(arg1);
-
+                                app.loading(false);
                             }
 
                             reader.readAsArrayBuffer(file);
