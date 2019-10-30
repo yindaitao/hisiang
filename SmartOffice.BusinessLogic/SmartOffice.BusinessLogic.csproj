@@ -83,6 +83,7 @@
     <Compile Include="EmployeeManager.cs" />
     <Compile Include="ExtraWorkManager.cs" />
     <Compile Include="GooutManager.cs" />
+    <Compile Include="StaffContractManager.cs" />
     <Compile Include="HolidayScheduleManager.cs" />
     <Compile Include="HolidayTypeManager.cs" />
     <Compile Include="HolidayDelayManager.cs" />

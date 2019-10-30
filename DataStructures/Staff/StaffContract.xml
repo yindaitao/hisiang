@@ -68,7 +68,7 @@
 
       <Field Name="ContractType" Description="合同类型" DbType="nvarchar(200)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="ContractStatus" Description="合同状态" DbType="char(1)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
-        <ValidDataType Name="emApproveStatus" Description="合同状态">
+        <ValidDataType Name="emContractStatus" Description="合同状态">
           <ValidValue Name="Draft" Value="D" Description="草稿"/>
           <ValidValue Name="Run" Value="R" Description="履约中"/>
           <ValidValue Name="Stop" Value="S" Description="已到期"/>

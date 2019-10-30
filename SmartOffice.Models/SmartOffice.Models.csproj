@@ -240,6 +240,8 @@
     <Compile Include="Schedule\Schedule.cs" />
     <Compile Include="Schedule\ScheduleLine.cs" />
     <Compile Include="Schedule\ScheduleLines.cs" />
+    <Compile Include="StaffContract\IStaffContract.cs" />
+    <Compile Include="StaffContract\StaffContract.cs" />
     <Compile Include="Vat\IVat.cs" />
     <Compile Include="Vat\Vat.cs" />
     <Compile Include="VehicleManagement\IVehicleManagement.cs" />

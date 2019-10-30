@@ -4,6 +4,13 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
+    //合同状态
+    emContractStatus: ko.observableArray([
+        { Code: "Draft", Name: "草稿", },
+        { Code: "Run", Name: "履约中", },
+        { Code: "Stop", Name: "已到期", },
+        { Code: "Invaild", Name: "作废", },
+    ]),
 
     //
     emYesOrNo: ko.observableArray([
