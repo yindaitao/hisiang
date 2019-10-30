@@ -100,5 +100,47 @@ namespace MagicBox.BusinessLogic
                 throw ex;
             }
         }
+
+        /// <summary>
+        /// 刪除
+        /// 判断查询出来的条数
+        /// </summary>
+        /// <param name="ObjectCode"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public int Delete(string ObjectCode)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            { 
+                //开启事务
+                parser.BeginTransaction();
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "ObjectCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = ObjectCode;
+                var data= parser.Search<IBusinessObject>(cri);
+                if (data.ResultFlag==false)
+                {
+                    throw new Exception(data.ResultMessage);
+                }
+                foreach (var item in data.BusinessObjects)
+                {
+                    item.Delete();  
+                    var result=parser.Save<IBusinessObject>(item);
+                    if (data.ResultFlag == false) throw new Exception(data.ResultMessage);
+                }
+                var Count=data.BusinessObjects.Count;
+                //结束事务
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return Count;
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+        }
     }
 }

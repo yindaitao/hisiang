@@ -27,7 +27,7 @@
                                 <div class="col-sm-1">
                                     <label class="control-label">排班编码</label>
                                 </div>
-                                <div class="col-sm-3">
+                                <div class="col-sm-2">
                                     <div class="input-class">
                                         <input class="form-control input-text input-xs" type="text" placeholder="排班编码" data-bind="value:Schedule.ScheduleCode,valueUpdate:'afterkeydown'" />
                                     </div>
@@ -35,7 +35,7 @@
                                 <div class="col-sm-1">
                                     <label class="control-label">排班名称</label>
                                 </div>
-                                <div class="col-sm-3">
+                                <div class="col-sm-2">
                                     <div class="input-class">
                                         <input class="form-control input-text input-xs" type="text" placeholder="排班编码" data-bind="value:Schedule.ScheduleName,valueUpdate:'afterkeydown'" />
                                     </div>
@@ -46,7 +46,7 @@
                                     <div class="col-sm-2">
                                         <label class="control-label">工作制</label>
                                     </div>
-                                    <div class="col-sm-6">
+                                    <div class="col-sm-4">
                                         <div class="input-class">
                                             <select class="form-control input-xs" data-bind="options:Enumerator.emWorkType,optionsText:'Name',optionsValue:'Code', value:Schedule.WorkType"></select>
                                         </div>
@@ -54,26 +54,26 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-2">
-                                    <label class="control-label">排班生效日期</label>
-                                </div>
-                                <div class="col-sm-3">
-                                    <div class="input-class">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-FirstEarliestOnTime',
+                                    <div class="col-sm-1">
+                                        <label class="control-label">排班生效日期</label>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div class="input-class">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-FirstEarliestOnTime',
                                                                             bindField:Schedule.StartValidDate,bindTitle:'开始日期'">
-                                        </my-inputdatebox>
+                                            </my-inputdatebox>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-2">
-                                    <label class="control-label">排班结束日期</label>
-                                </div>
-                                <div class="col-sm-3">
-                                    <div class="input-class">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndValidDate',
+                                    <div class="col-sm-1">
+                                        <label class="control-label">排班结束日期</label>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div class="input-class">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndValidDate',
                                                                         bindField:Schedule.EndValidDate,bindTitle:'结束日期'">
-                                        </my-inputdatebox>
+                                            </my-inputdatebox>
+                                        </div>
                                     </div>
-                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-3">

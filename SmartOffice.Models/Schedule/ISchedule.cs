@@ -69,42 +69,42 @@ namespace SmartOffice.Models
         /// <summary>
         /// 第一段最早上班时间
         /// </summary>
-        System.DateTime?  FirstEarliestOnTime { get; set; }
+        System.String  FirstEarliestOnTime { get; set; }
         
         /// <summary>
         /// 第一段标准上班时间
         /// </summary>
-        System.DateTime?  FirstOnTime { get; set; }
+        System.String FirstOnTime { get; set; }
         
         /// <summary>
         /// 第一段最晚上班时间
         /// </summary>
-        System.DateTime?  FirstLatestOnTime { get; set; }
+        System.String FirstLatestOnTime { get; set; }
         
         /// <summary>
         /// 第一段标准下班时间
         /// </summary>
-        System.DateTime?  FirstOffTime { get; set; }
+        System.String FirstOffTime { get; set; }
         
         /// <summary>
         /// 第二段标准上班时间
         /// </summary>
-        System.DateTime?  SecondOnTime { get; set; }
+        System.String SecondOnTime { get; set; }
         
         /// <summary>
         /// 第二段最早下班时间
         /// </summary>
-        System.DateTime?  SecondEarliestOffTime { get; set; }
+        System.String SecondEarliestOffTime { get; set; }
         
         /// <summary>
         /// 第二段标准下班时间
         /// </summary>
-        System.DateTime?  SecondOffTime { get; set; }
+        System.String SecondOffTime { get; set; }
         
         /// <summary>
         /// 第二段最晚下班时间
         /// </summary>
-        System.DateTime?  SecondLatestOffTime { get; set; }
+        System.String SecondLatestOffTime { get; set; }
         
         #endregion
         #region Collection

@@ -97,12 +97,20 @@ define(['Enumerator', 'BusinessObjectModel'],
                                 self.BusinessObjectGridView.deleteRow();
                             } else {
                                 app.loading(true);
-                                line.UIStatus("Delete");
-                                Common.Utilities.ajax("api/BusinessObject/Save", ko.toJSON(line), function (response) {
-                                    self.BusinessObjectGridView.refresh();
+                                $.ajax("api/BusinessObject/Delete", {
+                                    type: "GET",
+                                    async: false,
+                                    dataType: "json",
+                                    contentType: "application/json",
+                                    data: { "ObjectCode": line.ObjectCode() }
+                                }).done(function (response) {
+                                    if (response >= 1) {
+                                        self.BusinessObjectGridView.refresh();
+                                        toastr.success('操作成功!'); app.loading(false);
+                                    }
                                     app.loading(false);
-                                    toastr.success('操作成功!'); app.loading(false);
-                                }, function (error) {
+                                }).fail(function (error) {
+                                    app.loading(false);
                                     app.message(error);
                                 });
                             }
@@ -174,7 +182,6 @@ define(['Enumerator', 'BusinessObjectModel'],
                             ExternalList.push(line);
                         }
                     }
-                    debugger;
                     Common.Utilities.ajax("api/BusinessObject/Save", ko.toJSON(ExternalList), function (response) {
                         self.BusinessObjectGridView.refresh();
                         app.loading(false);

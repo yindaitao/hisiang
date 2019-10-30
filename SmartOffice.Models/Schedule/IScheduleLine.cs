@@ -25,30 +25,30 @@ namespace SmartOffice.Models
         /// 员工
         /// </summary>
         System.String  UserName { get; set; }
-
+        
         /// <summary>
-        /// 公司编号
+        /// 公司编码
         /// </summary>
-        System.String CompanyId { get; set; }
-
+        System.String  CompanyId { get; set; }
+        
         /// <summary>
         /// 公司名称
         /// </summary>
-        System.String CompanyName { get; set; }
-
+        System.String  CompanyName { get; set; }
+        
         /// <summary>
-        /// 部门编号
+        /// 部门编码
         /// </summary>
-        System.String OrganizationCode { get; set; }
-
+        System.String  OrganizationCode { get; set; }
+        
         /// <summary>
         /// 部门名称
         /// </summary>
-        System.String OrganizationName { get; set; }
-
+        System.String  OrganizationName { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }
