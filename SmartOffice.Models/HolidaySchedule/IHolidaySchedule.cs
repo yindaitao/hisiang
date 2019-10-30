@@ -49,6 +49,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String Name { get; set; }
 
+        /// <summary>
+        /// 公休类型
+        /// </summary>
+        Enumerator.emScheduleType ScheduleType { get; set; }
+
         #endregion
         #region Collection
 

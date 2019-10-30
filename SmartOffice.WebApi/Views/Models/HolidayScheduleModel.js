@@ -263,7 +263,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Name);
+            }, self.Name);
+
+            //公休类型
+            self.ScheduleType = ko.observable(entity.ScheduleType);
+            self.ScheduleType.subscribe(function (oldValue) {
+                //todo
+            }, self.ScheduleType, "beforeChange");
+            self.ScheduleType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.ScheduleType);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

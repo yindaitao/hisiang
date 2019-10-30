@@ -178,6 +178,17 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 公司类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ScheduleType", DbType = typeof(String), DefaultValue = "R")]
+        public Enumerator.emScheduleType ScheduleType
+        {
+            get { return this.GetPropertyValue<Enumerator.emScheduleType>("ScheduleType"); }
+            set { this.SetPropertyValue<Enumerator.emScheduleType>("ScheduleType", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
