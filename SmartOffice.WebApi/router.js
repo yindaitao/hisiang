@@ -102,8 +102,8 @@ define([
     AccountingCompanyListViewModel,
     PrintReportListViewModel,
     WMTemplateListViewModel,
-        HolidayDelayListViewModel,
-        StaffContractListViewModel
+    HolidayDelayListViewModel,
+    StaffContractListViewModel
 ) {
         return new function () {
             var self = this;

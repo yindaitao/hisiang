@@ -38,14 +38,14 @@ define(['Enumerator', 'RepaymentRequestModel'],
             //列表
             self.RepaymentRequestLineGridView = new MagicBox.GridView();
 
+            var flagData = ko.observable(false);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
-                        var flagData = ko.observable(false);
-
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
