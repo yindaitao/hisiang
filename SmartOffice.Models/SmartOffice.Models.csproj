@@ -95,6 +95,12 @@
     <Compile Include="BusinessTravel\IBusinessTravelRepaymentLines.cs" />
     <Compile Include="Company\Company.cs" />
     <Compile Include="Company\ICompany.cs" />
+    <Compile Include="Contract\Contract.cs" />
+    <Compile Include="Contract\ContractPaymentTerm.cs" />
+    <Compile Include="Contract\ContractPaymentTerms.cs" />
+    <Compile Include="Contract\IContract.cs" />
+    <Compile Include="Contract\IContractPaymentTerm.cs" />
+    <Compile Include="Contract\IContractPaymentTerms.cs" />
     <Compile Include="CostType\CostType.cs" />
     <Compile Include="CostType\ICostType.cs" />
     <Compile Include="Data\Enumerator.cs" />

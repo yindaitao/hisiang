@@ -179,7 +179,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 用户编码名称
         /// </summary>
-        [PropertyMapping(FieldName = "UserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserId", LeftField = "UserId", RightField = "UserId")]
+        [PropertyMapping(FieldName = "UserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "UserId", RightField = "UserCode")]
         public System.String UserName
         {
             get { return this.GetPropertyValue<System.String>("UserName"); }

@@ -595,8 +595,8 @@ define(['Enumerator', 'EmployeeModel'],
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        //obj.CostTypeCode(null);
-                                        //obj.CostTypeName(null);
+                                        obj.UserId(null);
+                                        obj.UserName(null);
                                         //obj.IsPettyCash(null);
                                     }
                                 }
