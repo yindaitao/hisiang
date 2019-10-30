@@ -125,7 +125,11 @@
     <Compile Include="HolidaySchedule\HolidaySchedule.cs" />
     <Compile Include="HolidaySchedule\IHolidaySchedule.cs" />
     <Compile Include="HolidayType\HolidayType.cs" />
+    <Compile Include="HolidayType\HolidayTypeLine.cs" />
+    <Compile Include="HolidayType\HolidayTypeLines.cs" />
     <Compile Include="HolidayType\IHolidayType.cs" />
+    <Compile Include="HolidayType\IHolidayTypeLine.cs" />
+    <Compile Include="HolidayType\IHolidayTypeLines.cs" />
     <Compile Include="Leave\ILeave.cs" />
     <Compile Include="Leave\Leave.cs" />
     <Compile Include="MagicBox.System\AlertMessage\AlertMessage.cs" />
