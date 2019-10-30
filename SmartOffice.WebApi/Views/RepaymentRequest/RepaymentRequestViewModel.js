@@ -17,6 +17,9 @@ define(['Enumerator', 'RepaymentRequestModel'],
             //对象的唯一Id
             self.modelId = options.modelId;
 
+            //单据来源
+            self.baseFrom = ko.observable(options.baseFrom);
+
             //业务Model
             var myModel = new RepaymentRequestModel();
 
@@ -35,16 +38,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
             //列表
             self.RepaymentRequestLineGridView = new MagicBox.GridView();
 
-            //标记审批阶段可以修改数据
-            self.canEditData = ko.observable(false);
-            self.ApproveFlag = ko.observable(false);
-            //if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-            //    self.isSave(true);
-            //    self.canEditData(true);
-            //    self.OrderDisable(false);
-            //    self.ApproveFlag(options.ApproveFlag);
-            //}
-
+            var flagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -52,8 +46,6 @@ define(['Enumerator', 'RepaymentRequestModel'],
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
-                        var flagData = ko.observable(false);
-
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -64,22 +56,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                 break;
                             default:// case "Search"://根据单据号加载
                                 {
-                                    var criteria = {
-                                        type: options.Method,
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/RepaymentRequest/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data[0], self.RepaymentRequest);
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
+                                    dataloading();
                                 }
                                 break;
                         }
@@ -110,14 +87,9 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                         && self.RepaymentRequest.ApproveStatus() !== "Rejected")
                                     || (self.RepaymentRequest.UIStatus() !== "New"
                                         && self.RepaymentRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
-                                    || self.ApproveFlag()
-                                ) && options.baseFrom !== "approveNote"
+                                ) && self.baseFrom() !== "approveNote"
                                 ) {
-                                    self.OrderDisable(true);  //
-                                    if (self.canEditData() && !self.ApproveFlag()) {
-                                        self.OrderDisable(false);
-                                    }
-
+                                    self.OrderDisable(true);
                                 } else {
                                     self.OrderDisable(false);
 
@@ -160,6 +132,26 @@ define(['Enumerator', 'RepaymentRequestModel'],
                 catch (e) {
                     app.message(e);
                 }
+            }
+
+            var dataloading = function (value) {
+                var docEntry = value ? value : options.baseObject.DocEntry();
+                var criteria = {
+                    type: options.Method,
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/RepaymentRequest/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data[0], self.RepaymentRequest);
+                    }
+                    flagData(true);
+                }, function (error) {
+                    throw error;
+                });
             }
 
             //关闭
@@ -245,24 +237,32 @@ define(['Enumerator', 'RepaymentRequestModel'],
                         });
 
 
-                        Common.Utilities.ajax("api/RepaymentRequest/Save", ko.toJSON(self.RepaymentRequest),
+                        var saveUrl = "";
+                        if (self.baseFrom() === "approveNote") {
+                            saveUrl = "api/RepaymentRequest/ApproveingSave";
+                        } else {
+                            saveUrl = "api/RepaymentRequest/Save";
+                        }
+                        Common.Utilities.ajax(saveUrl, ko.toJSON(self.RepaymentRequest),
 
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    Common.Utilities.InitNewObject(myModel.RepaymentRequest, response.data, self.RepaymentRequest);
+                                    console.log("保存");
+                                    dataloading(response.data.DocEntry);
                                     if (options.Method === "Search") {
-                                        app.loading(false);
-                                        self.isSave(false);
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
                                     }
                                     else {
-                                        options.Models.splice(0, 0, new myModel.RepaymentRequest(response.data));
+                                        if (self.baseFrom() !== "approveNote") {
+                                            options.Models.splice(0, 0, new myModel.RepaymentRequest(response.data));
+                                        }
                                         self.isSave(false);
                                     }
-                                    toastr.success('保存成功!'); app.loading(false);
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
+                                    toastr.success('保存成功!');
+                                    app.loading(false);
                                 }
                                 else {
                                     app.message(response.data);
@@ -343,6 +343,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
+                                        var amount = self.RepaymentRequest.ReimbursementAmount() <= selectedData.OpenAmount ? self.RepaymentRequest.ReimbursementAmount() : selectedData.OpenAmount;
                                         self.RepaymentRequestLineGridView.addRow({
                                             DocEntry: self.RepaymentRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
@@ -351,7 +352,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                             BaseEntry: selectedData.DocEntry,
                                             TotalAmount: selectedData.Amount,
                                             OpenAmount: selectedData.OpenAmount,
-                                            Amount: selectedData.OpenAmount,
+                                            Amount: amount,
                                             BorrowDate: selectedData.CreateDate,
                                             BorrowReason: selectedData.Remarks,
                                             UIStatus: "New"

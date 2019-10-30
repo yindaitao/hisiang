@@ -102,9 +102,9 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("UserName"); }
             set { this.SetPropertyValue<System.String>("UserName", value); }
         }
-
+        
         /// <summary>
-        /// 公司编号
+        /// 公司编码
         /// </summary>
         [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "CompanyId", LeftField = "UserId", RightField = "UserId")]
         public System.String CompanyId
@@ -122,9 +122,9 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
-
+        
         /// <summary>
-        /// 部门编号
+        /// 部门编码
         /// </summary>
         [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "OrganizationCode", LeftField = "UserId", RightField = "UserId")]
         public System.String OrganizationCode
@@ -132,7 +132,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
             set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
         }
-
+        
         /// <summary>
         /// 部门名称
         /// </summary>
@@ -142,7 +142,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("OrganizationName"); }
             set { this.SetPropertyValue<System.String>("OrganizationName", value); }
         }
-
+        
         /// <summary>
         /// UI状态
         /// </summary>

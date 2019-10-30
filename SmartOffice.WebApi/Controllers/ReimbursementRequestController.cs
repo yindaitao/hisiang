@@ -86,6 +86,27 @@ namespace SmartOffice.Controllers
             }
         }
 
+        /// <summary>
+        /// 审批中的保存，此次保存不用再进审批流，所以单独处理
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/ReimbursementRequest/ApproveingSave")]
+        public WebApiResponse ApproveingSave(ReimbursementRequest Entity)
+        {
+            try
+            {
+                var manager = new ReimbursementRequestManager();
+                return manager.Save(Entity, CurrentUserId, null);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
         //private string urlconvertor(string imagesurl1)
         //{
         //    string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录

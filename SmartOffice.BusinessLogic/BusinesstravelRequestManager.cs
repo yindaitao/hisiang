@@ -65,6 +65,12 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(BusinessTravelRequest entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
+
+            if (entity.Amount < 0)
+            {
+                throw new Exception("需支付金额不能小于0，请检查");
+            }
+
             SaveInApprove(parser, entity, currentUserId);
             return new WebApiResponse()
             {

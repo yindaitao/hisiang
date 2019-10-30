@@ -520,7 +520,7 @@ define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
 
                             reader.onloadend = function (arg1) {
                                 console.log(arg1);
-
+                                app.loading(false);
                             }
 
                             reader.readAsArrayBuffer(file);

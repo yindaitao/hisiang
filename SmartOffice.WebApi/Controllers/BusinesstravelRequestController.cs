@@ -88,5 +88,26 @@ namespace SmartOffice.WebApi.Controllers
             }
         }
 
+        /// <summary>
+        /// 审批中的保存，此次保存不用再进审批流，所以单独处理
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/BusinessTravelRequest/ApproveingSave")]
+        public WebApiResponse ApproveingSave(BusinessTravelRequest Entity)
+        {
+            try
+            {
+                var manager = new BusinessTravelRequestManager();
+                return manager.Save(Entity, CurrentUserId, null);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
     }
 }

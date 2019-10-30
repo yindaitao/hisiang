@@ -58,6 +58,48 @@ namespace MagicBox.Controllers
             }
         }
 
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/BusinessObject/Save")]
+        public WebApiResponse Save(IList<BusinessObject> Entity)
+        {
+            try
+            {
+                var manager = new BusinessObjectManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
 
+
+        /// <summary>
+        /// 删除
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpGet]
+        [Route("api/BusinessObject/Delete")]
+        public int Delete(string ObjectCode)
+        {
+            try
+            {
+                var manager = new BusinessObjectManager();
+                return manager.Delete(ObjectCode);
+                
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
     }
 }
