@@ -56,11 +56,11 @@
 
                                             <td width="100">
                                                 <input type="text" placeholder="名称" class="form-control input-sm"
-                                                       data-bind="value:Name,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
+                                                       data-bind="value:Name,valueUpdate: 'afterkeydown'">
                                             </td>
                                             <td width="80">
                                                 <select class="form-control input-xs" 
-                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated,enable:UIStatus()==='New'" />
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Activated" />
                                             </td>
                                             <td width="80" data-bind="text:Creator"></td>
                                             <td width="60" data-bind="text:CreateDate"></td>
@@ -68,7 +68,7 @@
                                             <td width="60" data-bind="text:UpdateDate"></td>
                                             <td width="60">
                                                 <input type="text" placeholder="备注" class="form-control input-sm"
-                                                       data-bind="value:Remarks,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
+                                                       data-bind="value:Remarks,valueUpdate: 'afterkeydown'">
                                             </td>
                                         </tr>
 
