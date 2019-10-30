@@ -239,7 +239,7 @@ define(['Enumerator', 'HolidayTypeModel'],
                     self.selectRole = function (line,conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                                //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
                             ];
                             if (conditions) {
                                 conds = conditions;
