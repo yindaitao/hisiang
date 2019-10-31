@@ -52,19 +52,6 @@ namespace SmartOffice.BusinessLogic
                 throw ex;
             }
         }
-
-        //public WebApiResponse Delete(string Entity,int currentUserId)
-        //{
-        //    var parser = new BusinessObjectParser();
-        //    try
-        //    {
-
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-        //        throw ex;
-        //    }
-        //}
+        
     }
 }

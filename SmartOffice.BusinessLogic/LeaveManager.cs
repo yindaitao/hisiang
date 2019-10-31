@@ -17,13 +17,26 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += LeaveManager_ApproveObjectEvent;
         }
 
-        private void LeaveManager_ApproveObjectEvent(ILeave diEntity, FlowEntity flowEntity)
+        private void LeaveManager_ApproveObjectEvent(Leave entity, FlowEntity flowEntity)
         {
             try
             {
                 flowEntity.BusinessObjectName = "Leave";
                 flowEntity.BusinessObjectType = "LeaveViewModel";
                 flowEntity.BusienssObjectHtml = "Views/Leave/Leave.html";
+
+                var LeaveHoursText = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emLeaveDate), entity.LeaveHoursText);
+                
+                var content = $@"请假申请
+单据编号：{entity.DocEntry}
+请假类型：{entity.HolidayTypeName}
+开始时间：{entity.BeginDate} 结束时间{entity.EndDate}
+请假时长：{entity.LeaveHours}{LeaveHoursText}
+请假事由：{entity.Cause}
+";
+
+
+                flowEntity.RequestContent = content;
             }
             catch (Exception ex)
             {

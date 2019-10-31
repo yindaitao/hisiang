@@ -40,7 +40,7 @@ define(['Enumerator', 'WMTemplateModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://根据单据号加载
                                 {
                                     var criteria = {
                                         type: "Search",

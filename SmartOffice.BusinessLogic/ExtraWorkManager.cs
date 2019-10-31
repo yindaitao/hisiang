@@ -21,13 +21,26 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += ExtraWorkManager_ApproveObjectEvent;
         }
 
-        private void ExtraWorkManager_ApproveObjectEvent(IExtraWork diEntity, FlowEntity flowEntity)
+        private void ExtraWorkManager_ApproveObjectEvent(ExtraWork entity, FlowEntity flowEntity)
         {
             try
             {
                 flowEntity.BusinessObjectName = "ExtraWork";
                 flowEntity.BusinessObjectType = "ExtraWorkViewModel";
                 flowEntity.BusienssObjectHtml = "Views/ExtraWork/ExtraWork.html";
+
+                var ExtraWorkType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emExtraWorkType), entity.ExtraWorkType);
+
+                var content = $@"加班申请
+单据编号：{entity.DocEntry}
+加班类型：{ExtraWorkType}
+开始时间：{entity.BeginDate} 结束时间{entity.EndDate}
+加班时长：{entity.Hours}小时
+加班事由：{entity.Cause}
+备注：{entity.Remarks}
+";
+                
+                flowEntity.RequestContent = content;
             }
             catch (Exception ex)
             {
