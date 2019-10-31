@@ -15,7 +15,6 @@
                     <div class="WorkRecordList">
                         <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
                                             ,newEvent:newEvent
-                                            ,deleteEvent:deleteEvent
                                             ,searchEvent:searchEvent
                                             ,isSave:isSave
                                             ,saveEvent:saveEvent
@@ -54,7 +53,8 @@
                                                                        element:'HtmlStringTemplate-inputselectbox'+($index()+1),
                                                                        bindField:UserName,
                                                                        selectEvent:$parent.selectRole.bind($data,$data,null),
-                                                                       changedEvent:$parent.changeRole.bind($data,$data)">
+                                                                       changedEvent:$parent.changeRole.bind($data,$data),
+                                                                       enable:UIStatus()==='New'">
                                                 </my-inputselectbox>
                                             </td>
                                             <td width="100">
@@ -62,8 +62,8 @@
                                                        data-bind="value:CheckDatetime,valueUpdate: 'afterkeydown',enable:UIStatus()==='New'">
                                             </td>
                                             <td width="100">
-                                                <select class="form-control input-xs" placeholder="打卡类型" 
-                                                        data-bind="options:Enumerator.emCheckType,optionsText:'Name',optionsValue:'Code', value:CheckType"></select>
+                                                <select class="form-control input-xs" placeholder="打卡类型"
+                                                        data-bind="options:Enumerator.emCheckType,optionsText:'Name',optionsValue:'Code', value:CheckType,enable:UIStatus()==='New'"></select>
                                             </td>
 
                                             <td width="60" data-bind="text:Creator"></td>

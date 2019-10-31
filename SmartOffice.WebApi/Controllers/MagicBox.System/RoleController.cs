@@ -57,5 +57,6 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
+        
     }
 }

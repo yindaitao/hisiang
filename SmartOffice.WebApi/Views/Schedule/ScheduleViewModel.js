@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ScheduleModel: "Views/Models/ScheduleModel"
+        ScheduleModel: "Views/Models/ScheduleModel",
+        ScheduleListViewModel:"/Views/Models/ScheduleListViewModel"
     }
 });
-define(['Enumerator', 'ScheduleModel'],
-    function (Enumerator, ScheduleModel) {
+define(['Enumerator', 'ScheduleModel','ScheduleListViewModel'],
+    function (Enumerator, ScheduleModel, ScheduleListViewModel) {
         var ScheduleViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -42,7 +43,7 @@ define(['Enumerator', 'ScheduleModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://根据单据号加载
                                 {
                                     var criteria = {
                                         type: "Search",
@@ -162,7 +163,28 @@ define(['Enumerator', 'ScheduleModel'],
                             if (result) {
                                 app.loading(true);
                                 self.Schedule.UIStatus("Delete");
-                                self.saveEvent();
+                                Common.Utilities.ajax("api/Schedule/Save", ko.toJSON(self.Schedule),
+                                    //执行成功
+                                    function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.Schedule, response.data, self.Schedule);
+                                            self.isSave(false);
+                                            self.closing();
+                                            toastr.success('删除成功!');
+                                            app.loading(false);
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
+                                        }
+                                        else {
+                                            app.message(response.data);
+                                        }
+                                    },
+                                    //执行错误
+                                    function (e) {
+                                        app.message(e);
+                                    }
+                                );
                             }
                         });
                     } catch (e) {

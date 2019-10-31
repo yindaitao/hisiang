@@ -21,13 +21,26 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += GooutManager_ApproveObjectEvent;
         }
 
-        private void GooutManager_ApproveObjectEvent(IGoout diEntity, FlowEntity flowEntity)
+        private void GooutManager_ApproveObjectEvent(Goout entity, FlowEntity flowEntity)
         {
             try
             {
                 flowEntity.BusinessObjectName = "ExtraWork";
                 flowEntity.BusinessObjectType = "ExtraWorkViewModel";
                 flowEntity.BusienssObjectHtml = "Views/ExtraWork/ExtraWork.html";
+
+                var GooutType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emGooutType), entity.GooutType);
+                var GooutHoursText = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emLeaveDate), entity.GooutHoursText);
+                var content = $@"{GooutType}申请
+单据编号：{entity.DocEntry}
+单据类型：{GooutType}
+开始时间：{entity.BeginDate.ToString("yyyy-MM-dd")} 结束时间{entity.EndDate.ToString("yyyy-MM-dd")}
+{GooutType}时长：{entity.Hours}{GooutHoursText}
+{GooutType}事由：{entity.Cause}
+备注：{entity.Remarks}
+";
+                
+                flowEntity.RequestContent = content;
             }
             catch (Exception ex)
             {

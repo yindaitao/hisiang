@@ -114,12 +114,12 @@ define([], function () {
                 }
             }, self.Remarks);
 
-            //司龄（Y）
-            self.CompanySeniorty = ko.observable(entity.CompanySeniorty);
-            self.CompanySeniorty.subscribe(function (oldValue) {
+            //司龄最大
+            self.Max = ko.observable(entity.Max);
+            self.Max.subscribe(function (oldValue) {
                 //todo
-            }, self.CompanySeniorty, "beforeChange");
-            self.CompanySeniorty.subscribe(function (newValue) {
+            }, self.Max, "beforeChange");
+            self.Max.subscribe(function (newValue) {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
@@ -127,7 +127,22 @@ define([], function () {
                         myModel.Status(true);
                     }
                 }
-            }, self.CompanySeniorty);
+            }, self.Max);
+
+            //司龄最小
+            self.Min = ko.observable(entity.Min);
+            self.Min.subscribe(function (oldValue) {
+                //todo
+            }, self.Min, "beforeChange");
+            self.Min.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Min);
 
             //角色编码
             self.RoleId = ko.observable(entity.RoleId);
@@ -457,6 +472,21 @@ define([], function () {
                     }
                 }
             }, self.Name);
+
+            //是否带薪
+            self.isSalary = ko.observable(entity.isSalary);
+            self.isSalary.subscribe(function (oldValue) {
+                //todo
+            }, self.isSalary, "beforeChange");
+            self.isSalary.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.isSalary);
 
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);

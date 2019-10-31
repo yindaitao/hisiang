@@ -33,6 +33,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
+                        debugger;
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -40,10 +41,10 @@ define(['Enumerator', 'ExtraWorkModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://根据单据号加载
                                 {
                                     var criteria = {
-                                        type: "Search",
+                                        type: options.Method,
                                         Parameter: {
                                             Conditions: [
                                                 { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
@@ -66,8 +67,9 @@ define(['Enumerator', 'ExtraWorkModel'],
                     ko.computed(function () {
                         if (flagData() === true) {
                             if (self.ExtraWork.UIStatus() === "New" ||
-                                (self.ExtraWork.Canceled() === "No" && self.ExtraWork.Closed() === "No" && self.ExtraWork.Approve() === "No") ||
-                                (self.ExtraWork.Approve() === "Yes" && self.ExtraWork.ApproveStatus() === "Rejected") ) {
+                                (self.ExtraWork.Canceled() === "No" && self.ExtraWork.Approve() === "No" && self.ExtraWork.Closed() === "No") ||
+                                (self.ExtraWork.Canceled() === "Yes" && self.ExtraWork.Closed() === "No" && self.ExtraWork.Approve() === "No")
+                            ) {
                                 self.OrderDisable(false);
                             } else {
                                 self.OrderDisable(true);
@@ -128,7 +130,23 @@ define(['Enumerator', 'ExtraWorkModel'],
                                 app.loading(true);
                                 self.ExtraWork.Canceled("Yes");
                                 self.ExtraWork.UIStatus("Modify");
-                                self.saveEvent();
+                                Common.Utilities.ajax("api/ExtraWork/Save", ko.toJSON(self.ExtraWork),
+                                    //执行成功
+                                    function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.ExtraWork, response.data, self.ExtraWork);
+                                            toastr.success('作废成功!');
+                                            self.closing();
+                                        }
+                                        else {
+                                            app.message(response.data);
+                                        }
+                                    },
+                                    //执行错误
+                                    function (e) {
+                                        app.message(e);
+                                    }
+                                );
                             }
                         });
                     } catch (e) {
@@ -156,6 +174,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                             app.message("请输入加班事由");
                             return false;
                         }
+                        self.ExtraWork.Canceled("No");
                         Common.Utilities.ajax("api/ExtraWork/Save", ko.toJSON(self.ExtraWork),
                             //执行成功
                             function (response) {

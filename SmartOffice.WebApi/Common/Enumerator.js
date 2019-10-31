@@ -359,4 +359,8 @@ var Enumerator = {
         { Code: "Goout", Name: "外出" },
         { Code: "BusinessTravel", Name: "出差" }
     ]),
+    emScheduleType: ko.observable([
+        { Code: "RestDay", Name: "休息日" },
+        { Code: "Holiday", Name: "节假日" }
+    ]),
 }

@@ -31,14 +31,15 @@ namespace SmartOffice.BusinessLogic
 
                 var content = string.Empty;
                 var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
+                var creator = UserManager.GetUser(entity.CreatorId).UserName;
                 //审核内容
                 content = $@"{approveCount}借款申请：{entity.DocEntry.ToString()};
 还款日期：{entity.BackDate.Value.ToString("yyyy-MM-dd")}
 费用类型：{entity.CostTypeName}
 备注：{entity.Remarks}
-申请人：{entity.Creator}
+申请人：{creator}
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
-提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}";
+提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}";
                 flowEntity.RequestContent = content;
             }
             catch (Exception ex)
@@ -57,6 +58,18 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(BorrowRequest entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
+            if (string.IsNullOrEmpty(entity.CostTypeCode))
+            {
+                throw new Exception("费用类型不允许为空，请检查");
+            }
+            if (string.IsNullOrEmpty(entity.InvCompanyId))
+            {
+                throw new Exception("请选择所属公司");
+            }
+            if (string.IsNullOrEmpty(entity.InvOrganizationCode))
+            {
+                throw new Exception("请选择所属部门");
+            }
             if (entity.Amount < 0)
             {
                 throw new Exception("借款不能小于0，请检查");

@@ -50,10 +50,15 @@ namespace SmartOffice.Models
         /// 名称
         /// </summary>
         System.String  Name { get; set; }
-        
+
+        /// <summary>
+        /// 是否带薪
+        /// </summary>
+        Enumerator.emYesOrNo isSalary { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 职位福利待遇集合
         /// </summary>

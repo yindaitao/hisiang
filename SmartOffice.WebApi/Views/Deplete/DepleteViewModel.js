@@ -7,7 +7,7 @@
         DepleteDetailsModel: "Views/Models/DepleteDetailsModel",
     },
 });
-define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
+define(['Enumerator', 'DepleteModel', 'DepleteDetailsModel'],
     function (Enumerator, DepleteModel, DepleteDetailsModel) {
         var DepleteViewModel = function (app, options) {
             var self = this;
@@ -106,9 +106,6 @@ define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
                                                         { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                                         { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" },
                                                         { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.Deplete.DocEntry(), Relationship: "AND" },
-                                                    ],
-                                                    Sorts: [
-                                                        { FieldName: "DocEntry", type: "Descending" }
                                                     ]
                                                 },
                                             });
@@ -191,6 +188,30 @@ define(['Enumerator', 'DepleteModel','DepleteDetailsModel'],
 
             //事件处理
             {
+
+
+                //打开订单详情模块
+                self.showDetail = function (value) {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "DepleteDetails",
+                            BusinessObjectType: require('DepleteDetailsViewModel'),
+                            html: "Views/DepleteDetails/DepleteDetails.html",
+                            Models: self.DepleteDetailsList,
+                            baseObject: value,
+                            callback: function () {
+                                self.DepleteDetailsListGridView.refresh();
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
                 //作废事件
                 self.cancelEvent = function () {
                     try {

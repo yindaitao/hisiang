@@ -109,6 +109,7 @@ define(['Enumerator', 'HolidayScheduleModel'],
                             }
                         }
                     });
+                  
                 } catch (e) {
                     app.message(e);
                 }

@@ -84,15 +84,25 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 司龄（Y）
+        /// 司龄最小
         /// </summary>
-        [PropertyMapping(FieldName = "CompanySeniorty", DbType = typeof(String))]
-        public System.String CompanySeniorty
+        [PropertyMapping(FieldName = "Min", DbType = typeof(Int32))]
+        public System.Int32? Min
         {
-            get { return this.GetPropertyValue<System.String>("CompanySeniorty"); }
-            set { this.SetPropertyValue<System.String>("CompanySeniorty", value); }
+            get { return this.GetPropertyValue<System.Int32?>("Min"); }
+            set { this.SetPropertyValue<System.Int32?>("Min", value); }
         }
-        
+
+        /// <summary>
+        /// 司龄最大
+        /// </summary>
+        [PropertyMapping(FieldName = "Max", DbType = typeof(Int32))]
+        public System.Int32? Max
+        {
+            get { return this.GetPropertyValue<System.Int32?>("Max"); }
+            set { this.SetPropertyValue<System.Int32?>("Max", value); }
+        }
+
         /// <summary>
         /// 角色编码
         /// </summary>

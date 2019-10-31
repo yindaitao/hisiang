@@ -164,7 +164,7 @@ define(['Enumerator', 'ExtraWorkModel', 'ExtraWorkViewModel'],
                     app.loading(true);
                     var args = {
                         app: app,
-                        Method: "Search",
+                        Method: "SearchApproved",
                         BusinessObjectName: "ExtraWork",
                         BusinessObjectType: ExtraWorkViewModel,
                         html: "Views/ExtraWork/ExtraWork.html",

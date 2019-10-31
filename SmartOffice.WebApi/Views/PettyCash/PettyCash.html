@@ -46,28 +46,32 @@
                                             <th width="30">#</th>
                                             <th width="100">单据类型</th>
                                             <th width="70">单据编号</th>
-                                            <th width="100">金额</th>
-                                            <th width="70">方向</th>
+                                            <th width="80">金额</th>
+                                            <th width="50">方向</th>
+                                            <th width="90">申请人</th>
+                                            <th width="250">日期</th>
                                             <th width="90">备注</th>
-                                            <th width="90">创建人</th>
-                                            <th width="250">创建日期</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:PettyCashDetailsList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <td width="100" data-bind="text:BaseType"></td>
-                                            <td width="70" data-bind="text:BaseEntry"></td>
-                                            <td width="100" data-bind="text:Amount"></td>
+                                            <td width="100">
+                                                <a href="#" data-bind="text:BaseTypeName,click:$parent.showDetail"></a>
+                                            </td>
                                             <td width="70">
+                                                <a href="#" data-bind="text:BaseEntry,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="80" data-bind="text:Amount"></td>
+                                            <td width="50">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emDirection
                                                         ,optionsText:'Name',optionsValue:'Code'
                                                         ,value:Direction" />
                                             </td>
-                                            <td width="90" data-bind="text:Remarks"></td>
                                             <td width="90" data-bind="text:Creator"></td>
                                             <td width="150" data-bind="text:CreateDate"></td>
+                                            <td width="90" data-bind="text:Remarks"></td>
                                         </tr>
                                     </tbody>
                                     <tfoot>

@@ -45,16 +45,32 @@ namespace SmartOffice.BusinessLogic
 
             #region wechat message template
             var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
+            var creator = UserManager.GetUser(entity.CreatorId).UserName;
+            #region 金额处理
+            var amountString = string.Empty;
+            var costtype = MagicBoxSystemUtilities.GetBusinessObject<ICostType>(new BusinessObjectParser(), "Code", entity.CostTypeCode);
+            if (costtype.Type == Enumerator.emCostType.BackupCash)
+            {
+                amountString = $"金额：{entity.ReimbursementAmount.ToString()}" ;
+            }
+            else {
+                amountString = $"报销金额：{entity.ReimbursementAmount.ToString()}";
+                amountString += entity.WriteOffAmount > 0 ? $"冲销金额：{entity.WriteOffAmount.ToString()}" : "";
+                amountString += entity.Amount > 0 ? $"需支付金额：{entity.Amount.ToString()}":"";
+            }
+            amountString += @"
+";
+            #endregion
             //审核内容
             var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
 报销类型：{ReimbursementType}
 费用明细：{entity.CostTypeName}
-金额：{entity.Amount.ToString()}
+{amountString}
 备注：{entity.Remarks}
-申请人：{entity.Creator}
+申请人：{creator}
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
-提交日期：{entity.UpdateDate.Value.ToString("yyyy-MM-dd HH:mm:ss.fff")}
+提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
 ";
             #endregion
 
@@ -72,6 +88,18 @@ namespace SmartOffice.BusinessLogic
         {
             var parser = new BusinessObjectParser();
 
+            if (string.IsNullOrEmpty(entity.CostTypeCode))
+            {
+                throw new Exception("费用类型不允许为空，请检查");
+            }
+            if (string.IsNullOrEmpty(entity.InvCompanyId))
+            {
+                throw new Exception("请选择所属公司");
+            }
+            if (string.IsNullOrEmpty(entity.InvOrganizationCode))
+            {
+                throw new Exception("请选择所属部门");
+            }
             if (entity.Amount < 0)
             {
                 throw new Exception("需支付金额不能小于0，请检查");

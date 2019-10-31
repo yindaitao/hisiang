@@ -15,18 +15,19 @@
                 <div class="viewform-body">
                     <div class="AlertMessageList">
                         <div class="row">
-                            <!-- ko if: isName() === "AlertMessageList"-->
                             <div class="col-sm-4">
-                                <button type="button" class="btn btn-default" data-bind="click: ClearRead">清除未读</button>
-                                <button type="button" class="btn btn-default" data-bind="click: ClearWholeRead">全部清除</button>
+                                <!-- ko if: isName() === "AlertMessageList"-->
+                                    <button type="button" class="btn btn-default" data-bind="click: ClearRead">清除未读</button>
+                                    <button type="button" class="btn btn-default" data-bind="click: ClearWholeRead">全部清除</button>
+
+                                <!-- /ko -->
                             </div>
-                            <!-- /ko -->
-
-
+                            <div class="col-sm-8">
+                                <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                                    ,searchEvent:searchEvent">
+                                </my-listfromtoolbar>
+                            </div>
                         </div>
-                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
-                                            ,searchEvent:searchEvent">
-                        </my-listfromtoolbar>
                         <hr>
                         <div class="row">
                             <div id="HtmlStringTemplate-gridview" class="AlertMessageList-gridview">

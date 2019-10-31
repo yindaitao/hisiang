@@ -40,7 +40,7 @@ define(['Enumerator', 'LeaveModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://根据单据号加载
                                 {
                                     var criteria = {
                                         type: "Search",
@@ -67,7 +67,8 @@ define(['Enumerator', 'LeaveModel'],
                         if (flagData() === true) {
                             if (self.Leave.UIStatus() === "New" ||
                                 (self.Leave.Approve() === "Yes" && self.Leave.ApproveStatus() === "Rejected") ||
-                                (self.Leave.Canceled() === "No" && self.Leave.Closed() === "No" && self.Leave.Approve() === "No")
+                                (self.Leave.Canceled() === "No" && self.Leave.Closed() === "No" && self.Leave.Approve() === "No") ||
+                                (self.Leave.Canceled() === "Yes" && self.Leave.Closed() === "No" && self.Leave.Approve() === "No")
                             ) {
                                 self.OrderDisable(false);
                             } else {
@@ -128,7 +129,23 @@ define(['Enumerator', 'LeaveModel'],
                                 app.loading(true);
                                 self.Leave.Canceled("Yes");
                                 self.Leave.UIStatus("Modify");
-                                self.saveEvent();
+                                Common.Utilities.ajax("api/Leave/Save", ko.toJSON(self.Leave),
+                                    //执行成功
+                                    function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.Leave, response.data, self.Leave);
+                                            toastr.success('作废成功!');
+                                            self.closing();
+                                        }
+                                        else {
+                                            app.message(response.data);
+                                        }
+                                    },
+                                    //执行错误
+                                    function (e) {
+                                        app.message(e);
+                                    }
+                                );
                             }
                         });
                     } catch (e) {
@@ -164,6 +181,7 @@ define(['Enumerator', 'LeaveModel'],
                             app.message("请输选择所属部门");
                             return false;
                         }
+                        self.Leave.Canceled("No");
                         Common.Utilities.ajax("api/Leave/Save", ko.toJSON(self.Leave),
                             //执行成功
                             function (response) {

@@ -707,6 +707,21 @@ namespace SmartOffice
             Report,
 
         }
+
+        /// <summary>
+        /// 公休类型
+        /// </summary>
+        public enum emScheduleType
+        {
+            [Value("R")]
+            [Description("休息日")]
+            RestDay,
+
+            [Value("H")]
+            [Description("节假日")]
+            Holiday,
+
+        }
     }
 }
 

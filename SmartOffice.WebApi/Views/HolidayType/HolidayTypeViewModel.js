@@ -42,7 +42,7 @@ define(['Enumerator', 'HolidayTypeModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://根据单据号加载
                                 {
                                     var criteria = {
                                         type: "Search",
@@ -170,15 +170,35 @@ define(['Enumerator', 'HolidayTypeModel'],
                     }
                 };
 
-                //作废事件
+                //删除事件
                 self.cancelEvent = function () {
                     try {
                         app.message("确认要作废此数据？", "YesNo", function (result) {
                             if (result) {
                                 app.loading(true);
-                                self.HolidayType.Canceled("Yes");
-                                self.HolidayType.UIStatus("Modify");
-                                self.saveEvent();
+                                self.HolidayType.UIStatus("Delete");
+                                Common.Utilities.ajax("api/HolidayType/Save", ko.toJSON(self.HolidayType),
+                                    //执行成功
+                                    function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.HolidayType, response.data, self.HolidayType);
+                                            self.isSave(false);
+                                            self.closing();
+                                            toastr.success('删除成功!');
+                                            app.loading(false);
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
+                                        }
+                                        else {
+                                            app.message(response.data);
+                                        }
+                                    },
+                                    //执行错误
+                                    function (e) {
+                                        app.message(e);
+                                    }
+                                );
                             }
                         });
                     } catch (e) {

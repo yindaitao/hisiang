@@ -40,7 +40,7 @@ define(['Enumerator', 'GooutModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://根据单据号加载
                                 {
                                     var criteria = {
                                         type: "Search",
@@ -66,8 +66,9 @@ define(['Enumerator', 'GooutModel'],
                     ko.computed(function () {
                         if (flagData() === true) {
                             if (self.Goout.UIStatus() === "New" ||
-                                (self.Goout.Canceled() === "No" && self.Goout.Approve() === "No" && self.Goout.Closed()==="No") ||
-                                (self.Goout.Approve() === "Yes" && self.Goout.ApproveStatus() === "Rejected")) {
+                                (self.Goout.Canceled() === "No" && self.Goout.Approve() === "No" && self.Goout.Closed() === "No")||
+                                (self.Goout.Canceled() === "Yes" && self.Goout.Closed() === "No" && self.Goout.Approve() === "No")
+                            ) {
                                 self.OrderDisable(false);
                             } else {
                                 self.OrderDisable(true);
@@ -128,7 +129,23 @@ define(['Enumerator', 'GooutModel'],
                                 app.loading(true);
                                 self.Goout.Canceled("Yes");
                                 self.Goout.UIStatus("Modify");
-                                self.saveEvent();
+                                Common.Utilities.ajax("api/Goout/Save", ko.toJSON(self.Goout),
+                                    //执行成功
+                                    function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.Goout, response.data, self.Goout);
+                                            toastr.success('作废成功!');
+                                            self.closing();
+                                        }
+                                        else {
+                                            app.message(response.data);
+                                        }
+                                    },
+                                    //执行错误
+                                    function (e) {
+                                        app.message(e);
+                                    }
+                                );
                             }
                         });
                     } catch (e) {
@@ -156,6 +173,7 @@ define(['Enumerator', 'GooutModel'],
                             app.message("请输入外出事由");
                             return false;
                         }
+                        self.Goout.Canceled("No");
                         Common.Utilities.ajax("api/Goout/Save", ko.toJSON(self.Goout),
                             //执行成功
                             function (response) {
