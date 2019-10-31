@@ -67,8 +67,9 @@ define(['Enumerator', 'ExtraWorkModel'],
                     ko.computed(function () {
                         if (flagData() === true) {
                             if (self.ExtraWork.UIStatus() === "New" ||
-                                (self.ExtraWork.Canceled() === "No" && self.ExtraWork.Closed() === "No" && self.ExtraWork.Approve() === "No") ||
-                                (self.ExtraWork.Approve() === "Yes" && self.ExtraWork.ApproveStatus() === "Rejected")) {
+                                (self.ExtraWork.Canceled() === "No" && self.ExtraWork.Approve() === "No" && self.ExtraWork.Closed() === "No") ||
+                                (self.ExtraWork.Canceled() === "Yes" && self.ExtraWork.Closed() === "No" && self.ExtraWork.Approve() === "No")
+                            ) {
                                 self.OrderDisable(false);
                             } else {
                                 self.OrderDisable(true);
@@ -173,6 +174,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                             app.message("请输入加班事由");
                             return false;
                         }
+                        self.ExtraWork.Canceled("No");
                         Common.Utilities.ajax("api/ExtraWork/Save", ko.toJSON(self.ExtraWork),
                             //执行成功
                             function (response) {
