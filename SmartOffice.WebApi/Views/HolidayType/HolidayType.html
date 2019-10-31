@@ -13,54 +13,54 @@
                 </div>
 
                 <div class="viewform-body small">
-                    <div class="row">
-                        <div class="col-sm-6">
-                            <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                            <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
-                            <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
-                        </div>
-                    </div>
-                    <hr>
                     <div class="HolidayType-frame">
-
                         <div class="row">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">单据号</label>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="单据号" data-bind="value:HolidayType.Code,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">类型名称</label>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="类型名称" data-bind="value:HolidayType.Name,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">删除</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                             </div>
                         </div>
-
+                        <hr>
                         <div class="row">
-                            <ul id="HtmlStringTemplate-Payment-tabs" class="nav nav-tabs">
-                                <li class="active">
-                                    <a href="#HtmlStringTemplate-HolidayTypeLine">职工福利待遇</a>
-                                </li>
-                            </ul>
-                            <div class="tab-content">
-                                <!-- 付款单行-资金-->
-                                <div id="HtmlStringTemplate-HolidayTypeLineinfo" class="tab-pane fade in active">
-                                    <div class="panel-tab">
 
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">单据号</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="单据号" data-bind="value:HolidayType.Code,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">类型名称</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" placeholder="类型名称" data-bind="value:HolidayType.Name,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <ul id="HtmlStringTemplate-Payment-tabs" class="nav nav-tabs">
+                                    <li class="active">
+                                        <a href="#HtmlStringTemplate-HolidayTypeLine">职工福利待遇</a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+                                    <!-- 付款单行-资金-->
+                                    <div id="HtmlStringTemplate-HolidayTypeLineinfo" class="tab-pane fade in active">
+                                        <div class="panel-tab">
                                         <div class="row">
                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent,enable:HolidayTypeLinesGridView.isSelected()">删除行</button>
@@ -110,47 +110,51 @@
                             </div>
                         </div>
 
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <textarea class="form-control input-xs" rows="5" data-bind="value:HolidayType.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">备注</label>
+                                </div>
+                                <div class="col-sm-11">
+                                    <textarea class="form-control input-xs" rows="5" data-bind="value:HolidayType.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <div class="col-sm-5">
-                                    <label class="control-label">创建人</label>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">创建人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:HolidayType.Creator,disable:true">
+                                    </div>
                                 </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:HolidayType.Creator,disable:true">
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
                                 <div class="col-sm-4">
-                                    <label class="control-label">创建时间</label>
+                                    <div class="col-sm-4">
+                                        <label class="control-label">创建时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:HolidayType.CreateDate,disable:true">
+                                    </div>
                                 </div>
-                                <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:HolidayType.CreateDate,disable:true">
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">修改人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:HolidayType.Updator,disable:true">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-sm-2">
-                                <div class="col-sm-5">
-                                    <label class="control-label">修改人</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:HolidayType.Updator,disable:true">
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
                                 <div class="col-sm-4">
-                                    <label class="control-label">修改时间</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:HolidayType.UpdateDate,disable:true">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">修改时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:HolidayType.UpdateDate,disable:true">
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
+                        </div>
                     </div>
                 </div>
 

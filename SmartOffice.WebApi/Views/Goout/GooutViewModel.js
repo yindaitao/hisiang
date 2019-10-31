@@ -33,6 +33,7 @@ define(['Enumerator', 'GooutModel'],
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
+                        debugger;
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -40,7 +41,7 @@ define(['Enumerator', 'GooutModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://根据单据号加载
                                 {
                                     var criteria = {
                                         type: "Search",
@@ -128,7 +129,23 @@ define(['Enumerator', 'GooutModel'],
                                 app.loading(true);
                                 self.Goout.Canceled("Yes");
                                 self.Goout.UIStatus("Modify");
-                                self.saveEvent();
+                                Common.Utilities.ajax("api/Goout/Save", ko.toJSON(self.Goout),
+                                    //执行成功
+                                    function (response) {
+                                        if (response.RecordCount >= 1) {
+                                            Common.Utilities.InitNewObject(myModel.Goout, response.data, self.Goout);
+                                            toastr.success('作废成功!');
+                                            self.closing();
+                                        }
+                                        else {
+                                            app.message(response.data);
+                                        }
+                                    },
+                                    //执行错误
+                                    function (e) {
+                                        app.message(e);
+                                    }
+                                );
                             }
                         });
                     } catch (e) {

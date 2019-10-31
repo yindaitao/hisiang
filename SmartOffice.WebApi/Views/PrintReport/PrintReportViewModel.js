@@ -40,7 +40,7 @@ define(['Enumerator', 'PrintReportModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default://根据单据号加载
                                 {
                                     var criteria = {
                                         type: "Search",
@@ -131,7 +131,7 @@ define(['Enumerator', 'PrintReportModel'],
                         app.message(e);
                     }
 
-                    
+
                 };
 
                 //保存事件
