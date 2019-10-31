@@ -294,7 +294,22 @@ define([], function () {
 					}
 				}
 			}, self.BaseType);
-			
+
+            //单据类型名称
+            self.BaseTypeName = ko.observable(entity.BaseTypeName);
+            self.BaseTypeName.subscribe(function (oldValue) {
+                //todo
+            }, self.BaseTypeName, "beforeChange");
+            self.BaseTypeName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BaseTypeName);
+
 			//基础单据
 			self.BaseEntry = ko.observable(entity.BaseEntry);
 			self.BaseEntry.subscribe(function (oldValue) {

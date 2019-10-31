@@ -39,17 +39,6 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashDetailsModel'],
             //冲销明细
             self.PettyCashDetailsList = ko.observableArray();
 
-            //标记审批阶段可以修改数据
-            self.canEditData = ko.observable(false);
-            self.ApproveFlag = ko.observable(false);
-            if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                self.isSave(true);
-                self.canEditData(true);
-                self.OrderDisable(false);
-                self.ApproveFlag(options.ApproveFlag);
-            }
-
-
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -158,35 +147,77 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashDetailsModel'],
 
             //事件处理
             {
-              
-                //打印事件
-                self.printEvent = function () {
+
+
+                //打开详情
+                self.showDetail = function (value) {
                     try {
+                        //ToDo
                         app.loading(true);
-                        var options = {
-                            userId: app.user.userId(),
-                            companyId: app.user.company(),
-                            objectType: self.PettyCash.ObjectType(),
-                            reportPars: [
-                                {
-                                    'PlainData': '{DocEntry}',
-                                    'ParameterValue': self.PettyCash.DocEntry(),
-                                }
-                            ]
-                        };
-                        Common.BusinessLogic.print(options);
-                        app.loading(false);
+                        var args = {};
+                        switch (value.BaseType()) {
+                            case "Reimbursement":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Reimbursement",
+                                    BusinessObjectType: requirejs("ReimbursementViewModel"),
+                                    html: "Views/Reimbursement/Reimbursement.html",
+                                    baseObject: { DocEntry: value.BaseEntry }
+                                };
+                                break;
+                            case "Borrow":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Borrow",
+                                    BusinessObjectType: requirejs("BorrowViewModel"),
+                                    html: "Views/Borrow/Borrow.html",
+                                    baseObject: { DocEntry: value.BaseEntry },
+                                };
+                                break;
+                            case "BusinessTravel":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "BusinessTravel",
+                                    BusinessObjectType: requirejs("BusinessTravelViewModel"),
+                                    html: "Views/BusinessTravel/BusinessTravel.html",
+                                    baseObject: { DocEntry: value.BaseEntry }
+                                };
+                                break;
+                            case "Repayment":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Repayment",
+                                    BusinessObjectType: requirejs("RepaymentViewModel"),
+                                    html: "Views/Repayment/Repayment.html",
+                                    baseObject: { DocEntry: value.BaseEntry }
+                                };
+                                break;
+
+                            default:
+                        }
+
+                        //var args = {
+                        //    app: app,
+                        //    Method: "Search",
+                        //    BusinessObjectName: businessObjectName,
+                        //    BusinessObjectType: requirejs(businessObjectType),
+                        //    html: busienssObjectHtml,// "MagicBox.System/ApprovalNote/ApprovalNote.html",
+                        //    Models: null,
+                        //    baseObject: bo,
+                        //    BaseFrom: "ApprovalNote",
+                        //    ApproveFlag: self.IsAfterApprove()
+                        //};
+                        Common.Utilities.show(args);
                     } catch (e) {
                         app.message(e);
                     }
                 };
-
             }
 
-            //漏斗选择器
-            {
-
-            }
         };
 
         return PettyCashViewModel;
