@@ -181,6 +181,7 @@ define(['Enumerator', 'LeaveModel'],
                             app.message("请输选择所属部门");
                             return false;
                         }
+                        self.Leave.Canceled("No");
                         Common.Utilities.ajax("api/Leave/Save", ko.toJSON(self.Leave),
                             //执行成功
                             function (response) {

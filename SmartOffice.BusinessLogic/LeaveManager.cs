@@ -30,7 +30,7 @@ namespace SmartOffice.BusinessLogic
                 var content = $@"请假申请
 单据编号：{entity.DocEntry}
 请假类型：{entity.HolidayTypeName}
-开始时间：{entity.BeginDate} 结束时间{entity.EndDate}
+开始时间：{entity.BeginDate.ToString("yyyy-MM-dd")} 结束时间{entity.EndDate.ToString("yyyy-MM-dd")}
 请假时长：{entity.LeaveHours}{LeaveHoursText}
 请假事由：{entity.Cause}
 ";

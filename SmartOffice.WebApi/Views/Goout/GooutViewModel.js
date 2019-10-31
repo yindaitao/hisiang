@@ -33,7 +33,6 @@ define(['Enumerator', 'GooutModel'],
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
-                        debugger;
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -67,8 +66,9 @@ define(['Enumerator', 'GooutModel'],
                     ko.computed(function () {
                         if (flagData() === true) {
                             if (self.Goout.UIStatus() === "New" ||
-                                (self.Goout.Canceled() === "No" && self.Goout.Approve() === "No" && self.Goout.Closed()==="No") ||
-                                (self.Goout.Approve() === "Yes" && self.Goout.ApproveStatus() === "Rejected")) {
+                                (self.Goout.Canceled() === "No" && self.Goout.Approve() === "No" && self.Goout.Closed() === "No")||
+                                (self.Goout.Canceled() === "Yes" && self.Goout.Closed() === "No" && self.Goout.Approve() === "No")
+                            ) {
                                 self.OrderDisable(false);
                             } else {
                                 self.OrderDisable(true);
@@ -173,6 +173,7 @@ define(['Enumerator', 'GooutModel'],
                             app.message("请输入外出事由");
                             return false;
                         }
+                        self.Goout.Canceled("No");
                         Common.Utilities.ajax("api/Goout/Save", ko.toJSON(self.Goout),
                             //执行成功
                             function (response) {

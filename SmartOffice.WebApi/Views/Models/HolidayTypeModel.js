@@ -473,6 +473,21 @@ define([], function () {
                 }
             }, self.Name);
 
+            //是否带薪
+            self.isSalary = ko.observable(entity.isSalary);
+            self.isSalary.subscribe(function (oldValue) {
+                //todo
+            }, self.isSalary, "beforeChange");
+            self.isSalary.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.isSalary);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
