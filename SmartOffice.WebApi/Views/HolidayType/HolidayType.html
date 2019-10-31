@@ -72,7 +72,8 @@
                                                     <tr>
                                                         <th width="30">#</th>
                                                         <th width="150">角色名称</th>
-                                                        <th width="100">工龄</th>
+                                                        <th width="60">司龄最小</th>
+                                                        <th width="60">司龄最大</th>
                                                         <th width="150">休假天数</th>
                                                         <th width="150">备注</th>
                                                     </tr>
@@ -88,8 +89,11 @@
                                                                        changedEvent:$parent.changeRole.bind($data,$data)">
                                                             </my-inputselectbox>
                                                         </td>
-                                                        <td width="100">
-                                                            <input type="text" data-bind="value:CompanySeniorty" />
+                                                        <td width="60">
+                                                            <input type="text" data-bind="value:Min,valueUpdate:'afterkeydown'" />
+                                                        </td>
+                                                        <td width="60">
+                                                            <input type="text" data-bind="value:Max,valueUpdate:'afterkeydown'" />
                                                         </td>
                                                         <td width="150">
                                                             <input type="text" data-bind="value:Value,valueUpdate:'afterkeydown'">

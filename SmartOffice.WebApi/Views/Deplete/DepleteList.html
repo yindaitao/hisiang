@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">消耗列表</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">预支（消耗）列表</h4>
                 </div>
                 <div class="viewform-body">
                     <div class="DepleteList">
@@ -26,18 +26,16 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="60" data-field="DocEntry">消耗单号</th>
-                                            <th width="60" data-field="BaseEntry">报销单</th>
-                                            <th width="100" data-field="DocDate">日期</th>
+                                            <th width="60" data-field="DocEntry">单号</th>
+                                            <th width="60" data-field="BaseEntry">借款单</th>
                                             <th width="80" data-field="Instructions">用途说明</th>
-
-                                            <th width="80" data-field="AdvanceType" data-emtype="Yes" data-emname="emAdvanceType">管理方式</th>
                                             <th width="100" data-field="Amount">金额</th>
-                                            <th width="100" data-field="Quantity">数量</th>
+                                            <th width="100" data-field="OpenAmount">未清金额</th>
                                             <th width="70" data-field="UsedLimit" data-emtype="Yes" data-emname="emUsedLimit">使用范围</th>
                                             <th width="60" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
                                             <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
 
+                                            <th width="100" data-field="DocDate">日期</th>
                                             <th width="100" data-field="CostTypeName">费用类型</th>
                                             <th width="100" data-field="ReimbursementTypeName">费用明细</th>
                                             <th width="100" data-field="InvCompanyName">所属公司</th>
@@ -55,14 +53,15 @@
                                             </td>
 
                                             <td width="60" data-bind="text:BaseEntry"></td>
-                                            <td width="100" data-bind="text:DocDate"></td>
-                                            <td width="80" data-bind="text:Instructions"></td>
                                             <td width="80">
-                                                <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emAdvanceType,optionsText:'Name',optionsValue:'Code',value:AdvanceType" />
+                                                <a href="#" data-bind="text:Instructions,click:$parent.showDetail"></a>
                                             </td>
-                                            <td width="100" data-bind="text:Amount"></td>
-                                            <td width="100" data-bind="text:Quantity"></td>
+                                            <td width="100">
+                                                <a href="#" data-bind="text:Amount,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="100">
+                                                <a href="#" data-bind="text:OpenAmount,click:$parent.showDetail"></a>
+                                            </td>
                                             <td width="70">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emUsedLimit,optionsText:'Name',optionsValue:'Code',value:UsedLimit" />
@@ -75,6 +74,7 @@
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code',value:DocStatus" />
                                             </td>
+                                            <td width="100" data-bind="text:DocDate"></td>
                                             <td width="100" data-bind="text:CostTypeName"></td>
                                             <td width="100" data-bind="text:ReimbursementTypeName"></td>
                                             <td width="100" data-bind="text:InvCompanyName"></td>

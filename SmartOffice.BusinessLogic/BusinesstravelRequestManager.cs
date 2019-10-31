@@ -36,12 +36,20 @@ namespace SmartOffice.BusinessLogic
                 var creator = UserManager.GetUser(entity.CreatorId).UserName;
                 var days = entity.Days <= 0 ? "" : ";出差天数：" + entity.Days.ToString() + "天";
                 var AllowanceAmount = entity.AllowanceAmount <= 0 ? "" : ";补助金额：" + entity.AllowanceAmount.ToString() + ";";
+                #region 金额处理
+                var amountString = string.Empty;
+                amountString = $"报销金额：{entity.ReimbursementAmount.ToString()}";
+                amountString += entity.WriteOffAmount > 0 ? $"冲销金额：{entity.WriteOffAmount.ToString()}" : "";
+                amountString += entity.Amount > 0 ? $"需支付金额：{entity.Amount.ToString()}" : "";
+                amountString += @"
+";
+                #endregion
                 //审核内容
                 var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
-报销类型：{ReimbursementType}费用明细：{entity.CostTypeName}
+报销类型：{ReimbursementType};费用明细：{entity.CostTypeName}
 出差事由：{entity.Reasons}{days}{AllowanceAmount}
-金额：{entity.Amount.ToString()}
+{amountString}
 备注：{entity.Remarks}
 申请人：{creator}
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}

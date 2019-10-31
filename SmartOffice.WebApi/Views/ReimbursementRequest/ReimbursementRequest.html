@@ -251,6 +251,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-6">
+                                    <!-- ko if:Reim.CostTypeType() !== 'BackupCash' -->
                                     <!-- ko if:borrowBalance() > 0 && ReimbursementRequest.UIStatus()==='New' -->
                                     <span class="text-danger">
                                         当前借款金额
@@ -270,6 +271,7 @@
                                                       ,bindTitle:'是否冲借款'
                                                       ,enable:OrderDisable()===false">
                                     </my-inputcheckbox>
+                                    <!-- /ko -->
                                     <!-- /ko -->
                                 </div>
                             </div>
@@ -563,6 +565,7 @@
                                                 <input class="form-control input-xs" type="text" placeholder="报销金额" data-bind="value:ReimbursementRequest.ReimbursementAmount,disable:true">
                                             </div>
                                         </div>
+                                        <!-- ko if:Reim.CostTypeType() !== 'BackupCash' -->
                                         <div class="row">
                                             <div class="col-sm-4">
                                                 <label class="control-label">冲销总额</label>
@@ -579,6 +582,7 @@
                                                 <input class="form-control input-xs" type="text" placeholder="需支付金额" data-bind="value:ReimbursementRequest.Amount,disable:true">
                                             </div>
                                         </div>
+                                        <!-- /ko -->
                                     </div>
                                     <div class="col-sm-2"
                                          data-bind="visible:Common.Utilities.isEmpty(ReimbursementRequest.Attachments())===false"
