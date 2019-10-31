@@ -5,7 +5,7 @@
         Enumerator: "Common/Enumerator",
         ContractModel: "Views/Models/ContractModel",
         ContractViewModel: "Views/Contract/ContractViewModel"
-    },
+    }
 });
 define(['Enumerator', 'ContractModel', 'ContractViewModel'],
     function (Enumerator, ContractModel, ContractViewModel) {
@@ -33,11 +33,10 @@ define(['Enumerator', 'ContractModel', 'ContractViewModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-
                     //gridView 初始化
                     self.ContractListGridView.initializer({
                         objectName: "ContractListGridView",
-                        tableId: self.modelId + "-gridview",
+                        tableId: self.modelId + "-gridview"
                     });
 
                     //gridView 加载数据状态
@@ -56,39 +55,30 @@ define(['Enumerator', 'ContractModel', 'ContractViewModel'],
                         models: self.ContractList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: self.Conditions
-                        },
+                            Conditions: self.Conditions,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
                     });
-
-                    /*-------------------------------------------------------------*/
-                    //TODO
 
                 } catch (e) {
                     app.message(e);
                 }
             };
 
-            //关闭
-            self.closing = function (data, event) {
-                var args = {
-                    modelId: options.modelId,
-                };
-                app.ContractListClose(args);
-            };
-
-
-            //打开订单详情模块
-            self.showDetail = function (value) {
+            //添加事件
+            self.newEvent = function () {
                 try {
                     app.loading(true);
                     var args = {
                         app: app,
-                        Method: "Search",
                         BusinessObjectName: "Contract",
                         BusinessObjectType: ContractViewModel,
                         html: "Views/Contract/Contract.html",
+                        Method: "New",//New And Search
                         Models: self.ContractList,
-                        baseObject: value,
+                        baseObject: null,
                         callback: function () {
                             self.ContractListGridView.refresh();
                         }
@@ -97,9 +87,7 @@ define(['Enumerator', 'ContractModel', 'ContractViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
-
-            /*=========================================================*/
+            };
 
             //删除事件
             self.deleteEvent = function () {
@@ -133,48 +121,39 @@ define(['Enumerator', 'ContractModel', 'ContractViewModel'],
                 }
             }
 
-            //添加事件
-            self.newEvent = function () {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        BusinessObjectName: "Contract",
-                        BusinessObjectType: ContractViewModel,
-                        html: "Views/Contract/Contract.html",
-                        Method: "New",//New And Search
-                        Models: self.ContractList,
-                        baseObject: null,
-                        callback: function () {
-                            self.ContractListGridView.refresh();
-                        }
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            }
+            //关闭
+            self.closing = function (data, event) {
+                var args = {
+                    modelId: options.modelId
+                };
+                app.ContractListClose(args);
+            };
+
+            
 
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
-                    var conds = [];
-                    if (!Common.Utilities.isEmpty(fieldValue)) {
-                        if (Common.Utilities.isEmpty(columnName.Code)) {
-                            app.message("请选择查询依据的字段名称");
-                            return;
-                        }
-                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    var fieldName = columnName.Code;
+                    var Conditions = self.Conditions;
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        Conditions;
+                    } else {
+                        var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
                     }
-                    self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+
                     //gridView 加载数据
                     self.ContractListGridView.dataLoading({
-                        url: "api/Contract/GetContracts",
+                        url: "api/Contract/GetRecords",
                         model: myContractModel.Contract,
                         models: self.ContractList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: conds,
+                            Conditions: Conditions,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
                         }
                     });
                 } catch (e) {
@@ -188,34 +167,50 @@ define(['Enumerator', 'ContractModel', 'ContractViewModel'],
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
                     self.ContractListGridView.dataLoading({
-                        url: "api/Contract/GetContracts",
+                        url: "api/Contract/GetRecords",
                         model: myContractModel.Contract,
                         models: self.ContractList,
                         data: {
-
                             LoadChildren: "NoLoad",
                             Conditions: cons,
-                        },
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
                     });
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //导出
             self.exportEvent = function () {
                 try {
-                    /* get array of arrays */
                     var data = ko.toJS(self.ContractList());
-
                     Common.Utilities.downloadForJS(data);
-
                 } catch (e) {
                     app.message(e);
                 }
-            }
-
-
-        }
+            };
+            
+            //打开订单详情模块
+            self.showDetail = function (line) {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "Search",
+                        BusinessObjectName: "Contract",
+                        BusinessObjectType: ContractViewModel,
+                        html: "Views/Contract/Contract.html",
+                        Models: self.ContractList,
+                        baseObject: line
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+        };
         return ContractListViewModel;
     });
