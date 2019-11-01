@@ -25,7 +25,7 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse GetBorrowBalance(int currentUserId)
         {
-            var sql = $@"EXEC GetBorrowBalanc {currentUserId}";
+            var sql = $@"EXEC GetBorrowBalance {currentUserId}";
             var parser = new BusinessObjectParser();
             var result = parser.ExecuteScalar(sql);
             var balance = Convert.ToDecimal(string.IsNullOrEmpty(result.ToString()) ? "0" : result.ToString());
