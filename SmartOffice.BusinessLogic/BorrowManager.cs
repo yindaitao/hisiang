@@ -25,11 +25,7 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse GetBorrowBalance(int currentUserId)
         {
-            var sql = $@"Select SUM(ISNULL(T0.OpenAmount,0)) OpenAmount
-                        From Borrow T0
-	                        INNER JOIN BorrowRequest T1 On T0.BaseType = T1.ObjType And T0.BaseEntry = T1.DocEntry
-                        where T0.Canceled = 'N' And T0.Closed = 'Y' And T0.DocStatus = 'C' And ISNULL(T0.IsPettyCash,'N') = 'N'
-	                        And T1.CreatorId = {currentUserId}";
+            var sql = $@"EXEC GetBorrowBalanc {currentUserId}";
             var parser = new BusinessObjectParser();
             var result = parser.ExecuteScalar(sql);
             var balance = Convert.ToDecimal(string.IsNullOrEmpty(result.ToString()) ? "0" : result.ToString());
