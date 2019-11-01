@@ -14,7 +14,7 @@
                 <div class="viewform-body small">
                     <div class="PettyCash-frame">
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="col-sm-4">
                                     <label class="control-label">备用金账户</label>
                                 </div>
@@ -33,6 +33,10 @@
                                         <span class="label label-success label-tag-lg" data-bind="text:PettyCash.Balance"></span>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <button type="button" class="btn btn-default" data-bind="click: newLineEvent">添加明细</button>
+                                <button type="button" class="btn btn-default" data-bind="click: DeleteEvent">删除明细行</button>
                             </div>
                         </div>
 

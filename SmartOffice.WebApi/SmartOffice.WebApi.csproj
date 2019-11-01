@@ -352,6 +352,7 @@
     <Content Include="Views\Goout\GooutListViewModel.js" />
     <Content Include="Views\Goout\GooutViewModel.js" />
     <Content Include="Views\Models\ContractModel.js" />
+    <Content Include="Views\PettyCash\ChooseButton.html" />
     <Content Include="Views\StaffContract\StaffContract.css" />
     <Content Include="Views\StaffContract\StaffContract.html" />
     <Content Include="Views\StaffContract\StaffContractList.html" />
