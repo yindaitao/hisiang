@@ -1,25 +1,12 @@
-﻿
-.ContractList {
-    width: 700px;
-}
-
-.ContractList-gridview {
-    height: 460px;
-}
-
-.Contract-frame {
+﻿.ContractList {
     width: 800px;
 }
 
-.ContractLines-gridview {
-    height: 150px;
+.ContractList-gridview {
+    width: 800px;
+    height: 400px;
 }
 
-.ContractStatements-gridview {
-    height: 150px;
-}
-
-.ContractImage {
-    height: 92px !important;
-    width: 92px !important;
+.Contract-frame {
+    width: 650px;
 }

@@ -31,7 +31,7 @@ define(['Enumerator', 'EmployeeModel'],
 
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
-            
+
 
             //列表1(教育)
             self.EmployeeLineGridView = new MagicBox.GridView();
@@ -149,7 +149,10 @@ define(['Enumerator', 'EmployeeModel'],
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                bindUIModel.Activated("Yes");
+                bindUIModel.OrganizationCode(app.user.organization());
+                bindUIModel.OrganizationName(app.user.organizationname());
+                console.log(app.user);
+                //bindUIModel.Activated("Yes");
             };
 
             //事件处理
@@ -549,7 +552,7 @@ define(['Enumerator', 'EmployeeModel'],
                 }
 
                 /////////////用户编码/////////////////////////////////////////////////////////
-                
+
                 {
                     //用户编码
                     self.selectUserEvent = function (obj, conditions) {

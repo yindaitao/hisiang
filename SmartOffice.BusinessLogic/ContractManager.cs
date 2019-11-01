@@ -14,7 +14,7 @@ namespace SmartOffice.BusinessLogic
     /// <summary>
     /// 合同
     /// </summary>
-    public class ContractManager : MasterData<Contract>
+    public class ContractManager : DocumentData<Contract>
     {
         public ContractManager()
         {
