@@ -5,7 +5,7 @@
         Enumerator: "Common/Enumerator",
         PettyCashModel: "Views/Models/PettyCashModel",
         PettyCashDetailsModel: "Views/Models/PettyCashDetailsModel"
-    }
+    },
 });
 define(['Enumerator', 'PettyCashModel', 'PettyCashDetailsModel'],
     function (Enumerator, PettyCashModel, PettyCashDetailsModel) {
@@ -38,17 +38,6 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashDetailsModel'],
 
             //冲销明细
             self.PettyCashDetailsList = ko.observableArray();
-
-            //标记审批阶段可以修改数据
-            self.canEditData = ko.observable(false);
-            self.ApproveFlag = ko.observable(false);
-            if (!Common.Utilities.isEmpty(options.BaseFrom) && options.BaseFrom === "ApprovalNote") {
-                self.isSave(true);
-                self.canEditData(true);
-                self.OrderDisable(false);
-                self.ApproveFlag(options.ApproveFlag);
-            }
-
 
             //ViewModel初始化
             self.initialize = function () {
@@ -90,12 +79,12 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashDetailsModel'],
                                                 data: {
                                                     LoadChildren: "NoLoad",
                                                     Conditions: [
-                                                        { FieldName: "PettyCashCode", Operation: "EQUAL", ConditionValue: self.PettyCash.PettyCashCode(), Relationship: "AND" }
+                                                        { FieldName: "PettyCashCode", Operation: "EQUAL", ConditionValue: self.PettyCash.PettyCashCode(), Relationship: "AND" },
                                                     ],
                                                     Sorts: [
                                                         { FieldName: "DocEntry", type: "Descending" }
                                                     ]
-                                                }
+                                                },
                                             });
                                         }
                                         flagData(true);
@@ -159,214 +148,76 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashDetailsModel'],
             //事件处理
             {
 
-                //打印事件
-                self.printEvent = function () {
+
+                //打开详情
+                self.showDetail = function (value) {
                     try {
+                        //ToDo
                         app.loading(true);
-                        var options = {
-                            userId: app.user.userId(),
-                            companyId: app.user.company(),
-                            objectType: self.PettyCash.ObjectType(),
-                            reportPars: [
-                                {
-                                    'PlainData': '{DocEntry}',
-                                    'ParameterValue': self.PettyCash.DocEntry()
-                                }
-                            ]
-                        };
-                        Common.BusinessLogic.print(options);
-                        app.loading(false);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
+                        var args = {};
+                        switch (value.BaseType()) {
+                            case "Reimbursement":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Reimbursement",
+                                    BusinessObjectType: requirejs("ReimbursementViewModel"),
+                                    html: "Views/Reimbursement/Reimbursement.html",
+                                    baseObject: { DocEntry: value.BaseEntry }
+                                };
+                                break;
+                            case "Borrow":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Borrow",
+                                    BusinessObjectType: requirejs("BorrowViewModel"),
+                                    html: "Views/Borrow/Borrow.html",
+                                    baseObject: { DocEntry: value.BaseEntry },
+                                };
+                                break;
+                            case "BusinessTravel":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "BusinessTravel",
+                                    BusinessObjectType: requirejs("BusinessTravelViewModel"),
+                                    html: "Views/BusinessTravel/BusinessTravel.html",
+                                    baseObject: { DocEntry: value.BaseEntry }
+                                };
+                                break;
+                            case "Repayment":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Repayment",
+                                    BusinessObjectType: requirejs("RepaymentViewModel"),
+                                    html: "Views/Repayment/Repayment.html",
+                                    baseObject: { DocEntry: value.BaseEntry }
+                                };
+                                break;
 
-            }
-
-            //备用金添加行
-            {
-                //添加行
-                self.newLineEvent = function () {
-                    try {
-                        var htmlContent = Common.Utilities.getHtmlString("Views/PettyCash/ChooseButton.html");
-                        var reg = new RegExp("HtmlStringTemplate", "g");
-                        var newString = self.modelId;
-                        htmlContent = htmlContent.replace(reg, newString);
-
-                        var args = {
-                            init: {
-                                title: "请选择备用金明细方向",
-                                htmlContent: htmlContent
-                            },
-                            bindEventHandle: {
-                                //入
-                                EnterPettyCash: function () { var thisSelf = this; openEnterPettyCash(); thisSelf.closing(); },
-                                //出
-                                OutPettyCash: function () { var thisSelf = this; openOutPettyCash(); thisSelf.closing(); },
-                                cancel: function () {
-                                    var thisSelf = this;
-                                    self.closing();
-                                    thisSelf.closing();
-                                }
-                            }
-                        };
-                        Common.message.ShowCustomer(app, args);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
-                //方向入
-                var openEnterPettyCash = function () {
-                    var thisSelf = this;
-                    var conds = [
-                        { FieldName: "PettyCashCode", Operation: "EQUAL", ConditionValue: self.PettyCash.PettyCashCode(), RelationShip: 'AND' },
-                        { FieldName: "Direction", Operation: "EQUAL", ConditionValue: "I", RelationShip: 'AND' }
-                    ];
-                    var args = {
-                        url: "api/PettyCashDetails/GetRecords",
-                        isSingle: false,
-                        title: "请选择备用金明细",
-                        searchField: "单据编号",
-                        primaryKey: "DocEntry",
-                        init: {
-                            fields: [
-                                { name: "DocEntry", description: "单据编号", width: 80 },
-                                { name: "PettyCashName", description: "名称", width: 120 },
-                                { name: "Amount", description: "金额", width: 80 },
-                                { name: "CompanyName", description: "公司", width: 80 },
-                                { name: "Remarks", description: "备注", width: 80 }
-                            ]
-                        },
-                        model: function (JSObject) {
-                            var myself = this;
-                            myself.Choosed = ko.observable(false);
-                            myself.DocEntry = ko.observable(JSObject.DocEntry);
-                            myself.PettyCashCode = ko.observable(JSObject.PettyCashCode);
-                            myself.PettyCashName = ko.observable(JSObject.PettyCashName);
-                            myself.BaseEntry = ko.observable(JSObject.BaseEntry);
-                            myself.BaseType = ko.observable(JSObject.BaseType);
-                            myself.Amount = ko.observable(JSObject.Amount);
-                            myself.Direction = ko.observable(JSObject.Direction);
-                            myself.CompanyName = ko.observable(JSObject.CompanyName);
-                            myself.Remarks = ko.observable(JSObject.Remarks);
-                            myself.Creator = ko.observable(JSObject.Creator);
-                            myself.CreateDate = ko.observable(JSObject.CreateDate);
-                        },
-                        searchCriteria: {
-                            LoadChildren: "NoLoad",
-                            Conditions: conds
-                        },
-                        //选择数据
-                        selectedCallBack: function (selectedData) {
-                            for (var i in selectedData) {
-                                var line = selectedData[i];
-                                self.PettyCashDetailsGridView.addRow({
-                                    DocEntry: line.DocEntry,
-                                    PettyCashCode: line.PettyCashCode,
-                                    PettyCashName: line.PettyCashName,
-                                    BaseEntry: line.BaseEntry,
-                                    BaseType: line.BaseType,
-                                    Amount: line.Amount,
-                                    Direction: line.Direction,
-                                    Remarks: line.Remarks,
-                                    Creator: line.Creator,
-                                    CreateDate: line.CreateDate,
-                                    UIStatus: "New"
-                                });
-                            }
-                        },
-                        noSelectedValueCallBack: function () {
+                            default:
                         }
-                    };
-                    Common.ChooseFormList.show(app, args);
-                };
 
-                //方向出
-                var openOutPettyCash = function () {
-                    var thisSelf = this;
-                    var conds = [
-                        { FieldName: "PettyCashCode", Operation: "EQUAL", ConditionValue: self.PettyCash.PettyCashCode(), RelationShip: 'AND' },
-                        { FieldName: "Direction", Operation: "EQUAL", ConditionValue: "O", RelationShip: 'AND' }
-                    ];
-                    var args = {
-                        url: "api/PettyCashDetails/GetRecords",
-                        isSingle: false,
-                        title: "请选择备用金明细",
-                        searchField: "单据编号",
-                        primaryKey: "DocEntry",
-                        init: {
-                            fields: [
-                                { name: "DocEntry", description: "单据编号", width: 80 },
-                                { name: "PettyCashName", description: "名称", width: 120 },
-                                { name: "Amount", description: "金额", width: 80 },
-                                { name: "CompanyName", description: "公司", width: 80 },
-                                { name: "Remarks", description: "备注", width: 80 }
-                            ]
-                        },
-                        model: function (JSObject) {
-                            var myself = this;
-                            myself.Choosed = ko.observable(false);
-                            myself.DocEntry = ko.observable(JSObject.DocEntry);
-                            myself.PettyCashCode = ko.observable(JSObject.PettyCashCode);
-                            myself.PettyCashName = ko.observable(JSObject.PettyCashName);
-                            myself.BaseType = ko.observable(JSObject.BaseType);
-                            myself.BaseEntry = ko.observable(JSObject.BaseEntry);
-                            myself.Amount = ko.observable(JSObject.Amount);
-                            myself.Direction = ko.observable(JSObject.Direction);
-                            myself.CompanyName = ko.observable(JSObject.CompanyName);
-                            myself.Remarks = ko.observable(JSObject.Remarks);
-                            myself.Creator = ko.observable(JSObject.Creator);
-                            myself.CreateDate = ko.observable(JSObject.CreateDate);
-                        },
-                        searchCriteria: {
-                            LoadChildren: "NoLoad",
-                            Conditions: conds
-                        },
-                        //选择数据
-                        selectedCallBack: function (selectedData) {
-                            for (var i in selectedData) {
-                                var line = selectedData[i];
-                                self.PettyCashDetailsGridView.addRow({
-                                    DocEntry: line.DocEntry,
-                                    PettyCashCode: line.PettyCashCode,
-                                    PettyCashName: line.PettyCashName,
-                                    BaseEntry: line.BaseEntry,
-                                    BaseType: line.BaseType,
-                                    Amount: line.Amount,
-                                    Direction: line.Direction,
-                                    Remarks: line.Remarks,
-                                    Creator: line.Creator,
-                                    CreateDate: line.CreateDate,
-                                    UIStatus: "New"
-                                });
-                            }
-                        },
-                        noSelectedValueCallBack: function () {
-                        }
-                    };
-                    Common.ChooseFormList.show(app, args);
-                };
-
-                //删除行
-                self.DeleteEvent = function () {
-                    try {
-                        var line = self.PettyCashDetailsGridView.selectedRow;
-                        if (Common.Utilities.isEmpty(line)) {
-                            app.message("未选中任何行");
-                            return;
-                        }
-                        if (line.UIStatus() === 'New') {//新增加的数据直接删除
-                            self.PettyCashDetailsList.remove(line);
-                        }
-                        else {
-                            line.UIStatus('Delete');
-                        }
+                        //var args = {
+                        //    app: app,
+                        //    Method: "Search",
+                        //    BusinessObjectName: businessObjectName,
+                        //    BusinessObjectType: requirejs(businessObjectType),
+                        //    html: busienssObjectHtml,// "MagicBox.System/ApprovalNote/ApprovalNote.html",
+                        //    Models: null,
+                        //    baseObject: bo,
+                        //    BaseFrom: "ApprovalNote",
+                        //    ApproveFlag: self.IsAfterApprove()
+                        //};
+                        Common.Utilities.show(args);
                     } catch (e) {
                         app.message(e);
                     }
                 };
             }
+
         };
 
         return PettyCashViewModel;

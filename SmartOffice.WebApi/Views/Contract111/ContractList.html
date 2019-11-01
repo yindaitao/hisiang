@@ -1,0 +1,102 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">合同</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="ContractList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
+                                            ,searchEvent:searchEvent
+                                            ,deleteEvent:deleteEvent
+                                            ,exportEvent:exportEvent
+                                            ,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="ContractList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="70" data-field="BPCode">编码</th>
+                                            <th width="100" data-field="ShortName">简码</th>
+                                            <th width="200" data-field="BPName">公司名称</th>
+                                            <th width="100" data-field="ContractCode">合同编号</th>
+                                            <th width="120" data-field="ContractName">合同名称</th>
+                                            <th width="240" data-field="RegDate">合同签订时间</th>
+                                            <th width="100" data-field="ContractType">合同类型</th>
+                                            <th width="100" data-field="ContractStatus" data-emtype="Yes" data-emname="emContractStatus">合同状态</th>
+                                            <th width="100" data-field="StartDate">合同开始时间</th>
+                                            <th width="100" data-field="EndDate">合同结束时间</th>
+                                            <th width="100" data-field="ContractLenght">合同期限</th>
+                                            <th width="100" data-field="First">甲方名称</th>
+                                            <th width="100" data-field="FirstContent">甲方签人信息</th>
+                                            <th width="100" data-field="Second">乙方名称</th>
+                                            <th width="100" data-field="SecondContent">乙方签约人信息</th>
+                                            <th width="100" data-field="ContractTerm">合同条款</th>
+                                            <th width="100" data-field="FilePath">合同文件</th>
+
+
+                                            <th width="60" data-field="Creator">创建人</th>
+                                            <th width="100" data-field="CreateDate">创建时间</th>
+                                            <th width="60" data-field="Updator">更新人</th>
+                                            <th width="100" data-field="UpdateDate">更新时间</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:ContractList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <td width="70">
+                                                <a href="#" data-bind="text:BPCode,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="100" data-bind="text:ShortName"></td>
+                                            <td width="200" data-bind="text:BPName"></td>
+                                            <td width="100" data-bind="text:ContractCode"></td>
+                                            <td width="120" data-bind="text:ContractName"></td>
+                                            <td width="240" data-bind="text:RegDate"></td>
+                                            <td width="100" data-bind="text:ContractType"></td>
+                                            <td width="100">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emContractStatus,optionsText:'Name',optionsValue:'Code',value:ContractStatus" />
+                                            </td>
+                                            <td width="100" data-bind="text:StartDate"></td>
+                                            <td width="100" data-bind="text:EndDate"></td>
+                                            <td width="100" data-bind="text:ContractLenght"></td>
+                                            <td width="100" data-bind="text:First"></td>
+                                            <td width="100" data-bind="text:FirstContent"></td>
+                                            <td width="100" data-bind="text:Second"></td>
+                                            <td width="100" data-bind="text:SecondContent"></td>
+                                            <td width="100" data-bind="text:ContractTerm"></td>
+                                            <td width="100" data-bind="text:FilePath"></td>
+
+
+
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="100" data-bind="text:CreateDate"></td>
+                                            <td width="60" data-bind="text:Updator"></td>
+                                            <td width="100" data-bind="text:UpdateDate"></td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

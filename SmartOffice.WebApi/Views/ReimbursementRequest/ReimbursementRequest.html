@@ -251,7 +251,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-6">
-                                    <!-- ko if:Reim.CostTypeType() !== 'BackupCash' -->
+                                    <!-- ko if:ReimbursementRequest.CostTypeType() !== 'BackupCash' -->
                                     <!-- ko if:borrowBalance() > 0 && ReimbursementRequest.UIStatus()==='New' -->
                                     <span class="text-danger">
                                         当前借款金额
@@ -565,7 +565,7 @@
                                                 <input class="form-control input-xs" type="text" placeholder="报销金额" data-bind="value:ReimbursementRequest.ReimbursementAmount,disable:true">
                                             </div>
                                         </div>
-                                        <!-- ko if:Reim.CostTypeType() !== 'BackupCash' -->
+                                        <!-- ko if:ReimbursementRequest.CostTypeType() !== 'BackupCash' -->
                                         <div class="row">
                                             <div class="col-sm-4">
                                                 <label class="control-label">冲销总额</label>
