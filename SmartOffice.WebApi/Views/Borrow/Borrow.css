@@ -23,3 +23,7 @@
     height: 92px !important;
     width: 92px !important;
 }
+
+.WriteOffForBorrowList-gridview {
+    height: 250px;
+}
