@@ -21,8 +21,8 @@ namespace SmartOffice.WebApi.Controllers
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
-        [Route("api/Goout/GetRecords")]
         [HttpPost]
+        [Route("api/Goout/GetRecords")]
         public WebApiResponse GetRecords(WebApiRequest request)
         {
             try
@@ -41,8 +41,8 @@ namespace SmartOffice.WebApi.Controllers
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
-        [Route("api/Goout/Save")]
         [HttpPost]
+        [Route("api/Goout/Save")]
         public WebApiResponse Save(Goout Entity)
         {
             try
