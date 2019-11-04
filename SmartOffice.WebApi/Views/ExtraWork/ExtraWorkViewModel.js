@@ -33,7 +33,6 @@ define(['Enumerator', 'ExtraWorkModel'],
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
-                        debugger;
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {

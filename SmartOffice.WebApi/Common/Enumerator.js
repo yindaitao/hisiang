@@ -331,6 +331,13 @@ var Enumerator = {
         { Code: "Hour", Name: "小时" },
         { Code: "Day", Name: "天" },
         { Code: "Week", Name: "周" },
+        { Code: "Month", Name: "月" }
+    ]),
+    //出差时间单位
+    emGooutDate: ko.observableArray([
+        { Code: "Hour", Name: "小时" },
+        { Code: "Day", Name: "天" },
+        { Code: "Week", Name: "周" },
         { Code: "Month", Name: "月" },
         { Code: "Year", Name: "年" }
     ]),
