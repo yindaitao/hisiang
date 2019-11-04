@@ -527,6 +527,7 @@ group by BusinessType; ";
             con = cri.Conditions.New();//作废状态
             con.FieldName = "Canceled";
             con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = "N";
             con.Relationship = Relationship.AND;
             var approvalNoteSearchResult = parser.Search<IApprovalNote>(cri);
             if (approvalNoteSearchResult.ResultFlag == false) throw new Exception(approvalNoteSearchResult.ResultMessage);
@@ -1032,7 +1033,7 @@ group by BusinessType; ";
                 #endregion
             }
             var jsonString = Newtonsoft.Json.JsonConvert.SerializeObject(appContent);
-            MagicBox.Log.Logger.Writer("审批内容：" + jsonString + "\r\n审批完成！");
+            MagicBox.Log.Logger.Writer("审批内容：\r\n" + jsonString + "\r\n审批完成！");
             return response;
         }
 

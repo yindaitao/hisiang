@@ -349,8 +349,12 @@ namespace SmartOffice
             BankToUser,
 
             [Value("C")]
-            [Description("现金支付给申请人")]
+            [Description("现金支付")]
             MoneyToUser,
+
+            [Value("P")]
+            [Description("冲借款")]
+            Repayment,
 
             [Value("D")]
             [Description("按发票汇款")]
@@ -665,11 +669,7 @@ namespace SmartOffice
 
             [Value("M")]
             [Description("月")]
-            Month,
-
-            [Value("Y")]
-            [Description("年")]
-            Year
+            Month
         }
 
         /// <summary>
@@ -736,6 +736,33 @@ namespace SmartOffice
             [Description("节假日")]
             Holiday,
 
+        }
+
+        /// <summary>
+        /// 外出时间
+        /// </summary>
+        public enum emGooutDate
+        {
+
+            [Value("H")]
+            [Description("小时")]
+            Hour,
+
+            [Value("D")]
+            [Description("天")]
+            Day,
+
+            [Value("W")]
+            [Description("周")]
+            Week,
+
+            [Value("M")]
+            [Description("月")]
+            Month,
+
+            [Value("Y")]
+            [Description("年")]
+            Year
         }
     }
 }

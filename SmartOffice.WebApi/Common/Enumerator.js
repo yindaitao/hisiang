@@ -240,7 +240,8 @@ var Enumerator = {
         { Code: "ToRequestUser", Name: "转账给申请人", },
         { Code: "ToThirdUser", Name: "转账给第三人(需备注)", },
         { Code: "BankToUser", Name: "银行转账(需备注)", },
-        { Code: "MoneyToUser", Name: "现金支付给申请人", },
+        { Code: "MoneyToUser", Name: "现金支付", },
+        { Code: "Repayment", Name: "冲借款", },
         { Code: "ToUserByInvonice", Name: "按发票汇款", },
         { Code: "ToBank", Name: "银行托收", },
         { Code: "RequestCheque", Name: "申请支票", },
@@ -332,6 +333,13 @@ var Enumerator = {
 
     //请假单位
     emLeaveDate: ko.observableArray([
+        { Code: "Hour", Name: "小时" },
+        { Code: "Day", Name: "天" },
+        { Code: "Week", Name: "周" },
+        { Code: "Month", Name: "月" }
+    ]),
+    //出差时间单位
+    emGooutDate: ko.observableArray([
         { Code: "Hour", Name: "小时" },
         { Code: "Day", Name: "天" },
         { Code: "Week", Name: "周" },

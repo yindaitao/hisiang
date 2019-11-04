@@ -359,6 +359,8 @@
     <Content Include="Views\Models\ContractModel.js" />
     <Content Include="Views\Models\NoticeModel.js" />
     <Content Include="Views\PettyCash\ChooseButton.html" />
+    <Content Include="Views\PettyCash\PettyCashDetails.html" />
+    <Content Include="Views\PettyCash\PettyCashDetailsViewModel.js" />
     <Content Include="Views\StaffContract\StaffContract.css" />
     <Content Include="Views\StaffContract\StaffContract.html" />
     <Content Include="Views\StaffContract\StaffContractList.html" />

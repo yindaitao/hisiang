@@ -780,7 +780,10 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                 init: {
                                     fields: [
                                         { name: "Code", description: "编码", width: 80 },
-                                        { name: "Name", description: "名称", width: 250 }
+                                        { name: "Name", description: "名称", width: 250 },
+                                        { name: "UserName", description: "开户名", width: 250 },
+                                        { name: "Account", description: "账号", width: 250 },
+                                        { name: "BankName", description: "银行", width: 250 }
                                     ]
                                 },
                                 model: function (entity) {
@@ -788,6 +791,9 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                     myself.Choosed = ko.observable(false);
                                     myself.Code = ko.observable(entity.Code);
                                     myself.Name = ko.observable(entity.Name);
+                                    myself.UserName = ko.observable(entity.UserName);
+                                    myself.Account = ko.observable(entity.Account);
+                                    myself.BankName = ko.observable(entity.BankName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",

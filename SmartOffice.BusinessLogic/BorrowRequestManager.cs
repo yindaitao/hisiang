@@ -32,10 +32,18 @@ namespace SmartOffice.BusinessLogic
                 var content = string.Empty;
                 var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
                 var creator = UserManager.GetUser(entity.CreatorId).UserName;
+                var pettyCash = string.Empty;
+                var costtype = MagicBoxSystemUtilities.GetBusinessObject<ICostType>(new BusinessObjectParser(), "Code", entity.CostTypeCode);
+                if (costtype.Type == Enumerator.emCostType.BackupCash)
+                {
+                    pettyCash = $@"
+备用金来源：{entity.PettyCashFromName.ToString()};备用金账户：{entity.PettyCashName.ToString()}";
+                }
                 //审核内容
                 content = $@"{approveCount}借款申请：{entity.DocEntry.ToString()};
 还款日期：{entity.BackDate.Value.ToString("yyyy-MM-dd")}
-费用类型：{entity.CostTypeName}
+费用类型：{entity.CostTypeName}{pettyCash}
+借款金额：{entity.Amount.ToString()}
 备注：{entity.Remarks}
 申请人：{creator}
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}

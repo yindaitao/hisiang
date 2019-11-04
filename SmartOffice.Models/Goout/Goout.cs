@@ -298,10 +298,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "GooutHoursText", DbType = typeof(String), DefaultValue = "H")]
-        public Enumerator.emLeaveDate GooutHoursText
+        public Enumerator.emGooutDate GooutHoursText
         {
-            get { return this.GetPropertyValue<Enumerator.emLeaveDate>("GooutHoursText"); }
-            set { this.SetPropertyValue<Enumerator.emLeaveDate>("GooutHoursText", value); }
+            get { return this.GetPropertyValue<Enumerator.emGooutDate>("GooutHoursText"); }
+            set { this.SetPropertyValue<Enumerator.emGooutDate>("GooutHoursText", value); }
         }
 
         /// <summary>
