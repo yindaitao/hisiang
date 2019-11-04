@@ -23,7 +23,7 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
 
             //ViewModel初始化
             self.initialize = function () {
-                try {                    
+                try {
                     var flagMenu = ko.observable(false);
                     /*------------------------------------*/
                     MagicBox.Tree.initializer("#" + self.modelId + "-MenuBusinesstree");
@@ -104,7 +104,7 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
                     if (response.RecordCount >= 1) {
 
                         var ReportManager = response.data[0];
-                       
+
 
                         Common.Utilities.ajax("api/ReportViewer/GetReports", ko.toJSON(ReportManager), function (response) {
                             if (response.RecordCount >= 1) {
@@ -114,7 +114,7 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
                                 MagicBox.Tree.initializer("#" + self.modelId + "-MenuBusinesstree");
                                 //加载菜单
                                 Common.Utilities.ajax("api/ReportView/GetMenuTree", null, function (result) {
-                                   
+
                                     ko.mapping.fromJS(result, {}, self.treeMenu);
                                     flagMenu(true);
                                 }, function (error) {
@@ -141,7 +141,7 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
                 });
             }
 
-            
+
 
             //单击菜单
             self.menuClickEvent = function (line, element) {
