@@ -35,6 +35,7 @@
         HolidayDelayListViewModel: "Views/HolidayDelay/HolidayDelayListViewModel",
         StaffContractListViewModel: "Views/StaffContract/StaffContractListViewModel",
         ContractListViewModel: "Views/Contract/ContractListViewModel",
+        NoticeListViewModel: "Views/Notice/NoticeListViewModel",
     }
 });
 define([
@@ -71,6 +72,7 @@ define([
     'HolidayDelayListViewModel',
     'StaffContractListViewModel',
     'ContractListViewModel',
+    'NoticeListViewModel',
     'Views/Common.js'
 
 ], function (
@@ -106,7 +108,8 @@ define([
     WMTemplateListViewModel,
     HolidayDelayListViewModel,
         StaffContractListViewModel,
-        ContractListViewModel
+        ContractListViewModel,
+        NoticeListViewModel
 ) {
         return new function () {
             var self = this;
@@ -525,6 +528,19 @@ define([
                             }
                         });
                         break;
+                    case "NoticeList":
+                        //公告/通知
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Notice/NoticeList.html",
+                            factory: NoticeListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                        
                     default:
                         app.message("正在建设中……");
                         return;

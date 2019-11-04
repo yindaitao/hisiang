@@ -4,6 +4,11 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
+    //使用范围
+    emLimit: ko.observableArray([
+        { Code: "All", Name: "全部", },
+        { Code: "Part", Name: "指定人员", },
+    ]),
     //合同状态
     emContractStatus: ko.observableArray([
         { Code: "Draft", Name: "草稿", },

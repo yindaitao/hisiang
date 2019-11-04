@@ -321,6 +321,11 @@
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
+    <Content Include="Views\Notice\Notice.css" />
+    <Content Include="Views\Notice\Notice.html" />
+    <Content Include="Views\Notice\NoticeList.html" />
+    <Content Include="Views\Notice\NoticeListViewModel.js" />
+    <Content Include="Views\Notice\NoticeViewModel.js" />
     <Content Include="Views\DepleteDetails\DepleteDetails.css" />
     <Content Include="Views\DepleteDetails\DepleteDetails.html" />
     <Content Include="Views\DepleteDetails\DepleteDetailsList.html" />
@@ -331,11 +336,6 @@
     <Content Include="Views\Deplete\DepleteList.html" />
     <Content Include="Views\Deplete\DepleteListViewModel.js" />
     <Content Include="Views\Deplete\DepleteViewModel.js" />
-    <Content Include="Views\Contract111\Contract.css" />
-    <Content Include="Views\Contract111\Contract.html" />
-    <Content Include="Views\Contract111\ContractList.html" />
-    <Content Include="Views\Contract111\ContractListViewModel.js" />
-    <Content Include="Views\Contract111\ContractViewModel.js" />
     <Content Include="Views\Employee\Employee.css" />
     <Content Include="Views\Employee\Employee.html" />
     <Content Include="Views\Employee\EmployeeList.html" />
@@ -357,6 +357,7 @@
     <Content Include="Views\Contract\ContractListViewModel.js" />
     <Content Include="Views\Contract\ContractViewModel.js" />
     <Content Include="Views\Models\ContractModel.js" />
+    <Content Include="Views\Models\NoticeModel.js" />
     <Content Include="Views\PettyCash\ChooseButton.html" />
     <Content Include="Views\StaffContract\StaffContract.css" />
     <Content Include="Views\StaffContract\StaffContract.html" />
@@ -726,6 +727,7 @@
     <Compile Include="Controllers\AccountingCompanyController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\CommonController.cs" />
+    <Compile Include="Controllers\NoticeController.cs" />
     <Compile Include="Controllers\DepleteController.cs" />
     <Compile Include="Controllers\DepleteDetailsController.cs" />
     <Compile Include="Controllers\ContractController.cs" />

@@ -9,6 +9,21 @@ namespace SmartOffice
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
         /// <summary>
+        /// 使用范围
+        /// </summary>
+        public enum emLimit
+        {
+
+            [Value("A")]
+            [Description("全部")]
+            All,
+
+            [Value("P")]
+            [Description("指定人员")]
+            Part,
+
+        }
+        /// <summary>
         /// 合同状态
         /// </summary>
         public enum emContractStatus

@@ -193,6 +193,12 @@
     <Compile Include="Meeting\MeetingLines.cs" />
     <Compile Include="MagicBox.System\PrintReport\IPrintReport.cs" />
     <Compile Include="MagicBox.System\PrintReport\PrintReport.cs" />
+    <Compile Include="Notice\INotice.cs" />
+    <Compile Include="Notice\INoticeLine.cs" />
+    <Compile Include="Notice\INoticeLines.cs" />
+    <Compile Include="Notice\Notice.cs" />
+    <Compile Include="Notice\NoticeLine.cs" />
+    <Compile Include="Notice\NoticeLines.cs" />
     <Compile Include="PettyCashDetails\IPettyCashDetails.cs" />
     <Compile Include="PettyCashDetails\PettyCashDetails.cs" />
     <Compile Include="PettyCash\IPettyCash.cs" />
