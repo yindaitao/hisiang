@@ -30,8 +30,6 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel', 'PettyCashDetailsV
 
             //通用查询条件
             self.Conditions = [
-                //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
-                //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
             ];
 
             //ViewModel初始化
