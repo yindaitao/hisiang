@@ -10,7 +10,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">备用金明细</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">备用金管理</h4>
                 </div>
 
                 <div class="viewform-body small">
@@ -107,6 +107,9 @@
                                         </div>
                                     </div>
                                 </div>
+                                
+                            </div>
+                            <div class="row">
                                 <div class="col-sm-6">
                                     <div class="col-sm-3">
                                         <label class="control-label">金额</label>
@@ -178,7 +181,9 @@
                 </div>
 
                 <div class="viewform-footer">
+                    <!-- ko if:PettyCashDetails.UIStatus()==="New" -->
                     <button type="button" class="btn btn-default" data-bind="click: Save">保 存</button>
+                    <!-- /ko -->
                     <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
                 </div>
 
