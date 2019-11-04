@@ -72,7 +72,8 @@
           <ValidValue Name="ToRequestUser" Value="A" Description="转账给申请人"/>
           <ValidValue Name="ToThirdUser" Value="W" Description="转账给第三人(需备注)"/>
           <ValidValue Name="BankToUser" Value="B" Description="银行转账(需备注)"/>
-          <ValidValue Name="MoneyToUser" Value="C" Description="现金支付给申请人"/>
+          <ValidValue Name="MoneyToUser" Value="C" Description="现金支付"/>
+          <ValidValue Name="Repayment" Value="P" Description="冲借款"/>
           <ValidValue Name="ToUserByInvonice" Value="D" Description="按发票汇款"/>
           <ValidValue Name="ToBank" Value="E" Description="银行托收"/>
           <ValidValue Name="RequestCheque" Value="F" Description="申请支票"/>

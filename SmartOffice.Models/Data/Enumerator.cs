@@ -334,8 +334,12 @@ namespace SmartOffice
             BankToUser,
 
             [Value("C")]
-            [Description("现金支付给申请人")]
+            [Description("现金支付")]
             MoneyToUser,
+
+            [Value("P")]
+            [Description("冲借款")]
+            Repayment,
 
             [Value("D")]
             [Description("按发票汇款")]
