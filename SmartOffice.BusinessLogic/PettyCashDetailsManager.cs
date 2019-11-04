@@ -5,6 +5,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using MagicBox.Core;
+using MagicBox.Common.WebApi;
+using static SmartOffice.Common;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -13,6 +16,40 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class PettyCashDetailsManager : DocumentData<PettyCashDetails>
     {
+        /// <summary>
+        /// 添加单据
+        /// 进审批流程
+        /// </summary>
+        /// <param name="diEntity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(PettyCashDetails entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                if (entity.Direction == Enumerator.emDirection.In)
+                {
+                    PettyCashIn(entity.PettyCashCode, entity.Amount, entity.ObjectType, entity.DocEntry.ToString(), currentUserId, parser);
+                }
+                else 
+                {
+                    PettyCashOut(entity.PettyCashCode, entity.Amount, entity.ObjectType, entity.DocEntry.ToString(), currentUserId, parser);
+                }
 
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+            }
+            catch (Exception)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw;
+            }
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = entity
+            };
+        }
     }
 }
