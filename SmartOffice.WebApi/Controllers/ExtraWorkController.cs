@@ -32,7 +32,7 @@ namespace SmartOffice.WebApi.Controllers
             }
             catch (Exception ex)
             {
-                throw ex;
+                throw new MyHttpException(ex);
             }
         }
 
@@ -52,7 +52,7 @@ namespace SmartOffice.WebApi.Controllers
             }
             catch (Exception ex)
             {
-                throw ex;
+                throw new MyHttpException(ex);
             }
         }
 

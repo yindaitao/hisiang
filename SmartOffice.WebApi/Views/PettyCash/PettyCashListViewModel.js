@@ -5,10 +5,11 @@
         Enumerator: "Common/Enumerator",
         PettyCashModel: "Views/Models/PettyCashModel",
         PettyCashViewModel: "Views/PettyCash/PettyCashViewModel",
-    },
+        PettyCashDetailsViewModel: "Views/PettyCash/PettyCashDetailsViewModel"
+    }
 });
-define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel'],
-    function (Enumerator, PettyCashModel, PettyCashViewModel) {
+define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel', 'PettyCashDetailsViewModel'],
+    function (Enumerator, PettyCashModel, PettyCashViewModel, PettyCashDetailsViewModel) {
         var PettyCashListViewModel = function (app, options) {
             var self = this;
 
@@ -39,7 +40,7 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel'],
                     //gridView 初始化
                     self.PettyCashListGridView.initializer({
                         objectName: "PettyCashListGridView",
-                        tableId: self.modelId + "-gridview",
+                        tableId: self.modelId + "-gridview"
                     });
 
                     //gridView 加载数据状态
@@ -62,18 +63,18 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel'],
                         }
                     });
 
-                    /*-------------------------------------------------------------*/
-                    //TODO
+                  
 
                 } catch (e) {
                     app.message(e);
                 }
             };
+            
 
             //关闭
             self.closing = function (data, event) {
                 var args = {
-                    modelId: options.modelId,
+                    modelId: options.modelId
                 };
                 app.PettyCashListClose(args);
             };
@@ -99,7 +100,7 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             /*=========================================================*/
 
@@ -123,7 +124,7 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
@@ -155,7 +156,7 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //advancedSearchEvent
             self.advancedSearchEvent = function (cons) {
@@ -170,12 +171,12 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel'],
 
                             LoadChildren: "NoLoad",
                             Conditions: cons
-                        },
+                        }
                     });
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
             //导出
             self.exportEvent = function () {
@@ -188,9 +189,34 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel'],
                 } catch (e) {
                     app.message(e);
                 }
-            }
+            };
 
-
-        }
+            //添加事件
+            self.newLineEvent = function () {
+                try {
+                    app.loading(true);
+                    var line = self.PettyCashListGridView.selectedRow;
+                    if (Common.Utilities.isEmpty(line)) {
+                        app.message("未选中行");
+                        return;
+                    }
+                    var args = {
+                        app: app,
+                        BusinessObjectName: "PettyCashDetails",
+                        BusinessObjectType: PettyCashDetailsViewModel,
+                        html: "Views/PettyCash/PettyCashDetails.html",
+                        Method: "New",
+                        Models: self.PettyCashList,
+                        baseObject: line,
+                        callback: function () {
+                            self.PettyCashListGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+        };
         return PettyCashListViewModel;
     });

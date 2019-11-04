@@ -94,9 +94,9 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
                 var line = ko.dataFor(element[0]);
                 console.log(line);
                 var Code = line.Code();
-                
-              
 
+
+                debugger
                 line.Activated("No");
                 line.UIStatus("Modify");
 
