@@ -101,30 +101,7 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel', 'PettyCashDetailsV
                     app.message(e);
                 }
             };
-
-            /*=========================================================*/
-
-            //添加事件
-            self.newEvent = function () {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        BusinessObjectName: "PettyCash",
-                        BusinessObjectType: PettyCashViewModel,
-                        html: "Views/PettyCash/PettyCash.html",
-                        Method: "New",//New And Search
-                        Models: self.PettyCashList,
-                        baseObject: null,
-                        callback: function () {
-                            self.PettyCashListGridView.refresh();
-                        }
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            };
+            
 
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
@@ -192,7 +169,7 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel', 'PettyCashDetailsV
             };
 
             //添加事件
-            self.newLineEvent = function () {
+            self.newEvent = function () {
                 try {
                     app.loading(true);
                     var line = self.PettyCashListGridView.selectedRow;
