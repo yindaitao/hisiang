@@ -60,26 +60,6 @@ namespace MagicBox.Controllers
             }
         }
 
-
-        ///[Zip]
-        [HttpGet]
-        [Route("api/ApprovalNote/GetApprovalNotesone")]
-        public string GetRecordsT()
-        {
-            try
-            {
-                var manager = new ApprovalNoteManager();
-                System.Data.DataTable dt = manager.GetRecordsone(CurrentUserId);
-
-                string vv = Newtonsoft.Json.JsonConvert.SerializeObject(dt);
-                return vv;
-            }
-            catch (Exception ex)
-            {
-                throw new MyHttpException(ex);
-            }
-        }
-
         /// <summary>
         /// 保存
         /// </summary>
