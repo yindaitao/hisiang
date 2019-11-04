@@ -343,7 +343,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                 },
                                 selectedCallBack: function (selectedDatas) {
                                     selectedDatas.forEach(function (selectedData) {
-                                        var amount = self.RepaymentRequest.ReimbursementAmount() <= selectedData.OpenAmount ? self.RepaymentRequest.ReimbursementAmount() : selectedData.OpenAmount;
+                                        var amount = self.RepaymentRequest.ReimbursementAmount <= selectedData.OpenAmount ? self.RepaymentRequest.ReimbursementAmount : selectedData.OpenAmount;
                                         self.RepaymentRequestLineGridView.addRow({
                                             DocEntry: self.RepaymentRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),

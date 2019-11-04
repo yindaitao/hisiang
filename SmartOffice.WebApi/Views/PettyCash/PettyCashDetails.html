@@ -35,14 +35,38 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">
                                     <div class="col-sm-3">
-                                        <label class="control-label">方向</label>
+                                        <label class="control-label">账户编号</label>
                                     </div>
                                     <div class="col-sm-9">
                                         <div class="input-class">
-                                            <select class="form-control input-xs"
-                                                    data-bind="options:Enumerator.emDirection,optionsText:'Name',optionsValue:'Code', value:PettyCashDetails.Direction"></select>
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号"
+                                                   data-bind="value:PettyCashDetails.PettyCashCode,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">账户名称</label>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号"
+                                                   data-bind="value:PettyCashDetails.PettyCashName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">余额</label>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="金额"
+                                                   data-bind="value:OpenAmount,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
@@ -74,28 +98,6 @@
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="col-sm-3">
-                                        <label class="control-label">账户编号</label>
-                                    </div>
-                                    <div class="col-sm-9">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号"
-                                                   data-bind="value:PettyCashDetails.PettyCashCode,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="col-sm-3">
-                                        <label class="control-label">账户名称</label>
-                                    </div>
-                                    <div class="col-sm-9">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号"
-                                                   data-bind="value:PettyCashDetails.PettyCashName,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-4">
-                                    <div class="col-sm-3">
                                         <label class="control-label">金额</label>
                                     </div>
                                     <div class="col-sm-9">
@@ -105,20 +107,17 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-4">
+                                <div class="col-md-4">
                                     <div class="col-sm-3">
-                                        <label class="control-label">余额</label>
+                                        <label class="control-label">方向</label>
                                     </div>
                                     <div class="col-sm-9">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="金额"
-                                                   data-bind="value:OpenAmount,valueUpdate:'afterkeydown'" />
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emDirection,optionsText:'Name',optionsValue:'Code', value:PettyCashDetails.Direction"></select>
                                         </div>
                                     </div>
                                 </div>
-                                
                             </div>
                             <div class="row">
                                 <div class="col-sm-1">
