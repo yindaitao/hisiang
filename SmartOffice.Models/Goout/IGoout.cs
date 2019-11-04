@@ -69,7 +69,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 外出时长文字
         /// </summary>
-        Enumerator.emLeaveDate GooutHoursText { get; set; }
+        Enumerator.emGooutDate GooutHoursText { get; set; }
 
         /// <summary>
         /// 外出事由
