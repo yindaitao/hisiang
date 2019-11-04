@@ -5,14 +5,6 @@ using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Web.Http;
-using System.Threading.Tasks;
-using System.Net.Http;
-using System.Net;
-using System.Configuration;
-using System.Web;
-using MagicBox.Controllers;
-using static MagicBox.Controllers.UploadController;
-using System.IO;
 
 namespace SmartOffice.Controllers
 {
