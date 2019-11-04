@@ -273,9 +273,11 @@ define(['Enumerator', 'ReimbursementModel'],
                                     app.message("处理日期不能为空！");
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.Reimbursement.BankName())) {
-                                    app.message("请选择受理银行！");
-                                    return false;
+                                if (self.Reimbursement.Amount() > 0) {
+                                    if (Common.Utilities.isEmpty(self.Reimbursement.BankName())) {
+                                        app.message("请选择受理银行！");
+                                        return false;
+                                    }
                                 }
                                 app.loading(true);
                                 self.Reimbursement.Canceled("No");

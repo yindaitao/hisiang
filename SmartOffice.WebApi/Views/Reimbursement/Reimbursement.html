@@ -268,6 +268,7 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-4">
+                                        <!-- ko if:Reimbursement.Amount() > 0 -->
                                         <div class="row">
                                             <div class="col-sm-3 text-right">
                                                 <label class="control-label">从哪里付</label>
@@ -283,13 +284,14 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <!-- /ko -->
                                         <div class="row">
                                             <div class="col-sm-3 text-right">
                                                 <label class="control-label">凭证号</label>
                                             </div>
                                             <div class="col-sm-4">
                                                 <div class="input-class">
-                                                    <input class="form-control input-text input-xs" type="text" placeholder="凭证号" 
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="凭证号"
                                                            data-bind="value:Reimbursement.VoucherNo,valueUpdate:'afterkeydown',css:{requireVerification:Common.Utilities.isEmpty(Reimbursement.VoucherNo())}" />
                                                 </div>
                                             </div>
@@ -301,6 +303,7 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <!-- ko if:Reimbursement.Amount() > 0 -->
                                         <div class="row">
                                             <div class="col-sm-3 text-right">
                                                 <label class="control-label">受理账户</label>
@@ -357,6 +360,7 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <!-- /ko -->
                                     </div>
                                 </div>
                             </div>
@@ -369,11 +373,11 @@
                                 <li data-bind="visible:Reimbursement.IsRepaymentBorrow() === 'Yes'">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo">冲销明细</a>
                                 </li>
-                                
+
                                 <li data-bind="visible:Reimbursement.ReimbursementType()==='Share'&&isDividing()">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                 </li>
-                                
+
                             </ul>
                             <div class="tab-content">
                                 <!--报销明细-->
@@ -496,7 +500,7 @@
                                 </div>
 
                                 <!--分摊明细-->
-                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade" 
+                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade"
                                      data-bind="visible:Reimbursement.ReimbursementType()==='Share'&&isDividing()">
                                     <div class="panel-tab">
                                         <div class="row">
