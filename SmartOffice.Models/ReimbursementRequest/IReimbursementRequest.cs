@@ -186,6 +186,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.DateTime? PayDate { get; set; }
 
+        /// <summary>
+        /// 发票操作流程备注
+        /// </summary>
+        System.String OperatingRemarks { get; set; }
+
         #endregion
         #region Collection
 
