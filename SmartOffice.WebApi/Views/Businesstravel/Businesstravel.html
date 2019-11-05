@@ -222,31 +222,7 @@
                                                                ,changedEvent:changeDepartmentEvent.bind(BusinessTravel,BusinessTravel)">
                                                 </my-inputselectbox>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-10 col-sm-offset-2">
-                                                <!-- ko if:borrowBalance() > 0 && BusinessTravel.UIStatus()==='New' -->
-                                                <span class="text-danger">
-                                                    当前借款金额
-                                                    <span class="label label-success label-tag-lg" data-bind="text:borrowBalance"></span>
-                                                    元
-                                                </span>
-                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:BusinessTravel.IsRepaymentBorrow,
-                                                          bindTitle:'是否冲借款'">
-                                                </my-inputcheckbox>
-                                                <!-- /ko -->
-                                                <!-- ko if:BusinessTravel.UIStatus()!=='New' && BusinessTravel.IsRepaymentBorrow() === 'Yes' -->
-                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:BusinessTravel.IsRepaymentBorrow
-                                                      ,bindTitle:'是否冲借款'
-                                                      ,enable:OrderDisable()===false">
-                                                </my-inputcheckbox>
-                                                <!-- /ko -->
-                                            </div>
-                                        </div>
+                                        </div>                                        
                                     </div>
                                 </div>
                                 <div class="col-sm-4">

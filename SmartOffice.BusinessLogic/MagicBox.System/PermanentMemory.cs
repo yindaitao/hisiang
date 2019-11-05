@@ -55,6 +55,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.CreatorId = request.CreatorId;
                                     newObj.CreateDate = request.CreateDate;
                                     newObj.Remarks = request.Remarks;
+                                    newObj.OperatingRemarks = request.OperatingRemarks;
                                     newObj.CompanyId = request.CompanyId;
                                     newObj.OrganizationCode = request.OrganizationCode;
                                     newObj.ApproveComments = request.ApproveComments;

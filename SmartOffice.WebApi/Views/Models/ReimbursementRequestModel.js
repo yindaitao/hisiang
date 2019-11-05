@@ -1729,6 +1729,21 @@ define([], function () {
                 }
             }, self.PayDate);
 
+            //发票操作流程备注
+            self.OperatingRemarks = ko.observable(entity.OperatingRemarks);
+            self.OperatingRemarks.subscribe(function (oldValue) {
+                //todo
+            }, self.OperatingRemarks, "beforeChange");
+            self.OperatingRemarks.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.OperatingRemarks);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
