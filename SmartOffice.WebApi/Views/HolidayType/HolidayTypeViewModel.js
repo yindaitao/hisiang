@@ -28,36 +28,12 @@ define(['Enumerator', 'HolidayTypeModel'],
 
             self.HolidayTypeLinesGridView = new MagicBox.GridView();
 
+            var flagData = ko.observable(false);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     app.loading(false);
-                    //初始化数据
-                    {
-                        var flagData = ko.observable(false);
-                        switch (options.Method) {
-                            case "New"://创建新订单
-                                {
-                                    CreateNewObject(myModel.HolidayType, "", self.HolidayType);
-                                    flagData(true);
-                                }
-                                break;
-                            default://根据单据号加载
-                                {
-                                    dataloading();  
-                                }
-                                break;
-                        }
-                    }
-                    //gridView 加载数据状态
-                    ko.computed(function () {
-                        if (flagData() === true) {
-                            app.loading(false);
-                        }
-                        else {
-                            app.loading(true);
-                        }
-                    });
 
                     //gridView 初始化
                     self.HolidayTypeLinesGridView.initializer({
@@ -67,6 +43,34 @@ define(['Enumerator', 'HolidayTypeModel'],
                         model: myModel.HolidayTypeLine,
                         models: self.HolidayType.HolidayTypeLines
                     });
+
+                    //初始化数据
+                    {
+                        switch (options.Method) {
+                            case "New"://创建新订单
+                                {
+                                    CreateNewObject(myModel.HolidayType, "", self.HolidayType);
+                                    flagData(true);
+                                }
+                                break;
+                            default://根据单据号加载
+                                {
+                                    dataloading();
+                                }
+                                break;
+                        }
+                    }
+                    //gridView 加载数据状态
+                    ko.computed(function () {
+                        var State = self.HolidayTypeLinesGridView.loading();
+                        if (flagData() === true && State === false) {
+                            app.loading(false);
+                        }
+                        else {
+                            app.loading(true);
+                        }
+                    });
+
 
                 }
                 catch (e) {
@@ -90,7 +94,8 @@ define(['Enumerator', 'HolidayTypeModel'],
                     }
                     flagData(true);
                 }, function (error) {
-                    throw error;
+                    flagData(false);
+                    app.message(error);
                 });
             }
 
