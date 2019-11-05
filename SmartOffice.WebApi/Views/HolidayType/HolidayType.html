@@ -32,9 +32,17 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="单据号" data-bind="value:HolidayType.Code,valueUpdate:'afterkeydown'" />
+                                                <input class="form-control input-text input-xs" type="text" placeholder="单据号"
+                                                       data-bind="value:HolidayType.Code,valueUpdate:'afterkeydown',enable:HolidayType.UIStatus()==='New'" />
                                             </div>
                                         </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:HolidayType.Activated,
+                                                          bindTitle:'可用'">
+                                        </my-inputcheckbox>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -44,7 +52,7 @@
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" 
+                                                <input class="form-control input-text input-xs" type="text"
                                                        placeholder="类型名称" data-bind="value:HolidayType.Name,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
@@ -56,9 +64,31 @@
                                                           bindTitle:'带薪'">
                                         </my-inputcheckbox>
                                     </div>
+                                    <div class="col-sm-2">
+                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:HolidayType.isLevel,
+                                                          bindTitle:'按等级'">
+                                        </my-inputcheckbox>
+                                    </div>
                                 </div>
+                                <!-- ko if:HolidayType.isLevel()!=='Yes' && HolidayType.isSalary()==='Yes' -->
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="col-sm-2">
+                                            <label class="control-label">带薪天数</label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text"
+                                                       placeholder="带薪天数" data-bind="value:HolidayType.Qty,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /ko -->
                             </div>
-
+                            <!-- ko if:HolidayType.isLevel()==='Yes' -->
                             <div class="row">
                                 <ul id="HtmlStringTemplate-Payment-tabs" class="nav nav-tabs">
                                     <li class="active">
@@ -79,17 +109,17 @@
                                                     <thead>
                                                         <tr>
                                                             <th width="30">#</th>
-                                                            <th width="150">角色名称</th>
+                                                            <th width="100">角色名称</th>
                                                             <th width="60">司龄最小</th>
                                                             <th width="60">司龄最大</th>
-                                                            <th width="150">休假天数</th>
+                                                            <th width="70">休假天数</th>
                                                             <th width="150">备注</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody data-bind="foreach:HolidayType.HolidayTypeLines">
                                                         <tr data-bind="visible:UIStatus()!=='Delete'">
                                                             <td width="30" data-bind="text:$index()+1"></td>
-                                                            <td width="150">
+                                                            <td width="100">
                                                                 <my-inputselectbox params="vm:$parent,
                                                                        element:'HtmlStringTemplate-inputselectbox'+($index()+1),
                                                                        bindField:RoleName,
@@ -103,7 +133,7 @@
                                                             <td width="60">
                                                                 <input type="text" data-bind="value:Max,valueUpdate:'afterkeydown'" />
                                                             </td>
-                                                            <td width="150">
+                                                            <td width="70">
                                                                 <input type="text" data-bind="value:Value,valueUpdate:'afterkeydown'">
                                                             </td>
                                                             <td width="150">
@@ -117,7 +147,7 @@
                                     </div>
                                 </div>
                             </div>
-
+                            <!-- /ko -->
                             <div class="row">
                                 <div class="col-sm-1">
                                     <label class="control-label">备注</label>

@@ -230,12 +230,8 @@ namespace SmartOffice
             Company,
 
             [Value("OC")]
-            [Description("备用金-现金")]
+            [Description("备用金")]
             OtherCash,
-
-            [Value("OB")]
-            [Description("备用金-银行")]
-            OtherBank,
 
         }
 

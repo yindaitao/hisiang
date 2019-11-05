@@ -173,7 +173,10 @@ define(['Enumerator', 'HolidayTypeModel','HolidayTypeViewModel'],
                         BusinessObjectType: HolidayTypeViewModel,
                         html: "Views/HolidayType/HolidayType.html",
                         Models: self.HolidayTypeList,
-                        baseObject: line
+                        baseObject: line,
+                        callback: function () {
+                            self.HolidayTypeGridView.refresh();
+                        }
                     };
                     Common.Utilities.show(args);
                 } catch (e) {
