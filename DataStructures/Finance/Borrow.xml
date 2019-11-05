@@ -104,8 +104,7 @@
       <Field Name="PaymentType" Description="支付方式" DbType="char(2)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emPaymentType" Description="支付方式">
           <ValidValue Name="Company" Value="C" Description="公司账户"/>
-          <ValidValue Name="OtherCash" Value="OC" Description="备用金-现金"/>
-          <ValidValue Name="OtherBank" Value="OB" Description="备用金-银行"/>
+          <ValidValue Name="OtherCash" Value="OC" Description="备用金"/>
         </ValidDataType>
       </Field>
 

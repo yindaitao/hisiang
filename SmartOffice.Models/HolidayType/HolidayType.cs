@@ -16,13 +16,13 @@ namespace SmartOffice.Models
         /// 假期类型
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "HolidayType")]
+        [PropertyMapping(PropertyType = true, TableName = "HolidayType")]
         public override string TableName
         {
             get { return "HolidayType"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -32,7 +32,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 可用
         /// </summary>
@@ -43,7 +43,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
         }
-        
+
         /// <summary>
         /// 创建人Id
         /// </summary>
@@ -53,7 +53,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -63,7 +63,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-        
+
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -74,7 +74,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -84,7 +84,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -94,7 +94,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-        
+
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -105,7 +105,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -115,7 +115,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-        
+
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
@@ -125,7 +125,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyId"); }
             set { this.SetPropertyValue<System.String>("CompanyId", value); }
         }
-        
+
         /// <summary>
         /// 付费的客户公司
         /// </summary>
@@ -135,7 +135,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("CompanyName"); }
             set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
-        
+
         /// <summary>
         /// 部门代码
         /// </summary>
@@ -145,7 +145,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
             set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
         }
-        
+
         /// <summary>
         /// 部门名称
         /// </summary>
@@ -155,7 +155,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("OrganizationName"); }
             set { this.SetPropertyValue<System.String>("OrganizationName", value); }
         }
-        
+
         /// <summary>
         /// 备注
         /// </summary>
@@ -165,7 +165,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 编码
         /// </summary>
@@ -175,7 +175,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Code"); }
             set { this.SetPropertyValue<System.String>("Code", value); }
         }
-        
+
         /// <summary>
         /// 名称
         /// </summary>
@@ -195,6 +195,27 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("isSalary"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("isSalary", value); }
+        }
+
+        /// <summary>
+        /// 按等管理
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isLevel", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo isLevel
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("isLevel"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("isLevel", value); }
+        }
+
+        /// <summary>
+        /// 天数
+        /// </summary>
+        [PropertyMapping(FieldName = "Qty", DbType = typeof(Int32))]
+        public System.Int32? Qty
+        {
+            get { return this.GetPropertyValue<System.Int32?>("Qty"); }
+            set { this.SetPropertyValue<System.Int32?>("Qty", value); }
         }
 
         /// <summary>
@@ -244,7 +265,7 @@ namespace SmartOffice.Models
         }
         #endregion
         #region Collection
-        
+
         /// <summary>
         /// 职位福利待遇集合
         /// </summary>
@@ -253,17 +274,17 @@ namespace SmartOffice.Models
         /// 职位福利待遇集合
         /// </summary>
         public IHolidayTypeLines HolidayTypeLines { get { return _HolidayTypeLines; } }
-        
+
         #endregion
         /// <summary>
         /// 假期类型构造函数
         /// </summary>
         public HolidayType()
         {
-            
-            _HolidayTypeLines = new HolidayTypeLines(this);            
+
+            _HolidayTypeLines = new HolidayTypeLines(this);
             base.SetPropertyValue<IHolidayTypeLines>("HolidayTypeLines", _HolidayTypeLines);
-            
+
             this.ObjectType = "HolidayType";
         }
     }
