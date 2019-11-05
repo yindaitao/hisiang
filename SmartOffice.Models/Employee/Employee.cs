@@ -169,17 +169,17 @@ namespace SmartOffice.Models
         /// <summary>
         /// 用户编码
         /// </summary>
-        [PropertyMapping(FieldName = "UserId", DbType = typeof(String))]
-        public System.String UserId
+        [PropertyMapping(FieldName = "UserId", DbType = typeof(Int32))]
+        public System.Int32? UserId
         {
-            get { return this.GetPropertyValue<System.String>("UserId"); }
-            set { this.SetPropertyValue<System.String>("UserId", value); }
+            get { return this.GetPropertyValue<System.Int32?>("UserId"); }
+            set { this.SetPropertyValue<System.Int32?>("UserId", value); }
         }
         
         /// <summary>
         /// 用户编码名称
         /// </summary>
-        [PropertyMapping(FieldName = "UserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "UserId", RightField = "UserCode")]
+        [PropertyMapping(FieldName = "UserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "UserId", RightField = "UserId")]
         public System.String UserName
         {
             get { return this.GetPropertyValue<System.String>("UserName"); }

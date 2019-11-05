@@ -31,5 +31,25 @@ namespace SmartOffice.BusinessLogic
                 data = entity
             };
         }
+
+        /// <summary>
+        /// 获取指定用户，指定假期可休息的天数
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRestDaysForHolidayTypeAndUser(string HolidayCode, int currentUserId)
+        {
+
+            var sql = $@"EXEC GetRestDaysForHolidayTypeAndUser '{HolidayCode}',{currentUserId}";
+            var parser = new BusinessObjectParser();
+            var result = parser.ExecuteScalar(sql);
+            var restDays = Convert.ToDecimal(result.ToString());
+            return new WebApiResponse
+            {
+                RecordCount = 1,
+                data = restDays
+            };
+        }
+
     }
 }

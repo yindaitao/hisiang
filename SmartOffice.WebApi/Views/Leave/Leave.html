@@ -73,6 +73,11 @@
                                             </my-inputselectbox>
                                         </div>
                                     </div>
+                                    <div class="col-sm-4">
+                                        <!-- ko if:isSalary()==='Yes' -->
+                                        <label class="control-label">还有<span class="badge badge-danger" data-bind="text:salaryDays">2</span>天数带薪假</label>
+                                        <!-- /ko -->
+                                    </div>
                                 </div>
                             </div>
                             <div class="row">

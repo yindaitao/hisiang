@@ -44,7 +44,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 用户编码
         /// </summary>
-        System.String  UserId { get; set; }
+        System.Int32? UserId { get; set; }
         
         /// <summary>
         /// 用户编码名称
