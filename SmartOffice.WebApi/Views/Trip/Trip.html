@@ -1,0 +1,204 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">出差</h4>
+                </div>
+
+                <div class="viewform-body small">
+                    <div class="Trip-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <!-- ko if:Trip.Approve()==='No'||Common.Utilities.isEmpty(Trip.Approve())||(Trip.Approve()==='Yes'&&Trip.ApproveStatus()==='Rejected')-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!-- /ko -->
+                            </div>
+                            <div class="col-sm-6 text-right">
+                                <!-- ko if:Trip.Canceled()==='Yes'-->
+                                <span class="label label-danger label-tag-lg">已作废</span>
+                                <!-- /ko -->
+                                <!-- ko if:Trip.Approve()==='Yes'&&Trip.ApproveStatus()==='Pending' && Trip.Canceled()==="No"-->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if: Trip.ApproveStatus()==='Rejected' && (Trip.Closed()==='No' && Trip.DocStatus()==='Open' && Trip.Canceled()==="No") -->
+                                <span class="label label-warning label-tag-lg">已拒绝</span>
+                                <span data-bind="text:Trip.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!-- ko if:Trip.ApproveStatus()==='Approved'&& Trip.Canceled()==='No'-->
+                                <span class="label label-success label-tag-lg">已批准<span data-bind="text:Trip.PayDate"></span></span>
+                                <span data-bind="text:Trip.ApproveComments"></span>
+                                <!-- /ko -->
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row" data-bind="allDisable:OrderDisable">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">单据号</label>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Trip.DocEntry,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">出发时间</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
+                                                       bindField:Trip.BeginDate,bindTitle:'出发时间'">
+                                        </my-inputdatebox>
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <label class="control-label">到达时间</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
+                                                       bindField:Trip.EndDate,bindTitle:'到达时间'">
+                                        </my-inputdatebox>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">出发地点</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="出发地点" data-bind="value:Trip.StartPlace,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <label class="control-label">达到地点</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="达到地点" data-bind="value:Trip.ArrivePlace,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">交通工具</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <select class="form-control input-xs"
+                                                data-bind="options:Enumerator.emTrafficType
+                                                                        ,optionsText:'Name'
+                                                                        ,optionsValue:'Code'
+                                                                        ,value:Trip.TrafficType
+                                                                        ,optionsCaption:'请选择'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">出差时长</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="出差时长" data-bind="value:Trip.TripHours,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <label class="control-label">天</label>
+                                </div>
+                            </div>
+
+                            <!--<div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">同行人</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                                                                       bindField:Trip.TripCompanion.UserName,
+                                                                                       bindTitle:'同行人',
+                                                                                       selectEvent:selectTripCompanion.bind(null,null),
+                                                                                       changedEvent:changeTripCompanion.bind($data)">
+                                        </my-inputselectbox>
+                                    </div>
+                                </div>
+                            </div>-->
+
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <label class="control-label">出差事由</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    <div class="input-class">
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:Trip.Cause,valueUpdate:'afterkeydown'" placeholder="请假事由"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">创建人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Trip.Creator,valueUpdate:'afterkeydown'">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">创建时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Trip.CreateDate,valueUpdate:'afterkeydown'">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">修改人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Trip.Updator,valueUpdate:'afterkeydown'">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">修改时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Trip.UpdateDate,valueUpdate:'afterkeydown'">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

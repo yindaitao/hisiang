@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.28307.852
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29009.5
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.BusinessLogic", "SmartOffice.BusinessLogic\SmartOffice.BusinessLogic.csproj", "{C9C39B16-E192-4894-9392-3EBDCEA99E03}"
 EndProject
@@ -115,6 +115,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Attendance", "Attendance", 
 		DataStructures\Attendance\HolidayType.xml = DataStructures\Attendance\HolidayType.xml
 		DataStructures\Attendance\Leave.xml = DataStructures\Attendance\Leave.xml
 		DataStructures\Attendance\Schedule.xml = DataStructures\Attendance\Schedule.xml
+		DataStructures\Attendance\Trip.xml = DataStructures\Attendance\Trip.xml
 		DataStructures\Attendance\WorkRecord.xml = DataStructures\Attendance\WorkRecord.xml
 	EndProjectSection
 EndProject
