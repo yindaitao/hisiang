@@ -1,0 +1,244 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">转正申请</h4>
+                </div>
+
+                <div class="viewform-body small">
+                    <div class="RecruitRequest-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <!-- ko if:RecruitRequest.Approve()==='No'||Common.Utilities.isEmpty(RecruitRequest.Approve())||(RecruitRequest.Approve()==='Yes'&&RecruitRequest.ApproveStatus()==='Rejected')-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!-- /ko -->
+                            </div>
+                            <div class="col-sm-6 text-right">
+                                <!-- ko if:RecruitRequest.Approve()==='Yes'&&RecruitRequest.ApproveStatus()==='Pending'-->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if: RecruitRequest.ApproveStatus()==='Rejected'&&(RecruitRequest.Closed()==='No' && RecruitRequest.DocStatus()==='Open') -->
+                                <span class="label label-warning label-tag-lg">已拒绝</span>
+                                <span data-bind="text:RecruitRequest.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!-- ko if:RecruitRequest.ApproveStatus()==='Approved' -->
+                                <span class="label label-success label-tag-lg">已批准<span data-bind="text:RecruitRequest.PayDate"></span></span>
+                                <span data-bind="text:RecruitRequest.ApproveComments"></span>
+                                <!-- /ko -->
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">入取时间</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="入取时间" data-bind="value:RecruitRequest.InDate,valueUpdate:'afterkeydown'" />-->
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1',
+                                                       bindField:RecruitRequest.InDate,bindTitle:'入取时间'"></my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">转正时间</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="转正时间" data-bind="value:RecruitRequest.TransferDate,valueUpdate:'afterkeydown'" />-->
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2',
+                                                       bindField:RecruitRequest.TransferDate,bindTitle:'转正时间'"></my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">申请内容</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        
+                                        <input class="form-control input-text input-xs" type="text" placeholder="申请内容" data-bind="value:RecruitRequest.Content,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            
+
+                            
+
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">附件</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="合同文件" data-bind="value:RecruitRequest.FilePath,valueUpdate:'afterkeydown'" />-->
+                                            <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(RecruitRequest.Attachment())"
+                                                       params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                            </my-upload>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+
+                            <!--表格-->
+                            <!--<div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade">-->
+                            <div class="row">
+
+
+
+
+
+                                <!--<div class="row">
+                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+
+                                </div>
+                                <hr />
+                                <div id="HtmlStringTemplate-gridview" class="RecruitRequestLines-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">序号</th>
+                                                <th width="100">单据编号</th>
+                                                <th width="120">行号</th>
+                                                <th width="100">备注</th>
+
+
+
+                                                
+                                                <th width="100">期数</th>
+                                                <th width="100">金额</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="_tbody" data-bind="foreach:RecruitRequest.RecruitRequestLines">
+                                            <tr>
+                                                <th width="30" data-bind="text:$index()+1"></th>
+
+                                                <td width="100">
+                                                    <input type="text" class="input-xs" data-bind="value:DocEntry,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="120">
+                                                    <input type="text" class="input-xs" data-bind="value:LineNum,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="100">
+                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                </td>
+
+
+
+
+
+                                                
+                                                
+                                                
+                                                <td width="100">
+
+                                                    <input type="number" class="input-xs" data-bind="value:Period,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="100">
+                                                    <input type="number" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" />
+                                                </td>
+
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>-->
+
+
+
+
+
+                                <div class="row">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">备注</label>
+                                    </div>
+                                    <div class="col-sm-11">
+                                        <div class="input-class">
+                                            <textarea class="form-control input-xs" rows="4" data-bind="value:RecruitRequest.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-2">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">创建人</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:RecruitRequest.Creator,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">创建时间</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:RecruitRequest.CreateDate,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">修改人</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:RecruitRequest.Updator,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">修改时间</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:RecruitRequest.UpdateDate,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+        </div>
+    <!-- /ko -->
+</div>

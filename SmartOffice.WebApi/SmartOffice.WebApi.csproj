@@ -325,6 +325,13 @@
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
     <Content Include="Views\Models\PunishModel.js" />
+    <Content Include="Views\Models\RecruitRequestModel.js" />
+    <Content Include="Views\Models\TripModel.js" />
+    <Content Include="Views\RecruitRequest\RecruitRequest.css" />
+    <Content Include="Views\RecruitRequest\RecruitRequest.html" />
+    <Content Include="Views\RecruitRequest\RecruitRequestList.html" />
+    <Content Include="Views\RecruitRequest\RecruitRequestListViewModel.js" />
+    <Content Include="Views\RecruitRequest\RecruitRequestViewModel.js" />
     <Content Include="Views\Punish\Punish.css" />
     <Content Include="Views\Punish\Punish.html" />
     <Content Include="Views\Punish\PunishList.html" />
@@ -606,6 +613,11 @@
     <Content Include="Views\Schedule\ScheduleList.html" />
     <Content Include="Views\Schedule\ScheduleListViewModel.js" />
     <Content Include="Views\Schedule\ScheduleViewModel.js" />
+    <Content Include="Views\Trip\Trip.css" />
+    <Content Include="Views\Trip\Trip.html" />
+    <Content Include="Views\Trip\TripList.html" />
+    <Content Include="Views\Trip\TripListViewModel.js" />
+    <Content Include="Views\Trip\TripViewModel.js" />
     <Content Include="Views\Vat\Vat.css" />
     <Content Include="Views\Vat\VatList.html" />
     <Content Include="Views\Vat\VatListViewModel.js" />
@@ -737,6 +749,7 @@
     <Compile Include="Controllers\AccountingCompanyController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\CommonController.cs" />
+    <Compile Include="Controllers\RecruitRequestController.cs" />
     <Compile Include="Controllers\PunishController.cs" />
     <Compile Include="Controllers\NoticeController.cs" />
     <Compile Include="Controllers\DepleteController.cs" />
@@ -756,6 +769,7 @@
     <Compile Include="Controllers\PettyCashController.cs" />
     <Compile Include="Controllers\PrintReportController.cs" />
     <Compile Include="Controllers\ScheduleController.cs" />
+    <Compile Include="Controllers\TripController.cs" />
     <Compile Include="Controllers\WMTemplateController.cs" />
     <Compile Include="Controllers\WorkRecordController.cs" />
     <Compile Include="Controllers\WriteOffForBorrowController.cs" />

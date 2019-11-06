@@ -212,6 +212,8 @@
     <Compile Include="Punish\Punish.cs" />
     <Compile Include="Punish\PunishLine.cs" />
     <Compile Include="Punish\PunishLines.cs" />
+    <Compile Include="RecruitRequest\IRecruitRequest.cs" />
+    <Compile Include="RecruitRequest\RecruitRequest.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequest.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestDividingLine.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestDividingLines.cs" />
@@ -264,6 +266,12 @@
     <Compile Include="Schedule\ScheduleLines.cs" />
     <Compile Include="StaffContract\IStaffContract.cs" />
     <Compile Include="StaffContract\StaffContract.cs" />
+    <Compile Include="Trip\ITrip.cs" />
+    <Compile Include="Trip\ITripCompanion.cs" />
+    <Compile Include="Trip\ITripCompanions.cs" />
+    <Compile Include="Trip\Trip.cs" />
+    <Compile Include="Trip\TripCompanion.cs" />
+    <Compile Include="Trip\TripCompanions.cs" />
     <Compile Include="Vat\IVat.cs" />
     <Compile Include="Vat\Vat.cs" />
     <Compile Include="VehicleManagement\IVehicleManagement.cs" />

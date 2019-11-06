@@ -1,0 +1,12 @@
+﻿.TripList {
+    width: 800px;
+}
+
+.TripList-gridview {
+    width: 800px;
+    height: 400px;
+}
+
+.Trip-frame {
+    width: 550px;
+}
