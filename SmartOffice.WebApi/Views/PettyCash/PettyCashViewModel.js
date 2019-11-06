@@ -168,6 +168,72 @@ define(['Enumerator', 'UserModel', 'PettyCashModel', 'PettyCashDetailsModel', 'P
                         app.message(e);
                     }
                 }
+
+
+                //打开详情
+                self.showDetail = function (value) {
+                    try {
+                        //ToDo
+                        app.loading(true);
+                        var args = {};
+                        switch (value.BaseType()) {
+                            case "Reimbursement":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Reimbursement",
+                                    BusinessObjectType: requirejs("ReimbursementViewModel"),
+                                    html: "Views/Reimbursement/Reimbursement.html",
+                                    baseObject: { DocEntry: value.BaseEntry }
+                                };
+                                break;
+                            case "Borrow":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Borrow",
+                                    BusinessObjectType: requirejs("BorrowViewModel"),
+                                    html: "Views/Borrow/Borrow.html",
+                                    baseObject: { DocEntry: value.BaseEntry }
+                                };
+                                break;
+                            case "BusinessTravel":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "BusinessTravel",
+                                    BusinessObjectType: requirejs("BusinessTravelViewModel"),
+                                    html: "Views/BusinessTravel/BusinessTravel.html",
+                                    baseObject: { DocEntry: value.BaseEntry }
+                                };
+                                break;
+                            case "Repayment":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Repayment",
+                                    BusinessObjectType: requirejs("RepaymentViewModel"),
+                                    html: "Views/Repayment/Repayment.html",
+                                    baseObject: { DocEntry: value.BaseEntry }
+                                };
+                                break;
+                            case "PettyCashDetails":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "PettyCashDetails",
+                                    BusinessObjectType: requirejs("PettyCashDetailsViewModel"),
+                                    html: "Views/PettyCash/PettyCashDetails.html",
+                                    baseObject: { DocEntry: value.BaseEntry, OpenAmount: self.PettyCash.Balance }
+                                };
+                                break;
+                            default:
+                        }
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
             }
 
 
