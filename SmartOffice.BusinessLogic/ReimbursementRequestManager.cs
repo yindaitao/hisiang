@@ -39,10 +39,18 @@ namespace SmartOffice.BusinessLogic
             }
         }
 
-        private string approveContent(ReimbursementRequest entity, bool isTemplate = false)
+        private string approveContent(ReimbursementRequest entity)
         {
             var ReimbursementType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emReimbursementType), entity.ReimbursementType);
+            #region 车辆信息
+            var vehicaleInfo = string.Empty;
+            if (string.IsNullOrEmpty(entity.VehicleCode) == false)
+            {
+                var Vehicale = MagicBoxSystemUtilities.GetBusinessObject<IVehicleManagement>(new BusinessObjectParser(), "Code", entity.VehicleCode);
 
+                vehicaleInfo = $";车辆信息：{Vehicale.PlateNumber} - {Vehicale.Name}";
+            }
+            #endregion
             #region wechat message template
             var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
             var creator = UserManager.GetUser(entity.CreatorId).UserName;
@@ -51,23 +59,22 @@ namespace SmartOffice.BusinessLogic
             var costtype = MagicBoxSystemUtilities.GetBusinessObject<ICostType>(new BusinessObjectParser(), "Code", entity.CostTypeCode);
             if (costtype.Type == Enumerator.emCostType.BackupCash)
             {
-                amountString = $"金额：{entity.ReimbursementAmount.ToString()}" ;
+                amountString = $"金额：{entity.ReimbursementAmount.ToString()}";
             }
-            else {
+            else
+            {
                 amountString = $"报销金额：{entity.ReimbursementAmount.ToString()}";
-                amountString += entity.WriteOffAmount > 0 ? $"冲销金额：{entity.WriteOffAmount.ToString()}" : "";
-                amountString += entity.Amount > 0 ? $"需支付金额：{entity.Amount.ToString()}":"";
+                amountString += entity.WriteOffAmount > 0 ? $";冲销金额：{entity.WriteOffAmount.ToString()}" : "";
+                amountString += entity.Amount > 0 ? $";需支付金额：{entity.Amount.ToString()}" : "";
             }
-            amountString += @"
-";
             #endregion
             //审核内容
             var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
 报销类型：{ReimbursementType}
-费用明细：{entity.CostTypeName}
+费用明细：{entity.CostTypeName}{vehicaleInfo}
 {amountString}
-备注：{entity.Remarks}
+备注：{entity.Remarks} - {entity.OperatingRemarks}
 申请人：{creator}
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
 提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
@@ -75,6 +82,17 @@ namespace SmartOffice.BusinessLogic
             #endregion
 
             return content;
+        }
+
+        /// <summary>
+        /// 审批中的保存，此次保存不用再进审批流，所以单独处理
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse ApproveingSave(ReimbursementRequest Entity, int currentUserId)
+        {
+            return ApproveingSave(Entity, currentUserId, approveContent);
         }
 
         /// <summary>

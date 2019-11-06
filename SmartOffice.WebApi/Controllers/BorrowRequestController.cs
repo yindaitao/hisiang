@@ -72,7 +72,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new BorrowRequestManager();
-                return manager.Save(Entity, CurrentUserId, null);
+                return manager.ApproveingSave(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {

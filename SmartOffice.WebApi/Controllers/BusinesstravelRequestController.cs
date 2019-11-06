@@ -101,7 +101,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new BusinessTravelRequestManager();
-                return manager.Save(Entity, CurrentUserId, null);
+                return manager.ApproveingSave(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
