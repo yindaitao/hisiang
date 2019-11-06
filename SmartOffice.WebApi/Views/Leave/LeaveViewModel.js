@@ -26,6 +26,12 @@ define(['Enumerator', 'LeaveModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
+            //判断是否是带薪假期
+            self.isSalary = ko.observable();
+
+            //带薪假期的天数
+            self.salaryDays = ko.observable();
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -294,8 +300,7 @@ define(['Enumerator', 'LeaveModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.Code = ko.observable(branch.Code);
                                     myself.Name = ko.observable(branch.Name);
-                                    //myself.Remarks = ko.observable(branch.Remarks);
-                                    myself.Type = ko.observable(branch.Type);
+                                    myself.isSalary = ko.observable(branch.isSalary);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -304,6 +309,19 @@ define(['Enumerator', 'LeaveModel'],
                                 selectedCallBack: function (selectedData) {
                                     self.Leave.HolidayType(selectedData.Code);
                                     self.Leave.HolidayTypeName(selectedData.Name);
+
+                                    self.isSalary(selectedData.isSalary);
+                                    //如果是带还薪假，则获取当前用户可休的天数
+                                    if (self.isSalary() === "Yes") {
+                                        Common.Utilities.ajax("api/HolidayType/GetRestDays", self.Leave.HolidayType(), function (res) {
+                                            if (res.RecordCount > 0) {
+                                                self.salaryDays(res.data);
+                                            }
+                                        }, function (error) {
+                                            app.message(error);
+                                        });
+                                    }
+
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

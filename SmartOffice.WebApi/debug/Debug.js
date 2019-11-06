@@ -5,10 +5,10 @@ define(
             var self = this;
             self.myName = "Debug";
             self.modelId = options.modelId;
-            self.URL = ko.observable("api/ApprovalNote/AddApproveFlow");
+            self.URL = ko.observable();
             self.Method = ko.observable("POST");
             self.contentType = ko.observable("application/json");
-            self.JSONDATA = ko.observable('{"Creator":13,"BusinessType":"FRP-Payment","BusinessOrderNo":"12872","AssemblyName":null,"BusinessOrderKey":null,"ContentType":"Text","ApprovalComments":null,"RequestContent":"付 马士基 海运费","ref1":"90000","ref2":null,"ref3":null,"ref4":null,"ref5":null}');
+            self.JSONDATA = ko.observable();
             self.response = ko.observable();
 
             self.Save = function () {

@@ -490,9 +490,11 @@ define(['Enumerator', 'BusinessTravelModel'],
                                     app.message("处理日期不能为空！");
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.BusinessTravel.BankName())) {
-                                    app.message("请选择受理银行！");
-                                    return false;
+                                if (self.BusinessTravel.Amount() > 0) {
+                                    if (Common.Utilities.isEmpty(self.BusinessTravel.BankName())) {
+                                        app.message("请选择受理银行！");
+                                        return false;
+                                    }
                                 }
                                 app.loading(true);
                                 self.BusinessTravel.Canceled("No");
@@ -1326,6 +1328,10 @@ define(['Enumerator', 'BusinessTravelModel'],
                     //获取银行
                     self.selectedBankNameEvent = function (conditions, arg1, arg2, arg3) {
                         try {
+                            if (Common.Utilities.isEmpty(self.BusinessTravel.PaymentType())) {
+                                app.message("请选择付款的方式");
+                                return;
+                            }
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
@@ -1393,6 +1399,13 @@ define(['Enumerator', 'BusinessTravelModel'],
                     //银行值发生改变时触发
                     self.changeBankNameEvent = function (value) {
                         try {
+
+                            if (Common.Utilities.isEmpty(self.BusinessTravel.PaymentType())) {
+                                self.BusinessTravel.BankName(null);
+                                app.message("请选择付款的方式");
+                                return;
+                            }
+
                             if (Common.Utilities.isEmpty(value)) {
                                 self.BusinessTravel.BankCode(null);
                                 self.BusinessTravel.BankName(null);

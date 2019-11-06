@@ -660,6 +660,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 发票操作流程备注
+        /// </summary>
+        [PropertyMapping(FieldName = "OperatingRemarks", DbType = typeof(String))]
+        public System.String OperatingRemarks
+        {
+            get { return this.GetPropertyValue<System.String>("OperatingRemarks"); }
+            set { this.SetPropertyValue<System.String>("OperatingRemarks", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

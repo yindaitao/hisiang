@@ -29,7 +29,27 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new HolidayTypeManager();
-                return manager.GetRecordsForCompany(request,CurrentUserId);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取指定用户，指定假期可休息的天数
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/HolidayType/GetRestDays")]
+        public WebApiResponse GetRestDaysForHolidayTypeAndUser([FromBody]string HolidayCode)
+        {
+            try
+            {
+                var manager = new HolidayTypeManager();
+                return manager.GetRestDaysForHolidayTypeAndUser(HolidayCode, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -57,6 +77,6 @@ namespace SmartOffice.WebApi.Controllers
                 throw new MyHttpException(ex);
             }
         }
-        
+
     }
 }

@@ -48,7 +48,7 @@
                         <div class="row" data-bind="allDisable:OrderDisable">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <div class="col-sm-2">
+                                    <div class="col-sm-4">
                                         <label class="control-label">单据号</label>
                                     </div>
                                     <div class="col-sm-6">
@@ -59,11 +59,10 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-md-6">
                                     <div class="col-sm-2">
                                         <label class="control-label">请假类型</label>
                                     </div>
-                                    <div class="col-sm-6">
+                                    <div class="col-sm-3">
                                         <div class="input-class">
                                             <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                                                        bindField:Leave.HolidayTypeName,
@@ -73,21 +72,24 @@
                                             </my-inputselectbox>
                                         </div>
                                     </div>
-                                </div>
+                                    <div class="col-sm-4">
+                                        <!-- ko if:isSalary()==='Yes' -->
+                                        <label class="control-label">还有<span class="badge badge-danger" data-bind="text:salaryDays">2</span>天数带薪假</label>
+                                        <!-- /ko -->
+                                    </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label">请假事由</label>
+                                <div class="col-sm-2">
+                                    <label class="control-label">单位</label>
                                 </div>
-                                <div class="col-sm-11">
+                                <div class="col-sm-3">
                                     <div class="input-class">
-                                        <textarea class="form-control input-xs" rows="4" data-bind="value:Leave.Cause,valueUpdate:'afterkeydown'" placeholder="请假事由"></textarea>
+                                        <select class="form-control input-xs" data-bind="options:Enumerator.emLeaveDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText"></select>
                                     </div>
                                 </div>
-
                             </div>
                             <div class="row">
-                                <div class="col-sm-1">
+                                <div class="col-sm-2">
                                     <label class="control-label">开始日期</label>
                                 </div>
                                 <div class="col-sm-3">
@@ -97,7 +99,7 @@
                                         </my-inputdatebox>
                                     </div>
                                 </div>
-                                <div class="col-sm-1">
+                                <div class="col-sm-2">
                                     <label class="control-label">结束日期</label>
                                 </div>
                                 <div class="col-sm-3">
@@ -109,7 +111,7 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-1">
+                                <div class="col-sm-2">
                                     <label class="control-label">请假时长</label>
                                 </div>
                                 <div class="col-sm-3">
@@ -117,27 +119,20 @@
                                         <input class="form-control input-text input-xs" type="text" placeholder="请假时长" data-bind="value:Leave.LeaveHours,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
-                                <div class="col-sm-1">
-                                    <label class="control-label">单位</label>
-                                </div>
-                                <div class="col-sm-3">
-                                    <div class="input-class">
-                                        <select class="form-control input-xs" data-bind="options:Enumerator.emLeaveDate,optionsText:'Name',optionsValue:'Code', value:Leave.LeaveHoursText"></select>
-                                    </div>
-                                </div>
                             </div>
-
 
                             <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label">备注</label>
+                                <div class="col-sm-2">
+                                    <label class="control-label">请假事由</label>
                                 </div>
-                                <div class="col-sm-11">
+                                <div class="col-sm-9">
                                     <div class="input-class">
-                                        <textarea class="form-control input-xs" rows="4" data-bind="value:Leave.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:Leave.Cause,valueUpdate:'afterkeydown'" placeholder="请假事由"></textarea>
                                     </div>
                                 </div>
+
                             </div>
+
                             <div class="row">
                                 <div class="col-sm-2">
                                     <div class="col-sm-5">

@@ -222,34 +222,11 @@
                                                                ,changedEvent:changeDepartmentEvent.bind(BusinessTravel,BusinessTravel)">
                                                 </my-inputselectbox>
                                             </div>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <div class="col-sm-10 col-sm-offset-2">
-                                                <!-- ko if:borrowBalance() > 0 && BusinessTravel.UIStatus()==='New' -->
-                                                <span class="text-danger">
-                                                    当前借款金额
-                                                    <span class="label label-success label-tag-lg" data-bind="text:borrowBalance"></span>
-                                                    元
-                                                </span>
-                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:BusinessTravel.IsRepaymentBorrow,
-                                                          bindTitle:'是否冲借款'">
-                                                </my-inputcheckbox>
-                                                <!-- /ko -->
-                                                <!-- ko if:BusinessTravel.UIStatus()!=='New' && BusinessTravel.IsRepaymentBorrow() === 'Yes' -->
-                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:BusinessTravel.IsRepaymentBorrow
-                                                      ,bindTitle:'是否冲借款'
-                                                      ,enable:OrderDisable()===false">
-                                                </my-inputcheckbox>
-                                                <!-- /ko -->
-                                            </div>
-                                        </div>
+                                        </div>                                        
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
+                                    <!-- ko if:BusinessTravel.Amount() > 0 -->
                                     <div class="row">
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">从哪里付</label>
@@ -265,6 +242,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <!-- /ko -->
                                     <div class="row">
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">凭证号</label>
@@ -284,6 +262,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <!-- ko if:BusinessTravel.Amount() > 0 -->
                                     <div class="row">
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">受理账户</label>
@@ -340,6 +319,7 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <!-- /ko -->
                                 </div>
                             </div>
                             <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">

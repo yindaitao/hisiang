@@ -488,6 +488,36 @@ define([], function () {
                 }
             }, self.isSalary);
 
+            //是否有等级
+            self.isLevel = ko.observable(entity.isLevel);
+            self.isLevel.subscribe(function (oldValue) {
+                //todo
+            }, self.isLevel, "beforeChange");
+            self.isLevel.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.isLevel);
+
+            //数量
+            self.Qty = ko.observable(entity.Qty);
+            self.Qty.subscribe(function (oldValue) {
+                //todo
+            }, self.Qty, "beforeChange");
+            self.Qty.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.Qty);
+
             //UI状态
             self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

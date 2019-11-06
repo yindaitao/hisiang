@@ -394,7 +394,6 @@
     <Content Include="Views\Models\HolidayScheduleModel.js" />
     <Content Include="Views\Models\HolidayTypeModel.js" />
     <Content Include="Views\Models\LeaveModel.js" />
-    <Content Include="Views\Models\LeaveViewModel.js" />
     <Content Include="Views\Models\PrintReportModel.js" />
     <Content Include="Views\Models\ScheduleModel.js" />
     <Content Include="Views\Models\StaffContractModel.js" />

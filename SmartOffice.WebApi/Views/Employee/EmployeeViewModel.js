@@ -144,15 +144,12 @@ define(['Enumerator', 'EmployeeModel'],
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
+                bindUIModel.Activated("Yes");
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                bindUIModel.OrganizationCode(app.user.organization());
-                bindUIModel.OrganizationName(app.user.organizationname());
-                console.log(app.user);
-                //bindUIModel.Activated("Yes");
             };
 
             //事件处理
@@ -287,6 +284,7 @@ define(['Enumerator', 'EmployeeModel'],
                         }
                     };
                 }
+
                 {
                     //被删除行的集合
                     var DeleteDataList1 = [];
@@ -298,8 +296,8 @@ define(['Enumerator', 'EmployeeModel'],
                         try {
                             self.EmployeeLineGridView1.addRow({
                                 EmployeeId: self.Employee.EmployeeId(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList)),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList1)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList1)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -319,7 +317,7 @@ define(['Enumerator', 'EmployeeModel'],
                             //新添加的行可以直接删除，不需要传到后台
                             if (line.UIStatus() !== "New") {
                                 line.UIStatus("Delete");
-                                DeleteDataList.push(line);
+                                DeleteDataList1.push(line);
                                 self.Employee.UIStatus("Modify");
                             }
                             self.isSave(true);
@@ -552,7 +550,6 @@ define(['Enumerator', 'EmployeeModel'],
                 }
 
                 /////////////用户编码/////////////////////////////////////////////////////////
-
                 {
                     //用户编码
                     self.selectUserEvent = function (obj, conditions) {
@@ -579,28 +576,22 @@ define(['Enumerator', 'EmployeeModel'],
                                 model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
+                                    myself.UserId = ko.observable(entity.UserId);
                                     myself.UserCode = ko.observable(entity.UserCode);
                                     myself.UserName = ko.observable(entity.UserName);
-                                    //myself.Type = ko.observable(entity.Type);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    obj.UserId(selectedData.UserCode);
+                                    obj.UserId(selectedData.UserId);
                                     obj.UserName(selectedData.UserName);
-                                    //if (selectedData.Type === "BackupCash") {
-                                    //    obj.IsPettyCash("Yes");
-                                    //} else {
-                                    //    obj.IsPettyCash("No");
-                                    //}
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.UserId(null);
                                         obj.UserName(null);
-                                        //obj.IsPettyCash(null);
                                     }
                                 }
                             };
@@ -616,13 +607,12 @@ define(['Enumerator', 'EmployeeModel'],
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.UserId(null);
                                 obj.UserName(null);
-                                //obj.IsPettyCash(null);
                                 return;
                             }
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
@@ -633,24 +623,18 @@ define(['Enumerator', 'EmployeeModel'],
                                 },
                             };
                             var response = Common.Utilities.ajaxAsync("api/User/GetRecords", criteria);
-                            //if (response.RecordCount >= 1) {
-                            //    if (response.RecordCount === 1) {
-                            //        obj.CostTypeCode(response.data[0].Code);
-                            //        obj.CostTypeName(response.data[0].Name);
-                            //        if (selectedData.Type === "BackupCash") {
-                            //            obj.IsPettyCash("Yes");
-                            //        } else {
-                            //            obj.IsPettyCash("No");
-                            //        }
-                            //    } else {
-                            //        self.selectCostTypeNameEvent(obj, conditions);
-                            //    }
-                            //} else {
-                            //    obj.CostTypeCode(null);
-                            //    obj.CostTypeName(null);
-                            //    obj.IsPettyCash(null);
-                            //    app.message("您输入的值不存在，请重新输入");
-                            //}
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.UserId(response.data[0].UserId);
+                                    obj.UserName(response.data[0].UserName);
+                                } else {
+                                    self.selectUserEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.UserId(null);
+                                obj.UserName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
                         }
                         catch (e) {
                             app.message(e);
@@ -727,7 +711,6 @@ define(['Enumerator', 'EmployeeModel'],
                         }
                     }
                 }
-
             }
 
         };

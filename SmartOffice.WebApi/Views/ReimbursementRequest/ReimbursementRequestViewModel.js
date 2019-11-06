@@ -1427,7 +1427,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 url: "api/BusinessPartner/GetRecords",
                                 isSingle: true,
                                 title: "收款公司",
-                                searchField: "名称",
+                                searchField: "公司名称",
                                 primaryKey: "BPName",
                                 init: {
                                     fields: [
@@ -1450,6 +1450,34 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.BPCode(selectedData.BPCode);
                                     obj.BPName(selectedData.BPName);
+
+                                    var cri = {
+                                        type: "Search",
+                                        Parameter: {
+                                            RowsPerPage: 1,
+                                            PageIndex: 1,
+                                            Conditions: [
+                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                            ],
+                                        },
+                                    };
+
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                        if (res.RecordCount >= 1) {
+                                            obj.Bank(res.data[0].Bank);
+                                            obj.AccountName(res.data[0].AccountName);
+                                            obj.AccountCode(res.data[0].AccountCode);
+                                            obj.Currency(res.data[0].Currency);
+                                        } else {
+                                            obj.Bank(null);
+                                            obj.AccountName(null);
+                                            obj.AccountCode(null);
+                                            obj.Currency(null);
+                                        }
+                                    }, function (error) {
+                                        app.message(error);
+                                    });
+
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1490,6 +1518,36 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 if (response.RecordCount === 1) {
                                     obj.BPCode(response.data[0].BPCode);
                                     obj.BPName(response.data[0].BPName);
+
+
+                                    var cri = {
+                                        type: "Search",
+                                        Parameter: {
+                                            RowsPerPage: 1,
+                                            PageIndex: 1,
+                                            Conditions: [
+                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                            ],
+                                        },
+                                    };
+
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                        if (res.RecordCount >= 1) {
+                                            obj.Bank(res.data[0].Bank);
+                                            obj.AccountName(res.data[0].AccountName);
+                                            obj.AccountCode(res.data[0].AccountCode);
+                                            obj.Currency(res.data[0].Currency);
+                                        } else {
+                                            obj.Bank(null);
+                                            obj.AccountName(null);
+                                            obj.AccountCode(null);
+                                            obj.Currency(null);
+                                        }
+                                    }, function (error) {
+                                        app.message(error);
+                                    });
+
+
                                 } else {
                                     self.selectBusinessPartnerEvent(obj, conditions);
                                 }
@@ -1522,7 +1580,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 url: "api/BusinessPartner/GetBusinessPartnerAccounts",
                                 isSingle: true,
                                 title: "业务伙伴账户信息",
-                                searchField: "账户名称",
+                                searchField: "开户名",
                                 primaryKey: "AccountName",
                                 init: {
                                     fields: [

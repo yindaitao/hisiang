@@ -259,8 +259,7 @@ var Enumerator = {
     //支付方式
     emPaymentType: ko.observableArray([
         { Code: "Company", Name: "公司账户", },
-        { Code: "OtherCash", Name: "备用金-现金", },
-        { Code: "OtherBank", Name: "备用金-银行", },
+        { Code: "OtherCash", Name: "备用金", },
     ]),
 
     //余额方向

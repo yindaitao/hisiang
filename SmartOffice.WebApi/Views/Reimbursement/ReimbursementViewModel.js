@@ -273,9 +273,11 @@ define(['Enumerator', 'ReimbursementModel'],
                                     app.message("处理日期不能为空！");
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.Reimbursement.BankName())) {
-                                    app.message("请选择受理银行！");
-                                    return false;
+                                if (self.Reimbursement.Amount() > 0) {
+                                    if (Common.Utilities.isEmpty(self.Reimbursement.BankName())) {
+                                        app.message("请选择受理银行！");
+                                        return false;
+                                    }
                                 }
                                 app.loading(true);
                                 self.Reimbursement.Canceled("No");
@@ -1212,6 +1214,35 @@ define(['Enumerator', 'ReimbursementModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.BPCode(selectedData.BPCode);
                                     obj.BPName(selectedData.BPName);
+
+
+                                    var cri = {
+                                        type: "Search",
+                                        Parameter: {
+                                            RowsPerPage: 1,
+                                            PageIndex: 1,
+                                            Conditions: [
+                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                            ],
+                                        },
+                                    };
+
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                        if (res.RecordCount >= 1) {
+                                            obj.Bank(res.data[0].Bank);
+                                            obj.AccountName(res.data[0].AccountName);
+                                            obj.AccountCode(res.data[0].AccountCode);
+                                            obj.Currency(res.data[0].Currency);
+                                        } else {
+                                            obj.Bank(null);
+                                            obj.AccountName(null);
+                                            obj.AccountCode(null);
+                                            obj.Currency(null);
+                                        }
+                                    }, function (error) {
+                                        app.message(error);
+                                    });
+
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1252,6 +1283,35 @@ define(['Enumerator', 'ReimbursementModel'],
                                 if (response.RecordCount === 1) {
                                     obj.BPCode(response.data[0].BPCode);
                                     obj.BPName(response.data[0].BPName);
+
+
+                                    var cri = {
+                                        type: "Search",
+                                        Parameter: {
+                                            RowsPerPage: 1,
+                                            PageIndex: 1,
+                                            Conditions: [
+                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                            ],
+                                        },
+                                    };
+
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                        if (res.RecordCount >= 1) {
+                                            obj.Bank(res.data[0].Bank);
+                                            obj.AccountName(res.data[0].AccountName);
+                                            obj.AccountCode(res.data[0].AccountCode);
+                                            obj.Currency(res.data[0].Currency);
+                                        } else {
+                                            obj.Bank(null);
+                                            obj.AccountName(null);
+                                            obj.AccountCode(null);
+                                            obj.Currency(null);
+                                        }
+                                    }, function (error) {
+                                        app.message(error);
+                                    });
+
                                 } else {
                                     self.selectBusinessPartnerEvent(obj, conditions);
                                 }
@@ -1382,6 +1442,12 @@ define(['Enumerator', 'ReimbursementModel'],
                     //获取银行
                     self.selectedBankNameEvent = function (conditions, arg1, arg2, arg3) {
                         try {
+
+                            if (Common.Utilities.isEmpty(self.Reimbursement.PaymentType())) {
+                                app.message("请选择付款的方式");
+                                return;
+                            }
+
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
@@ -1449,6 +1515,13 @@ define(['Enumerator', 'ReimbursementModel'],
                     //银行值发生改变时触发
                     self.changeBankNameEvent = function (value) {
                         try {
+
+                            if (Common.Utilities.isEmpty(self.Reimbursement.PaymentType())) {
+                                self.Reimbursement.BankName(null);
+                                app.message("请选择付款的方式");
+                                return;
+                            }
+
                             if (Common.Utilities.isEmpty(value)) {
                                 self.Reimbursement.BankCode(null);
                                 self.Reimbursement.BankName(null);
