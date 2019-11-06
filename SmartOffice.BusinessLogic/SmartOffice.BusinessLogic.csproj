@@ -79,6 +79,7 @@
   <ItemGroup>
     <Compile Include="AccountingCompanyManager.cs" />
     <Compile Include="BacklogManager.cs" />
+    <Compile Include="RecruitRequestManager.cs" />
     <Compile Include="PunishManager.cs" />
     <Compile Include="NoticeManager.cs" />
     <Compile Include="ContractManager.cs" />
