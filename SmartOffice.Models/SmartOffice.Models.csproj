@@ -206,6 +206,12 @@
     <Compile Include="PrintReport\IPrintReport.cs" />
     <Compile Include="PrintReport\PrintReport.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Punish\IPunish.cs" />
+    <Compile Include="Punish\IPunishLine.cs" />
+    <Compile Include="Punish\IPunishLines.cs" />
+    <Compile Include="Punish\Punish.cs" />
+    <Compile Include="Punish\PunishLine.cs" />
+    <Compile Include="Punish\PunishLines.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequest.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestDividingLine.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestDividingLines.cs" />

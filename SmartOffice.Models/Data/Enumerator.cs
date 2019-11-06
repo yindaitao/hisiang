@@ -9,6 +9,81 @@ namespace SmartOffice
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
         /// <summary>
+        /// 处罚类型
+        /// </summary>
+        public enum emPunishType
+        {
+
+            [Value("1")]
+            [Description("警告")]
+            WARN,
+
+            [Value("2")]
+            [Description("记过")]
+            DEMERIT,
+
+            [Value("3")]
+            [Description("罚款")]
+            FINE,
+
+            [Value("4")]
+            [Description("罚月薪")]
+            SALARY,
+
+            [Value("5")]
+            [Description("罚奖金")]
+            REWARD,
+
+        }
+
+        /// <summary>
+        /// 执行方式
+        /// </summary>
+        public enum emExecuteMonthd
+        {
+
+            [Value("1")]
+            [Description("一次罚")]
+            ONCE,
+
+            [Value("2")]
+            [Description("分期罚")]
+            TIMES,
+
+        }
+
+        /// <summary>
+        /// 执行时间
+        /// </summary>
+        public enum emExecuteTime
+        {
+
+            [Value("1")]
+            [Description("当前")]
+            NOW,
+
+            [Value("2")]
+            [Description("次月")]
+            NEXTMONTH,
+
+        }
+
+        /// <summary>
+        /// 罚奖金的处罚方式
+        /// </summary>
+        public enum emBonusType
+        {
+
+            [Value("1")]
+            [Description("按比例")]
+            SCALE,
+
+            [Value("2")]
+            [Description("按金额")]
+            AMOUNT,
+
+        }
+        /// <summary>
         /// 使用范围
         /// </summary>
         public enum emLimit

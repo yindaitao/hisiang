@@ -324,6 +324,12 @@
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
+    <Content Include="Views\Models\PunishModel.js" />
+    <Content Include="Views\Punish\Punish.css" />
+    <Content Include="Views\Punish\Punish.html" />
+    <Content Include="Views\Punish\PunishList.html" />
+    <Content Include="Views\Punish\PunishListViewModel.js" />
+    <Content Include="Views\Punish\PunishViewModel.js" />
     <Content Include="Views\Notice\Notice.css" />
     <Content Include="Views\Notice\Notice.html" />
     <Content Include="Views\Notice\NoticeList.html" />
@@ -731,6 +737,7 @@
     <Compile Include="Controllers\AccountingCompanyController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\CommonController.cs" />
+    <Compile Include="Controllers\PunishController.cs" />
     <Compile Include="Controllers\NoticeController.cs" />
     <Compile Include="Controllers\DepleteController.cs" />
     <Compile Include="Controllers\DepleteDetailsController.cs" />

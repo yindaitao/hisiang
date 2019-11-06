@@ -36,6 +36,7 @@
         StaffContractListViewModel: "Views/StaffContract/StaffContractListViewModel",
         ContractListViewModel: "Views/Contract/ContractListViewModel",
         NoticeListViewModel: "Views/Notice/NoticeListViewModel",
+        PunishListViewModel: "Views/Punish/PunishListViewModel",
     }
 });
 define([
@@ -73,6 +74,7 @@ define([
     'StaffContractListViewModel',
     'ContractListViewModel',
     'NoticeListViewModel',
+    'PunishListViewModel',
     'Views/Common.js'
 
 ], function (
@@ -109,7 +111,8 @@ define([
     HolidayDelayListViewModel,
         StaffContractListViewModel,
         ContractListViewModel,
-        NoticeListViewModel
+        NoticeListViewModel,
+        PunishListViewModel
 ) {
         return new function () {
             var self = this;
@@ -535,6 +538,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/Notice/NoticeList.html",
                             factory: NoticeListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "PunishList":
+                        //公告/通知
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Punish/PunishList.html",
+                            factory: PunishListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

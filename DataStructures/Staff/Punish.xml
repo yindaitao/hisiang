@@ -56,11 +56,11 @@
       <Field Name="Content" Description="内容" DbType="nvarchar(500)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="PunishType" Description="处罚类型" DbType="char(1)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emPunishType" Description="处罚类型">
-          <ValidValue Name="1" Value="1" Description="警告"/>
-          <ValidValue Name="2" Value="2" Description="记过"/>
-          <ValidValue Name="3" Value="3" Description="罚款"/>
-          <ValidValue Name="4" Value="4" Description="罚月薪"/>
-          <ValidValue Name="5" Value="5" Description="罚奖金"/>
+          <ValidValue Name="WARN" Value="1" Description="警告"/>
+          <ValidValue Name="DEMERIT" Value="2" Description="记过"/>
+          <ValidValue Name="FINE" Value="3" Description="罚款"/>
+          <ValidValue Name="SALARY" Value="4" Description="罚月薪"/>
+          <ValidValue Name="REWARD" Value="5" Description="罚奖金"/>
         </ValidDataType>
       </Field>
 
@@ -68,21 +68,21 @@
       <Field Name="ExecutePeriod" Description="执行期数（处罚类型为“罚月薪”时执行）" DbType="int" PSize="" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ExecuteMonthd" Description="执行方式（处罚类型为“罚月薪”时执行）" DbType="char(1)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emExecuteMonthd" Description="执行方式">
-          <ValidValue Name="1" Value="1" Description="一次罚"/>
-          <ValidValue Name="2" Value="2" Description="分期罚"/>
+          <ValidValue Name="ONCE" Value="1" Description="一次罚"/>
+          <ValidValue Name="TIMES" Value="2" Description="分期罚"/>
         </ValidDataType>
       </Field>
       <Field Name="ExecuteTime" Description="执行时间（处罚类型为“罚款，罚月薪”时执行）" DbType="char(1)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emExecuteTime" Description="执行时间">
-          <ValidValue Name="1" Value="1" Description="当前"/>
-          <ValidValue Name="2" Value="2" Description="次月"/>
+          <ValidValue Name="NOW" Value="1" Description="当前"/>
+          <ValidValue Name="NEXTMONTH" Value="2" Description="次月"/>
         </ValidDataType>
       </Field>
 
       <Field Name="BonusType" Description="罚奖金的处罚方式（处罚类型为“罚款，罚月薪”时执行）" DbType="char(1)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emBonusType" Description="罚奖金的处罚方式">
-          <ValidValue Name="1" Value="1" Description="按比例"/>
-          <ValidValue Name="2" Value="2" Description="按金额"/>
+          <ValidValue Name="SCALE" Value="1" Description="按比例"/>
+          <ValidValue Name="AMOUNT" Value="2" Description="按金额"/>
         </ValidDataType>
       </Field>
       <Field Name="BonusValue" Description="比例/金额" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
