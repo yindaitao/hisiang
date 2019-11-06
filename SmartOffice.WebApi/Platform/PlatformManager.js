@@ -14,6 +14,7 @@
         ReportViewer: "/MagicBox.System/ReportViewer/ReportViewer",
         InitializeViewModel: "/MagicBox.System/Initialize/InitializeViewModel",
         Debug: "/debug/Debug",
+        PersonalProfile: "/PersonalProfile/PersonalProfile",
         ApprovalStageListViewModel: "/MagicBox.System/ApprovalStage/ApprovalStageListViewModel",
         ApprovalTemplateListViewModel: "/MagicBox.System/ApprovalTemplate/ApprovalTemplateListViewModel",
         ApprovalNoteListViewModel: "/MagicBox.System/ApprovalNote/ApprovalNoteListViewModel",
@@ -22,19 +23,19 @@
         CompanyListViewModel: "/MagicBox.System/Company/CompanyListViewModel",
         AlertMessageListModel: "/MagicBox.System/AlertMessage/AlertMessageListModel",
         RoleListViewModel: "/MagicBox.System/Role/RoleListViewModel",
-        BusinessObjectListViewModel:"/MagicBox.System/BusinessObject/BusinessObjectListViewModel",
+        BusinessObjectListViewModel: "/MagicBox.System/BusinessObject/BusinessObjectListViewModel",
         /*=====================================================================================*/
         router: "router"
     }
 });
 define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassword', 'OrganizationListViewModel', 'Authorization'
-    , 'ReportManager', 'ReportEditor', 'ReportViewer', 'InitializeViewModel', 'Debug',
+    , 'ReportManager', 'ReportEditor', 'ReportViewer', 'InitializeViewModel', 'Debug', 'PersonalProfile',
     /*=====================================================================================*/
     "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
-    "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "AlertMessageListModel", "RoleListViewModel","BusinessObjectListViewModel"
+    "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "AlertMessageListModel", "RoleListViewModel", "BusinessObjectListViewModel"
 ],
     function (Layout, MagicBoxGridview, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
-        , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug
+        , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug, PersonalProfile
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,
         ChatViewModel, firstPageViewModel, CompanyListViewModel, AlertMessageListModel, RoleListViewModel, BusinessObjectListViewModel
@@ -55,6 +56,7 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                 return app.OpenWindows();
             });
 
+            //事件
             {
                 //注消
                 self.logOff = function () {
@@ -83,6 +85,25 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                     };
                     app["navigateToChangedPassword"](options);
                 }
+
+                //个人概述
+                self.PersonalProfileEvent = function () {
+                    var modelId = app.newGuid("PersonalProfile");
+                    app.register({
+                        modelId: modelId,
+                        modelType: "PersonalProfile",
+                        htmlURL: "PersonalProfile/PersonalProfile.html",
+                        factory: PersonalProfile,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    var options = {
+                        modelId: modelId,
+                    };
+                    app["navigateToPersonalProfile"](options);
+                };
+
             }
 
 

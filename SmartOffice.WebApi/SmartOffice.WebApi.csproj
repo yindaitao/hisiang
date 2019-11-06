@@ -233,6 +233,9 @@
     <Content Include="MagicBox.System\Role\Role.css" />
     <Content Include="MagicBox.System\Role\RoleList.html" />
     <Content Include="MagicBox.System\Role\RoleListViewModel.js" />
+    <Content Include="PersonalProfile\PersonalProfile.css" />
+    <Content Include="PersonalProfile\PersonalProfile.html" />
+    <Content Include="PersonalProfile\PersonalProfile.js" />
     <Content Include="Platform\img\dispose.png" />
     <Content Include="Platform\img\task-1.png" />
     <Content Include="Platform\img\task-2.png" />
