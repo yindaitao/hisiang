@@ -23,6 +23,7 @@
         DepleteDetailsListViewModel: "Views/DepleteDetails/DepleteDetailsListViewModel",
         HolidayTypeListViewModel: "Views/HolidayType/HolidayTypeListViewModel",
         LeaveListViewModel: "Views/Leave/LeaveListViewModel",
+        TripListViewModel: "Views/Trip/TripListViewModel",
         ExtraWorkListViewModel: "Views/ExtraWork/ExtraWorkListViewModel",
         GooutListViewModel: "Views/Goout/GooutListViewModel",
         HolidayScheduleListViewModel: "Views/HolidaySchedule/HolidayScheduleListViewModel",
@@ -63,6 +64,7 @@ define([
     'DepleteDetailsListViewModel',
     'HolidayTypeListViewModel',
     'LeaveListViewModel',
+    'TripListViewModel',
     'ExtraWorkListViewModel',
     'GooutListViewModel',
     'HolidayScheduleListViewModel',
@@ -102,7 +104,8 @@ define([
     DepleteListViewModel,
     DepleteDetailsListViewModel,
     HolidayTypeListViewModel,
-    LeaveListViewModel,
+        LeaveListViewModel,
+        TripListViewModel,
     ExtraWorkListViewModel,
     GooutListViewModel,
     HolidayScheduleListViewModel,
@@ -388,6 +391,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/Leave/LeaveList.html",
                             factory: LeaveListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "TripList":
+                        //出差
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/Trip/TripList.html",
+                            factory: TripListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

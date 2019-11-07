@@ -4,12 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         PettyCashModel: "Views/Models/PettyCashModel",
-        PettyCashViewModel: "Views/PettyCash/PettyCashViewModel",
-        PettyCashDetailsViewModel: "Views/PettyCash/PettyCashDetailsViewModel"
+        PettyCashViewModel: "Views/PettyCash/PettyCashViewModel"
     }
 });
-define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel', 'PettyCashDetailsViewModel'],
-    function (Enumerator, PettyCashModel, PettyCashViewModel, PettyCashDetailsViewModel) {
+define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel'],
+    function (Enumerator, PettyCashModel, PettyCashViewModel) {
         var PettyCashListViewModel = function (app, options) {
             var self = this;
 
@@ -161,33 +160,6 @@ define(['Enumerator', 'PettyCashModel', 'PettyCashViewModel', 'PettyCashDetailsV
 
                     Common.Utilities.downloadForJS(data);
 
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-
-            //添加事件
-            self.newEvent = function () {
-                try {
-                    app.loading(true);
-                    var line = self.PettyCashListGridView.selectedRow;
-                    if (Common.Utilities.isEmpty(line)) {
-                        app.message("未选中行");
-                        return;
-                    }
-                    var args = {
-                        app: app,
-                        BusinessObjectName: "PettyCashDetails",
-                        BusinessObjectType: PettyCashDetailsViewModel,
-                        html: "Views/PettyCash/PettyCashDetails.html",
-                        Method: "New",
-                        Models: self.PettyCashList,
-                        baseObject: line,
-                        callback: function () {
-                            self.PettyCashListGridView.refresh();
-                        }
-                    };
-                    Common.Utilities.show(args);
                 } catch (e) {
                     app.message(e);
                 }

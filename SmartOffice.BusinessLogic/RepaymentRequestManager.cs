@@ -31,18 +31,7 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.BusinessObjectType = "RepaymentRequestViewModel";
                 flowEntity.BusienssObjectHtml = "Views/RepaymentRequest/RepaymentRequest.html";
 
-                var content = string.Empty;
-                var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
-                var creator = UserManager.GetUser(entity.CreatorId).UserName;
-                //审核内容
-                content = $@"{approveCount}还款申请：{entity.DocEntry.ToString()};
-还款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
-金额：{entity.Amount.ToString()}
-备注：{entity.Remarks}
-申请人：{creator}
-所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
-提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
-";
+                var content = approveContent(entity);
                 flowEntity.RequestContent = content;
 
             }
@@ -52,6 +41,33 @@ namespace SmartOffice.BusinessLogic
             }
         }
 
+        private string approveContent(RepaymentRequest entity)
+        {
+            var content = string.Empty;
+            var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
+            var creator = UserManager.GetUser(entity.CreatorId).UserName;
+            //审核内容
+            content = $@"{approveCount}还款申请：{entity.DocEntry.ToString()};
+还款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
+金额：{entity.Amount.ToString()}
+备注：{entity.Remarks}
+申请人：{creator}
+所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
+提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
+";
+            return content;
+        }
+
+        /// <summary>
+        /// 审批中的保存，此次保存不用再进审批流，所以单独处理
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse ApproveingSave(RepaymentRequest Entity, int currentUserId)
+        {
+            return ApproveingSave(Entity, currentUserId, approveContent);
+        }
 
         /// <summary>
         /// 添加单据

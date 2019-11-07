@@ -91,7 +91,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new ReimbursementRequestManager();
-                return manager.Save(Entity, CurrentUserId, null);
+                return manager.ApproveingSave(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {

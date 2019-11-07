@@ -461,6 +461,10 @@ namespace SmartOffice
             [Value("H")]
             [Description("其他银行汇款")]
             OtherBankPay,
+
+            [Value("N")]
+            [Description("无需支付")]
+            NoPayment,
         }
 
         /// <summary>

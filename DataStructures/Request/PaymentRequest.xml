@@ -79,6 +79,7 @@
           <ValidValue Name="RequestCheque" Value="F" Description="申请支票"/>
           <ValidValue Name="OtherMoneyPay" Value="G" Description="其他现金支付"/>
           <ValidValue Name="OtherBankPay" Value="H" Description="其他银行汇款"/>
+          <ValidValue Name="NoPayment" Value="N" Description="无需支付"/>
         </ValidDataType>
       </Field>
       <Field Name="IsRepaymentBorrow" Description="是否冲借款" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">

@@ -28,24 +28,34 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.BusinessObjectType = "BusinessTravelRequestViewModel";
                 flowEntity.BusienssObjectHtml = "Views/BusinessTravelRequest/BusinessTravelRequest.html";
 
+                var content = approveContent(entity);
+                flowEntity.RequestContent = content;
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
 
-                var ReimbursementType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emReimbursementType), entity.ReimbursementType);
+        private string approveContent(BusinessTravelRequest entity)
+        {
+            var ReimbursementType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emReimbursementType), entity.ReimbursementType);
 
-                #region wechat message template
-                var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
-                var creator = UserManager.GetUser(entity.CreatorId).UserName;
-                var days = entity.Days <= 0 ? "" : ";出差天数：" + entity.Days.ToString() + "天";
-                var AllowanceAmount = entity.AllowanceAmount <= 0 ? "" : ";补助金额：" + entity.AllowanceAmount.ToString() + ";";
-                #region 金额处理
-                var amountString = string.Empty;
-                amountString = $"报销金额：{entity.ReimbursementAmount.ToString()}";
-                amountString += entity.WriteOffAmount > 0 ? $"冲销金额：{entity.WriteOffAmount.ToString()}" : "";
-                amountString += entity.Amount > 0 ? $"需支付金额：{entity.Amount.ToString()}" : "";
-                amountString += @"
+            #region wechat message template
+            var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
+            var creator = UserManager.GetUser(entity.CreatorId).UserName;
+            var days = entity.Days <= 0 ? "" : ";出差天数：" + entity.Days.ToString() + "天";
+            var AllowanceAmount = entity.AllowanceAmount <= 0 ? "" : ";补助金额：" + entity.AllowanceAmount.ToString() + ";";
+            #region 金额处理
+            var amountString = string.Empty;
+            amountString = $"报销金额：{entity.ReimbursementAmount.ToString()}";
+            amountString += entity.WriteOffAmount > 0 ? $";冲销金额：{entity.WriteOffAmount.ToString()}" : "";
+            amountString += entity.Amount > 0 ? $";需支付金额：{entity.Amount.ToString()}" : "";
+            amountString += @"
 ";
-                #endregion
-                //审核内容
-                var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
+            #endregion
+            //审核内容
+            var content = $@"{approveCount}报销申请：{entity.DocEntry.ToString()};
 报销日期：{entity.DocDate.ToString("yyyy-MM-dd")}
 报销类型：{ReimbursementType};费用明细：{entity.CostTypeName}
 出差事由：{entity.Reasons}{days}{AllowanceAmount}
@@ -55,13 +65,19 @@ namespace SmartOffice.BusinessLogic
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
 提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
 ";
-                #endregion
-                flowEntity.RequestContent = content;
-            }
-            catch (Exception ex)
-            {
-                Logger.Writer(ex);
-            }
+            #endregion
+            return content;
+        }
+
+        /// <summary>
+        /// 审批中的保存，此次保存不用再进审批流，所以单独处理
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse ApproveingSave(BusinessTravelRequest Entity, int currentUserId)
+        {
+            return ApproveingSave(Entity, currentUserId, approveContent);
         }
 
         /// <summary>

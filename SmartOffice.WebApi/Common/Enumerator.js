@@ -281,6 +281,7 @@ var Enumerator = {
         { Code: "RequestCheque", Name: "申请支票", },
         { Code: "OtherMoneyPay", Name: "其他现金支付", },
         { Code: "OtherBankPay", Name: "其他银行汇款", },
+        { Code: "NoPayment", Name: "无需支付", },
     ]),
 
     //还款方式

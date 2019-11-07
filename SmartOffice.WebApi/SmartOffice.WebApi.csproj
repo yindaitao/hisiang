@@ -332,6 +332,7 @@
     <Content Include="Views\SalaryAdjust\SalaryAdjustList.html" />
     <Content Include="Views\SalaryAdjust\SalaryAdjustListViewModel.js" />
     <Content Include="Views\SalaryAdjust\SalaryAdjustViewModel.js" />
+    <Content Include="Views\Models\TripModel.js" />
     <Content Include="Views\RecruitRequest\RecruitRequest.css" />
     <Content Include="Views\RecruitRequest\RecruitRequest.html" />
     <Content Include="Views\RecruitRequest\RecruitRequestList.html" />
@@ -618,6 +619,11 @@
     <Content Include="Views\Schedule\ScheduleList.html" />
     <Content Include="Views\Schedule\ScheduleListViewModel.js" />
     <Content Include="Views\Schedule\ScheduleViewModel.js" />
+    <Content Include="Views\Trip\Trip.css" />
+    <Content Include="Views\Trip\Trip.html" />
+    <Content Include="Views\Trip\TripList.html" />
+    <Content Include="Views\Trip\TripListViewModel.js" />
+    <Content Include="Views\Trip\TripViewModel.js" />
     <Content Include="Views\Vat\Vat.css" />
     <Content Include="Views\Vat\VatList.html" />
     <Content Include="Views\Vat\VatListViewModel.js" />
@@ -770,6 +776,7 @@
     <Compile Include="Controllers\PettyCashController.cs" />
     <Compile Include="Controllers\PrintReportController.cs" />
     <Compile Include="Controllers\ScheduleController.cs" />
+    <Compile Include="Controllers\TripController.cs" />
     <Compile Include="Controllers\WMTemplateController.cs" />
     <Compile Include="Controllers\WorkRecordController.cs" />
     <Compile Include="Controllers\WriteOffForBorrowController.cs" />
