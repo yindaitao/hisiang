@@ -40,6 +40,7 @@
         PunishListViewModel: "Views/Punish/PunishListViewModel",
         RecruitRequestListViewModel: "Views/RecruitRequest/RecruitRequestListViewModel",
         SalaryAdjustListViewModel: "Views/SalaryAdjust/SalaryAdjustListViewModel",
+        StaffTransferListViewModel: "Views/StaffTransfer/StaffTransferListViewModel",
     }
 });
 define([
@@ -81,6 +82,7 @@ define([
     'PunishListViewModel',
     'RecruitRequestListViewModel',
     'SalaryAdjustListViewModel',
+    'StaffTransferListViewModel',
     'Views/Common.js'
 
 ], function (
@@ -121,7 +123,8 @@ define([
         NoticeListViewModel,
         PunishListViewModel,
         RecruitRequestListViewModel,
-        SalaryAdjustListViewModel
+        SalaryAdjustListViewModel,
+        StaffTransferListViewModel
 ) {
         return new function () {
             var self = this;
@@ -595,6 +598,18 @@ define([
                             modelType: ModelCode,
                             htmlURL: "Views/SalaryAdjust/SalaryAdjustList.html",
                             factory: SalaryAdjustListViewModel,
+                            initialize: function (mySelf) {
+                                mySelf.initialize();
+                            }
+                        });
+                        break;
+                    case "StaffTransferList":
+                        //薪资调整
+                        app.register({
+                            modelId: modelId,
+                            modelType: ModelCode,
+                            htmlURL: "Views/StaffTransfer/StaffTransferList.html",
+                            factory: StaffTransferListViewModel,
                             initialize: function (mySelf) {
                                 mySelf.initialize();
                             }

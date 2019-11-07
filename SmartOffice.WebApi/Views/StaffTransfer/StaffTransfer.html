@@ -1,0 +1,332 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">转岗</h4>
+                </div>
+
+                <div class="viewform-body small">
+                    <div class="StaffTransfer-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <!-- ko if:StaffTransfer.Approve()==='No'||Common.Utilities.isEmpty(StaffTransfer.Approve())||(StaffTransfer.Approve()==='Yes'&&StaffTransfer.ApproveStatus()==='Rejected')-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!-- /ko -->
+                            </div>
+                            <div class="col-sm-6 text-right">
+                                <!-- ko if:StaffTransfer.Approve()==='Yes'&&StaffTransfer.ApproveStatus()==='Pending'-->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if: StaffTransfer.ApproveStatus()==='Rejected'&&(StaffTransfer.Closed()==='No' && StaffTransfer.DocStatus()==='Open') -->
+                                <span class="label label-warning label-tag-lg">已拒绝</span>
+                                <span data-bind="text:StaffTransfer.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!-- ko if:StaffTransfer.ApproveStatus()==='Approved' -->
+                                <span class="label label-success label-tag-lg">已批准<span data-bind="text:StaffTransfer.PayDate"></span></span>
+                                <span data-bind="text:StaffTransfer.ApproveComments"></span>
+                                <!-- /ko -->
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">调动时间</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="入取时间" data-bind="value:StaffTransfer.InDate,valueUpdate:'afterkeydown'" />-->
+                                            <div class="input-class">
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1',
+                                                       bindField:StaffTransfer.TransferDate,bindTitle:'调整时间'"></my-inputdatebox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">工号</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="工号" data-bind="value:StaffTransfer.EmployeeId,valueUpdate:'afterkeydown'" />-->
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                   ,bindField:StaffTransfer.EmployeeId
+                   ,bindTitle:'工号'
+                   ,selectEvent:selectSuperiorNameEvent.bind(StaffTransfer,StaffTransfer,null)
+                   ,changedEvent:changeSuperiorNameEvent.bind(StaffTransfer,StaffTransfer)"></my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">姓名</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="姓名" data-bind="value:StaffTransfer.EmployeeName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">英文名</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+
+                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="英文名" data-bind="value:StaffTransfer.ForeignName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">移动电话1</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="移动电话1" data-bind="value:StaffTransfer.Mobile1,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">移动电话2</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="移动电话2" data-bind="value:StaffTransfer.Mobile2,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">角色/岗位</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="角色/岗位" data-bind="value:StaffTransfer.JobTitle,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">事由</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="事由" data-bind="value:StaffTransfer.Content,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">新角色/岗位</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="工号" data-bind="value:StaffTransfer.EmployeeId,valueUpdate:'afterkeydown'" />-->
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                   ,bindField:StaffTransfer.NewJobTitle
+                   ,bindTitle:'新岗位'
+                   ,selectEvent:selectJobTitleEvent.bind(StaffTransfer,StaffTransfer,null)
+                   ,changedEvent:changeJobTitleEvent.bind(StaffTransfer,StaffTransfer)"></my-inputselectbox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--<div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">新岗位</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="number" placeholder="新岗位" data-bind="value:StaffTransfer.NewJobTitle,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>-->
+
+                            </div>
+
+
+                        </div>
+
+
+                            
+
+                            
+
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">附件</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="合同文件" data-bind="value:StaffTransfer.FilePath,valueUpdate:'afterkeydown'" />-->
+                                            <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(StaffTransfer.Attachment())"
+                                                       params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'附件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                            </my-upload>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+
+                            <!--表格-->
+                            <!--<div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade">-->
+                            <div class="row">
+
+
+
+
+
+                                <!--<div class="row">
+                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+
+                                </div>
+                                <hr />
+                                <div id="HtmlStringTemplate-gridview" class="StaffTransferLines-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">序号</th>
+                                                <th width="100">单据编号</th>
+                                                <th width="120">行号</th>
+                                                <th width="100">备注</th>
+
+
+
+                                                
+                                                <th width="100">期数</th>
+                                                <th width="100">金额</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="_tbody" data-bind="foreach:StaffTransfer.StaffTransferLines">
+                                            <tr>
+                                                <th width="30" data-bind="text:$index()+1"></th>
+
+                                                <td width="100">
+                                                    <input type="text" class="input-xs" data-bind="value:DocEntry,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="120">
+                                                    <input type="text" class="input-xs" data-bind="value:LineNum,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="100">
+                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                </td>
+
+
+
+
+
+                                                
+                                                
+                                                
+                                                <td width="100">
+
+                                                    <input type="number" class="input-xs" data-bind="value:Period,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                                <td width="100">
+                                                    <input type="number" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" />
+                                                </td>
+
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>-->
+
+
+
+
+
+                                <div class="row">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">备注</label>
+                                    </div>
+                                    <div class="col-sm-11">
+                                        <div class="input-class">
+                                            <textarea class="form-control input-xs" rows="4" data-bind="value:StaffTransfer.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-2">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">创建人</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:StaffTransfer.Creator,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">创建时间</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:StaffTransfer.CreateDate,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <div class="col-sm-5">
+                                            <label class="control-label">修改人</label>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:StaffTransfer.Updator,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="col-sm-4">
+                                            <label class="control-label">修改时间</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:StaffTransfer.UpdateDate,valueUpdate:'afterkeydown'">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+        
+    <!-- /ko -->
+</div>
