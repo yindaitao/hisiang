@@ -231,7 +231,8 @@
                                                             ,optionsText:'Name',optionsValue:'Code'
                                                             ,value:Borrow.PaymentType
                                                             ,event: {change: PaymentTypeChangeEvent.bind(Borrow.PaymentType(),Borrow.PaymentType())}
-                                                            ,optionsCaption:'请选择'" />
+                                                            ,optionsCaption:'请选择'
+                                                            ,enable:Borrow.IsPettyCash()!=='Yes'" />
                                             </div>
                                         </div>
                                     </div>

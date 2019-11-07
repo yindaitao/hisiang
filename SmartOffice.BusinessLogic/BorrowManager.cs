@@ -119,6 +119,7 @@ namespace SmartOffice.BusinessLogic
                     requestEntity.Attachments = Entity.Attachments;
                     requestEntity.FinalState = Enumerator.emFinalState.Finish;
                     requestEntity.PayDate = Entity.PayDate;
+                    if (Entity.PaymentType == null) throw new Exception("请选择从哪个账户支付");
                     #region 备用金入账
                     if (Entity.IsPettyCash == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                     {

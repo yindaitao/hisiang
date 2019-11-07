@@ -283,6 +283,10 @@ namespace MagicBox.BusinessLogic
                                     borrow._IsApproving = borrowrequest._IsApproving;
                                     borrow.ApprovalCount = borrowrequest.ApprovalCount;
                                     //borrow.OriginalDocEntry = borrowrequest.OriginalDocEntry;
+                                    if (borrowrequest.IsPettyCash == Core.Data.Enumerator.emYesOrNo.Yes)
+                                    {
+                                        borrow.PaymentType = SmartOffice.Enumerator.emPaymentType.Company;
+                                    }
                                     var result = parser.Save<Borrow>(borrow);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                     break;

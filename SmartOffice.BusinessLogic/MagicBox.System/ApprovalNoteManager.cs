@@ -177,12 +177,17 @@ group by BusinessType; ";
         /// <returns></returns>
         public WebApiResponse Save(ApprovalNote appNoteEntity)
         {
+            var parser = new BusinessObjectParser();
+            var an = MagicBoxSystemUtilities.GetBusinessObject<IApprovalNote>(parser, "DocEntry", appNoteEntity.DocEntry);
+            if (an.Version != appNoteEntity.Version)
+            {
+                throw new Exception("审批内容被更新，请重新打开此数据");
+            }
             var cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "Code";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = appNoteEntity.Template;
-            var parser = new BusinessObjectParser();
             var approvalTemplateSearchResult = parser.Search<IApprovalTemplate>(cri);
             if (approvalTemplateSearchResult.ResultFlag == false) throw new Exception(approvalTemplateSearchResult.ResultMessage);
             //获取审批模板

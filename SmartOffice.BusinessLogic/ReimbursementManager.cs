@@ -82,9 +82,9 @@ namespace SmartOffice.BusinessLogic
                         requestEntity.FinalState = Enumerator.emFinalState.Finish;
                         requestEntity.PayDate = Entity.PayDate;
                         #region 使用备用金
-                        if (Entity.PaymentType != Enumerator.emPaymentType.Company)
+                        if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
                         {
-                            PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser);
+                            PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Remarks);
                         }
                         #endregion
 

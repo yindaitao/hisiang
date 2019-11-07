@@ -57,32 +57,8 @@ namespace MagicBox.BusinessLogic
         /// <param name="request"></param>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
-        public WebApiResponse GetRecordsForCurrentUser(Criteria cri, int currentUserId)
+        public WebApiResponse GetRecordsForCurrentUser(Criteria cri, int currentUserId, RequestType? type = null)
         {
-            var user = UserManager.GetUser(currentUserId);
-            if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager && user.UserType != MagicBoxEnumerator.emUserType.UserManager)
-            {
-                var lastCon = cri.Conditions.LastOrDefault();
-                if (lastCon != null) lastCon.Relationship = Relationship.AND;
-                var con = cri.Conditions.New();
-                con.FieldName = "CreatorId";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = currentUserId;
-                con.Relationship = Relationship.AND;
-            }
-            var response = Search(cri);
-            return response;
-        }
-
-        /// <summary>
-        /// 根据当前用户获取数据
-        /// </summary>
-        /// <param name="request"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse GetRecordsForCurrentUser(WebApiRequest request, int currentUserId)
-        {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
             var user = UserManager.GetUser(currentUserId);
             if (user.UserType != MagicBox.MagicBoxEnumerator.emUserType.Manager)
             {
@@ -99,7 +75,7 @@ namespace MagicBox.BusinessLogic
                 }
                 else
                 {
-                    if (request.type != RequestType.SearchApproved)
+                    if (type != RequestType.SearchApproved)
                     {
                         var lastCon = cri.Conditions.LastOrDefault();
                         if (lastCon != null) lastCon.Relationship = Relationship.AND;
@@ -113,6 +89,18 @@ namespace MagicBox.BusinessLogic
             }
             var response = Search(cri);
             return response;
+        }
+
+        /// <summary>
+        /// 根据当前用户获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetRecordsForCurrentUser(WebApiRequest request, int currentUserId)
+        {
+            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            return GetRecordsForCurrentUser(cri, currentUserId, request.type);
         }
 
     }
