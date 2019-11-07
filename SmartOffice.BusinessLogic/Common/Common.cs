@@ -49,7 +49,7 @@ namespace SmartOffice
         /// <param name="ObjectType"></param>
         /// <param name="DocEntry"></param>
         /// <param name="parser"></param>
-        public static void PettyCashIn(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser)
+        public static void PettyCashIn(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser,string Remarks=null)
         {
             var user = UserManager.GetUser(CurrentUserId);
             #region 备用金账户
@@ -68,6 +68,7 @@ namespace SmartOffice
                 pettyCash.CreateDate = DateTime.Now;
                 pettyCash.CompanyId = user.CompanyId;
                 pettyCash.PettyCashCode = BankCode;
+                pettyCash.Remarks = Remarks;
             }
             pettyCash.Balance += Amount;
             var resultSavePC = parser.Save<IPettyCash>(pettyCash);
@@ -83,6 +84,7 @@ namespace SmartOffice
             pettyCashDetail.PettyCashCode = pettyCash.PettyCashCode;
             pettyCashDetail.Amount = Amount;
             pettyCashDetail.Direction = emDirection.In;
+            pettyCashDetail.Remarks = Remarks;
             var resultSavePCD = parser.Save<IPettyCashDetails>(pettyCashDetail);
             if (resultSavePCD.ResultFlag == false) throw new Exception(resultSavePCD.ResultMessage);
             #endregion
@@ -96,7 +98,7 @@ namespace SmartOffice
         /// <param name="ObjectType"></param>
         /// <param name="DocEntry"></param>
         /// <param name="parser"></param>
-        public static void PettyCashOut(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser)
+        public static void PettyCashOut(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser,string Remarks=null)
         {
             var user = UserManager.GetUser(CurrentUserId);
             #region 备用金账户
@@ -124,6 +126,7 @@ namespace SmartOffice
             pettyCashDetail.PettyCashCode = pettyCash.PettyCashCode;
             pettyCashDetail.Amount = Amount;
             pettyCashDetail.Direction = emDirection.Out;
+            pettyCashDetail.Remarks = Remarks;
             var resultSavePCD = parser.Save<IPettyCashDetails>(pettyCashDetail);
             if (resultSavePCD.ResultFlag == false) throw new Exception(resultSavePCD.ResultMessage);
             #endregion
