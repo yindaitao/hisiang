@@ -9,6 +9,21 @@ namespace SmartOffice
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
         /// <summary>
+        /// 调整方式
+        /// </summary>
+        public enum emAdjustMethod
+        {
+
+            [Value("R")]
+            [Description("加薪")]
+            Rise,
+
+            [Value("D")]
+            [Description("降薪")]
+            Down,
+
+        }
+        /// <summary>
         /// 处罚类型
         /// </summary>
         public enum emPunishType

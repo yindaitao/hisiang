@@ -1,0 +1,216 @@
+﻿require.config({
+    //版本号 => 日期
+    urlArgs: "bust=" + (new Date()).getTime(),
+    paths: {
+        Enumerator: "Common/Enumerator",
+        SalaryAdjustModel: "Views/Models/SalaryAdjustModel",
+        SalaryAdjustViewModel: "Views/SalaryAdjust/SalaryAdjustViewModel"
+    }
+});
+define(['Enumerator', 'SalaryAdjustModel', 'SalaryAdjustViewModel'],
+    function (Enumerator, SalaryAdjustModel, SalaryAdjustViewModel) {
+        var SalaryAdjustListViewModel = function (app, options) {
+            var self = this;
+
+            //模块信息
+            self.myName = "SalaryAdjustListInfo";
+
+            //模块Id
+            self.modelId = options.modelId;
+
+            //Model
+            var mySalaryAdjustModel = new SalaryAdjustModel();
+
+            //列表
+            self.SalaryAdjustListGridView = new MagicBox.GridView();
+
+            //绑定对象到UI
+            self.SalaryAdjustList = ko.observableArray();
+
+            //通用查询条件
+            self.Conditions = [];
+
+            //ViewModel初始化
+            self.initialize = function () {
+                try {
+                    //gridView 初始化
+                    self.SalaryAdjustListGridView.initializer({
+                        objectName: "SalaryAdjustListGridView",
+                        tableId: self.modelId + "-gridview"
+                    });
+
+                    //gridView 加载数据状态
+                    ko.computed(function () {
+                        var State = self.SalaryAdjustListGridView.loading();
+                        if (State === false)
+                            app.loading(false);
+                        else
+                            app.loading(true);
+                    });
+
+                    //gridView 加载数据
+                    self.SalaryAdjustListGridView.dataLoading({
+                        url: "api/SalaryAdjust/GetRecords",
+                        model: mySalaryAdjustModel.SalaryAdjust,
+                        models: self.SalaryAdjustList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: self.Conditions,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
+                    });
+
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //添加事件
+            self.newEvent = function () {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        BusinessObjectName: "SalaryAdjust",
+                        BusinessObjectType: SalaryAdjustViewModel,
+                        html: "Views/SalaryAdjust/SalaryAdjust.html",
+                        Method: "New",//New And Search
+                        Models: self.SalaryAdjustList,
+                        baseObject: null,
+                        callback: function () {
+                            self.SalaryAdjustListGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //删除事件
+            self.deleteEvent = function () {
+                try {
+                    app.loading(true);
+                    //获取选中行的 DocEntry
+                    var SalaryAdjust = self.SalaryAdjustListGridView.selectedRow;
+                    SalaryAdjust.UIStatus("Delete");
+                    Common.Utilities.ajax("/api/SalaryAdjust/Save", ko.toJSON(SalaryAdjust), function (response) {
+                        if (response.RecordCount >= 1) {
+
+                            //gridView 加载数据
+                            self.SalaryAdjustListGridView.dataLoading({
+                                url: "api/SalaryAdjust/GetRecords",
+                                model: mySalaryAdjustModel.SalaryAdjust,
+                                models: self.SalaryAdjustList,
+                                data: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: self.Conditions,
+                                },
+                            });
+                        }
+                        else {
+                            throw response.data;
+                        }
+                    }, function (e) {
+                        app.message(e);
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //关闭
+            self.closing = function (data, event) {
+                var args = {
+                    modelId: options.modelId
+                };
+                app.SalaryAdjustListClose(args);
+            };
+
+            
+
+            //查找事件
+            self.searchEvent = function (columnName, fieldValue) {
+                try {
+                    var fieldName = columnName.Code;
+                    var Conditions = self.Conditions;
+                    if (Common.Utilities.isEmpty(columnName) || Common.Utilities.isEmpty(fieldValue)) {
+                        Conditions;
+                    } else {
+                        var thCond = { FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue };
+                        Conditions = Common.Utilities.ConnectConditions(Conditions, thCond);
+                    }
+
+                    //gridView 加载数据
+                    self.SalaryAdjustListGridView.dataLoading({
+                        url: "api/SalaryAdjust/GetRecords",
+                        model: mySalaryAdjustModel.SalaryAdjust,
+                        models: self.SalaryAdjustList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: Conditions,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //advancedSearchEvent
+            self.advancedSearchEvent = function (cons) {
+                try {
+                    cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
+                    //gridView 加载数据
+                    self.SalaryAdjustListGridView.dataLoading({
+                        url: "api/SalaryAdjust/GetRecords",
+                        model: mySalaryAdjustModel.SalaryAdjust,
+                        models: self.SalaryAdjustList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: cons,
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //导出
+            self.exportEvent = function () {
+                try {
+                    var data = ko.toJS(self.SalaryAdjustList());
+                    Common.Utilities.downloadForJS(data);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+            
+            //打开订单详情模块
+            self.showDetail = function (line) {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        Method: "Search",
+                        BusinessObjectName: "SalaryAdjust",
+                        BusinessObjectType: SalaryAdjustViewModel,
+                        html: "Views/SalaryAdjust/SalaryAdjust.html",
+                        Models: self.SalaryAdjustList,
+                        baseObject: line
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+        };
+        return SalaryAdjustListViewModel;
+    });

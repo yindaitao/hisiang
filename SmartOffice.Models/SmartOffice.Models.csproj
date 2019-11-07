@@ -258,6 +258,8 @@
     <Compile Include="Repayment\RepaymentLines.cs" />
     <Compile Include="Role\IRole.cs" />
     <Compile Include="Role\Role.cs" />
+    <Compile Include="SalaryAdjust\ISalaryAdjust.cs" />
+    <Compile Include="SalaryAdjust\SalaryAdjust.cs" />
     <Compile Include="Schedule\ISchedule.cs" />
     <Compile Include="Schedule\IScheduleLine.cs" />
     <Compile Include="Schedule\IScheduleLines.cs" />

@@ -4,6 +4,11 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
+    //调整方式
+    emAdjustMethod: ko.observableArray([
+        { Code: "Rise", Name: "加薪", },
+        { Code: "Down", Name: "降薪", },
+    ]),
 
     //处罚类型
     emPunishType: ko.observableArray([

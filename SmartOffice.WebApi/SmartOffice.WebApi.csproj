@@ -326,6 +326,12 @@
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
     <Content Include="Views\Models\PunishModel.js" />
     <Content Include="Views\Models\RecruitRequestModel.js" />
+    <Content Include="Views\Models\SalaryAdjustModel.js" />
+    <Content Include="Views\SalaryAdjust\SalaryAdjust.css" />
+    <Content Include="Views\SalaryAdjust\SalaryAdjust.html" />
+    <Content Include="Views\SalaryAdjust\SalaryAdjustList.html" />
+    <Content Include="Views\SalaryAdjust\SalaryAdjustListViewModel.js" />
+    <Content Include="Views\SalaryAdjust\SalaryAdjustViewModel.js" />
     <Content Include="Views\RecruitRequest\RecruitRequest.css" />
     <Content Include="Views\RecruitRequest\RecruitRequest.html" />
     <Content Include="Views\RecruitRequest\RecruitRequestList.html" />
@@ -743,6 +749,7 @@
     <Compile Include="Controllers\AccountingCompanyController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\CommonController.cs" />
+    <Compile Include="Controllers\SalaryAdjustController.cs" />
     <Compile Include="Controllers\RecruitRequestController.cs" />
     <Compile Include="Controllers\PunishController.cs" />
     <Compile Include="Controllers\NoticeController.cs" />
