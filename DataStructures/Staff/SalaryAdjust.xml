@@ -63,7 +63,7 @@
 
       <Field Name="Content" Description="事由" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="AdjustMethod" Description="调整方式" DbType="char(1)" PSize="" SSize="" DefaultValue="R" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emApproveStatus" Description="调整方式">
+        <ValidDataType Name="emAdjustMethod" Description="调整方式">
           <ValidValue Name="Rise" Value="R" Description="加薪"/>
           <ValidValue Name="Down" Value="D" Description="降薪"/>
         </ValidDataType>
