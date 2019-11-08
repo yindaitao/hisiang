@@ -115,7 +115,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-sm-6 text-right" data-bind="visible:BusinessTravelRequest.ReimbursementType()==='Share'">
+                                        <div class="col-sm-6 text-right" data-bind="visible:BusinessTravelRequest.ReimbursementType()==='Share'||BusinessTravelRequest.ReimbursementType()==='Other'">
                                             <div class="col-sm-3">
                                                 <label class="control-label">分摊类型</label>
                                             </div>
@@ -258,7 +258,7 @@
                                 <li data-bind="visible:BusinessTravelRequest.IsRepaymentBorrow() === 'Yes'">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo">冲销明细</a>
                                 </li>
-                                <li data-bind="visible:BusinessTravelRequest.ReimbursementType()==='Share'&&isDividing()">
+                                <li data-bind="visible:(BusinessTravelRequest.ReimbursementType()==='Share'||BusinessTravelRequest.ReimbursementType()==='Other')&&isDividing()">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                 </li>
                             </ul>
@@ -497,7 +497,7 @@
 
                                 <!--分摊明细-->
                                 <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade"
-                                     data-bind="visible:BusinessTravelRequest.ReimbursementType()==='Share'&&isDividing()">
+                                     data-bind="visible:(BusinessTravelRequest.ReimbursementType()==='Share'||BusinessTravelRequest.ReimbursementType()==='Other')&&isDividing()">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
