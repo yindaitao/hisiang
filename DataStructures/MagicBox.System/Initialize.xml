@@ -23,8 +23,10 @@
       <Field Name="Day" Description="每天标准工时" DbType="int" PSize="" SSize="" DefaultValue="8" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Week" Description="每周工作时间" DbType="int" PSize="" SSize="" DefaultValue="5" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Month" Description="每月工作时间" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="21.75" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      
 
+      <Field Name="StartDate" Description="计薪开始日期" DbType="int" PSize="" SSize="" DefaultValue="25" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="EndDate" Description="计薪结束日期" DbType="int" PSize="" SSize="" DefaultValue="26" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      
     </Table>
   </TableStructure>
   <ObjectStructure>
