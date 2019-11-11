@@ -162,7 +162,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             }
 
                             if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
-                                || (self.BusinessTravelRequest.CreatorId() !== undefined && self.BusinessTravelRequest.CreatorId().toString() === app.user.userId())) {
+                                || (self.BusinessTravelRequest.CreatorId() !== undefined && self.BusinessTravelRequest.CreatorId().toString() === app.user.userId())
+                                || self.baseFrom() === "approveNote"
+                            ) {
                                 self.isDividing(true);
                             } else {
                                 self.isDividing(false);

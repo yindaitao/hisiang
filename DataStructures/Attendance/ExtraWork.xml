@@ -61,6 +61,12 @@
           <ValidValue Name="Fixed" Value="F" Description="按固定加班时长计算"/>
         </ValidDataType>
       </Field>
+      <Field Name="Compensate" Description="加班补偿" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emCompensate" Description="加班补偿">
+          <ValidValue Name="Overtime" Value="O" Description="加班费"/>
+          <ValidValue Name="Rest" Value="R" Description="倒休"/>
+        </ValidDataType>
+      </Field>
       <Field Name="BeginDate" Description="开始时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="EndDate" Description="结束时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Hours" Description="加班时长" DbType="numeric" PSize="5" SSize="1" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

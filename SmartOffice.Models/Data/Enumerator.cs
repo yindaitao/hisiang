@@ -683,6 +683,22 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 加班类型
+        /// </summary>
+        public enum emCompensate
+        {
+
+            [Value("O")]
+            [Description("加班费")]
+            Overtime,
+
+            [Value("R")]
+            [Description("倒休")]
+            Rest,
+
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         public enum emWorkType

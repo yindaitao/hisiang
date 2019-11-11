@@ -25,6 +25,14 @@
             diseaeHoliday: {
                 holidays: ko.observable(),
                 restDays: ko.observable()
+            },
+            leave: {
+                hours: ko.observable(),
+                days: ko.observable()
+            },
+            extraWork: {
+                hours: ko.observable(),
+                days: ko.observable()
             }
         };
 
@@ -62,6 +70,30 @@
                         if (res.RecordCount > 0) {
                             self.PersonalProfile.diseaeHoliday.holidays(res.data.holidays);
                             self.PersonalProfile.diseaeHoliday.restDays(res.data.restDays);
+                        }
+                    }, function (error) {
+                        app.message(error);
+                    });
+                }
+
+                //获取指定用户的请假时长
+                {
+                    Common.Utilities.ajax("api/HolidayType/GetCurrentMonthLeave", null, function (res) {
+                        if (res.RecordCount > 0) {
+                            self.PersonalProfile.leave.hours(res.data.hours);
+                            self.PersonalProfile.leave.days(res.data.days);
+                        }
+                    }, function (error) {
+                        app.message(error);
+                    });
+                }
+
+                //获取指定用户的加班时长
+                {
+                    Common.Utilities.ajax("api/HolidayType/GetCurrentMonthLeave", null, function (res) {
+                        if (res.RecordCount > 0) {
+                            self.PersonalProfile.extraWork.hours(res.data.hours);
+                            self.PersonalProfile.extraWork.days(res.data.days);
                         }
                     }, function (error) {
                         app.message(error);

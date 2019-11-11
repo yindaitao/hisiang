@@ -56,5 +56,28 @@ namespace SmartOffice.BusinessLogic
             };
         }
 
+        /// <summary>
+        /// 获取指定用户的请假时长
+        /// </summary>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetCurrentMonthLeave(int currentUserId)
+        {
+            var user = UserManager.GetUser(currentUserId);
+            var sql = $@"SELECT * FROM [GetCurrentMonthLeave] Where CompanyId = '{user.CompanyId}' And CreatorId = {currentUserId}";
+            var parser = new BusinessObjectParser();
+            var dt = parser.ExecuteDataTable(sql);
+            var hours = Convert.ToDecimal(dt.Rows[0]["Hours"]);
+            var days = Convert.ToDecimal(dt.Rows[0]["Days"]);
+            return new WebApiResponse
+            {
+                RecordCount = 1,
+                data = new
+                {
+                    hours,
+                    days
+                }
+            };
+        }
     }
 }
