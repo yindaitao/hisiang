@@ -24,11 +24,18 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.BusinessObjectName = "Trip";
                 flowEntity.BusinessObjectType = "TripViewModel";
                 flowEntity.BusienssObjectHtml = "Views/Trip/Trip.html";
-      
-                var content = $@"请假申请
+                var name = "";
+                foreach (var line in entity.TripCompanions) {
+                    name = name+line.UserName+' ';
+                }
+                var content = $@"出差申请
 单据编号：{entity.DocEntry}
-开始时间：{entity.BeginDate.ToString("yyyy-MM-dd")} 结束时间{entity.EndDate.ToString("yyyy-MM-dd")}
-请假事由：{entity.Cause}
+出发时间：{entity.BeginDate.ToString("yyyy-MM-dd")} 到达时间：{entity.EndDate.ToString("yyyy-MM-dd")}
+出发地点：{entity.StartPlace} 到达地点：{entity.ArrivePlace}
+出差事由：{entity.Cause}
+申请人：{entity.Creator}
+同行人：{name}
+所属公司：{entity.CompanyName}；所属部门：{entity.OrganizationName}
 ";
 
 

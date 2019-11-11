@@ -26,11 +26,7 @@ define(['Enumerator', 'TripModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
-            //判断是否是带薪假期
-            self.isSalary = ko.observable();
-
-            //带薪假期的天数
-            self.salaryDays = ko.observable();
+            self.TripCompanionGridView = new MagicBox.GridView();
 
             //ViewModel初始化
             self.initialize = function () {
@@ -87,6 +83,13 @@ define(['Enumerator', 'TripModel'],
                             app.loading(true);
                         }
                     });
+                    self.TripCompanionGridView.initializer({
+                        objectName: "TripCompanionGridView",
+                        tableId: self.modelId + "-trip-Line-gridview",
+                        isNavigator: false,
+                        model: myModel.TripCompanion,
+                        models: self.Trip.TripCompanions
+                    });
 
                 }
                 catch (e) {
@@ -127,6 +130,49 @@ define(['Enumerator', 'TripModel'],
 
             //事件处理
             {
+                //gridview添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList = [];
+
+                    //添加行
+                    self.newLineEvent = function () {
+                        try {
+                            var lineNum = Common.Utilities.GetNextLineNum(self.Trip.TripCompanions().concat(DeleteDataList));
+                            var obj = {
+                                DocEntry: self.Trip.DocEntry(),
+                                LineNum: lineNum,
+                                VisOrder: lineNum,
+                                UIStatus: "New"
+                            };
+                            self.TripCompanionGridView.addRow(obj);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+
+                    //删除行
+                    self.deleteLineEvent = function () {
+                        try {
+                            var line = self.TripCompanionGridView.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList.push(line);
+                                self.Trip.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.TripCompanionGridView.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
                 //作废事件
                 self.cancelEvent = function () {
                     try {
@@ -163,34 +209,35 @@ define(['Enumerator', 'TripModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.Trip.HolidayTypeName())) {
-                            app.message("请选择请假类型");
-                            return false;
-                        }
                         if (Common.Utilities.isEmpty(self.Trip.BeginDate())) {
-                            app.message("请选择开始日期");
+                            app.message("请选择出发时间");
                             return false;
                         }
                         if (Common.Utilities.isEmpty(self.Trip.EndDate())) {
-                            app.message("请输选择结束日期");
+                            app.message("请输选择到达时间");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Trip.Cause())) {
-                            app.message("请输入请假事由");
+                        if (Common.Utilities.isEmpty(self.Trip.StartPlace())) {
+                            app.message("请输入出发地点");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Trip.CompanyName())) {
-                            app.message("请输选择所属公司");
+                        if (Common.Utilities.isEmpty(self.Trip.ArrivePlace())) {
+                            app.message("请输入达到地点");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Trip.OrganizationName())) {
-                            app.message("请输选择所属部门");
+                        if (Common.Utilities.isEmpty(self.Trip.TrafficType())) {
+                            app.message("请选择交通工具");
                             return false;
                         }
+                        //子对象删除行处理
+                        DeleteDataList.forEach(function (line) {
+                            self.Trip.TripCompanions().push(line);
+                        });
                         self.Trip.Canceled("No");
                         Common.Utilities.ajax("api/Trip/Save", ko.toJSON(self.Trip),
                             //执行成功
                             function (response) {
+          
                                 if (response.RecordCount >= 1) {
 
                                     Common.Utilities.InitNewObject(myModel.Trip, response.data, self.Trip);
@@ -272,61 +319,47 @@ define(['Enumerator', 'TripModel'],
 
             //漏斗
             {
-                /////////////请假类型/////////////////////////////////////////////////////////
+                /////////////同行人/////////////////////////////////////////////////////////
                 {
-                    //获取请假类型
-                    self.selectHolidayType = function (conditions) {
+                    //获取同行人
+                    self.selectUserEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/HolidayType/GetRecords",
+                                url: "api/User/GetUsers",
                                 isSingle: true,
-                                title: "请选择类型",
-                                searchField: "类型名称",
-                                primaryKey: "Code",
+                                title: "选择同行人",
+                                searchField: "名称",
+                                primaryKey: "UserName",
                                 init: {
                                     fields: [
-                                        { name: "Code", description: "编码", width: 80 },
-                                        { name: "Name", description: "名称", width: 200 }
+                                        { name: "UserName", description: "人员名称", width: 100 },
+                                        { name: "UserId", description: "人员编码", width: 80 },
                                     ]
                                 },
-                                model: function (branch) {
+                                model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.Code = ko.observable(branch.Code);
-                                    myself.Name = ko.observable(branch.Name);
-                                    myself.isSalary = ko.observable(branch.isSalary);
+                                    myself.UserId = ko.observable(entity.UserId);
+                                    myself.UserName = ko.observable(entity.UserName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    self.Trip.HolidayType(selectedData.Code);
-                                    self.Trip.HolidayTypeName(selectedData.Name);
-
-                                    self.isSalary(selectedData.isSalary);
-                                    //如果是带还薪假，则获取当前用户可休的天数
-                                    if (self.isSalary() === "Yes") {
-                                        Common.Utilities.ajax("api/HolidayType/GetRestDays", self.Trip.HolidayType(), function (res) {
-                                            if (res.RecordCount > 0) {
-                                                self.salaryDays(res.data);
-                                            }
-                                        }, function (error) {
-                                            app.message(error);
-                                        });
-                                    }
-
+                                    line.UserId(selectedData.UserId);
+                                    line.UserName(selectedData.UserName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        self.Trip.HolidayType(null);
-                                        self.Trip.HolidayTypeName(null);
+                                        line.UserId(null);
+                                        line.UserName(null);
                                     }
                                 }
                             };
@@ -336,34 +369,44 @@ define(['Enumerator', 'TripModel'],
                         }
                     };
 
-                    //类型名称发生改变时触发
-                    self.changeHolidayType = function (value) {
+                    //值改变时触发
+                    self.changeUserEvent = function (line, value) {
                         try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                line.UserId(null);
+                                line.UserName(null);
+                                line.InvOrganizationCode(null);
+                                line.InvOrganizationName(null);
+                                return;
+                            }
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: "1" },
-                                { FieldName: "Remarks", Operation: "CONTAIN", ConditionValue: value, BracketCloseNum: "1" }
+                                { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value },
                             ];
-                            //获取分支机构
+                            //获取同行人
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions
-                                }
+                                    Conditions: conditions,
+                                },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Project/GetProjects", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    self.Trip.HolidayType(response.data[0].Code);
-                                    self.Trip.HolidayTypeName(response.data[0].Name);
+                                    line.UserId(response.data[0].UserId);
+                                    line.UserName(response.data[0].UserName);
+                                    line.InvOrganizationCode(response.data[0].OrganizationCode);
+                                    line.InvOrganizationName(response.data[0].OrganizationName);
                                 } else {
-                                    self.SelectProjectEvent(conditions);
+                                    self.selectUserEvent(line, conditions);
                                 }
                             } else {
-                                self.Trip.HolidayType(null);
-                                self.Trip.HolidayTypeName(null);
+                                line.UserId(null);
+                                line.UserName(null);
+                                line.InvOrganizationCode(null);
+                                line.InvOrganizationName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -372,7 +415,7 @@ define(['Enumerator', 'TripModel'],
                         } finally {
                             app.loading(false);
                         }
-                    };
+                    }
                 }
 
             }
