@@ -39,15 +39,20 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse GetRestDaysForHolidayTypeAndUser(string HolidayCode, int currentUserId)
         {
-
-            var sql = $@"EXEC GetRestDaysForHolidayTypeAndUser '{HolidayCode}',{currentUserId}";
+            var user = UserManager.GetUser(currentUserId);
+            var sql = $@"EXEC GetRestDaysForHolidayTypeAndUser '{HolidayCode}',{currentUserId},'{user.CompanyId}'";
             var parser = new BusinessObjectParser();
-            var result = parser.ExecuteScalar(sql);
-            var restDays = Convert.ToDecimal(result.ToString());
+            var dt = parser.ExecuteDataTable(sql);
+            var holidays = Convert.ToDecimal(dt.Rows[0]["Holidays"]);
+            var restDays = Convert.ToDecimal(dt.Rows[0]["RestDays"]);
             return new WebApiResponse
             {
                 RecordCount = 1,
-                data = restDays
+                data = new
+                {
+                    holidays,
+                    restDays
+                }
             };
         }
 

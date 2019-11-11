@@ -13,7 +13,20 @@
         //模块Id
         self.modelId = options.modelId;
 
-        self.PersonalProfile = {};
+        self.PersonalProfile = {
+            yearHoliday: {
+                holidays: ko.observable(),
+                restDays: ko.observable()
+            },
+            famliyHoliday: {
+                holidays: ko.observable(),
+                restDays: ko.observable()
+            },
+            diseaeHoliday: {
+                holidays: ko.observable(),
+                restDays: ko.observable()
+            }
+        };
 
         /*-------------------------------------------------------------------------------*/
         self.initialize = function () {
@@ -21,9 +34,39 @@
 
                 //获取我的年假及剩余天数
                 {
-
+                    Common.Utilities.ajax("api/HolidayType/GetRestDays", '01', function (res) {
+                        if (res.RecordCount > 0) {
+                            self.PersonalProfile.yearHoliday.holidays(res.data.holidays);
+                            self.PersonalProfile.yearHoliday.restDays(res.data.restDays);
+                        }
+                    }, function (error) {
+                        app.message(error);
+                    });
                 }
-               
+
+                //获取我的亲情假及剩余天数
+                {
+                    Common.Utilities.ajax("api/HolidayType/GetRestDays", '03', function (res) {
+                        if (res.RecordCount > 0) {
+                            self.PersonalProfile.famliyHoliday.holidays(res.data.holidays);
+                            self.PersonalProfile.famliyHoliday.restDays(res.data.restDays);
+                        }
+                    }, function (error) {
+                        app.message(error);
+                    });
+                }
+
+                //获取我的病假及剩余天数
+                {
+                    Common.Utilities.ajax("api/HolidayType/GetRestDays", '05', function (res) {
+                        if (res.RecordCount > 0) {
+                            self.PersonalProfile.diseaeHoliday.holidays(res.data.holidays);
+                            self.PersonalProfile.diseaeHoliday.restDays(res.data.restDays);
+                        }
+                    }, function (error) {
+                        app.message(error);
+                    });
+                }
 
                 app.loading(false);
             } catch (e) {

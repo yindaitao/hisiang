@@ -315,7 +315,7 @@ define(['Enumerator', 'LeaveModel'],
                                     if (self.isSalary() === "Yes") {
                                         Common.Utilities.ajax("api/HolidayType/GetRestDays", self.Leave.HolidayType(), function (res) {
                                             if (res.RecordCount > 0) {
-                                                self.salaryDays(res.data);
+                                                self.salaryDays(res.data.restDays);
                                             }
                                         }, function (error) {
                                             app.message(error);
