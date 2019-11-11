@@ -127,21 +127,46 @@
                                 </div>
                             </div>
 
-                            <!--<div class="row">
-                                <div class="col-sm-2">
-                                    <label class="control-label">同行人</label>
-                                </div>
-                                <div class="col-sm-3">
-                                    <div class="input-class">
-                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
-                                                                                       bindField:Trip.TripCompanion.UserName,
-                                                                                       bindTitle:'同行人',
-                                                                                       selectEvent:selectTripCompanion.bind(null,null),
-                                                                                       changedEvent:changeTripCompanion.bind($data)">
-                                        </my-inputselectbox>
+                            <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                <li class="active">
+                                    <a href="#HtmlStringTemplate-trip-Line-tabinfo">出差同行人</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div id="HtmlStringTemplate-trip-Line-tabinfo" class="tab-pane fade in active">
+                                    <div class="panel-tab">
+                                        <div class="row">
+                                            <button type="button" class="btn btn-default  btn-xs" data-bind="click:newLineEvent">添加行</button>
+                                            <button type="button" class="btn btn-default  btn-xs" data-bind="click:deleteLineEvent,enable:TripCompanionGridView.isSelected()">删除行</button>
+                                            <hr />
+                                        </div>
+                                        <div id="HtmlStringTemplate-trip-Line-gridview" class="TripCompanion-gridview">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th width="40">#</th>
+                                                        <th width="150">同行人名称</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody data-bind="foreach:Trip.TripCompanions">
+                                                    <tr data-bind="visible:UIStatus()!=='Delete'">
+                                                        <td data-bind="text:$index()+1" data-edit="false"></td>
+                                                        <td width="150">
+                                                            <my-inputselectbox params="vm:$parent,
+                                                                       element:'HtmlStringTemplate-inputselectbox'+($index()+1),
+                                                                       bindField:UserName,
+                                                                       bindTitle:'同行人',
+                                                                       selectEvent:$parent.selectUserEvent.bind($data,$data,null),
+                                                                       changedEvent:$parent.changeUserEvent.bind($data,$data)">
+                                                            </my-inputselectbox>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>-->
+                            </div>
 
                             <div class="row">
                                 <div class="col-sm-2">
