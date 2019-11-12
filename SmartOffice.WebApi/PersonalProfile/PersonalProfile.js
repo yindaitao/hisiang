@@ -31,8 +31,25 @@
                 days: ko.observable()
             },
             extraWork: {
-                hours: ko.observable(),
-                days: ko.observable()
+                G: {
+                    hours: ko.observable(),
+                    meals: ko.observable()
+                },
+                R: {
+                    hours: ko.observable(),
+                    meals: ko.observable()
+                },
+                H: {
+                    hours: ko.observable(),
+                    meals: ko.observable()
+                }
+            },
+            goout: ko.observable(),
+            trip: ko.observable(),
+            workRecord: {
+                late: ko.observable(),
+                early: ko.observable(),
+                absence: ko.observable()
             }
         };
 
@@ -88,12 +105,24 @@
                     });
                 }
 
-                //获取指定用户的加班时长
+                //获取指定用户当前月份的请假时长
                 {
                     Common.Utilities.ajax("api/HolidayType/GetCurrentMonthLeave", null, function (res) {
                         if (res.RecordCount > 0) {
                             self.PersonalProfile.extraWork.hours(res.data.hours);
                             self.PersonalProfile.extraWork.days(res.data.days);
+                        }
+                    }, function (error) {
+                        app.message(error);
+                    });
+                }
+
+                //获取指定用户当前月份的加班时长及餐补
+                {
+                    Common.Utilities.ajax("api/HolidayType/GetCurrentMonthExtraWorkAndMeals", null, function (res) {
+                        if (res.RecordCount > 0) {
+                            //self.PersonalProfile.extraWork.hours(res.data.hours);
+                            //self.PersonalProfile.extraWork.days(res.data.days);
                         }
                     }, function (error) {
                         app.message(error);

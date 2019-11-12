@@ -57,27 +57,91 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
-        /// 获取指定用户的请假时长
+        /// 获取指定用户当前月份的请假时长
         /// </summary>
         /// <param name="currentUserId"></param>
         /// <returns></returns>
         public WebApiResponse GetCurrentMonthLeave(int currentUserId)
         {
             var user = UserManager.GetUser(currentUserId);
-            var sql = $@"SELECT * FROM [GetCurrentMonthLeave] Where CompanyId = '{user.CompanyId}' And CreatorId = {currentUserId}";
+            var sql = $@"SELECT Hours,Days FROM [GetCurrentMonthLeave] Where CompanyId = '{user.CompanyId}' And CreatorId = {currentUserId}";
             var parser = new BusinessObjectParser();
             var dt = parser.ExecuteDataTable(sql);
-            var hours = Convert.ToDecimal(dt.Rows[0]["Hours"]);
-            var days = Convert.ToDecimal(dt.Rows[0]["Days"]);
-            return new WebApiResponse
+            if (dt.Rows.Count > 0)
             {
-                RecordCount = 1,
-                data = new
+                var hours = Convert.ToDecimal(dt.Rows[0]["Hours"]);
+                var days = Convert.ToDecimal(dt.Rows[0]["Days"]);
+                return new WebApiResponse
                 {
-                    hours,
-                    days
-                }
-            };
+                    RecordCount = 1,
+                    data = new
+                    {
+                        hours,
+                        days
+                    }
+                };
+            }
+            else
+            {
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = new
+                    {
+                        hours = 0,
+                        days = 0
+                    }
+                };
+            }
         }
+
+        /// <summary>
+        /// 获取指定用户当前月份的加班时长及餐补
+        /// </summary>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetCurrentMonthExtraWorkAndMeals(int currentUserId)
+        {
+            var user = UserManager.GetUser(currentUserId);
+            var sql = $@"select CompanyId,CreatorId,ExtraWorkType,Sum(hours) Hours,Sum(Meal) Meals
+                        from CurrentMonthExtraWork
+                        Where CompanyId = '{user.CompanyId}' And CreatorId = {currentUserId}
+                        group by CompanyId,CreatorId,ExtraWorkType";
+            var parser = new BusinessObjectParser();
+            var dt = parser.ExecuteDataTable(sql);
+            if (dt.Rows.Count > 0)
+            {
+                var objs = new List<object>();
+                foreach (System.Data.DataRow row in dt.Rows)
+                {
+                    objs.Add(new
+                    {
+                        type = row["ExtraWorkType"],
+                        hours = Convert.ToDecimal(row["Hours"]),
+                        meals = Convert.ToDecimal(row["Meals"])
+                    });
+                }
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = objs
+                };
+            }
+            else
+            {
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = new
+                    {
+                        type = "",
+                        hours = 0,
+                        meals = 0
+                    }
+                };
+            }
+        }
+
+
     }
 }
