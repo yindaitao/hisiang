@@ -128,7 +128,8 @@ define(['Enumerator', 'BusinessTravelModel'],
                             }
 
                             if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
-                                || (self.BusinessTravel.CreatorId() !== undefined && self.BusinessTravel.CreatorId().toString() === app.user.userId())) {
+                                || (self.BusinessTravel.CreatorId() !== undefined && self.BusinessTravel.CreatorId().toString() === app.user.userId())
+                            ) {
                                 self.isDividing(true);
                             } else {
                                 self.isDividing(false);

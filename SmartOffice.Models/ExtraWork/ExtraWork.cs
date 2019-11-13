@@ -260,7 +260,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emExtraWorkType>("ExtraWorkType"); }
             set { this.SetPropertyValue<Enumerator.emExtraWorkType>("ExtraWorkType", value); }
         }
-        
+
+        /// <summary>
+        /// 加班补偿
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Compensate", DbType = typeof(String), DefaultValue = "O")]
+        public Enumerator.emCompensate Compensate
+        {
+            get { return this.GetPropertyValue<Enumerator.emCompensate>("Compensate"); }
+            set { this.SetPropertyValue<Enumerator.emCompensate>("Compensate", value); }
+        }
+
         /// <summary>
         /// 开始时间
         /// </summary>

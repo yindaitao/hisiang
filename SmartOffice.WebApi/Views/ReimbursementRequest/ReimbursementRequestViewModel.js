@@ -154,7 +154,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             }
 
                             if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
-                                || (self.ReimbursementRequest.CreatorId() !== undefined && self.ReimbursementRequest.CreatorId().toString() === app.user.userId())) {
+                                || (self.ReimbursementRequest.CreatorId() !== undefined && self.ReimbursementRequest.CreatorId().toString() === app.user.userId())
+                                || self.baseFrom() === "approveNote"
+                            ) {
                                 self.isDividing(true);
                             } else {
                                 self.isDividing(false);

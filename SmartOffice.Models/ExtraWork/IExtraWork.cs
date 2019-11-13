@@ -45,7 +45,12 @@ namespace SmartOffice.Models
         /// 加班类型
         /// </summary>
         Enumerator.emExtraWorkType  ExtraWorkType { get; set; }
-        
+
+        /// <summary>
+        /// 加班补偿
+        /// </summary>
+        Enumerator.emCompensate Compensate { get; set; }
+
         /// <summary>
         /// 开始时间
         /// </summary>
