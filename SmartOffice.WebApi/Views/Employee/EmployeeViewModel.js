@@ -664,8 +664,8 @@ define(['Enumerator', 'EmployeeModel'],
                                 Parameter: {
                                     LoadChildren: "NoLoad",
                                     Conditions: [
-                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
+                                        //{ FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
                                     ],
                                 },
                             };

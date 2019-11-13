@@ -324,6 +324,7 @@
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />
+    <Content Include="Views\Models\EmployeeModel.js" />
     <Content Include="Views\Models\PunishModel.js" />
     <Content Include="Views\Models\RecruitRequestModel.js" />
     <Content Include="Views\Models\SalaryAdjustModel.js" />
@@ -415,7 +416,6 @@
     <Content Include="Views\Models\AccountingCompanyModel.js" />
     <Content Include="Views\Models\DepleteDetailsModel.js" />
     <Content Include="Views\Models\DepleteModel.js" />
-    <Content Include="Views\Models\EmployeeModel.js" />
     <Content Include="Views\Models\ExtraWorkModel.js" />
     <Content Include="Views\Models\GooutModel.js" />
     <Content Include="Views\Models\HolidayDelayModel.js" />

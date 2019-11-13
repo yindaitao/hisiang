@@ -32,19 +32,9 @@ namespace SmartOffice.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
-        /// 部门代码
-        /// </summary>
-        System.String  OrganizationCode { get; set; }
-        
-        /// <summary>
-        /// 部门名称
-        /// </summary>
-        System.String  OrganizationName { get; set; }
-        
-        /// <summary>
         /// 用户编码
         /// </summary>
-        System.Int32? UserId { get; set; }
+        System.Int32?  UserId { get; set; }
         
         /// <summary>
         /// 用户编码名称
@@ -352,6 +342,11 @@ namespace SmartOffice.Models
         System.String  JobTitle { get; set; }
         
         /// <summary>
+        /// 岗位(手填)
+        /// </summary>
+        System.String  WriteJobTitle { get; set; }
+        
+        /// <summary>
         /// 工作邮箱
         /// </summary>
         System.String  OfficeEmail { get; set; }
@@ -380,6 +375,16 @@ namespace SmartOffice.Models
         /// 工龄
         /// </summary>
         System.Int32?  WorkingAge { get; set; }
+        
+        /// <summary>
+        /// 部门代码
+        /// </summary>
+        System.String  OrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        System.String  OrganizationName { get; set; }
         
         /// <summary>
         /// 首次参加工作时间
