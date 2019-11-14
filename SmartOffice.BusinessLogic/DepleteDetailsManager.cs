@@ -36,7 +36,7 @@ namespace SmartOffice.BusinessLogic
 申请日期：{entity.DocDate.ToString("yyyy-MM-dd")}
 用途说明：{entity.Instructions}
 费用类型：{entity.CostTypeName}；费用明细：{entity.ReimbursementTypeName}
-金额：{entity.AmountOrQuantity}
+金额：{entity.AmountOrQuantity.ToString()}
 备注：{entity.Remarks}
 申请人：{entity.Creator}
 所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
