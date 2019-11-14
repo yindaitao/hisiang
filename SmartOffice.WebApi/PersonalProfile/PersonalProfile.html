@@ -8,7 +8,7 @@
                     <h4 class="viewform-title">个人中心</h4>
                 </div>
                 <div class="viewform-body">
-                    <div class="PersonalProfile-frame">
+                    <div class="PersonalProfile-frame text-right">
                         <div class="row">
                             <div class="col-sm-4">
                                 <label class="control-label">我的年假</label>
@@ -79,21 +79,140 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-sm-4">
-                                <label class="control-label">加班时长</label>
-                            </div>
-                            <div class="col-sm-3">
-                                <div class="input-class">
-                                    <input class="form-control input-text input-xs"
-                                           type="text" disabled="disabled" placeholder="天数"
-                                           data-bind="value:PersonalProfile.extraWork.days,valueUpdate:'afterkeydown'" />
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label class="control-label">加班时长</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="工作日"
+                                               data-bind="value:'工作日',valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="小时"
+                                               data-bind="value:PersonalProfile.extraWork.G.hours,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="餐补"
+                                               data-bind="value:PersonalProfile.extraWork.G.meals" />
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-sm-3">
-                                <div class="input-class">
-                                    <input class="form-control input-text input-xs"
-                                           type="text" disabled="disabled" placeholder="餐补"
-                                           data-bind="value:PersonalProfile.extraWork.days" />
+                            <div class="row">
+                                <div class="col-sm-2 col-sm-offset-4">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="休息日"
+                                               data-bind="value:'休息日',valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="小时"
+                                               data-bind="value:PersonalProfile.extraWork.R.hours,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="餐补"
+                                               data-bind="value:PersonalProfile.extraWork.R.meals" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2 col-sm-offset-4">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="节假日"
+                                               data-bind="value:'节假日',valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="小时"
+                                               data-bind="value:PersonalProfile.extraWork.H.hours,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="餐补"
+                                               data-bind="value:PersonalProfile.extraWork.H.meals" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">外出</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="外出次数"
+                                               data-bind="value:PersonalProfile.goout,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">出差</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="出差天数"
+                                               data-bind="value:PersonalProfile.trip,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">迟到</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="迟到"
+                                               data-bind="value:PersonalProfile.workRecord.late,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">早退</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="早退"
+                                               data-bind="value:PersonalProfile.workRecord.early,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">旷工</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs"
+                                               type="text" disabled="disabled" placeholder="旷工"
+                                               data-bind="value:PersonalProfile.workRecord.absense,valueUpdate:'afterkeydown'" />
+                                    </div>
                                 </div>
                             </div>
                         </div>

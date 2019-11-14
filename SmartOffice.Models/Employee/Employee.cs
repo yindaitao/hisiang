@@ -137,26 +137,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 部门代码
-        /// </summary>
-        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "OrganizationCode", LeftField = "CreatorId", RightField = "UserId")]
-        public System.String OrganizationCode
-        {
-            get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
-            set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
-        }
-        
-        /// <summary>
-        /// 部门名称
-        /// </summary>
-        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "OrganizationCode", RightField = "Code")]
-        public System.String OrganizationName
-        {
-            get { return this.GetPropertyValue<System.String>("OrganizationName"); }
-            set { this.SetPropertyValue<System.String>("OrganizationName", value); }
-        }
-        
-        /// <summary>
         /// 备注
         /// </summary>
         [PropertyMapping(FieldName = "Remarks", DbType = typeof(String))]
@@ -806,6 +786,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 岗位(手填)
+        /// </summary>
+        [PropertyMapping(FieldName = "WriteJobTitle", DbType = typeof(String))]
+        public System.String WriteJobTitle
+        {
+            get { return this.GetPropertyValue<System.String>("WriteJobTitle"); }
+            set { this.SetPropertyValue<System.String>("WriteJobTitle", value); }
+        }
+        
+        /// <summary>
         /// 工作邮箱
         /// </summary>
         [PropertyMapping(FieldName = "OfficeEmail", DbType = typeof(String))]
@@ -864,6 +854,26 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.Int32?>("WorkingAge"); }
             set { this.SetPropertyValue<System.Int32?>("WorkingAge", value); }
+        }
+        
+        /// <summary>
+        /// 部门代码
+        /// </summary>
+        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String))]
+        public System.String OrganizationCode
+        {
+            get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
+            set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
+        }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "OrganizationCode", RightField = "Code")]
+        public System.String OrganizationName
+        {
+            get { return this.GetPropertyValue<System.String>("OrganizationName"); }
+            set { this.SetPropertyValue<System.String>("OrganizationName", value); }
         }
         
         /// <summary>

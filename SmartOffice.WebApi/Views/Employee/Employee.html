@@ -543,7 +543,7 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="col-sm-4">
-                                                    <label class="control-label">转证日期</label>
+                                                    <label class="control-label">转正日期</label>
                                                 </div>
                                                 <div class="col-sm-7">
                                                     <div class="input-class">
@@ -704,23 +704,32 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="col-md-4">
+                                                <div class="col-sm-4">
+                                                    <label class="control-label">岗位(手填)</label>
+                                                </div>
+                                                <div class="col-sm-7">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="岗位(手填)" data-bind="value:Employee.WriteJobTitle,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+
 
 
                                             <!--<div class="col-md-4">
-                                                                         <div class="col-sm-4">
-                                                                             <label class="control-label">岗位</label>
-                                                                         </div>
-                                                                         <div class="col-sm-7">
+                                 <div class="col-sm-4">
+                                     <label class="control-label">岗位</label>
+                                 </div>
+                                 <div class="col-sm-7">
 
-                                                                             <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Employee.RoleId())}">
-                                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                            ,bindField:Employee.JobTitle
-                                            ,bindTitle:'岗位'
-                                            ,selectEvent:selectJobTitleEvent.bind(Employee,Employee,null)
-                                            ,changedEvent:changeJobTitleEvent.bind(Employee,Employee)"></my-inputselectbox>
-                                                                             </div>
-                                                                         </div>
-                                                                     </div>-->
+                                     <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Employee.RoleId())}">
+                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+    ,bindField:Employee.JobTitle
+    ,bindTitle:'岗位'
+    ,selectEvent:selectJobTitleEvent.bind(Employee,Employee,null)
+    ,changedEvent:changeJobTitleEvent.bind(Employee,Employee)"></my-inputselectbox>
+                                     </div>
+                                 </div>
+                             </div>-->
 
 
                                         </div>
@@ -946,7 +955,7 @@
 
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <div class="col-md-4">
+                                            <!--<div class="col-md-4">
                                                 <div class="col-sm-4">
                                                     <label class="control-label">背景调查表</label>
                                                 </div>
@@ -959,7 +968,7 @@
                                                                 optionsCaption:'请选择'" />
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div>-->
                                             <div class="col-md-4">
                                                 <div class="col-sm-4">
                                                     <label class="control-label">背景调查表附件</label>
@@ -1067,7 +1076,7 @@
                                                     <!--<input class="form-control input-text input-xs" type="text" placeholder="体检证明附件" data-bind="value:Employee.PhysicalAttachment,valueUpdate:'afterkeydown'" />-->
                                                     <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Employee.PhysicalAttachment())"
                                                                params="element:'HtmlStringTemplate-upload'
-                                                     ,title:'还款凭据'
+                                                     ,title:'体检证明附件'
                                                      ,autoClosedUploadForm:true
                                                      ,successCallback:uploadComplatedEvent">
                                                     </my-upload>

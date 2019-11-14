@@ -77,6 +77,25 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取指定用户当前月份的加班时长及餐补
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/HolidayType/GetCurrentMonthExtraWorkAndMeals")]
+        public WebApiResponse GetCurrentMonthExtraWorkAndMeals()
+        {
+            try
+            {
+                var manager = new HolidayTypeManager();
+                return manager.GetCurrentMonthExtraWorkAndMeals(CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>

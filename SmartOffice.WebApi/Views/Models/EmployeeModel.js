@@ -651,36 +651,6 @@ define([], function () {
 				}
 			}, self.CompanyName);
 			
-			//部门代码
-			self.OrganizationCode = ko.observable(entity.OrganizationCode);
-			self.OrganizationCode.subscribe(function (oldValue) {
-				//todo
-			}, self.OrganizationCode, "beforeChange");
-			self.OrganizationCode.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.OrganizationCode);
-			
-			//部门名称
-			self.OrganizationName = ko.observable(entity.OrganizationName);
-			self.OrganizationName.subscribe(function (oldValue) {
-				//todo
-			}, self.OrganizationName, "beforeChange");
-			self.OrganizationName.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.OrganizationName);
-			
 			//备注
 			self.Remarks = ko.observable(entity.Remarks);
 			self.Remarks.subscribe(function (oldValue) {
@@ -1626,6 +1596,21 @@ define([], function () {
 				}
 			}, self.JobTitle);
 			
+			//岗位(手填)
+			self.WriteJobTitle = ko.observable(entity.WriteJobTitle);
+			self.WriteJobTitle.subscribe(function (oldValue) {
+				//todo
+			}, self.WriteJobTitle, "beforeChange");
+			self.WriteJobTitle.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.WriteJobTitle);
+			
 			//工作邮箱
 			self.OfficeEmail = ko.observable(entity.OfficeEmail);
 			self.OfficeEmail.subscribe(function (oldValue) {
@@ -1715,6 +1700,36 @@ define([], function () {
 					}
 				}
 			}, self.WorkingAge);
+			
+			//部门代码
+			self.OrganizationCode = ko.observable(entity.OrganizationCode);
+			self.OrganizationCode.subscribe(function (oldValue) {
+				//todo
+			}, self.OrganizationCode, "beforeChange");
+			self.OrganizationCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OrganizationCode);
+			
+			//部门名称
+			self.OrganizationName = ko.observable(entity.OrganizationName);
+			self.OrganizationName.subscribe(function (oldValue) {
+				//todo
+			}, self.OrganizationName, "beforeChange");
+			self.OrganizationName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OrganizationName);
 			
 			//首次参加工作时间
 			self.FirstWorkTime = ko.observable(entity.FirstWorkTime);
