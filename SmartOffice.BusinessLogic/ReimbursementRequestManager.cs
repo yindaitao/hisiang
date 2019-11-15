@@ -34,8 +34,11 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.RequestContent = content;
 
                 flowEntity.ref1 = entity.ReimbursementAmount.ToString();
-                var bpName = MagicBoxSystemUtilities.GetBusinessObject<IBusinessPartner>(new BusinessObjectParser(), "BPCode", entity.BPCode).BPName;
-                flowEntity.ref3 = bpName;
+                var bp = MagicBoxSystemUtilities.GetBusinessObject<IBusinessPartner>(new BusinessObjectParser(), "BPCode", entity.BPCode);
+                if (bp != null)
+                {
+                    flowEntity.ref3 = bp.BPName;
+                }
 
             }
             catch (Exception ex)

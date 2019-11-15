@@ -670,16 +670,16 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             BorrowReason: selectedData.Remarks,
                                             UIStatus: "New"
                                         }, false, {
-                                                AmountChanged: function (line, newValue, arg2, arg3, arg4) {
-                                                    if (line.OpenAmount() < newValue) {
-                                                        app.message("本次还款金额不能大于未还的金额");
-                                                        line.Amount(line.AmountOldValue);
-                                                        return false;
-                                                    }
-                                                    console.log(newValue);
-                                                    return true;
+                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
+                                                if (line.OpenAmount() < newValue) {
+                                                    app.message("本次还款金额不能大于未还的金额");
+                                                    line.Amount(line.AmountOldValue);
+                                                    return false;
                                                 }
-                                            });
+                                                console.log(newValue);
+                                                return true;
+                                            }
+                                        });
                                     });
                                 },
                                 noSelectedValueCallBack: function () {
@@ -815,6 +815,64 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         });
                     };
 
+                    var eachOrganization = function (obj) {
+                        ko.utils.arrayForEach(obj, function (item, index) {
+
+                            //获取组织下的人员
+                            {
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: [
+                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                            { FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "AND" },
+                                        ]
+                                    }
+                                };
+
+                                Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
+                                    function (res) {
+                                        if (res.RecordCount > 0) {
+                                            var avgAmount = (self.ReimbursementRequest.Amount() / res.RecordCount).Digits2();
+                                            var sumAvgAmount = 0.0;
+                                            //自动添加行
+                                            ko.utils.arrayForEach(res.data, function (item, index) {
+                                                if (res.RecordCount === (index + 1)) {
+                                                    avgAmount = (self.ReimbursementRequest.Amount() - sumAvgAmount).Digits2();
+                                                }
+                                                self.ReimbursementRequestLineGridView3.addRow({
+                                                    DocEntry: self.ReimbursementRequest.DocEntry(),
+                                                    LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                    VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                    //InvCompanyCode: item.CompanyId,
+                                                    //InvCompanyName: item.CompanyName,
+                                                    InvOrganizationCode: item.OrganizationCode,
+                                                    InvOrganizationName: item.OrganizationName,
+                                                    UserId: item.EmployeeId,
+                                                    UserName: item.EmployeeName,
+                                                    Count: 1,
+                                                    Amount: avgAmount,
+                                                    DocDate: (new Date()).format("yyyy-MM-dd"),
+                                                    UIStatus: "New"
+                                                });
+                                                sumAvgAmount += avgAmount;
+                                            });
+                                        }
+
+                                    },
+                                    function (err) {
+                                        app.message(err);
+                                    });
+                            }
+
+                            if (item.children.length > 0) {
+                                eachOrganization(item.children);
+                            }
+
+                        });
+                    };
+
                     //分摊明细选择组织机构
                     self.selectOrganizationEvent = function () {
                         try {
@@ -855,39 +913,21 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             var element = $(treeId + ".tree .selectedItem");
                                             var line = ko.dataFor(element[0]);
 
-                                            Common.Utilities.ajax("api/User/GetUserListForOrganization", JSON.stringify(line.code()),
-                                                function (res) {
-                                                    if (res.RecordCount > 0) {
-                                                        var avgAmount = (self.ReimbursementRequest.Amount() / res.RecordCount).Digits2();
-                                                        var sumAvgAmount = 0.0;
-                                                        //自动添加行
-                                                        ko.utils.arrayForEach(res.data, function (item, index) {
-                                                            if (res.RecordCount === (index + 1)) {
-                                                                avgAmount = (self.ReimbursementRequest.Amount() - sumAvgAmount).Digits2();
-                                                            }
-                                                            self.ReimbursementRequestLineGridView3.addRow({
-                                                                DocEntry: self.ReimbursementRequest.DocEntry(),
-                                                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                                VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                                InvCompanyCode: item.CompanyId,
-                                                                InvCompanyName: item.CompanyName,
-                                                                InvOrganizationCode: item.OrganizationCode,
-                                                                InvOrganizationName: item.OrganizationName,
-                                                                UserId: item.UserId,
-                                                                UserName: item.UserName,
-                                                                Count: 1,
-                                                                Amount: avgAmount,
-                                                                DocDate: (new Date()).format("yyyy-MM-dd"),
-                                                                UIStatus: "New"
-                                                            });
-                                                            sumAvgAmount += avgAmount;
-                                                        });
-                                                    }
+                                            //获取当前部门下的部门
+                                            {
+                                                Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(line.code()),
+                                                    function (res) {
+                                                        if (res.length > 0) {
+                                                            console.log(res);
+                                                            eachOrganization(res);
 
-                                                },
-                                                function (err) {
-                                                    app.message(err);
-                                                });
+                                                        }
+
+                                                    },
+                                                    function (err) {
+                                                        app.message(err);
+                                                    });
+                                            }
 
                                             thisSelf.closing();
                                         },
@@ -2019,17 +2059,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     conds = conditions;
                                 }
                                 var args = {
-                                    url: "api/User/GetUsers",
+                                    url: "api/Employee/GetRecords",
                                     isSingle: true,
                                     title: "选择分摊人员",
-                                    searchField: "名称",
-                                    primaryKey: "UserName",
+                                    searchField: "姓名",
+                                    primaryKey: "EmployeeName",
                                     init: {
                                         fields: [
-                                            { name: "UserName", description: "人员名称", width: 100 },
+                                            { name: "EmployeeName", description: "姓名", width: 100 },
                                             { name: "OrganizationName", description: "部门名称", width: 100 },
-                                            { name: "OrganizationCode", description: "部门编码", width: 100 },
-                                            { name: "UserId", description: "人员编码", width: 80 },
                                             //{ name: "CompanyId", description: "公司编码", width: 100 },
                                             //{ name: "CompanyName", description: "公司名称", width: 100 }
                                         ]
@@ -2037,8 +2075,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     model: function (entity) {
                                         var myself = this;
                                         myself.Choosed = ko.observable(false);
-                                        myself.UserId = ko.observable(entity.UserId);
-                                        myself.UserName = ko.observable(entity.UserName);
+                                        myself.EmployeeId = ko.observable(entity.EmployeeId);
+                                        myself.EmployeeName = ko.observable(entity.EmployeeName);
                                         myself.OrganizationCode = ko.observable(entity.OrganizationCode);
                                         myself.OrganizationName = ko.observable(entity.OrganizationName);
                                         //myself.CompanyId = ko.observable(entity.CompanyId);
@@ -2049,8 +2087,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         Conditions: conds
                                     },
                                     selectedCallBack: function (selectedData) {
-                                        line.UserId(selectedData.UserId);
-                                        line.UserName(selectedData.UserName);
+                                        line.UserId(selectedData.EmployeeId);
+                                        line.UserName(selectedData.EmployeeName);
                                         line.InvOrganizationCode(selectedData.OrganizationCode);
                                         line.InvOrganizationName(selectedData.OrganizationName);
                                     },
@@ -2082,7 +2120,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 app.loading(true);
                                 var conditions = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "UserName", Operation: "CONTAIN", ConditionValue: value },
+                                    { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value },
                                 ];
                                 //获取执行人
                                 var criteria = {
@@ -2092,11 +2130,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         Conditions: conditions,
                                     },
                                 };
-                                var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                                var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
                                     if (response.RecordCount === 1) {
-                                        line.UserId(response.data[0].UserId);
-                                        line.UserName(response.data[0].UserName);
+                                        line.UserId(response.data[0].EmployeeId);
+                                        line.UserName(response.data[0].EmployeeName);
                                         line.InvOrganizationCode(response.data[0].OrganizationCode);
                                         line.InvOrganizationName(response.data[0].OrganizationName);
                                     } else {
