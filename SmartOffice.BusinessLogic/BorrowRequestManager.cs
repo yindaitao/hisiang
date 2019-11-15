@@ -31,6 +31,7 @@ namespace SmartOffice.BusinessLogic
 
                 var content = approveContent(entity);
                 flowEntity.RequestContent = content;
+                flowEntity.ref1 = entity.Amount.ToString();
             }
             catch (Exception ex)
             {
