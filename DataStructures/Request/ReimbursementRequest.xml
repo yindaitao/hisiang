@@ -247,12 +247,12 @@
 
       <Field Name="Amount" Description="金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Count" Description="数量" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="InvCompanyCode" Description="所属公司Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="InvCompanyName" Description="所属公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="InvCompanyCode"  RightField="Code"/>
       <Field Name="InvOrganizationCode" Description="所属部门Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="InvOrganizationName" Description="所属部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="InvOrganizationCode"  RightField="Code"/>
-      <Field Name="UserId" Description="分摊人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="UserName" Description="分摊人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UserId"  RightField="UserId"/>
+
+      <Field Name="EmployeeId" Description="分摊人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="EmployeeName" Description="分摊人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Employee" ShowField="EmployeeName" LeftField="EmployeeId"  RightField="EmployeeId"/>
+
       <Field Name="DocDate" Description="发生日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
     </Table>
   </TableStructure>

@@ -22,16 +22,6 @@ namespace SmartOffice.Models
         System.Int32?  Count { get; set; }
         
         /// <summary>
-        /// 所属公司Id
-        /// </summary>
-        System.String  InvCompanyCode { get; set; }
-        
-        /// <summary>
-        /// 所属公司
-        /// </summary>
-        System.String  InvCompanyName { get; set; }
-        
-        /// <summary>
         /// 所属部门Id
         /// </summary>
         System.String  InvOrganizationCode { get; set; }
@@ -44,12 +34,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 分摊人Id
         /// </summary>
-        System.Int32?  UserId { get; set; }
+        System.Int32? EmployeeId { get; set; }
         
         /// <summary>
         /// 分摊人名称
         /// </summary>
-        System.String  UserName { get; set; }
+        System.String EmployeeName { get; set; }
         
         /// <summary>
         /// 发生日期

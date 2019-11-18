@@ -860,36 +860,6 @@ define([], function () {
 				}
 			}, self.Count);
 			
-			//所属公司Id
-			self.InvCompanyCode = ko.observable(entity.InvCompanyCode);
-			self.InvCompanyCode.subscribe(function (oldValue) {
-				//todo
-			}, self.InvCompanyCode, "beforeChange");
-			self.InvCompanyCode.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.InvCompanyCode);
-			
-			//所属公司
-			self.InvCompanyName = ko.observable(entity.InvCompanyName);
-			self.InvCompanyName.subscribe(function (oldValue) {
-				//todo
-			}, self.InvCompanyName, "beforeChange");
-			self.InvCompanyName.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.InvCompanyName);
-			
 			//所属部门Id
 			self.InvOrganizationCode = ko.observable(entity.InvOrganizationCode);
 			self.InvOrganizationCode.subscribe(function (oldValue) {
@@ -921,11 +891,11 @@ define([], function () {
 			}, self.InvOrganizationName);
 			
 			//分摊人Id
-			self.UserId = ko.observable(entity.UserId);
-			self.UserId.subscribe(function (oldValue) {
+            self.EmployeeId = ko.observable(entity.EmployeeId);
+            self.EmployeeId.subscribe(function (oldValue) {
 				//todo
-			}, self.UserId, "beforeChange");
-			self.UserId.subscribe(function (newValue) {
+            }, self.EmployeeId, "beforeChange");
+            self.EmployeeId.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -933,14 +903,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.UserId);
+            }, self.EmployeeId);
 			
 			//分摊人名称
-			self.UserName = ko.observable(entity.UserName);
-			self.UserName.subscribe(function (oldValue) {
+            self.EmployeeName = ko.observable(entity.EmployeeName);
+            self.EmployeeName.subscribe(function (oldValue) {
 				//todo
-			}, self.UserName, "beforeChange");
-			self.UserName.subscribe(function (newValue) {
+            }, self.EmployeeName, "beforeChange");
+            self.EmployeeName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -948,7 +918,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.UserName);
+            }, self.EmployeeName);
 			
 			//发生日期
 			self.DocDate = ko.observable(entity.DocDate);

@@ -47,8 +47,16 @@ namespace SmartOffice.BusinessLogic
             var costtype = MagicBoxSystemUtilities.GetBusinessObject<ICostType>(new BusinessObjectParser(), "Code", entity.CostTypeCode);
             if (costtype.Type == Enumerator.emCostType.BackupCash)
             {
-                pettyCash = $@"
-备用金来源：{entity.PettyCashFromName.ToString()};备用金账户：{entity.PettyCashName.ToString()}";
+                if (string.IsNullOrEmpty(entity.PettyCashFromName) == false)
+                {
+                    pettyCash = $@"
+备用金来源：{entity.PettyCashFromName};";
+                }
+                if (string.IsNullOrEmpty(entity.PettyCashName) == false)
+                {
+                    pettyCash += $@"
+备用金账户：{entity.PettyCashName};";
+                }
             }
             //审核内容
             string content = $@"{approveCount}借款申请：{entity.DocEntry.ToString()};

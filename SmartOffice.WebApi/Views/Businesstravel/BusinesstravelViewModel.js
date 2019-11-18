@@ -927,6 +927,138 @@ define(['Enumerator', 'BusinessTravelModel'],
                         }
                     }
 
+                    //分摊明细选择组织机构
+                    {
+                        var eachOrganization = function (obj) {
+                            ko.utils.arrayForEach(obj, function (item, index) {
+
+                                //获取组织下的人员
+                                {
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: [
+                                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                { FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "AND" },
+                                            ]
+                                        }
+                                    };
+
+                                    Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
+                                        function (res) {
+                                            if (res.RecordCount > 0) {
+                                                var avgAmount = (self.BusinessTravel.Amount() / res.RecordCount).Digits2();
+                                                var sumAvgAmount = 0.0;
+                                                //自动添加行
+                                                ko.utils.arrayForEach(res.data, function (item, index) {
+                                                    if (res.RecordCount === (index + 1)) {
+                                                        avgAmount = (self.BusinessTravel.Amount() - sumAvgAmount).Digits2();
+                                                    }
+                                                    self.BusinessTravelLineGridView3.addRow({
+                                                        DocEntry: self.BusinessTravel.DocEntry(),
+                                                        LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravel.BusinessTravelDividingLines().concat(DeleteDataList3)),
+                                                        VisOrder: Common.Utilities.GetNextLineNum(self.BusinessTravel.BusinessTravelDividingLines().concat(DeleteDataList3)),
+                                                        InvOrganizationCode: item.OrganizationCode,
+                                                        InvOrganizationName: item.OrganizationName,
+                                                        EmployeeId: item.EmployeeId,
+                                                        EmployeeName: item.EmployeeName,
+                                                        Count: 1,
+                                                        Amount: avgAmount,
+                                                        DocDate: (new Date()).format("yyyy-MM-dd"),
+                                                        UIStatus: "New"
+                                                    });
+                                                    sumAvgAmount += avgAmount;
+                                                });
+                                            }
+                                        },
+                                        function (err) {
+                                            app.message(err);
+                                        });
+                                }
+
+                                if (item.children.length > 0) {
+                                    eachOrganization(item.children);
+                                }
+
+                            });
+                        };
+
+                        //分摊明细选择组织机构
+                        self.selectOrganizationEvent = function () {
+                            try {
+
+                                app.loading(true);
+                                var treeId = "#" + self.modelId + "-Organizationtree";
+                                MagicBox.Tree.initializer(treeId);
+                                var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                                //使用正则全部匹配
+                                var reg = new RegExp("HtmlStringTemplate", "g");
+                                var newString = self.modelId;
+                                htmlContent = htmlContent.replace(reg, newString);
+
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: [
+                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        ],
+                                    },
+                                };
+
+                                Common.Utilities.ajax("api/Organization/GetOrganizationTree", JSON.stringify(criteria), function (result) {
+                                    var organizationUser = ko.mapping.fromJS(result);
+
+                                    var args = {
+                                        init: {
+                                            title: "组织机构",
+                                            data: {
+                                                organizationUser: organizationUser,
+                                            },
+                                            htmlContent: htmlContent
+                                        },
+                                        bindEventHandle: {
+                                            confirm: function () {
+                                                var thisSelf = this;
+                                                var element = $(treeId + ".tree .selectedItem");
+                                                var line = ko.dataFor(element[0]);
+
+                                                //获取当前部门下的部门
+                                                {
+                                                    Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(line.code()),
+                                                        function (res) {
+                                                            if (res.length > 0) {
+
+                                                                eachOrganization(res);
+
+                                                            }
+                                                        },
+                                                        function (err) {
+                                                            app.message(err);
+                                                        });
+                                                }
+
+                                                thisSelf.closing();
+                                            },
+                                            cancel: function () {
+                                                var thisSelf = this;
+                                                thisSelf.closing();
+                                            }
+                                        }
+                                    };
+                                    Common.message.ShowCustomer(app, args);
+
+                                }, function (error) {
+                                    app.message(error);
+                                });
+
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+                    }
+
                     //excel导入功能
                     self.excelImportToGridView3Event = function (files, gridViewId) {
                         try {
@@ -963,9 +1095,8 @@ define(['Enumerator', 'BusinessTravelModel'],
                                             UIStatus: "New"
                                         });
 
-                                        var InvCompanyName = line["公司"];
                                         var InvOrganizationName = line["部门"];
-                                        var UserName = line["姓名"];
+                                        var EmployeeName = line["姓名"];
 
                                         var conditions = [
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -976,8 +1107,8 @@ define(['Enumerator', 'BusinessTravelModel'],
                                         if (Common.Utilities.isEmpty(InvOrganizationName) === false) {
                                             conditions.push({ FieldName: "OrganizationName", Operation: "CONTAIN", ConditionValue: InvOrganizationName, Relationship: "AND" });
                                         }
-                                        if (Common.Utilities.isEmpty(UserName) === false) {
-                                            conditions.push({ FieldName: "UserName", Operation: "CONTAIN", ConditionValue: UserName, Relationship: "AND" });
+                                        if (Common.Utilities.isEmpty(EmployeeName) === false) {
+                                            conditions.push({ FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: EmployeeName, Relationship: "AND" });
                                         }
                                         //获取分支机构
                                         var criteria = {
@@ -991,14 +1122,12 @@ define(['Enumerator', 'BusinessTravelModel'],
                                             newLine: newLine,
                                             RecordCount: recordCount
                                         };
-                                        Common.Utilities.ajaxWithData("api/User/GetUsers", criteria, requestData, function (response, requestData) {
+                                        Common.Utilities.ajaxWithData("api/Employee/GetRecords", criteria, requestData, function (response, requestData) {
                                             if (response.RecordCount >= 1) {
-                                                requestData.newLine.InvCompanyCode(response.data[0].CompanyId);
-                                                requestData.newLine.InvCompanyName(response.data[0].CompanyName);
                                                 requestData.newLine.InvOrganizationCode(response.data[0].OrganizationCode);
                                                 requestData.newLine.InvOrganizationName(response.data[0].OrganizationName);
-                                                requestData.newLine.UserId(response.data[0].UserId);
-                                                requestData.newLine.UserName(response.data[0].UserName);
+                                                requestData.newLine.EmployeeId(response.data[0].EmployeeId);
+                                                requestData.newLine.EmployeeName(response.data[0].EmployeeName);
                                                 self.cn++;
                                                 if (requestData.RecordCount === self.cn) {
                                                     app.loading(false);

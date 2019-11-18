@@ -43,8 +43,9 @@ namespace SmartOffice.BusinessLogic
             var sql = $@"EXEC GetRestDaysForHolidayTypeAndUser '{HolidayCode}',{currentUserId},'{user.CompanyId}'";
             var parser = new BusinessObjectParser();
             var dt = parser.ExecuteDataTable(sql);
-            var holidays = Convert.ToDecimal(dt.Rows[0]["Holidays"]);
-            var restDays = Convert.ToDecimal(dt.Rows[0]["RestDays"]);
+
+            var holidays = dt.Rows[0]["Holidays"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["Holidays"]);
+            var restDays = dt.Rows[0]["RestDays"] == DBNull.Value ? 0 : Convert.ToDecimal(dt.Rows[0]["RestDays"]);
             return new WebApiResponse
             {
                 RecordCount = 1,
@@ -54,6 +55,7 @@ namespace SmartOffice.BusinessLogic
                     restDays
                 }
             };
+
         }
 
         /// <summary>

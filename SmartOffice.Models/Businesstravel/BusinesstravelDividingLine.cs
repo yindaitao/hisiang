@@ -137,26 +137,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 所属公司Id
-        /// </summary>
-        [PropertyMapping(FieldName = "InvCompanyCode", DbType = typeof(String))]
-        public System.String InvCompanyCode
-        {
-            get { return this.GetPropertyValue<System.String>("InvCompanyCode"); }
-            set { this.SetPropertyValue<System.String>("InvCompanyCode", value); }
-        }
-        
-        /// <summary>
-        /// 所属公司
-        /// </summary>
-        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvCompanyCode", RightField = "Code")]
-        public System.String InvCompanyName
-        {
-            get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
-            set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
-        }
-        
-        /// <summary>
         /// 所属部门Id
         /// </summary>
         [PropertyMapping(FieldName = "InvOrganizationCode", DbType = typeof(String))]
@@ -179,21 +159,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 分摊人Id
         /// </summary>
-        [PropertyMapping(FieldName = "UserId", DbType = typeof(Int32))]
-        public System.Int32? UserId
+        [PropertyMapping(FieldName = "EmployeeId", DbType = typeof(Int32))]
+        public System.Int32? EmployeeId
         {
-            get { return this.GetPropertyValue<System.Int32?>("UserId"); }
-            set { this.SetPropertyValue<System.Int32?>("UserId", value); }
+            get { return this.GetPropertyValue<System.Int32?>("EmployeeId"); }
+            set { this.SetPropertyValue<System.Int32?>("EmployeeId", value); }
         }
         
         /// <summary>
         /// 分摊人名称
         /// </summary>
-        [PropertyMapping(FieldName = "UserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "UserId", RightField = "UserId")]
-        public System.String UserName
+        [PropertyMapping(FieldName = "EmployeeName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeeId", RightField = "EmployeeId")]
+        public System.String EmployeeName
         {
-            get { return this.GetPropertyValue<System.String>("UserName"); }
-            set { this.SetPropertyValue<System.String>("UserName", value); }
+            get { return this.GetPropertyValue<System.String>("EmployeeName"); }
+            set { this.SetPropertyValue<System.String>("EmployeeName", value); }
         }
         
         /// <summary>

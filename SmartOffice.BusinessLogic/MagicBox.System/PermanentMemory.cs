@@ -115,9 +115,8 @@ namespace MagicBox.BusinessLogic
                                         newItem.Remarks = item.Remarks;
                                         newItem.Amount = item.Amount;
                                         newItem.Count = item.Count;
-                                        newItem.InvCompanyCode = item.InvCompanyCode;
                                         newItem.InvOrganizationCode = item.InvOrganizationCode;
-                                        newItem.UserId = item.UserId;
+                                        newItem.EmployeeId = item.EmployeeId;
                                         newItem.DocDate = item.DocDate;
                                     }
                                     var result = parser.Save<IReimbursement>(newObj);
@@ -217,9 +216,8 @@ namespace MagicBox.BusinessLogic
                                         newItem.Remarks = item.Remarks;
                                         newItem.Amount = item.Amount;
                                         newItem.Count = item.Count;
-                                        newItem.InvCompanyCode = item.InvCompanyCode;
                                         newItem.InvOrganizationCode = item.InvOrganizationCode;
-                                        newItem.UserId = item.UserId;
+                                        newItem.EmployeeId = item.EmployeeId;
                                         newItem.DocDate = item.DocDate;
                                     }
                                     var result = parser.Save<IBusinessTravel>(newObj);
