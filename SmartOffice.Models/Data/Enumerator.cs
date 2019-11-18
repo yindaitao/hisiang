@@ -8,6 +8,23 @@ namespace SmartOffice
 {
     public class Enumerator : MagicBox.Core.Data.Enumerator
     {
+
+        /// <summary>
+        /// 记账类型（财务费用发生时）
+        /// </summary>
+        public enum emJEType
+        {
+
+            [Value("M")]
+            [Description("管理")]
+            Management,
+
+            [Value("S")]
+            [Description("销售")]
+            Sale,
+
+        }
+
         /// <summary>
         /// 调整方式
         /// </summary>

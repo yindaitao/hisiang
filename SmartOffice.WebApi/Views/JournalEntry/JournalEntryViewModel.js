@@ -1,0 +1,81 @@
+﻿require.config({
+    //版本号 => 日期
+    urlArgs: "bust=" + (new Date()).getTime(),
+    paths: {
+        Enumerator: "Common/Enumerator",
+        JournalEntryModel: "Views/Models/JournalEntryModel",
+    },
+});
+define(['Enumerator', 'JournalEntryModel'],
+    function (Enumerator, JournalEntryModel) {
+        var JournalEntryViewModel = function (app, options) {
+            var self = this;
+
+            //模块信息
+            self.myName = "JournalEntryInfo";
+
+            //模块Id
+            self.modelId = options.modelId;
+
+            //Model
+            var myJournalEntryModel = new JournalEntryModel();
+
+            //列表
+            self.JournalEntryGridView = new MagicBox.GridView();
+
+            //绑定对象到UI
+            self.JournalEntryList = ko.observableArray();
+
+            //ViewModel初始化
+            self.initialize = function () {
+                try {
+                    //gridView 初始化
+                    self.JournalEntryGridView.initializer({
+                        objectName: "JournalEntryGridView",
+                        tableId: self.modelId + "-gridview",
+                        isNavigator: false,
+                    });
+
+                    //gridView 加载数据
+                    self.JournalEntryGridView.dataLoading({
+                        url: "api/JournalEntry/GetRecords",
+                        model: myJournalEntryModel.JournalEntry,
+                        models: self.JournalEntryList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Conditions: [
+                                { FieldName: "ObjType", Operation: "EQUAL", ConditionValue: options.baseObject.ObjectType(), Relationship: "AND" },
+                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry() }
+                            ]
+                        },
+                    });
+
+                    //gridView 加载数据状态
+                    ko.computed(function () {
+                        var State = self.JournalEntryGridView.loading();
+                        if (State === false)
+                            app.loading(false);
+                        else
+                            app.loading(true);
+                    });
+                    /*-------------------------------------------------------------*/
+                    //TODO
+
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            /*=========================================================*/
+
+            //关闭
+            self.closing = function (data, event) {
+                var args = {
+                    modelId: options.modelId,
+                };
+                    app.JournalEntryClose(args);
+            }
+
+        }
+        return JournalEntryViewModel;
+    });

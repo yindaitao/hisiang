@@ -4,10 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ReimbursementModel: "Views/Models/ReimbursementModel",
+        JournalEntryViewModel: "Views/JournalEntry/JournalEntryViewModel",
     },
 });
-define(['Enumerator', 'ReimbursementModel'],
-    function (Enumerator, ReimbursementModel) {
+define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
+    function (Enumerator, ReimbursementModel, JournalEntryViewModel) {
         var ReimbursementViewModel = function (app, options) {
             var self = this;
 
@@ -848,7 +849,25 @@ define(['Enumerator', 'ReimbursementModel'],
 
                 //财务记账
                 self.jouranlAccountEvent = function () {
-
+                    try {
+                        app.loading(true);
+                        var args = {
+                            modelForm: true,
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "JournalEntry",
+                            BusinessObjectType: JournalEntryViewModel,
+                            html: "Views/JournalEntry/JournalEntry.html",
+                            Models: null,
+                            baseObject: self.Reimbursement,
+                            callback: function (value) {
+                                dataloading(value);
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
                 }
 
             }

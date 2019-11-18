@@ -136,6 +136,8 @@
     <Compile Include="HolidayType\IHolidayType.cs" />
     <Compile Include="HolidayType\IHolidayTypeLine.cs" />
     <Compile Include="HolidayType\IHolidayTypeLines.cs" />
+    <Compile Include="JournalEntry\IJournalEntry.cs" />
+    <Compile Include="JournalEntry\JournalEntry.cs" />
     <Compile Include="Leave\ILeave.cs" />
     <Compile Include="Leave\Leave.cs" />
     <Compile Include="MagicBox.System\AlertMessage\AlertMessage.cs" />
