@@ -207,7 +207,18 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emOrganizationType>("OrganizationType"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emOrganizationType>("OrganizationType", value); }
         }
-        
+
+        /// <summary>
+        /// 记账类型（财务费用发生时）
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "JEType", DbType = typeof(String))]
+        public MagicBoxEnumerator.emJEType JEType
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emJEType>("JEType"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emJEType>("JEType", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

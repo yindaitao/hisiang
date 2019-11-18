@@ -846,6 +846,11 @@ define(['Enumerator', 'ReimbursementModel'],
 
                 }
 
+                //财务记账
+                self.jouranlAccountEvent = function () {
+
+                }
+
             }
 
             //漏斗事件

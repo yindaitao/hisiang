@@ -34,7 +34,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 分摊人Id
         /// </summary>
-        System.Int32? EmployeeId { get; set; }
+        System.String EmployeeId { get; set; }
         
         /// <summary>
         /// 分摊人名称

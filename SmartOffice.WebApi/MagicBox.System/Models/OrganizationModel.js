@@ -309,7 +309,22 @@ define([], function () {
 					}
 				}
 			}, self.OrganizationType);
-					
+
+            //记账类型（财务费用发生时）
+            self.JEType = ko.observable(entity.JEType);
+            self.JEType.subscribe(function (oldValue) {
+                //todo
+            }, self.JEType, "beforeChange");
+            self.JEType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.JEType);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

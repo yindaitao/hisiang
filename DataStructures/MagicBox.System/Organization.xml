@@ -31,6 +31,12 @@
           <ValidValue Name="Department" Value="D" Description="部门"/>
         </ValidDataType>
       </Field>
+      <Field Name="JEType" Description="记账类型（财务费用发生时）" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emJEType" Description="记账类型（财务费用发生时）">
+          <ValidValue Name="Management" Value="M" Description="管理"/>
+          <ValidValue Name="Sale" Value="S" Description="销售"/>
+        </ValidDataType>
+      </Field>
     </Table>
   </TableStructure>
   <ObjectStructure>

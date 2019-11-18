@@ -60,10 +60,15 @@ namespace MagicBox.Models
         /// 类型
         /// </summary>
         MagicBoxEnumerator.emOrganizationType  OrganizationType { get; set; }
-        
+
+        /// <summary>
+        /// 类型
+        /// </summary>
+        MagicBoxEnumerator.emJEType JEType { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

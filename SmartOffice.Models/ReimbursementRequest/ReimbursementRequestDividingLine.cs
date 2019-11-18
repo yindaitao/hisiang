@@ -159,11 +159,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 分摊人Id
         /// </summary>
-        [PropertyMapping(FieldName = "EmployeeId", DbType = typeof(Int32))]
-        public System.Int32? EmployeeId
+        [PropertyMapping(FieldName = "EmployeeId", DbType = typeof(String))]
+        public System.String EmployeeId
         {
-            get { return this.GetPropertyValue<System.Int32?>("EmployeeId"); }
-            set { this.SetPropertyValue<System.Int32?>("EmployeeId", value); }
+            get { return this.GetPropertyValue<System.String>("EmployeeId"); }
+            set { this.SetPropertyValue<System.String>("EmployeeId", value); }
         }
         
         /// <summary>

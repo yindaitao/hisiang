@@ -27,6 +27,9 @@
                                 <!-- ko if:(Reimbursement.Closed()==='No' && Reimbursement.DocStatus()==='Open'&&Reimbursement.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
+                                <!-- ko if:(Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Closed'&&Reimbursement.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:jouranlAccountEvent">记账</button>
+                                <!-- /ko -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!--ko if:Reimbursement.IsInspectAgain()==='Yes'-->
                                 <div class="checkbox-custom checkbox-default">

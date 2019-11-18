@@ -81,6 +81,18 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-2 col-sm-offset-1">
+                                    <label class="control-label" for="inputUserName">记账类型（财务费用发生时）</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <select class="form-control input-xs"
+                                            data-bind="options:Enumerator.emJEType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Organization.JEType,
+                                                                optionsCaption:'请选择'" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-2 col-sm-offset-1">
                                     <label class="control-label" for="inputUserName">备注</label>
                                 </div>
                                 <div class="col-sm-8">

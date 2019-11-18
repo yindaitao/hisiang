@@ -248,6 +248,12 @@ var Enumerator = {
         { Code: "Department", Name: "部门", },
     ]),
 
+    //记账类型（财务费用发生时）
+    emJEType: ko.observableArray([
+        { Code: "Management", Name: "管理费用", },
+        { Code: "Sale", Name: "销售费用", },
+    ]),
+
     //任务类型
     emTaskType: ko.observableArray([
         { Code: "Outside", Name: "外部接口", },
