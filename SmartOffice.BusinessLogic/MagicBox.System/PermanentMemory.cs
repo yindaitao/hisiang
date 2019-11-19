@@ -462,6 +462,7 @@ namespace MagicBox.BusinessLogic
                             };
                             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
                             var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PaymentRequest/Approve", json, "application/json", true);
+                            Logger.Writer("请求地址：" + frpUrl + "/api/PrePayment/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
                             try
                             {
                                 var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
@@ -489,6 +490,7 @@ namespace MagicBox.BusinessLogic
                             };
                             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
                             var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PrePayment/Approve", json, "application/json", true);
+                            Logger.Writer("请求地址：" + frpUrl + "/api/PrePayment/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
                             try
                             {
                                 var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
