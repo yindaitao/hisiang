@@ -104,26 +104,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 所属部门Id
-        /// </summary>
-        [PropertyMapping(FieldName = "OrganizationCode", DbType = typeof(String))]
-        public System.String OrganizationCode
-        {
-            get { return this.GetPropertyValue<System.String>("OrganizationCode"); }
-            set { this.SetPropertyValue<System.String>("OrganizationCode", value); }
-        }
-        
-        /// <summary>
-        /// 所属部门名称
-        /// </summary>
-        [PropertyMapping(FieldName = "OrganizationName", DbType = typeof(String))]
-        public System.String OrganizationName
-        {
-            get { return this.GetPropertyValue<System.String>("OrganizationName"); }
-            set { this.SetPropertyValue<System.String>("OrganizationName", value); }
-        }
-        
-        /// <summary>
         /// 记账类型（财务费用发生时）
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

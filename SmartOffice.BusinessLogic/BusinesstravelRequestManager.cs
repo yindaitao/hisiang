@@ -109,13 +109,59 @@ namespace SmartOffice.BusinessLogic
             {
                 throw new Exception("需支付金额不能小于0，请检查");
             }
-
+            #region 判断是否有借款，冲销金额是否大于借款金额
+            checkRePayment(parser, entity);
+            #endregion
             SaveInApprove(parser, entity, currentUserId);
             return new WebApiResponse()
             {
                 RecordCount = 1,
                 data = entity
             };
+        }
+
+        /// <summary>
+        /// 判断是否有借款，冲销金额是否大于借款金额
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="entity"></param>
+        private void checkRePayment(BusinessObjectParser parser, BusinessTravelRequest entity)
+        {
+
+            var borrowList = new List<SmartOffice.Common.RepaymentBorrow>();
+            foreach (var line in entity.BusinessTravelRequestRepaymentLines)
+            {
+                var rb = new SmartOffice.Common.RepaymentBorrow
+                {
+                    borrowEntry = line.BaseEntry,
+                    Amount = line.Amount
+                };
+                var borrow = borrowList.Where(key => key.borrowEntry == line.BaseEntry).FirstOrDefault();
+                if (borrow == null)
+                {
+                    borrowList.Add(rb);
+                }
+                else
+                {
+                    borrow.Amount += line.Amount;
+                }
+            }
+            foreach (var line in borrowList)
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = line.borrowEntry;
+                var result = parser.Search<IBorrow>(cri);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                var borrow = result.BusinessObjects.FirstOrDefault();
+                if (borrow == null) throw new Exception("借款单不存在，请检查");
+                if (borrow.OpenAmount <= line.Amount)
+                {
+                    throw new Exception("您冲销的金额，已大于您的借款金额，请检查");
+                }
+            }
         }
 
     }

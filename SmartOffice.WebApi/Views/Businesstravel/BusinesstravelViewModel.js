@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        BusinessTravelModel: "Views/Models/BusinessTravelModel"
+        BusinessTravelModel: "Views/Models/BusinessTravelModel",
+        JournalEntryViewModel: "Views/JournalEntry/JournalEntryViewModel",
     },
 });
-define(['Enumerator', 'BusinessTravelModel'],
-    function (Enumerator, BusinessTravelModel) {
+define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
+    function (Enumerator, BusinessTravelModel, JournalEntryViewModel) {
         var BusinessTravelViewModel = function (app, options) {
             var self = this;
 
@@ -689,16 +690,16 @@ define(['Enumerator', 'BusinessTravelModel'],
                                             BorrowReason: selectedData.Remarks,
                                             UIStatus: "New"
                                         }, false, {
-                                                AmountChanged: function (line, newValue, arg2, arg3, arg4) {
-                                                    if (line.OpenAmount() < newValue) {
-                                                        app.message("本次还款金额不能大于未还的金额");
-                                                        line.Amount(line.AmountOldValue);
-                                                        return false;
-                                                    }
-                                                    console.log(newValue);
-                                                    return true;
+                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
+                                                if (line.OpenAmount() < newValue) {
+                                                    app.message("本次还款金额不能大于未还的金额");
+                                                    line.Amount(line.AmountOldValue);
+                                                    return false;
                                                 }
-                                            });
+                                                console.log(newValue);
+                                                return true;
+                                            }
+                                        });
                                     });
                                 },
                                 noSelectedValueCallBack: function () {
@@ -1179,6 +1180,29 @@ define(['Enumerator', 'BusinessTravelModel'],
                         } else {
                             self.OtherCash(false);
                         }
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //财务记账
+                self.jouranlAccountEvent = function () {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            modelForm: true,
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "JournalEntry",
+                            BusinessObjectType: JournalEntryViewModel,
+                            html: "Views/JournalEntry/JournalEntry.html",
+                            Models: null,
+                            baseObject: self.BusinessTravel,
+                            callback: function (value) {
+                                dataloading(value);
+                            }
+                        };
+                        Common.Utilities.show(args);
                     } catch (e) {
                         app.message(e);
                     }

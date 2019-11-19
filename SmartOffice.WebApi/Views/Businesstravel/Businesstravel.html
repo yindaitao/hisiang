@@ -27,6 +27,9 @@
                                 <!-- ko if:(BusinessTravel.Closed()==='No' && BusinessTravel.DocStatus()==='Open'&&BusinessTravel.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
+                                <!-- ko if:(BusinessTravel.Closed()==='Yes' && BusinessTravel.DocStatus()==='Close'&&BusinessTravel.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:jouranlAccountEvent">记账</button>
+                                <!-- /ko -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!--ko if:BusinessTravel.IsInspectAgain()==='Yes'-->
                                 <div class="checkbox-custom checkbox-default">

@@ -52,16 +52,6 @@ namespace SmartOffice.Models
         System.Decimal  Amount { get; set; }
         
         /// <summary>
-        /// 所属部门Id
-        /// </summary>
-        System.String  OrganizationCode { get; set; }
-        
-        /// <summary>
-        /// 所属部门名称
-        /// </summary>
-        System.String  OrganizationName { get; set; }
-        
-        /// <summary>
         /// 记账类型（财务费用发生时）
         /// </summary>
         Enumerator.emJEType?  JEType { get; set; }

@@ -49,7 +49,7 @@ namespace SmartOffice
         /// <param name="ObjectType"></param>
         /// <param name="DocEntry"></param>
         /// <param name="parser"></param>
-        public static void PettyCashIn(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser,string Remarks=null)
+        public static void PettyCashIn(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser, string Remarks = null)
         {
             var user = UserManager.GetUser(CurrentUserId);
             #region 备用金账户
@@ -98,7 +98,7 @@ namespace SmartOffice
         /// <param name="ObjectType"></param>
         /// <param name="DocEntry"></param>
         /// <param name="parser"></param>
-        public static void PettyCashOut(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser,string Remarks=null)
+        public static void PettyCashOut(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser, string Remarks = null)
         {
             var user = UserManager.GetUser(CurrentUserId);
             #region 备用金账户
@@ -143,5 +143,15 @@ namespace SmartOffice
 " : "";
             return str;
         }
+
+        /// <summary>
+        /// 冲销部分使用
+        /// </summary>
+        internal class RepaymentBorrow
+        {
+            public string borrowEntry { get; set; }
+            public decimal? Amount { get; set; }
+        }
+
     }
 }

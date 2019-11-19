@@ -160,36 +160,6 @@ define([], function () {
 				}
 			}, self.Amount);
 			
-			//所属部门Id
-			self.OrganizationCode = ko.observable(entity.OrganizationCode);
-			self.OrganizationCode.subscribe(function (oldValue) {
-				//todo
-			}, self.OrganizationCode, "beforeChange");
-			self.OrganizationCode.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.OrganizationCode);
-			
-			//所属部门名称
-			self.OrganizationName = ko.observable(entity.OrganizationName);
-			self.OrganizationName.subscribe(function (oldValue) {
-				//todo
-			}, self.OrganizationName, "beforeChange");
-			self.OrganizationName.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.OrganizationName);
-			
 			//记账类型（财务费用发生时）
 			self.JEType = ko.observable(entity.JEType);
 			self.JEType.subscribe(function (oldValue) {
