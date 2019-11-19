@@ -132,7 +132,20 @@
                         app.message(error);
                     });
                 }
-
+                //获取指定用户当前月份的外出次数，出差天数，迟到，早退，旷工
+                {
+                    Common.Utilities.ajax("api/HolidayType/GetCurrentMonthGooutAndTrip", null, function (res) {
+                        if (res.RecordCount > 0) {
+                            self.PersonalProfile.goout(res.data.Goout);
+                            self.PersonalProfile.trip(res.data.Trip);
+                            self.PersonalProfile.workRecord.late(res.data.Late);
+                            self.PersonalProfile.workRecord.early(res.data.Early);
+                            self.PersonalProfile.workRecord.absence(res.data.Absence);
+                        }
+                    }, function (error) {
+                        app.message(error);
+                    });
+                }
                 app.loading(false);
             } catch (e) {
                 app.message(e);
