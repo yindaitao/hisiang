@@ -4,9 +4,6 @@ using MagicBox.Core;
 using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -144,6 +141,62 @@ namespace SmartOffice.BusinessLogic
             }
         }
 
-
+        /// <summary>
+        /// 获取当前月份的外出和出差天数
+        /// </summary>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetCurrentMonthGooutAndTrip(int currentUserId)
+        {
+            var user = UserManager.GetUser(currentUserId);
+            var sql = $@"EXEC SP_AttendanceRecord '{user.CompanyId}','{currentUserId}'";
+            var parser = new BusinessObjectParser();
+            var dt = parser.ExecuteDataTable(sql);
+            var GooutNumber = Convert.ToDecimal(0);
+            var TripNumber = Convert.ToDecimal(0);
+            var LateNumber = Convert.ToDecimal(0);
+            var EarlyNumber = Convert.ToDecimal(0);
+            var AbsenceNumber = Convert.ToDecimal(0);
+            if (dt.Rows.Count > 0)
+            {
+                foreach (System.Data.DataRow row in dt.Rows)
+                {
+                    var Goout = row["Goout"] == DBNull.Value ? 0 : Convert.ToDecimal(row["Goout"]);
+                    GooutNumber = GooutNumber + Goout;
+                    var Trip = row["Trip"] == DBNull.Value ? 0 : Convert.ToDecimal(row["Trip"]);
+                    TripNumber = TripNumber + Trip;
+                    var Late = row["Late"] == DBNull.Value ? 0 : Convert.ToDecimal(row["Late"]);
+                    LateNumber = LateNumber + Late;
+                    var Early = row["Early"] == DBNull.Value ? 0 : Convert.ToDecimal(row["Early"]);
+                    EarlyNumber = EarlyNumber + Early;
+                    var Absence = row["Absence"] == DBNull.Value ? 0 : Convert.ToDecimal(row["Absence"]);
+                    AbsenceNumber = AbsenceNumber + Absence;
+                }
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = new
+                    {
+                        Goout = GooutNumber,
+                        Trip = TripNumber,
+                        Late = LateNumber,
+                        Early = EarlyNumber,
+                        Absence = AbsenceNumber
+                    }
+                };
+            }
+            else
+            {
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = new
+                    {
+                        hours = 0,
+                        days = 0
+                    }
+                };
+            }
+        }
     }
 }

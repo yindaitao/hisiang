@@ -96,6 +96,25 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取当前月份的外出和出差天数
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/HolidayType/GetCurrentMonthGooutAndTrip")]
+        public WebApiResponse GetCurrentMonthGooutAndTrip()
+        {
+            try
+            {
+                var manager = new HolidayTypeManager();
+                return manager.GetCurrentMonthGooutAndTrip(CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>
