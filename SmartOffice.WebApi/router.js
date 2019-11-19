@@ -41,6 +41,7 @@
         RecruitRequestListViewModel: "Views/RecruitRequest/RecruitRequestListViewModel",
         SalaryAdjustListViewModel: "Views/SalaryAdjust/SalaryAdjustListViewModel",
         StaffTransferListViewModel: "Views/StaffTransfer/StaffTransferListViewModel",
+        AttendanceRecordViewModel: "Views/AttendanceRecord/AttendanceRecordViewModel",
     }
 });
 define([
@@ -83,6 +84,7 @@ define([
     'RecruitRequestListViewModel',
     'SalaryAdjustListViewModel',
     'StaffTransferListViewModel',
+    'AttendanceRecordViewModel',
     'Views/Common.js'
 
 ], function (
@@ -106,8 +108,8 @@ define([
     DepleteListViewModel,
     DepleteDetailsListViewModel,
     HolidayTypeListViewModel,
-        LeaveListViewModel,
-        TripListViewModel,
+    LeaveListViewModel,
+    TripListViewModel,
     ExtraWorkListViewModel,
     GooutListViewModel,
     HolidayScheduleListViewModel,
@@ -118,509 +120,523 @@ define([
     PrintReportListViewModel,
     WMTemplateListViewModel,
     HolidayDelayListViewModel,
-        StaffContractListViewModel,
-        ContractListViewModel,
-        NoticeListViewModel,
-        PunishListViewModel,
-        RecruitRequestListViewModel,
-        SalaryAdjustListViewModel,
-        StaffTransferListViewModel
+    StaffContractListViewModel,
+    ContractListViewModel,
+    NoticeListViewModel,
+    PunishListViewModel,
+    RecruitRequestListViewModel,
+    SalaryAdjustListViewModel,
+    StaffTransferListViewModel,
+    AttendanceRecordViewModel
 ) {
-        return new function () {
-            var self = this;
+    return new function () {
+        var self = this;
 
-            self.register = function (app, modelId, ModelCode) {
-                switch (ModelCode) {
-                    case "ReimbursementRequestList":
-                        //报销申请单
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/ReimbursementRequest/ReimbursementRequestList.html",
-                            factory: ReimbursementRequestListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
+        self.register = function (app, modelId, ModelCode) {
+            switch (ModelCode) {
+                case "ReimbursementRequestList":
+                    //报销申请单
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/ReimbursementRequest/ReimbursementRequestList.html",
+                        factory: ReimbursementRequestListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
 
-                    case "ReimbursementList":
-                        //报销单
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Reimbursement/ReimbursementList.html",
-                            factory: ReimbursementListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "BorrowRequestList":
-                        //借款申请单
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/BorrowRequest/BorrowRequestList.html",
-                            factory: BorrowRequestListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "BorrowList":
-                        //借款单
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Borrow/BorrowList.html",
-                            factory: BorrowListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "BacklogList":
-                        //待办事项 
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/BacklogList/BacklogList.html",
-                            factory: BacklogListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize("BacklogList");
-                            },
-                            TaskType: "BacklogList"
-                        });
-                        break;
-                    case "CostType":
-                        //费用类型
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/CostType/CostTypeList.html",
-                            factory: CostTypeListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "Vat":
-                        //税码
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Vat/VatList.html",
-                            factory: VatListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "ReimbursementType":
-                        //费用明细
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/ReimbursementType/ReimbursementTypeList.html",
-                            factory: ReimbursementTypeListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "VehicleManagement":
-                        //车辆管理
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/VehicleManagement/VehicleManagementList.html",
-                            factory: VehicleManagementListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "BusinessTravelRequestList":
-                        //差旅报销申请
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/BusinessTravelRequest/BusinessTravelRequestList.html",
-                            factory: BusinessTravelRequestListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "BusinessTravelList":
-                        //差旅报销
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/BusinessTravel/BusinessTravelList.html",
-                            factory: BusinessTravelListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "BusinessPartner":
-                        //业务伙伴信息
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/BusinessPartner/BusinessPartnerList.html",
-                            factory: BusinessPartnerListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "RepaymentRequestList":
-                        //还款申请
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/RepaymentRequest/RepaymentRequestList.html",
-                            factory: RepaymentRequestListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "RepaymentList":
-                        //还款单
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Repayment/RepaymentList.html",
-                            factory: RepaymentListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "MeetingRoomList":
-                        //会议室管理
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/MeetingRoom/MeetingRoomList.html",
-                            factory: MeetingRoomListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "BankList":
-                        //银行信息管理
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Bank/BankList.html",
-                            factory: BankListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "OpenPaymentList":
-                        //待支付订单
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/BacklogList/BacklogList.html",
-                            factory: BacklogListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize("OpenPaymentList");
-                            },
-                            TaskType: "OpenPaymentList"
-                        });
-                        break;
-                    case "PettyCashList":
-                        //备用金管理
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/PettyCash/PettyCashList.html",
-                            factory: PettyCashListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "DepleteList":
-                        //消耗管理
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Deplete/DepleteList.html",
-                            factory: DepleteListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "DepleteDetailsList":
-                        //消耗申请
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/DepleteDetails/DepleteDetailsList.html",
-                            factory: DepleteDetailsListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
+                case "ReimbursementList":
+                    //报销单
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Reimbursement/ReimbursementList.html",
+                        factory: ReimbursementListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "BorrowRequestList":
+                    //借款申请单
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/BorrowRequest/BorrowRequestList.html",
+                        factory: BorrowRequestListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "BorrowList":
+                    //借款单
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Borrow/BorrowList.html",
+                        factory: BorrowListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "BacklogList":
+                    //待办事项 
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/BacklogList/BacklogList.html",
+                        factory: BacklogListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize("BacklogList");
+                        },
+                        TaskType: "BacklogList"
+                    });
+                    break;
+                case "CostType":
+                    //费用类型
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/CostType/CostTypeList.html",
+                        factory: CostTypeListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "Vat":
+                    //税码
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Vat/VatList.html",
+                        factory: VatListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "ReimbursementType":
+                    //费用明细
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/ReimbursementType/ReimbursementTypeList.html",
+                        factory: ReimbursementTypeListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "VehicleManagement":
+                    //车辆管理
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/VehicleManagement/VehicleManagementList.html",
+                        factory: VehicleManagementListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "BusinessTravelRequestList":
+                    //差旅报销申请
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/BusinessTravelRequest/BusinessTravelRequestList.html",
+                        factory: BusinessTravelRequestListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "BusinessTravelList":
+                    //差旅报销
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/BusinessTravel/BusinessTravelList.html",
+                        factory: BusinessTravelListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "BusinessPartner":
+                    //业务伙伴信息
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/BusinessPartner/BusinessPartnerList.html",
+                        factory: BusinessPartnerListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "RepaymentRequestList":
+                    //还款申请
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/RepaymentRequest/RepaymentRequestList.html",
+                        factory: RepaymentRequestListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "RepaymentList":
+                    //还款单
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Repayment/RepaymentList.html",
+                        factory: RepaymentListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "MeetingRoomList":
+                    //会议室管理
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/MeetingRoom/MeetingRoomList.html",
+                        factory: MeetingRoomListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "BankList":
+                    //银行信息管理
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Bank/BankList.html",
+                        factory: BankListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "OpenPaymentList":
+                    //待支付订单
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/BacklogList/BacklogList.html",
+                        factory: BacklogListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize("OpenPaymentList");
+                        },
+                        TaskType: "OpenPaymentList"
+                    });
+                    break;
+                case "PettyCashList":
+                    //备用金管理
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/PettyCash/PettyCashList.html",
+                        factory: PettyCashListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "DepleteList":
+                    //消耗管理
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Deplete/DepleteList.html",
+                        factory: DepleteListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "DepleteDetailsList":
+                    //消耗申请
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/DepleteDetails/DepleteDetailsList.html",
+                        factory: DepleteDetailsListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
 
-                    case "HolidayTypeList":
-                        //假期类型
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/HolidayType/HolidayTypeList.html",
-                            factory: HolidayTypeListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "LeaveList":
-                        //请假
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Leave/LeaveList.html",
-                            factory: LeaveListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "TripList":
-                        //出差
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Trip/TripList.html",
-                            factory: TripListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "ExtraWorkList":
-                        //加班
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/ExtraWork/ExtraWorkList.html",
-                            factory: ExtraWorkListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "GooutList":
-                        //外出
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Goout/GooutList.html",
-                            factory: GooutListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "HolidayScheduleList":
-                        //公休时间表
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/HolidaySchedule/HolidayScheduleList.html",
-                            factory: HolidayScheduleListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "WorkRecordList":
-                        //公休时间表
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/WorkRecord/WorkRecordList.html",
-                            factory: WorkRecordListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "EmployeeList":
-                        //人员主数据
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Employee/EmployeeList.html",
-                            factory: EmployeeListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "ScheduleList":
-                        //人员主数据
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Schedule/ScheduleList.html",
-                            factory: ScheduleListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "AccountingCompanyList":
-                        //人员主数据
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/AccountingCompany/AccountingCompanyList.html",
-                            factory: AccountingCompanyListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "PrintTemplateList":
-                        //打印
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/PrintReport/PrintReportList.html",
-                            factory: PrintReportListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "WMTemplateList":
-                        //打印
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/WMTemplate/WMTemplateList.html",
-                            factory: WMTemplateListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "HolidayDelayList":
-                        //年假延期
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/HolidayDelay/HolidayDelayList.html",
-                            factory: HolidayDelayListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "StaffContractList":
-                        //人事合同
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/StaffContract/StaffContractList.html",
-                            factory: StaffContractListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "ContractList":
-                        //合同
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Contract/ContractList.html",
-                            factory: ContractListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "NoticeList":
-                        //公告/通知
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Notice/NoticeList.html",
-                            factory: NoticeListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "PunishList":
-                        //处罚
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/Punish/PunishList.html",
-                            factory: PunishListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "RecruitRequestList":
-                        //转正
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/RecruitRequest/RecruitRequestList.html",
-                            factory: RecruitRequestListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "SalaryAdjustList":
-                        //薪资调整
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/SalaryAdjust/SalaryAdjustList.html",
-                            factory: SalaryAdjustListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                    case "StaffTransferList":
-                        //薪资调整
-                        app.register({
-                            modelId: modelId,
-                            modelType: ModelCode,
-                            htmlURL: "Views/StaffTransfer/StaffTransferList.html",
-                            factory: StaffTransferListViewModel,
-                            initialize: function (mySelf) {
-                                mySelf.initialize();
-                            }
-                        });
-                        break;
-                        
-                    default:
-                        app.message("正在建设中……");
-                        return;
-                }
-            };
+                case "HolidayTypeList":
+                    //假期类型
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HolidayType/HolidayTypeList.html",
+                        factory: HolidayTypeListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "LeaveList":
+                    //请假
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Leave/LeaveList.html",
+                        factory: LeaveListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "TripList":
+                    //出差
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Trip/TripList.html",
+                        factory: TripListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "ExtraWorkList":
+                    //加班
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/ExtraWork/ExtraWorkList.html",
+                        factory: ExtraWorkListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "GooutList":
+                    //外出
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Goout/GooutList.html",
+                        factory: GooutListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "HolidayScheduleList":
+                    //公休时间表
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HolidaySchedule/HolidayScheduleList.html",
+                        factory: HolidayScheduleListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "WorkRecordList":
+                    //公休时间表
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/WorkRecord/WorkRecordList.html",
+                        factory: WorkRecordListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "EmployeeList":
+                    //人员主数据
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Employee/EmployeeList.html",
+                        factory: EmployeeListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "ScheduleList":
+                    //人员主数据
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Schedule/ScheduleList.html",
+                        factory: ScheduleListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "AccountingCompanyList":
+                    //人员主数据
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/AccountingCompany/AccountingCompanyList.html",
+                        factory: AccountingCompanyListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "PrintTemplateList":
+                    //打印
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/PrintReport/PrintReportList.html",
+                        factory: PrintReportListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "WMTemplateList":
+                    //打印
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/WMTemplate/WMTemplateList.html",
+                        factory: WMTemplateListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "HolidayDelayList":
+                    //年假延期
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/HolidayDelay/HolidayDelayList.html",
+                        factory: HolidayDelayListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "StaffContractList":
+                    //人事合同
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/StaffContract/StaffContractList.html",
+                        factory: StaffContractListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "ContractList":
+                    //合同
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Contract/ContractList.html",
+                        factory: ContractListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "NoticeList":
+                    //公告/通知
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Notice/NoticeList.html",
+                        factory: NoticeListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "PunishList":
+                    //处罚
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Punish/PunishList.html",
+                        factory: PunishListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "RecruitRequestList":
+                    //转正
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/RecruitRequest/RecruitRequestList.html",
+                        factory: RecruitRequestListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "SalaryAdjustList":
+                    //薪资调整
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/SalaryAdjust/SalaryAdjustList.html",
+                        factory: SalaryAdjustListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "StaffTransferList":
+                    //薪资调整
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/StaffTransfer/StaffTransferList.html",
+                        factory: StaffTransferListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "AttendanceRecord":
+                    //考勤表
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/AttendanceRecord/AttendanceRecord.html",
+                        factory: AttendanceRecordViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+
+
+                default:
+                    app.message("正在建设中……");
+                    return;
+            }
         };
-    }
+    };
+}
 );
