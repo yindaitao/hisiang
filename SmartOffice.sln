@@ -124,6 +124,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF
 		DataStructures\Views\Backlog.xml = DataStructures\Views\Backlog.xml
 		DataStructures\Views\JournalEntry.sql = DataStructures\Views\JournalEntry.sql
 		DataStructures\Views\JournalEntry.xml = DataStructures\Views\JournalEntry.xml
+		DataStructures\Views\sql.sql = DataStructures\Views\sql.sql
 		DataStructures\Views\TaskList.sql = DataStructures\Views\TaskList.sql
 		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
 		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml

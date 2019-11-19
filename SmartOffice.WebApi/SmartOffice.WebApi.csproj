@@ -753,6 +753,9 @@
     <Content Include="Views\WMTemplate\WMTemplateList.html" />
     <Content Include="Views\WMTemplate\WMTemplateListViewModel.js" />
     <Content Include="Views\WMTemplate\WMTemplateViewModel.js" />
+    <Content Include="Views\AttendanceRecord\AttendanceRecord.css" />
+    <Content Include="Views\AttendanceRecord\AttendanceRecord.html" />
+    <Content Include="Views\AttendanceRecord\AttendanceRecordViewModel.js" />
     <Content Include="Views\WorkRecord\WorkRecord.css" />
     <Content Include="Views\WorkRecord\WorkRecordList.html" />
     <Content Include="Views\WorkRecord\WorkRecordListViewModel.js" />

@@ -58,7 +58,10 @@ define(['Enumerator', 'WorkRecordModel'],
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions
-                        }
+                        },
+                        Sorts: [
+                            { FieldName: "DocEntry", type: "Descending" }
+                        ]
                     });
 
                 } catch (e) {
