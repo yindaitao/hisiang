@@ -169,7 +169,7 @@ define(['Enumerator', 'EmployeeModel', 'EmployeeViewModel'],
                     self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
                     self.EmployeeListGridView.dataLoading({
-                        url: "api/Employee/GetEmployees",
+                        url: "api/Employee/GetRecords",
                         model: myEmployeeModel.Employee,
                         models: self.EmployeeList,
                         data: {
