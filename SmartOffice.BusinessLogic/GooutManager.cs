@@ -25,9 +25,9 @@ namespace SmartOffice.BusinessLogic
         {
             try
             {
-                flowEntity.BusinessObjectName = "ExtraWork";
-                flowEntity.BusinessObjectType = "ExtraWorkViewModel";
-                flowEntity.BusienssObjectHtml = "Views/ExtraWork/ExtraWork.html";
+                flowEntity.BusinessObjectName = "Goout";
+                flowEntity.BusinessObjectType = "GooutViewModel";
+                flowEntity.BusienssObjectHtml = "Views/Goout/Goout.html";
 
                 var GooutType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emGooutType), entity.GooutType);
                 var GooutHoursText = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emLeaveDate), entity.GooutHoursText);
