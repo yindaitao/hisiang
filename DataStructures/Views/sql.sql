@@ -366,10 +366,10 @@ Begin
 			) Leave		
 			,(
 				select SUM((ISNULL(Case tt0.GooutHoursText 
-									When 'H' Then GooutHoursText
-									When 'D' Then GooutHoursText * tt2.Day
-									When 'W' Then GooutHoursText * tt2.Day * tt2.Week
-									When 'M' Then GooutHoursText * tt2.Day * tt2.Month
+									When 'H' Then Hours
+									When 'D' Then Hours * tt2.Day
+									When 'W' Then Hours * tt2.Day * tt2.Week
+									When 'M' Then Hours * tt2.Day * tt2.Month
 								End,0)/tt2.Day)) [Days]
 				from Goout tt0
 					LEFT JOIN Initialize tT2 On tT0.CompanyId = tT2.CompanyId

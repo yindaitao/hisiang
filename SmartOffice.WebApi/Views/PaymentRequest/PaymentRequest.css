@@ -1,0 +1,25 @@
+﻿
+.PaymentRequestList {
+    width: 850px;
+}
+
+.PaymentRequestList-gridview {
+    height: 500px;
+}
+
+.PaymentRequest-frame {
+    width: 950px;
+}
+
+.PaymentRequestLines-gridview {
+    height: 150px;
+}
+
+.PaymentRequestStatements-gridview {
+    height: 150px;
+}
+
+.PaymentRequestImage {
+    height: 92px !important;
+    width: 92px !important;
+}

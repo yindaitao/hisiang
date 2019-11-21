@@ -201,6 +201,12 @@
     <Compile Include="Notice\Notice.cs" />
     <Compile Include="Notice\NoticeLine.cs" />
     <Compile Include="Notice\NoticeLines.cs" />
+    <Compile Include="PaymentRequest\IPaymentRequest.cs" />
+    <Compile Include="PaymentRequest\IPaymentRequestDividingLine.cs" />
+    <Compile Include="PaymentRequest\IPaymentRequestDividingLines.cs" />
+    <Compile Include="PaymentRequest\PaymentRequest.cs" />
+    <Compile Include="PaymentRequest\PaymentRequestDividingLine.cs" />
+    <Compile Include="PaymentRequest\PaymentRequestDividingLines.cs" />
     <Compile Include="PettyCashDetails\IPettyCashDetails.cs" />
     <Compile Include="PettyCashDetails\PettyCashDetails.cs" />
     <Compile Include="PettyCash\IPettyCash.cs" />

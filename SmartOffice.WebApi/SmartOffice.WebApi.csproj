@@ -329,10 +329,16 @@
     <Content Include="Views\JournalEntry\JournalEntryViewModel.js" />
     <Content Include="Views\Models\EmployeeModel.js" />
     <Content Include="Views\Models\JournalEntryModel.js" />
+    <Content Include="Views\Models\PaymentRequestModel.js" />
     <Content Include="Views\Models\PunishModel.js" />
     <Content Include="Views\Models\RecruitRequestModel.js" />
     <Content Include="Views\Models\SalaryAdjustModel.js" />
     <Content Include="Views\Models\StaffTransferModel.js" />
+    <Content Include="Views\PaymentRequest\PaymentRequest.css" />
+    <Content Include="Views\PaymentRequest\PaymentRequest.html" />
+    <Content Include="Views\PaymentRequest\PaymentRequestList.html" />
+    <Content Include="Views\PaymentRequest\PaymentRequestListViewModel.js" />
+    <Content Include="Views\PaymentRequest\PaymentRequestViewModel.js" />
     <Content Include="Views\StaffTransfer\StaffTransfer.css" />
     <Content Include="Views\StaffTransfer\StaffTransfer.html" />
     <Content Include="Views\StaffTransfer\StaffTransferList.html" />
@@ -769,6 +775,7 @@
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\JournalEntryController.cs" />
     <Compile Include="Controllers\CommonController.cs" />
+    <Compile Include="Controllers\PaymentRequestController.cs" />
     <Compile Include="Controllers\StaffTransferController.cs" />
     <Compile Include="Controllers\SalaryAdjustController.cs" />
     <Compile Include="Controllers\RecruitRequestController.cs" />
