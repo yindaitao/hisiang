@@ -303,7 +303,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Hours"); }
             set { this.SetPropertyValue<System.Decimal>("Hours", value); }
         }
-        
+
+        /// <summary>
+        /// 加班时长文字
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ExtraWorkHoursText", DbType = typeof(String), DefaultValue = "H")]
+        public Enumerator.emExtraWorkDate ExtraWorkHoursText
+        {
+            get { return this.GetPropertyValue<Enumerator.emExtraWorkDate>("ExtraWorkHoursText"); }
+            set { this.SetPropertyValue<Enumerator.emExtraWorkDate>("ExtraWorkHoursText", value); }
+        }
+
         /// <summary>
         /// 加班事由
         /// </summary>

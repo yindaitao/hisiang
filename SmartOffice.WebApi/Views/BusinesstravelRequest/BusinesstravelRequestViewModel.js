@@ -1735,17 +1735,17 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     conds = conditions;
                                 }
                                 var args = {
-                                    url: "api/User/GetUsers",
+                                    url: "api/Employee/GetRecords",
                                     isSingle: true,
                                     title: "选择分摊人员",
                                     searchField: "名称",
-                                    primaryKey: "UserName",
+                                    primaryKey: "EmployeeName",
                                     init: {
                                         fields: [
-                                            { name: "UserName", description: "人员名称", width: 100 },
+                                            { name: "EmployeeName", description: "人员名称", width: 100 },
                                             { name: "OrganizationName", description: "部门名称", width: 100 },
                                             { name: "OrganizationCode", description: "部门编码", width: 100 },
-                                            { name: "UserId", description: "人员编码", width: 80 },
+                                            { name: "EmployeeId", description: "人员编码", width: 80 },
                                             //{ name: "CompanyId", description: "公司编码", width: 100 },
                                             //{ name: "CompanyName", description: "公司名称", width: 100 }
                                         ]
@@ -1753,8 +1753,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     model: function (entity) {
                                         var myself = this;
                                         myself.Choosed = ko.observable(false);
-                                        myself.UserId = ko.observable(entity.UserId);
-                                        myself.UserName = ko.observable(entity.UserName);
+                                        myself.EmployeeId = ko.observable(entity.EmployeeId);
+                                        myself.EmployeeName = ko.observable(entity.EmployeeName);
                                         myself.OrganizationCode = ko.observable(entity.OrganizationCode);
                                         myself.OrganizationName = ko.observable(entity.OrganizationName);
                                         //myself.CompanyId = ko.observable(entity.CompanyId);
@@ -1765,15 +1765,15 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                         Conditions: conds
                                     },
                                     selectedCallBack: function (selectedData) {
-                                        line.UserId(selectedData.UserId);
-                                        line.UserName(selectedData.UserName);
+                                        line.EmployeeId(selectedData.EmployeeId);
+                                        line.EmployeeName(selectedData.EmployeeName);
                                         line.InvOrganizationCode(selectedData.OrganizationCode);
                                         line.InvOrganizationName(selectedData.OrganizationName);
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            line.UserId(null);
-                                            line.UserName(null);
+                                            line.EmployeeId(null);
+                                            line.EmployeeName(null);
                                             line.InvOrganizationCode(null);
                                             line.InvOrganizationName(null);
                                         }
@@ -1789,8 +1789,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         self.changeUserEvent = function (line, value) {
                             try {
                                 if (Common.Utilities.isEmpty(value)) {
-                                    line.UserId(null);
-                                    line.UserName(null);
+                                    line.EmployeeId(null);
+                                    line.EmployeeName(null);
                                     line.InvOrganizationCode(null);
                                     line.InvOrganizationName(null);
                                     return;
@@ -1808,19 +1808,19 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                         Conditions: conditions,
                                     },
                                 };
-                                var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
+                                var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
                                     if (response.RecordCount === 1) {
-                                        line.UserId(response.data[0].UserId);
-                                        line.UserName(response.data[0].UserName);
+                                        line.EmployeeId(response.data[0].EmployeeId);
+                                        line.EmployeeName(response.data[0].EmployeeName);
                                         line.InvOrganizationCode(response.data[0].OrganizationCode);
                                         line.InvOrganizationName(response.data[0].OrganizationName);
                                     } else {
                                         self.selectUserEvent(line, conditions);
                                     }
                                 } else {
-                                    line.UserId(null);
-                                    line.UserName(null);
+                                    line.EmployeeId(null);
+                                    line.EmployeeName(null);
                                     line.InvOrganizationCode(null);
                                     line.InvOrganizationName(null);
                                     app.message("您输入的值不存在，请重新输入");

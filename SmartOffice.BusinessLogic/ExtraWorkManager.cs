@@ -30,12 +30,12 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.BusienssObjectHtml = "Views/ExtraWork/ExtraWork.html";
 
                 var ExtraWorkType = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emExtraWorkType), entity.ExtraWorkType);
-
+                var ExtraWorkHoursText = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emExtraWorkDate), entity.ExtraWorkHoursText);
                 var content = $@"加班申请
 单据编号：{entity.DocEntry}
 加班类型：{ExtraWorkType}
 开始时间：{entity.BeginDate.ToString("yyyy-MM-dd")} 结束时间{entity.EndDate.ToString("yyyy-MM-dd")}
-加班时长：{entity.Hours}小时
+加班时长：{entity.Hours} {ExtraWorkHoursText}
 加班事由：{entity.Cause}
 备注：{entity.Remarks}
 ";

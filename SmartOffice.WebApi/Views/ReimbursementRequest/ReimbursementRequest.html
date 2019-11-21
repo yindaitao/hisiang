@@ -485,16 +485,7 @@
                                                     <tbody data-bind="foreach:ReimbursementRequest.ReimbursementRequestDividingLines">
                                                         <tr>
                                                             <td width="30" data-bind="text:$index()+1"></td>
-                                                            <td width="120">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-InvOrganizationName-'+($index()+1)
-                                                                                   ,bindField:$data.InvOrganizationName
-                                                                                   ,bindTitle:'选择部门'
-                                                                                   ,selectEvent:$parent.selectLineDepartmentEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeLineDepartmentEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false
-                                                                                   ">
-                                                                </my-inputselectbox>
-                                                            </td>
+                                                            <td width="120" data-bind="text:InvOrganizationName"></td>
                                                             <td width="120">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
                                                                                    ,bindField:$data.EmployeeName

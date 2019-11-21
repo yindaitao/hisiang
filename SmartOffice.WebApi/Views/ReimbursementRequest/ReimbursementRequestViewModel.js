@@ -1912,6 +1912,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     {
                         //选择部门
                         self.selectLineDepartmentEvent = function (obj) {
+                            debugger
                             try {
                                 app.loading(true);
                                 var treeId = "#" + self.modelId + "-Organizationtree";
@@ -1928,7 +1929,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         LoadChildren: "NoLoad",
                                         Conditions: [
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: obj.InvCompanyCode() },
+                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: obj.InvCompanyId() },
                                         ],
                                     },
                                 };
@@ -2015,15 +2016,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         Conditions: conds
                                     },
                                     selectedCallBack: function (selectedData) {
-                                        line.UserId(selectedData.EmployeeId);
-                                        line.UserName(selectedData.EmployeeName);
+                                        line.EmployeeId(selectedData.EmployeeId);
+                                        line.EmployeeName(selectedData.EmployeeName);
                                         line.InvOrganizationCode(selectedData.OrganizationCode);
                                         line.InvOrganizationName(selectedData.OrganizationName);
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            line.UserId(null);
-                                            line.UserName(null);
+                                            line.EmployeeId(null);
+                                            line.EmployeeName(null);
                                             line.InvOrganizationCode(null);
                                             line.InvOrganizationName(null);
                                         }
@@ -2039,8 +2040,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         self.changeUserEvent = function (line, value) {
                             try {
                                 if (Common.Utilities.isEmpty(value)) {
-                                    line.UserId(null);
-                                    line.UserName(null);
+                                    line.EmployeeId(null);
+                                    line.EmployeeName(null);
                                     line.InvOrganizationCode(null);
                                     line.InvOrganizationName(null);
                                     return;
@@ -2061,16 +2062,16 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
                                     if (response.RecordCount === 1) {
-                                        line.UserId(response.data[0].EmployeeId);
-                                        line.UserName(response.data[0].EmployeeName);
+                                        line.EmployeeId(response.data[0].EmployeeId);
+                                        line.EmployeeName(response.data[0].EmployeeName);
                                         line.InvOrganizationCode(response.data[0].OrganizationCode);
                                         line.InvOrganizationName(response.data[0].OrganizationName);
                                     } else {
                                         self.selectUserEvent(line, conditions);
                                     }
                                 } else {
-                                    line.UserId(null);
-                                    line.UserName(null);
+                                    line.EmployeeId(null);
+                                    line.EmployeeName(null);
                                     line.InvOrganizationCode(null);
                                     line.InvOrganizationName(null);
                                     app.message("您输入的值不存在，请重新输入");
