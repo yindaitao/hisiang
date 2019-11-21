@@ -429,6 +429,126 @@ define([], function () {
 					}
 				}
 			}, self.CheckType);
+			
+			//考勤打卡类型依据
+			self.AttendanceAccording = ko.observable(entity.AttendanceAccording);
+			self.AttendanceAccording.subscribe(function (oldValue) {
+				//todo
+			}, self.AttendanceAccording, "beforeChange");
+			self.AttendanceAccording.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AttendanceAccording);
+			
+			//当前排班纬度
+			self.ScheduleLat = ko.observable(entity.ScheduleLat);
+			self.ScheduleLat.subscribe(function (oldValue) {
+				//todo
+			}, self.ScheduleLat, "beforeChange");
+			self.ScheduleLat.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ScheduleLat);
+			
+			//当前排班经度
+			self.ScheduleLng = ko.observable(entity.ScheduleLng);
+			self.ScheduleLng.subscribe(function (oldValue) {
+				//todo
+			}, self.ScheduleLng, "beforeChange");
+			self.ScheduleLng.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ScheduleLng);
+			
+			//当前排班限制半径
+			self.ScheduleLmt = ko.observable(entity.ScheduleLmt);
+			self.ScheduleLmt.subscribe(function (oldValue) {
+				//todo
+			}, self.ScheduleLmt, "beforeChange");
+			self.ScheduleLmt.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ScheduleLmt);
+			
+			//当前纬度
+			self.CurentLat = ko.observable(entity.CurentLat);
+			self.CurentLat.subscribe(function (oldValue) {
+				//todo
+			}, self.CurentLat, "beforeChange");
+			self.CurentLat.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CurentLat);
+			
+			//当前经度
+			self.CurentLng = ko.observable(entity.CurentLng);
+			self.CurentLng.subscribe(function (oldValue) {
+				//todo
+			}, self.CurentLng, "beforeChange");
+			self.CurentLng.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CurentLng);
+			
+			//距中心点距离
+			self.DistanceToAim = ko.observable(entity.DistanceToAim);
+			self.DistanceToAim.subscribe(function (oldValue) {
+				//todo
+			}, self.DistanceToAim, "beforeChange");
+			self.DistanceToAim.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DistanceToAim);
+			
+			//Wifi打卡时是否有效
+			self.RecordIsEffective = ko.observable(entity.RecordIsEffective);
+			self.RecordIsEffective.subscribe(function (oldValue) {
+				//todo
+			}, self.RecordIsEffective, "beforeChange");
+			self.RecordIsEffective.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.RecordIsEffective);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

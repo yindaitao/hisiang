@@ -416,4 +416,9 @@ var Enumerator = {
         { Code: "RestDay", Name: "休息日" },
         { Code: "Holiday", Name: "节假日" }
     ]),
+    //打卡所按分类
+    emAttendanceAccording: ko.observableArray([
+        { Code: "Wifi", Name: "锁定Wifi打卡" },
+        { Code: "LatLng", Name: "锁定经纬度打卡" }
+    ]),
 }

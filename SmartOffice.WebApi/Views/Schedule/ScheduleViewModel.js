@@ -4,10 +4,10 @@
     paths: {
         Enumerator: "Common/Enumerator",
         ScheduleModel: "Views/Models/ScheduleModel",
-        ScheduleListViewModel:"/Views/Models/ScheduleListViewModel"
+        ScheduleListViewModel: "/Views/Models/ScheduleListViewModel"
     }
 });
-define(['Enumerator', 'ScheduleModel','ScheduleListViewModel'],
+define(['Enumerator', 'ScheduleModel', 'ScheduleListViewModel'],
     function (Enumerator, ScheduleModel, ScheduleListViewModel) {
         var ScheduleViewModel = function (app, options) {
             var self = this;
@@ -196,6 +196,7 @@ define(['Enumerator', 'ScheduleModel','ScheduleListViewModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
+
                         if (Common.Utilities.isEmpty(self.Schedule.ScheduleName())) {
                             app.message("请输入排班编号");
                             return false;
@@ -203,6 +204,30 @@ define(['Enumerator', 'ScheduleModel','ScheduleListViewModel'],
                         if (Common.Utilities.isEmpty(self.Schedule.ScheduleCode())) {
                             app.message("请输入排班名称");
                             return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.Schedule.AttendanceAccording())) {
+                            app.message("请选择考勤打卡方式");
+                            return false;
+                        }
+                        if (self.Schedule.AttendanceAccording() === "LatLng") {
+                            if (Common.Utilities.isEmpty(self.Schedule.Longitude())) {
+                                app.message("请输入经度");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.Schedule.Latitude())) {
+                                app.message("请输入纬度");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.Schedule.LimitRadius()) || parseFloat(self.Schedule.LimitRadius()) <= 0 || parseFloat(self.Schedule.LimitRadius()).toString() === 'NaN') {
+                                app.message("请输入有效限制半径，可以为小数");
+                                return false;
+                            }
+                        }
+                        if (self.Schedule.AttendanceAccording() === "Wifi") {
+                            if (Common.Utilities.isEmpty(self.Schedule.WifiMac())) {
+                                app.message("请输入路由器MAC地址");
+                                return false;
+                            }
                         }
                         Common.Utilities.ajax("api/Schedule/Save", ko.toJSON(self.Schedule),
                             //执行成功
@@ -238,7 +263,7 @@ define(['Enumerator', 'ScheduleModel','ScheduleListViewModel'],
                         app.message(e);
                     }
                 };
-                
+
                 //添加事件
                 self.newEvent = function () {
                     try {
@@ -302,7 +327,7 @@ define(['Enumerator', 'ScheduleModel','ScheduleListViewModel'],
                                 },
                                 model: function (branch) {
                                     var myself = this;
-                                    myself.Choosed = ko.observable(false); 
+                                    myself.Choosed = ko.observable(false);
                                     myself.CompanyId = ko.observable(branch.CompanyId);
                                     myself.OrganizationCode = ko.observable(branch.OrganizationCode);
                                     myself.CompanyName = ko.observable(branch.CompanyName);

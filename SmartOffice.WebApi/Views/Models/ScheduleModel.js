@@ -142,67 +142,67 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-            }, self.UserName);
-
-            //公司编号
-            self.CompanyId = ko.observable(entity.CompanyId);
-            self.CompanyId.subscribe(function (oldValue) {
-                //todo
-            }, self.CompanyId, "beforeChange");
-            self.CompanyId.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.CompanyId);
-
-            //公司名称
-            self.CompanyName = ko.observable(entity.CompanyName);
-            self.CompanyName.subscribe(function (oldValue) {
-                //todo
-            }, self.CompanyName, "beforeChange");
-            self.CompanyName.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.CompanyName);
-
-            //部门编号
-            self.OrganizationCode = ko.observable(entity.OrganizationCode);
-            self.OrganizationCode.subscribe(function (oldValue) {
-                //todo
-            }, self.OrganizationCode, "beforeChange");
-            self.OrganizationCode.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.OrganizationCode);
-
-            //部门名称
-            self.OrganizationName = ko.observable(entity.OrganizationName);
-            self.OrganizationName.subscribe(function (oldValue) {
-                //todo
-            }, self.OrganizationName, "beforeChange");
-            self.OrganizationName.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.OrganizationName);
+			}, self.UserName);
+			
+			//公司编码
+			self.CompanyId = ko.observable(entity.CompanyId);
+			self.CompanyId.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyId, "beforeChange");
+			self.CompanyId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyId);
+			
+			//公司名称
+			self.CompanyName = ko.observable(entity.CompanyName);
+			self.CompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyName, "beforeChange");
+			self.CompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyName);
+			
+			//部门编码
+			self.OrganizationCode = ko.observable(entity.OrganizationCode);
+			self.OrganizationCode.subscribe(function (oldValue) {
+				//todo
+			}, self.OrganizationCode, "beforeChange");
+			self.OrganizationCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OrganizationCode);
+			
+			//部门名称
+			self.OrganizationName = ko.observable(entity.OrganizationName);
+			self.OrganizationName.subscribe(function (oldValue) {
+				//todo
+			}, self.OrganizationName, "beforeChange");
+			self.OrganizationName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.OrganizationName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -652,6 +652,81 @@ define([], function () {
 					}
 				}
 			}, self.SecondLatestOffTime);
+			
+			//考勤依据
+			self.AttendanceAccording = ko.observable(entity.AttendanceAccording);
+			self.AttendanceAccording.subscribe(function (oldValue) {
+				//todo
+			}, self.AttendanceAccording, "beforeChange");
+			self.AttendanceAccording.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AttendanceAccording);
+			
+			//WifiMac地址
+			self.WifiMac = ko.observable(entity.WifiMac);
+			self.WifiMac.subscribe(function (oldValue) {
+				//todo
+			}, self.WifiMac, "beforeChange");
+			self.WifiMac.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.WifiMac);
+			
+			//经度
+			self.Longitude = ko.observable(entity.Longitude);
+			self.Longitude.subscribe(function (oldValue) {
+				//todo
+			}, self.Longitude, "beforeChange");
+			self.Longitude.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Longitude);
+			
+			//纬度
+			self.Latitude = ko.observable(entity.Latitude);
+			self.Latitude.subscribe(function (oldValue) {
+				//todo
+			}, self.Latitude, "beforeChange");
+			self.Latitude.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Latitude);
+			
+			//限制半径
+			self.LimitRadius = ko.observable(entity.LimitRadius);
+			self.LimitRadius.subscribe(function (oldValue) {
+				//todo
+			}, self.LimitRadius, "beforeChange");
+			self.LimitRadius.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.LimitRadius);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

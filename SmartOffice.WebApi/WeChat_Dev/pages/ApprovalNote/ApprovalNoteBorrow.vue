@@ -1,0 +1,536 @@
+<template>
+	<view>
+		<custom>审批:{{requestType}}</custom>
+		<view class="bg-white padding" v-if="itemApprovalNote.ApproveStatus==='Pending'&&thisUserId===itemApprovalNote.CreatorId+''">
+			<view class="cu-form-group">
+				<textarea data-placeholder="在此输入审批意见" maxlength="-1" :disabled="modalName!=null" placeholder-class='placeholder'
+				 :class="textareaAValue?'value':''" @input="textareaAInput"></textarea>
+			</view>
+		</view>
+		<view class="cu-bar bg-white solid-bottom solid-top" v-if="itemApprovalNote.ApproveStatus==='Pending'&&thisUserId===itemApprovalNote.CreatorId+''">
+			<view class="action">
+				<text class="icon-title text-orange"></text> 审批操作
+			</view>
+			<view class="action">
+				<button class='cu-btn bg-red shadow' @click="actionClick('R',$event)">拒绝</button>
+				<button class='cu-btn bg-green shadow margin-left-sm' @click="actionClick('A',$event)">通过</button>
+			</view>
+		</view>
+
+		<view>
+			<!-- <view class="cu-tag round bg-olive light">电影</view>
+			<view class="cu-tag round bg-blue light">旅行</view> -->
+			<view class="cu-bar bg-white solid-bottom solid-top">
+				<view class="action">
+					<text class="icon-title text-orange"></text> 单据信息<text class="cu-tag round bg-orange text-white shadow" v-if="itemOption.ApprovalCount>1">财务作废{{itemOption.ApprovalCount}}次审批</text>
+				</view>
+				<view class="action">
+					<button class='cu-btn bg-gray icon' @click="showhide(1,$event)"><text :class="[isShow1?'icon-fold':'icon-unfold']"></text></button>
+				</view>
+			</view>
+			<view class="cu-list menu sm-border" v-if="isShow1">
+				<view class="cu-item">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">申请人/单号</text>
+					</view>
+					<view class="action">
+						<view class="cu-tag round bg-olive light">{{itemOption.Creator}}</view>
+						<view class="cu-tag round bg-orange light">{{itemOption.DocEntry}}</view>
+					</view>
+				</view>
+				<view class="cu-item">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">所属公司</text>
+					</view>
+					<view class="action">
+						{{itemOption.InvCompanyName}}
+					</view>
+				</view>
+				<view class="cu-item">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">所属部门</text>
+					</view>
+					<view class="action">
+						{{itemOption.InvOrganizationName}}
+					</view>
+				</view>
+				<view class="cu-item">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">费用类型</text>
+					</view>
+					<view class="action">
+						{{itemOption.CostTypeName}}
+						<view class="cu-tag round bg-blue light" v-if="itemOption.CostTypeCode==='QCFY'">{{itemOption.VehicleManagementName}}</view>
+					</view>
+				</view>
+				<view class="cu-item" v-if="false">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">报销类型</text>
+					</view>
+					<view class="action" v-if="itemOption.ItemType==='Person'">
+						私人费用
+					</view>
+					<view class="action" v-if="itemOption.ItemType==='Share'">
+						分摊费用
+						<view class="cu-tag round bg-blue light">{{itemOption.FenTanType}}</view>
+					</view>
+					<view class="action" v-if="itemOption.ItemType==='Other'">
+						部门费用
+					</view>
+				</view>
+				<view class="cu-item" v-if="false">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">收款公司</text>
+					</view>
+					<view class="action">
+						{{itemOption.CompanyName}}
+					</view>
+				</view>
+				<view class="cu-item">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">借款金额</text>
+					</view>
+					<view class="action">
+						{{itemOption.Amount}}
+					</view>
+				</view>
+				<view class="cu-item">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">预计还款日</text>
+					</view>
+					<view class="action">
+						{{itemOption.BackDate}}
+					</view>
+				</view>
+
+				<view class="cu-item" v-if="itemOption.IsRepaymentBorrow==='Yes'">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">预借金额</text>
+					</view>
+					<view class="action">
+						{{itemOption.BorrowAmount}}
+					</view>
+				</view>
+				<view class="cu-item" v-if="itemOption.IsRepaymentBorrow==='Yes'">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">补领金额</text>
+					</view>
+					<view class="action">
+						{{itemOption.ReceiveAmount}}
+					</view>
+				</view>
+				<view class="cu-item" v-if="itemOption.IsRepaymentBorrow==='Yes'">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">冲销总额</text>
+					</view>
+					<view class="action">
+						{{itemOption.RepaymentAmount}}
+					</view>
+				</view>
+				<view class="cu-item">
+					<view class="content">
+						<text class="cuIcon-tagfill text-red  margin-right-xs"></text>
+						<text class="text-grey">备注</text>
+					</view>
+					<view class="action">
+						{{itemOption.Remarks}}
+					</view>
+				</view>
+			</view>
+			<!-- 单据明细 -->
+			<view class="cu-bar bg-white solid-bottom solid-top" v-if="isShow2View">
+				<view class="action">
+					<text class="icon-title text-orange"></text> 还(冲销)借款明细合计(CNY):{{itemOption.linesRRL}}
+				</view>
+				<view class="action">
+					<button class='cu-btn bg-gray icon' @click="showhide(2,$event)"><text :class="[isShow2?'icon-fold':'icon-unfold']"></text></button>
+				</view>
+			</view>
+			<view class="cu-list menu sm-border" v-if="isShow2">
+				<view class="cu-item" v-for="(item,index) in itemOption.BorrowRequestRepaymentLines" :value="index" :key="index">
+					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
+					<view class="content">
+						<text>单号/类型:</text><text class="bg-gray radius padding-lr-xl">{{item.BDocEntry}}</text><text>{{item.BObjTypeName}}</text><br />
+						<text>还款金额:</text><text class="text">{{item.ARepaymentAmount}}</text>
+					</view>
+				</view>
+			</view>
+			<!-- 分摊明细 -->
+			<view class="cu-bar bg-white solid-bottom solid-top" v-if="isShow3View">
+				<view class="action">
+					<text class="icon-title text-orange"></text> 分摊明细
+				</view>
+				<view class="action">
+					<button class='cu-btn bg-gray icon' @click="showhide(3,$event)"><text :class="[isShow3?'icon-fold':'icon-unfold']"></text></button>
+				</view>
+			</view>
+			<view class="cu-list menu sm-border" v-if="isShow3&&isShow3View">
+				<view class="cu-item" v-for="(item,index) in itemOption.BusinesstravelRequestDividingLines" :value="index" :key="index">
+					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
+					{{item.InvOrganizationName}}【部】/{{item.Amount}}
+					<view v-if="item.UserName!==null&&item.UserName!==''">/{{item.UserName}}</view>
+				</view>
+			</view>
+			<!-- 冲销明细 -->
+			<view class="cu-bar bg-white solid-bottom solid-top" v-if="isShow4View">
+				<view class="action">
+					<text class="icon-title text-orange"></text> 冲销明细
+				</view>
+				<view class="action">
+					<button class='cu-btn bg-gray icon' @click="showhide(4,$event)"><text :class="[isShow4?'icon-fold':'icon-unfold']"></text></button>
+				</view>
+			</view>
+			<view class="cu-list menu sm-border" v-if="isShow4&&isShow4View">
+				<view class="cu-item" v-for="(item,index) in itemOption.BusinesstravelRequestRepaymentLines" :value="index" :key="index">
+					<view class="cu-tag round bg-olive light">{{(index+1)}}</view>
+					{{item.BorrowRequestDocEntry}}/本次冲销{{item.Amount}}(元)
+					<button class='cu-btn bg-green shadow'>查看借款</button>
+				</view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				itemData: 0,
+				itemApprovalNote: {},
+				itemOption: {},
+				requestType: '',
+				isCard: false,
+				modalName: null,
+				textareaAValue: "",
+				isShow1: true,
+				isShow2: false,
+				isShow3: false,
+				isShow4: false,
+				isShow1View: true,
+				isShow2View: false,
+				isShow3View: false,
+				isShow4View: false,
+				thisUserId: ""
+			}
+		},
+		methods: {
+			showhide(type, e) {
+				switch (type) {
+					case 1:
+						this.isShow1 = !this.isShow1;
+						break;
+					case 2:
+						this.isShow2 = !this.isShow2;
+						break;
+					case 3:
+						this.isShow3 = !this.isShow3;
+						break;
+					case 4:
+						this.isShow4 = !this.isShow4;
+						break;
+					default:
+						break;
+				}
+			},
+			textareaAInput(e) {
+				this.textareaAValue = e.detail.value
+			},
+			actionClick(type, e) {
+				var _content = type === 'A' ? '确定同意申请?' : "确定拒绝申请?";
+				var _this = this;
+				uni.showModal({
+					title: '操作提示',
+					content: _content,
+					success: function(succ) {
+						if (succ.confirm) {
+							uni.showLoading({
+								title:'正在提交审批...'
+							})
+							/* 开始提交审批 */
+							_this.itemApprovalNote.UIStatus = "Modify";
+							_this.itemApprovalNote.ApproveStatus = type;
+							_this.itemApprovalNote.ApprovalComments = _this.textareaAValue;
+							_this.itemApprovalNote.Approver = parseInt(uni.getStorageSync('JSUserInfo').UserId);
+							var _$this = _this;
+							_this.$mbservices.Request(_this.$webapi.submitApproveNote, 'POST', _this.itemApprovalNote, function(retsucc) {
+								if (retsucc.data.RecordCount == undefined || retsucc.data.RecordCount <= 0) {
+									uni.showToast({
+										title: '' + retsucc.data
+									})
+									return false;
+								}
+								_this.$mbservices.setIsRefresh(true);
+								uni.showToast({
+									title: '审批成功'
+								});
+								uni.hideLoading();
+							}, function(reterr) {
+								uni.showToast({
+									title: '审批失败:' + reterr.data
+								});
+								uni.hideLoading();
+							})
+							/* 结束提交审批 */
+						}
+					},
+				});
+			},
+			getBorrowRequestBySelfDocEntry(DocEntry) {
+				var _criteria = {
+					type: "Search",
+					Parameter: {
+						Conditions: [{
+							FieldName: "DocEntry",
+							Operation: "EQUAL",
+							ConditionValue: DocEntry
+						}]
+					}
+				};
+				var _this = this;
+				//请求数据
+				_this.$mbservices.Request(_this.$webapi.getItemBorrowRequest, 'POST', _criteria, item => {
+					if (item.data.RecordCount >= 1) {
+						_this.itemOption = item.data.data[0];
+						if (_this.requestType === "普通报销申请") {
+							if (_this.itemOption.ReimbursementRequestDividingLines.length > 0) {
+								_this.isShow3View = true;
+							}
+							if (_this.itemOption.ReimbursementRequestRepaymentLines.length > 0) {
+								_this.isShow4View = true;
+							}
+						}
+						if (_this.requestType === "差旅费报销申请") {
+							if (_this.itemOption.BusinesstravelRequestDividingLines.length > 0) {
+								_this.isShow3View = true;
+							}
+							if (_this.itemOption.BusinesstravelRequestRepaymentLines.length > 0) {
+								_this.isShow4View = true;
+							}
+						}
+						if (_this.itemOption.ObjectType === "BorrowRequest") {
+							_this.itemOption.BorrowRequestRepaymentLines = [];
+							var _ajaxData = {
+								type: "Search",
+								Parameter: {
+									Conditions: [{
+											FieldName: "DocEntry",
+											Operation: "EQUAL",
+											ConditionValue: _this.itemOption.DocEntry,
+											Relationship: "AND"
+										},
+										{
+											FieldName: "BFinalState",
+											Operation: "EQUAL",
+											ConditionValue: "F",
+											Relationship: "AND"
+										}
+									],
+									Sorts: [{
+										FieldName: "DocEntry",
+										type: "Descending"
+									}]
+								}
+							};
+							_this.$mbservices.Request(_this.$webapi.getBorrowRequestRepaymentDetail, 'POST', _ajaxData, _dres => {
+									if (_dres.data.RecordCount > 0) {
+										_this.itemOption.BorrowRequestRepaymentLines = _dres.data.data;
+										if (_this.itemOption.BorrowRequestRepaymentLines.length > 0) {
+											_this.isShow2 = true;
+											_this.isShow2View = true;
+											_this.itemOption.linesRRL = 0;
+											_this.itemOption.BorrowRequestRepaymentLines.forEach((_item_) => {
+												_this.itemOption.linesRRL += _this.$mbservices.isFloat(_item_.ARepaymentAmount) ? parseFloat(_item_
+														.ARepaymentAmount) :
+													0;
+												_item_.ARepaymentAmount = _this.$mbservices.isFloat(_item_.ARepaymentAmount) ? parseFloat(_item_.ARepaymentAmount)
+													.toFixed(2) :
+													'0.00';
+											});
+											_this.itemOption.linesRRL = _this.$mbservices.isFloat(_this.itemOption.linesRRL) ? parseFloat(_this.itemOption
+												.linesRRL).toFixed(2) : '0.00'
+										}
+									}
+								},
+								_derr => {});
+						}
+						if (_this.requestType === "还款申请") {}
+					}
+				}, errItem => {
+
+				})
+			}
+		},
+		onLoad(e) {
+			try {
+				/* uni.showModal({
+					title: '看传值',
+					content: e.data
+				}) */
+				console.log(e)
+				if (!this.$mbservices.isEmpty(e.flag)) {
+					this.getBorrowRequestBySelfDocEntry(e.data);
+					return false;
+				}
+				this.itemData = JSON.parse(e.data);
+				//获取
+			} catch (e) {
+				//TODO handle the exception
+				uni.showToast({
+					title: '获取DocEntry失败',
+					icon: 'none'
+				});
+				return false;
+			}
+			//获取ApprovalNote
+			var criteria = {
+				type: "Search",
+				Parameter: {
+					Conditions: [{
+						FieldName: "DocEntry",
+						Operation: "EQUAL",
+						ConditionValue: this.itemData
+					}]
+				}
+			};
+			var _this = this;
+			this.$mbservices.Request(this.$webapi.getTaskList, "POST", criteria, function(res) {
+				if (parseInt(res.data.RecordCount) >= 1) {
+					_this.itemApprovalNote = res.data.data[0];
+					var requestUrl = "";
+					switch (res.data.data[0].BusinessType) {
+						case "ReimbursementRequest":
+							requestUrl = _this.$webapi.getReimList;
+							_this.requestType = "普通报销申请";
+							break;
+						case "BorrowRequest":
+							requestUrl = _this.$webapi.getItemBorrowRequest;
+							_this.requestType = "借款申请";
+							break;
+						case "BusinesstravelRequest":
+							requestUrl = _this.$webapi.getBusinesstravelRequestItemDetail;
+							_this.requestType = "差旅费报销申请";
+							break;
+						case "RepaymentRequest":
+							requestUrl = _this.$webapi.getRepaymentRequestItemDetail;
+							_this.requestType = "还款申请";
+							break;
+						default:
+							break;
+					}
+
+					if (_this.$mbservices.isEmpty(requestUrl)) {
+						uni.showToast({
+							title: '请求地址有问题',
+							icon: 'none'
+						});
+						return false;
+					}
+					_this.thisUserId = uni.getStorageSync('JSUserInfo').UserId;
+					var _criteria = {
+						type: "Search",
+						Parameter: {
+							Conditions: [{
+								FieldName: "DocEntry",
+								Operation: "EQUAL",
+								ConditionValue: res.data.data[0].BusinessOrderNo
+							}]
+						}
+					};
+					//请求数据
+					_this.$mbservices.Request(requestUrl, 'POST', _criteria, item => {
+						if (item.data.RecordCount >= 1) {
+							_this.itemOption = item.data.data[0];
+							if (_this.requestType === "普通报销申请") {
+								if (_this.itemOption.ReimbursementRequestDividingLines.length > 0) {
+									_this.isShow3View = true;
+								}
+								if (_this.itemOption.ReimbursementRequestRepaymentLines.length > 0) {
+									_this.isShow4View = true;
+								}
+							}
+							if (_this.requestType === "差旅费报销申请") {
+								if (_this.itemOption.BusinesstravelRequestDividingLines.length > 0) {
+									_this.isShow3View = true;
+								}
+								if (_this.itemOption.BusinesstravelRequestRepaymentLines.length > 0) {
+									_this.isShow4View = true;
+								}
+							}
+							if (_this.requestType === "借款申请") {
+								_this.itemOption.BorrowRequestRepaymentLines = [];
+								var _ajaxData = {
+									type: "Search",
+									Parameter: {
+										Conditions: [{
+												FieldName: "DocEntry",
+												Operation: "EQUAL",
+												ConditionValue: _this.itemOption.DocEntry,
+												Relationship: "AND"
+											},
+											{
+												FieldName: "BFinalState",
+												Operation: "EQUAL",
+												ConditionValue: "F",
+												Relationship: "AND"
+											}
+										],
+										Sorts: [{
+											FieldName: "DocEntry",
+											type: "Descending"
+										}]
+									}
+								};
+								_this.$mbservices.Request(_this.$webapi.getBorrowRequestRepaymentDetail, 'POST', _ajaxData, _dres => {
+										if (_dres.data.RecordCount > 0) {
+											_this.itemOption.BorrowRequestRepaymentLines = _dres.data.data;
+											if (_this.itemOption.BorrowRequestRepaymentLines.length > 0) {
+												_this.isShow2 = true;
+												_this.isShow2View = true;
+												_this.itemOption.linesRRL = 0;
+												_this.itemOption.BorrowRequestRepaymentLines.forEach((_item_) => {
+													_this.itemOption.linesRRL += _this.$mbservices.isFloat(_item_.ARepaymentAmount) ? parseFloat(_item_
+															.ARepaymentAmount) :
+														0;
+													_item_.ARepaymentAmount = _this.$mbservices.isFloat(_item_.ARepaymentAmount) ? parseFloat(_item_.ARepaymentAmount)
+														.toFixed(2) :
+														'0.00';
+												});
+												_this.itemOption.linesRRL = _this.$mbservices.isFloat(_this.itemOption.linesRRL) ? parseFloat(_this.itemOption
+													.linesRRL).toFixed(2) : '0.00'
+											}
+										}
+									},
+									_derr => {});
+							}
+							if (_this.requestType === "还款申请") {}
+						}
+					}, errItem => {
+
+					})
+				} else {
+					uni.showToast({
+						title: '获取记录失败ApproveNote',
+						icon: 'none'
+					})
+				}
+			}, function(err) {
+
+			})
+		}
+	}
+</script>
+
+<style>
+
+</style>

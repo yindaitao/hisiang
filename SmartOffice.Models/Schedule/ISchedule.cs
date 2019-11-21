@@ -74,37 +74,62 @@ namespace SmartOffice.Models
         /// <summary>
         /// 第一段标准上班时间
         /// </summary>
-        System.String FirstOnTime { get; set; }
+        System.String  FirstOnTime { get; set; }
         
         /// <summary>
         /// 第一段最晚上班时间
         /// </summary>
-        System.String FirstLatestOnTime { get; set; }
+        System.String  FirstLatestOnTime { get; set; }
         
         /// <summary>
         /// 第一段标准下班时间
         /// </summary>
-        System.String FirstOffTime { get; set; }
+        System.String  FirstOffTime { get; set; }
         
         /// <summary>
         /// 第二段标准上班时间
         /// </summary>
-        System.String SecondOnTime { get; set; }
+        System.String  SecondOnTime { get; set; }
         
         /// <summary>
         /// 第二段最早下班时间
         /// </summary>
-        System.String SecondEarliestOffTime { get; set; }
+        System.String  SecondEarliestOffTime { get; set; }
         
         /// <summary>
         /// 第二段标准下班时间
         /// </summary>
-        System.String SecondOffTime { get; set; }
+        System.String  SecondOffTime { get; set; }
         
         /// <summary>
         /// 第二段最晚下班时间
         /// </summary>
-        System.String SecondLatestOffTime { get; set; }
+        System.String  SecondLatestOffTime { get; set; }
+        
+        /// <summary>
+        /// 考勤依据
+        /// </summary>
+        Enumerator.emAttendanceAccording?  AttendanceAccording { get; set; }
+        
+        /// <summary>
+        /// WifiMac地址
+        /// </summary>
+        System.String  WifiMac { get; set; }
+        
+        /// <summary>
+        /// 经度
+        /// </summary>
+        System.String  Longitude { get; set; }
+        
+        /// <summary>
+        /// 纬度
+        /// </summary>
+        System.String  Latitude { get; set; }
+        
+        /// <summary>
+        /// 限制半径
+        /// </summary>
+        System.Decimal  LimitRadius { get; set; }
         
         #endregion
         #region Collection
