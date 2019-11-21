@@ -887,6 +887,20 @@ namespace SmartOffice
             [Description("年")]
             Year
         }
+        /// <summary>
+        /// 加班时间
+        /// </summary>
+        public enum emExtraWorkDate
+        {
+
+            [Value("H")]
+            [Description("小时")]
+            Hour,
+
+            [Value("D")]
+            [Description("天")]
+            Day
+        }
     }
 }
 

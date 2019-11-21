@@ -65,7 +65,12 @@ namespace SmartOffice.Models
         /// 加班时长
         /// </summary>
         System.Decimal  Hours { get; set; }
-        
+
+        /// <summary>
+        /// 加班时长文字
+        /// </summary>
+        Enumerator.emExtraWorkDate ExtraWorkHoursText { get; set; }
+
         /// <summary>
         /// 加班事由
         /// </summary>
