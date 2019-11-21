@@ -42,6 +42,7 @@
         SalaryAdjustListViewModel: "Views/SalaryAdjust/SalaryAdjustListViewModel",
         StaffTransferListViewModel: "Views/StaffTransfer/StaffTransferListViewModel",
         AttendanceRecordViewModel: "Views/AttendanceRecord/AttendanceRecordViewModel",
+        PaymentRequestListViewModel: "Views/PaymentRequest/PaymentRequestListViewModel",
     }
 });
 define([
@@ -85,6 +86,7 @@ define([
     'SalaryAdjustListViewModel',
     'StaffTransferListViewModel',
     'AttendanceRecordViewModel',
+    'PaymentRequestListViewModel',
     'Views/Common.js'
 
 ], function (
@@ -127,7 +129,8 @@ define([
     RecruitRequestListViewModel,
     SalaryAdjustListViewModel,
     StaffTransferListViewModel,
-    AttendanceRecordViewModel
+    AttendanceRecordViewModel,
+    PaymentRequestListViewModel
 ) {
     return new function () {
         var self = this;
@@ -625,6 +628,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/AttendanceRecord/AttendanceRecord.html",
                         factory: AttendanceRecordViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "PaymentRequestList":
+                    //付款申请
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/PaymentRequest/PaymentRequestList.html",
+                        factory: PaymentRequestListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
