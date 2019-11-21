@@ -1,4 +1,6 @@
-﻿require.config({
+﻿//import { isObject } from "util";
+
+require.config({
     //版本号 => 日期
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
@@ -66,24 +68,6 @@ define(['Enumerator', 'HolidayScheduleModel'],
                 }
             };
 
-            //添加事件
-            self.newEvent = function () {
-                try {
-                    self.HolidayScheduleGridView.addRow({
-                        Year: null,
-                        Name: null,
-                        Date: null,
-                        CreatorId: app.user.userId(),
-                        Creator: app.user.userName(),
-                        CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
-                        Remarks: null,
-                        UIStatus: "New"
-                    });
-                } catch (e) {
-                    app.message(e);
-                }
-            };
-
             //删除事件
             self.deleteEvent = function () {
                 try {
@@ -109,7 +93,7 @@ define(['Enumerator', 'HolidayScheduleModel'],
                             }
                         }
                     });
-                  
+
                 } catch (e) {
                     app.message(e);
                 }
@@ -210,6 +194,54 @@ define(['Enumerator', 'HolidayScheduleModel'],
                     app.message(e);
                 }
             };
+
+            //导入公休时间数据
+            self.newEvent = function () {
+                try {
+                    var date = new Date();
+                    var year = date.getFullYear();
+                    $.ajax("https://www.mxnzp.com/api/holiday/list/year/" + year, {
+                        type: "GET"
+                    }).done(function (onlineUserList) {
+                        for (var i in onlineUserList.data) {
+                            for (var j in onlineUserList.data[i]) {
+                                for (var n in onlineUserList.data[i][j]) {
+                                    if (typeof (onlineUserList.data[i][j][n]) === 'object') {
+                                        if (onlineUserList.data[i][j][n].typeDes !== '工作日') {
+                                            var ScheduleType = "";
+                                            if (onlineUserList.data[i][j][n].typeDes !== '休息日') {
+                                                ScheduleType = "Holiday";
+                                            } else {
+                                                ScheduleType = "RestDay";
+                                            }
+                                            self.HolidayScheduleGridView.addRow({
+                                                Year: year,
+                                                Name: onlineUserList.data[i][j][n].typeDes,
+                                                Date: onlineUserList.data[i][j][n].date,
+                                                ScheduleType: ScheduleType,
+                                                CreatorId: app.user.userId(),
+                                                Creator: app.user.userName(),
+                                                CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                                                Remarks: null,
+                                                UIStatus: "New"
+                                            });
+                                        } else {
+                                            console.log("工作日");
+                                        }
+                                    } else {
+                                        console.log("不是日期");
+                                    }
+                                }
+                            }
+                        }
+                    }).fail(function (error) {
+                        app.message(error);
+                    });
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
 
             //关闭
             self.closing = function (data, event) {

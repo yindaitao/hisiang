@@ -70,10 +70,14 @@
       <Field Name="BeginDate" Description="开始时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="EndDate" Description="结束时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Hours" Description="加班时长" DbType="numeric" PSize="5" SSize="1" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="ExtraWorkHoursText" Description="加班时长文字" DbType="char" PSize="1" SSize="" DefaultValue="H" PropertyName="ExtraWorkHoursText" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emExtraWorkDate" Description="加班时长单位">
+          <ValidValue Name="Hour" Value="H" Description="小时"/>
+          <ValidValue Name="Day" Value="D" Description="天"/>
+        </ValidDataType>
+      </Field>
       <Field Name="Cause" Description="加班事由" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="Attachment" Description="附件" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
-
     </Table>
   </TableStructure>
   <ObjectStructure>

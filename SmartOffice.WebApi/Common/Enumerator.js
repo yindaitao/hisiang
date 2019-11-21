@@ -386,10 +386,15 @@ var Enumerator = {
         { Code: "Month", Name: "月" },
         { Code: "Year", Name: "年" }
     ]),
-    //请假单位
+    //加班单位
     emExtraWorkType: ko.observableArray([
         { Code: "Actucl", Name: "按实际加班时长计算" },
         { Code: "Fixed", Name: "按固定加班时长计算" }
+    ]),
+    //加班时间单位
+    emExtraWorkDate: ko.observableArray([
+        { Code: "Hour", Name: "小时" },
+        { Code: "Day", Name: "天" }
     ]),
     //数据来源
     emDataFrom: ko.observableArray([
