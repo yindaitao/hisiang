@@ -25,7 +25,7 @@ define(['Enumerator'/*, 'AttendanceRecordModel'*/],
 
             //绑定对象到UI
             self.AttendanceRecord = ko.observableArray();
-
+            self.AttendanceRecord.IsRepaymentBorrow = ko.observable("");
             //通用查询条件
             self.Conditions = [];
 
@@ -66,21 +66,90 @@ define(['Enumerator'/*, 'AttendanceRecordModel'*/],
                 }
             };
 
+            //漏斗事件
+            {
+                {
+                    //选择部门
+                    self.selectDepartmentEvent = function (obj) {
+                        try {
+                            app.loading(true);
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                    ]
+                                }
+                            };
+
+                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+                                        obj.OrganizationCode(line.code());
+                                        obj.OrganizationName(line.name());
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //清理选择部门
+                    self.changeDepartmentEvent = function (obj, value) {
+                        if (Common.Utilities.isEmpty(value)) {
+                            obj.OrganizationCode(null);
+                            obj.OrganizationName(null);
+                            return;
+                        }
+                    };
+                }
+            }
+
             //关闭
             self.closing = function (data, event) {
                 var args = {
                     modelId: options.modelId
                 };
-                if (self.isSave()) {
-                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
-                        if (result) {
-                            app.AttendanceRecordClose(args);
-                        }
-                    });
-                }
-                else {
-                    app.AttendanceRecordClose(args);
-                }
+                //if (self.isSave()) {
+                //    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
+                //        if (result) {
+                //            app.AttendanceRecordClose(args);
+                //        }
+                //    });
+                //}
+                //else {
+                app.AttendanceRecordClose(args);
+                //}
             };
 
         };
