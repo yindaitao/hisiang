@@ -450,7 +450,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         //验证明细内容-分摊明细
                         {
                             ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (data, index) {
-                                if (Common.Utilities.isEmpty(data.InvOrganizationCode())) {
+                                if (Common.Utilities.isEmpty(data.EmployeeId())) {
                                     app.message("分摊明细,第" + (index + 1) + "行，请选择分摊部门");
                                     isNull = true;
                                     return false;
@@ -1912,7 +1912,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     {
                         //选择部门
                         self.selectLineDepartmentEvent = function (obj) {
-                            debugger
                             try {
                                 app.loading(true);
                                 var treeId = "#" + self.modelId + "-Organizationtree";
@@ -1929,7 +1928,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         LoadChildren: "NoLoad",
                                         Conditions: [
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: obj.InvCompanyId() },
                                         ],
                                     },
                                 };
