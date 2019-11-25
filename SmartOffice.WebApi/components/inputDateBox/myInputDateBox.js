@@ -16,6 +16,45 @@ var myInputDateBoxViewModel = function (params) {
     //字段描述
     self.myBindFieldName = params.bindTitle;
 
+    //规定日期选择(默认选择年月日)
+    self.minView = ko.observable(2);
+    self.startView = ko.observable(2);
+    self.myDateFormat = ko.observable("yyyy-mm-dd");
+
+    if (params.bindSelectType !== undefined && params.bindSelectType !== "" && params.bindSelectType !== null) {
+        if (params.bindSelectType === "Year") {
+            self.minView(4);
+            self.startView(4);
+            self.myDateFormat("yyyy");
+        }
+        if (params.bindSelectType === "Month") {
+            self.minView(3);
+            self.startView(3);
+            self.myDateFormat("yyyy-mm");
+        }
+        if (params.bindSelectType === "Day") {
+            self.minView(2);
+            self.startView(2);
+            self.myDateFormat("yyyy-mm-dd");
+        }
+        if (params.bindSelectType === "Hour") {
+            self.minView(1);
+            self.startView(2);
+            self.myDateFormat("yyyy-mm-dd hh");
+        }
+        if (params.bindSelectType === "Minute") {
+            self.minView(0);
+            self.startView(2);
+            self.myDateFormat("yyyy-mm-dd hh:ii");
+        }
+        if (params.bindSelectType === "Second") {
+            self.minView(0);
+            self.startView(2);
+            self.myDateFormat("yyyy-mm-dd hh:ii:ss");
+        }
+    }
+
+
     //文本框获得焦点
     self.myFocus = function () {
 
@@ -32,9 +71,10 @@ var myInputDateBoxViewModel = function (params) {
             todayBtn: 1,
             autoclose: 1,
             todayHighlight: 1,
-            startView: 2,
-            minView: 2,
-            forceParse: 0
+            startView: self.startView(),
+            minView: self.minView(),
+            forceParse: 0,
+            format: self.myDateFormat()
         };
         if (params.showMinute) {
             onlyday.format = 'yyyy-mm-dd hh:ii';
@@ -54,18 +94,19 @@ var myInputDateBoxViewModel = function (params) {
             elementId = self.myElementId();
         }
         var onlyday = {
-            
+
             language: 'zh-CN',
             weekStart: 1,
             todayBtn: 1,
             autoclose: 1,
             todayHighlight: 1,
-            startView: 2,
-            minView: 2,
-            forceParse: 0
+            startView: self.startView(),
+            minView: self.minView(),
+            forceParse: 0,
+            format: self.myDateFormat()
         };
         if (params.showMinute) {
-            onlyday.format= 'yyyy-mm-dd hh:ii';
+            onlyday.format = 'yyyy-mm-dd hh:ii';
             onlyday.maxView = 4;
             onlyday.minView = 0;
         }

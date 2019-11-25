@@ -21,6 +21,8 @@ define(['Enumerator',
             //UI菜单 model
             self.treeMenu = ko.observableArray();
 
+           
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
