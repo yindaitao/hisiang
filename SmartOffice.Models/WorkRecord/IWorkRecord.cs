@@ -81,6 +81,46 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emCheckType  CheckType { get; set; }
         
+        /// <summary>
+        /// 考勤打卡类型依据
+        /// </summary>
+        Enumerator.emAttendanceAccording?  AttendanceAccording { get; set; }
+        
+        /// <summary>
+        /// 当前排班纬度
+        /// </summary>
+        System.String  ScheduleLat { get; set; }
+        
+        /// <summary>
+        /// 当前排班经度
+        /// </summary>
+        System.String  ScheduleLng { get; set; }
+        
+        /// <summary>
+        /// 当前排班限制半径
+        /// </summary>
+        System.Decimal  ScheduleLmt { get; set; }
+        
+        /// <summary>
+        /// 当前纬度
+        /// </summary>
+        System.String  CurentLat { get; set; }
+        
+        /// <summary>
+        /// 当前经度
+        /// </summary>
+        System.String  CurentLng { get; set; }
+        
+        /// <summary>
+        /// 距中心点距离
+        /// </summary>
+        System.Decimal  DistanceToAim { get; set; }
+        
+        /// <summary>
+        /// Wifi打卡时是否有效
+        /// </summary>
+        Enumerator.emYesOrNo?  RecordIsEffective { get; set; }
+        
         #endregion
         #region Collection
 		

@@ -35,6 +35,7 @@
           <ValidValue Name="Third" Value="3" Description="灵活时段制"/>
         </ValidDataType>
       </Field>
+
       <Field Name="FirstEarliestOnTime" Description="第一段最早上班时间" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="FirstOnTime" Description="第一段标准上班时间" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="FirstLatestOnTime" Description="第一段最晚上班时间" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
@@ -43,7 +44,16 @@
       <Field Name="SecondEarliestOffTime" Description="第二段最早下班时间" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="SecondOffTime" Description="第二段标准下班时间" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="SecondLatestOffTime" Description="第二段最晚下班时间" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
+      <Field Name="AttendanceAccording" Description="考勤依据" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emAttendanceAccording" Description="">
+          <ValidValue Name="Wifi" Value="W" Description="锁定Wifi打卡"/>
+          <ValidValue Name="LatLng" Value="L" Description="锁定经纬度打卡"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="WifiMac" Description="WifiMac地址" DbType="nvarchar" PSize="1024" SSize="" DefaultValue="" PropertyName="WifiMac" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Longitude" Description="经度" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="Latitude" Description="纬度" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="LimitRadius" Description="限制半径" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
     </Table>
     <Table Name="ScheduleLine" Description="排班管理-人员" Type="MasterDataLine"  ClassName="ScheduleLine" CollectionClassName="ScheduleLines">
       <Field Name="ScheduleCode" Description="排班编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -57,8 +67,7 @@
       <Field Name="CompanyId" Description="公司编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="CompanyId" LeftField="UserId"  RightField="UserId"/>
       <Field Name="CompanyName" Description="公司名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
       <Field Name="OrganizationCode" Description="部门编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="OrganizationCode" LeftField="UserId"  RightField="UserId"/>
-      <Field Name="OrganizationName" Description="部门名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Organization" ShowField="OrganizationName" LeftField="OrganizationCode"  RightField="Code"/>
-
+      <Field Name="OrganizationName" Description="部门名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="OrganizationCode"  RightField="Code"/>
     </Table>
   </TableStructure>
   <ObjectStructure>

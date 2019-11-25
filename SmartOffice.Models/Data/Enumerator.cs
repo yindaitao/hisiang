@@ -887,6 +887,22 @@ namespace SmartOffice
             [Description("年")]
             Year
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public enum emAttendanceAccording
+        {
+
+            [Value("W")]
+            [Description("锁定Wifi打卡")]
+            Wifi,
+
+            [Value("L")]
+            [Description("锁定经纬度打卡")]
+            LatLng,
+
+        }
         /// <summary>
         /// 加班时间
         /// </summary>

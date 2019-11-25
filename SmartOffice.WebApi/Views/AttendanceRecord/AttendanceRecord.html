@@ -14,39 +14,43 @@
                 <div class="viewform-body">
                     <div class="AttendanceRecord">
                         <div class="row">
-                            <div class="col-sm-4">
-                                <div class="col-sm-2">
-                                    <label class="control-label">分摊类型</label>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-7">
+                                <div class="col-sm-4">
+                                    <label class="control-label">请选择公司/部门/职员</label>
                                 </div>
-                                <div class="col-sm-10">
-                                    <div class="input-class">
-                                        <select class="form-control input-xs"
-                                                data-bind="options:Enumerator.emShareType
-                                                                ,optionsText:'Name',optionsValue:'Code'
-                                                                ,value:ReimbursementRequest.ShareType
-                                                                ,optionsCaption:'请选择'" />
-                                    </div>
+                                <div class="col-sm-6">
+                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:AttendanceRecord.OrganizationName
+                                                               ,bindTitle:'请选择公司/部门/职员'
+                                                               ,selectEvent:selectDepartmentEvent.bind(AttendanceRecord,AttendanceRecord,null)
+                                                               ,changedEvent:changeDepartmentEvent.bind(AttendanceRecord,AttendanceRecord)">
+                                    </my-inputselectbox>
                                 </div>
                             </div>
-                            <div class="col-sm-4">
+                            <div class="col-sm-2">
                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
-                                                          bindField:ReimbursementRequest.IsRepaymentBorrow,
-                                                          bindTitle:'是否冲借款'">
-                                </my-inputcheckbox>
-                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:ReimbursementRequest.IsRepaymentBorrow,
-                                                          bindTitle:'是否冲借款'">
+                                                          bindField:AttendanceRecord.IsRepaymentBorrow,
+                                                          bindTitle:'汇总'">
                                 </my-inputcheckbox>
                             </div>
-                            <div class="col-sm-4">
+                            <div class="col-sm-2">
+                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:AttendanceRecord.IsRepaymentBorrow,
+                                                          bindTitle:'明细'">
+                                </my-inputcheckbox>
+                            </div>
+                            <div class="col-sm-1">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="">导出</button>
                             </div>
                         </div>
                         <hr />
-                        <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="ReimbursementRequestLines-gridview">
+                        <!--<div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="AttendanceRecordLines-gridview">
                                 <table>
                                     <thead>
                                         <tr>
@@ -63,7 +67,7 @@
                                             <th width="100">备注</th>
                                         </tr>
                                     </thead>
-                                    <tbody data-bind="foreach:ReimbursementRequest.ReimbursementRequestLines">
+                                    <tbody data-bind="foreach:AttendanceRecord.AttendanceRecordLines">
                                         <tr>
                                             <th width="30" data-bind="text:$index()+1"></th>
 
@@ -129,7 +133,7 @@
                                     </tfoot>
                                 </table>
                             </div>
-                        </div>
+                        </div>-->
                         <hr />
                         <div class="row">
                             <div class="col-sm-12">

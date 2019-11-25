@@ -54,26 +54,26 @@
                                 </div>
                             </div>
                             <div class="row">
-                                    <div class="col-sm-1">
-                                        <label class="control-label">排班生效日期</label>
-                                    </div>
-                                    <div class="col-sm-2">
-                                        <div class="input-class">
-                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-FirstEarliestOnTime',
+                                <div class="col-sm-1">
+                                    <label class="control-label">排班生效日期</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-FirstEarliestOnTime',
                                                                             bindField:Schedule.StartValidDate,bindTitle:'开始日期'">
-                                            </my-inputdatebox>
-                                        </div>
+                                        </my-inputdatebox>
                                     </div>
-                                    <div class="col-sm-1">
-                                        <label class="control-label">排班结束日期</label>
-                                    </div>
-                                    <div class="col-sm-2">
-                                        <div class="input-class">
-                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndValidDate',
+                                </div>
+                                <div class="col-sm-1">
+                                    <label class="control-label">排班结束日期</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class">
+                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndValidDate',
                                                                         bindField:Schedule.EndValidDate,bindTitle:'结束日期'">
-                                            </my-inputdatebox>
-                                        </div>
+                                        </my-inputdatebox>
                                     </div>
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-3">
@@ -83,7 +83,7 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="排班编码" data-bind="value:Schedule.FirstEarliestOnTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第一段最早上班时间" data-bind="value:Schedule.FirstEarliestOnTime,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
@@ -94,7 +94,7 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="排班编码" data-bind="value:Schedule.FirstLatestOnTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第一段最晚上班时间" data-bind="value:Schedule.FirstLatestOnTime,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
@@ -105,7 +105,7 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="排班编码" data-bind="value:Schedule.FirstOnTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第一段标准上班时间" data-bind="value:Schedule.FirstOnTime,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
@@ -116,7 +116,7 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="排班编码" data-bind="value:Schedule.FirstOffTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第一段标准下班时间" data-bind="value:Schedule.FirstOffTime,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
@@ -129,7 +129,7 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="排班编码" data-bind="value:Schedule.SecondOnTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第二段标准上班时间" data-bind="value:Schedule.SecondOnTime,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
@@ -140,7 +140,7 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="排班编码" data-bind="value:Schedule.SecondOffTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第二段标准下班时间" data-bind="value:Schedule.SecondOffTime,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
@@ -151,7 +151,7 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="排班编码" data-bind="value:Schedule.SecondEarliestOffTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第二段最早下班时间" data-bind="value:Schedule.SecondEarliestOffTime,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
@@ -162,11 +162,75 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="排班编码" data-bind="value:Schedule.SecondLatestOffTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第二段最晚下班时间" data-bind="value:Schedule.SecondLatestOffTime,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">考勤打卡方式</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs" data-bind="options:Enumerator.emAttendanceAccording,optionsText:'Name',optionsValue:'Code', value:Schedule.AttendanceAccording,optionsCaption:'请选择'"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- ko if:Schedule.AttendanceAccording() === 'LatLng' -->
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">经度</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="114.559402" data-bind="value:Schedule.Longitude,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label class="control-label">纬度</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="36.619621" data-bind="value:Schedule.Latitude,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">限制半径</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="请输入限制半径" data-bind="value:Schedule.LimitRadius,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /ko -->
+                            <!-- ko if:Schedule.AttendanceAccording() === 'Wifi' -->
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">请输入Mac地址</label>
+                                    </div>
+                                    <div class="col-sm-11">
+                                        <div class="input-class">
+                                            <textarea class="form-control input-xs" rows="3" data-bind="value:Schedule.WifiMac,valueUpdate:'afterkeydown'" placeholder="请输入MAC地址，从小程序查看，如果多个路由器请用‘,’分开"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /ko -->
+
+
                             <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
                                 <li class="active">
                                     <a href="#HtmlStringTemplate-schedule-Line-tabinfo">可看人员</a>
