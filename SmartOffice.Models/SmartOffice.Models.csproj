@@ -268,6 +268,12 @@
     <Compile Include="Role\Role.cs" />
     <Compile Include="SalaryAdjust\ISalaryAdjust.cs" />
     <Compile Include="SalaryAdjust\SalaryAdjust.cs" />
+    <Compile Include="SalarySolution\ISalarySolution.cs" />
+    <Compile Include="SalarySolution\ISalarySolutionLine.cs" />
+    <Compile Include="SalarySolution\ISalarySolutionLines.cs" />
+    <Compile Include="SalarySolution\SalarySolution.cs" />
+    <Compile Include="SalarySolution\SalarySolutionLine.cs" />
+    <Compile Include="SalarySolution\SalarySolutionLines.cs" />
     <Compile Include="Schedule\ISchedule.cs" />
     <Compile Include="Schedule\IScheduleLine.cs" />
     <Compile Include="Schedule\IScheduleLines.cs" />
