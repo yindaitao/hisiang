@@ -321,6 +321,8 @@
     <Content Include="Views\AccountingCompany\AccountingCompanyList.html" />
     <Content Include="Views\AccountingCompany\AccountingCompanyListViewModel.js" />
     <Content Include="Views\AccountingCompany\AccountingCompanyViewModel.js" />
+    <Content Include="Views\AttendanceRecord\AttendanceRecordDetailLine.html" />
+    <Content Include="Views\AttendanceRecord\AttendanceRecordDetailLineViewModel.js" />
     <Content Include="Views\BacklogList\BacklogList.css" />
     <Content Include="Views\BacklogList\BacklogList.html" />
     <Content Include="Views\BacklogList\BacklogListViewModel.js" />

@@ -55,6 +55,47 @@ namespace SmartOffice.Controllers
             }
         }
 
+
+        /// <summary>
+        /// 生成考勤表
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/CreateAttendanceRecord")]
+        public WebApiResponse CreateAttendanceRecord(AttendanceRecord Entity)
+        {
+            try
+            {
+                var manager = new AttendanceRecordManager();
+                return manager.CreateAttendanceRecord(Entity.ARDate, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 存档
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/CloseDocStatus")]
+        public WebApiResponse CloseDocStatus(AttendanceRecord Entity)
+        {
+            try
+            {
+                var manager = new AttendanceRecordManager();
+                return manager.CloseDocStatus(Entity.ARDate, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
         /// <summary>
         /// 保存
         /// </summary>

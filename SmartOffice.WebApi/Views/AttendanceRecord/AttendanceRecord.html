@@ -9,7 +9,7 @@
                         <i class="max-max glyphicon glyphicon-unchecked"></i>
                         <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
                     </div>
-                    <h4 class="viewform-title" id="HtmlStringTemplate">出勤记录</h4>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">出勤记录汇总</h4>
                 </div>
                 <div class="viewform-body">
                     <div class="AttendanceRecord">
@@ -18,6 +18,16 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-8">
+                                <div class="col-sm-2">
+                                    <label class="control-label">请选择日期</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
+                                                                                 ,bindField:AttendanceRecord.SelectDate
+                                                                                 ,bindSelectType:'Month'
+                                                                                 ,bindTitle:'选择日期'">
+                                    </my-inputdatebox>
+                                </div>
                                 <div class="col-sm-3">
                                     <label class="control-label">请选择公司/部门/职员</label>
                                 </div>
@@ -29,24 +39,16 @@
                                                                ,changedEvent:changeDepartmentEvent.bind(AttendanceRecord,AttendanceRecord)">
                                     </my-inputselectbox>
                                 </div>
-                                <div class="col-sm-2">
-                                    <label class="control-label">请选择日期</label>
-                                </div>
-                                <div class="col-sm-3">
-                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
-                                                                                 ,bindField:AttendanceRecord.SelectDate
-                                                                                 ,bindSelectType:'Month'
-                                                                                 ,bindTitle:'选择日期'">
-                                    </my-inputdatebox>
-                                </div>
                             </div>
                             <div class="col-sm-1 text-center">
-                            </div>
-                            <div class="col-sm-1 text-center">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:CreateAttendanceRecord">生成考勤</button>
                             </div>
                             <div class="col-sm-2">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:SearchBtnClick">查询</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="">导出</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:SearchBtnClick">刷新</button>
+                            </div>
+                            <div class="col-sm-1 text-center">
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="">导出</button>-->
                             </div>
                             <div class="col-sm-1">
                             </div>
@@ -58,6 +60,7 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
+                                            <th width="50">存档</th>
                                             <th width="100">姓名</th>
                                             <th width="100">年月</th>
                                             <td width="70">病假</td>
@@ -79,22 +82,59 @@
                                     <tbody data-bind="foreach:AttendanceRecordList">
                                         <tr>
                                             <th width="30" data-bind="text:$index()+1"></th>
-                                            <td width="100"><a href="#" data-bind="text:UserName,click:$parent.showDetail"></a></td>
-                                            <td width="100"><input type="text" class="input-xs" data-bind="value:ARDate" /></td>
-                                            <td width="70"><input type="text" class="input-xs" data-bind="value:SickLeave" /></td>
-                                            <td width="70"><input type="text" class="input-xs" data-bind="value:PersonalLeave" /></td>
-                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Absence" /></td>
-                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Late" /></td>
-                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Early" /></td>
-                                            <td width="80"><input type="text" class="input-xs" data-bind="value:StandardAttendanceCount" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:ActualAttendanceCount" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:GExtraWorkHours" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:GExtraWorkMeal" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:RExtraWorkHours" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:RExtraWorkMeal" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:HExtraWorkHours" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:HExtraWorkMeal" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:ExtraWorkTotalMeal" /></td>
+                                            <td width="50">
+                                                <span data-bind="visible :DocStatus()==='Open'&&Closed()==='Yes'">已归档</span>
+                                                <span data-bind="visible :DocStatus()==='Close'&&Closed()==='No'">未归档</span>
+                                            </td>
+                                            <td width="100" data-bind="text:UserName">
+                                                <!--<a href="#" data-bind="text:UserName,click:$parent.showDetail"></a> -->
+                                                <span type="text" class="input-xs" data-bind="text:UserName" />
+                                            </td>
+                                            <td width="100" data-bind="text:ARDate">
+                                                <span type="text" class="input-xs" data-bind="text:ARDate" />
+                                            </td>
+                                            <td width="70" data-bind="text:SickLeave">
+                                                <span type="text" class="input-xs" data-bind="text:SickLeave" />
+                                            </td>
+                                            <td width="70" data-bind="text:PersonalLeave">
+                                                <span type="text" class="input-xs" data-bind="text:PersonalLeave" />
+                                            </td>
+                                            <td width="70" data-bind="text:Absence">
+                                                <span type="text" class="input-xs" data-bind="text:Absence" />
+                                            </td>
+                                            <td width="70" data-bind="text:Late">
+                                                <span type="text" class="input-xs" data-bind="text:Late" />
+                                            </td>
+                                            <td width="70" data-bind="text:Early">
+                                                <span type="text" class="input-xs" data-bind="text:Early" />
+                                            </td>
+                                            <td width="80" data-bind="text:StandardAttendanceCount">
+                                                <span type="text" class="input-xs" data-bind="text:StandardAttendanceCount" />
+                                            </td>
+                                            <td width="120" data-bind="text:ActualAttendanceCount">
+                                                <span type="text" class="input-xs" data-bind="text:ActualAttendanceCount" />
+                                            </td>
+                                            <td width="120" data-bind="text:GExtraWorkHours">
+                                                <span type="text" class="input-xs" data-bind="text:GExtraWorkHours" />
+                                            </td>
+                                            <td width="120" data-bind="text:GExtraWorkMeal">
+                                                <span type="text" class="input-xs" data-bind="text:GExtraWorkMeal" />
+                                            </td>
+                                            <td width="120" data-bind="text:RExtraWorkHours">
+                                                <span type="text" class="input-xs" data-bind="text:RExtraWorkHours" />
+                                            </td>
+                                            <td width="120" data-bind="text:RExtraWorkMeal">
+                                                <span type="text" class="input-xs" data-bind="text:RExtraWorkMeal" />
+                                            </td>
+                                            <td width="120" data-bind="text:HExtraWorkHours">
+                                                <span type="text" class="input-xs" data-bind="text:HExtraWorkHours" />
+                                            </td>
+                                            <td width="120" data-bind="text:HExtraWorkMeal">
+                                                <span type="text" class="input-xs" data-bind="text:HExtraWorkMeal" />
+                                            </td>
+                                            <td width="120" data-bind="text:ExtraWorkTotalMeal">
+                                                <span type="text" class="input-xs" data-bind="text:ExtraWorkTotalMeal" />
+                                            </td>
                                         </tr>
                                     </tbody>
                                     <!--<tfoot>
@@ -112,7 +152,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="">发送确认并存档</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="">存档</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click: CloseDocStatus">存档</button>
                             </div>
                         </div>
                     </div>

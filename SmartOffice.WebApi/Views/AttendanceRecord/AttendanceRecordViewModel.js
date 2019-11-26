@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        AttendanceRecordModel: "Views/Models/AttendanceRecordModel"
+        AttendanceRecordModel: "Views/Models/AttendanceRecordModel",
+        AttendanceRecordDetailLineViewModel: "Views/AttendanceRecord/AttendanceRecordDetailLineViewModel"
     }
 });
-define(['Enumerator', 'AttendanceRecordModel'],
-    function (Enumerator, AttendanceRecordModel) {
+define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewModel'],
+    function (Enumerator, AttendanceRecordModel, AttendanceRecordDetailLineViewModel) {
         var AttendanceRecordViewModel = function (app, options) {
             var self = this;
 
@@ -80,10 +81,80 @@ define(['Enumerator', 'AttendanceRecordModel'],
             //按钮事件
             {
                 //明细查看按钮
-                self.showDetail = function (value) { };
+                self.showDetail = function (value) {
+                    try {
+                        var method = value === null ? "New" : "Search";
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "AttendanceRecord",
+                            BusinessObjectType: AttendanceRecordDetailLineViewModel,
+                            html: "Views/AttendanceRecord/AttendanceRecordDetailLine.html",
+                            Method: method,
+                            Models: self.AttendanceRecordList,
+                            baseObject: value,
+                            callback: function () { }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+                //生成排班按钮
+                self.CreateAttendanceRecord = function () {
+                    if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectDate())) {
+                        toastr.error("请选择需要生成考勤的月份");
+                        return false;
+                    }
+                    if (parseInt(new Date().getMonth() + 1) < parseInt(self.AttendanceRecord.SelectDate().split('-')[1])) {
+                        toastr.error("选择月份不得大于当前月份");
+                        return false;
+                    }
 
-                //查询按钮
+                    app.message("确认要生成【" + self.AttendanceRecord.SelectDate() + "月份】的考勤数据？", "YesNo", function (result) {
+                        if (result) {
+                            app.loading(true);
+                            Common.Utilities.ajax("api/AttendanceRecord/CreateAttendanceRecord", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate() }), function (response) {
+                                toastr.success("生成成功");
+                                app.loading(false);
+                                //加载数据
+                                //gridView 加载数据
+                                self.AttendanceRecord.SelectOrgCode(app.user.company());
+                                self.AttendanceRecord.SelectOrgName(app.user.companyname());
+                                self.AttendanceRecord.SelectOrgType("Organization");
+                                self.AttendanceRecordGridView.dataLoading({
+                                    url: "api/AttendanceRecord/GetRecords",
+                                    model: myModel.AttendanceRecord,
+                                    models: self.AttendanceRecordList,
+                                    data: {
+                                        LoadChildren: "Load",
+                                        Conditions: [
+                                            { FieldName: "SelectOrgCode", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgCode(), Relationship: "AND" },
+                                            { FieldName: "SelectOrgType", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgType(), Relationship: "AND" },
+                                            { FieldName: "SelectDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
+                                        ]
+                                    }
+                                });
+
+
+                            }, function (error) {
+                                app.message(error);
+                                app.loading(false);
+                            });
+                        }
+                    });
+                };
+
+                //查询/刷新按钮
                 self.SearchBtnClick = function () {
+                    if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectDate())) {
+                        toastr.error("请选择查询月份");
+                        return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectOrgCode())) {
+                        toastr.error("请选择公司、或者部门、或者人员");
+                        return false;
+                    }
                     //gridView 加载数据
                     self.AttendanceRecordGridView.dataLoading({
                         url: "api/AttendanceRecord/GetRecords",
@@ -96,6 +167,22 @@ define(['Enumerator', 'AttendanceRecordModel'],
                                 { FieldName: "SelectOrgType", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgType(), Relationship: "AND" },
                                 { FieldName: "SelectDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
                             ]
+                        }
+                    });
+                };
+
+                //存档按钮
+                self.CloseDocStatus = function () {
+                    app.message("确认要存档【" + self.AttendanceRecord.SelectDate() + "月份】的考勤数据？", "YesNo", function (result) {
+                        if (result) {
+                            Common.Utilities.ajax("api/AttendanceRecord/CloseDocStatus", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate() }), function (response) {
+                                if (response.RecordCount > 0) {
+                                    toastr.error("存档成功");
+                                }
+                            }, function (error) {
+                                app.message(error);
+                                app.loading(false);
+                            });
                         }
                     });
                 };

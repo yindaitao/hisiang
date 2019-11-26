@@ -1,0 +1,124 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">出勤记录明细</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="AttendanceRecord">
+                        <div class="row">
+
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-9">
+                                <div class="col-sm-1">
+                                    <label class="control-label">部门</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <span class="bold" data-bind="text:AttendanceRecord.InvOrganizationName"></span>
+                                </div>
+                                <div class="col-sm-1">
+                                    <label class="control-label">姓名</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <span class="bold" data-bind="text:AttendanceRecord.UserName"></span>
+                                </div>
+                                <div class="col-sm-1">
+                                    <label class="control-label">年月</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <span class="bold" data-bind="text:AttendanceRecord.ARDate"></span>
+                                </div>
+                            </div>
+                            <div class="col-sm-1 text-center">
+                            </div>
+                            <div class="col-sm-1 text-center">
+                            </div>
+                            <!--<div class="col-sm-2">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:SearchBtnClick">查询</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="">导出</button>
+                            </div>-->
+                            <div class="col-sm-1">
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="AttendanceRecord-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="100">姓名</th>
+                                            <th width="100">年月</th>
+                                            <td width="70">病假</td>
+                                            <th width="70">事假</th>
+                                            <th width="70">旷工</th>
+                                            <th width="70">迟到</th>
+                                            <th width="70">早退</th>
+                                            <th width="80">应出勤天数</th>
+                                            <th width="120">实际出勤天数</th>
+                                            <th width="70">延时(小时)</th>
+                                            <th width="70">费用(元)</th>
+                                            <th width="70">周末(小时)</th>
+                                            <th width="70">费用(元)</th>
+                                            <th width="70">法定(小时)</th>
+                                            <th width="70">费用(元)</th>
+                                            <th width="100">加班费小计(元)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:AttendanceRecordList">
+                                        <tr>
+                                            <th width="30" data-bind="text:$index()+1"></th>
+                                            <td width="100"><a href="#" data-bind="text:UserName,click:$parent.showDetail"></a></td>
+                                            <td width="100"><input type="text" class="input-xs" data-bind="value:ARDate" /></td>
+                                            <td width="70"><input type="text" class="input-xs" data-bind="value:SickLeave" /></td>
+                                            <td width="70"><input type="text" class="input-xs" data-bind="value:PersonalLeave" /></td>
+                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Absence" /></td>
+                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Late" /></td>
+                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Early" /></td>
+                                            <td width="80"><input type="text" class="input-xs" data-bind="value:StandardAttendanceCount" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:ActualAttendanceCount" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:GExtraWorkHours" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:GExtraWorkMeal" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:RExtraWorkHours" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:RExtraWorkMeal" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:HExtraWorkHours" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:HExtraWorkMeal" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:ExtraWorkTotalMeal" /></td>
+                                        </tr>
+                                    </tbody>
+                                    <!--<tfoot>
+                                        <tr>
+                                            <td colspan="4"></td>
+                                            <td data-bind="text:0"></td>
+                                            <td data-bind="text:0"></td>
+                                            <td colspan="3"></td>
+                                        </tr>
+                                    </tfoot>-->
+                                </table>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="">发送确认并存档</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="">存档</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
