@@ -17,35 +17,49 @@
 
                         </div>
                         <div class="row">
-                            <div class="col-sm-7">
-                                <div class="col-sm-4">
+                            <div class="col-sm-8">
+                                <div class="col-sm-3">
                                     <label class="control-label">请选择公司/部门/职员</label>
                                 </div>
-                                <div class="col-sm-6">
+                                <div class="col-sm-4">
                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                               ,bindField:AttendanceRecord.OrganizationName
+                                                               ,bindField:AttendanceRecord.SelName
                                                                ,bindTitle:'请选择公司/部门/职员'
                                                                ,selectEvent:selectDepartmentEvent.bind(AttendanceRecord,AttendanceRecord,null)
                                                                ,changedEvent:changeDepartmentEvent.bind(AttendanceRecord,AttendanceRecord)">
                                     </my-inputselectbox>
                                 </div>
+                                <div class="col-sm-2">
+                                    <label class="control-label">请选择日期</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
+                                                                                 ,bindField:AttendanceRecord.DocDate
+                                                                                 ,bindSelectType:'Month'
+                                                                                 ,bindTitle:'选择日期'">
+                                    </my-inputdatebox>
+                                </div>
                             </div>
-                            <div class="col-sm-2">
+                            <div class="col-sm-1 text-center">
                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:AttendanceRecord.IsRepaymentBorrow,
                                                           bindTitle:'汇总'">
                                 </my-inputcheckbox>
                             </div>
-                            <div class="col-sm-2">
+                            <div class="col-sm-1 text-center">
                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:AttendanceRecord.IsRepaymentBorrow,
                                                           bindTitle:'明细'">
                                 </my-inputcheckbox>
                             </div>
-                            <div class="col-sm-1">
+                            <div class="col-sm-2">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="">查询</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="">导出</button>
+                            </div>
+                            <div class="col-sm-1">
+
                             </div>
                         </div>
                         <hr />

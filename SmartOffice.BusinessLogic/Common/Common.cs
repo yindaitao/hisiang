@@ -145,6 +145,118 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 重新获取凭证号，并做更新
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="Entity"></param>
+        /// <param name="parser"></param>
+        public static void BankVoucherNoOut<T>(T Entity, BusinessObjectParser parser)
+        {
+            var bankCode = Entity.GetType().GetProperty("BankCode").GetValue(Entity, null);
+            var voucher = Entity.GetType().GetProperty("VoucherNo").GetValue(Entity, null);
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "Code";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = bankCode;
+            var resultBank = parser.Search<IBank>(cri);
+            if (resultBank.ResultFlag == false) throw new Exception(resultBank.ResultMessage);
+            var bank = resultBank.BusinessObjects.FirstOrDefault();
+            if (bank == null) throw new Exception("受理银行信息不存在，请检查");
+            var voucherNo = bank.VoucherRoleO;
+            #region 生成新号，供下一次使用
+            #region 判断是否是新的开始编号
+            var year = bank.VoucherRoleO.Substring(0, 2);
+            var month = bank.VoucherRoleO.Substring(8, 2);
+            if (year != DateTime.Now.ToString("yy"))
+            {
+                voucherNo = DateTime.Now.ToString("yy") + bank.VoucherRoleO.Substring(2, 6) + DateTime.Now.ToString("MM") + "-01A";
+            }
+            else if (month != DateTime.Now.ToString("MM"))
+            {
+                voucherNo = bank.VoucherRoleO.Substring(0, 8) + DateTime.Now.ToString("MM") + "-01A";
+            }
+            #endregion
+            var no = Convert.ToInt32(voucherNo.Substring(11, 2));
+            no++;
+            var serialNo = no.ToString("00");
+            bank.VoucherRoleO = voucherNo.Substring(0, 11) + $"{serialNo}A";
+            var resulBankSave = parser.Save<IBank>(bank);
+            if (resulBankSave.ResultFlag == false) throw new Exception(resulBankSave.ResultMessage);
+            #endregion
+            Entity.GetType().GetProperty("VoucherNo").SetValue(Entity, voucherNo, null);
+            #region 检查编号是否存在
+            cri = new Criteria();
+            con = cri.Conditions.New();
+            con.FieldName = "VoucherNo";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = voucher;
+            var reimResult = parser.Search<IReimbursement>(cri);
+            if (reimResult.ResultFlag == false) throw new Exception(reimResult.ResultMessage);
+            if (reimResult.BusinessObjects.Count >= 1)
+            {
+                throw new Exception($"凭证号【{voucher}】已存在，请联系管理员进行处理");
+            }
+            #endregion
+        }
+
+        /// <summary>
+        /// 重新获取凭证号，并做更新
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="Entity"></param>
+        /// <param name="parser"></param>
+        public static void BankVoucherNoIn<T>(T Entity, BusinessObjectParser parser)
+        {
+            var bankCode = Entity.GetType().GetProperty("BankCode").GetValue(Entity, null);
+            var voucher = Entity.GetType().GetProperty("VoucherNo").GetValue(Entity, null);
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "Code";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = bankCode;
+            var resultBank = parser.Search<IBank>(cri);
+            if (resultBank.ResultFlag == false) throw new Exception(resultBank.ResultMessage);
+            var bank = resultBank.BusinessObjects.FirstOrDefault();
+            if (bank == null) throw new Exception("受理银行信息不存在，请检查");
+            var voucherNo = bank.VoucherRoleI;
+            #region 生成新号，供下一次使用
+            #region 判断是否是新的开始编号
+            var year = bank.VoucherRoleI.Substring(0, 2);
+            var month = bank.VoucherRoleI.Substring(8, 2);
+            if (year != DateTime.Now.ToString("yy"))
+            {
+                voucherNo = DateTime.Now.ToString("yy") + bank.VoucherRoleI.Substring(2, 6) + DateTime.Now.ToString("MM") + "-01A";
+            }
+            else if (month != DateTime.Now.ToString("MM"))
+            {
+                voucherNo = bank.VoucherRoleI.Substring(0, 8) + DateTime.Now.ToString("MM") + "-01A";
+            }
+            #endregion
+            var no = Convert.ToInt32(voucherNo.Substring(11, 2));
+            no++;
+            var serialNo = no.ToString("00");
+            bank.VoucherRoleI = voucherNo.Substring(0, 11) + $"{serialNo}A";
+            var resulBankSave = parser.Save<IBank>(bank);
+            if (resulBankSave.ResultFlag == false) throw new Exception(resulBankSave.ResultMessage);
+            #endregion
+            Entity.GetType().GetProperty("VoucherNo").SetValue(Entity, voucherNo, null);
+            #region 检查编号是否存在
+            cri = new Criteria();
+            con = cri.Conditions.New();
+            con.FieldName = "VoucherNo";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = voucher;
+            var reimResult = parser.Search<IReimbursement>(cri);
+            if (reimResult.ResultFlag == false) throw new Exception(reimResult.ResultMessage);
+            if (reimResult.BusinessObjects.Count >= 1)
+            {
+                throw new Exception($"凭证号【{voucher}】已存在，请联系管理员进行处理");
+            }
+            #endregion
+        }
+
+        /// <summary>
         /// 冲销部分使用
         /// </summary>
         internal class RepaymentBorrow

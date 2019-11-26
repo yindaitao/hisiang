@@ -226,7 +226,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsPettyCash"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsPettyCash", value); }
         }
-        
+
+        /// <summary>
+        /// 凭证编码规则-收
+        /// </summary>
+        [PropertyMapping(FieldName = "VoucherRoleI", DbType = typeof(String))]
+        public System.String VoucherRoleI
+        {
+            get { return this.GetPropertyValue<System.String>("VoucherRoleI"); }
+            set { this.SetPropertyValue<System.String>("VoucherRoleI", value); }
+        }
+
+        /// <summary>
+        /// 凭证编码规则-支
+        /// </summary>
+        [PropertyMapping(FieldName = "VoucherRoleO", DbType = typeof(String))]
+        public System.String VoucherRoleO
+        {
+            get { return this.GetPropertyValue<System.String>("VoucherRoleO"); }
+            set { this.SetPropertyValue<System.String>("VoucherRoleO", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

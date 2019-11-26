@@ -17,6 +17,11 @@
                 <i class="icon-calendar"></i>
                 <span class="tree-folder-name" data-bind="text: name"></span>
                 <!-- /ko -->
+                <!-- ko if:$data.type() === 'User'-->
+                <i class="icon-user"></i>
+                <span class="tree-folder-name" data-bind="text:name"></span>
+                <!-- /ko -->
+
             </div>
             <!-- /ko -->
         </div>

@@ -24,8 +24,22 @@ define(['Enumerator'/*, 'AttendanceRecordModel'*/],
             self.AttendanceRecordGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.AttendanceRecord = ko.observableArray();
-            self.AttendanceRecord.IsRepaymentBorrow = ko.observable("");
+            self.AttendanceRecord = ko.observable({});
+            self.AttendanceRecord.IsRepaymentBorrow = ko.observable();
+            self.AttendanceRecord.SelName = ko.observable("");
+            self.AttendanceRecord.SelName = ko.observable("");
+            self.AttendanceRecord.SelType = ko.observable("");
+
+
+
+            //选择组织机构信息
+            self.SelectOrgInfo = ko.observable({
+                SelCode: ko.observable(''),
+                SelName: ko.observable(''),
+                SelType: ko.observable('')
+
+            });
+
             //通用查询条件
             self.Conditions = [];
 
@@ -92,7 +106,7 @@ define(['Enumerator'/*, 'AttendanceRecordModel'*/],
                                 }
                             };
 
-                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                            var result = Common.Utilities.ajaxAsync("api/Authorization/GetOrganizations", criteria);
                             var organizationUser = ko.mapping.fromJS(result);
 
                             var args = {
@@ -108,8 +122,16 @@ define(['Enumerator'/*, 'AttendanceRecordModel'*/],
                                         var thisSelf = this;
                                         var element = $(treeId + ".tree .selectedItem");
                                         var line = ko.dataFor(element[0]);
-                                        obj.OrganizationCode(line.code());
-                                        obj.OrganizationName(line.name());
+                                        console.log(line);
+                                        //obj.OrganizationCode(line.code());
+                                        //obj.OrganizationName(line.name());
+                                        obj.SelCode = line.code();
+                                        obj.SelName = line.name();
+                                        obj.SelName = line.type();
+
+                                        obj.SelCode(line.code());
+                                        obj.SelName(line.name());
+                                        obj.SelName(line.type());
                                         thisSelf.closing();
                                     },
                                     cancel: function () {

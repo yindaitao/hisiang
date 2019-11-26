@@ -416,7 +416,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                         //验证明细内容-分摊明细
                         {
                             ko.utils.arrayForEach(self.Reimbursement.ReimbursementDividingLines(), function (data, index) {
-                                if (Common.Utilities.isEmpty(data.InvOrganizationCode())) {
+                                if (Common.Utilities.isEmpty(data.EmployeeId())) {
                                     app.message("分摊明细,第" + (index + 1) + "行，请选择分摊部门");
                                     isNull = true;
                                     return false;
@@ -1543,6 +1543,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     myself.Currency = ko.observable(Bank.Currency);
                                     myself.Account = ko.observable(Bank.Account);
                                     myself.UserName = ko.observable(Bank.UserName);
+                                    myself.VoucherRoleO = ko.observable(Bank.VoucherRoleO);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1553,6 +1554,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     self.Reimbursement.BankName(selectedData.BankName);
                                     self.Reimbursement.BankAccount(selectedData.Account);
                                     self.Reimbursement.CommiessionCurrency(selectedData.Currency);
+                                    self.Reimbursement.VoucherNo(selectedData.VoucherRoleO);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1560,6 +1562,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                         self.Reimbursement.BankName(null);
                                         self.Reimbursement.BankAccount(null);
                                         self.Reimbursement.CommiessionCurrency(null);
+                                        self.Reimbursement.VoucherNo(null);
                                     }
                                 }
                             };
@@ -1584,6 +1587,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 self.Reimbursement.BankName(null);
                                 self.Reimbursement.BankAccount(null);
                                 self.Reimbursement.CommiessionCurrency(null);
+                                self.Reimbursement.VoucherNo(null);
                                 return;
                             }
                             app.loading(true);
@@ -1617,6 +1621,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     self.Reimbursement.BankName(response.data[0].BankName);
                                     self.Reimbursement.BankAccount(response.data[0].Account);
                                     self.Reimbursement.CommiessionCurrency(response.data[0].Currency);
+                                    self.Reimbursement.VoucherNo(response.data[0].VoucherRoleO);
                                 } else {
                                     self.selectedBankNameEvent(conditions);
                                 }
@@ -1625,6 +1630,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 self.Reimbursement.BankName(null);
                                 self.Reimbursement.BankAccount(null);
                                 self.Reimbursement.CommiessionCurrency(null);
+                                self.Reimbursement.VoucherNo(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -1834,74 +1840,6 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                         }
                     }
 
-                    /////////////分摊明细选择所属公司/////////////////////////////////////////////////////////
-                    {
-                        //选择部门
-                        self.selectLineCompanyEvent = function (obj) {
-                            try {
-                                app.loading(true);
-                                var treeId = "#" + self.modelId + "-Organizationtree";
-                                MagicBox.Tree.initializer(treeId);
-                                var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
-                                //使用正则全部匹配
-                                var reg = new RegExp("HtmlStringTemplate", "g");
-                                var newString = self.modelId;
-                                htmlContent = htmlContent.replace(reg, newString);
-                                var cons = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "OrganizationType", Operation: "EQUAL", ConditionValue: "B", Relationship: "AND" }
-                                ];
-
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: cons,
-                                    },
-                                };
-
-                                var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
-                                var organizationUser = ko.mapping.fromJS(result);
-
-                                var args = {
-                                    init: {
-                                        title: "所属公司",
-                                        data: {
-                                            organizationUser: organizationUser,
-                                        },
-                                        htmlContent: htmlContent
-                                    },
-                                    bindEventHandle: {
-                                        confirm: function () {
-                                            var thisSelf = this;
-                                            var element = $(treeId + ".tree .selectedItem");
-                                            var line = ko.dataFor(element[0]);
-                                            obj.InvCompanyId(line.code());
-                                            obj.InvCompanyName(line.name());
-                                            thisSelf.closing();
-                                        },
-                                        cancel: function () {
-                                            var thisSelf = this;
-                                            thisSelf.closing();
-                                        }
-                                    }
-                                };
-                                Common.message.ShowCustomer(app, args);
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        }
-
-                        //清理选择部门
-                        self.changeLineCompanyEvent = function (obj, value) {
-                            if (Common.Utilities.isEmpty(value)) {
-                                obj.InvCompanyId(null);
-                                obj.InvCompanyName(null);
-                                return;
-                            }
-                        }
-                    }
-
                     /////////////分摊明细选择所属部门/////////////////////////////////////////////////////////
                     {
                         //选择部门
@@ -1922,7 +1860,6 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                         LoadChildren: "NoLoad",
                                         Conditions: [
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: obj.InvCompanyCode() },
                                         ],
                                     },
                                 };

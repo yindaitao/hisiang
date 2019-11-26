@@ -52,70 +52,77 @@ namespace SmartOffice.BusinessLogic
             parser.BeginTransaction();
             try
             {
+                #region 重新获取凭证号，并做更新
+                if (method == emSaveMethod.Finish)
+                {
+                    BankVoucherNoOut<IReimbursement>(Entity, parser);
+                }
+                #endregion
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-                {
-                    #region write back request order
-                    var cri = new Criteria();
-                    var con = cri.Conditions.New();
-                    con.FieldName = "DocEntry";
-                    con.ConditionType = emConditionType.FieldValue;
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = Entity.BaseEntry;
-                    con.Relationship = Relationship.AND;
-                    var searResult = parser.Search<IReimbursementRequest>(cri);
-                    if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
-                    #endregion
-                    var requestEntity = searResult.BusinessObjects.FirstOrDefault();
-                    if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
-                    #region 作废
-                    if (method == emSaveMethod.Canceled)
-                    {
-                        requestEntity.FinalState = Enumerator.emFinalState.Delete;
-                        requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                    }
-                    #endregion
-                    #region 完结
-                    if (method == emSaveMethod.Finish)
-                    {
-                        requestEntity.Attachments = Entity.Attachments;
-                        requestEntity.FinalState = Enumerator.emFinalState.Finish;
-                        requestEntity.PayDate = Entity.PayDate;
-                        #region 使用备用金
-                        if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
-                        {
-                            PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Remarks);
-                        }
-                        #endregion
 
-                        #region 有冲销借款，重新计算借款剩余情况
-                        if (requestEntity.IsRepaymentBorrow == Enumerator.emYesOrNo.Yes)
-                        {
-                            foreach (var item in requestEntity.ReimbursementRequestRepaymentLines)
-                            {
-                                #region 借款单回写
-                                var borrowEntity = GetBorrowInfo(item.BaseEntry, parser);
-                                borrowEntity.OpenAmount -= item.Amount;
-                                if (borrowEntity.OpenAmount < 0)
-                                {
-                                    throw new Exception("本次还款金额大于未还金额，请检查");
-                                }
-                                if (borrowEntity.OpenAmount == 0)
-                                {
-                                    borrowEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                                    borrowEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                                }
-                                var _retSaveBorrow = parser.Save<IBorrow>(borrowEntity);
-                                if (_retSaveBorrow.ResultFlag == false) throw new Exception("错误:" + _retSaveBorrow.ResultMessage);
-                                #endregion
-                            }
-                        }
-                        #endregion
+                #region write back request order
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.ConditionType = emConditionType.FieldValue;
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = Entity.BaseEntry;
+                con.Relationship = Relationship.AND;
+                var searResult = parser.Search<IReimbursementRequest>(cri);
+                if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
+                #endregion
+                var requestEntity = searResult.BusinessObjects.FirstOrDefault();
+                if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
+                #region 作废
+                if (method == emSaveMethod.Canceled)
+                {
+                    requestEntity.FinalState = Enumerator.emFinalState.Delete;
+                    requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                }
+                #endregion
+                #region 完结
+                if (method == emSaveMethod.Finish)
+                {
+                    requestEntity.Attachments = Entity.Attachments;
+                    requestEntity.FinalState = Enumerator.emFinalState.Finish;
+                    requestEntity.PayDate = Entity.PayDate;
+                    #region 使用备用金
+                    if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
+                    {
+                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Remarks);
                     }
                     #endregion
-                    var secResult = parser.Save<IReimbursementRequest>(requestEntity);
-                    if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
+
+                    #region 有冲销借款，重新计算借款剩余情况
+                    if (requestEntity.IsRepaymentBorrow == Enumerator.emYesOrNo.Yes)
+                    {
+                        foreach (var item in requestEntity.ReimbursementRequestRepaymentLines)
+                        {
+                            #region 借款单回写
+                            var borrowEntity = GetBorrowInfo(item.BaseEntry, parser);
+                            borrowEntity.OpenAmount -= item.Amount;
+                            if (borrowEntity.OpenAmount < 0)
+                            {
+                                throw new Exception("本次还款金额大于未还金额，请检查");
+                            }
+                            if (borrowEntity.OpenAmount == 0)
+                            {
+                                borrowEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                borrowEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            }
+                            var _retSaveBorrow = parser.Save<IBorrow>(borrowEntity);
+                            if (_retSaveBorrow.ResultFlag == false) throw new Exception("错误:" + _retSaveBorrow.ResultMessage);
+                            #endregion
+                        }
+                    }
+                    #endregion
+
                 }
+                #endregion
+                var secResult = parser.Save<IReimbursementRequest>(requestEntity);
+                if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
+
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
             catch (Exception ex)
