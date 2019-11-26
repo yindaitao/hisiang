@@ -228,13 +228,23 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 凭证编码规则
+        /// 凭证编码规则-收
         /// </summary>
-        [PropertyMapping(FieldName = "VoucherRole", DbType = typeof(String))]
-        public System.String VoucherRole
+        [PropertyMapping(FieldName = "VoucherRoleI", DbType = typeof(String))]
+        public System.String VoucherRoleI
         {
-            get { return this.GetPropertyValue<System.String>("VoucherRole"); }
-            set { this.SetPropertyValue<System.String>("VoucherRole", value); }
+            get { return this.GetPropertyValue<System.String>("VoucherRoleI"); }
+            set { this.SetPropertyValue<System.String>("VoucherRoleI", value); }
+        }
+
+        /// <summary>
+        /// 凭证编码规则-支
+        /// </summary>
+        [PropertyMapping(FieldName = "VoucherRoleO", DbType = typeof(String))]
+        public System.String VoucherRoleO
+        {
+            get { return this.GetPropertyValue<System.String>("VoucherRoleO"); }
+            set { this.SetPropertyValue<System.String>("VoucherRoleO", value); }
         }
 
         /// <summary>

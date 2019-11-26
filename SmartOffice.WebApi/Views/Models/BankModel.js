@@ -340,12 +340,12 @@ define([], function () {
 				}
 			}, self.IsPettyCash);
 
-            //凭证编码规则
-            self.VoucherRole = ko.observable(entity.VoucherRole);
-            self.VoucherRole.subscribe(function (oldValue) {
+            //凭证编码规则-收
+            self.VoucherRoleI = ko.observable(entity.VoucherRoleI);
+            self.VoucherRoleI.subscribe(function (oldValue) {
                 //todo
-            }, self.VoucherRole, "beforeChange");
-            self.VoucherRole.subscribe(function (newValue) {
+            }, self.VoucherRoleI, "beforeChange");
+            self.VoucherRoleI.subscribe(function (newValue) {
                 if (self.UIStatus() !== undefined) {
                     if (self.UIStatus() === "Original") {
                         self.UIStatus("Modify");
@@ -353,7 +353,22 @@ define([], function () {
                         myModel.Status(true);
                     }
                 }
-            }, self.VoucherRole);
+            }, self.VoucherRoleI);
+
+            //凭证编码规则-支
+            self.VoucherRoleO = ko.observable(entity.VoucherRoleO);
+            self.VoucherRoleO.subscribe(function (oldValue) {
+                //todo
+            }, self.VoucherRoleO, "beforeChange");
+            self.VoucherRoleO.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.VoucherRoleO);
 
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

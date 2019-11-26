@@ -1543,6 +1543,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     myself.Currency = ko.observable(Bank.Currency);
                                     myself.Account = ko.observable(Bank.Account);
                                     myself.UserName = ko.observable(Bank.UserName);
+                                    myself.VoucherRoleO = ko.observable(Bank.VoucherRoleO);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1553,6 +1554,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     self.Reimbursement.BankName(selectedData.BankName);
                                     self.Reimbursement.BankAccount(selectedData.Account);
                                     self.Reimbursement.CommiessionCurrency(selectedData.Currency);
+                                    self.Reimbursement.VoucherNo(selectedData.VoucherRoleO);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1560,6 +1562,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                         self.Reimbursement.BankName(null);
                                         self.Reimbursement.BankAccount(null);
                                         self.Reimbursement.CommiessionCurrency(null);
+                                        self.Reimbursement.VoucherNo(null);
                                     }
                                 }
                             };
@@ -1584,6 +1587,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 self.Reimbursement.BankName(null);
                                 self.Reimbursement.BankAccount(null);
                                 self.Reimbursement.CommiessionCurrency(null);
+                                self.Reimbursement.VoucherNo(null);
                                 return;
                             }
                             app.loading(true);
@@ -1617,6 +1621,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     self.Reimbursement.BankName(response.data[0].BankName);
                                     self.Reimbursement.BankAccount(response.data[0].Account);
                                     self.Reimbursement.CommiessionCurrency(response.data[0].Currency);
+                                    self.Reimbursement.VoucherNo(response.data[0].VoucherRoleO);
                                 } else {
                                     self.selectedBankNameEvent(conditions);
                                 }
@@ -1625,6 +1630,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 self.Reimbursement.BankName(null);
                                 self.Reimbursement.BankAccount(null);
                                 self.Reimbursement.CommiessionCurrency(null);
+                                self.Reimbursement.VoucherNo(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

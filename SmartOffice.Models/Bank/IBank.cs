@@ -72,9 +72,14 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo  IsPettyCash { get; set; }
 
         /// <summary>
-        /// 凭证编码规则
+        /// 凭证编码规则-收
         /// </summary>
-        System.String VoucherRole { get; set; }
+        System.String VoucherRoleI { get; set; }
+
+        /// <summary>
+        /// 凭证编码规则-支
+        /// </summary>
+        System.String VoucherRoleO { get; set; }
 
         #endregion
         #region Collection

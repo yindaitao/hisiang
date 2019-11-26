@@ -582,6 +582,7 @@ define(['Enumerator', 'RepaymentModel'],
                                     myself.Currency = ko.observable(Bank.Currency);
                                     myself.Account = ko.observable(Bank.Account);
                                     myself.UserName = ko.observable(Bank.UserName);
+                                    myself.VoucherRoleI = ko.observable(Bank.VoucherRoleI);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -592,6 +593,7 @@ define(['Enumerator', 'RepaymentModel'],
                                     self.Repayment.BankName(selectedData.BankName);
                                     self.Repayment.BankAccount(selectedData.Account);
                                     self.Repayment.CommiessionCurrency(selectedData.Currency);
+                                    self.Repayment.VoucherNo(selectedData.VoucherRoleI);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -599,6 +601,7 @@ define(['Enumerator', 'RepaymentModel'],
                                         self.Repayment.BankName(null);
                                         self.Repayment.BankAccount(null);
                                         self.Repayment.CommiessionCurrency(null);
+                                        self.Repayment.VoucherNo(null);
                                     }
                                 }
                             };
@@ -616,6 +619,7 @@ define(['Enumerator', 'RepaymentModel'],
                                 self.Repayment.BankName(null);
                                 self.Repayment.BankAccount(null);
                                 self.Repayment.CommiessionCurrency(null);
+                                self.Repayment.VoucherNo(null);
                                 return;
                             }
 
@@ -654,6 +658,7 @@ define(['Enumerator', 'RepaymentModel'],
                                     self.Repayment.BankName(response.data[0].BankName);
                                     self.Repayment.BankAccount(response.data[0].Account);
                                     self.Repayment.CommiessionCurrency(response.data[0].Currency);
+                                    self.Repayment.VoucherNo(response.data[0].VoucherRoleI);
                                 } else {
                                     self.selectedBankNameEvent(conditions);
                                 }
@@ -662,6 +667,7 @@ define(['Enumerator', 'RepaymentModel'],
                                 self.Repayment.BankName(null);
                                 self.Repayment.BankAccount(null);
                                 self.Repayment.CommiessionCurrency(null);
+                                self.Repayment.VoucherNo(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
