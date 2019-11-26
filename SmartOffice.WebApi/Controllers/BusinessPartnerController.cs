@@ -14,6 +14,28 @@ namespace SmartOffice.Controllers
     [Authorize]
     public class BusinessPartnerController : ApiControllerManager
     {
+
+        /// <summary>
+        /// 返回一个新的编码
+        /// </summary>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [Route("api/BusinessPartner/GetNewCode")]
+        public string GetNewResourceId()
+        {
+            try
+            {
+                var manager = new BusinessPartnerManager();
+                return manager.GetNewCode();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+                throw;
+            }
+        }
+
         /// <summary>
         /// 获取数据
         /// </summary>

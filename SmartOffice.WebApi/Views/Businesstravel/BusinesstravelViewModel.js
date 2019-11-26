@@ -1524,6 +1524,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                     myself.Currency = ko.observable(Bank.Currency);
                                     myself.Account = ko.observable(Bank.Account);
                                     myself.UserName = ko.observable(Bank.UserName);
+                                    myself.VoucherRoleO = ko.observable(Bank.VoucherRoleO);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -1534,6 +1535,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                     self.BusinessTravel.BankName(selectedData.BankName);
                                     self.BusinessTravel.BankAccount(selectedData.Account);
                                     self.BusinessTravel.CommiessionCurrency(selectedData.Currency);
+                                    self.BusinessTravel.VoucherNo(selectedData.VoucherRoleO);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -1541,6 +1543,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                         self.BusinessTravel.BankName(null);
                                         self.BusinessTravel.BankAccount(null);
                                         self.BusinessTravel.CommiessionCurrency(null);
+                                        self.BusinessTravel.VoucherNo(null);
                                     }
                                 }
                             };
@@ -1565,6 +1568,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                 self.BusinessTravel.BankName(null);
                                 self.BusinessTravel.BankAccount(null);
                                 self.BusinessTravel.CommiessionCurrency(null);
+                                self.BusinessTravel.VoucherNo(null);
                                 return;
                             }
                             app.loading(true);
@@ -1598,6 +1602,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                     self.BusinessTravel.BankName(response.data[0].BankName);
                                     self.BusinessTravel.BankAccount(response.data[0].Account);
                                     self.BusinessTravel.CommiessionCurrency(response.data[0].Currency);
+                                    self.BusinessTravel.VoucherNo(response.data[0].VoucherRoleO);
                                 } else {
                                     self.selectedBankNameEvent(conditions);
                                 }
@@ -1606,6 +1611,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                 self.BusinessTravel.BankName(null);
                                 self.BusinessTravel.BankAccount(null);
                                 self.BusinessTravel.CommiessionCurrency(null);
+                                self.BusinessTravel.VoucherNo(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

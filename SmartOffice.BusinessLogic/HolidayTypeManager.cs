@@ -157,6 +157,7 @@ namespace SmartOffice.BusinessLogic
             var LateNumber = Convert.ToDecimal(0);
             var EarlyNumber = Convert.ToDecimal(0);
             var AbsenceNumber = Convert.ToDecimal(0);
+            var LeaveNumber = Convert.ToDecimal(0);
             if (dt.Rows.Count > 0)
             {
                 foreach (System.Data.DataRow row in dt.Rows)
@@ -171,6 +172,8 @@ namespace SmartOffice.BusinessLogic
                     EarlyNumber = EarlyNumber + Early;
                     var Absence = row["Absence"] == DBNull.Value ? 0 : Convert.ToDecimal(row["Absence"]);
                     AbsenceNumber = AbsenceNumber + Absence;
+                    var Leave = row["Leave"] == DBNull.Value ? 0 : Convert.ToDecimal(row["Leave"]);
+                    LeaveNumber = LeaveNumber + Leave;
                 }
                 return new WebApiResponse
                 {
@@ -181,7 +184,8 @@ namespace SmartOffice.BusinessLogic
                         Trip = TripNumber,
                         Late = LateNumber,
                         Early = EarlyNumber,
-                        Absence = AbsenceNumber
+                        Absence = AbsenceNumber,
+                        Leave = LeaveNumber
                     }
                 };
             }
@@ -192,10 +196,39 @@ namespace SmartOffice.BusinessLogic
                     RecordCount = 1,
                     data = new
                     {
-                        hours = 0,
-                        days = 0
+                        Goout = 0,
+                        Trip = 0,
+                        Late = 0,
+                        Early = 0,
+                        Absence = 0,
+                        Leave = 0
                     }
                 };
+            }
+        }
+
+        /// <summary>
+        /// 获取当前一个月份的外出和出差天数,请假数据多条
+        /// </summary>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetCurrentMonthGooutAndTripList(int currentUserId)
+        {
+            var user = UserManager.GetUser(currentUserId);
+            var sql = $@"EXEC SP_AttendanceRecord '{user.CompanyId}','{currentUserId}'";
+            var parser = new BusinessObjectParser();
+            var dt = parser.ExecuteDataTable(sql);
+            if (dt.Rows.Count > 0)
+            {
+                return new WebApiResponse
+                {
+                    RecordCount = dt.Rows.Count,
+                    data = dt.Rows[0].Table
+                };
+            }
+            else
+            {
+                throw new Exception("暂无数据");
             }
         }
     }

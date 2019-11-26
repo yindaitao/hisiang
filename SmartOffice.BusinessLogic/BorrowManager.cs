@@ -91,6 +91,12 @@ namespace SmartOffice.BusinessLogic
             try
             {
                 parser.BeginTransaction();
+                #region 重新获取凭证号，并做更新
+                if (method == emSaveMethod.Finish)
+                {
+                    BankVoucherNoOut<IBorrow>(Entity, parser);
+                }
+                #endregion
                 var result = parser.Save(Entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 #region write back request order

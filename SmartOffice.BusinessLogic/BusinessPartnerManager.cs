@@ -37,6 +37,19 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 返回一个新的编码
+        /// </summary>
+        /// <returns></returns>
+        public string GetNewCode()
+        {
+            var parser = new BusinessObjectParser();
+            var result = parser.SearchCounter<IBusinessPartner>();
+            result = result == 0 ? 1 : result;
+            result++;
+            var resourceId = "S" + result.ToString("0000");
+            return resourceId;
+        }
+        /// <summary>
         /// 获取账户信息
         /// </summary>
         /// <param name="request"></param>

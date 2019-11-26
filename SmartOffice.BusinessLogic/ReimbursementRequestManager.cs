@@ -131,6 +131,15 @@ namespace SmartOffice.BusinessLogic
                 throw new Exception("需支付金额不能小于0，请检查");
             }
 
+            #region 判断分摊金额是否等报销金额
+            if (entity.ShareType != null)
+            {
+                if (entity.ReimbursementRequestDividingLines.Sum(key => key.Amount) != entity.ReimbursementAmount)
+                {
+                    throw new Exception("分摊金额不等于报销金额，请检查");
+                }
+            }
+            #endregion
             #region 判断是否有借款，冲销金额是否大于借款金额
             checkRePayment(parser, entity);
             #endregion

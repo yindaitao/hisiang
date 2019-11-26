@@ -31,7 +31,17 @@
                                             <label class="control-label">编码</label>
                                         </div>
                                         <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="编号" data-bind="value:BusinessPartner.BPCode,enable:BusinessPartner.UIStatus()==='New',valueUpdate:'afterkeydown'" />
+
+                                            <div class="input-group">
+                                                <input type="text" class="form-control input-xs" placeholder="编号"
+                                                       data-bind="value:BusinessPartner.BPCode,valueUpdate:'afterkeydown',disable:BusinessPartner.UIStatus()!=='New'" />
+                                                <span class="input-group-btn inputselectbox-btn-group">
+                                                    <button type="button" class="btn btn-xs btn-default btn-glyphicon" data-bind="click:getNewCodeEvent,disable:BusinessPartner.UIStatus()!=='New'">
+                                                        <i class="glyphicon glyphicon-search"></i>
+                                                    </button>
+                                                </span>
+                                            </div>
+
                                         </div>
                                     </div>
                                     <div class="col-md-6">

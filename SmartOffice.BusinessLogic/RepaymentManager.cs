@@ -30,6 +30,12 @@ namespace SmartOffice.BusinessLogic
             try
             {
                 parser.BeginTransaction();
+                #region 重新获取凭证号，并做更新
+                if (method == emSaveMethod.Finish)
+                {
+                    BankVoucherNoIn<IRepayment>(entity, parser);
+                }
+                #endregion
                 var result = parser.Save(entity);
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
 
@@ -80,7 +86,7 @@ namespace SmartOffice.BusinessLogic
                     #region 备用金入账
                     if (entity.PaymentType != Enumerator.emPaymentType.Company)
                     {
-                        PettyCashIn(entity.BankCode, entity.Amount, entity.ObjectType, entity.DocEntry.ToString(),currentUserId, parser);
+                        PettyCashIn(entity.BankCode, entity.Amount, entity.ObjectType, entity.DocEntry.ToString(), currentUserId, parser);
                     }
                     #endregion
                 }
