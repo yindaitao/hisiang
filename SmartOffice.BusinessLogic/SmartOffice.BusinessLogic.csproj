@@ -78,6 +78,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AccountingCompanyManager.cs" />
+    <Compile Include="AttendanceRecordManager.cs" />
     <Compile Include="BacklogManager.cs" />
     <Compile Include="JournalEntryManager.cs" />
     <Compile Include="SalarySolutionManager.cs" />

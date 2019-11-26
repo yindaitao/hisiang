@@ -23,7 +23,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                               ,bindField:AttendanceRecord.SelName
+                                                               ,bindField:AttendanceRecord.SelectOrgName
                                                                ,bindTitle:'请选择公司/部门/职员'
                                                                ,selectEvent:selectDepartmentEvent.bind(AttendanceRecord,AttendanceRecord,null)
                                                                ,changedEvent:changeDepartmentEvent.bind(AttendanceRecord,AttendanceRecord)">
@@ -34,120 +34,80 @@
                                 </div>
                                 <div class="col-sm-3">
                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
-                                                                                 ,bindField:AttendanceRecord.DocDate
+                                                                                 ,bindField:AttendanceRecord.SelectDate
                                                                                  ,bindSelectType:'Month'
                                                                                  ,bindTitle:'选择日期'">
                                     </my-inputdatebox>
                                 </div>
                             </div>
                             <div class="col-sm-1 text-center">
-                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:AttendanceRecord.IsRepaymentBorrow,
-                                                          bindTitle:'汇总'">
-                                </my-inputcheckbox>
                             </div>
                             <div class="col-sm-1 text-center">
-                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:AttendanceRecord.IsRepaymentBorrow,
-                                                          bindTitle:'明细'">
-                                </my-inputcheckbox>
                             </div>
                             <div class="col-sm-2">
-                                <button type="button" class="btn btn-default btn-sm" data-bind="">查询</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:SearchBtnClick">查询</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="">导出</button>
                             </div>
                             <div class="col-sm-1">
-
                             </div>
                         </div>
                         <hr />
-                        <!--<div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="AttendanceRecordLines-gridview">
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="AttendanceRecord-gridview">
                                 <table>
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="100">排班</th>
-                                            <th width="100">员工</th>
-                                            <td width="120">日期</td>
+                                            <th width="100">姓名</th>
+                                            <th width="100">年月</th>
+                                            <td width="70">病假</td>
+                                            <th width="70">事假</th>
+                                            <th width="70">旷工</th>
                                             <th width="70">迟到</th>
                                             <th width="70">早退</th>
-                                            <th width="70">请假</th>
-                                            <th width="70">外出</th>
-                                            <th width="70">出差</th>
-                                            <th width="70">旷工</th>
-                                            <th width="100">备注</th>
+                                            <th width="80">应出勤天数</th>
+                                            <th width="120">实际出勤天数</th>
+                                            <th width="70">延时(小时)</th>
+                                            <th width="70">费用(元)</th>
+                                            <th width="70">周末(小时)</th>
+                                            <th width="70">费用(元)</th>
+                                            <th width="70">法定(小时)</th>
+                                            <th width="70">费用(元)</th>
+                                            <th width="100">加班费小计(元)</th>
                                         </tr>
                                     </thead>
-                                    <tbody data-bind="foreach:AttendanceRecord.AttendanceRecordLines">
+                                    <tbody data-bind="foreach:AttendanceRecordList">
                                         <tr>
                                             <th width="30" data-bind="text:$index()+1"></th>
-
-                                            <td width="100">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
-                                                                                   ,bindField:ReimbursementTypeName
-                                                                                   ,bindTitle:'费用名称'
-                                                                                   ,selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false">
-                                                </my-inputselectbox>
-
-                                            </td>
-
-                                            <td width="120">
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
-                                                                                 ,bindField:DocDate
-                                                                                 ,bindTitle:'报销日期'
-                                                                                 ,enable:$parent.OrderDisable()===false">
-                                                </my-inputdatebox>
-                                            </td>
-                                            <td width="50">
-                                                <input type="text" class="input-xs" data-bind="value:Currency" />
-                                            </td>
-                                            <td width="80">
-                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                            </td>
-                                            <td width="100">
-                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                            </td>
-                                            <td width="180">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
-                                                                                   ,bindField:VatName
-                                                                                   ,bindTitle:'发票类型'
-                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false">
-                                                </my-inputselectbox>
-                                            </td>
-                                            <td width="100">
-                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Imgs())"
-                                                           params="element:'HtmlStringTemplate-upload-'+$index()
-                                                                           ,title:'上传发票'
-                                                                           ,uploadType:'.pdf'
-                                                                           ,autoClosedUploadForm:true
-                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
-                                                                           ,enable:$parent.OrderDisable()===false">
-                                                </my-upload>
-                                                <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
-                                            </td>
-                                            <td width="100">
-                                                <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
-                                            </td>
+                                            <td width="100"><a href="#" data-bind="text:UserName,click:$parent.showDetail"></a></td>
+                                            <td width="100"><input type="text" class="input-xs" data-bind="value:ARDate" /></td>
+                                            <td width="70"><input type="text" class="input-xs" data-bind="value:SickLeave" /></td>
+                                            <td width="70"><input type="text" class="input-xs" data-bind="value:PersonalLeave" /></td>
+                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Absence" /></td>
+                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Late" /></td>
+                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Early" /></td>
+                                            <td width="80"><input type="text" class="input-xs" data-bind="value:StandardAttendanceCount" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:ActualAttendanceCount" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:GExtraWorkHours" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:GExtraWorkMeal" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:RExtraWorkHours" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:RExtraWorkMeal" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:HExtraWorkHours" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:HExtraWorkMeal" /></td>
+                                            <td width="120"><input type="text" class="input-xs" data-bind="value:ExtraWorkTotalMeal" /></td>
                                         </tr>
                                     </tbody>
-                                    <tfoot>
+                                    <!--<tfoot>
                                         <tr>
                                             <td colspan="4"></td>
-                                            <td data-bind="text:sum.costAmountTotal"></td>
-                                            <td data-bind="text:sum.costQtyTotal"></td>
+                                            <td data-bind="text:0"></td>
+                                            <td data-bind="text:0"></td>
                                             <td colspan="3"></td>
                                         </tr>
-                                    </tfoot>
+                                    </tfoot>-->
                                 </table>
                             </div>
-                        </div>-->
+                        </div>
                         <hr />
                         <div class="row">
                             <div class="col-sm-12">

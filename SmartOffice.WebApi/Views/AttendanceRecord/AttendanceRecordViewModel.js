@@ -3,11 +3,11 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        //AttendanceRecordModel: "Views/Models/AttendanceRecordModel"
+        AttendanceRecordModel: "Views/Models/AttendanceRecordModel"
     }
 });
-define(['Enumerator'/*, 'AttendanceRecordModel'*/],
-    function (Enumerator/*, AttendanceRecordModel*/) {
+define(['Enumerator', 'AttendanceRecordModel'],
+    function (Enumerator, AttendanceRecordModel) {
         var AttendanceRecordViewModel = function (app, options) {
             var self = this;
 
@@ -17,20 +17,17 @@ define(['Enumerator'/*, 'AttendanceRecordModel'*/],
             //模块Id
             self.modelId = options.modelId;
 
-            ////Model
-            //var myModel = new AttendanceRecordModel();
+            //Model
+            var myModel = new AttendanceRecordModel();
 
             //列表
             self.AttendanceRecordGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.AttendanceRecord = ko.observable({});
-            self.AttendanceRecord.IsRepaymentBorrow = ko.observable();
-            self.AttendanceRecord.SelName = ko.observable("");
-            self.AttendanceRecord.SelName = ko.observable("");
-            self.AttendanceRecord.SelType = ko.observable("");
+            self.AttendanceRecord = new myModel.AttendanceRecord({});
 
-
+            //绑定对象到UI
+            self.AttendanceRecordList = ko.observableArray();
 
             //选择组织机构信息
             self.SelectOrgInfo = ko.observable({
@@ -65,20 +62,44 @@ define(['Enumerator'/*, 'AttendanceRecordModel'*/],
                     });
 
                     //gridView 加载数据
-                    self.AttendanceRecordGridView.dataLoading({
-                        url: "api/AttendanceRecord/GetRecords",
-                        model: myModel.AttendanceRecord,
-                        models: self.AttendanceRecord,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: self.Conditions
-                        }
-                    });
+                    //self.AttendanceRecordGridView.dataLoading({
+                    //    url: "api/AttendanceRecord/GetRecords",
+                    //    model: myModel.AttendanceRecord,
+                    //    models: self.AttendanceRecord,
+                    //    data: {
+                    //        LoadChildren: "NoLoad",
+                    //        Conditions: self.Conditions
+                    //    }
+                    //});
 
                 } catch (e) {
                     app.message(e);
                 }
             };
+
+            //按钮事件
+            {
+                //明细查看按钮
+                self.showDetail = function (value) { };
+
+                //查询按钮
+                self.SearchBtnClick = function () {
+                    //gridView 加载数据
+                    self.AttendanceRecordGridView.dataLoading({
+                        url: "api/AttendanceRecord/GetRecords",
+                        model: myModel.AttendanceRecord,
+                        models: self.AttendanceRecordList,
+                        data: {
+                            LoadChildren: "Load",
+                            Conditions: [
+                                { FieldName: "SelectOrgCode", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgCode(), Relationship: "AND" },
+                                { FieldName: "SelectOrgType", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgType(), Relationship: "AND" },
+                                { FieldName: "SelectDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
+                            ]
+                        }
+                    });
+                };
+            }
 
             //漏斗事件
             {
@@ -123,15 +144,10 @@ define(['Enumerator'/*, 'AttendanceRecordModel'*/],
                                         var element = $(treeId + ".tree .selectedItem");
                                         var line = ko.dataFor(element[0]);
                                         console.log(line);
-                                        //obj.OrganizationCode(line.code());
-                                        //obj.OrganizationName(line.name());
-                                        obj.SelCode = line.code();
-                                        obj.SelName = line.name();
-                                        obj.SelName = line.type();
 
-                                        obj.SelCode(line.code());
-                                        obj.SelName(line.name());
-                                        obj.SelName(line.type());
+                                        obj.SelectOrgCode(line.code());
+                                        obj.SelectOrgName(line.name());
+                                        obj.SelectOrgType(line.type());
                                         thisSelf.closing();
                                     },
                                     cancel: function () {

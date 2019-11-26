@@ -11,7 +11,7 @@ define(['Enumerator', 'ExtraWorkModel'],
         var ExtraWorkViewModel = function (app, options) {
             var self = this;
             //对象名称
-            self.myName = "LeaveInfo";
+            self.myName = "ExtraWorkInfo";
             //对象的唯一Id
             self.modelId = options.modelId;
 

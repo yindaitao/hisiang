@@ -51,6 +51,16 @@
   <ItemGroup>
     <Compile Include="AccountingCompany\AccountingCompany.cs" />
     <Compile Include="AccountingCompany\IAccountingCompany.cs" />
+    <Compile Include="AttendanceRecord\AttendanceRecord.cs" />
+    <Compile Include="AttendanceRecord\AttendanceRecordDetailLine.cs" />
+    <Compile Include="AttendanceRecord\AttendanceRecordDetailLines.cs" />
+    <Compile Include="AttendanceRecord\AttendanceRecordTotalLine.cs" />
+    <Compile Include="AttendanceRecord\AttendanceRecordTotalLines.cs" />
+    <Compile Include="AttendanceRecord\IAttendanceRecord.cs" />
+    <Compile Include="AttendanceRecord\IAttendanceRecordDetailLine.cs" />
+    <Compile Include="AttendanceRecord\IAttendanceRecordDetailLines.cs" />
+    <Compile Include="AttendanceRecord\IAttendanceRecordTotalLine.cs" />
+    <Compile Include="AttendanceRecord\IAttendanceRecordTotalLines.cs" />
     <Compile Include="Backlog\Backlog.cs" />
     <Compile Include="Backlog\IBacklog.cs" />
     <Compile Include="Bank\Bank.cs" />
