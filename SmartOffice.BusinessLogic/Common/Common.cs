@@ -153,7 +153,6 @@ namespace SmartOffice
         public static void BankVoucherNoOut<T>(T Entity, BusinessObjectParser parser)
         {
             var bankCode = Entity.GetType().GetProperty("BankCode").GetValue(Entity, null);
-            var voucher = Entity.GetType().GetProperty("VoucherNo").GetValue(Entity, null);
             var cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "Code";
@@ -190,12 +189,12 @@ namespace SmartOffice
             con = cri.Conditions.New();
             con.FieldName = "VoucherNo";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = voucher;
+            con.ConditionValue = voucherNo;
             var reimResult = parser.Search<IReimbursement>(cri);
             if (reimResult.ResultFlag == false) throw new Exception(reimResult.ResultMessage);
             if (reimResult.BusinessObjects.Count >= 1)
             {
-                throw new Exception($"凭证号【{voucher}】已存在，请联系管理员进行处理");
+                throw new Exception($"凭证号【{voucherNo}】已存在，请联系管理员进行处理");
             }
             #endregion
         }
@@ -209,7 +208,6 @@ namespace SmartOffice
         public static void BankVoucherNoIn<T>(T Entity, BusinessObjectParser parser)
         {
             var bankCode = Entity.GetType().GetProperty("BankCode").GetValue(Entity, null);
-            var voucher = Entity.GetType().GetProperty("VoucherNo").GetValue(Entity, null);
             var cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "Code";
@@ -246,12 +244,12 @@ namespace SmartOffice
             con = cri.Conditions.New();
             con.FieldName = "VoucherNo";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = voucher;
+            con.ConditionValue = voucherNo;
             var reimResult = parser.Search<IReimbursement>(cri);
             if (reimResult.ResultFlag == false) throw new Exception(reimResult.ResultMessage);
             if (reimResult.BusinessObjects.Count >= 1)
             {
-                throw new Exception($"凭证号【{voucher}】已存在，请联系管理员进行处理");
+                throw new Exception($"凭证号【{voucherNo}】已存在，请联系管理员进行处理");
             }
             #endregion
         }
