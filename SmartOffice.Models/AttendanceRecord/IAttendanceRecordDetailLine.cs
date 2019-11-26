@@ -1,0 +1,119 @@
+using System;
+using MagicBox;
+using MagicBox.Core;
+
+namespace SmartOffice.Models
+{
+    /// <summary>
+    /// 考勤表-明细
+    /// </summary>
+    public interface IAttendanceRecordDetailLine : IBusinessObjectBase , IDocumentLine
+    {
+        #region properties
+        
+        /// <summary>
+        /// 员工Id
+        /// </summary>
+        System.Int32  UserId { get; set; }
+        
+        /// <summary>
+        /// 员工
+        /// </summary>
+        System.String  UserName { get; set; }
+        
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        System.String  OrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        System.String  OrganizationName { get; set; }
+        
+        /// <summary>
+        /// 考勤日期
+        /// </summary>
+        System.DateTime  ARDate { get; set; }
+        
+        /// <summary>
+        /// 请假
+        /// </summary>
+        System.Decimal  Leave { get; set; }
+        
+        /// <summary>
+        /// 病假
+        /// </summary>
+        System.Decimal  SickLeave { get; set; }
+        
+        /// <summary>
+        /// 事假
+        /// </summary>
+        System.Decimal  PersonalLeave { get; set; }
+        
+        /// <summary>
+        /// 旷工
+        /// </summary>
+        System.Decimal  Absence { get; set; }
+        
+        /// <summary>
+        /// 迟到
+        /// </summary>
+        System.Decimal  Late { get; set; }
+        
+        /// <summary>
+        /// 早退
+        /// </summary>
+        System.Decimal  Early { get; set; }
+        
+        /// <summary>
+        /// 应出勤天数
+        /// </summary>
+        System.Decimal  StandardAttendanceCount { get; set; }
+        
+        /// <summary>
+        /// 实际勤天数
+        /// </summary>
+        System.Decimal  ActualAttendanceCount { get; set; }
+        
+        /// <summary>
+        /// 正常班延时(小时)
+        /// </summary>
+        System.Decimal  GExtraWorkHours { get; set; }
+        
+        /// <summary>
+        /// 正常班延时(费用-元)
+        /// </summary>
+        System.Decimal  GExtraWorkMeal { get; set; }
+        
+        /// <summary>
+        /// 周末加班(小时)
+        /// </summary>
+        System.Decimal  RExtraWorkHours { get; set; }
+        
+        /// <summary>
+        /// 周末加班(费用-元)
+        /// </summary>
+        System.Decimal  RExtraWorkMeal { get; set; }
+        
+        /// <summary>
+        /// 节假日加班(小时)
+        /// </summary>
+        System.Decimal  HExtraWorkHours { get; set; }
+        
+        /// <summary>
+        /// 节假日加班(费用-元)
+        /// </summary>
+        System.Decimal  HExtraWorkMeal { get; set; }
+        
+        /// <summary>
+        /// 加班费用合计
+        /// </summary>
+        System.Decimal  ExtraWorkTotalMeal { get; set; }
+        
+        #endregion
+        #region Collection
+		
+        #endregion
+    }
+}
