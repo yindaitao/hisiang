@@ -339,7 +339,22 @@ define([], function () {
 					}
 				}
 			}, self.IsPettyCash);
-					
+
+            //凭证编码规则
+            self.VoucherRole = ko.observable(entity.VoucherRole);
+            self.VoucherRole.subscribe(function (oldValue) {
+                //todo
+            }, self.VoucherRole, "beforeChange");
+            self.VoucherRole.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.VoucherRole);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

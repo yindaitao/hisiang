@@ -70,10 +70,15 @@ namespace SmartOffice.Models
         /// 备用金账户
         /// </summary>
         Enumerator.emYesOrNo  IsPettyCash { get; set; }
-        
+
+        /// <summary>
+        /// 凭证编码规则
+        /// </summary>
+        System.String VoucherRole { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }
