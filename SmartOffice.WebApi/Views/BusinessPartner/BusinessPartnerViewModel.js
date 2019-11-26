@@ -257,6 +257,16 @@ define(['Enumerator', 'BusinessPartnerModel'],
                         }
                     }
                 }
+
+                //获取一个新编码
+                self.getNewCodeEvent = function () {
+                    try {
+                        var newCcde = Common.Utilities.ajaxAsync("api/BusinessPartner/GetNewCode", null);
+                        self.BusinessPartner.BPCode(newCcde);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
             }
 
         };
