@@ -12,11 +12,13 @@ define(['Enumerator', 'SalarySolutionModel'],
             var self = this;
             //对象名称
             self.myName = "SalarySolutionInfo";
+
             //对象的唯一Id
             self.modelId = options.modelId;
 
             //业务Model
             var myModel = new SalarySolutionModel();
+
             //收款核销
             self.SalarySolution = new myModel.SalarySolution({});
 
@@ -72,9 +74,7 @@ define(['Enumerator', 'SalarySolutionModel'],
                     ko.computed(function () {
                         if (flagData() === true) {
                             if (self.SalarySolution.UIStatus() === "New" ||
-                                (self.SalarySolution.Approve() === "Yes" && self.SalarySolution.ApproveStatus() === "Rejected") ||
-                                (self.SalarySolution.Canceled() === "No" && self.SalarySolution.Closed() === "No" && self.SalarySolution.Approve() === "No") ||
-                                (self.SalarySolution.Canceled() === "Yes" && self.SalarySolution.Closed() === "No" && self.SalarySolution.Approve() === "No")
+                                self.SalarySolution.Canceled() === "No"
                             ) {
                                 self.OrderDisable(false);
                             } else {
@@ -119,8 +119,6 @@ define(['Enumerator', 'SalarySolutionModel'],
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                bindUIModel.OrganizationCode(app.user.organization());
-                bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
             };
@@ -163,31 +161,11 @@ define(['Enumerator', 'SalarySolutionModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.SalarySolution.HolidayTypeName())) {
-                            app.message("请选择请假类型");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.SalarySolution.BeginDate())) {
-                            app.message("请选择开始日期");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.SalarySolution.EndDate())) {
-                            app.message("请输选择结束日期");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.SalarySolution.Cause())) {
-                            app.message("请输入请假事由");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.SalarySolution.CompanyName())) {
-                            app.message("请输选择所属公司");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.SalarySolution.OrganizationName())) {
-                            app.message("请输选择所属部门");
-                            return false;
-                        }
-                        self.SalarySolution.Canceled("No");
+                        //if (Common.Utilities.isEmpty(self.SalarySolution.HolidayTypeName())) {
+                        //    app.message("请选择请假类型");
+                        //    return false;
+                        //}
+                        
                         Common.Utilities.ajax("api/SalarySolution/Save", ko.toJSON(self.SalarySolution),
                             //执行成功
                             function (response) {
@@ -223,21 +201,6 @@ define(['Enumerator', 'SalarySolutionModel'],
                     }
                 };
 
-                //提交审批
-                self.submitApproveEvent = function () {
-                    try {
-                        app.loading(true);
-                        self.OrderDisable(false);
-                        self.SalarySolution.Approve("Yes");
-                        self.SalarySolution.ApproveStatus("Pending");
-                        self.SalarySolution.ApproveComments(parseInt(self.SalarySolution.ApproveComments()) + 1);
-                        self.SalarySolution.UIStatus("Modify");
-                        self.saveEvent('approvalyes', null, null);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
-
                 //添加事件
                 self.newEvent = function () {
                     try {
@@ -247,86 +210,336 @@ define(['Enumerator', 'SalarySolutionModel'],
                     }
                 };
 
-                //打印事件
-                self.printEvent = function () {
-                    try {
-                        app.loading(true);
-                        var options = {
-                            userId: app.user.userId(),
-                            companyId: app.user.company(),
-                            objectType: self.SalarySolution.ObjectType(),
-                            reportPars: [
-                                {
-                                    'PlainData': '{DocEntry}',
-                                    'ParameterValue': self.SalarySolution.DocEntry()
-                                }
-                            ]
-                        };
-                        Common.BusinessLogic.print(options);
-                        app.loading(false);
-                    } catch (e) {
-                        app.message(e);
+
+                //gridview(报销费用)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList = [];
+
+                    //添加行
+                    self.newLineEvent = function () {
+                        try {
+                            self.ReimbursementRequestLineGridView.addRow({
+                                DocEntry: self.ReimbursementRequest.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                                Currency: "CNY",
+                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent = function () {
+                        try {
+                            var line = self.ReimbursementRequestLineGridView.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList.push(line);
+                                self.ReimbursementRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.ReimbursementRequestLineGridView.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
                     }
-                };
+
+
+                    //分摊明细选择组织机构
+                    {
+                        var eachOrganization = function (obj) {
+                            ko.utils.arrayForEach(obj, function (item, index) {
+
+                                //获取组织下的人员
+                                {
+                                    var criteria = {
+                                        type: "Search",
+                                        Parameter: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: [
+                                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                { FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "AND" },
+                                            ]
+                                        }
+                                    };
+
+                                    Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
+                                        function (res) {
+                                            if (res.RecordCount > 0) {
+                                                var avgAmount = (self.ReimbursementRequest.Amount() / res.RecordCount).Digits2();
+                                                var sumAvgAmount = 0.0;
+                                                //自动添加行
+                                                ko.utils.arrayForEach(res.data, function (item, index) {
+                                                    if (res.RecordCount === (index + 1)) {
+                                                        avgAmount = (self.ReimbursementRequest.Amount() - sumAvgAmount).Digits2();
+                                                    }
+                                                    self.ReimbursementRequestLineGridView3.addRow({
+                                                        DocEntry: self.ReimbursementRequest.DocEntry(),
+                                                        LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                        VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                        //InvCompanyCode: item.CompanyId,
+                                                        //InvCompanyName: item.CompanyName,
+                                                        InvOrganizationCode: item.OrganizationCode,
+                                                        InvOrganizationName: item.OrganizationName,
+                                                        EmployeeId: item.EmployeeId,
+                                                        EmployeeName: item.EmployeeName,
+                                                        Count: 1,
+                                                        Amount: avgAmount,
+                                                        DocDate: (new Date()).format("yyyy-MM-dd"),
+                                                        UIStatus: "New"
+                                                    });
+                                                    sumAvgAmount += avgAmount;
+                                                });
+                                            }
+
+                                        },
+                                        function (err) {
+                                            app.message(err);
+                                        });
+                                }
+
+                                if (item.children.length > 0) {
+                                    eachOrganization(item.children);
+                                }
+
+                            });
+                        };
+
+                        //分摊明细选择组织机构
+                        self.selectOrganizationEvent = function () {
+                            try {
+
+                                app.loading(true);
+                                var treeId = "#" + self.modelId + "-Organizationtree";
+                                MagicBox.Tree.initializer(treeId);
+                                var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                                //使用正则全部匹配
+                                var reg = new RegExp("HtmlStringTemplate", "g");
+                                var newString = self.modelId;
+                                htmlContent = htmlContent.replace(reg, newString);
+
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: [
+                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        ],
+                                    },
+                                };
+
+                                Common.Utilities.ajax("api/Organization/GetOrganizationTree", JSON.stringify(criteria), function (result) {
+                                    var organizationUser = ko.mapping.fromJS(result);
+
+                                    var args = {
+                                        init: {
+                                            title: "组织机构",
+                                            data: {
+                                                organizationUser: organizationUser,
+                                            },
+                                            htmlContent: htmlContent
+                                        },
+                                        bindEventHandle: {
+                                            confirm: function () {
+                                                var thisSelf = this;
+                                                var element = $(treeId + ".tree .selectedItem");
+                                                var line = ko.dataFor(element[0]);
+
+                                                //获取当前部门下的部门
+                                                {
+                                                    Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(line.code()),
+                                                        function (res) {
+                                                            if (res.length > 0) {
+
+                                                                eachOrganization(res);
+
+                                                            }
+                                                        },
+                                                        function (err) {
+                                                            app.message(err);
+                                                        });
+                                                }
+
+                                                thisSelf.closing();
+                                            },
+                                            cancel: function () {
+                                                var thisSelf = this;
+                                                thisSelf.closing();
+                                            }
+                                        }
+                                    };
+                                    Common.message.ShowCustomer(app, args);
+
+                                }, function (error) {
+                                    app.message(error);
+                                });
+
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+                    }
+
+                    //excel导入功能
+                    self.excelImportToGridView3Event = function (files, gridViewId) {
+                        try {
+                            var file = files[0];
+                            var reader = new FileReader();
+
+                            reader.onload = function (e) {
+                                try {
+                                    var data = e.target.result;
+
+                                    var wb = XLSX.read(btoa(Common.Utilities.fixdata(data)), {//手动转化
+                                        type: 'base64'
+                                    });
+                                    app.loading(true);
+                                    //wb.SheetNames[0]是获取Sheets中第一个Sheet的名字
+                                    //wb.Sheets[Sheet名]获取第一个Sheet的数据
+                                    self.cn = 0;
+                                    var dataList = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+                                    var recordCount = dataList.length;
+                                    for (var i = 0; i < recordCount; i++) {
+                                        var line = dataList[i];
+                                        if (Common.Utilities.isEmpty(line["姓名"])) {
+                                            app.message("EXCEL表中不存在【姓名】数据列，请检查");
+                                            return;
+                                        }
+
+                                        var newLine = self.ReimbursementRequestLineGridView3.addRow({
+                                            DocEntry: self.ReimbursementRequest.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                            VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                            Count: parseFloat(line["数量"]),
+                                            Amount: parseFloat(line["金额"]),
+                                            DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
+                                            UIStatus: "New"
+                                        });
+
+                                        var InvOrganizationName = line["部门"];
+                                        var EmployeeName = line["姓名"];
+
+                                        var conditions = [
+                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        ];
+                                        if (Common.Utilities.isEmpty(InvOrganizationName) === false) {
+                                            conditions.push({ FieldName: "OrganizationName", Operation: "CONTAIN", ConditionValue: InvOrganizationName, Relationship: "AND" });
+                                        }
+                                        if (Common.Utilities.isEmpty(EmployeeName) === false) {
+                                            conditions.push({ FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: EmployeeName, Relationship: "AND" });
+                                        }
+                                        //获取分支机构
+                                        var criteria = {
+                                            type: "Search",
+                                            Parameter: {
+                                                LoadChildren: "NoLoad",
+                                                Conditions: conditions
+                                            }
+                                        };
+                                        var requestData = {
+                                            newLine: newLine,
+                                            RecordCount: recordCount
+                                        };
+                                        Common.Utilities.ajaxWithData("api/Employee/GetRecords", criteria, requestData, function (response, requestData) {
+                                            if (response.RecordCount >= 1) {
+                                                requestData.newLine.InvOrganizationCode(response.data[0].OrganizationCode);
+                                                requestData.newLine.InvOrganizationName(response.data[0].OrganizationName);
+                                                requestData.newLine.EmployeeId(response.data[0].EmployeeId);
+                                                requestData.newLine.EmployeeName(response.data[0].EmployeeName);
+                                                self.cn++;
+                                                if (requestData.RecordCount === self.cn) {
+                                                    app.loading(false);
+                                                }
+                                            }
+                                        }, function (e) {
+                                            app.message(e);
+                                        });
+                                    }
+                                }
+                                catch (e) {
+                                    app.message(e);
+                                }
+                            };
+
+                            reader.onloadend = function (arg1) {
+                                console.log(arg1);
+                                app.loading(false);
+                            }
+
+                            reader.readAsArrayBuffer(file);
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+
+                    }
+
+                }
             }
 
             //漏斗
             {
-                /////////////请假类型/////////////////////////////////////////////////////////
+
+                /////////////分摊选择人员/////////////////////////////////////////////////////////
                 {
-                    //获取请假类型
-                    self.selectHolidayType = function (conditions) {
+                    //获取执行人
+                    self.selectUserEvent = function (line, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
                             }
                             var args = {
-                                url: "api/HolidayType/GetRecords",
+                                url: "api/Employee/GetRecords",
                                 isSingle: true,
-                                title: "请选择类型",
-                                searchField: "类型名称",
-                                primaryKey: "Code",
+                                title: "选择分摊人员",
+                                searchField: "姓名",
+                                primaryKey: "EmployeeName",
                                 init: {
                                     fields: [
-                                        { name: "Code", description: "编码", width: 80 },
-                                        { name: "Name", description: "名称", width: 200 }
+                                        { name: "EmployeeName", description: "姓名", width: 100 },
+                                        { name: "OrganizationName", description: "部门名称", width: 100 },
+                                        //{ name: "CompanyId", description: "公司编码", width: 100 },
+                                        //{ name: "CompanyName", description: "公司名称", width: 100 }
                                     ]
                                 },
-                                model: function (branch) {
+                                model: function (entity) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.Code = ko.observable(branch.Code);
-                                    myself.Name = ko.observable(branch.Name);
-                                    myself.isSalary = ko.observable(branch.isSalary);
+                                    myself.EmployeeId = ko.observable(entity.EmployeeId);
+                                    myself.EmployeeName = ko.observable(entity.EmployeeName);
+                                    myself.OrganizationCode = ko.observable(entity.OrganizationCode);
+                                    myself.OrganizationName = ko.observable(entity.OrganizationName);
+                                    //myself.CompanyId = ko.observable(entity.CompanyId);
+                                    //myself.CompanyName = ko.observable(entity.CompanyName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    self.SalarySolution.HolidayType(selectedData.Code);
-                                    self.SalarySolution.HolidayTypeName(selectedData.Name);
-
-                                    self.isSalary(selectedData.isSalary);
-                                    //如果是带还薪假，则获取当前用户可休的天数
-                                    if (self.isSalary() === "Yes") {
-                                        Common.Utilities.ajax("api/HolidayType/GetRestDays", self.SalarySolution.HolidayType(), function (res) {
-                                            if (res.RecordCount > 0) {
-                                                self.salaryDays(res.data.restDays);
-                                            }
-                                        }, function (error) {
-                                            app.message(error);
-                                        });
-                                    }
-
+                                    line.EmployeeId(selectedData.EmployeeId);
+                                    line.EmployeeName(selectedData.EmployeeName);
+                                    line.InvOrganizationCode(selectedData.OrganizationCode);
+                                    line.InvOrganizationName(selectedData.OrganizationName);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        self.SalarySolution.HolidayType(null);
-                                        self.SalarySolution.HolidayTypeName(null);
+                                        line.EmployeeId(null);
+                                        line.EmployeeName(null);
+                                        line.InvOrganizationCode(null);
+                                        line.InvOrganizationName(null);
                                     }
                                 }
                             };
@@ -336,34 +549,44 @@ define(['Enumerator', 'SalarySolutionModel'],
                         }
                     };
 
-                    //类型名称发生改变时触发
-                    self.changeHolidayType = function (value) {
+                    //值改变时触发
+                    self.changeUserEvent = function (line, value) {
                         try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                line.EmployeeId(null);
+                                line.EmployeeName(null);
+                                line.InvOrganizationCode(null);
+                                line.InvOrganizationName(null);
+                                return;
+                            }
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: "1" },
-                                { FieldName: "Remarks", Operation: "CONTAIN", ConditionValue: value, BracketCloseNum: "1" }
+                                { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value },
                             ];
-                            //获取分支机构
+                            //获取执行人
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions
-                                }
+                                    Conditions: conditions,
+                                },
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Project/GetProjects", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    self.SalarySolution.HolidayType(response.data[0].Code);
-                                    self.SalarySolution.HolidayTypeName(response.data[0].Name);
+                                    line.EmployeeId(response.data[0].EmployeeId);
+                                    line.EmployeeName(response.data[0].EmployeeName);
+                                    line.InvOrganizationCode(response.data[0].OrganizationCode);
+                                    line.InvOrganizationName(response.data[0].OrganizationName);
                                 } else {
-                                    self.SelectProjectEvent(conditions);
+                                    self.selectUserEvent(line, conditions);
                                 }
                             } else {
-                                self.SalarySolution.HolidayType(null);
-                                self.SalarySolution.HolidayTypeName(null);
+                                line.EmployeeId(null);
+                                line.EmployeeName(null);
+                                line.InvOrganizationCode(null);
+                                line.InvOrganizationName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }
@@ -372,22 +595,11 @@ define(['Enumerator', 'SalarySolutionModel'],
                         } finally {
                             app.loading(false);
                         }
-                    };
+                    }
                 }
 
             }
 
-            //审批过程
-            self.approveProcessEvent = function () {
-                try {
-                    var criteria = {
-                        approveNoteEntry: self.SalarySolution.ApproveNoteEntry()
-                    };
-                    Common.BusinessLogic.approveFlow(criteria);
-                } catch (e) {
-                    app.message(e);
-                }
-            };
         };
         return SalarySolutionViewModel;
     });

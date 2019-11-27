@@ -478,7 +478,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         {
                             ko.utils.arrayForEach(self.BusinessTravelRequest.BusinessTravelRequestDividingLines(), function (data, index) {
                                 if (Common.Utilities.isEmpty(data.EmployeeId())) {
-                                    app.message("分摊明细,第" + (index + 1) + "行，请选择分摊部门");
+                                    app.message("分摊明细,第" + (index + 1) + "行，请选择分摊人员");
                                     isNull = true;
                                     return false;
                                 }

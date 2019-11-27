@@ -28,20 +28,20 @@
                                             <th width="30">#</th>
                                             <th width="70" data-field="EmployeeId">工号</th>
                                             <th width="100" data-field="EmployeeName">姓名</th>
-                                            <th width="200" data-field="ForeignName">英文名</th>
-                                            <th width="100" data-field="DingDingId">钉钉UserID</th>
+                                            <th width="50" data-field="Sex">性别</th>
+                                            <th width="120" data-field="WriteJobTitle">岗位</th>
+                                            <th width="70" data-field="EmployeeStatus">状态</th>
+                                            <th width="100" data-field="ForeignName">英文名</th>
+                                            <th width="120" data-field="OrganizationName">部门</th>
                                             <th width="120" data-field="Mobile1">移动电话</th>
-                                            <th width="240" data-field="WeChat1">微信</th>
-                                            <th width="100" data-field="QQ1">QQ1</th>
-                                            <th width="100" data-field="Email">个人邮箱</th>
-                                            <th width="100" data-field="Country">国籍</th>
-                                            <th width="100" data-field="Sex">性别</th>
-
+                                            <th width="200" data-field="OfficeEmail">邮箱</th>
+                                            <th width="120" data-field="Phone">办公电话</th>
+                                            <th width="120" data-field="OfficeLocation">办公地址</th>
 
                                             <th width="60" data-field="Creator">创建人</th>
-                                            <th width="100" data-field="CreateDate">创建时间</th>
+                                            <th width="160" data-field="CreateDate">创建时间</th>
                                             <th width="60" data-field="Updator">更新人</th>
-                                            <th width="100" data-field="UpdateDate">更新时间</th>
+                                            <th width="160" data-field="UpdateDate">更新时间</th>
 
                                         </tr>
                                     </thead>
@@ -52,21 +52,32 @@
                                                 <a href="#" data-bind="text:EmployeeId,click:$parent.showDetail"></a>
                                             </td>
                                             <td width="100" data-bind="text:EmployeeName"></td>
+                                            <td width="50">
+                                                <select class="form-control input-xs" disabled data-bind="options:Enumerator.emSex,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Sex,
+                                                                optionsCaption:'请选择'">
+                                                </select>
+                                            </td>
+                                            <td width="100" data-bind="text:WriteJobTitle"></td>
+                                            <td width="70">
+                                                <select class="form-control input-xs" disabled data-bind="options:Enumerator.emEmployeeStatus,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:EmployeeStatus,
+                                                                optionsCaption:'请选择'">
+                                                </select>
+                                            </td>
                                             <td width="200" data-bind="text:ForeignName"></td>
-                                            <td width="100" data-bind="text:DingDingId"></td>
+                                            <td width="120" data-bind="text:OrganizationName"></td>
                                             <td width="120" data-bind="text:Mobile1"></td>
-                                            <td width="240" data-bind="text:WeChat1"></td>
-                                            <td width="100" data-bind="text:QQ1"></td>
-                                            <td width="100" data-bind="text:Email"></td>
-                                            <td width="100" data-bind="text:Country"></td>
-                                            <td width="100" data-bind="text:Sex"></td>
-
-
+                                            <td width="100" data-bind="text:OfficeEmail"></td>
+                                            <td width="100" data-bind="text:Phone"></td>
+                                            <td width="100" data-bind="text:OfficeLocation"></td>
 
                                             <td width="60" data-bind="text:Creator"></td>
-                                            <td width="100" data-bind="text:CreateDate"></td>
+                                            <td width="150" data-bind="text:CreateDate"></td>
                                             <td width="60" data-bind="text:Updator"></td>
-                                            <td width="100" data-bind="text:UpdateDate"></td>
+                                            <td width="150" data-bind="text:UpdateDate"></td>
 
                                         </tr>
                                     </tbody>

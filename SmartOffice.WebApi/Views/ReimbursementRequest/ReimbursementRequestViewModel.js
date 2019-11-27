@@ -451,7 +451,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         {
                             ko.utils.arrayForEach(self.ReimbursementRequest.ReimbursementRequestDividingLines(), function (data, index) {
                                 if (Common.Utilities.isEmpty(data.EmployeeId())) {
-                                    app.message("分摊明细,第" + (index + 1) + "行，请选择分摊部门");
+                                    app.message("分摊明细,第" + (index + 1) + "行，请选择分摊人员");
                                     isNull = true;
                                     return false;
                                 }
