@@ -40,7 +40,9 @@
                                             <td width="60">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>
-                                            <td width="150" data-bind="text:SolutionName"></td>
+                                            <td width="150">
+                                                <a href="#" data-bind="text:SolutionName,click:$parent.showDetail"></a>
+                                            </td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:Canceled" />

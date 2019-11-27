@@ -179,19 +179,16 @@ define(['Enumerator', 'SalarySolutionModel'],
 
                                     Common.Utilities.InitNewObject(myModel.SalarySolution, response.data, self.SalarySolution);
                                     if (options.Method === "Search") {
-                                        app.loading(false);
-                                        self.isSave(false);
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.SalarySolution(response.data));
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
-                                    self.closing();
                                     app.loading(false);
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
                                 }
                                 else {
                                     app.message(response.data);
