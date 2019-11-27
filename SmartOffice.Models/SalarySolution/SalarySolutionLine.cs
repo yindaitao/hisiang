@@ -117,23 +117,43 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 同行人Id
+        /// 员工编码
         /// </summary>
-        [PropertyMapping(FieldName = "EmployeeId", DbType = typeof(Int32))]
-        public System.Int32? EmployeeId
+        [PropertyMapping(FieldName = "EmployeeId", DbType = typeof(String))]
+        public System.String EmployeeId
         {
-            get { return this.GetPropertyValue<System.Int32?>("EmployeeId"); }
-            set { this.SetPropertyValue<System.Int32?>("EmployeeId", value); }
+            get { return this.GetPropertyValue<System.String>("EmployeeId"); }
+            set { this.SetPropertyValue<System.String>("EmployeeId", value); }
         }
         
         /// <summary>
-        /// 同行人名称
+        /// 员工
         /// </summary>
         [PropertyMapping(FieldName = "EmployeeName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeeId", RightField = "EmployeeId")]
         public System.String EmployeeName
         {
             get { return this.GetPropertyValue<System.String>("EmployeeName"); }
             set { this.SetPropertyValue<System.String>("EmployeeName", value); }
+        }
+        
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        [PropertyMapping(FieldName = "InvOrganizationCode", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "OrganizationCode", LeftField = "EmployeeId", RightField = "EmployeeId")]
+        public System.String InvOrganizationCode
+        {
+            get { return this.GetPropertyValue<System.String>("InvOrganizationCode"); }
+            set { this.SetPropertyValue<System.String>("InvOrganizationCode", value); }
+        }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        [PropertyMapping(FieldName = "InvOrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvOrganizationCode", RightField = "Code")]
+        public System.String InvOrganizationName
+        {
+            get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
+            set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
         }
         
         /// <summary>

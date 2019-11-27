@@ -48,26 +48,24 @@
                                     </div>
                                 </div>
                             </div>
+                            <hr />
                             <div class="row">
                                 <div class="row">
-                                    <div class="col-sm-8">
-                                        <div class="col-sm-3">
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-                                        </div>
-                                        <div class="col-sm-3">
-                                            <my-buttonfile id="HtmlStringTemplate-upload"
-                                                           params="element:'HtmlStringTemplate-upload'
+                                    <div class="col-sm-5">
+                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <my-buttonfile id="HtmlStringTemplate-upload"
+                                                       params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'导入数据'
                                                                            ,gridViewId:'HtmlStringTemplate-gridview'
                                                                            ,successCallback:excelImportToGridViewEvent" style="display:inline-block">
-                                                上传附件
-                                            </my-buttonfile>
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
-                                        </div>
+                                            上传附件
+                                        </my-buttonfile>
+                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
                                     </div>
                                 </div>
-                                <hr />
                                 <div id="HtmlStringTemplate-gridview" class="SalarySolutionLines-gridview">
                                     <table>
                                         <thead>
@@ -77,7 +75,7 @@
                                                 <th width="120">姓名</th>
                                             </tr>
                                         </thead>
-                                        <tbody data-bind="foreach:SalarySolution.SalarySolutionDividingLines">
+                                        <tbody data-bind="foreach:SalarySolution.SalarySolutionLines">
                                             <tr>
                                                 <td width="30" data-bind="text:$index()+1"></td>
                                                 <td width="120" data-bind="text:InvOrganizationName"></td>

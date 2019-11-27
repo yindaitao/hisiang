@@ -7,6 +7,11 @@
     height: 400px;
 }
 
+
 .SalarySolution-frame {
     width: 450px;
+}
+
+.SalarySolutionLines-gridview {
+    height: 300px;
 }

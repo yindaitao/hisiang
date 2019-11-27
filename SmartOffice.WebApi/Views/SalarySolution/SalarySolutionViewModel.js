@@ -28,19 +28,26 @@ define(['Enumerator', 'SalarySolutionModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
-            //判断是否是带薪假期
-            self.isSalary = ko.observable();
+            self.SalarySolutionGridView = new MagicBox.GridView();
 
-            //带薪假期的天数
-            self.salaryDays = ko.observable();
+            var flagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     app.loading(false);
+
+                    //gridView 初始化
+                    self.SalarySolutionGridView.initializer({
+                        objectName: "SalarySolutionGridView",
+                        tableId: self.modelId + "-gridview",
+                        isNavigator: false,
+                        model: myModel.SalarySolutionLine,
+                        models: self.SalarySolution.SalarySolutionLines
+                    });
+
                     //初始化数据
                     {
-                        var flagData = ko.observable(false);
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -70,17 +77,11 @@ define(['Enumerator', 'SalarySolutionModel'],
                                 break;
                         }
                     }
+
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        if (flagData() === true) {
-                            if (self.SalarySolution.UIStatus() === "New" ||
-                                self.SalarySolution.Canceled() === "No"
-                            ) {
-                                self.OrderDisable(false);
-                            } else {
-                                self.OrderDisable(true);
-
-                            }
+                        var State = self.SalarySolutionGridView.loading();
+                        if (flagData() === true && State === false) {
                             app.loading(false);
                         }
                         else {
@@ -165,7 +166,12 @@ define(['Enumerator', 'SalarySolutionModel'],
                         //    app.message("请选择请假类型");
                         //    return false;
                         //}
-                        
+
+                        //子对象删除行处理
+                        DeleteDataList.forEach(function (line) {
+                            self.SalarySolution.SalarySolutionLines().push(line);
+                        });
+
                         Common.Utilities.ajax("api/SalarySolution/Save", ko.toJSON(self.SalarySolution),
                             //执行成功
                             function (response) {
@@ -219,12 +225,10 @@ define(['Enumerator', 'SalarySolutionModel'],
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            self.ReimbursementRequestLineGridView.addRow({
-                                DocEntry: self.ReimbursementRequest.DocEntry(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                                Currency: "CNY",
-                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                            self.SalarySolutionGridView.addRow({
+                                DocEntry: self.SalarySolution.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),                                
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -235,7 +239,7 @@ define(['Enumerator', 'SalarySolutionModel'],
                     //删除行
                     self.deleteLineEvent = function () {
                         try {
-                            var line = self.ReimbursementRequestLineGridView.selectedRow;
+                            var line = self.SalarySolutionGridView.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
                                 app.message("未选中任何行");
                                 return;
@@ -244,10 +248,10 @@ define(['Enumerator', 'SalarySolutionModel'],
                             if (line.UIStatus() !== "New") {
                                 line.UIStatus("Delete");
                                 DeleteDataList.push(line);
-                                self.ReimbursementRequest.UIStatus("Modify");
+                                self.SalarySolution.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.ReimbursementRequestLineGridView.deleteRow();
+                            self.SalarySolutionGridView.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
@@ -275,29 +279,19 @@ define(['Enumerator', 'SalarySolutionModel'],
                                     Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
                                         function (res) {
                                             if (res.RecordCount > 0) {
-                                                var avgAmount = (self.ReimbursementRequest.Amount() / res.RecordCount).Digits2();
-                                                var sumAvgAmount = 0.0;
                                                 //自动添加行
                                                 ko.utils.arrayForEach(res.data, function (item, index) {
-                                                    if (res.RecordCount === (index + 1)) {
-                                                        avgAmount = (self.ReimbursementRequest.Amount() - sumAvgAmount).Digits2();
-                                                    }
-                                                    self.ReimbursementRequestLineGridView3.addRow({
-                                                        DocEntry: self.ReimbursementRequest.DocEntry(),
-                                                        LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                        VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                        //InvCompanyCode: item.CompanyId,
-                                                        //InvCompanyName: item.CompanyName,
+                                                   
+                                                    self.SalarySolutionGridView.addRow({
+                                                        DocEntry: self.SalarySolution.DocEntry(),
+                                                        LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
+                                                        VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
                                                         InvOrganizationCode: item.OrganizationCode,
                                                         InvOrganizationName: item.OrganizationName,
                                                         EmployeeId: item.EmployeeId,
                                                         EmployeeName: item.EmployeeName,
-                                                        Count: 1,
-                                                        Amount: avgAmount,
-                                                        DocDate: (new Date()).format("yyyy-MM-dd"),
                                                         UIStatus: "New"
                                                     });
-                                                    sumAvgAmount += avgAmount;
                                                 });
                                             }
 
@@ -390,7 +384,7 @@ define(['Enumerator', 'SalarySolutionModel'],
                     }
 
                     //excel导入功能
-                    self.excelImportToGridView3Event = function (files, gridViewId) {
+                    self.excelImportToGridViewEvent = function (files, gridViewId) {
                         try {
                             var file = files[0];
                             var reader = new FileReader();
@@ -415,13 +409,11 @@ define(['Enumerator', 'SalarySolutionModel'],
                                             return;
                                         }
 
-                                        var newLine = self.ReimbursementRequestLineGridView3.addRow({
-                                            DocEntry: self.ReimbursementRequest.DocEntry(),
-                                            LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                            Count: parseFloat(line["数量"]),
-                                            Amount: parseFloat(line["金额"]),
-                                            DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
+                                        var newLine = self.SalarySolutionGridView.addRow({
+                                            DocEntry: self.SalarySolution.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
+                                            VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
+                                        
                                             UIStatus: "New"
                                         });
 

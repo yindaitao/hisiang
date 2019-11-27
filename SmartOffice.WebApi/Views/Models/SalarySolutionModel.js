@@ -159,7 +159,7 @@ define([], function () {
 				}
 			}, self.Canceled);
 			
-			//同行人Id
+			//员工编码
 			self.EmployeeId = ko.observable(entity.EmployeeId);
 			self.EmployeeId.subscribe(function (oldValue) {
 				//todo
@@ -174,7 +174,7 @@ define([], function () {
 				}
 			}, self.EmployeeId);
 			
-			//同行人名称
+			//员工
 			self.EmployeeName = ko.observable(entity.EmployeeName);
 			self.EmployeeName.subscribe(function (oldValue) {
 				//todo
@@ -188,6 +188,36 @@ define([], function () {
 					}
 				}
 			}, self.EmployeeName);
+			
+			//部门编码
+			self.InvOrganizationCode = ko.observable(entity.InvOrganizationCode);
+			self.InvOrganizationCode.subscribe(function (oldValue) {
+				//todo
+			}, self.InvOrganizationCode, "beforeChange");
+			self.InvOrganizationCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvOrganizationCode);
+			
+			//部门名称
+			self.InvOrganizationName = ko.observable(entity.InvOrganizationName);
+			self.InvOrganizationName.subscribe(function (oldValue) {
+				//todo
+			}, self.InvOrganizationName, "beforeChange");
+			self.InvOrganizationName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvOrganizationName);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

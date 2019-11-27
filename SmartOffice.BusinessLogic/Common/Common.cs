@@ -169,16 +169,16 @@ namespace SmartOffice
             var month = bank.VoucherRoleO.Substring(8, 2);
             if (year != DateTime.Now.ToString("yy"))
             {
-                voucherNo = DateTime.Now.ToString("yy") + bank.VoucherRoleO.Substring(2, 6) + DateTime.Now.ToString("MM") + "-01A";
+                voucherNo = DateTime.Now.ToString("yy") + bank.VoucherRoleO.Substring(2, 6) + DateTime.Now.ToString("MM") + "-0001A";
             }
             else if (month != DateTime.Now.ToString("MM"))
             {
-                voucherNo = bank.VoucherRoleO.Substring(0, 8) + DateTime.Now.ToString("MM") + "-01A";
+                voucherNo = bank.VoucherRoleO.Substring(0, 8) + DateTime.Now.ToString("MM") + bank.VoucherRoleO.Substring(10);
             }
             #endregion
-            var no = Convert.ToInt32(voucherNo.Substring(11, 2));
+            var no = Convert.ToInt32(voucherNo.Substring(11, 4));
             no++;
-            var serialNo = no.ToString("00");
+            var serialNo = no.ToString("0000");
             bank.VoucherRoleO = voucherNo.Substring(0, 11) + $"{serialNo}A";
             var resulBankSave = parser.Save<IBank>(bank);
             if (resulBankSave.ResultFlag == false) throw new Exception(resulBankSave.ResultMessage);
@@ -224,16 +224,16 @@ namespace SmartOffice
             var month = bank.VoucherRoleI.Substring(8, 2);
             if (year != DateTime.Now.ToString("yy"))
             {
-                voucherNo = DateTime.Now.ToString("yy") + bank.VoucherRoleI.Substring(2, 6) + DateTime.Now.ToString("MM") + "-01A";
+                voucherNo = DateTime.Now.ToString("yy") + bank.VoucherRoleI.Substring(2, 6) + DateTime.Now.ToString("MM") + "-0001A";
             }
             else if (month != DateTime.Now.ToString("MM"))
             {
-                voucherNo = bank.VoucherRoleI.Substring(0, 8) + DateTime.Now.ToString("MM") + "-01A";
+                voucherNo = bank.VoucherRoleI.Substring(0, 8) + DateTime.Now.ToString("MM") + bank.VoucherRoleI.Substring(10);
             }
             #endregion
-            var no = Convert.ToInt32(voucherNo.Substring(11, 2));
+            var no = Convert.ToInt32(voucherNo.Substring(11, 4));
             no++;
-            var serialNo = no.ToString("00");
+            var serialNo = no.ToString("0000");
             bank.VoucherRoleI = voucherNo.Substring(0, 11) + $"{serialNo}A";
             var resulBankSave = parser.Save<IBank>(bank);
             if (resulBankSave.ResultFlag == false) throw new Exception(resulBankSave.ResultMessage);

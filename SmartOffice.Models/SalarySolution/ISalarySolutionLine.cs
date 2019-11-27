@@ -12,14 +12,24 @@ namespace SmartOffice.Models
         #region properties
         
         /// <summary>
-        /// 同行人Id
+        /// 员工编码
         /// </summary>
-        System.Int32?  EmployeeId { get; set; }
+        System.String  EmployeeId { get; set; }
         
         /// <summary>
-        /// 同行人名称
+        /// 员工
         /// </summary>
         System.String  EmployeeName { get; set; }
+        
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        System.String  InvOrganizationCode { get; set; }
+        
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        System.String  InvOrganizationName { get; set; }
         
         #endregion
         #region Collection
