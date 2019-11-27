@@ -81,6 +81,7 @@
     <Compile Include="AttendanceRecordManager.cs" />
     <Compile Include="BacklogManager.cs" />
     <Compile Include="JournalEntryManager.cs" />
+    <Compile Include="SalaryItemManager.cs" />
     <Compile Include="SalarySolutionManager.cs" />
     <Compile Include="PaymentRequestManager.cs" />
     <Compile Include="StaffTransferManager.cs" />

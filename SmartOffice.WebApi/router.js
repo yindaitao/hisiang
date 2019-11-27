@@ -44,6 +44,7 @@
         AttendanceRecordViewModel: "Views/AttendanceRecord/AttendanceRecordViewModel",
         PaymentRequestListViewModel: "Views/PaymentRequest/PaymentRequestListViewModel",
         SalarySolutionListViewModel: "Views/SalarySolution/SalarySolutionListViewModel",
+        SalaryItemListViewModel: "Views/SalaryItem/SalaryItemListViewModel",
     }
 });
 define([
@@ -89,6 +90,7 @@ define([
     'AttendanceRecordViewModel',
     'PaymentRequestListViewModel',
     'SalarySolutionListViewModel',
+    'SalaryItemListViewModel',
     'Views/Common.js'
 
 ], function (
@@ -133,7 +135,8 @@ define([
     StaffTransferListViewModel,
     AttendanceRecordViewModel,
     PaymentRequestListViewModel,
-    SalarySolutionListViewModel
+    SalarySolutionListViewModel,
+    SalaryItemListViewModel
 ) {
     return new function () {
         var self = this;
@@ -660,8 +663,18 @@ define([
                         }
                     });
                     break;
-
-
+                case "SalaryItemList":
+                    //工资项目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/SalaryItem/SalaryItemList.html",
+                        factory: SalaryItemListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
 
                 default:
                     app.message("正在建设中……");

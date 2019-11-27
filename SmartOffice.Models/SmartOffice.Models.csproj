@@ -278,6 +278,8 @@
     <Compile Include="Role\Role.cs" />
     <Compile Include="SalaryAdjust\ISalaryAdjust.cs" />
     <Compile Include="SalaryAdjust\SalaryAdjust.cs" />
+    <Compile Include="SalaryItem\ISalaryItem.cs" />
+    <Compile Include="SalaryItem\SalaryItem.cs" />
     <Compile Include="SalarySolution\ISalarySolution.cs" />
     <Compile Include="SalarySolution\ISalarySolutionLine.cs" />
     <Compile Include="SalarySolution\ISalarySolutionLines.cs" />

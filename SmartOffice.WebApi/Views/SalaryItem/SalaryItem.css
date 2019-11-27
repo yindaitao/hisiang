@@ -1,0 +1,13 @@
+﻿.SalaryItemList {
+    width: 800px;
+}
+
+.SalaryItemList-gridview {
+    width: 800px;
+    height: 400px;
+}
+
+
+.SalaryItem-frame {
+    width: 450px;
+}

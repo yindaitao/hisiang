@@ -50,48 +50,119 @@
                             </div>
                             <hr />
                             <div class="row">
-                                <div class="row">
-                                    <div class="col-sm-5">
-                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <my-buttonfile id="HtmlStringTemplate-upload"
-                                                       params="element:'HtmlStringTemplate-upload'
+                                <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                    <li class="active">
+                                        <a href="#HtmlStringTemplate-Staff-tabinfo">员工</a>
+                                    </li>
+                                    <li>
+                                        <a href="#HtmlStringTemplate-Item-tabinfo">工资项目</a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div id="HtmlStringTemplate-Staff-tabinfo" class="tab-pane fade in active">
+                                        <div class="panel-tab">
+                                            <div class="row">
+                                                <div class="col-sm-5">
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                                </div>
+                                                <div class="col-sm-4">
+                                                    <my-buttonfile id="HtmlStringTemplate-upload"
+                                                                   params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'导入数据'
                                                                            ,gridViewId:'HtmlStringTemplate-gridview'
                                                                            ,successCallback:excelImportToGridViewEvent" style="display:inline-block">
-                                            上传附件
-                                        </my-buttonfile>
-                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
-                                    </div>
-                                </div>
-                                <div id="HtmlStringTemplate-gridview" class="SalarySolutionLines-gridview">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th width="30">#</th>
-                                                <th width="120">部门</th>
-                                                <th width="120">姓名</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody data-bind="foreach:SalarySolution.SalarySolutionLines">
-                                            <tr>
-                                                <td width="30" data-bind="text:$index()+1"></td>
-                                                <td width="120" data-bind="text:InvOrganizationName"></td>
-                                                <td width="120">
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
+                                                        上传附件
+                                                    </my-buttonfile>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
+                                                </div>
+                                            </div>
+                                            <div id="HtmlStringTemplate-gridview" class="SalarySolutionLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="120">部门</th>
+                                                            <th width="120">姓名</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:SalarySolution.SalarySolutionLines">
+                                                        <tr>
+                                                            <td width="30" data-bind="text:$index()+1"></td>
+                                                            <td width="120" data-bind="text:InvOrganizationName"></td>
+                                                            <td width="120">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
                                                                                    ,bindField:$data.EmployeeName
                                                                                    ,bindTitle:'选择人员'
                                                                                    ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeUserEvent.bind($data,$data)
                                                                                    ,enable:$parent.OrderDisable()===false
                                                                                    ">
-                                                    </my-inputselectbox>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                                                </my-inputselectbox>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="HtmlStringTemplate-Item-tabinfo" class="tab-pane">
+                                        <div class="panel-tab">
+                                            <div class="row">
+                                                <div class="col-sm-5">
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newSalaryItemEvent">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                                </div>
+                                            </div>
+                                            <div id="HtmlStringTemplate-item-gridview" class="SalarySolutionLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="150" data-field="BaseName">方案</th>
+                                                            <th width="150" data-field="FieldName">项目名称</th>
+                                                            <th width="150" data-field="SolutionName">方案</th>
+                                                            <th width="60" data-field="IsFormula" data-emtype="Yes" data-emname="emYesOrNo">计算公式</th>
+                                                            <th width="60" data-field="IsVisible" data-emtype="Yes" data-emname="emYesOrNo">可见</th>
+                                                            <th width="60" data-field="IsEdit" data-emtype="Yes" data-emname="emYesOrNo">可编辑</th>
+                                                            <th width="160" data-field="CreateDate">创建时间</th>
+                                                            <th width="160" data-field="UpdateDate">更新时间</th>
+                                                            <th width="120" data-field="Remarks">备注</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody data-bind="foreach:SalaryItemList">
+                                                        <tr>
+                                                            <td width="30" data-bind="text:$index()+1"></td>
+                                                            <td width="150">
+                                                                <a href="#" data-bind="text:BaseName,click:$parent.showSalaryItemDetail"></a>
+                                                            </td>
+                                                            <td width="150">
+                                                                <a href="#" data-bind="text:FieldName,click:$parent.showSalaryItemDetail"></a>
+                                                            </td>
+                                                            <td width="6">
+                                                                <select disabled class="form-control input-xs"
+                                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:IsFormula" />
+                                                            </td>
+                                                            <td width="60">
+                                                                <select disabled class="form-control input-xs"
+                                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:IsVisible" />
+                                                            </td>
+                                                            <td width="60">
+                                                                <select disabled class="form-control input-xs"
+                                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:IsEdit" />
+                                                            </td>
+                                                            <td width="160" data-bind="text:CreateDate"></td>
+                                                            <td width="160" data-bind="text:UpdateDate"></td>
+                                                            <td width="120" data-bind="text:Remarks"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

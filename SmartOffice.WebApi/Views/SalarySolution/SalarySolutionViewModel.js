@@ -3,11 +3,13 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        SalarySolutionModel: "Views/Models/SalarySolutionModel"
+        SalarySolutionModel: "Views/Models/SalarySolutionModel",
+        SalaryItemModel: "Views/Models/SalaryItemModel",
+        SalaryItemViewModel: "Views/SalaryItem/SalaryItemViewModel"
     }
 });
-define(['Enumerator', 'SalarySolutionModel'],
-    function (Enumerator, SalarySolutionModel) {
+define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel','SalaryItemViewModel'],
+    function (Enumerator, SalarySolutionModel, SalaryItemModel, SalaryItemViewModel) {
         var SalarySolutionViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -30,6 +32,14 @@ define(['Enumerator', 'SalarySolutionModel'],
 
             self.SalarySolutionGridView = new MagicBox.GridView();
 
+            self.SalaryItemGridView = new MagicBox.GridView();
+
+
+            //Model
+            var mySalaryItemModel = new SalaryItemModel();
+
+            self.SalaryItemList = ko.observableArray();
+
             var flagData = ko.observable(false);
 
             //ViewModel初始化
@@ -44,6 +54,20 @@ define(['Enumerator', 'SalarySolutionModel'],
                         isNavigator: false,
                         model: myModel.SalarySolutionLine,
                         models: self.SalarySolution.SalarySolutionLines
+                    });
+
+                    //gridView 初始化
+                    self.SalaryItemGridView.initializer({
+                        objectName: "SalaryItemGridView",
+                        tableId: self.modelId + "-item-gridview",
+                        model: mySalaryItemModel.SalaryItem,
+                        models: self.SalaryItemList,
+                        data: {
+                            LoadChildren: "NoLoad",
+                            Sorts: [
+                                { FieldName: "DocEntry", type: "Descending" }
+                            ]
+                        }
                     });
 
                     //初始化数据
@@ -81,7 +105,8 @@ define(['Enumerator', 'SalarySolutionModel'],
                     //gridView 加载数据状态
                     ko.computed(function () {
                         var State = self.SalarySolutionGridView.loading();
-                        if (flagData() === true && State === false) {
+                        var State2 = self.SalaryItemGridView.loading();
+                        if (flagData() === true && State === false && State2 === false) {
                             app.loading(false);
                         }
                         else {
@@ -225,7 +250,7 @@ define(['Enumerator', 'SalarySolutionModel'],
                             self.SalarySolutionGridView.addRow({
                                 DocEntry: self.SalarySolution.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),                                
+                                VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -278,7 +303,7 @@ define(['Enumerator', 'SalarySolutionModel'],
                                             if (res.RecordCount > 0) {
                                                 //自动添加行
                                                 ko.utils.arrayForEach(res.data, function (item, index) {
-                                                   
+
                                                     self.SalarySolutionGridView.addRow({
                                                         DocEntry: self.SalarySolution.DocEntry(),
                                                         LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
@@ -410,7 +435,7 @@ define(['Enumerator', 'SalarySolutionModel'],
                                             DocEntry: self.SalarySolution.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
                                             VisOrder: Common.Utilities.GetNextLineNum(self.SalarySolution.SalarySolutionLines().concat(DeleteDataList)),
-                                        
+
                                             UIStatus: "New"
                                         });
 
@@ -472,6 +497,52 @@ define(['Enumerator', 'SalarySolutionModel'],
 
                     }
 
+                }
+
+                //
+                {
+
+                    //添加工资项目事件
+                    self.newSalaryItemEvent = function () {
+                        try {
+                            app.loading(true);
+                            var args = {
+                                app: app,
+                                BusinessObjectName: "SalaryItem",
+                                BusinessObjectType: SalaryItemViewModel,
+                                html: "Views/SalaryItem/SalaryItem.html",
+                                Method: "New",//New And Search
+                                Models: self.SalaryItemList,
+                                baseObject: null,
+                                callback: function () {
+                                    self.SalaryItemListGridView.refresh();
+                                }
+                            };
+                            Common.Utilities.show(args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+
+                    //打开订单详情模块
+                    self.showSalaryItemDetail = function (line) {
+                        try {
+                            app.loading(true);
+                            var args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "SalaryItem",
+                                BusinessObjectType: SalaryItemViewModel,
+                                html: "Views/SalaryItem/SalaryItem.html",
+                                Models: self.SalaryItemList,
+                                baseObject: line
+                            };
+                            Common.Utilities.show(args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
                 }
             }
 

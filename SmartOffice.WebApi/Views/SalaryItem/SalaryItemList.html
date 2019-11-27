@@ -1,0 +1,84 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">工资项目列表</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="SalaryItemList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
+                                            ,searchEvent:searchEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ,exportEvent:exportEvent"></my-listfromtoolbar>
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="SalaryItemList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="60" data-field="DocEntry">单号</th>
+                                            <th width="150" data-field="BaseName">方案</th>
+                                            <th width="150" data-field="FieldName">项目名称</th>
+                                            <th width="150" data-field="SolutionName">方案</th>
+                                            <th width="60" data-field="IsFormula" data-emtype="Yes" data-emname="emYesOrNo">计算公式</th>
+                                            <th width="60" data-field="IsVisible" data-emtype="Yes" data-emname="emYesOrNo">可见</th>
+                                            <th width="60" data-field="IsEdit" data-emtype="Yes" data-emname="emYesOrNo">可编辑</th>
+                                            <th width="160" data-field="CreateDate">创建时间</th>
+                                            <th width="160" data-field="UpdateDate">更新时间</th>
+                                            <th width="120" data-field="Remarks">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:SalaryItemList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <td width="60">
+                                                <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="150">
+                                                <a href="#" data-bind="text:BaseName,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="150">
+                                                <a href="#" data-bind="text:FieldName,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="6">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:IsFormula" />
+                                            </td>
+                                            <td width="60">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:IsVisible" />
+                                            </td>
+                                            <td width="60">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
+                                                        ,value:IsEdit" />
+                                            </td>
+                                            <td width="160" data-bind="text:CreateDate"></td>
+                                            <td width="160" data-bind="text:UpdateDate"></td>
+                                            <td width="120" data-bind="text:Remarks"></td>
+                                        </tr>                         
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>
