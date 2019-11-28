@@ -27,11 +27,6 @@ namespace MagicBox.Models
         System.String CompanyId { get; set; }
 
         /// <summary>
-        /// 公司名称
-        /// </summary>
-        System.String CompanyName { get; set; }
-
-        /// <summary>
         /// 每天标准工时
         /// </summary>
         System.Int32 Day { get; set; }
@@ -55,26 +50,6 @@ namespace MagicBox.Models
         /// 计薪结束日期
         /// </summary>
         System.Int32 EndDate { get; set; }
-
-        /// <summary>
-        /// 系统货币
-        /// </summary>
-        System.String Currency { get; set; }
-
-        /// <summary>
-        /// 数量小数位数
-        /// </summary>
-        System.Int32? QuantitySize { get; set; }
-
-        /// <summary>
-        /// 价格小数位数
-        /// </summary>
-        System.Int32? PriceSize { get; set; }
-
-        /// <summary>
-        /// 金额小数位数
-        /// </summary>
-        System.Int32? BalanceSize { get; set; }
 
         #endregion
         #region Collection

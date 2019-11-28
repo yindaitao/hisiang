@@ -189,51 +189,11 @@ namespace MagicBox.Models
         /// <summary>
         /// 公司名称
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
         public System.String CompanyName
         {
-            get { return this.GetPropertyValue<System.String>("CompanyName"); }
-            set { this.SetPropertyValue<System.String>("CompanyName", value); }
-        }
-
-        /// <summary>
-        /// 系统货币
-        /// </summary>
-        [PropertyMapping(FieldName = "Currency", DbType = typeof(String))]
-        public System.String Currency
-        {
-            get { return this.GetPropertyValue<System.String>("Currency"); }
-            set { this.SetPropertyValue<System.String>("Currency", value); }
-        }
-
-        /// <summary>
-        /// 数量小数位数
-        /// </summary>
-        [PropertyMapping(FieldName = "QuantitySize", DbType = typeof(Int32))]
-        public System.Int32? QuantitySize
-        {
-            get { return this.GetPropertyValue<System.Int32?>("QuantitySize"); }
-            set { this.SetPropertyValue<System.Int32?>("QuantitySize", value); }
-        }
-
-        /// <summary>
-        /// 价格小数位数
-        /// </summary>
-        [PropertyMapping(FieldName = "PriceSize", DbType = typeof(Int32))]
-        public System.Int32? PriceSize
-        {
-            get { return this.GetPropertyValue<System.Int32?>("PriceSize"); }
-            set { this.SetPropertyValue<System.Int32?>("PriceSize", value); }
-        }
-
-        /// <summary>
-        /// 金额小数位数
-        /// </summary>
-        [PropertyMapping(FieldName = "BalanceSize", DbType = typeof(Int32))]
-        public System.Int32? BalanceSize
-        {
-            get { return this.GetPropertyValue<System.Int32?>("BalanceSize"); }
-            set { this.SetPropertyValue<System.Int32?>("BalanceSize", value); }
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
         }
 
         /// <summary>
