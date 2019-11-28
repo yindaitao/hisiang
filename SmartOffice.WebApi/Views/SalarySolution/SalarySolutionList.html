@@ -25,7 +25,6 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="60" data-field="DocEntry">单号</th>
                                             <th width="150" data-field="SolutionName">方案</th>
                                             <th width="80" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
                                             <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
@@ -37,9 +36,6 @@
                                     <tbody data-bind="foreach:SalarySolutionList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <td width="60">
-                                                <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
-                                            </td>
                                             <td width="150">
                                                 <a href="#" data-bind="text:SolutionName,click:$parent.showDetail"></a>
                                             </td>

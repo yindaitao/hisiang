@@ -29,22 +29,62 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="col-sm-2">
-                                        <label class="control-label">方案</label>
+                                        <label class="control-label">项目代码</label>
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="方案" data-bind="value:SalaryItem.SolutionName,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs" type="text" placeholder="项目代码" data-bind="value:SalaryItem.FieldCode,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
+                                <div class="col-sm-6">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:SalaryItem.IsVisible,
+                                                          bindTitle:'可见'">
+                                    </my-inputcheckbox>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <div class="col-md-6">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">单据号</label>
+                                    <div class="col-sm-2">
+                                        <label class="control-label">项目名称</label>
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:SalaryItem.DocEntry,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs" type="text" placeholder="项目名称" data-bind="value:SalaryItem.FieldCode,valueUpdate:'afterkeydown'" />
                                         </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:SalaryItem.IsEdit,
+                                                          bindTitle:'中编辑'">
+                                    </my-inputcheckbox>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:SalaryItem.IsFormula,
+                                                          bindTitle:'公式'">
+                                    </my-inputcheckbox>
+                                </div>
+                                <div class="col-sm-11" data-bind="visible:SalaryItem.IsFormula()==='Yes'">
+                                    <textarea class="form-control input-xs" rows="6" placeholder="公式"
+                                              data-bind="value:SalaryItem.Formula,valueUpdate:'afterkeydown'"></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">备注</label>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <textarea class="form-control input-xs" rows="2" placeholder="备注"
+                                                  data-bind="value:SalaryItem.Remarks,valueUpdate:'afterkeydown'"></textarea>
                                     </div>
                                 </div>
                             </div>

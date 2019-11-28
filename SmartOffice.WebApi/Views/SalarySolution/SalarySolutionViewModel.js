@@ -5,10 +5,10 @@
         Enumerator: "Common/Enumerator",
         SalarySolutionModel: "Views/Models/SalarySolutionModel",
         SalaryItemModel: "Views/Models/SalaryItemModel",
-        SalaryItemViewModel: "Views/SalaryItem/SalaryItemViewModel"
+        SalaryItemViewModel: "Views/SalarySolution/SalaryItemViewModel"
     }
 });
-define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel','SalaryItemViewModel'],
+define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewModel'],
     function (Enumerator, SalarySolutionModel, SalaryItemModel, SalaryItemViewModel) {
         var SalarySolutionViewModel = function (app, options) {
             var self = this;
@@ -508,9 +508,10 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel','SalaryItemViewMo
                             app.loading(true);
                             var args = {
                                 app: app,
+                                modelForm: true,
                                 BusinessObjectName: "SalaryItem",
                                 BusinessObjectType: SalaryItemViewModel,
-                                html: "Views/SalaryItem/SalaryItem.html",
+                                html: "Views/SalarySolution/SalaryItem.html",
                                 Method: "New",//New And Search
                                 Models: self.SalaryItemList,
                                 baseObject: null,
@@ -522,7 +523,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel','SalaryItemViewMo
                         } catch (e) {
                             app.message(e);
                         }
-                    };
+                    }
 
 
                     //打开订单详情模块
@@ -531,10 +532,11 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel','SalaryItemViewMo
                             app.loading(true);
                             var args = {
                                 app: app,
+                                modelForm: true,
                                 Method: "Search",
                                 BusinessObjectName: "SalaryItem",
                                 BusinessObjectType: SalaryItemViewModel,
-                                html: "Views/SalaryItem/SalaryItem.html",
+                                html: "Views/SalarySolution/SalaryItem.html",
                                 Models: self.SalaryItemList,
                                 baseObject: line
                             };
