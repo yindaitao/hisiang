@@ -7,53 +7,68 @@ namespace MagicBox.Models
     /// <summary>
     /// 初始化
     /// </summary>
-    public interface IInitialize : IBusinessObjectBase, IMasterData
+    public interface IInitialize : IBusinessObjectBase , IMasterData
     {
         #region properties
-
+        
         /// <summary>
         /// 创建人名称
         /// </summary>
-        System.String Creator { get; set; }
-
+        System.String  Creator { get; set; }
+        
         /// <summary>
         /// 更新人名称
         /// </summary>
-        System.String Updator { get; set; }
-
+        System.String  Updator { get; set; }
+        
         /// <summary>
-        /// 公司Id
+        /// 付费的客户公司Id
         /// </summary>
-        System.String CompanyId { get; set; }
-
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
+        
         /// <summary>
         /// 每天标准工时
         /// </summary>
-        System.Int32 Day { get; set; }
-
+        System.Int32  Day { get; set; }
+        
         /// <summary>
         /// 每周工作时间
         /// </summary>
-        System.Int32 Week { get; set; }
-
+        System.Int32  Week { get; set; }
+        
         /// <summary>
         /// 每月工作时间
         /// </summary>
-        System.Int32 Month { get; set; }
-
+        System.Decimal  Month { get; set; }
+        
         /// <summary>
         /// 计薪开始日期
         /// </summary>
-        System.Int32 StartDate { get; set; }
-
+        System.Int32  StartDate { get; set; }
+        
         /// <summary>
         /// 计薪结束日期
         /// </summary>
-        System.Int32 EndDate { get; set; }
-
+        System.Int32  EndDate { get; set; }
+        
+        /// <summary>
+        /// 病假代码
+        /// </summary>
+        System.String  SickLeave { get; set; }
+        
+        /// <summary>
+        /// 事假代码
+        /// </summary>
+        System.String  PersonalLeave { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }

@@ -16,13 +16,13 @@ namespace MagicBox.Models
         /// 初始化
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-        [PropertyMapping(PropertyType = true, TableName = "Initialize")]
+		[PropertyMapping(PropertyType = true, TableName = "Initialize")]
         public override string TableName
         {
             get { return "Initialize"; }
         }
         #region properties
-
+        
         /// <summary>
         /// 对象
         /// </summary>
@@ -32,7 +32,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-
+        
         /// <summary>
         /// 可用
         /// </summary>
@@ -43,67 +43,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Activated", value); }
         }
-
-        /// <summary>
-        /// 公司Id
-        /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
-        public System.String CompanyId
-        {
-            get { return this.GetPropertyValue<System.String>("CompanyId"); }
-            set { this.SetPropertyValue<System.String>("CompanyId", value); }
-        }
-
-        /// <summary>
-        /// 每天标准工时
-        /// </summary>
-        [PropertyMapping(FieldName = "Day", DbType = typeof(Int32), DefaultValue = "8")]
-        public System.Int32 Day
-        {
-            get { return this.GetPropertyValue<System.Int32>("Day"); }
-            set { this.SetPropertyValue<System.Int32>("Day", value); }
-        }
-
-        /// <summary>
-        /// 每周工作时间
-        /// </summary>
-        [PropertyMapping(FieldName = "Week", DbType = typeof(Int32), DefaultValue = "5")]
-        public System.Int32 Week
-        {
-            get { return this.GetPropertyValue<System.Int32>("Week"); }
-            set { this.SetPropertyValue<System.Int32>("Week", value); }
-        }
-
-        /// <summary>
-        /// 每月工作时间
-        /// </summary>
-        [PropertyMapping(FieldName = "Month", DbType = typeof(Int32), DefaultValue = "21.75")]
-        public System.Int32 Month
-        {
-            get { return this.GetPropertyValue<System.Int32>("Month"); }
-            set { this.SetPropertyValue<System.Int32>("Month", value); }
-        }
-
-        /// <summary>
-        /// 计薪开始日期
-        /// </summary>
-        [PropertyMapping(FieldName = "StartDate", DbType = typeof(Int32), DefaultValue = "25")]
-        public System.Int32 StartDate
-        {
-            get { return this.GetPropertyValue<System.Int32>("StartDate"); }
-            set { this.SetPropertyValue<System.Int32>("StartDate", value); }
-        }
-
-        /// <summary>
-        /// 计薪结束日期
-        /// </summary>
-        [PropertyMapping(FieldName = "EndDate", DbType = typeof(Int32), DefaultValue = "26")]
-        public System.Int32 EndDate
-        {
-            get { return this.GetPropertyValue<System.Int32>("EndDate"); }
-            set { this.SetPropertyValue<System.Int32>("EndDate", value); }
-        }
-
+        
         /// <summary>
         /// 创建人Id
         /// </summary>
@@ -113,7 +53,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-
+        
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -123,7 +63,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-
+        
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -134,7 +74,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-
+        
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -144,7 +84,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-
+        
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -154,7 +94,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-
+        
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -165,7 +105,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-
+        
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -175,7 +115,27 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("Version"); }
             set { this.SetPropertyValue<System.Int32>("Version", value); }
         }
-
+        
+        /// <summary>
+        /// 付费的客户公司Id
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        public System.String CompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+        }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
+        public System.String CompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyName"); }
+            set { this.SetPropertyValue<System.String>("CompanyName", value); }
+        }
+        
         /// <summary>
         /// 备注
         /// </summary>
@@ -185,17 +145,77 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-
+        
         /// <summary>
-        /// 公司名称
+        /// 每天标准工时
         /// </summary>
-        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
-        public System.String CompanyName
+        [PropertyMapping(FieldName = "Day", DbType = typeof(Int32), DefaultValue = "8")]
+        public System.Int32 Day
         {
-            get { return this.GetPropertyValue<System.String>("CompanyId"); }
-            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+            get { return this.GetPropertyValue<System.Int32>("Day"); }
+            set { this.SetPropertyValue<System.Int32>("Day", value); }
         }
-
+        
+        /// <summary>
+        /// 每周工作时间
+        /// </summary>
+        [PropertyMapping(FieldName = "Week", DbType = typeof(Int32), DefaultValue = "5")]
+        public System.Int32 Week
+        {
+            get { return this.GetPropertyValue<System.Int32>("Week"); }
+            set { this.SetPropertyValue<System.Int32>("Week", value); }
+        }
+        
+        /// <summary>
+        /// 每月工作时间
+        /// </summary>
+        [PropertyMapping(FieldName = "Month", DbType = typeof(Decimal), DefaultValue = "21.75")]
+        public System.Decimal Month
+        {
+            get { return this.GetPropertyValue<System.Decimal>("Month"); }
+            set { this.SetPropertyValue<System.Decimal>("Month", value); }
+        }
+        
+        /// <summary>
+        /// 计薪开始日期
+        /// </summary>
+        [PropertyMapping(FieldName = "StartDate", DbType = typeof(Int32), DefaultValue = "25")]
+        public System.Int32 StartDate
+        {
+            get { return this.GetPropertyValue<System.Int32>("StartDate"); }
+            set { this.SetPropertyValue<System.Int32>("StartDate", value); }
+        }
+        
+        /// <summary>
+        /// 计薪结束日期
+        /// </summary>
+        [PropertyMapping(FieldName = "EndDate", DbType = typeof(Int32), DefaultValue = "26")]
+        public System.Int32 EndDate
+        {
+            get { return this.GetPropertyValue<System.Int32>("EndDate"); }
+            set { this.SetPropertyValue<System.Int32>("EndDate", value); }
+        }
+        
+        /// <summary>
+        /// 病假代码
+        /// </summary>
+        [PropertyMapping(FieldName = "SickLeave", DbType = typeof(String))]
+        public System.String SickLeave
+        {
+            get { return this.GetPropertyValue<System.String>("SickLeave"); }
+            set { this.SetPropertyValue<System.String>("SickLeave", value); }
+        }
+        
+        /// <summary>
+        /// 事假代码
+        /// </summary>
+        [PropertyMapping(FieldName = "PersonalLeave", DbType = typeof(String))]
+        public System.String PersonalLeave
+        {
+            get { return this.GetPropertyValue<System.String>("PersonalLeave"); }
+            set { this.SetPropertyValue<System.String>("PersonalLeave", value); }
+        }
+        
         /// <summary>
         /// UI状态
         /// </summary>
@@ -243,14 +263,14 @@ namespace MagicBox.Models
         }
         #endregion
         #region Collection
-
+        
         #endregion
         /// <summary>
         /// 初始化构造函数
         /// </summary>
         public Initialize()
         {
-
+            
             this.ObjectType = "Initialize";
         }
     }
