@@ -46,51 +46,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 报销类型
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]
-        public System.String ReimbursementTypeCode
+        [PropertyMapping(FieldName = "Code", DbType = typeof(String))]
+        public System.String Code
         {
-            get { return this.GetPropertyValue<System.String>("ReimbursementTypeCode"); }
-            set { this.SetPropertyValue<System.String>("ReimbursementTypeCode", value); }
+            get { return this.GetPropertyValue<System.String>("Code"); }
+            set { this.SetPropertyValue<System.String>("Code", value); }
         }
         
         /// <summary>
         /// 报销类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "ReimbursementTypeName", DbType = typeof(String))]
-        public System.String ReimbursementTypeName
+        [PropertyMapping(FieldName = "Name", DbType = typeof(String))]
+        public System.String Name
         {
-            get { return this.GetPropertyValue<System.String>("ReimbursementTypeName"); }
-            set { this.SetPropertyValue<System.String>("ReimbursementTypeName", value); }
-        }
-        
-        /// <summary>
-        /// 发票类型
-        /// </summary>
-        [PropertyMapping(FieldName = "VatCode", DbType = typeof(String), DefaultValue = "1")]
-        public System.String VatCode
-        {
-            get { return this.GetPropertyValue<System.String>("VatCode"); }
-            set { this.SetPropertyValue<System.String>("VatCode", value); }
-        }
-        
-        /// <summary>
-        /// 发票类型名称
-        /// </summary>
-        [PropertyMapping(FieldName = "VatName", DbType = typeof(String))]
-        public System.String VatName
-        {
-            get { return this.GetPropertyValue<System.String>("VatName"); }
-            set { this.SetPropertyValue<System.String>("VatName", value); }
-        }
-        
-        /// <summary>
-        /// 税率
-        /// </summary>
-        [PropertyMapping(FieldName = "VatRate", DbType = typeof(Decimal))]
-        public System.Decimal VatRate
-        {
-            get { return this.GetPropertyValue<System.Decimal>("VatRate"); }
-            set { this.SetPropertyValue<System.Decimal>("VatRate", value); }
+            get { return this.GetPropertyValue<System.String>("Name"); }
+            set { this.SetPropertyValue<System.String>("Name", value); }
         }
         
         /// <summary>
@@ -122,16 +92,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("JETypeName"); }
             set { this.SetPropertyValue<System.String>("JETypeName", value); }
-        }
-        
-        /// <summary>
-        /// 金额
-        /// </summary>
-        [PropertyMapping(FieldName = "DividingAmount", DbType = typeof(Decimal))]
-        public System.Decimal DividingAmount
-        {
-            get { return this.GetPropertyValue<System.Decimal>("DividingAmount"); }
-            set { this.SetPropertyValue<System.Decimal>("DividingAmount", value); }
         }
         
         /// <summary>

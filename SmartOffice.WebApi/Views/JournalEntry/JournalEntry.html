@@ -19,23 +19,17 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="110" data-field="ReimbursementTypeName">费用名称</th>
-                                            <th width="150" data-field="VatName">税码</th>
-                                            <th width="50" data-field="VatRate">税率</th>
-                                            <th width="70" data-field="Amount">费用金额</th>
-                                            <th width="120" data-field="JETypeName">费用类型</th>
-                                            <th width="80" data-field="DividingAmount">金额</th>
+                                            <th width="150" data-field="Name">名称</th>
+                                            <th width="120" data-field="JETypeName">类型</th>
+                                            <th width="70" data-field="Amount">金额</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:JournalEntryList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <td width="110" data-bind="text:ReimbursementTypeName"></td>
-                                            <td width="150" data-bind="text:VatName"></td>
-                                            <td width="50" data-bind="text:VatRate"></td>
+                                            <td width="150" data-bind="text:Name"></td>
+                                            <td width="120" data-bind="text:JETypeName"></td>
                                             <td width="70" data-bind="text:Amount"></td>
-                                            <td width="80" data-bind="text:JETypeName"></td>
-                                            <td width="60" data-bind="text:DividingAmount"></td>
                                         </tr>
                                     </tbody>
                                 </table>

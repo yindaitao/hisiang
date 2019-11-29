@@ -22,29 +22,14 @@ namespace SmartOffice.Models
         System.Int32  DocEntry { get; set; }
         
         /// <summary>
-        /// 报销类型
+        /// 编码
         /// </summary>
-        System.String  ReimbursementTypeCode { get; set; }
+        System.String  Code { get; set; }
         
         /// <summary>
-        /// 报销类型名称
+        /// 名称
         /// </summary>
-        System.String  ReimbursementTypeName { get; set; }
-        
-        /// <summary>
-        /// 发票类型
-        /// </summary>
-        System.String  VatCode { get; set; }
-        
-        /// <summary>
-        /// 发票类型名称
-        /// </summary>
-        System.String  VatName { get; set; }
-        
-        /// <summary>
-        /// 税率
-        /// </summary>
-        System.Decimal  VatRate { get; set; }
+        System.String  Name { get; set; }
         
         /// <summary>
         /// 金额
@@ -60,11 +45,6 @@ namespace SmartOffice.Models
         /// 所属部门名称
         /// </summary>
         System.String  JETypeName { get; set; }
-        
-        /// <summary>
-        /// 金额
-        /// </summary>
-        System.Decimal  DividingAmount { get; set; }
         
         #endregion
         #region Collection
