@@ -622,47 +622,47 @@ namespace SmartOffice
         {
 
             [Value("A")]
-            [Description("飞机-aircraft")]
+            [Description("飞机")]
             Aircraft,
 
             [Value("G")]
-            [Description("高铁-gaotie")]
+            [Description("高铁")]
             Gaotie,
 
             [Value("H")]
-            [Description("火车-huoche")]
+            [Description("火车")]
             Huoche,
 
             [Value("B")]
-            [Description("客车-bus")]
+            [Description("客车")]
             Bus,
 
             [Value("S")]
-            [Description("轮船-ship")]
+            [Description("轮船")]
             Ship,
 
             [Value("T")]
-            [Description("出租车-taxi")]
+            [Description("出租车")]
             Taxi,
 
             [Value("P")]
-            [Description("公交车-public")]
+            [Description("公交车")]
             PublicBus,
 
             [Value("Z")]
-            [Description("自驾租赁-zuche")]
+            [Description("自驾租赁")]
             Zuche,
 
             [Value("M")]
-            [Description("自驾私车-myself")]
+            [Description("自驾私车")]
             Myself,
 
             [Value("C")]
-            [Description("自驾公车-common")]
+            [Description("自驾公车")]
             Common,
 
             [Value("O")]
-            [Description("其他工具-other")]
+            [Description("其他工具")]
             Other,
 
         }

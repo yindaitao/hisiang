@@ -260,7 +260,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
         }
-        
+
+        /// <summary>
+        /// 含税金额
+        /// </summary>
+        [PropertyMapping(FieldName = "AmountVat", DbType = typeof(Decimal))]
+        public System.Decimal? AmountVat
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("AmountVat"); }
+            set { this.SetPropertyValue<System.Decimal?>("AmountVat", value); }
+        }
+
         /// <summary>
         /// 单据张数
         /// </summary>

@@ -161,17 +161,17 @@ var Enumerator = {
 
     //交通工具类型
     emTrafficType: ko.observableArray([
-        { Code: "Aircraft", Name: "飞机-aircraft", },
-        { Code: "Gaotie", Name: "高铁-gaotie", },
-        { Code: "Huoche", Name: "火车-huoche", },
-        { Code: "Bus", Name: "客车-bus", },
-        { Code: "Ship", Name: "轮船-ship", },
-        { Code: "Taxi", Name: "出租车-taxi", },
-        { Code: "PublicBus", Name: "公交车-public", },
-        { Code: "Zuche", Name: "自驾租赁-zuche", },
-        { Code: "Myself", Name: "自驾私车-myself", },
-        { Code: "Common", Name: "自驾公车-common", },
-        { Code: "Other", Name: "其他工具-other", },
+        { Code: "Aircraft", Name: "飞机", },
+        { Code: "Gaotie", Name: "高铁", },
+        { Code: "Huoche", Name: "火车", },
+        { Code: "Bus", Name: "客车", },
+        { Code: "Ship", Name: "轮船", },
+        { Code: "Taxi", Name: "出租车", },
+        { Code: "PublicBus", Name: "公交车", },
+        { Code: "Zuche", Name: "自驾租赁", },
+        { Code: "Myself", Name: "自驾私车", },
+        { Code: "Common", Name: "自驾公车", },
+        { Code: "Other", Name: "其他工具", },
     ]),
 
     //费用类型

@@ -375,7 +375,17 @@ namespace SmartOffice.Models
         /// 工龄
         /// </summary>
         System.Int32?  WorkingAge { get; set; }
-        
+
+        /// <summary>
+        /// 所属公司Id
+        /// </summary>
+        System.String InvCompanyId { get; set; }
+
+        /// <summary>
+        /// 所属公司
+        /// </summary>
+        System.String InvCompanyName { get; set; }
+
         /// <summary>
         /// 部门代码
         /// </summary>

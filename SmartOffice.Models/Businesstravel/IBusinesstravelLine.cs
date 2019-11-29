@@ -80,7 +80,12 @@ namespace SmartOffice.Models
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
-        
+
+        /// <summary>
+        /// 含税金额
+        /// </summary>
+        System.Decimal? AmountVat { get; set; }
+
         /// <summary>
         /// 单据张数
         /// </summary>

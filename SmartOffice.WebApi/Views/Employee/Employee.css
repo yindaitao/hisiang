@@ -11,6 +11,10 @@
     width: 800px;
 }
 
+    .Employee-frame .panel-tab {
+        height: 255px;
+    }
+
 .EmployeeLines-gridview {
     height: 150px;
 }

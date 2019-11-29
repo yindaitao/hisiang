@@ -528,6 +528,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     DeleteDataList.forEach(function (line) {
                         self.BusinessTravelRequest.BusinessTravelRequestLines().push(line);
                     });
+                    DeleteDataList1.forEach(function (line) {
+                        self.BusinessTravelRequest.BusinessTravelRequestLines().push(line);
+                    });
                     DeleteDataList2.forEach(function (line) {
                         self.BusinessTravelRequest.BusinessTravelRequestRepaymentLines().push(line);
                     });
@@ -651,7 +654,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     //添加行
                     self.newLineEvent1 = function () {
                         try {
-                            self.BusinessTravelRequestLineGridView.addRow({
+                            self.BusinessTravelRequestLineGridView1.addRow({
                                 DocEntry: self.BusinessTravelRequest.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestLines().concat(DeleteDataList1)),
                                 VisOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestLines().concat(DeleteDataList1)),
@@ -668,7 +671,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                     //删除行
                     self.deleteLineEvent1 = function () {
                         try {
-                            var line = self.BusinessTravelRequestLineGridView.selectedRow;
+                            var line = self.BusinessTravelRequestLineGridView1.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
                                 app.message("未选中任何行");
                                 return;
@@ -680,7 +683,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 self.BusinessTravelRequest.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.BusinessTravelRequestLineGridView.deleteRow();
+                            self.BusinessTravelRequestLineGridView1.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
