@@ -232,7 +232,7 @@ namespace SmartOffice.Models
         /// 计算公式
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsFormula", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "IsFormula", DbType = typeof(String), DefaultValue = "N")]
         public Enumerator.emYesOrNo IsFormula
         {
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsFormula"); }
