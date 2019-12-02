@@ -5,7 +5,7 @@ using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Web.Http;
-using SmartOffice.BusinessLogic.Models;
+using SmartOffice.BusinessLogic;
 
 namespace SmartOffice.Controllers
 {

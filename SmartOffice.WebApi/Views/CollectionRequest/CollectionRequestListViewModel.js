@@ -37,20 +37,6 @@ define(['Enumerator', 'CollectionRequestModel', 'CollectionRequestViewModel'],
             self.initialize = function () {
                 try {
 
-                    //gridView 初始化
-                    self.CollectionRequestListGridView.initializer({
-                        objectName: "CollectionRequestListGridView",
-                        tableId: self.modelId + "-gridview",
-                    });
-
-                    //gridView 加载数据状态
-                    ko.computed(function () {
-                        var State = self.CollectionRequestListGridView.loading();
-                        if (State === false)
-                            app.loading(false);
-                        else
-                            app.loading(true);
-                    });
 
                     //gridView 加载数据
                     self.CollectionRequestListGridView.dataLoading({

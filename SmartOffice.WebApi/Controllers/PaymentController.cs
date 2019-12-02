@@ -44,7 +44,7 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/Payment/Save")]
-        public WebApiResponse Save(Payment Entity, int currentUserId, emSaveMethod method)
+        public WebApiResponse Save(Payment Entity)
         {
             try
             {

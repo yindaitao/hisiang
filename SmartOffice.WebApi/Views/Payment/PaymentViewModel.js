@@ -272,6 +272,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                         app.loading(true);
                         //保存前验证
                         {
+
                             if (Common.Utilities.isEmpty(self.Payment.ReimbursementType())) {
                                 app.message("请选择报销类型");
                                 return false;
@@ -289,13 +290,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                             if (Common.Utilities.isEmpty(self.Payment.CostTypeCode())) {
                                 app.message("请选择费用类型");
                                 return false;
-                            }
-
-                            if (self.Payment.CostTypeType() === "Car") {
-                                if (Common.Utilities.isEmpty(self.Payment.VehicleCode())) {
-                                    app.message("请选择费用车辆");
-                                    return false;
-                                }
                             }
                             if (Common.Utilities.isEmpty(self.Payment.InvCompanyId())) {
                                 app.message("请选择所属分公司");
@@ -316,6 +310,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                        
                         //验证明细内容-分摊明细
                         {
+                            var isNull = false;
                             ko.utils.arrayForEach(self.Payment.PaymentDividingLines(), function (data, index) {
                                 if (Common.Utilities.isEmpty(data.EmployeeId())) {
                                     app.message("分摊明细,第" + (index + 1) + "行，请选择分摊人员");
@@ -346,8 +341,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                     DeleteDataList3.forEach(function (line) {
                         self.Payment.PaymentDividingLines().push(line);
                     });
-
-                    Common.Utilities.ajax("api/Payment/Save", ko.toJSON(self.Payment),
+                    Common.Utilities.ajax("api/Payment/Save",  ko.toJSON(self.Payment),
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
@@ -738,7 +732,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                             BusinessObjectType: JournalEntryViewModel,
                             html: "Views/JournalEntry/JournalEntry.html",
                             Models: null,
-                            baseObject: self.Reimbursement,
+                            baseObject: self.Payment,
                             callback: function (value) {
                                 dataloading(value);
                             }
@@ -1279,10 +1273,10 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                 ////////////银行//////////////////////////////////////////////////////////
                 {
                     //获取银行
-                    self.selectedBankNameEvent = function (conditions, arg1, arg2, arg3) {
+                    self.selectedBankNameEvent = function (conditions) {
                         try {
 
-                            if (Common.Utilities.isEmpty(self.Reimbursement.PaymentType())) {
+                            if (Common.Utilities.isEmpty(self.Payment.PaymentType())) {
                                 app.message("请选择付款的方式");
                                 return;
                             }
@@ -1291,7 +1285,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
 
-                            if (self.Reimbursement.PaymentType() === "Company") {
+                            if (self.Payment.PaymentType() === "Company") {
                                 conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
                             } else {
                                 conds.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
@@ -1332,19 +1326,19 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    self.Reimbursement.BankCode(selectedData.Code);
-                                    self.Reimbursement.BankName(selectedData.BankName);
-                                    self.Reimbursement.BankAccount(selectedData.Account);
-                                    self.Reimbursement.CommiessionCurrency(selectedData.Currency);
-                                    self.Reimbursement.VoucherNo(selectedData.VoucherRoleO);
+                                    self.Payment.BankCode(selectedData.Code);
+                                    self.Payment.BankName(selectedData.BankName);
+                                    self.Payment.BankAccount(selectedData.Account);
+                                    self.Payment.CommiessionCurrency(selectedData.Currency);
+                                    self.Payment.VoucherNo(selectedData.VoucherRoleO);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        self.Reimbursement.BankCode(null);
-                                        self.Reimbursement.BankName(null);
-                                        self.Reimbursement.BankAccount(null);
-                                        self.Reimbursement.CommiessionCurrency(null);
-                                        self.Reimbursement.VoucherNo(null);
+                                        self.Payment.BankCode(null);
+                                        self.Payment.BankName(null);
+                                        self.Payment.BankAccount(null);
+                                        self.Payment.CommiessionCurrency(null);
+                                        self.Payment.VoucherNo(null);
                                     }
                                 }
                             };
@@ -1358,18 +1352,18 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                     self.changeBankNameEvent = function (value) {
                         try {
 
-                            if (Common.Utilities.isEmpty(self.Reimbursement.PaymentType())) {
-                                self.Reimbursement.BankName(null);
+                            if (Common.Utilities.isEmpty(self.Payment.PaymentType())) {
+                                self.Payment.BankName(null);
                                 app.message("请选择付款的方式");
                                 return;
                             }
 
                             if (Common.Utilities.isEmpty(value)) {
-                                self.Reimbursement.BankCode(null);
-                                self.Reimbursement.BankName(null);
-                                self.Reimbursement.BankAccount(null);
-                                self.Reimbursement.CommiessionCurrency(null);
-                                self.Reimbursement.VoucherNo(null);
+                                self.Payment.BankCode(null);
+                                self.Payment.BankName(null);
+                                self.Payment.BankAccount(null);
+                                self.Payment.CommiessionCurrency(null);
+                                self.Payment.VoucherNo(null);
                                 return;
                             }
                             app.loading(true);
@@ -1378,11 +1372,11 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                 { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: value, Relationship: "AND" },
                             ];
                             //判断是否是备用金借款
-                            if (self.Reimbursement.IsPettyCash() === "Yes") {
+                            if (self.Payment.IsPettyCash() === "Yes") {
                                 conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
                             } else {
                                 //判断借款费用是否从备用金账户出
-                                if (self.Reimbursement.PaymentType() === "Company") {
+                                if (self.Payment.PaymentType() === "Company") {
                                     conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
                                 } else {
                                     conditions.push({ FieldName: "IsPettyCash", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
@@ -1399,20 +1393,20 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                             var response = Common.Utilities.ajaxAsync("api/Bank/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    self.Reimbursement.BankCode(response.data[0].Code);
-                                    self.Reimbursement.BankName(response.data[0].BankName);
-                                    self.Reimbursement.BankAccount(response.data[0].Account);
-                                    self.Reimbursement.CommiessionCurrency(response.data[0].Currency);
-                                    self.Reimbursement.VoucherNo(response.data[0].VoucherRoleO);
+                                    self.Payment.BankCode(response.data[0].Code);
+                                    self.Payment.BankName(response.data[0].BankName);
+                                    self.Payment.BankAccount(response.data[0].Account);
+                                    self.Payment.CommiessionCurrency(response.data[0].Currency);
+                                    self.Payment.VoucherNo(response.data[0].VoucherRoleO);
                                 } else {
                                     self.selectedBankNameEvent(conditions);
                                 }
                             } else {
-                                self.Reimbursement.BankCode(null);
-                                self.Reimbursement.BankName(null);
-                                self.Reimbursement.BankAccount(null);
-                                self.Reimbursement.CommiessionCurrency(null);
-                                self.Reimbursement.VoucherNo(null);
+                                self.Payment.BankCode(null);
+                                self.Payment.BankName(null);
+                                self.Payment.BankAccount(null);
+                                self.Payment.CommiessionCurrency(null);
+                                self.Payment.VoucherNo(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

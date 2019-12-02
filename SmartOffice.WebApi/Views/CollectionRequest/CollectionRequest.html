@@ -27,10 +27,11 @@
                                 || baseFrom()==='approveNote' -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="click:copyEvent,enable:isSave()===false&&CollectionRequest.UIStatus()!=='New'">复制</button>-->
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">
-                                <!-- ko if:(CollectionRequest.Canceled()==='Yes')-->
+                                <!-- ko if:(CollectionRequest.Canceled()==='Yes'||CollectionRequest.FinalState()==='Delete')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!--ko if:CollectionRequest.Canceled()==='No'-->
@@ -40,12 +41,16 @@
                                     <span class="glyphicon glyphicon-paperclip"></span>
                                 </button>
                                 <!-- /ko -->
-                                <!-- ko if:CollectionRequest.Approve()==='Yes'&&CollectionRequest.ApproveStatus()==='Approved'&&CollectionRequest.Closed()==='Yes'&&CollectionRequest.DocStatus()==='Close'-->
+                                <!-- ko if:CollectionRequest.Approve()==='Yes'&&CollectionRequest.ApproveStatus()==='Approved'&&CollectionRequest.Closed()==='Yes'&&CollectionRequest.DocStatus()==='Close'&&CollectionRequest.FinalState()!=='Finish'-->
                                 <span data-bind="text:CollectionRequest.ApproveComments"></span>
-                                <span class="label label-success label-tag-lg">审批通过，等待财务收款</span>
+                                <span class="label label-success label-tag-lg">审批通过，等待财务付款</span>
                                 <!-- /ko -->
                                 <!-- ko if: CollectionRequest.ApproveStatus()==='Rejected'&&(CollectionRequest.Closed()==='No' && CollectionRequest.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
+                                <span data-bind="text:CollectionRequest.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!-- ko if:CollectionRequest.FinalState()==='Finish' -->
+                                <span class="label label-success label-tag-lg">已结案<span data-bind="text:CollectionRequest.PayDate"></span></span>
                                 <span data-bind="text:CollectionRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!-- /ko -->
@@ -67,12 +72,12 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-sm-3">
-                                            <label class="control-label">收款日期</label>
+                                            <label class="control-label">付款日期</label>
                                         </div>
                                         <div class="col-sm-8">
                                             <div class="input-class">
                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
-                                                       bindField:CollectionRequest.DocDate,bindTitle:'收款日期'">
+                                                       bindField:CollectionRequest.DocDate,bindTitle:'付款日期'">
                                                 </my-inputdatebox>
                                             </div>
                                         </div>
@@ -89,6 +94,34 @@
                                            ,selectEvent:selectContractNameEvent.bind(CollectionRequest,CollectionRequest,null)
                                            ,changedEvent:changeContractNameEvent.bind(CollectionRequest,CollectionRequest)">
                                                 </my-inputselectbox>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">类型</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(CollectionRequest.ReimbursementType())}">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:CollectionRequest.ReimbursementType,
+                                                                optionsCaption:'请选择'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" data-bind="visible:CollectionRequest.ReimbursementType()==='Share'||CollectionRequest.ReimbursementType()==='Other'">
+                                        <div class="col-sm-3">
+                                            <label class="control-label">分摊类型</label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <div class="input-class">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emShareType
+                                                                ,optionsText:'Name',optionsValue:'Code'
+                                                                ,value:CollectionRequest.ShareType
+                                                                ,optionsCaption:'请选择'" />
                                             </div>
                                         </div>
                                     </div>
@@ -225,6 +258,24 @@
                                     <!-- /ko -->
                                 </div>
                             </div>
+                           
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="col-sm-8 col-sm-offset-2">
+                                        <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(CollectionRequest.Attachments())"
+                                                   params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'支付水单'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                        </my-upload>
+
+                                        <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'
+                                                                ,visible:Common.Utilities.isEmpty(CollectionRequest.Attachments())===false}"
+                                                      params="element:'HtmlStringTemplate-imgshow'
+                                                                ,bindField:CollectionRequest.Attachments"></my-imageshow>
+                                    </div>
+                                </div>
+                            </div>
 
                             <div class="row">
                                 <div class="col-sm-2">
@@ -272,12 +323,3 @@
     </div>
     <!-- /ko -->
 </div>
-
-<!--<div class="row">
-          <div class="col-sm-4">
-              <label class="control-label">支付水单</label>
-          </div>
-          <div class="col-sm-7">
-              <input class="form-control input-text input-xs" type="text" placeholder="支付水单" data-bind="value:CollectionRequest.Attachments,valueUpdate:'afterkeydown'" />
-          </div>
-      </div>-->
