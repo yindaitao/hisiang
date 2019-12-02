@@ -79,6 +79,7 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse ApproveingSave(BusinessTravelRequest Entity, int currentUserId)
         {
+            checkEntityInfo(new BusinessObjectParser(), Entity);
             return ApproveingSave(Entity, currentUserId, approveContent);
         }
 
@@ -92,7 +93,22 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(BusinessTravelRequest entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
+            checkEntityInfo(parser, entity);
+            SaveInApprove(parser, entity, currentUserId);
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = entity
+            };
+        }
 
+        /// <summary>
+        /// 检查单据信息
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="entity"></param>
+        private void checkEntityInfo(BusinessObjectParser parser, BusinessTravelRequest entity)
+        {
             if (string.IsNullOrEmpty(entity.CostTypeCode))
             {
                 throw new Exception("费用类型不允许为空，请检查");
@@ -118,15 +134,10 @@ namespace SmartOffice.BusinessLogic
                 }
             }
             #endregion
+
             #region 判断是否有借款，冲销金额是否大于借款金额
             checkRePayment(parser, entity);
             #endregion
-            SaveInApprove(parser, entity, currentUserId);
-            return new WebApiResponse()
-            {
-                RecordCount = 1,
-                data = entity
-            };
         }
 
         /// <summary>

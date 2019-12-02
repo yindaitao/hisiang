@@ -100,6 +100,7 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse ApproveingSave(ReimbursementRequest Entity, int currentUserId)
         {
+            checkEntityInfo(new BusinessObjectParser(), Entity);
             return ApproveingSave(Entity, currentUserId, approveContent);
         }
 
@@ -113,6 +114,22 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(ReimbursementRequest entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
+            checkEntityInfo(parser, entity);
+            SaveInApprove(parser, entity, currentUserId);
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = entity
+            };
+        }
+
+        /// <summary>
+        /// /检查单据信息
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="entity"></param>
+        private void checkEntityInfo(BusinessObjectParser parser, ReimbursementRequest entity)
+        {
 
             if (string.IsNullOrEmpty(entity.CostTypeCode))
             {
@@ -143,12 +160,6 @@ namespace SmartOffice.BusinessLogic
             #region 判断是否有借款，冲销金额是否大于借款金额
             checkRePayment(parser, entity);
             #endregion
-            SaveInApprove(parser, entity, currentUserId);
-            return new WebApiResponse()
-            {
-                RecordCount = 1,
-                data = entity
-            };
         }
 
         /// <summary>

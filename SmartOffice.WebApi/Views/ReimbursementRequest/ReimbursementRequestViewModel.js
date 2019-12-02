@@ -794,63 +794,22 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                     //分摊明细选择组织机构
                     {
-                        var eachOrganization = function (obj) {
+                        var eachOrganization = function (obj, array) {
+                            if (array === undefined) {
+                                array = [];
+                                array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                            }
                             ko.utils.arrayForEach(obj, function (item, index) {
 
-                                //获取组织下的人员
-                                {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            LoadChildren: "NoLoad",
-                                            Conditions: [
-                                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                                { FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "AND" },
-                                            ]
-                                        }
-                                    };
-
-                                    Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
-                                        function (res) {
-                                            if (res.RecordCount > 0) {
-                                                var avgAmount = (self.ReimbursementRequest.Amount() / res.RecordCount).Digits2();
-                                                var sumAvgAmount = 0.0;
-                                                //自动添加行
-                                                ko.utils.arrayForEach(res.data, function (item, index) {
-                                                    if (res.RecordCount === (index + 1)) {
-                                                        avgAmount = (self.ReimbursementRequest.Amount() - sumAvgAmount).Digits2();
-                                                    }
-                                                    self.ReimbursementRequestLineGridView3.addRow({
-                                                        DocEntry: self.ReimbursementRequest.DocEntry(),
-                                                        LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                        VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
-                                                        //InvCompanyCode: item.CompanyId,
-                                                        //InvCompanyName: item.CompanyName,
-                                                        InvOrganizationCode: item.OrganizationCode,
-                                                        InvOrganizationName: item.OrganizationName,
-                                                        EmployeeId: item.EmployeeId,
-                                                        EmployeeName: item.EmployeeName,
-                                                        Count: 1,
-                                                        Amount: avgAmount,
-                                                        DocDate: (new Date()).format("yyyy-MM-dd"),
-                                                        UIStatus: "New"
-                                                    });
-                                                    sumAvgAmount += avgAmount;
-                                                });
-                                            }
-
-                                        },
-                                        function (err) {
-                                            app.message(err);
-                                        });
-                                }
+                                array.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "OR" });
 
                                 if (item.children.length > 0) {
-                                    eachOrganization(item.children);
+                                    eachOrganization(item.children, array);
                                 }
 
                             });
-                        };
+                            return array;
+                        }
 
                         //分摊明细选择组织机构
                         self.selectOrganizationEvent = function () {
@@ -892,13 +851,67 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                 var element = $(treeId + ".tree .selectedItem");
                                                 var line = ko.dataFor(element[0]);
 
+                                                app.loading(true);
+
                                                 //获取当前部门下的部门
                                                 {
                                                     Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(line.code()),
                                                         function (res) {
                                                             if (res.length > 0) {
 
-                                                                eachOrganization(res);
+                                                                var conds = eachOrganization(res);
+                                                                if (conds.length > 0) {
+                                                                    conds[1]["BracketOpenNum"] = 1;
+                                                                    conds[conds.length - 1]["BracketCloseNum"] = 1;
+                                                                }
+
+                                                                //获取组织下的人员
+                                                                {
+                                                                    var criteria = {
+                                                                        type: "Search",
+                                                                        Parameter: {
+                                                                            LoadChildren: "NoLoad",
+                                                                            Conditions: conds
+                                                                        }
+                                                                    };
+
+                                                                    Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
+                                                                        function (res) {
+                                                                            if (res.RecordCount > 0) {
+                                                                                var avgAmount = (self.ReimbursementRequest.Amount() / res.RecordCount).Digits2();
+                                                                                var sumAvgAmount = 0.0;
+                                                                                //自动添加行
+                                                                                ko.utils.arrayForEach(res.data, function (item, index) {
+                                                                                    if (res.RecordCount === (index + 1)) {
+                                                                                        avgAmount = (self.ReimbursementRequest.Amount() - sumAvgAmount).Digits2();
+                                                                                    }
+                                                                                    self.ReimbursementRequestLineGridView3.addRow({
+                                                                                        DocEntry: self.ReimbursementRequest.DocEntry(),
+                                                                                        LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                                                        VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                                                                        //InvCompanyCode: item.CompanyId,
+                                                                                        //InvCompanyName: item.CompanyName,
+                                                                                        InvOrganizationCode: item.OrganizationCode,
+                                                                                        InvOrganizationName: item.OrganizationName,
+                                                                                        EmployeeId: item.EmployeeId,
+                                                                                        EmployeeName: item.EmployeeName,
+                                                                                        Count: 1,
+                                                                                        Amount: avgAmount,
+                                                                                        DocDate: (new Date()).format("yyyy-MM-dd"),
+                                                                                        UIStatus: "New"
+                                                                                    });
+                                                                                    sumAvgAmount += avgAmount;
+                                                                                });
+
+                                                                                app.loading(false);
+                                                                            }
+
+                                                                        },
+                                                                        function (err) {
+                                                                            app.message(err);
+                                                                        });
+                                                                }
+
 
                                                             }
                                                         },
