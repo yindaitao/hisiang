@@ -239,7 +239,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
+        /// <summary>
+        /// 最终状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "FinalState", DbType = typeof(String), DefaultValue = "W")]
+        public Enumerator.emFinalState FinalState
+        {
+            get { return this.GetPropertyValue<Enumerator.emFinalState>("FinalState"); }
+            set { this.SetPropertyValue<Enumerator.emFinalState>("FinalState", value); }
+        }
+
         /// <summary>
         /// 付款日期
         /// </summary>

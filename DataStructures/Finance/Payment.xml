@@ -50,7 +50,15 @@
       <Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
       <Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
-      <Field Name="DocDate" Description="报销日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="FinalState" Description="最终状态" DbType="char" PSize="1" SSize="" DefaultValue="W" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emFinalState" Description="最终状态类型">
+          <ValidValue Name="Waitting" Value="W" Description="未完结"/>
+          <ValidValue Name="Finish" Value="F" Description="已完结"/>
+          <ValidValue Name="Delete" Value="D" Description="已作废"/>
+        </ValidDataType>
+      </Field>
+      
+      <Field Name="DocDate" Description="付款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="BPCode" Description="业务伙伴编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="BPName" Description="业务伙伴名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="BusinessPartner" ShowField="BPName" LeftField="BPCode"  RightField="BPCode"/>
       <Field Name="Bank" Description="开户银行" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
@@ -67,6 +75,22 @@
       <Field Name="ContractName" Description="合同名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Contract" ShowField="ContractName" LeftField="ContractEntry"  RightField="DocEntry"/>
       <Field Name="ContractTerm" Description="合同条款" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Contract" ShowField="ContractTerm" LeftField="ContractEntry"  RightField="DocEntry"/>
 
+      <Field Name="ReimbursementType" Description="类型" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emReimbursementType" Description="类型">
+          <ValidValue Name="Person" Value="P" Description="私人费用"/>
+          <ValidValue Name="Share" Value="S" Description="分摊费用"/>
+          <ValidValue Name="Other" Value="O" Description="部门费用"/>
+          <ValidValue Name="Internal" Value="T" Description="内部往来费用"/>
+        </ValidDataType>
+      </Field>
+
+      <Field Name="ShareType" Description="分摊类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emShareType" Description="分摊类型">
+          <ValidValue Name="All" Value="A" Description="全员分摊"/>
+          <ValidValue Name="Part" Value="G" Description="指定分摊"/>
+        </ValidDataType>
+      </Field>
+      
       <Field Name="PayType" Description="支付方式" DbType="char" PSize="1" SSize="" DefaultValue="B" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emPayType" Description="支付方式">
           <ValidValue Name="ToRequestUser" Value="A" Description="转账给申请人"/>
@@ -80,12 +104,6 @@
           <ValidValue Name="OtherMoneyPay" Value="G" Description="其他现金支付"/>
           <ValidValue Name="OtherBankPay" Value="H" Description="其他银行汇款"/>
           <ValidValue Name="NoPayment" Value="N" Description="无需支付"/>
-        </ValidDataType>
-      </Field>
-      <Field Name="IsRepaymentBorrow" Description="是否冲借款" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emYesOrNo" Description="">
-          <ValidValue Name="Yes" Value="Y" Description="是"/>
-          <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
 

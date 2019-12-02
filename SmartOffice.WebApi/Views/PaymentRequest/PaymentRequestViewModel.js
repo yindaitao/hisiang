@@ -117,6 +117,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         if (flagData() === true && borrowBalanceflagData() === true && State === false) {
                             if ((self.PaymentRequest.Canceled() === "Yes"//单据已取消
                                 || self.PaymentRequest.DocStatus() === "Close"//单据已关闭
+                                || self.PaymentRequest.FinalState() === 'Finish'//单据审批完成
                                 || (self.PaymentRequest.DocStatus() === "Open"
                                     && self.PaymentRequest.Approve() === "Yes"
                                     && self.PaymentRequest.ApproveStatus() !== 'Rejected')
@@ -260,6 +261,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
 
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
@@ -292,71 +294,37 @@ define(['Enumerator', 'PaymentRequestModel'],
                     try {
                         app.loading(true);
                         //保存前验证
-                        //{
-                        //    if (self.PaymentRequest.ReimbursementType() === "Share") {
-                        //        if (Common.Utilities.isEmpty(self.PaymentRequest.ShareType())) {
-                        //            app.message("请选择分摊类型");
-                        //            return false;
-                        //        }
-                        //    }
-                        //    if (Common.Utilities.isEmpty(self.PaymentRequest.PayType())) {
-                        //        app.message("请选择支付方式");
-                        //        return false;
-                        //    }
-                        //    if (Common.Utilities.isEmpty(self.PaymentRequest.CostTypeCode())) {
-                        //        app.message("请选择费用类型");
-                        //        return false;
-                        //    }
+                        {
+                                if (self.PaymentRequest.ReimbursementType() === "Share") {
+                                if (Common.Utilities.isEmpty(self.PaymentRequest.ShareType())) {
+                                    app.message("请选择分摊类型");
+                                    return false;
+                                }
+                            }             
+                            if (Common.Utilities.isEmpty(self.PaymentRequest.PayType())) {
+                                app.message("请选择支付方式");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.PaymentRequest.CostTypeCode())) {
+                                app.message("请选择费用类型");
+                                return false;
+                            }
 
-                        //    if (Common.Utilities.isEmpty(self.PaymentRequest.InvCompanyId())) {
-                        //        app.message("请选择所属分公司");
-                        //        return false;
-                        //    }
-                        //    if (Common.Utilities.isEmpty(self.PaymentRequest.InvOrganizationCode())) {
-                        //        app.message("请选择所属部门");
-                        //        return false;
-                        //    }
-                        //    if (self.PaymentRequest.ReimbursementType() === "Share") {
-                        //        if (self.PaymentRequest.PaymentRequestDividingLines().length <= 0) {
-                        //            app.message("请添加分摊明细");
-                        //            return false;
-                        //        }
-                        //    }
-                        //}
-                        //验证明细内容-报销明细
-                        //{
-                        //    var isNull = false;
-                        //    $.each(self.PaymentRequest.PaymentRequestLines(), function (index, data) {
-                        //        if (Common.Utilities.isEmpty(data.ReimbursementTypeCode())) {
-                        //            app.message("费用明细,第" + (index + 1) + "行，请选择费用名称");
-                        //            isNull = true;
-                        //            return false;
-                        //        }
-                        //        if (Common.Utilities.isEmpty(data.DocDate())) {
-                        //            app.message("费用明细,第" + (index + 1) + "行，请选择费用日期");
-                        //            isNull = true;
-                        //            return false;
-                        //        }
-                        //        if (Common.Utilities.isEmpty(data.Amount())) {
-                        //            app.message("费用明细,第" + (index + 1) + "行，请输入金额");
-                        //            isNull = true;
-                        //            return false;
-                        //        }
-                        //        if (Common.Utilities.isEmpty(data.Count())) {
-                        //            app.message("费用明细,第" + (index + 1) + "行，请填写单据数量");
-                        //            isNull = true;
-                        //            return false;
-                        //        }
-                        //        if (Common.Utilities.isEmpty(data.VatName())) {
-                        //            app.message("费用明细,第" + (index + 1) + "行，请选择发票类型");
-                        //            isNull = true;
-                        //            return false;
-                        //        }
-                        //    });
-                        //    if (isNull) {
-                        //        return false;
-                        //    }
-                        //}
+                            if (Common.Utilities.isEmpty(self.PaymentRequest.InvCompanyId())) {
+                                app.message("请选择所属分公司");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.PaymentRequest.InvOrganizationCode())) {
+                                app.message("请选择所属部门");
+                                return false;
+                            }
+                            if (self.PaymentRequest.ReimbursementType() === "Share") {
+                                if (self.PaymentRequest.PaymentRequestDividingLines().length <= 0) {
+                                    app.message("请添加分摊明细");
+                                    return false;
+                                }
+                            }
+                        }
                         
                         //验证明细内容-分摊明细
                         //{
@@ -409,12 +377,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                 self.DoSave = function () {
 
                     //子对象删除行处理
-                    DeleteDataList.forEach(function (line) {
-                        self.PaymentRequest.PaymentRequestLines().push(line);
-                    });
-                    DeleteDataList2.forEach(function (line) {
-                        self.PaymentRequest.PaymentRequestRepaymentLines().push(line);
-                    });
+                    //DeleteDataList.forEach(function (line) {
+                    //    self.PaymentRequest.PaymentRequestLines().push(line);
+                    //});
+                    //DeleteDataList2.forEach(function (line) {
+                    //    self.PaymentRequest.PaymentRequestRepaymentLines().push(line);
+                    //});
                     DeleteDataList3.forEach(function (line) {
                         self.PaymentRequest.PaymentRequestDividingLines().push(line);
                     });
@@ -478,157 +446,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         app.message(e);
                     }
                 };
-
-
-                //gridview(报销费用)添加行删除行处理
-                {
-                    //被删除行的集合
-                    var DeleteDataList = [];
-
-                    //添加行
-                    self.newLineEvent = function () {
-                        try {
-                            self.PaymentRequestLineGridView.addRow({
-                                DocEntry: self.PaymentRequest.DocEntry(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestDividingLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestDividingLines().concat(DeleteDataList)),
-                                //Currency: "CNY",
-                                //DocDate: (new Date()).format("yyyy-MM-dd"),
-                                UIStatus: "New"
-                            });
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //删除行
-                    self.deleteLineEvent = function () {
-                        try {
-                            var line = self.PaymentRequestLineGridView.selectedRow;
-                            if (Common.Utilities.isEmpty(line)) {
-                                app.message("未选中任何行");
-                                return;
-                            }
-                            //新添加的行可以直接删除，不需要传到后台
-                            if (line.UIStatus() !== "New") {
-                                line.UIStatus("Delete");
-                                DeleteDataList.push(line);
-                                self.PaymentRequest.UIStatus("Modify");
-                            }
-                            self.isSave(true);
-                            self.PaymentRequestLineGridView.deleteRow();
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-                }
-
-
-                //gridview(冲销明细)添加行删除行处理
-                {
-                    //被删除行的集合
-                    var DeleteDataList2 = [];
-
-                    //添加行
-                    self.newLineEvent2 = function () {
-                        try {
-
-                            var conds = [];
-                            var args = {
-                                url: "api/Borrow/GetOpenBorrowList",
-                                isSingle: false,
-                                title: "未清的借款单",
-                                searchField: "名称",
-                                primaryKey: "DocEntry",
-                                init: {
-                                    fields: [
-                                        { name: "DocEntry", description: "借款单号", width: 100 },
-                                        { name: "CreateDate", description: "借款日期", width: 80 },
-                                        { name: "Amount", description: "借款金额", width: 100 },
-                                        { name: "OpenAmount", description: "未还金额", width: 100 },
-                                        { name: "Remarks", description: "借款用途", width: 100 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.ObjectType = ko.observable(entity.ObjectType);
-                                    myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.CreateDate = ko.observable(entity.CreateDate);
-                                    myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
-                                    myself.Remarks = ko.observable(entity.Remarks);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedDatas) {
-                                    selectedDatas.forEach(function (selectedData) {
-
-                                        var amount = self.PaymentRequest.ReimbursementAmount() <= selectedData.OpenAmount ? self.PaymentRequest.ReimbursementAmount() : selectedData.OpenAmount;
-
-                                        self.PaymentRequestLineGridView2.addRow({
-                                            DocEntry: self.PaymentRequest.DocEntry(),
-                                            LineNum: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestRepaymentLines().concat(DeleteDataList)),
-                                            VisOrder: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestRepaymentLines().concat(DeleteDataList)),
-                                            BaseType: selectedData.ObjectType,
-                                            BaseEntry: selectedData.DocEntry,
-                                            TotalAmount: selectedData.Amount,
-                                            OpenAmount: selectedData.OpenAmount,
-                                            Amount: amount,
-                                            BorrowDate: selectedData.CreateDate,
-                                            BorrowReason: selectedData.Remarks,
-                                            UIStatus: "New"
-                                        }, false, {
-                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
-                                                if (line.OpenAmount() < newValue) {
-                                                    app.message("本次还款金额不能大于未还的金额");
-                                                    line.Amount(line.AmountOldValue);
-                                                    return false;
-                                                }
-                                                console.log(newValue);
-                                                return true;
-                                            }
-                                        });
-                                    });
-                                },
-                                noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //删除行
-                    self.deleteLineEvent2 = function () {
-                        try {
-                            var line = self.PaymentRequestLineGridView2.selectedRow;
-                            if (Common.Utilities.isEmpty(line)) {
-                                app.message("未选中任何行");
-                                return;
-                            }
-                            //新添加的行可以直接删除，不需要传到后台
-                            if (line.UIStatus() !== "New") {
-                                line.UIStatus("Delete");
-                                DeleteDataList2.push(line);
-                                self.PaymentRequest.UIStatus("Modify");
-                            }
-                            self.isSave(true);
-                            self.PaymentRequestLineGridView2.deleteRow();
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-                }
-
+              
                 //gridview(分摊明细)添加行删除行处理
                 {
                     //被删除行的集合
@@ -637,7 +455,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     //添加行
                     self.newLineEvent3 = function () {
                         try {
-                            self.PaymentRequestLineGridView3.addRow({
+                            self.PaymentRequestLineGridView.addRow({
                                 DocEntry: self.PaymentRequest.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestDividingLines().concat(DeleteDataList3)),
                                 VisOrder: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestDividingLines().concat(DeleteDataList3)),
@@ -654,7 +472,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     //删除行
                     self.deleteLineEvent3 = function () {
                         try {
-                            var line = self.PaymentRequestLineGridView3.selectedRow;
+                            var line = self.PaymentRequestLineGridView.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
                                 app.message("未选中任何行");
                                 return;
@@ -666,7 +484,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 self.PaymentRequest.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.PaymentRequestLineGridView3.deleteRow();
+                            self.PaymentRequestLineGridView.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
@@ -675,15 +493,14 @@ define(['Enumerator', 'PaymentRequestModel'],
 
 
                 //上传文件
-                self.uploadComplatedEvent = function (line, fileObject) {
+                self.uploadComplatedEvent = function (fileObject) {
                     try {
-                        var files = "";
-                        line.Imgs(files + fileObject[0].filePath);
-                        line.ImgName(files + fileObject[0].rawFileName);
+                        console.log(fileObject);
+                        self.PaymentRequest.Attachments(fileObject[0].filePath);
                     } catch (e) {
                         app.message(e);
                     }
-                };
+                }
 
 
                 //审批过程
@@ -726,140 +543,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                         });
                     };
 
-                    //分摊明细选择组织机构
-                    //{
-                    //    var eachOrganization = function (obj) {
-                    //        ko.utils.arrayForEach(obj, function (item, index) {
-
-                    //            //获取组织下的人员
-                    //            {
-                    //                var criteria = {
-                    //                    type: "Search",
-                    //                    Parameter: {
-                    //                        LoadChildren: "NoLoad",
-                    //                        Conditions: [
-                    //                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                    //                            { FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "AND" },
-                    //                        ]
-                    //                    }
-                    //                };
-
-                    //                Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
-                    //                    function (res) {
-                    //                        if (res.RecordCount > 0) {
-                    //                            var avgAmount = (self.PaymentRequest.Amount() / res.RecordCount).Digits2();
-                    //                            var sumAvgAmount = 0.0;
-                    //                            //自动添加行
-                    //                            ko.utils.arrayForEach(res.data, function (item, index) {
-                    //                                if (res.RecordCount === (index + 1)) {
-                    //                                    avgAmount = (self.PaymentRequest.Amount() - sumAvgAmount).Digits2();
-                    //                                }
-                    //                                self.PaymentRequestLineGridView3.addRow({
-                    //                                    DocEntry: self.PaymentRequest.DocEntry(),
-                    //                                    LineNum: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestDividingLines().concat(DeleteDataList3)),
-                    //                                    VisOrder: Common.Utilities.GetNextLineNum(self.PaymentRequest.PaymentRequestDividingLines().concat(DeleteDataList3)),
-                    //                                    //InvCompanyCode: item.CompanyId,
-                    //                                    //InvCompanyName: item.CompanyName,
-                    //                                    InvOrganizationCode: item.OrganizationCode,
-                    //                                    InvOrganizationName: item.OrganizationName,
-                    //                                    EmployeeId: item.EmployeeId,
-                    //                                    EmployeeName: item.EmployeeName,
-                    //                                    Count: 1,
-                    //                                    Amount: avgAmount,
-                    //                                    DocDate: (new Date()).format("yyyy-MM-dd"),
-                    //                                    UIStatus: "New"
-                    //                                });
-                    //                                sumAvgAmount += avgAmount;
-                    //                            });
-                    //                        }
-
-                    //                    },
-                    //                    function (err) {
-                    //                        app.message(err);
-                    //                    });
-                    //            }
-
-                    //            if (item.children.length > 0) {
-                    //                eachOrganization(item.children);
-                    //            }
-
-                    //        });
-                    //    };
-
-                    //    //分摊明细选择组织机构
-                    //    self.selectOrganizationEvent = function () {
-                    //        try {
-
-                    //            app.loading(true);
-                    //            var treeId = "#" + self.modelId + "-Organizationtree";
-                    //            MagicBox.Tree.initializer(treeId);
-                    //            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
-                    //            //使用正则全部匹配
-                    //            var reg = new RegExp("HtmlStringTemplate", "g");
-                    //            var newString = self.modelId;
-                    //            htmlContent = htmlContent.replace(reg, newString);
-
-                    //            var criteria = {
-                    //                type: "Search",
-                    //                Parameter: {
-                    //                    LoadChildren: "NoLoad",
-                    //                    Conditions: [
-                    //                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                    //                    ],
-                    //                },
-                    //            };
-
-                    //            Common.Utilities.ajax("api/Organization/GetOrganizationTree", JSON.stringify(criteria), function (result) {
-                    //                var organizationUser = ko.mapping.fromJS(result);
-
-                    //                var args = {
-                    //                    init: {
-                    //                        title: "组织机构",
-                    //                        data: {
-                    //                            organizationUser: organizationUser,
-                    //                        },
-                    //                        htmlContent: htmlContent
-                    //                    },
-                    //                    bindEventHandle: {
-                    //                        confirm: function () {
-                    //                            var thisSelf = this;
-                    //                            var element = $(treeId + ".tree .selectedItem");
-                    //                            var line = ko.dataFor(element[0]);
-
-                    //                            //获取当前部门下的部门
-                    //                            {
-                    //                                Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(line.code()),
-                    //                                    function (res) {
-                    //                                        if (res.length > 0) {
-
-                    //                                            eachOrganization(res);
-
-                    //                                        }
-                    //                                    },
-                    //                                    function (err) {
-                    //                                        app.message(err);
-                    //                                    });
-                    //                            }
-
-                    //                            thisSelf.closing();
-                    //                        },
-                    //                        cancel: function () {
-                    //                            var thisSelf = this;
-                    //                            thisSelf.closing();
-                    //                        }
-                    //                    }
-                    //                };
-                    //                Common.message.ShowCustomer(app, args);
-
-                    //            }, function (error) {
-                    //                app.message(error);
-                    //            });
-
-                    //        } catch (e) {
-                    //            app.message(e);
-                    //        }
-                    //    }
-                    //}
 
                     //excel导入功能
                     //self.excelImportToGridView3Event = function (files, gridViewId) {

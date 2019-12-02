@@ -31,7 +31,7 @@
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">
-                                <!-- ko if:(PaymentRequest.Canceled()==='Yes')-->
+                                <!-- ko if:(PaymentRequest.Canceled()==='Yes'||PaymentRequest.FinalState()==='Delete')-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
                                 <!--ko if:PaymentRequest.Canceled()==='No'-->
@@ -41,12 +41,16 @@
                                     <span class="glyphicon glyphicon-paperclip"></span>
                                 </button>
                                 <!-- /ko -->
-                                <!-- ko if:PaymentRequest.Approve()==='Yes'&&PaymentRequest.ApproveStatus()==='Approved'&&PaymentRequest.Closed()==='Yes'&&PaymentRequest.DocStatus()==='Close'-->
+                                <!-- ko if:PaymentRequest.Approve()==='Yes'&&PaymentRequest.ApproveStatus()==='Approved'&&PaymentRequest.Closed()==='Yes'&&PaymentRequest.DocStatus()==='Close'&&PaymentRequest.FinalState()!=='Finish'-->
                                 <span data-bind="text:PaymentRequest.ApproveComments"></span>
                                 <span class="label label-success label-tag-lg">审批通过，等待财务付款</span>
                                 <!-- /ko -->
                                 <!-- ko if: PaymentRequest.ApproveStatus()==='Rejected'&&(PaymentRequest.Closed()==='No' && PaymentRequest.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
+                                <span data-bind="text:PaymentRequest.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!-- ko if:PaymentRequest.FinalState()==='Finish' -->
+                                <span class="label label-success label-tag-lg">已结案<span data-bind="text:PaymentRequest.PayDate"></span></span>
                                 <span data-bind="text:PaymentRequest.ApproveComments"></span>
                                 <!-- /ko -->
                                 <!-- /ko -->
@@ -269,8 +273,8 @@
                                                 <div class="row">
                                                     <div class="col-sm-8">
                                                         <div class="col-sm-3">
-                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent3">添加行</button>
+                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent3">删除行</button>
                                                         </div>
                                                         <div class="col-sm-4">
                                                             <div class="input-group">
@@ -350,6 +354,24 @@
                             </div>
 
                             <div class="row">
+                                <div class="col-sm-4">
+                                    <div class="col-sm-8 col-sm-offset-2">
+                                        <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())"
+                                                   params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'支付水单'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                        </my-upload>
+
+                                        <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'
+                                                                ,visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())===false}"
+                                                      params="element:'HtmlStringTemplate-imgshow'
+                                                                ,bindField:PaymentRequest.Attachments"></my-imageshow>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
                                 <div class="col-sm-2">
                                     <div class="col-sm-5">
                                         <label class="control-label">创建人</label>
@@ -395,12 +417,3 @@
     </div>
     <!-- /ko -->
 </div>
-
-<!--<div class="row">
-          <div class="col-sm-4">
-              <label class="control-label">支付水单</label>
-          </div>
-          <div class="col-sm-7">
-              <input class="form-control input-text input-xs" type="text" placeholder="支付水单" data-bind="value:PaymentRequest.Attachments,valueUpdate:'afterkeydown'" />
-          </div>
-      </div>-->

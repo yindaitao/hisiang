@@ -13,7 +13,7 @@ using MagicBox.Log;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 还款申请单
+    /// 付款申请单
     /// </summary>
     public class PaymentRequestManager : DocumentData<PaymentRequest>
     {
@@ -35,6 +35,12 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.RequestContent = content;
                 flowEntity.ref1 = entity.Amount.ToString();
 
+                var bp = MagicBoxSystemUtilities.GetBusinessObject<IBusinessPartner>(new BusinessObjectParser(), "BPCode", entity.BPCode);
+                if (bp != null)
+                {
+                    flowEntity.ref3 = bp.BPName;
+                }
+
             }
             catch (Exception ex)
             {
@@ -44,11 +50,10 @@ namespace SmartOffice.BusinessLogic
 
         private string approveContent(PaymentRequest entity)
         {
-            var content = string.Empty;
             var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
             var creator = UserManager.GetUser(entity.CreatorId).UserName;
             //审核内容
-            content = $@"{approveCount}付款申请：{entity.DocEntry.ToString()};
+            var content = $@"{approveCount}付款申请：{entity.DocEntry.ToString()};
 付款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
 业务伙伴：{entity.BPName}
 需支付金额：{entity.Amount.ToString()}

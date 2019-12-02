@@ -420,6 +420,70 @@ namespace MagicBox.BusinessLogic
                             }
                             #endregion
                             break;
+                        case "PaymentRequest"://付款申请
+                            #region 付款申请
+                            switch ((bo as IApprove).ApproveStatus)
+                            {
+                                //审批通过后
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    var request = (bo as IPaymentRequest);
+                                    request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                    var ret = parser.Save<IPaymentRequest>(request);
+                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                    var newObj = new Payment();
+                                    newObj.CreatorId = request.CreatorId;
+                                    newObj.CreateDate = request.CreateDate;
+                                    newObj.Remarks = request.Remarks;
+                                    newObj.CompanyId = request.CompanyId;
+                                    newObj.InvOrganizationCode = request.InvOrganizationCode;
+                                    newObj.ApproveComments = request.ApproveComments;
+                                    newObj.ApprovalCount = request.ApprovalCount;
+                                    newObj.BaseType = request.ObjectType;
+                                    newObj.BaseEntry = request.DocEntry.ToString();
+                                    newObj.DocDate = request.DocDate;
+                                    newObj.ReimbursementType = request.ReimbursementType;
+                                    newObj.ShareType = request.ShareType;
+                                    newObj.CostTypeCode = request.CostTypeCode;
+                                    newObj.CostTypeType = request.CostTypeType;
+                                    newObj.PayType = request.PayType;
+                                    newObj.Amount = request.Amount;
+                                    newObj.BPCode = request.BPCode;
+                                    newObj.Bank = request.Bank;
+                                    newObj.AccountCode = request.AccountCode;
+                                    newObj.AccountName = request.AccountName;
+                                    newObj.Currency = request.Currency;
+                                    newObj.InvCompanyId = request.InvCompanyId;
+                                    newObj.InvOrganizationCode = request.InvOrganizationCode;
+
+                                    foreach (var item in request.PaymentRequestDividingLines)//分摊明细
+                                    {
+                                        var newItem = newObj.PaymentDividingLines.New();
+                                        newItem.LineNum = item.LineNum;
+                                        newItem.Remarks = item.Remarks;
+                                        newItem.Amount = item.Amount;
+                                        newItem.Count = item.Count;
+                                        newItem.InvOrganizationCode = item.InvOrganizationCode;
+                                        newItem.EmployeeId = item.EmployeeId;
+                                        newItem.DocDate = item.DocDate;
+                                    }
+                                    var result = parser.Save<IPayment>(newObj);
+                                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                                    break;
+                                case Core.Data.Enumerator.emApproveStatus.Pending:
+                                    break;
+                                //拒绝
+                                case Core.Data.Enumerator.emApproveStatus.Rejected:
+                                    var request1 = (bo as IPaymentRequest);
+                                    request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
+                                    var result1 = parser.Save<IPaymentRequest>(request1);
+                                    if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
+                                    break;
+                                default:
+                                    break;
+                            }
+                            #endregion
+                            break;
                         default:
                             break;
                     }
