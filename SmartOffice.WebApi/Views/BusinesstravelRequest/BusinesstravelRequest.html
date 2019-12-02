@@ -88,7 +88,9 @@
                                                 <label class="control-label">出差天数</label>
                                             </div>
                                             <div class="col-sm-6">
-                                                <input class="form-control input-xs isnumber" type="text" placeholder="出差天数" data-bind="value:BusinessTravelRequest.Days,valueUpdate:'afterkeydown'" />
+                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(BusinessTravelRequest.Days())}">
+                                                    <input class="form-control input-xs isnumber" type="text" placeholder="出差天数" data-bind="value:BusinessTravelRequest.Days,valueUpdate:'afterkeydown'" />
+                                                </div>
                                             </div>
                                         </div>
                                         <div class="col-md-6">
@@ -253,7 +255,7 @@
 
                             <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
                                 <li class="active">
-                                    <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">费用明细</a>
+                                    <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">长途交通费用明细</a>
                                 </li>
                                 <li data-bind="visible:BusinessTravelRequest.IsRepaymentBorrow() === 'Yes'">
                                     <a href="#HtmlStringTemplate-Stages-tabinfo">冲销明细</a>
@@ -376,6 +378,7 @@
                                         </div>
                                         <hr />
                                         <!--其他费用-->
+                                        <a>其他费用明细</a>
                                         <div class="row">
                                             <div class="row">
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent1">添加行</button>

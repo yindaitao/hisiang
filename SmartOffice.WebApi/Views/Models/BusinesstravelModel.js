@@ -368,7 +368,22 @@ define([], function () {
 					}
 				}
 			}, self.Amount);
-			
+
+            //含税金额
+            self.AmountVat = ko.observable(entity.AmountVat);
+            self.AmountVat.subscribe(function (oldValue) {
+                //todo
+            }, self.AmountVat, "beforeChange");
+            self.AmountVat.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.AmountVat);
+
 			//单据张数
 			self.Count = ko.observable(entity.Count);
 			self.Count.subscribe(function (oldValue) {

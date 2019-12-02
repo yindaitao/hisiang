@@ -855,7 +855,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("WorkingAge"); }
             set { this.SetPropertyValue<System.Int32?>("WorkingAge", value); }
         }
-        
+
+        /// <summary>
+        /// 所属公司Id
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String))]
+        public System.String InvCompanyId
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
+        }
+
+        /// <summary>
+        /// 所属公司
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ACName", LeftField = "InvCompanyId", RightField = "ACCode")]
+        public System.String InvCompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
+        }
+
         /// <summary>
         /// 部门代码
         /// </summary>

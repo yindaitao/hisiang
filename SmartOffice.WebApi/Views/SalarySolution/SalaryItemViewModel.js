@@ -111,6 +111,8 @@ define(['Enumerator', 'SalaryItemModel'],
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
+                bindUIModel.BaseEntry(options.baseObject.DocEntry());
+                bindUIModel.BaseName(options.baseObject.SolutionName());
             };
 
             //事件处理

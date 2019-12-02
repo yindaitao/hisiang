@@ -1700,7 +1700,37 @@ define([], function () {
 					}
 				}
 			}, self.WorkingAge);
-			
+
+            //所属公司Id
+            self.InvCompanyId = ko.observable(entity.InvCompanyId);
+            self.InvCompanyId.subscribe(function (oldValue) {
+                //todo
+            }, self.InvCompanyId, "beforeChange");
+            self.InvCompanyId.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.InvCompanyId);
+
+            //所属公司
+            self.InvCompanyName = ko.observable(entity.InvCompanyName);
+            self.InvCompanyName.subscribe(function (oldValue) {
+                //todo
+            }, self.InvCompanyName, "beforeChange");
+            self.InvCompanyName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.InvCompanyName);
+
 			//部门代码
 			self.OrganizationCode = ko.observable(entity.OrganizationCode);
 			self.OrganizationCode.subscribe(function (oldValue) {

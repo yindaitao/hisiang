@@ -421,6 +421,9 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                     DeleteDataList.forEach(function (line) {
                         self.BusinessTravel.BusinessTravelLines().push(line);
                     });
+                    DeleteDataList1.forEach(function (line) {
+                        self.BusinessTravel.BusinessTravelLines().push(line);
+                    });
                     DeleteDataList2.forEach(function (line) {
                         self.BusinessTravel.BusinessTravelRepaymentLines().push(line);
                     });
@@ -599,7 +602,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                     //添加行
                     self.newLineEvent1 = function () {
                         try {
-                            self.BusinessTravelLineGridView.addRow({
+                            self.BusinessTravelLineGridView1.addRow({
                                 DocEntry: self.BusinessTravel.DocEntry(),
                                 LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravel.BusinessTravelLines().concat(DeleteDataList1)),
                                 VisOrder: Common.Utilities.GetNextLineNum(self.BusinessTravel.BusinessTravelLines().concat(DeleteDataList1)),
@@ -616,7 +619,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                     //删除行
                     self.deleteLineEvent1 = function () {
                         try {
-                            var line = self.BusinessTravelLineGridView.selectedRow;
+                            var line = self.BusinessTravelLineGridView1.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
                                 app.message("未选中任何行");
                                 return;
@@ -628,7 +631,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                 self.BusinessTravel.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.BusinessTravelLineGridView.deleteRow();
+                            self.BusinessTravelLineGridView1.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }

@@ -109,9 +109,7 @@
                                                     <thead>
                                                         <tr>
                                                             <th width="30">#</th>
-                                                            <th width="150" data-field="BaseName">方案</th>
                                                             <th width="150" data-field="FieldName">项目名称</th>
-                                                            <th width="150" data-field="SolutionName">方案</th>
                                                             <th width="60" data-field="IsFormula" data-emtype="Yes" data-emname="emYesOrNo">计算公式</th>
                                                             <th width="60" data-field="IsVisible" data-emtype="Yes" data-emname="emYesOrNo">可见</th>
                                                             <th width="60" data-field="IsEdit" data-emtype="Yes" data-emname="emYesOrNo">可编辑</th>
@@ -124,25 +122,22 @@
                                                         <tr>
                                                             <td width="30" data-bind="text:$index()+1"></td>
                                                             <td width="150">
-                                                                <a href="#" data-bind="text:BaseName,click:$parent.showSalaryItemDetail"></a>
-                                                            </td>
-                                                            <td width="150">
                                                                 <a href="#" data-bind="text:FieldName,click:$parent.showSalaryItemDetail"></a>
                                                             </td>
                                                             <td width="6">
                                                                 <select disabled class="form-control input-xs"
                                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
-                                                        ,value:IsFormula" />
+                                                                        ,value:IsFormula" />
                                                             </td>
                                                             <td width="60">
                                                                 <select disabled class="form-control input-xs"
                                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
-                                                        ,value:IsVisible" />
+                                                                        ,value:IsVisible" />
                                                             </td>
                                                             <td width="60">
                                                                 <select disabled class="form-control input-xs"
                                                                         data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
-                                                        ,value:IsEdit" />
+                                                                        ,value:IsEdit" />
                                                             </td>
                                                             <td width="160" data-bind="text:CreateDate"></td>
                                                             <td width="160" data-bind="text:UpdateDate"></td>

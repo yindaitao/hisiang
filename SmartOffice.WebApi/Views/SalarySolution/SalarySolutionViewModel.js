@@ -64,6 +64,9 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         models: self.SalaryItemList,
                         data: {
                             LoadChildren: "NoLoad",
+                            Conditions: [
+                                { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.SalarySolution.DocEntry() }
+                            ],
                             Sorts: [
                                 { FieldName: "DocEntry", type: "Descending" }
                             ]
@@ -514,7 +517,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                 html: "Views/SalarySolution/SalaryItem.html",
                                 Method: "New",//New And Search
                                 Models: self.SalaryItemList,
-                                baseObject: null,
+                                baseObject: self.SalarySolution,
                                 callback: function () {
                                     self.SalaryItemListGridView.refresh();
                                 }
