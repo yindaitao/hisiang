@@ -25,6 +25,11 @@ define(['Enumerator', 'JournalEntryModel'],
 
             //绑定对象到UI
             self.JournalEntryList = ko.observableArray();
+            
+            self.sum = {
+                //余额额
+                amount: ko.observable(0)
+            };
 
             //ViewModel初始化
             self.initialize = function () {
@@ -60,6 +65,18 @@ define(['Enumerator', 'JournalEntryModel'],
                     });
                     /*-------------------------------------------------------------*/
                     //TODO
+
+                    //金额合计
+                    {
+                        //还款金额
+                        ko.computed(function () {
+                            self.sum.amount(0);
+                            //总冲销金额
+                            ko.utils.arrayForEach(self.JournalEntryList(), function (item, index) {                               
+                                    self.sum.amount((Common.Convert.ToDouble(self.sum.amount()) + Common.Convert.ToDouble(item.Amount())).Digits2());
+                            });
+                        });
+                    }
 
                 } catch (e) {
                     app.message(e);
