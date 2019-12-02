@@ -39,13 +39,14 @@ define(['Enumerator', 'EmployeeModel'],
             ////列表2(工作)
             self.EmployeeLineGridView1 = new MagicBox.GridView();
 
+            var flagData = ko.observable(false);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
-                        var flagData = ko.observable(false);
 
                         switch (options.Method) {
                             case "New"://创建新订单
@@ -56,22 +57,7 @@ define(['Enumerator', 'EmployeeModel'],
                                 break;
                             case "Search"://根据单据号加载
                                 {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "EmployeeId", Operation: "EQUAL", ConditionValue: options.baseObject.EmployeeId() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.Employee, response.data[0], self.Employee);
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
+                                    dataloading();
                                 }
                                 break;
                         }
@@ -121,6 +107,26 @@ define(['Enumerator', 'EmployeeModel'],
             };
             /*=================================================================================================*/
 
+            var dataloading = function (value) {
+                var employee = value ? value : options.baseObject.EmployeeId();
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "EmployeeId", Operation: "EQUAL", ConditionValue: employee }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.Employee, response.data[0], self.Employee);
+                    }
+                    flagData(true);
+                }, function (error) {
+                    flagData(false);
+                    app.message(error);
+                });
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -192,11 +198,11 @@ define(['Enumerator', 'EmployeeModel'],
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    Common.Utilities.InitNewObject(myModel.Employee, response.data, self.Employee);
-                                    self.Employee.UIStatus("Modify");
+                                    dataloading(response.data.EmployeeId);
                                     if (options.Method === "Search") {
-                                        self.isSave(false);
-                                        app.loading(false);
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.Employee(response.data));
@@ -204,9 +210,6 @@ define(['Enumerator', 'EmployeeModel'],
                                     }
                                     toastr.success('保存成功!');
                                     app.loading(false);
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
                                 }
                                 else {
                                     app.message(response.data);
