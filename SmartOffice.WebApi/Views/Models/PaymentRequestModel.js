@@ -623,7 +623,7 @@ define([], function () {
 				}
 			}, self.Remarks);
 			
-			//报销日期
+			//付款日期
 			self.DocDate = ko.observable(entity.DocDate);
 			self.DocDate.subscribe(function (oldValue) {
 				//todo
@@ -833,6 +833,36 @@ define([], function () {
 				}
 			}, self.ContractTerm);
 			
+			//类型
+			self.ReimbursementType = ko.observable(entity.ReimbursementType);
+			self.ReimbursementType.subscribe(function (oldValue) {
+				//todo
+			}, self.ReimbursementType, "beforeChange");
+			self.ReimbursementType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ReimbursementType);
+			
+			//分摊类型
+			self.ShareType = ko.observable(entity.ShareType);
+			self.ShareType.subscribe(function (oldValue) {
+				//todo
+			}, self.ShareType, "beforeChange");
+			self.ShareType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ShareType);
+			
 			//支付方式
 			self.PayType = ko.observable(entity.PayType);
 			self.PayType.subscribe(function (oldValue) {
@@ -847,21 +877,6 @@ define([], function () {
 					}
 				}
 			}, self.PayType);
-			
-			//是否冲借款
-			self.IsRepaymentBorrow = ko.observable(entity.IsRepaymentBorrow);
-			self.IsRepaymentBorrow.subscribe(function (oldValue) {
-				//todo
-			}, self.IsRepaymentBorrow, "beforeChange");
-			self.IsRepaymentBorrow.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.IsRepaymentBorrow);
 			
 			//需支付金额
 			self.Amount = ko.observable(entity.Amount);
@@ -953,7 +968,7 @@ define([], function () {
 				}
 			}, self.Attachments);
 			
-			//付款日期
+			//付款日期（财务处理后）
 			self.PayDate = ko.observable(entity.PayDate);
 			self.PayDate.subscribe(function (oldValue) {
 				//todo

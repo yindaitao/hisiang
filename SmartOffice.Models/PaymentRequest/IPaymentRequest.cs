@@ -22,11 +22,6 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
-        /// 审批流水号
-        /// </summary>
-        System.Int32?  ApproveNoteEntry { get; set; }
-        
-        /// <summary>
         /// 审批次数
         /// </summary>
         System.Int32?  ApprovalCount { get; set; }
@@ -42,7 +37,7 @@ namespace SmartOffice.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
-        /// 报销日期
+        /// 付款日期
         /// </summary>
         System.DateTime  DocDate { get; set; }
         
@@ -112,14 +107,19 @@ namespace SmartOffice.Models
         System.String  ContractTerm { get; set; }
         
         /// <summary>
+        /// 类型
+        /// </summary>
+        Enumerator.emReimbursementType  ReimbursementType { get; set; }
+        
+        /// <summary>
+        /// 分摊类型
+        /// </summary>
+        Enumerator.emShareType?  ShareType { get; set; }
+        
+        /// <summary>
         /// 支付方式
         /// </summary>
         Enumerator.emPayType  PayType { get; set; }
-        
-        /// <summary>
-        /// 是否冲借款
-        /// </summary>
-        Enumerator.emYesOrNo  IsRepaymentBorrow { get; set; }
         
         /// <summary>
         /// 需支付金额
@@ -152,7 +152,7 @@ namespace SmartOffice.Models
         System.String  Attachments { get; set; }
         
         /// <summary>
-        /// 付款日期
+        /// 付款日期（财务处理后）
         /// </summary>
         System.DateTime?  PayDate { get; set; }
         

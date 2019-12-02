@@ -35,12 +35,8 @@ define(['Enumerator', 'PaymentRequestModel'],
             //收款核销
             self.PaymentRequest = new myModel.PaymentRequest({});
 
-            //列表1【报销明细】
+            //列表1【付款明细（分摊明细）】
             self.PaymentRequestLineGridView = new MagicBox.GridView();
-            //列表2【冲销明细】
-            self.PaymentRequestLineGridView2 = new MagicBox.GridView();
-            //列表3【分摊明细】
-            self.PaymentRequestLineGridView3 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
@@ -59,7 +55,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 writeOffBorrowTotal: ko.observable(0),
                 //还款金额
                 writeOffAmountTotal: ko.observable(0)
-            }
+            };
 
             var flagData = ko.observable(false);
 
@@ -69,7 +65,7 @@ define(['Enumerator', 'PaymentRequestModel'],
 
                     //gridView 初始化
                     {
-                        //gridView1 初始化【报销明细】
+                        //gridView1 初始化【报销明细/分摊明细】
                         console.log("11111");
                         self.PaymentRequestLineGridView.initializer({
                             
@@ -77,34 +73,14 @@ define(['Enumerator', 'PaymentRequestModel'],
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
                             model: myModel.PaymentRequestDividingLine,
-                            models: self.PaymentRequest.PaymentRequestDividingLines,
+                            models: self.PaymentRequest.PaymentRequestDividingLines
                         });
-                        console.log("22222222");
-                        //gridView2 初始化【冲销明细】
-                        //self.PaymentRequestLineGridView2.initializer({
-                        //    objectName: "PaymentRequestLineGridView2",
-                        //    tableId: self.modelId + "-gridview2",
-                        //    isNavigator: false,
-                        //    model: myModel.PaymentRequestRepaymentLine,
-                        //    models: self.PaymentRequest.PaymentRequestRepaymentLines,
-                        //});
-
-                        ////gridView3 初始化【分摊明细】
-                        //self.PaymentRequestLineGridView3.initializer({
-                        //    objectName: "PaymentRequestLineGridView3",
-                        //    tableId: self.modelId + "-gridview3",
-                        //    isNavigator: false,
-                        //    model: myModel.PaymentRequestDividingLine,
-                        //    models: self.PaymentRequest.PaymentRequestDividingLines,
-                        //});
-
                     }
 
                     /*-------------------------------------------------------------*/
 
                     //初始化数据
                     {
-                        console.log("3333333");
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -138,12 +114,9 @@ define(['Enumerator', 'PaymentRequestModel'],
                     ko.computed(function () {
                         
                         var State = self.PaymentRequestLineGridView.loading();
-                        var State2 = self.PaymentRequestLineGridView2.loading();
-                        var State3 = self.PaymentRequestLineGridView3.loading();
-                        if (flagData() === true && borrowBalanceflagData() === true && State === false && State2 === false && State3 === false) {
+                        if (flagData() === true && borrowBalanceflagData() === true && State === false) {
                             if ((self.PaymentRequest.Canceled() === "Yes"//单据已取消
                                 || self.PaymentRequest.DocStatus() === "Close"//单据已关闭
-                                
                                 || (self.PaymentRequest.DocStatus() === "Open"
                                     && self.PaymentRequest.Approve() === "Yes"
                                     && self.PaymentRequest.ApproveStatus() !== 'Rejected')
@@ -181,22 +154,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                         ko.computed(function () {
                             console.log("line computed");
 
-                            self.sum.qtyTotal(0)
+                            self.sum.qtyTotal(0);
                             self.sum.amountTotal(0);
                             self.sum.costAmountTotal(0);
                             self.sum.costQtyTotal(0);
                             self.sum.writeOffBorrowTotal(0);
                             self.sum.writeOffAmountTotal(0);
-
-                            //费用明细
-                            //for (var i in self.PaymentRequest.PaymentRequestLines()) {
-                            //    var line = self.PaymentRequest.PaymentRequestLines()[i];
-                            //    console.log("line computed PaymentRequestLine");
-                            //    if (line.UIStatus() !== "Delete") {
-                            //        self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                            //        self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
-                            //    }
-                            //}
 
                             //分摊明细
                             var rc = 0;
@@ -213,11 +176,11 @@ define(['Enumerator', 'PaymentRequestModel'],
                             var avgAmount = (self.PaymentRequest.Amount() / rc).Digits2();
                             var sumAvgAmount = 0.0;
                             var index = 0;
-                            for (var i in self.PaymentRequest.PaymentRequestDividingLines()) {
-                                var line = self.PaymentRequest.PaymentRequestDividingLines()[i];
+                            for (var j in self.PaymentRequest.PaymentRequestDividingLines()) {
+                                var line1 = self.PaymentRequest.PaymentRequestDividingLines()[j];
 
-                                console.log("line computed PaymentRequestDividingLines");
-                                if (line.UIStatus() !== "Delete") {
+                                console.log("line1 computed PaymentRequestDividingLines");
+                                if (line1.UIStatus() !== "Delete") {
                                     index++;
 
                                     if (rc === index) {
@@ -226,29 +189,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     //if (self.PaymentRequest.ShareType() === "All") {
                                     //    line.Amount(avgAmount);
                                     //}
-                                    self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
-                                    self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                    self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line1.Count())).Digits2());
+                                    self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line1.Amount())).Digits2());
                                     sumAvgAmount += avgAmount;
                                 }
                             }
 
-                            //冲销明细
-                            //for (var i in self.PaymentRequest.PaymentRequestRepaymentLines()) {
-                            //    var line = self.PaymentRequest.PaymentRequestRepaymentLines()[i];
-                            //    console.log("line computed PaymentRequestRepaymentLines");
-                            //    if (line.UIStatus() !== "Delete") {
-                            //        self.sum.writeOffBorrowTotal((self.sum.writeOffBorrowTotal() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
-                            //        self.sum.writeOffAmountTotal((self.sum.writeOffAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                            //    }
-                            //}
-
                             //记录状态
                             var uiStatus = self.PaymentRequest.UIStatus();
                             var status = self.PaymentRequest.Status();
-
-                            //self.PaymentRequest.ReimbursementAmount(self.sum.costAmountTotal());
-                            //self.PaymentRequest.WriteOffAmount(self.sum.writeOffAmountTotal());
-                            //self.PaymentRequest.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
 
                             //回写状态
                             self.PaymentRequest.UIStatus(uiStatus);
@@ -284,7 +233,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     flagData(false);
                     app.message(error);
                 });
-            }
+            };
 
             //关闭
             self.closing = function (data, event) {
@@ -311,13 +260,9 @@ define(['Enumerator', 'PaymentRequestModel'],
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                //bindUIModel.PayDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
 
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                //bindUIModel.OrganizationCode(app.user.organization());
-                //bindUIModel.OrganizationName(app.user.organizationname());
-
                 //bindUIModel.InvOrganizationCode(app.user.organization());
                 //bindUIModel.InvOrganizationName(app.user.organizationname());
 
@@ -348,10 +293,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                         app.loading(true);
                         //保存前验证
                         //{
-                        //    if (Common.Utilities.isEmpty(self.PaymentRequest.ReimbursementType())) {
-                        //        app.message("请选择报销类型");
-                        //        return false;
-                        //    }
                         //    if (self.PaymentRequest.ReimbursementType() === "Share") {
                         //        if (Common.Utilities.isEmpty(self.PaymentRequest.ShareType())) {
                         //            app.message("请选择分摊类型");
@@ -359,7 +300,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         //        }
                         //    }
                         //    if (Common.Utilities.isEmpty(self.PaymentRequest.PayType())) {
-                        //        app.message("请选择分支付方式");
+                        //        app.message("请选择支付方式");
                         //        return false;
                         //    }
                         //    if (Common.Utilities.isEmpty(self.PaymentRequest.CostTypeCode())) {
@@ -367,12 +308,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                         //        return false;
                         //    }
 
-                        //    if (self.PaymentRequest.CostTypeType() === "Car") {
-                        //        if (Common.Utilities.isEmpty(self.PaymentRequest.VehicleCode())) {
-                        //            app.message("请选择费用车辆");
-                        //            return false;
-                        //        }
-                        //    }
                         //    if (Common.Utilities.isEmpty(self.PaymentRequest.InvCompanyId())) {
                         //        app.message("请选择所属分公司");
                         //        return false;
@@ -381,20 +316,9 @@ define(['Enumerator', 'PaymentRequestModel'],
                         //        app.message("请选择所属部门");
                         //        return false;
                         //    }
-
-                        //    if (self.PaymentRequest.PaymentRequestLines().length <= 0) {
-                        //        app.message("请添加报销明细");
-                        //        return false;
-                        //    }
                         //    if (self.PaymentRequest.ReimbursementType() === "Share") {
                         //        if (self.PaymentRequest.PaymentRequestDividingLines().length <= 0) {
                         //            app.message("请添加分摊明细");
-                        //            return false;
-                        //        }
-                        //    }
-                        //    if (self.PaymentRequest.IsRepaymentBorrow() === "Yes") {
-                        //        if (self.PaymentRequest.PaymentRequestRepaymentLines().length <= 0) {
-                        //            app.message("请添加冲销明细");
                         //            return false;
                         //        }
                         //    }
@@ -433,24 +357,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         //        return false;
                         //    }
                         //}
-                        //验证明细内容-冲销明细
-                        //{
-                        //    ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestRepaymentLines(), function (data, index) {
-                        //        if (Common.Utilities.isEmpty(data.BaseEntry())) {
-                        //            app.message("冲销明细,第" + (index + 1) + "行，请选择借款单据");
-                        //            isNull = true;
-                        //            return false;
-                        //        }
-                        //        if (Common.Utilities.isEmpty(data.Amount())) {
-                        //            app.message("冲销明细,第" + (index + 1) + "行，请输入冲销金额");
-                        //            isNull = true;
-                        //            return false;
-                        //        }
-                        //    });
-                        //    if (isNull) {
-                        //        return false;
-                        //    }
-                        //}
+                        
                         //验证明细内容-分摊明细
                         //{
                         //    ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestDividingLines(), function (data, index) {
@@ -548,7 +455,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         }
                     );
 
-                }
+                };
 
                 //提交审批
                 self.submitApproveEvent = function () {
@@ -613,7 +520,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
                 }
 
 
@@ -639,7 +546,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         { name: "CreateDate", description: "借款日期", width: 80 },
                                         { name: "Amount", description: "借款金额", width: 100 },
                                         { name: "OpenAmount", description: "未还金额", width: 100 },
-                                        { name: "Remarks", description: "借款用途", width: 100 },
+                                        { name: "Remarks", description: "借款用途", width: 100 }
                                     ]
                                 },
                                 model: function (entity) {
@@ -719,7 +626,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
                 }
 
                 //gridview(分摊明细)添加行删除行处理
@@ -763,7 +670,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
                 }
 
 
@@ -789,7 +696,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
                 //分摊报销功能按钮
                 {
@@ -1076,19 +983,19 @@ define(['Enumerator', 'PaymentRequestModel'],
                             var line = self.PaymentRequest.PaymentRequestLines()[i];
                             line.UIStatus("New");
                         }
-                        for (var i = 0; i < self.PaymentRequest.PaymentRequestRepaymentLines().length; i++) {
-                            var line = self.PaymentRequest.PaymentRequestRepaymentLines()[i];
-                            line.UIStatus("New");
+                        for (var j = 0; j < self.PaymentRequest.PaymentRequestRepaymentLines().length; j++) {
+                            var line1 = self.PaymentRequest.PaymentRequestRepaymentLines()[j];
+                            line1.UIStatus("New");
                         }
-                        for (var i = 0; i < self.PaymentRequest.PaymentRequestDividingLines().length; i++) {
-                            var line = self.PaymentRequest.PaymentRequestDividingLines()[i];
-                            line.UIStatus("New");
+                        for (var n = 0; n < self.PaymentRequest.PaymentRequestDividingLines().length; n++) {
+                            var line2 = self.PaymentRequest.PaymentRequestDividingLines()[n];
+                            line2.UIStatus("New");
                         }
 
                     } catch (e) {
                         app.message(e);
                     }
-                }
+                };
 
             }
 
@@ -1101,7 +1008,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     self.selectCompanyEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -1166,8 +1073,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
+                                    Conditions: conditions
+                                }
                             };
                             var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
@@ -1188,7 +1095,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         } finally {
                             app.loading(false);
                         }
-                    }
+                    };
                 }
 
                 /////////////所属部门/////////////////////////////////////////////////////////
@@ -1211,9 +1118,9 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     LoadChildren: "NoLoad",
                                     Conditions: [
                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
-                                    ],
-                                },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
+                                    ]
+                                }
                             };
 
                             var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
@@ -1223,7 +1130,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 init: {
                                     title: "组织机构",
                                     data: {
-                                        organizationUser: organizationUser,
+                                        organizationUser: organizationUser
                                     },
                                     htmlContent: htmlContent
                                 },
@@ -1246,7 +1153,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         } catch (e) {
                             app.message(e);
                         }
-                    }
+                    };
 
                     //清理选择部门
                     self.changeDepartmentEvent = function (obj, value) {
@@ -1255,7 +1162,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             obj.InvOrganizationName(null);
                             return;
                         }
-                    }
+                    };
                 }
 
                 /////////////费用类型/////////////////////////////////////////////////////////
@@ -1264,7 +1171,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     self.selectCostTypeNameEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
 
                             ];
                             if (conditions) {
@@ -1331,8 +1238,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
+                                    Conditions: conditions
+                                }
                             };
                             var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
@@ -1355,7 +1262,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         } finally {
                             app.loading(false);
                         }
-                    }
+                    };
                 }
 
                 /////////////合作伙伴/////////////////////////////////////////////////////////
@@ -1435,8 +1342,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
+                                    Conditions: conditions
+                                }
                             };
                             var response = Common.Utilities.ajaxAsync("api/Contract/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
@@ -1461,7 +1368,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         } finally {
                             app.loading(false);
                         }
-                    }
+                    };
                 }
 
                 /////////////合同/////////////////////////////////////////////////////////
@@ -1541,8 +1448,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
+                                    Conditions: conditions
+                                }
                             };
                             var response = Common.Utilities.ajaxAsync("api/Contract/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
@@ -1567,7 +1474,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         } finally {
                             app.loading(false);
                         }
-                    }
+                    };
                 }
 
                 /////////////费用车辆/////////////////////////////////////////////////////////
@@ -1576,7 +1483,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     self.selectVehicleEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
 
                             ];
                             if (conditions > 0) {
@@ -1592,7 +1499,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     fields: [
                                         { name: "Name", description: "费用车辆名称", width: 80 },
                                         { name: "PlateNumber", description: "车牌号", width: 100 },
-                                        { name: "Code", description: "费用车辆编码", width: 50 },
+                                        { name: "Code", description: "费用车辆编码", width: 50 }
                                     ]
                                 },
                                 model: function (entity) {
@@ -1634,15 +1541,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "PlateNumber", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "PlateNumber", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
+                                    Conditions: conditions
+                                }
                             };
                             var response = Common.Utilities.ajaxAsync("api/VehicleManagement/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
@@ -1663,7 +1570,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         } finally {
                             app.loading(false);
                         }
-                    }
+                    };
                 }
 
                 /////////////收款公司/////////////////////////////////////////////////////////
@@ -1672,7 +1579,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     self.selectBusinessPartnerEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -1711,9 +1618,9 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             RowsPerPage: 1,
                                             PageIndex: 1,
                                             Conditions: [
-                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                            ],
-                                        },
+                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" }
+                                            ]
+                                        }
                                     };
 
                                     Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
@@ -1757,15 +1664,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "BPName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "BPName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
+                                    Conditions: conditions
+                                }
                             };
                             var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
@@ -1780,9 +1687,9 @@ define(['Enumerator', 'PaymentRequestModel'],
                                             RowsPerPage: 1,
                                             PageIndex: 1,
                                             Conditions: [
-                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                            ],
-                                        },
+                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" }
+                                            ]
+                                        }
                                     };
 
                                     Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
@@ -1816,7 +1723,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         } finally {
                             app.loading(false);
                         }
-                    }
+                    };
                 }
 
                 /////////////账户信息/////////////////////////////////////////////////////////
@@ -1825,7 +1732,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                     self.selectAccountEvent = function (obj, conditions) {
                         try {
                             var conds = [
-                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" }
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -1890,15 +1797,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
-                                { FieldName: "AccountName", Operation: "CONTAIN", ConditionValue: value },
+                                { FieldName: "AccountName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
                                 type: "Search",
                                 Parameter: {
                                     LoadChildren: "NoLoad",
-                                    Conditions: conditions,
-                                },
+                                    Conditions: conditions
+                                }
                             };
                             var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetBusinessPartnerAccounts", criteria);
                             if (response.RecordCount >= 1) {
@@ -1923,7 +1830,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         } finally {
                             app.loading(false);
                         }
-                    }
+                    };
                 }
 
 
@@ -1936,7 +1843,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         self.selectedReimbursementTypeNameEvent = function (line, conditions) {
                             try {
                                 var conds = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                                 ];
                                 if (conditions) {
                                     conds = conditions;
@@ -1992,15 +1899,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 app.loading(true);
                                 var conditions = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "ReimbursementTypeName", Operation: "CONTAIN", ConditionValue: value },
+                                    { FieldName: "ReimbursementTypeName", Operation: "CONTAIN", ConditionValue: value }
                                 ];
                                 //获取执行人
                                 var criteria = {
                                     type: "Search",
                                     Parameter: {
                                         LoadChildren: "NoLoad",
-                                        Conditions: conditions,
-                                    },
+                                        Conditions: conditions
+                                    }
                                 };
                                 var response = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
@@ -2021,7 +1928,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             } finally {
                                 app.loading(false);
                             }
-                        }
+                        };
                     }
 
                     /////////////发票类型/////////////////////////////////////////////////////////
@@ -2030,7 +1937,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         self.selectedVatEvent = function (line, conditions) {
                             try {
                                 var conds = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                                 ];
                                 if (conditions > 0) {
                                     conds = conditions;
@@ -2045,7 +1952,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         fields: [
                                             { name: "Name", description: "名称", width: 150 },
                                             { name: "Rate", description: "税率", width: 80 },
-                                            { name: "Code", description: "代码", width: 60 },
+                                            { name: "Code", description: "代码", width: 60 }
                                         ]
                                     },
                                     model: function (entity) {
@@ -2090,15 +1997,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 app.loading(true);
                                 var conditions = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
+                                    { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
                                 ];
                                 //获取执行人
                                 var criteria = {
                                     type: "Search",
                                     Parameter: {
                                         LoadChildren: "NoLoad",
-                                        Conditions: conditions,
-                                    },
+                                        Conditions: conditions
+                                    }
                                 };
                                 var response = Common.Utilities.ajaxAsync("api/Vat/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
@@ -2121,7 +2028,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             } finally {
                                 app.loading(false);
                             }
-                        }
+                        };
                     }
 
                     /////////////分摊明细选择所属部门/////////////////////////////////////////////////////////
@@ -2143,11 +2050,9 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     Parameter: {
                                         LoadChildren: "NoLoad",
                                         Conditions: [
-                                            //{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" },
-                                            //{ FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: obj.InvCompanyCode() },
-                                        ],
-                                    },
+                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
+                                        ]
+                                    }
                                 };
 
                                 var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
@@ -2157,7 +2062,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     init: {
                                         title: "组织机构",
                                         data: {
-                                            organizationUser: organizationUser,
+                                            organizationUser: organizationUser
                                         },
                                         htmlContent: htmlContent
                                     },
@@ -2180,7 +2085,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             } catch (e) {
                                 app.message(e);
                             }
-                        }
+                        };
 
                         //清理选择部门
                         self.changeLineDepartmentEvent = function (obj, value) {
@@ -2189,7 +2094,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 obj.InvOrganizationName(null);
                                 return;
                             }
-                        }
+                        };
                     }
 
                     /////////////分摊选择人员/////////////////////////////////////////////////////////
@@ -2198,7 +2103,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         self.selectUserEvent = function (line, conditions) {
                             try {
                                 var conds = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
                                 ];
                                 if (conditions) {
                                     conds = conditions;
@@ -2212,9 +2117,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     init: {
                                         fields: [
                                             { name: "EmployeeName", description: "姓名", width: 100 },
-                                            { name: "OrganizationName", description: "部门名称", width: 100 },
-                                            //{ name: "CompanyId", description: "公司编码", width: 100 },
-                                            //{ name: "CompanyName", description: "公司名称", width: 100 }
+                                            { name: "OrganizationName", description: "部门名称", width: 100 }
                                         ]
                                     },
                                     model: function (entity) {
@@ -2269,15 +2172,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 app.loading(true);
                                 var conditions = [
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value },
+                                    { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value }
                                 ];
                                 //获取执行人
                                 var criteria = {
                                     type: "Search",
                                     Parameter: {
                                         LoadChildren: "NoLoad",
-                                        Conditions: conditions,
-                                    },
+                                        Conditions: conditions
+                                    }
                                 };
                                 var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
                                 if (response.RecordCount >= 1) {
@@ -2302,7 +2205,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             } finally {
                                 app.loading(false);
                             }
-                        }
+                        };
                     }
 
                 }
