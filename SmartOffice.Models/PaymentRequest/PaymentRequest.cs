@@ -241,7 +241,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 报销日期
+        /// 付款日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "DocDate", DbType = typeof(DateTime))]
@@ -382,6 +382,28 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ReimbursementType", DbType = typeof(String), DefaultValue = "P")]
+        public Enumerator.emReimbursementType ReimbursementType
+        {
+            get { return this.GetPropertyValue<Enumerator.emReimbursementType>("ReimbursementType"); }
+            set { this.SetPropertyValue<Enumerator.emReimbursementType>("ReimbursementType", value); }
+        }
+        
+        /// <summary>
+        /// 分摊类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ShareType", DbType = typeof(String))]
+        public Enumerator.emShareType? ShareType
+        {
+            get { return this.GetPropertyValue<Enumerator.emShareType?>("ShareType"); }
+            set { this.SetPropertyValue<Enumerator.emShareType?>("ShareType", value); }
+        }
+        
+        /// <summary>
         /// 支付方式
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -390,17 +412,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emPayType>("PayType"); }
             set { this.SetPropertyValue<Enumerator.emPayType>("PayType", value); }
-        }
-        
-        /// <summary>
-        /// 是否冲借款
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsRepaymentBorrow", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo IsRepaymentBorrow
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentBorrow"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentBorrow", value); }
         }
         
         /// <summary>
@@ -464,7 +475,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 付款日期
+        /// 付款日期（财务处理后）
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "PayDate", DbType = typeof(DateTime))]

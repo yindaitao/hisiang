@@ -1,0 +1,25 @@
+﻿
+.CollectionRequestList {
+    width: 850px;
+}
+
+.CollectionRequestList-gridview {
+    height: 500px;
+}
+
+.CollectionRequest-frame {
+    width: 950px;
+}
+
+.CollectionRequestLines-gridview {
+    height: 150px;
+}
+
+.CollectionRequestStatements-gridview {
+    height: 150px;
+}
+
+.CollectionRequestImage {
+    height: 92px !important;
+    width: 92px !important;
+}
