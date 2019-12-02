@@ -325,6 +325,7 @@
     <Content Include="Views\JournalEntry\JournalEntry.html" />
     <Content Include="Views\JournalEntry\JournalEntryViewModel.js" />
     <Content Include="Views\Models\AttendanceRecordModel.js" />
+    <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\PaymentModel.js" />
     <Content Include="Views\Models\SalaryItemModel.js" />
     <Content Include="Views\CollectionRequest\CollectionRequest.css" />
