@@ -384,7 +384,37 @@ define([], function () {
 					}
 				}
 			}, self.Direction);
-					
+
+            //收付款单号
+            self.FRPEntry = ko.observable(entity.FRPEntry);
+            self.FRPEntry.subscribe(function (oldValue) {
+                //todo
+            }, self.FRPEntry, "beforeChange");
+            self.FRPEntry.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.FRPEntry);
+
+            //凭证号
+            self.FRPVoucherNo = ko.observable(entity.FRPVoucherNo);
+            self.FRPVoucherNo.subscribe(function (oldValue) {
+                //todo
+            }, self.FRPVoucherNo, "beforeChange");
+            self.FRPVoucherNo.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.FRPVoucherNo);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

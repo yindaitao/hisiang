@@ -48,6 +48,9 @@
         </ValidDataType>
       </Field>
 
+      <Field Name="FRPEntry" Description="收付款单号" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="FRPVoucherNo" Description="凭证号" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      
     </Table>
   </TableStructure>
   <ObjectStructure>
