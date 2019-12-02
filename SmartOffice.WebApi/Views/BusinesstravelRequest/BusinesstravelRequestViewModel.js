@@ -204,35 +204,12 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             }
 
                             //分摊明细
-                            var rc = 0;
-                            for (var i in self.BusinessTravelRequest.BusinessTravelRequestDividingLines()) {
-                                var line = self.BusinessTravelRequest.BusinessTravelRequestDividingLines()[i];
-
-                                if (rc === (index + 1)) {
-                                    avgAmount = (self.BusinessTravelRequest.Amount() - sumAvgAmount).Digits2();
-                                }
-                                if (line.UIStatus() !== "Delete") {
-                                    rc++;
-                                }
-                            }
-                            var avgAmount = (self.BusinessTravelRequest.Amount() / rc).Digits2();
-                            var sumAvgAmount = 0.0;
-                            var index = 0;
                             for (var i in self.BusinessTravelRequest.BusinessTravelRequestDividingLines()) {
                                 var line = self.BusinessTravelRequest.BusinessTravelRequestDividingLines()[i];
                                 console.log("line computed BusinessTravelRequestDividingLines");
                                 if (line.UIStatus() !== "Delete") {
-                                    index++;
-
-                                    if (rc === index) {
-                                        avgAmount = (self.BusinessTravelRequest.Amount() - sumAvgAmount).Digits2();
-                                    }
-                                    if (self.BusinessTravelRequest.ShareType() === "All") {
-                                        line.Amount(avgAmount);
-                                    }
                                     self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                                    sumAvgAmount += avgAmount;
                                 }
                             }
 
@@ -1029,6 +1006,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                         try {
                             var file = files[0];
                             var reader = new FileReader();
+                            app.loading(true);
 
                             reader.onload = function (e) {
                                 try {
@@ -1037,7 +1015,6 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     var wb = XLSX.read(btoa(Common.Utilities.fixdata(data)), {//手动转化
                                         type: 'base64'
                                     });
-                                    app.loading(true);
                                     //wb.SheetNames[0]是获取Sheets中第一个Sheet的名字
                                     //wb.Sheets[Sheet名]获取第一个Sheet的数据
                                     self.cn = 0;
@@ -1055,7 +1032,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                             LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
                                             VisOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
                                             Count: parseFloat(line["数量"]),
-                                            Amount: parseFloat(line["金额"]),
+                                            Amount: parseFloat(line["金额"].replace(',','')),
                                             DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
                                             UIStatus: "New"
                                         });
@@ -1066,9 +1043,6 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                         var conditions = [
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                         ];
-                                        if (Common.Utilities.isEmpty(InvCompanyName) === false) {
-                                            conditions.push({ FieldName: "CompanyName", Operation: "CONTAIN", ConditionValue: InvCompanyName, Relationship: "AND" });
-                                        }
                                         if (Common.Utilities.isEmpty(InvOrganizationName) === false) {
                                             conditions.push({ FieldName: "OrganizationName", Operation: "CONTAIN", ConditionValue: InvOrganizationName, Relationship: "AND" });
                                         }
