@@ -65,10 +65,20 @@ namespace SmartOffice.Models
         /// 方向
         /// </summary>
         Enumerator.emDirection  Direction { get; set; }
-        
+
+        /// <summary>
+        /// 收付款单号
+        /// </summary>
+        System.String FRPEntry { get; set; }
+
+        /// <summary>
+        /// 凭证号
+        /// </summary>
+        System.String FRPVoucherNo { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

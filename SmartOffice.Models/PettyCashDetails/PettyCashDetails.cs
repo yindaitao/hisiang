@@ -258,7 +258,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emDirection>("Direction"); }
             set { this.SetPropertyValue<Enumerator.emDirection>("Direction", value); }
         }
-        
+
+        /// <summary>
+        /// 收付款单号
+        /// </summary>
+        [PropertyMapping(FieldName = "FRPEntry", DbType = typeof(String))]
+        public System.String FRPEntry
+        {
+            get { return this.GetPropertyValue<System.String>("FRPEntry"); }
+            set { this.SetPropertyValue<System.String>("FRPEntry", value); }
+        }
+
+        /// <summary>
+        /// 凭证号
+        /// </summary>
+        [PropertyMapping(FieldName = "FRPVoucherNo", DbType = typeof(String))]
+        public System.String FRPVoucherNo
+        {
+            get { return this.GetPropertyValue<System.String>("FRPVoucherNo"); }
+            set { this.SetPropertyValue<System.String>("FRPVoucherNo", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

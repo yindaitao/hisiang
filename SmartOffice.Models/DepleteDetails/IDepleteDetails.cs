@@ -135,10 +135,10 @@ namespace SmartOffice.Models
         /// 支付水单
         /// </summary>
         System.String  Attachments { get; set; }
-        
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }
