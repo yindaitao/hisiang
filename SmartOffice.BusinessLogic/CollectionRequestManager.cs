@@ -56,7 +56,7 @@ namespace SmartOffice.BusinessLogic
             var content = $@"{approveCount}收款申请：{entity.DocEntry.ToString()};
 收款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
 业务伙伴：{entity.BPName}
-金额：{entity.Amount.ToString()}
+支付方式：{entity.PayType}  金额：{entity.Amount.ToString()}
 备注：{entity.Remarks}
 申请人：{creator}
 记账公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
