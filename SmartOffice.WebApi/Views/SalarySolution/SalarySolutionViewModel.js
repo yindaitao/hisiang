@@ -98,9 +98,6 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                                     LoadChildren: "NoLoad",
                                                     Conditions: [
                                                         { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.SalarySolution.DocEntry() }
-                                                    ],
-                                                    Sorts: [
-                                                        { FieldName: "DocEntry", type: "Descending" }
                                                     ]
                                                 }
                                             });
@@ -530,7 +527,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                 Models: self.SalaryItemList,
                                 baseObject: self.SalarySolution,
                                 callback: function () {
-                                    self.SalaryItemListGridView.refresh();
+                                    self.SalaryItemGridView.refresh();
                                 }
                             };
                             Common.Utilities.show(args);
@@ -547,12 +544,15 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                             var args = {
                                 app: app,
                                 modelForm: true,
-                                Method: "Search",
                                 BusinessObjectName: "SalaryItem",
                                 BusinessObjectType: SalaryItemViewModel,
                                 html: "Views/SalarySolution/SalaryItem.html",
+                                Method: "Search",
                                 Models: self.SalaryItemList,
-                                baseObject: line
+                                baseObject: line,
+                                callback: function () {
+                                    self.SalaryItemGridView.refresh();
+                                }
                             };
                             Common.Utilities.show(args);
                         } catch (e) {

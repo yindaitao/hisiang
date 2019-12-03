@@ -47,22 +47,7 @@ define(['Enumerator', 'SalaryItemModel'],
                                 break;
                             default://根据单据号加载
                                 {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/SalaryItem/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.SalaryItem, response.data[0], self.SalaryItem);
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
+                                    dataloading();
                                 }
                                 break;
                         }
@@ -83,6 +68,31 @@ define(['Enumerator', 'SalaryItemModel'],
                     app.message(e);
                 }
             };
+
+            var dataloading = function (value) {
+                var docEntry = value ? value : options.baseObject.DocEntry();
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry, Relationship: "AND" }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/SalaryItem/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.SalaryItem, response.data[0], self.SalaryItem);
+
+                        options.baseObject["DocEntry"](self.SalaryItem.BaseEntry());
+                        options.baseObject["SolutionName"] = function () { return self.SalaryItem.BaseName(); }
+
+                    }
+                    flagData(true);
+                }, function (error) {
+                    flagData(false);
+                    app.message(error);
+                });
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -162,16 +172,11 @@ define(['Enumerator', 'SalaryItemModel'],
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-
-                                    Common.Utilities.InitNewObject(myModel.SalaryItem, response.data, self.SalaryItem);
-                                    if (options.Method === "Search") {
-                                        if (options.callback) {
-                                            options.callback();
-                                        }
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.SalaryItem(response.data));
-                                        self.isSave(false);
+                                    CreateNewObject(myModel.SalaryItem, "", self.SalaryItem);
+                                    self.isSave(true);
+                                    console.log("------------------");
+                                    if (options.callback) {
+                                        options.callback();
                                     }
                                     toastr.success('保存成功!');
                                     app.loading(false);

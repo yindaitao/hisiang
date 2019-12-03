@@ -28,6 +28,14 @@ namespace SmartOffice.BusinessLogic
             con.FieldName = "FieldCode";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = entity.FieldCode;
+            if (entity.UIStatus == Enumerator.emUIStatus.Modify)
+            {
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "DocEntry";
+                con.Operation = emOperateSymbol.NOT_EQUAL;
+                con.ConditionValue = entity.DocEntry;
+            }
             var result = parser.SearchCounter<ISalaryItem>(cri);
             if (result > 0) throw new Exception($"【{entity.FieldCode}】项目代码在系统中已存在，请更换一个");
             return base.Save(entity, currentUserId, parser);
