@@ -228,7 +228,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
-                                if (Common.Utilities.isEmpty(self.Payment.VoucherNo())) {
+                                if (Common.Utilities.isEmpty(self.Payment.VoucherNo()) && self.Payment.Amount>0) {
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }

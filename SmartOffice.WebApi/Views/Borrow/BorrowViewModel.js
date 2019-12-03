@@ -186,7 +186,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
-                                if (Common.Utilities.isEmpty(self.Borrow.VoucherNo())) {
+                                if (Common.Utilities.isEmpty(self.Borrow.VoucherNo()) && self.Borrow.OpenAmount() > 0) {
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }

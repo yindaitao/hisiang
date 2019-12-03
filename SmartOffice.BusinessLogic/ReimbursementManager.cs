@@ -55,7 +55,9 @@ namespace SmartOffice.BusinessLogic
                 #region 重新获取凭证号，并做更新
                 if (method == emSaveMethod.Finish)
                 {
-                    BankVoucherNoOut<IReimbursement>(Entity, parser);
+                    if (Entity.Amount > 0) {
+                        BankVoucherNoOut<IReimbursement>(Entity, parser);
+                    }
                 }
                 #endregion
                 var result = parser.Save(Entity);

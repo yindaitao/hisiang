@@ -27,6 +27,7 @@
                                             <th width="30">#</th>
                                             <th width="70" data-field="DocEntry">申请单号</th>
                                             <th width="80" data-field="CostTypeName">费用类型</th>
+                                            <th width="120" data-field="BPName">付款公司</th>
                                             <th width="80" data-field="PayType" data-emtype="Yes" data-emname="emPayType">支付方式</th>
                                             <th width="80" data-field="Amount">金额</th>
                                             <th width="70" data-field="ApproveStatus" data-emtype="Yes" data-emname="emApproveStatus">审批状态</th>
@@ -44,10 +45,11 @@
                                     <tbody data-bind="foreach:CollectionRequestList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <td width="80">
+                                            <td width="70">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>
                                             <td width="80" data-bind="text:CostTypeName"></td>
+                                            <td width="120" data-bind="text:BPName"></td>
                                             <td width="80">
                                                 <select disabled class="form-control input-xs"
                                                         data-bind="options:Enumerator.emPayType,optionsText:'Name',optionsValue:'Code',value:PayType" />
