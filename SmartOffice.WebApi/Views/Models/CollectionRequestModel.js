@@ -265,6 +265,21 @@ define([], function () {
 				}
 			}, self.ApproveStatus);
 			
+			//最终状态
+			self.FinalState = ko.observable(entity.FinalState);
+			self.FinalState.subscribe(function (oldValue) {
+				//todo
+			}, self.FinalState, "beforeChange");
+			self.FinalState.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.FinalState);
+			
 			//审批意见
 			self.ApproveComments = ko.observable(entity.ApproveComments);
 			self.ApproveComments.subscribe(function (oldValue) {
@@ -355,7 +370,7 @@ define([], function () {
 				}
 			}, self.Remarks);
 			
-			//报销日期
+			//收款日期
 			self.DocDate = ko.observable(entity.DocDate);
 			self.DocDate.subscribe(function (oldValue) {
 				//todo
@@ -580,22 +595,7 @@ define([], function () {
 				}
 			}, self.PayType);
 			
-			//是否冲借款
-			self.IsRepaymentBorrow = ko.observable(entity.IsRepaymentBorrow);
-			self.IsRepaymentBorrow.subscribe(function (oldValue) {
-				//todo
-			}, self.IsRepaymentBorrow, "beforeChange");
-			self.IsRepaymentBorrow.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.IsRepaymentBorrow);
-			
-			//金额
+			//需支付金额
 			self.Amount = ko.observable(entity.Amount);
 			self.Amount.subscribe(function (oldValue) {
 				//todo
@@ -685,7 +685,7 @@ define([], function () {
 				}
 			}, self.Attachments);
 			
-			//收款日期
+			//收款日期（财务处理后）
 			self.PayDate = ko.observable(entity.PayDate);
 			self.PayDate.subscribe(function (oldValue) {
 				//todo

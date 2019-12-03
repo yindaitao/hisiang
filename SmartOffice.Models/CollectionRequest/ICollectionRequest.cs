@@ -2,7 +2,7 @@ using System;
 using MagicBox;
 using MagicBox.Core;
 
-namespace SmartOffice.BusinessLogic.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 收款申请
@@ -22,6 +22,11 @@ namespace SmartOffice.BusinessLogic.Models
         System.String  Updator { get; set; }
         
         /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState  FinalState { get; set; }
+        
+        /// <summary>
         /// 审批次数
         /// </summary>
         System.Int32?  ApprovalCount { get; set; }
@@ -37,7 +42,7 @@ namespace SmartOffice.BusinessLogic.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
-        /// 报销日期
+        /// 收款日期
         /// </summary>
         System.DateTime  DocDate { get; set; }
         
@@ -112,12 +117,7 @@ namespace SmartOffice.BusinessLogic.Models
         Enumerator.emPayType  PayType { get; set; }
         
         /// <summary>
-        /// 是否冲借款
-        /// </summary>
-        Enumerator.emYesOrNo  IsRepaymentBorrow { get; set; }
-        
-        /// <summary>
-        /// 金额
+        /// 需支付金额
         /// </summary>
         System.Decimal  Amount { get; set; }
         
@@ -147,7 +147,7 @@ namespace SmartOffice.BusinessLogic.Models
         System.String  Attachments { get; set; }
         
         /// <summary>
-        /// 收款日期
+        /// 收款日期（财务处理后）
         /// </summary>
         System.DateTime?  PayDate { get; set; }
         

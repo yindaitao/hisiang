@@ -8,12 +8,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MagicBox.Log;
-using SmartOffice.BusinessLogic.Models;
+
 
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 还款申请单
+    /// 收款申请单
     /// </summary>
     public class CollectionRequestManager : DocumentData<CollectionRequest>
     {
@@ -35,6 +35,12 @@ namespace SmartOffice.BusinessLogic
                 flowEntity.RequestContent = content;
                 flowEntity.ref1 = entity.Amount.ToString();
 
+                var bp = MagicBoxSystemUtilities.GetBusinessObject<IBusinessPartner>(new BusinessObjectParser(), "BPCode", entity.BPCode);
+                if (bp != null)
+                {
+                    flowEntity.ref3 = bp.BPName;
+                }
+
             }
             catch (Exception ex)
             {
@@ -44,16 +50,16 @@ namespace SmartOffice.BusinessLogic
 
         private string approveContent(CollectionRequest entity)
         {
-            var content = string.Empty;
             var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
             var creator = UserManager.GetUser(entity.CreatorId).UserName;
             //审核内容
-            content = $@"{approveCount}收款申请：{entity.DocEntry.ToString()};
-报销日期日期：{entity.DocDate.ToString("yyyy-MM-dd")}
+            var content = $@"{approveCount}收款申请：{entity.DocEntry.ToString()};
+收款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
+业务伙伴：{entity.BPName}
 金额：{entity.Amount.ToString()}
 备注：{entity.Remarks}
 申请人：{creator}
-所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
+记账公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
 提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}
 ";
             return content;
@@ -102,50 +108,6 @@ namespace SmartOffice.BusinessLogic
                 data = entity
             };
         }
-
-        /// <summary>
-        /// 判断是否有借款，冲销金额是否大于借款金额
-        /// </summary>
-        /// <param name="parser"></param>
-        /// <param name="entity"></param>
-        //private void checkRePayment(BusinessObjectParser parser, PaymentRequest entity)
-        //{
-
-        //    var borrowList = new List<SmartOffice.Common.RepaymentBorrow>();
-        //    foreach (var line in entity.PaymentRequestDividingLines)
-        //    {
-        //        var rb = new SmartOffice.Common.RepaymentBorrow
-        //        {
-        //            borrowEntry = line.BaseEntry,
-        //            Amount = line.Amount
-        //        };
-        //        var borrow = borrowList.Where(key => key.borrowEntry == line.BaseEntry).FirstOrDefault();
-        //        if (borrow == null)
-        //        {
-        //            borrowList.Add(rb);
-        //        }
-        //        else
-        //        {
-        //            borrow.Amount += line.Amount;
-        //        }
-        //    }
-        //    foreach (var line in borrowList)
-        //    {
-        //        var cri = new Criteria();
-        //        var con = cri.Conditions.New();
-        //        con.FieldName = "DocEntry";
-        //        con.Operation = emOperateSymbol.EQUAL;
-        //        con.ConditionValue = line.borrowEntry;
-        //        var result = parser.Search<IBorrow>(cri);
-        //        if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-        //        var borrow = result.BusinessObjects.FirstOrDefault();
-        //        if (borrow == null) throw new Exception("借款单不存在，请检查");
-        //        if (borrow.OpenAmount <= line.Amount)
-        //        {
-        //            throw new Exception("您冲销的金额，已大于您的借款金额，请检查");
-        //        }
-        //    }
-        //}
 
     }
 }

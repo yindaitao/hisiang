@@ -43,6 +43,13 @@
           <ValidValue Name="Rejected" Value="R" Description="已拒绝"/>
         </ValidDataType>
       </Field>
+      <Field Name="FinalState" Description="最终状态" DbType="char" PSize="1" SSize="" DefaultValue="W" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emFinalState" Description="最终状态类型">
+          <ValidValue Name="Waitting" Value="W" Description="未完结"/>
+          <ValidValue Name="Finish" Value="F" Description="已完结"/>
+          <ValidValue Name="Delete" Value="D" Description="已作废"/>
+        </ValidDataType>
+      </Field>
       <Field Name="ApproveComments" Description="审批意见" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="ApproveNoteEntry" Description="审批流水号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="ApprovalCount" Description="审批次数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
@@ -66,14 +73,6 @@
       <Field Name="ContractCode" Description="合同编码" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Contract" ShowField="ContractCode" LeftField="ContractEntry"  RightField="DocEntry"/>
       <Field Name="ContractName" Description="合同名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Contract" ShowField="ContractName" LeftField="ContractEntry"  RightField="DocEntry"/>
       <Field Name="ContractTerm" Description="合同条款" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Contract" ShowField="ContractTerm" LeftField="ContractEntry"  RightField="DocEntry"/>
-      <Field Name="ReimbursementType" Description="类型" DbType="char" PSize="1" SSize="" DefaultValue="P" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emReimbursementType" Description="类型">
-          <ValidValue Name="Person" Value="P" Description="私人费用"/>
-          <ValidValue Name="Share" Value="S" Description="分摊费用"/>
-          <ValidValue Name="Other" Value="O" Description="部门费用"/>
-          <ValidValue Name="Internal" Value="T" Description="内部往来费用"/>
-        </ValidDataType>
-      </Field>
 
       <Field Name="PayType" Description="支付方式" DbType="char" PSize="1" SSize="" DefaultValue="B" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emPayType" Description="支付方式">

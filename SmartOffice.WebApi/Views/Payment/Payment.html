@@ -76,19 +76,19 @@
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-sm-2">
-                                                        <label class="control-label">报销类型</label>
+                                                        <label class="control-label">类型</label>
                                                     </div>
                                                     <div class="col-sm-10">
                                                         <div class="input-class">
                                                             <select class="form-control input-xs"
-                                                                    data-bind="options:Enumerator.emPaymentType,optionsText:'Name',
+                                                                    data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
                                                                 optionsValue:'Code',
-                                                                value:Payment.PaymentType,
+                                                                value:Payment.ReimbursementType,
                                                                 optionsCaption:'请选择'" />
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="row" data-bind="visible:Payment.PaymentType()==='Share'||Payment.PaymentType()==='Other'">
+                                                <div class="row" data-bind="visible:Payment.ReimbursementType()==='Share'||Payment.ReimbursementType()==='Other'">
                                                     <div class="col-sm-2">
                                                         <label class="control-label">分摊类型</label>
                                                     </div>
@@ -320,8 +320,8 @@
 
 
                             <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
-                                
-                                <li data-bind="visible:(Payment.PaymentType()==='Share'||Payment.PaymentType()==='Other')&&isDividing()">
+
+                                <li data-bind="visible:(Payment.ReimbursementType()==='Share'||Payment.ReimbursementType()==='Other')&&isDividing()">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                 </li>
 
@@ -330,10 +330,10 @@
                                
                                 <!--分摊明细-->
                                 <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade in active"
-                                     data-bind="visible:(Payment.PaymentType()==='Share'||Payment.PaymentType()==='Other')&&isDividing()">
+                                     data-bind="visible:(Payment.ReimbursementType()==='Share'||Payment.ReimbursementType()==='Other')&&isDividing()">
                                     <div class="panel-tab">
                                         <div class="row">
-                                            <div id="HtmlStringTemplate-gridview3" class="PaymentLines-gridview">
+                                            <div id="HtmlStringTemplate-gridview" class="PaymentLines-gridview">
                                                 <table>
                                                     <thead>
                                                         <tr>

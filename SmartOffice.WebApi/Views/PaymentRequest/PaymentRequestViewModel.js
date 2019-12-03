@@ -68,7 +68,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                         //gridView1 初始化【报销明细/分摊明细】
                         console.log("11111");
                         self.PaymentRequestLineGridView.initializer({
-                            
                             objectName: "PaymentRequestLineGridView",
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
