@@ -61,17 +61,10 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         objectName: "SalaryItemGridView",
                         tableId: self.modelId + "-item-gridview",
                         model: mySalaryItemModel.SalaryItem,
-                        models: self.SalaryItemList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: [
-                                { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.SalarySolution.DocEntry() }
-                            ],
-                            Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
-                            ]
-                        }
+                        models: self.SalaryItemList
                     });
+
+
 
                     //初始化数据
                     {
@@ -95,6 +88,23 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                     Common.Utilities.ajax("api/SalarySolution/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.SalarySolution, response.data[0], self.SalarySolution);
+
+                                            //gridView 加载数据
+                                            self.SalaryItemGridView.dataLoading({
+                                                url: "api/SalaryItem/GetRecords",
+                                                model: mySalaryItemModel.SalaryItem,
+                                                models: self.SalaryItemList,
+                                                data: {
+                                                    LoadChildren: "NoLoad",
+                                                    Conditions: [
+                                                        { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.SalarySolution.DocEntry() }
+                                                    ],
+                                                    Sorts: [
+                                                        { FieldName: "DocEntry", type: "Descending" }
+                                                    ]
+                                                }
+                                            });
+
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -103,6 +113,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                 }
                                 break;
                         }
+
                     }
 
                     //gridView 加载数据状态
