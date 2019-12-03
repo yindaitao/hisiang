@@ -12,22 +12,25 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class SalaryItemManager : DocumentData<SalaryItem>
     {
-        ///// <summary>
-        ///// 添加单据
-        ///// 进审批流程
-        ///// </summary>
-        ///// <param name="diEntity"></param>
-        ///// <param name="currentUserId"></param>
-        ///// <returns></returns>
-        //public WebApiResponse Save(SalaryItem entity, int currentUserId)
-        //{
-        //    var parser = new BusinessObjectParser();
-        //    SaveInApprove(parser, entity, currentUserId);
-        //    return new WebApiResponse()
-        //    {
-        //        RecordCount = 1,
-        //        data = entity
-        //    };
-        //}
+        /// <summary>
+        /// 添加单据
+        /// 进审批流程
+        /// </summary>
+        /// <param name="diEntity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(SalaryItem entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "FieldCode";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.FieldCode;
+            var result = parser.SearchCounter<ISalaryItem>(cri);
+            if (result > 0) throw new Exception($"【{entity.FieldCode}】项目代码在系统中已存在，请更换一个");
+            return base.Save(entity, currentUserId, parser);
+        }
     }
 }
