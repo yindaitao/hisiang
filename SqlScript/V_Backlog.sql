@@ -77,6 +77,36 @@ AS
 	FROM AdvancePay T0
 	WHERE t0.Canceled = 'N' AND ISNULL(T0.Approve, 'N') = 'N' AND T0.Closed = 'N' AND T0.DocStatus = 'O'
 	UNION ALL
+	/*付款申请待处理项*/ 
+	SELECT T0.ObjType BaseType, T0.DocEntry, T0.CreateDate, T0.Remarks, T0.CreatorId, 
+					T0.OrganizationCode, '' IsInspectAgain, '' FinalState, '' isCFO, Cast(T0.DocEntry as nvarchar(max)) FirstDocEntry, T0.Amount AllAmount
+					,T0.CompanyId
+	FROM PaymentRequest T0
+	WHERE t0.Canceled = 'N' AND ISNULL(T0.Approve, 'N') = 'N' AND T0.Closed = 'N' AND T0.DocStatus = 'O'
+	UNION ALL
+	/*付款申请(财务)待处理项*/ 
+	SELECT T0.ObjType BaseType, T0.DocEntry, T0.CreateDate, T0.Remarks,0 CreatorId, 
+					T0.OrganizationCode, T0.IsInspectAgain, T0.FinalState, 'Y' isCFO, Cast(T0.BaseEntry as nvarchar(max)) FirstDocEntry, 
+					T0.Amount AllAmount
+					,T0.CompanyId
+	FROM Payment T0
+	WHERE t0.Canceled = 'N' AND ISNULL(T0.Approve, 'N') = 'N' AND T0.Closed = 'N' AND T0.DocStatus = 'O'
+	UNION ALL
+	/*收款申请待处理项*/ 
+	SELECT T0.ObjType BaseType, T0.DocEntry, T0.CreateDate, T0.Remarks, T0.CreatorId, 
+					T0.OrganizationCode, '' IsInspectAgain, '' FinalState, '' isCFO, Cast(T0.DocEntry as nvarchar(max)) FirstDocEntry, T0.Amount AllAmount
+					,T0.CompanyId
+	FROM CollectionRequest T0
+	WHERE t0.Canceled = 'N' AND ISNULL(T0.Approve, 'N') = 'N' AND T0.Closed = 'N' AND T0.DocStatus = 'O'
+	UNION ALL
+	/*收款申请(财务)待处理项*/ 
+	SELECT T0.ObjType BaseType, T0.DocEntry, T0.CreateDate, T0.Remarks,0 CreatorId, 
+					T0.OrganizationCode, T0.IsInspectAgain, T0.FinalState, 'Y' isCFO, Cast(T0.BaseEntry as nvarchar(max)) FirstDocEntry, 
+					T0.Amount AllAmount
+					,T0.CompanyId
+	FROM Collection T0
+	WHERE t0.Canceled = 'N' AND ISNULL(T0.Approve, 'N') = 'N' AND T0.Closed = 'N' AND T0.DocStatus = 'O'
+	UNION ALL
 	/*待审批项*/ 
 	SELECT T0.ObjType BaseType, T0.DocEntry, T0.CreateDate, T0.Remarks, T0.CreatorId, U.OrganizationCode, 
 					'' IsInspectAgain, '' FinalState, '' isCFO, Cast(T0.BusinessOrderNo as nvarchar(max)) FirstDocEntry, 
