@@ -580,21 +580,6 @@ define([], function () {
 				}
 			}, self.ContractTerm);
 			
-			//类型
-			self.ReimbursementType = ko.observable(entity.ReimbursementType);
-			self.ReimbursementType.subscribe(function (oldValue) {
-				//todo
-			}, self.ReimbursementType, "beforeChange");
-			self.ReimbursementType.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.ReimbursementType);
-			
 			//支付方式
 			self.PayType = ko.observable(entity.PayType);
 			self.PayType.subscribe(function (oldValue) {

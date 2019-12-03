@@ -112,11 +112,6 @@ namespace SmartOffice.Models
         System.String  ContractTerm { get; set; }
         
         /// <summary>
-        /// 类型
-        /// </summary>
-        Enumerator.emReimbursementType  ReimbursementType { get; set; }
-        
-        /// <summary>
         /// 支付方式
         /// </summary>
         Enumerator.emPayType  PayType { get; set; }

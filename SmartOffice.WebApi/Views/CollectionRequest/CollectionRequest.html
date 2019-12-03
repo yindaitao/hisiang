@@ -97,34 +97,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-sm-3">
-                                            <label class="control-label">类型</label>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(CollectionRequest.ReimbursementType())}">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
-                                                                optionsValue:'Code',
-                                                                value:CollectionRequest.ReimbursementType,
-                                                                optionsCaption:'请选择'" />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row" data-bind="visible:CollectionRequest.ReimbursementType()==='Share'||CollectionRequest.ReimbursementType()==='Other'">
-                                        <div class="col-sm-3">
-                                            <label class="control-label">分摊类型</label>
-                                        </div>
-                                        <div class="col-sm-8">
-                                            <div class="input-class">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emShareType
-                                                                ,optionsText:'Name',optionsValue:'Code'
-                                                                ,value:CollectionRequest.ShareType
-                                                                ,optionsCaption:'请选择'" />
-                                            </div>
-                                        </div>
-                                    </div>
 
                                     <div class="row">
                                         <div class="col-sm-3">

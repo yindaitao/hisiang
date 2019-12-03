@@ -393,17 +393,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 类型
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "ReimbursementType", DbType = typeof(String), DefaultValue = "P")]
-        public Enumerator.emReimbursementType ReimbursementType
-        {
-            get { return this.GetPropertyValue<Enumerator.emReimbursementType>("ReimbursementType"); }
-            set { this.SetPropertyValue<Enumerator.emReimbursementType>("ReimbursementType", value); }
-        }
-        
-        /// <summary>
         /// 支付方式
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
