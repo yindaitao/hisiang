@@ -148,7 +148,7 @@
                                             <div class="col-sm-6">
                                                 <div class="row">
                                                     <div class="col-sm-3 text-right">
-                                                        <label class="control-label">收款日期</label>
+                                                        <label class="control-label">最晚付款日期</label>
                                                     </div>
                                                     <div class="col-sm-9">
                                                         <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="收款日期" data-bind="value:Payment.DocDate,valueUpdate:'afterkeydown'" />
@@ -292,27 +292,6 @@
                                             </div>
                                         </div>
                                         <!-- /ko -->
-                                        <div class="row">
-                                            <div class="col-sm-4 col-sm-offset-3" data-bind="visible:Common.Utilities.isEmpty(Payment.Attachments())">
-                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(Payment.Attachments())"
-                                                           params="element:'HtmlStringTemplate-upload'
-                                                                                ,title:'付款水单'
-                                                                                ,autoClosedUploadForm:true
-                                                                                ,successCallback:uploadComplatedEvent">
-                                                </my-upload>
-                                            </div>
-                                            <div data-bind="visible:Common.Utilities.isEmpty(Payment.Attachments())===false">
-                                                <div class="col-sm-3 text-right">
-                                                    <label class="control-label">水单</label>
-                                                </div>
-                                                <div class="col-sm-5 Bankreceipt">
-                                                    <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'},visible:Common.Utilities.isEmpty(Payment.Attachments())===false"
-                                                                  params="element:'HtmlStringTemplate-imgshow'
-                                                                ,bindField:Payment.Attachments">
-                                                    </my-imageshow>
-                                                </div>
-                                            </div>
-                                        </div>
                                         <!-- /ko -->
                                     </div>
                                 </div>
@@ -400,8 +379,8 @@
                             </div>
                             <hr />
                             <div class="row">
-                                <div class="col-sm-8">
-                                    <div class="col-sm-6">
+                                <div class="col-sm-5">
+                                    <div class="col-sm-10">
                                         <div class="row">
                                             <div class="col-sm-12">
                                                 <label class="control-label">备注</label>
@@ -413,10 +392,31 @@
                                             </div>
                                         </div>
                                     </div>
-                                    
+
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="col-sm-4 col-sm-offset-3" data-bind="visible:Common.Utilities.isEmpty(Payment.Attachments())">
+                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(Payment.Attachments())"
+                                                   params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'付款水单'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent">
+                                        </my-upload>
+                                    </div>
+                                    <div data-bind="visible:Common.Utilities.isEmpty(Payment.Attachments())===false">
+                                        <div class="col-sm-3 text-right">
+                                            <label class="control-label">水单</label>
+                                        </div>
+                                        <div class="col-sm-5 Bankreceipt">
+                                            <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'},visible:Common.Utilities.isEmpty(Payment.Attachments())===false"
+                                                          params="element:'HtmlStringTemplate-imgshow'
+                                                                ,bindField:Payment.Attachments">
+                                            </my-imageshow>
+                                        </div>
+                                    </div>>
                                 </div>
                                 <div class="col-md-4">
-                                   
+
                                     <div class="row">
                                         <div class="col-sm-4">
                                             <label class="control-label">需支付金额</label>

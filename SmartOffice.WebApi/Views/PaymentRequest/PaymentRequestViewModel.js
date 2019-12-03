@@ -264,8 +264,8 @@ define(['Enumerator', 'PaymentRequestModel'],
 
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                //bindUIModel.InvOrganizationCode(app.user.organization());
-                //bindUIModel.InvOrganizationName(app.user.organizationname());
+                bindUIModel.InvOrganizationCode(app.user.organization());
+                bindUIModel.InvOrganizationName(app.user.organizationname());
 
             };
 

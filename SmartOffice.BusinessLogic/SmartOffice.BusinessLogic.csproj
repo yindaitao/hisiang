@@ -82,6 +82,7 @@
     <Compile Include="BacklogManager.cs" />
     <Compile Include="JournalEntryManager.cs" />
     <Compile Include="CollectionRequestManager.cs" />
+    <Compile Include="CollectionManager.cs" />
     <Compile Include="PaymentManager.cs" />
     <Compile Include="SalaryItemManager.cs" />
     <Compile Include="SalarySolutionManager.cs" />
@@ -174,6 +175,5 @@
       <Name>SmartOffice.Models</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

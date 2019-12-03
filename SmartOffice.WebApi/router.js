@@ -45,7 +45,8 @@
         PaymentRequestListViewModel: "Views/PaymentRequest/PaymentRequestListViewModel",
         PaymentListViewModel: "Views/Payment/PaymentListViewModel",
         SalarySolutionListViewModel: "Views/SalarySolution/SalarySolutionListViewModel",
-        CollectionRequestListViewModel: "Views/CollectionRequest/CollectionRequestListViewModel"
+        CollectionRequestListViewModel: "Views/CollectionRequest/CollectionRequestListViewModel",
+        CollectionListViewModel: "Views/Collection/CollectionListViewModel"
     }
 });
 define([
@@ -93,6 +94,7 @@ define([
     'PaymentListViewModel',
     'SalarySolutionListViewModel',
     'CollectionRequestListViewModel',
+    'CollectionListViewModel',
     'Views/Common.js'
 
 ], function (
@@ -136,10 +138,11 @@ define([
     SalaryAdjustListViewModel,
     StaffTransferListViewModel,
     AttendanceRecordViewModel,
-        PaymentRequestListViewModel,
-        PaymentListViewModel,
+    PaymentRequestListViewModel,
+    PaymentListViewModel,
     SalarySolutionListViewModel,
-    CollectionRequestListViewModel
+    CollectionRequestListViewModel,
+    CollectionListViewModel
 ) {
     return new function () {
         var self = this;
@@ -685,6 +688,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/CollectionRequest/CollectionRequestList.html",
                         factory: CollectionRequestListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "CollectionList":
+                    //收款单
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Collection/CollectionList.html",
+                        factory: CollectionListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

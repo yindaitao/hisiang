@@ -343,6 +343,22 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 收款支付方式
+        /// </summary>
+        public enum emCollectionType
+        {
+
+            [Value("C")]
+            [Description("公司账户")]
+            Company,
+
+            [Value("OC")]
+            [Description("备用金")]
+            OtherCash,
+
+        }
+
+        /// <summary>
         /// 余额方向
         /// </summary>
         public enum emDirection
@@ -359,7 +375,7 @@ namespace SmartOffice
         }
 
         /// <summary>
-        /// 支付方式
+        /// 分摊方式
         /// </summary>
         public enum emShareType
         {

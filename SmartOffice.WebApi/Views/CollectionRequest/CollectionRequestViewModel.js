@@ -92,6 +92,41 @@ define(['Enumerator', 'CollectionRequestModel'],
                         });
 
                     }
+                    //gridView 加载数据状态
+                    ko.computed(function () {
+
+                        if (flagData() === true && borrowBalanceflagData() === true) {
+                            if ((self.CollectionRequest.Canceled() === "Yes"//单据已取消
+                                || self.CollectionRequest.DocStatus() === "Close"//单据已关闭
+                                || self.CollectionRequest.FinalState() === 'Finish'//单据审批完成
+                                || (self.CollectionRequest.DocStatus() === "Open"
+                                && self.CollectionRequest.Approve() === "Yes"
+                                && self.CollectionRequest.ApproveStatus() !== 'Rejected')
+                                || (self.CollectionRequest.UIStatus() !== "New"
+                                && self.CollectionRequest.UIStatus() === "Orignal")//进入审核并且示被拒绝
+                            ) && self.baseFrom() !== "approveNote"
+                            ) {
+                                self.OrderDisable(true);
+                            } else {
+                                self.OrderDisable(false);
+
+                            }
+
+                            if (app.user.userType() === "UserManager" || app.user.userType() === "Manager"
+                                || (self.CollectionRequest.CreatorId() !== undefined && self.CollectionRequest.CreatorId().toString() === app.user.userId())
+                                || self.baseFrom() === "approveNote"
+                            ) {
+                                self.isDividing(true);
+                            } else {
+                                self.isDividing(false);
+                            }
+
+                            app.loading(false);
+                        }
+                        else {
+                            app.loading(true);
+                        }
+                    });
 
                     /*=================================================================================*/
                     //TODO
@@ -225,9 +260,6 @@ define(['Enumerator', 'CollectionRequestModel'],
                                 return false;
                             }
                         }
-                        
-                        
-
                         self.DoSave();
                     } catch (e) {
                         app.message(e);
@@ -818,102 +850,6 @@ define(['Enumerator', 'CollectionRequestModel'],
                                 obj.ContractCode(null);
                                 obj.ContractName(null);
                                 obj.ContractTerm(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
-                        }
-                    };
-                }
-
-                /////////////费用车辆/////////////////////////////////////////////////////////
-                {
-                    //选择
-                    self.selectVehicleEvent = function (obj, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
-
-                            ];
-                            if (conditions > 0) {
-                                conds = conditions;
-                            }
-                            var args = {
-                                url: "api/VehicleManagement/GetRecords",
-                                isSingle: true,
-                                title: "请选择费用车辆",
-                                searchField: "名称",
-                                primaryKey: "PlateNumber",
-                                init: {
-                                    fields: [
-                                        { name: "Name", description: "费用车辆名称", width: 80 },
-                                        { name: "PlateNumber", description: "车牌号", width: 100 },
-                                        { name: "Code", description: "费用车辆编码", width: 50 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.Code = ko.observable(entity.Code);
-                                    myself.Name = ko.observable(entity.Name);
-                                    myself.PlateNumber = ko.observable(entity.PlateNumber);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    obj.VehicleCode(selectedData.Code);
-                                    obj.VehicleName(selectedData.PlateNumber);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.VehicleCode(null);
-                                        obj.VehicleName(null);
-                                    }
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //值改变时触发
-                    self.changeVehicleEvent = function (obj, value) {
-                        try {
-                            if (Common.Utilities.isEmpty(value)) {
-                                obj.VehicleCode(null);
-                                obj.VehicleName(null);
-                                return;
-                            }
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "PlateNumber", Operation: "CONTAIN", ConditionValue: value }
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions
-                                }
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/VehicleManagement/GetRecords", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    obj.VehicleCode(response.data[0].Code);
-                                    obj.VehicleName(response.data[0].PlateNumber);
-                                } else {
-                                    self.selectVehicleEvent(obj, conditions);
-                                }
-                            } else {
-                                obj.VehicleCode(null);
-                                obj.VehicleName(null);
                                 app.message("您输入的值不存在，请重新输入");
                             }
                         }

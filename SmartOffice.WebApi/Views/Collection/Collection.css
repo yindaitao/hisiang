@@ -1,0 +1,33 @@
+﻿
+.CollectionList {
+    width: 850px;
+}
+
+.CollectionList-gridview {
+    height: 500px;
+}
+
+.Collection-frame {
+    width: 950px;
+}
+
+.CollectionLines-gridview {
+    height: 150px;
+}
+
+.CollectionStatements-gridview {
+    height: 150px;
+}
+
+.CollectionImage {
+    height: 92px !important;
+    width: 92px !important;
+}
+
+.Bankreceipt {
+    height: 76px;
+    width: 76px;
+    float: right;
+    position: absolute;
+    left: 80px;
+}

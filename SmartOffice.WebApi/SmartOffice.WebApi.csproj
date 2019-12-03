@@ -325,6 +325,7 @@
     <Content Include="Views\JournalEntry\JournalEntry.html" />
     <Content Include="Views\JournalEntry\JournalEntryViewModel.js" />
     <Content Include="Views\Models\AttendanceRecordModel.js" />
+    <Content Include="Views\Models\CollectionModel.js" />
     <Content Include="Views\Models\CollectionRequestModel.js" />
     <Content Include="Views\Models\PaymentModel.js" />
     <Content Include="Views\Models\SalaryItemModel.js" />
@@ -333,6 +334,11 @@
     <Content Include="Views\CollectionRequest\CollectionRequestList.html" />
     <Content Include="Views\CollectionRequest\CollectionRequestListViewModel.js" />
     <Content Include="Views\CollectionRequest\CollectionRequestViewModel.js" />
+    <Content Include="Views\Collection\Collection.css" />
+    <Content Include="Views\Collection\Collection.html" />
+    <Content Include="Views\Collection\CollectionList.html" />
+    <Content Include="Views\Collection\CollectionListViewModel.js" />
+    <Content Include="Views\Collection\CollectionViewModel.js" />
     <Content Include="Views\Payment\Payment.css" />
     <Content Include="Views\Payment\Payment.html" />
     <Content Include="Views\Payment\PaymentList.html" />
@@ -794,7 +800,8 @@
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\JournalEntryController.cs" />
     <Compile Include="Controllers\CommonController.cs" />
-    <Compile Include="Controllers\CollectionRequest.cs" />
+    <Compile Include="Controllers\CollectionRequestController.cs" />
+    <Compile Include="Controllers\CollectionController.cs" />
     <Compile Include="Controllers\PaymentController.cs" />
     <Compile Include="Controllers\SalaryItemController.cs" />
     <Compile Include="Controllers\SalarySolutionController.cs" />
