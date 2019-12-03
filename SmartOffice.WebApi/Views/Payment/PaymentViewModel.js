@@ -443,7 +443,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                 self.uploadComplatedEvent = function (fileObject) {
                     try {
                         console.log(fileObject);
-                        self.PaymentRequest.Attachments(fileObject[0].filePath);
+                        self.Payment.Attachments(fileObject[0].filePath);
                     } catch (e) {
                         app.message(e);
                     }

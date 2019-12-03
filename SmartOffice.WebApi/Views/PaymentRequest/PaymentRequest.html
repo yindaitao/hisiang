@@ -362,7 +362,21 @@
                                         <textarea class="form-control input-xs" rows="4" placeholder="备注" data-bind="value:PaymentRequest.Remarks"></textarea>
                                     </div>
                                 </div>
+                                <div class="col-sm-2">
+                                    <div data-bind="visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())===false">
+                                        <div class="col-sm-3 text-right">
+                                            <label class="control-label">水单</label>
+                                        </div>
+                                        <div class="col-sm-5 Bankreceipt">
+                                            <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'},visible:Common.Utilities.isEmpty(PaymentRequest.Attachments())===false"
+                                                          params="element:'HtmlStringTemplate-imgshow'
+                                                                ,bindField:PaymentRequest.Attachments">
+                                            </my-imageshow>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+
 
                             <div class="row">
                                 <div class="col-sm-2">

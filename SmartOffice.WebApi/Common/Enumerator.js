@@ -426,4 +426,9 @@ var Enumerator = {
         { Code: "Wifi", Name: "锁定Wifi打卡" },
         { Code: "LatLng", Name: "锁定经纬度打卡" }
     ]),
+    //支付方式
+    emCollectionType: ko.observableArray([
+        { Code: "Company", Name: "公司账户", },
+        { Code: "OtherCash", Name: "备用金", },
+    ]),
 }
