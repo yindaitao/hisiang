@@ -156,7 +156,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Used"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Used", value); }
         }
-        
+
+        /// <summary>
+        /// 业务伙伴类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "BPType", DbType = typeof(String), DefaultValue = "B")]
+        public Enumerator.emBPType BPType
+        {
+            get { return this.GetPropertyValue<Enumerator.emBPType>("BPType"); }
+            set { this.SetPropertyValue<Enumerator.emBPType>("BPType", value); }
+        }
+
         /// <summary>
         /// 编码
         /// </summary>

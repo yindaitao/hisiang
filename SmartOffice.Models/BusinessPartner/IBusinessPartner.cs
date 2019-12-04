@@ -35,7 +35,12 @@ namespace SmartOffice.Models
         /// 已使用
         /// </summary>
         Enumerator.emYesOrNo  Used { get; set; }
-        
+
+        /// <summary>
+        /// 业务伙伴类型
+        /// </summary>
+        Enumerator.emBPType BPType { get; set; }
+
         /// <summary>
         /// 编码
         /// </summary>

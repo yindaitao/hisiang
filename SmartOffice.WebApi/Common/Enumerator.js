@@ -57,6 +57,12 @@ var Enumerator = {
         { Code: "No", Name: "否", },
     ]),
 
+    //业务伙伴类型
+    emBPType: ko.observableArray([
+        { Code: "BranchOffice", Name: "内部", },
+        { Code: "OtherOffice", Name: "往来", },
+    ]),
+
     //账单单据状态
     emDocStatus: ko.observableArray([
         { Code: "Open", Name: "未清", },
