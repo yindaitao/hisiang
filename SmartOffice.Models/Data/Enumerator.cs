@@ -933,6 +933,20 @@ namespace SmartOffice
             [Description("天")]
             Day
         }
+        /// <summary>
+        /// 业务伙伴类型
+        /// </summary>
+        public enum emBPType
+        {
+
+            [Value("B")]
+            [Description("内部")]
+            BranchOffice,
+
+            [Value("O")]
+            [Description("往来")]
+            OtherOffice
+        }
     }
 }
 
