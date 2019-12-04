@@ -104,7 +104,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 合同名称
         /// </summary>
-        System.String  ContractName { get; set; }
+        System.String ContractName { get; set; }
         
         /// <summary>
         /// 合同条款
@@ -179,7 +179,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emPaymentType?  PaymentType { get; set; }
+        Enumerator.emPaymentType? PaymentType { get; set; }
         
         /// <summary>
         /// 凭证号

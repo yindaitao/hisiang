@@ -52,6 +52,49 @@ namespace SmartOffice.BusinessLogic
         {
             var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
             var creator = UserManager.GetUser(entity.CreatorId).UserName;
+            var PayTypeName = "";
+            if (entity.PayType == Enumerator.emPayType.ToRequestUser) {
+                PayTypeName = "转账给申请人";
+            } else if (entity.PayType == Enumerator.emPayType.ToThirdUser)
+            {
+                PayTypeName = "转账给第三人(需备注)";
+            }
+            else if (entity.PayType == Enumerator.emPayType.BankToUser)
+            {
+                PayTypeName = "银行转账(需备注)";
+            }
+            else if (entity.PayType == Enumerator.emPayType.MoneyToUser)
+            {
+                PayTypeName = "现金支付";
+            }
+            else if (entity.PayType == Enumerator.emPayType.Repayment)
+            {
+                PayTypeName = "冲借款";
+            }
+            else if (entity.PayType == Enumerator.emPayType.ToUserByInvonice)
+            {
+                PayTypeName = "按发票汇款";
+            }
+            else if (entity.PayType == Enumerator.emPayType.ToBank)
+            {
+                PayTypeName = "银行托收";
+            }
+            else if (entity.PayType == Enumerator.emPayType.RequestCheque)
+            {
+                PayTypeName = "申请支票";
+            }
+            else if (entity.PayType == Enumerator.emPayType.OtherMoneyPay)
+            {
+                PayTypeName = "其他现金支付";
+            }
+            else if (entity.PayType == Enumerator.emPayType.OtherBankPay)
+            {
+                PayTypeName = "其他银行汇款";
+            }
+            else if (entity.PayType == Enumerator.emPayType.NoPayment)
+            {
+                PayTypeName = "无需支付";
+            }
             //审核内容
             var content = $@"{approveCount}付款申请：{entity.DocEntry.ToString()};
 付款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
