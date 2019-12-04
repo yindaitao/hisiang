@@ -441,7 +441,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Used);
+            }, self.Used);
+
+            //业务伙伴类型
+            self.BPType = ko.observable(entity.BPType);
+            self.BPType.subscribe(function (oldValue) {
+                //todo
+            }, self.BPType, "beforeChange");
+            self.BPType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BPType);
 			
 			//编码
 			self.BPCode = ko.observable(entity.BPCode);
