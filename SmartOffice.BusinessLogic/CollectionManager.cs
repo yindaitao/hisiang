@@ -77,7 +77,7 @@ namespace SmartOffice.BusinessLogic
                 {
                     if (Entity.Amount > 0)
                     {
-                        BankVoucherNoOut<ICollection>(Entity, parser);
+                        BankVoucherNoIn<ICollection>(Entity, parser);
                     }
                 }
                 #endregion

@@ -65,9 +65,8 @@ namespace SmartOffice.BusinessLogic
         /// <param name="Entity">实体</param>
         /// <param name="currentUserId">当前用户</param>
         /// <returns></returns>
-        public WebApiResponse AutoReceipt(Payment Entity, int currentUserId)
+        public WebApiResponse AutoReceipt(Payment Entity, int currentUserId, BusinessObjectParser parser)
         {
-            var parser = new BusinessObjectParser();
             try
             {
 
@@ -87,15 +86,7 @@ namespace SmartOffice.BusinessLogic
                     collection.BaseType = Entity.ObjectType;
                     collection.CreateDate = Convert.ToDateTime(Entity.UpdateDate);
                     collection.CreatorId = Convert.ToInt32(Entity.UpdatorId);
-                    collection.Canceled = Entity.Canceled;
-                    collection.Closed = Entity.Closed;
-                    collection.DocStatus = Entity.DocStatus;
-                    collection.Approve = Entity.Approve;
-                    collection.ApproveStatus = Entity.ApproveStatus;
-                    collection.ApproveComments = Entity.ApproveComments;
-                    collection.ApprovalCount = Entity.ApprovalCount;
                     collection.FinalState = Entity.FinalState;
-                    collection.Remarks = Entity.Remarks;
                     collection.DocDate = Entity.DocDate;
                     collection.BPCode = Entity.InvCompanyId;
                     collection.BPName = Entity.InvCompanyName;
@@ -114,8 +105,9 @@ namespace SmartOffice.BusinessLogic
                     collection.ContractTerm = Entity.ContractTerm;
                     collection.PayType = Entity.PayType;
                     collection.Amount = Entity.Amount;
-                    collection.InvCompanyId = Entity.BPCode;
-                    collection.InvCompanyName = Entity.BPName;
+                    //业务伙伴中标记了该业务伙伴的记账公司，所以直接获取业务伙伴的记账公司
+                    collection.InvCompanyId = searResult1B.InvCompanyId;
+                    collection.InvCompanyName = searResult1B.InvCompanyName;
                     collection.InvOrganizationCode = Entity.InvOrganizationCode;
                     collection.InvOrganizationName = Entity.InvOrganizationName;
                     if (Entity.PaymentType == Enumerator.emPaymentType.Company) {
@@ -131,8 +123,6 @@ namespace SmartOffice.BusinessLogic
                     collection.CommiessionCurrency = Entity.CommiessionCurrency;
                     collection.Commiession = Entity.Commiession;
                     collection.Attachments = Entity.Attachments;
-                    collection.IsJE = Enumerator.emYesOrNo.Yes;
-                    collection.JournalEntry = Entity.JournalEntry;
                     var conllectiona = parser.Save<ICollection>(collection);
                     if (conllectiona.ResultFlag == false) { throw new Exception("错误:" + conllectiona.ResultMessage); }
                 }
@@ -140,7 +130,6 @@ namespace SmartOffice.BusinessLogic
             }
             catch (Exception ex)
             {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
                 throw ex;
             }
             return new WebApiResponse()
@@ -200,6 +189,7 @@ namespace SmartOffice.BusinessLogic
                     requestEntity.FinalState = Enumerator.emFinalState.Finish;
                     requestEntity.PayDate = Entity.PayDate;
                     if (Entity.PaymentType == null) throw new Exception("请选择从哪个账户支付");
+                    AutoReceipt(Entity,currentUserId,parser);
                 }
                 #endregion
                 var secResult = parser.Save<IPaymentRequest>(requestEntity);

@@ -507,6 +507,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.BaseType = request.ObjectType;
                                     newObj.BaseEntry = request.DocEntry.ToString();
                                     newObj.DocDate = request.DocDate;
+                                    newObj.Attachments = request.Attachments;
                                     newObj.CostTypeCode = request.CostTypeCode;
                                     newObj.CostTypeType = request.CostTypeType;
                                     newObj.PayType = request.PayType;

@@ -30,7 +30,17 @@ namespace SmartOffice.Models
         /// 付费的客户公司
         /// </summary>
         System.String  CompanyName { get; set; }
-        
+
+        /// <summary>
+        /// 记账公司Id
+        /// </summary>
+        System.String InvCompanyId { get; set; }
+
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        System.String InvCompanyName { get; set; }
+
         /// <summary>
         /// 已使用
         /// </summary>
