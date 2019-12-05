@@ -45,7 +45,7 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/Payment/AutoReceipt")]
-        public WebApiResponse AutoReceipt(Payment Entity, int currentUserId)
+        public WebApiResponse AutoReceipt(Payment Entity)
         {
             try
             {

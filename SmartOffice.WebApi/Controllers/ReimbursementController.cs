@@ -79,6 +79,28 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 公司内部自动生成收款单
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <param name="currentUserId">当前用户</param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Reimbursement/AutoReceipt")]
+        public WebApiResponse AutoReceipt(Reimbursement Entity)
+        {
+            try
+            {
+                var manager = new ReimbursementManager();
+                return manager.AutoReceipt(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>

@@ -119,6 +119,8 @@ namespace SmartOffice.BusinessLogic
                     collection.InvOrganizationCode = Entity.InvOrganizationCode;
                     collection.InvOrganizationName = Entity.InvOrganizationName;
                     collection.IsInspectAgain = Enumerator.emYesOrNo.Yes;
+                    collection.InspectUserId = Entity.InspectUserId;
+                    collection.InspectUserName = Entity.InspectUserName;
                     if (Entity.PaymentType == Enumerator.emPaymentType.Company) {
                         collection.CollectionType = Enumerator.emCollectionType.Company;
                     } else {
