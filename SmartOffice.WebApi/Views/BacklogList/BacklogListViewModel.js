@@ -269,6 +269,50 @@ define(['Enumerator', 'BacklogModel'],
                                 baseObject: value
                             };
                             break;
+                        case "Payment":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "Payment",
+                                BusinessObjectType: requirejs("PaymentViewModel"),
+                                html: "Views/Payment/Payment.html",
+                                Models: self.BacklogList,
+                                baseObject: value
+                            };
+                            break;
+                        case "PaymentRequest":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "PaymentRequest",
+                                BusinessObjectType: requirejs("PaymentRequestViewModel"),
+                                html: "Views/PaymentRequest/PaymentRequest.html",
+                                Models: self.BacklogList,
+                                baseObject: value
+                            };
+                            break;
+                        case "Collection":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "Collection",
+                                BusinessObjectType: requirejs("CollectionViewModel"),
+                                html: "Views/Collection/Collection.html",
+                                Models: self.BacklogList,
+                                baseObject: value
+                            };
+                            break;
+                        case "CollectionRequest":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "CollectionRequest",
+                                BusinessObjectType: requirejs("CollectionRequestViewModel"),
+                                html: "Views/CollectionRequest/CollectionRequest.html",
+                                Models: self.BacklogList,
+                                baseObject: value
+                            };
+                            break;
 
                         default:
                     }
