@@ -256,7 +256,7 @@ define(['Enumerator', 'RepaymentModel', 'RepaymentViewModel'],
                         var orderList = "";
                         for (var i in self.selectedList()) {
                             var repayment = self.selectedList()[i];
-                            if (repayment.IsInspectAgain() === "Yes") {
+                            if (repayment.Canceled() === "No" && repayment.Closed() === "Yes" && repayment.DocStatus() === "Close") {
                                 orderList += repayment.DocEntry() + ",";
                             }
                         }

@@ -515,16 +515,6 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                     }
                 };
 
-                //复核处理
-                self.DoInspectAgain = function () {
-                    app.loading(true);
-                    self.BusinessTravel.IsInspectAgain("Yes");
-                    self.BusinessTravel.InspectUserId(app.user.userId());
-                    self.BusinessTravel.InspectUserName(app.user.userName());
-                    self.BusinessTravel.UIStatus("Modify");
-                    self.saveEvent();
-                };
-
                 //打印                
                 self.printEvent = function () {
                     try {

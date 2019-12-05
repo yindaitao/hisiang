@@ -19,8 +19,6 @@
                                 <!--ko if:(Payment.IsInspectAgain()==='No'||Payment.IsInspectAgain()===''||Payment.IsInspectAgain()===undefined)&&Payment.Canceled()!=='Yes'-->
                                 <!-- ko if:(Payment.Closed()==='No' && Payment.DocStatus()==='Open'&&Payment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:saveEvent,enable:isSave">保存</button>
-                                <button type="button" class="btn btn-warning  btn-sm" data-bind="click:DoInspectAgain">复核</button>
                                 <!-- /ko -->
                                 <!-- /ko -->
                                 <!--ko if:Payment.IsInspectAgain()==='Yes'-->

@@ -15,32 +15,19 @@
                     <div class="Borrow-frame">
                         <div class="row">
                             <div class="col-sm-6">
-                                <!--复核操作控制-->
-                                <!--ko if:(Borrow.IsInspectAgain()==='No'||Borrow.IsInspectAgain()===''||Borrow.IsInspectAgain()===undefined)&&Borrow.Canceled()!=='Yes'-->
-                                <!-- ko if:(Borrow.Closed()==='No' && Borrow.DocStatus()==='Open'&&Borrow.Canceled()==='No') -->
+                                <!-- ko if:(Borrow.Closed()==='No' && Borrow.DocStatus()==='Open'&&Borrow.Canceled()!=='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:saveEvent,enable:isSave">保存</button>
-                                <button type="button" class="btn btn-warning  btn-sm" data-bind="click:DoInspectAgain">复核</button>
-                                <!-- /ko -->
-                                <!-- /ko -->
-                                <!--ko if:Borrow.IsInspectAgain()==='Yes'-->
-                                <!-- ko if:(Borrow.Closed()==='No' && Borrow.DocStatus()==='Open'&&Borrow.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
+                                <!-- ko if:(Borrow.Closed()==='Yes' && Borrow.DocStatus()==='Close'&&Borrow.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
-                                <!--ko if:Borrow.IsInspectAgain()==='Yes'-->
-                                <div class="checkbox-custom checkbox-default">
-                                    <input id="InspectAgainBox2" disabled type="checkbox" checked="checked" />
-                                    <label for="InspectAgainBox2">已复核</label>&nbsp;&nbsp;复核人:<span data-bind="text:Borrow.InspectUserName()"></span>
-                                </div>
-                                <!--/ko-->
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">
                                 <!-- ko if:Borrow.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:Borrow.Canceled()==="No"&&Borrow.IsInspectAgain()==='Yes' -->
+                                <!-- ko if:Borrow.Canceled()==="No" -->
                                 <!-- ko if: (Borrow.Closed()==='No' && Borrow.DocStatus()==='Open')-->
                                 <span class="label label-success label-tag-lg">未完结</span>
                                 <!-- /ko -->

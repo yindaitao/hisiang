@@ -19,8 +19,6 @@
                                 <!--ko if:(Collection.IsInspectAgain()==='No'||Collection.IsInspectAgain()===''||Collection.IsInspectAgain()===undefined)&&Collection.Canceled()!=='Yes'-->
                                 <!-- ko if:(Collection.Closed()==='No' && Collection.DocStatus()==='Open'&&Collection.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:saveEvent,enable:isSave">保存</button>
-                                <button type="button" class="btn btn-warning  btn-sm" data-bind="click:DoInspectAgain">复核</button>
                                 <!-- /ko -->
                                 <!-- /ko -->
                                 <!--ko if:Collection.IsInspectAgain()==='Yes'-->

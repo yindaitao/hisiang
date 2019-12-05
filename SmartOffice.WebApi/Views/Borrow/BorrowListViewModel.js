@@ -345,7 +345,7 @@ define(['Enumerator', 'BorrowModel', 'BorrowViewModel'],
                         var orderList = "";
                         for (var i in self.selectedList()) {
                             var obj = self.selectedList()[i];
-                            if (obj.IsInspectAgain() === "Yes") {
+                            if (obj.Canceled() === "No" && obj.Closed() === "Yes" && obj.DocStatus() === "Close") {
                                 orderList += obj.DocEntry() + ",";
                             }
                         }

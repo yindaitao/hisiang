@@ -294,16 +294,6 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                     }
                 };
 
-                //复核处理
-                self.DoInspectAgain = function () {
-                    app.loading(true);
-                    self.Reimbursement.IsInspectAgain("Yes");
-                    self.Reimbursement.InspectUserId(app.user.userId());
-                    self.Reimbursement.InspectUserName(app.user.userName());
-                    self.Reimbursement.UIStatus("Modify");
-                    self.saveEvent();
-                };
-
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {

@@ -375,17 +375,17 @@ namespace SmartOffice.Models
         /// 工龄
         /// </summary>
         System.Int32?  WorkingAge { get; set; }
-
+        
         /// <summary>
         /// 所属公司Id
         /// </summary>
-        System.String InvCompanyId { get; set; }
-
+        System.String  InvCompanyId { get; set; }
+        
         /// <summary>
-        /// 所属公司
+        /// 记账公司
         /// </summary>
-        System.String InvCompanyName { get; set; }
-
+        System.String  InvCompanyName { get; set; }
+        
         /// <summary>
         /// 部门代码
         /// </summary>
@@ -410,36 +410,6 @@ namespace SmartOffice.Models
         /// 汇报对象
         /// </summary>
         System.String  SuperiorName { get; set; }
-        
-        /// <summary>
-        /// 薪酬生效时间
-        /// </summary>
-        System.DateTime?  PayDate { get; set; }
-        
-        /// <summary>
-        /// 基本工资
-        /// </summary>
-        System.Decimal  BaseWage { get; set; }
-        
-        /// <summary>
-        /// 试用期工资
-        /// </summary>
-        System.Decimal  TrialWage { get; set; }
-        
-        /// <summary>
-        /// 岗位工资
-        /// </summary>
-        System.Decimal  RoleWage { get; set; }
-        
-        /// <summary>
-        /// 绩效工资
-        /// </summary>
-        System.Decimal  PerformanceWage { get; set; }
-        
-        /// <summary>
-        /// 纳税标准
-        /// </summary>
-        System.Decimal  TaxesValue { get; set; }
         
         /// <summary>
         /// 开户行
@@ -468,6 +438,11 @@ namespace SmartOffice.Models
         /// 工作经历集合
         /// </summary>
         IEmployeeWorkingLines EmployeeWorkingLines { get; }
+		
+        /// <summary>
+        /// 薪资情况集合
+        /// </summary>
+        IEmployeeSalarys EmployeeSalarys { get; }
 		
         #endregion
     }

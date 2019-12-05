@@ -299,7 +299,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                         var orderList = "";
                         for (var i in self.selectedList()) {
                             var reimbursement = self.selectedList()[i];
-                            if (reimbursement.IsInspectAgain() === "Yes") {
+                            if (reimbursement.Canceled() === "No" && reimbursement.Closed() === "Yes" && reimbursement.DocStatus() === "Close") {
                                 orderList += reimbursement.DocEntry() + ",";
                             }
                         }

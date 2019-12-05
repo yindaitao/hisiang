@@ -39,6 +39,9 @@ define(['Enumerator', 'EmployeeModel'],
             ////列表2(工作)
             self.EmployeeLineGridView1 = new MagicBox.GridView();
 
+            ////列表3(薪资)
+            self.EmployeeSalaryItemGridView = new MagicBox.GridView();
+
             var flagData = ko.observable(false);
 
             //ViewModel初始化
@@ -85,11 +88,22 @@ define(['Enumerator', 'EmployeeModel'],
                             models: self.Employee.EmployeeWorkingLines,
                         });
 
+                        //gridView 初始化
+                        self.EmployeeSalaryItemGridView.initializer({
+                            objectName: "EmployeeSalaryItemGridView",
+                            tableId: self.modelId + "-SalaryItem-gridview1",
+                            isNavigator: false,
+                            model: myModel.EmployeeSalaryItem,
+                            models: self.Employee.EmployeeSalarys,
+                        });
+
 
                         //gridView 加载数据状态
                         ko.computed(function () {
-                            var State = self.EmployeeLineGridView.loading();
-                            if (flagData() === true && State === false) {
+                            var State1 = self.EmployeeLineGridView.loading();
+                            var State2 = self.EmployeeLineGridView1.loading();
+                            var State3 = self.EmployeeSalaryItemGridView.loading();
+                            if (flagData() === true && State1 === false && State2 === false && State3 === false) {
                                 app.loading(false);
                             }
                             else {
@@ -189,8 +203,16 @@ define(['Enumerator', 'EmployeeModel'],
                             return false;
                         }
                         //子对象删除行处理
-                        DeleteDataList.forEach(function (line) {
+                        DeleteDataList1.forEach(function (line) {
                             self.Employee.EmployeeEduLines().push(line);
+                        });
+                        //子对象删除行处理
+                        DeleteDataList2.forEach(function (line) {
+                            self.Employee.EmployeeWorkingLines().push(line);
+                        });
+                        //子对象删除行处理
+                        DeleteDataList3.forEach(function (line) {
+                            self.Employee.EmployeeSalarys().push(line);
                         });
 
 
@@ -241,8 +263,6 @@ define(['Enumerator', 'EmployeeModel'],
 
                     //添加行
                     self.newLineEvent = function () {
-                        console.log("1111111");
-                        //console.log(self.EmployeeLineGridView.addRow());
                         try {
                             self.EmployeeLineGridView.addRow({
                                 EmployeeId: self.Employee.EmployeeId(),
@@ -288,19 +308,18 @@ define(['Enumerator', 'EmployeeModel'],
                     };
                 }
 
+                //gridview2（工作经历）
                 {
                     //被删除行的集合
-                    var DeleteDataList1 = [];
+                    var DeleteDataList2 = [];
 
                     //添加行
                     self.newLineEvent1 = function () {
-                        console.log("1111111");
-                        //console.log(self.EmployeeLineGridView.addRow());
                         try {
                             self.EmployeeLineGridView1.addRow({
                                 EmployeeId: self.Employee.EmployeeId(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList1)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList1)),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList2)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList2)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -320,12 +339,53 @@ define(['Enumerator', 'EmployeeModel'],
                             //新添加的行可以直接删除，不需要传到后台
                             if (line.UIStatus() !== "New") {
                                 line.UIStatus("Delete");
-                                DeleteDataList1.push(line);
+                                DeleteDataList2.push(line);
                                 self.Employee.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.EmployeeLineGridView1
-                                .deleteRow();
+                            self.EmployeeLineGridView1.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+                //gridview3（薪资）
+                {
+                    //被删除行的集合
+                    var DeleteDataList3 = [];
+
+                    //添加行
+                    self.newLineEventSalary = function () {
+                        try {
+                            self.EmployeeSalaryItemGridView.addRow({
+                                EmployeeId: self.Employee.EmployeeId(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList3)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList3)),
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+
+                    //删除行
+                    self.deleteLineEventSalary = function () {
+                        try {
+                            var line = self.EmployeeSalaryItemGridView.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList3.push(line);
+                                self.Employee.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.EmployeeSalaryItemGridView.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
@@ -442,7 +502,6 @@ define(['Enumerator', 'EmployeeModel'],
                         }
                     }
                 }
-
 
                 /////////////汇报对象/////////////////////////////////////////////////////////
                 {

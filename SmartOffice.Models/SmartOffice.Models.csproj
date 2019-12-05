@@ -129,11 +129,15 @@
     <Compile Include="Employee\Employee.cs" />
     <Compile Include="Employee\EmployeeEduLine.cs" />
     <Compile Include="Employee\EmployeeEduLines.cs" />
+    <Compile Include="Employee\EmployeeSalary.cs" />
+    <Compile Include="Employee\EmployeeSalarys.cs" />
     <Compile Include="Employee\EmployeeWorkingLine.cs" />
     <Compile Include="Employee\EmployeeWorkingLines.cs" />
     <Compile Include="Employee\IEmployee.cs" />
     <Compile Include="Employee\IEmployeeEduLine.cs" />
     <Compile Include="Employee\IEmployeeEduLines.cs" />
+    <Compile Include="Employee\IEmployeeSalary.cs" />
+    <Compile Include="Employee\IEmployeeSalarys.cs" />
     <Compile Include="Employee\IEmployeeWorkingLine.cs" />
     <Compile Include="Employee\IEmployeeWorkingLines.cs" />
     <Compile Include="ExtraWork\ExtraWork.cs" />

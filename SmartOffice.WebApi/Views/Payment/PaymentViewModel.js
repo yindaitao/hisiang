@@ -284,16 +284,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                     }
                 };
 
-                //复核处理
-                self.DoInspectAgain = function () {
-                    app.loading(true);
-                    self.Payment.IsInspectAgain("Yes");
-                    self.Payment.InspectUserId(app.user.userId());
-                    self.Payment.InspectUserName(app.user.userName());
-                    self.Payment.UIStatus("Modify");
-                    self.saveEvent();
-                };
-
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {

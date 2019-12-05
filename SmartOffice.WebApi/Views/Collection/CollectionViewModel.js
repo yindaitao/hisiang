@@ -231,16 +231,6 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     }
                 };
 
-                //复核处理
-                self.DoInspectAgain = function () {
-                    app.loading(true);
-                    self.Collection.IsInspectAgain("Yes");
-                    self.Collection.InspectUserId(app.user.userId());
-                    self.Collection.InspectUserName(app.user.userName());
-                    self.Collection.UIStatus("Modify");
-                    self.saveEvent();
-                };
-
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {

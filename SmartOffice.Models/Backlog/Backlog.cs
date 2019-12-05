@@ -135,17 +135,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 是否复核
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsInspectAgain", DbType = typeof(String), DefaultValue = "N")]
-        public String IsInspectAgain//Enumerator.emIsRepaymentBorrow
-        {
-            get { return this.GetPropertyValue<String>("IsInspectAgain"); }
-            set { this.SetPropertyValue<String>("IsInspectAgain", value); }
-        }
-        
-        /// <summary>
         /// 最终状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

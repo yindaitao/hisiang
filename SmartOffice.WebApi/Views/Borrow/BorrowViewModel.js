@@ -211,24 +211,7 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                         app.message(e);
                     }
                 };
-
-                //复核处理
-                self.DoInspectAgain = function (arg1, arg2, arg3) {
-                    console.log(arg1);
-                    console.log(arg2);
-                    console.log(arg3);
-                    app.message("确定复核?", "YesNo", function (result) {
-                        if (result) {
-                            app.loading(true);
-                            self.Borrow.IsInspectAgain("Yes");
-                            self.Borrow.InspectUserId(app.user.userId());
-                            self.Borrow.InspectUserName(app.user.userName());
-                            self.Borrow.UIStatus("Modify");
-                            self.saveEvent();
-                        }
-                    });
-                };
-
+                
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {

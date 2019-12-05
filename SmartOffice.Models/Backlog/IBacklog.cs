@@ -62,11 +62,6 @@ namespace SmartOffice.Models
         System.String  OrganizationName { get; set; }
 
         /// <summary>
-        /// 是否复核
-        /// </summary>
-        String IsInspectAgain { get; set; }
-
-        /// <summary>
         /// 最终状态
         /// </summary>
         String FinalState { get; set; }

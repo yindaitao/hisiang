@@ -152,21 +152,6 @@ namespace SmartOffice.Models
         System.Int32? BaseEntry { get; set; }
 
         /// <summary>
-        /// 是否复核
-        /// </summary>
-        Enumerator.emYesOrNo IsInspectAgain { get; set; }
-
-        /// <summary>
-        /// 复核人Id
-        /// </summary>
-        System.Int32? InspectUserId { get; set; }
-
-        /// <summary>
-        /// 复核人名称
-        /// </summary>
-        System.String InspectUserName { get; set; }
-
-        /// <summary>
         /// 支付方式
         /// </summary>
         Enumerator.emPaymentType? PaymentType { get; set; }
