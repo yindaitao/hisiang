@@ -700,51 +700,6 @@ define([], function () {
 				}
 			}, self.BaseEntry);
 			
-			//是否复核
-			self.IsInspectAgain = ko.observable(entity.IsInspectAgain);
-			self.IsInspectAgain.subscribe(function (oldValue) {
-				//todo
-			}, self.IsInspectAgain, "beforeChange");
-			self.IsInspectAgain.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.IsInspectAgain);
-			
-			//复核人Id
-			self.InspectUserId = ko.observable(entity.InspectUserId);
-			self.InspectUserId.subscribe(function (oldValue) {
-				//todo
-			}, self.InspectUserId, "beforeChange");
-			self.InspectUserId.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.InspectUserId);
-			
-			//复核人名称
-			self.InspectUserName = ko.observable(entity.InspectUserName);
-			self.InspectUserName.subscribe(function (oldValue) {
-				//todo
-			}, self.InspectUserName, "beforeChange");
-			self.InspectUserName.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.InspectUserName);
-			
 			//支付方式
 			self.CollectionType = ko.observable(entity.CollectionType);
 			self.CollectionType.subscribe(function (oldValue) {

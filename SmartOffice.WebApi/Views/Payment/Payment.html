@@ -16,30 +16,22 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
-                                <!--ko if:(Payment.IsInspectAgain()==='No'||Payment.IsInspectAgain()===''||Payment.IsInspectAgain()===undefined)&&Payment.Canceled()!=='Yes'-->
+                                <!--ko if:Payment.Canceled()!=='Yes' -->
                                 <!-- ko if:(Payment.Closed()==='No' && Payment.DocStatus()==='Open'&&Payment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <!-- /ko -->
-                                <!-- /ko -->
-                                <!--ko if:Payment.IsInspectAgain()==='Yes'-->
-                                <!-- ko if:(Payment.Closed()==='No' && Payment.DocStatus()==='Open'&&Payment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
+                                <!-- ko if:(Payment.Closed()==='Yes' && Payment.DocStatus()==='Close'&&Payment.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:jouranlAccountEvent">凭证</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
-                                <!--ko if:Payment.IsInspectAgain()==='Yes'-->
-                                <div class="checkbox-custom checkbox-default">
-                                    <input id="InspectAgainBox2" disabled type="checkbox" checked="checked" />
-                                    <label for="InspectAgainBox2">已复核</label>&nbsp;&nbsp;复核人:<span data-bind="text:Payment.InspectUserName()"></span>
-                                </div>
-                                <!--/ko-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>                                
+                                <!-- /ko -->
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">
                                 <!-- ko if:Payment.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:Payment.Canceled()==="No"&&Payment.IsInspectAgain()==='Yes' -->
+                                <!-- ko if:Payment.Canceled()==="No" -->
                                 <!-- ko if: (Payment.Closed()==='No' && Payment.DocStatus()==='Open')-->
                                 <span class="label label-success label-tag-lg">未完结</span>
                                 <!-- /ko -->
