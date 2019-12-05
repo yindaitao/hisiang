@@ -145,9 +145,7 @@
                                             <label class="control-label">需支付金额</label>
                                         </div>
                                         <div class="col-sm-7">
-
-
-                                            <input class="form-control input-text input-xs" type="number" placeholder="需支付金额" data-bind="value:PaymentRequest.Amount,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs" type="number" disabled="disabled" placeholder="需支付金额" data-bind="value:PaymentRequest.Amount,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                     <div class="row">
@@ -271,6 +269,16 @@
                                                         <div class="col-sm-3">
                                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent3">添加行</button>
                                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent3">删除行</button>
+                                                        </div>
+                                                        <div class="col-sm-5">
+                                                            <my-buttonfile id="HtmlStringTemplate-upload"
+                                                                           params="element:'HtmlStringTemplate-upload'
+                                                                           ,title:'导入数据'
+                                                                           ,gridViewId:'HtmlStringTemplate-gridview3'
+                                                                           ,successCallback:excelImportToGridView3Event" style="display:inline-block">
+                                                                上传附件
+                                                            </my-buttonfile>
+                                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
                                                         </div>
                                                         <div class="col-sm-4">
                                                             <div class="input-group">

@@ -689,7 +689,32 @@ define(['Enumerator', 'CollectionRequestModel'],
                                     
                                     obj.BPCode(selectedData.BPCode);
                                     obj.BPName(selectedData.BPName);
-                                    
+                                    var cri = {
+                                        type: "Search",
+                                        Parameter: {
+                                            RowsPerPage: 1,
+                                            PageIndex: 1,
+                                            Conditions: [
+                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                            ],
+                                        },
+                                    };
+
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                        if (res.RecordCount >= 1) {
+                                            obj.Bank(res.data[0].Bank);
+                                            obj.AccountName(res.data[0].AccountName);
+                                            obj.AccountCode(res.data[0].AccountCode);
+                                            obj.Currency(res.data[0].Currency);
+                                        } else {
+                                            obj.Bank(null);
+                                            obj.AccountName(null);
+                                            obj.AccountCode(null);
+                                            obj.Currency(null);
+                                        }
+                                    }, function (error) {
+                                        app.message(error);
+                                    });
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
@@ -729,12 +754,38 @@ define(['Enumerator', 'CollectionRequestModel'],
                                     Conditions: conditions
                                 }
                             };
-                            var response = Common.Utilities.ajaxAsync("api/Contract/GetRecords", criteria);
+                            var response = Common.Utilities.ajaxAsync("api/BusinessPartner/GetRecords", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
                                     
                                     obj.BPCode(response.data[0].BPCode);
                                     obj.BPName(response.data[0].BPName);
+                                    var cri = {
+                                        type: "Search",
+                                        Parameter: {
+                                            RowsPerPage: 1,
+                                            PageIndex: 1,
+                                            Conditions: [
+                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: obj.BPCode(), Relationship: "AND" },
+                                            ],
+                                        },
+                                    };
+
+                                    Common.Utilities.ajax("api/BusinessPartner/GetBusinessPartnerAccounts", JSON.stringify(cri), function (res) {
+                                        if (res.RecordCount >= 1) {
+                                            obj.Bank(res.data[0].Bank);
+                                            obj.AccountName(res.data[0].AccountName);
+                                            obj.AccountCode(res.data[0].AccountCode);
+                                            obj.Currency(res.data[0].Currency);
+                                        } else {
+                                            obj.Bank(null);
+                                            obj.AccountName(null);
+                                            obj.AccountCode(null);
+                                            obj.Currency(null);
+                                        }
+                                    }, function (error) {
+                                        app.message(error);
+                                    });
                                     
                                 } else {
                                     self.selectBusinessNameEvent(obj, conditions);
