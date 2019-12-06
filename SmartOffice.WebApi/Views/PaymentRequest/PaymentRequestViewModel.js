@@ -298,6 +298,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
+                        debugger
+                        var isNull = false;
                         app.loading(true);
                         //保存前验证
                         {
@@ -353,27 +355,11 @@ define(['Enumerator', 'PaymentRequestModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.PaymentRequest.amountTotal() !== self.PaymentRequest.Amount()) {
+                        if (self.sum.amountTotal() !== self.PaymentRequest.Amount()) {
                             app.message("分摊总金额 ！= 需支付金额");
                             return false;
                         }
-                        //验证明细表格是否有其他（费用名称）
-                        {
-                            var ReimbursementType = "";
-                            ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestLines(), function (item, index) {
-                                if (index === 0) {
-                                    ReimbursementType = item.ReimbursementTypeCode();
-                                }
-                                if (ReimbursementType !== item.ReimbursementTypeCode()) {
-                                    app.message("费用明细不允许选择多种费用名称");
-                                    isNull = true;
-                                    return false;
-                                }
-                            });
-                            if (isNull) {
-                                return false;
-                            }
-                        }
+                      
                         self.DoSave();
                     } catch (e) {
                         app.message(e);
@@ -382,6 +368,7 @@ define(['Enumerator', 'PaymentRequestModel'],
 
                 //执行保存
                 self.DoSave = function () {
+                    debugger
 
                     //子对象删除行处理
                     DeleteDataList3.forEach(function (line) {
