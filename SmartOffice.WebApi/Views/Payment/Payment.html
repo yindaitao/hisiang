@@ -257,7 +257,8 @@
                                                                         ,bindField:Payment.BankName
                                                                         ,bindTitle:'受理账户'
                                                                         ,selectEvent:selectedBankNameEvent.bind(null,null)
-                                                                        ,changedEvent:changeBankNameEvent"></my-inputselectbox>
+                                                                        ,changedEvent:changeBankNameEvent
+                                                                        ,enable:OrderDisable()===false"></my-inputselectbox>
                                                 </div>
                                             </div>
                                         </div>

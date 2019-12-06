@@ -173,7 +173,6 @@
                                             <input class="form-control input-text input-xs" type="number" placeholder="金额" data-bind="value:CollectionRequest.Amount,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
-                                    <!-- ko if:CollectionRequest.Amount() > 0 -->
                                     <div class="row">
                                         <div class="col-sm-3">
                                             <label class="control-label">付款公司</label>
@@ -184,7 +183,8 @@
                                            ,bindField:CollectionRequest.BPName
                                            ,bindTitle:'付款公司'
                                            ,selectEvent:selectBusinessNameEvent.bind(CollectionRequest,CollectionRequest,null)
-                                           ,changedEvent:changeBusinessNameEvent.bind(CollectionRequest,CollectionRequest)">
+                                           ,changedEvent:changeBusinessNameEvent.bind(CollectionRequest,CollectionRequest)
+                                           ,enable:OrderDisable()===false">
                                                 </my-inputselectbox>
                                             </div>
                                         </div>
@@ -227,36 +227,34 @@
                                             <input class="form-control input-xs" type="text" placeholder="币种" data-bind="value:CollectionRequest.Currency,valueUpdate:'afterkeydown'">
                                         </div>
                                     </div>
-                                    <!-- /ko -->
                                 </div>
                             </div>
 
                             <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">备注</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="col-sm-12">
+                                            <textarea class="form-control input-xs" rows="4" placeholder="备注" data-bind="value:CollectionRequest.Remarks"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="col-sm-4">
-                                    <div class="col-sm-8 col-sm-offset-2">
-                                        <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(CollectionRequest.Attachments())"
-                                                   params="element:'HtmlStringTemplate-upload'
+                                   <div class="col-sm-5 col-sm-offset-1">
+                                            <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(CollectionRequest.Attachments())"
+                                                       params="element:'HtmlStringTemplate-upload'
                                                                                 ,title:'支付水单'
                                                                                 ,autoClosedUploadForm:true
                                                                                 ,successCallback:uploadComplatedEvent">
-                                        </my-upload>
+                                            </my-upload>
 
-                                        <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'
+                                            <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'
                                                                 ,visible:Common.Utilities.isEmpty(CollectionRequest.Attachments())===false}"
-                                                      params="element:'HtmlStringTemplate-imgshow'
+                                                          params="element:'HtmlStringTemplate-imgshow'
                                                                 ,bindField:CollectionRequest.Attachments"></my-imageshow>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label">备注</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <div class="col-sm-12">
-                                        <textarea class="form-control input-xs" rows="4" placeholder="备注" data-bind="value:CollectionRequest.Remarks"></textarea>
-                                    </div>
+                                        </div>
                                 </div>
                             </div>
 

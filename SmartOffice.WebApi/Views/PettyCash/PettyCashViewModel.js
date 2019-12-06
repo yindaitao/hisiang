@@ -227,6 +227,26 @@ define(['Enumerator', 'UserModel', 'PettyCashModel', 'PettyCashDetailsModel', 'P
                                     baseObject: { DocEntry: value.BaseEntry, OpenAmount: self.PettyCash.Balance }
                                 };
                                 break;
+                            case "Payment":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Payment",
+                                    BusinessObjectType: requirejs("PaymentViewModel"),
+                                    html: "Views/Payment/Payment.html",
+                                    baseObject: { DocEntry: value.BaseEntry, OpenAmount: self.PettyCash.Balance }
+                                };
+                                break;
+                            case "Collection":
+                                args = {
+                                    app: app,
+                                    Method: "Search",
+                                    BusinessObjectName: "Collection",
+                                    BusinessObjectType: requirejs("CollectionViewModel"),
+                                    html: "Views/Collection/Collection.html",
+                                    baseObject: { DocEntry: value.BaseEntry, OpenAmount: self.PettyCash.Balance }
+                                };
+                                break;
                             default:
                         }
                         Common.Utilities.show(args);
