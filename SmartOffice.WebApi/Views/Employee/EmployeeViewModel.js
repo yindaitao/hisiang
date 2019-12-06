@@ -91,7 +91,7 @@ define(['Enumerator', 'EmployeeModel'],
                         //gridView 初始化
                         self.EmployeeSalaryItemGridView.initializer({
                             objectName: "EmployeeSalaryItemGridView",
-                            tableId: self.modelId + "-SalaryItem-gridview1",
+                            tableId: self.modelId + "-SalaryItem-gridview",
                             isNavigator: false,
                             model: myModel.EmployeeSalaryItem,
                             models: self.Employee.EmployeeSalarys,

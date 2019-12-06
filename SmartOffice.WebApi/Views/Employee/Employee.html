@@ -1173,30 +1173,50 @@
                                 <div id="HtmlStringTemplate-tabinfo-6" class="tab-pane fade">
                                     <div class="panel-tab">
                                         <div class="row">
-                                            <div class="col-md-4">
-                                                <div class="col-sm-4">
+                                            <div class="col-md-5">
+                                                <div class="col-sm-2">
                                                     <label class="control-label">卡号</label>
                                                 </div>
-                                                <div class="col-sm-7">
+                                                <div class="col-sm-9">
                                                     <input class="form-control input-text input-xs" type="text" placeholder="卡号" data-bind="value:Employee.BankCard,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
-                                            <div class="col-md-4">
-                                                <div class="col-sm-4">
+                                            <div class="col-md-5">
+                                                <div class="col-sm-2">
                                                     <label class="control-label">开户行</label>
                                                 </div>
-                                                <div class="col-sm-7">
+                                                <div class="col-sm-9">
                                                     <input class="form-control input-text input-xs" type="text" placeholder="开户行" data-bind="value:Employee.BankName,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
-
+                                            <div class="col-sm-2">
+                                                <div data-bind="visible:Common.Utilities.isEmpty(Employee.BankCardAttachment())">
+                                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload'},visible:Common.Utilities.isEmpty(Employee.BankCardAttachment())"
+                                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'卡片'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:bankDebitUploadComplatedEvent">
+                                                    </my-upload>
+                                                </div>
+                                                <div data-bind="visible:Common.Utilities.isEmpty(Employee.BankCardAttachment())===false">
+                                                    <div class="col-sm-3 text-right">
+                                                        <label class="control-label">卡片</label>
+                                                    </div>
+                                                    <div class="col-sm-5 Bankreceipt">
+                                                        <my-imageshow data-bind="attr:{id:'HtmlStringTemplate-imgshow'},visible:Common.Utilities.isEmpty(Employee.BankCardAttachment())===false"
+                                                                      params="element:'HtmlStringTemplate-imgshow'
+                                                                ,bindField:Employee.BankCardAttachment">
+                                                        </my-imageshow>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
+                                        <hr />
                                         <div class="row">
                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEventSalary">添加行</button>
                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEventSalary">删除行</button>
 
                                         </div>
-                                        <hr />
                                         <div id="HtmlStringTemplate-SalaryItem-gridview" class="EmployeeLines-gridview">
                                             <table>
                                                 <thead>
