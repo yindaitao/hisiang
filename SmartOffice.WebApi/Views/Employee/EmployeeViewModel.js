@@ -391,6 +391,18 @@ define(['Enumerator', 'EmployeeModel'],
                         }
                     }
                 }
+
+
+
+                //银行水单上传文件
+                self.bankCardUploadComplatedEvent = function (fileObject) {
+                    try {
+                        self.Employee.BankCardAttachment(fileObject[0].filePath);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
             }
 
             //漏斗选择器

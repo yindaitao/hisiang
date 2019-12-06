@@ -15,7 +15,7 @@
                     <div class="Borrow-frame">
                         <div class="row">
                             <div class="col-sm-6">
-                                <!-- ko if:(Borrow.Closed()==='No' && Borrow.DocStatus()==='Open'&&Borrow.Canceled()!=='No') -->
+                                <!-- ko if:(Borrow.Closed()==='No' && Borrow.DocStatus()==='Open'&&Borrow.Canceled()!=='Yes') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
