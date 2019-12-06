@@ -163,6 +163,9 @@ define(['Enumerator', 'PaymentRequestModel'],
 
                             //分摊明细
                             var rc = 0;
+                            var avgAmount = (self.PaymentRequest.Amount() / rc).Digits2();
+                            var sumAvgAmount = 0.0;
+                            var index = 0;
                             for (var i in self.PaymentRequest.PaymentRequestDividingLines()) {
                                 var line = self.PaymentRequest.PaymentRequestDividingLines()[i];
 
@@ -173,9 +176,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     rc++;
                                 }
                             }
-                            var avgAmount = (self.PaymentRequest.Amount() / rc).Digits2();
-                            var sumAvgAmount = 0.0;
-                            var index = 0;
                             for (var j in self.PaymentRequest.PaymentRequestDividingLines()) {
                                 var line1 = self.PaymentRequest.PaymentRequestDividingLines()[j];
 
@@ -198,8 +198,13 @@ define(['Enumerator', 'PaymentRequestModel'],
                             //记录状态
                             var uiStatus = self.PaymentRequest.UIStatus();
                             var status = self.PaymentRequest.Status();
-
-                            self.PaymentRequest.Amount(self.sum.amountTotal().Digits2());
+                            if (!Common.Utilities.isEmpty(self.PaymentRequest.ReimbursementType())) {
+                                if (self.PaymentRequest.ReimbursementType() === 'Share' || self.PaymentRequest.ReimbursementType() === 'Other') {
+                                    self.PaymentRequest.Amount(self.sum.amountTotal().Digits2());
+                                } else {
+                                    self.PaymentRequest.Amount(self.PaymentRequest.Amount());
+                                }
+                            }
 
                             //回写状态
                             self.PaymentRequest.UIStatus(uiStatus);
@@ -296,12 +301,16 @@ define(['Enumerator', 'PaymentRequestModel'],
                         app.loading(true);
                         //保存前验证
                         {
-                                if (self.PaymentRequest.ReimbursementType() === "Share") {
+                            if (self.PaymentRequest.ReimbursementType() === "Share" || self.PaymentRequest.ReimbursementType() === 'Other') {
                                 if (Common.Utilities.isEmpty(self.PaymentRequest.ShareType())) {
                                     app.message("请选择分摊类型");
                                     return false;
                                 }
-                            }             
+                                if (self.PaymentRequest.PaymentRequestDividingLines().length <= 0) {
+                                    app.message("请添加分摊明细");
+                                    return false;
+                                }
+                            }          
                             if (Common.Utilities.isEmpty(self.PaymentRequest.PayType())) {
                                 app.message("请选择支付方式");
                                 return false;
@@ -319,14 +328,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 app.message("请选择所属部门");
                                 return false;
                             }
-                            if (self.PaymentRequest.ReimbursementType() === "Share") {
-                                if (self.PaymentRequest.PaymentRequestDividingLines().length <= 0) {
-                                    app.message("请添加分摊明细");
-                                    return false;
-                                }
-                            }
                         }
-                        
                         //验证明细内容-分摊明细
                         {
                             ko.utils.arrayForEach(self.PaymentRequest.PaymentRequestDividingLines(), function (data, index) {
@@ -345,15 +347,15 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     isNull = true;
                                     return false;
                                 }
-                                //分摊总金额是否等于报销总金额
-                                if (self.PaymentRequest.WriteOffAmount() !== self.PaymentRequest.Amount()) {
-                                    app.message("分摊金额 ！= 需支付金额");
-                                    return false;
-                                }
                             });
                             if (isNull) {
                                 return false;
                             }
+                        }
+                        //分摊总金额是否等于报销总金额
+                        if (self.PaymentRequest.amountTotal() !== self.PaymentRequest.Amount()) {
+                            app.message("分摊总金额 ！= 需支付金额");
+                            return false;
                         }
                         //验证明细表格是否有其他（费用名称）
                         {
@@ -372,7 +374,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 return false;
                             }
                         }
-
                         self.DoSave();
                     } catch (e) {
                         app.message(e);

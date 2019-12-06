@@ -175,7 +175,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ShortName"); }
             set { this.SetPropertyValue<System.String>("ShortName", value); }
         }
-        
+
+        /// <summary>
+        /// 业务伙伴编码
+        /// </summary>
+        [PropertyMapping(FieldName = "BPCode", DbType = typeof(String), IsPrimary = true)]
+        public System.String BPCode
+        {
+            get { return this.GetPropertyValue<System.String>("BPCode"); }
+            set { this.SetPropertyValue<System.String>("BPCode", value); }
+        }
+
+        /// <summary>
+        /// 业务伙伴名称
+        /// </summary>
+        [PropertyMapping(FieldName = "BPName", DbType = typeof(String), IsLink = true, LinkTable = "BusinessPartner", ShowField = "BPName", LeftField = "BPCode", RightField = "BPCode")]
+        public System.String BPName
+        {
+            get { return this.GetPropertyValue<System.String>("BPName"); }
+            set { this.SetPropertyValue<System.String>("BPName", value); }
+        }
+
         /// <summary>
         /// 财务系统类型
         /// </summary>

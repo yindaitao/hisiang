@@ -249,34 +249,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                 self.Payment.FinalState("Finish");
                                 self.Payment.UIStatus("Modify");
                                 self.saveEvent();
-                                Common.Utilities.ajax("api/Payment/AutoReceipt", ko.toJSON(self.Payment),
-                                    //执行成功
-                                    function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            console.log("保存");
-                                            dataloading(response.data.DocEntry);
-                                            if (options.Method === "Search") {
-                                                if (options.callback) {
-                                                    options.callback();
-                                                }
-                                            }
-                                            else {
-                                                options.Models.splice(0, 0, new myModel.Borrow(response.data));
-                                                self.isSave(false);
-                                            }
-                                            console.log("自动生成收款单");
-                                            toastr.success('保存成功!');
-                                            app.loading(false);
-                                        }
-                                        else {
-                                            app.message(response.data);
-                                        }
-                                    },
-                                    //执行错误
-                                    function (e) {
-                                        app.message(e);
-                                    }
-                                );
                             }
                         });
                     } catch (e) {

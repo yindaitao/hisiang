@@ -76,6 +76,17 @@ namespace SmartOffice.BusinessLogic
             con.Relationship = Relationship.AND;
             var searResult1 = parser.Search<IBusinessPartner>(cria);
             var searResult1B = searResult1.BusinessObjects.First();
+
+            var criB = new Criteria();
+            var conl = criB.Conditions.New();
+            con.FieldName = "ACCode";
+            con.ConditionType = emConditionType.FieldValue;
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = Entity.InvCompanyId;
+            con.Relationship = Relationship.AND;
+            var searResult2 = parser.Search<IAccountingCompany>(cria);
+            var searResult1A = searResult2.BusinessObjects.First();
+
             if (searResult1B.BPType == Enumerator.emBPType.BranchOffice)
             {
                 var collection = new Collection();
@@ -84,10 +95,10 @@ namespace SmartOffice.BusinessLogic
                 collection.CreateDate = Convert.ToDateTime(Entity.UpdateDate);
                 collection.CreatorId = Convert.ToInt32(Entity.UpdatorId);
                 collection.DocDate = Entity.DocDate;
-                collection.BPCode = Entity.InvCompanyId;
-                collection.BPName = Entity.InvCompanyName;
-                collection.CompanyId = Entity.InvCompanyId;
-                collection.CompanyName = Entity.InvCompanyName;
+                collection.BPCode = searResult1A.BPCode;
+                collection.BPName = searResult1A.BPName;
+                collection.CompanyId = searResult1B.InvCompanyId;
+                collection.CompanyName = searResult1B.InvCompanyName;
                 collection.Bank = Entity.Bank;
                 collection.AccountName = Entity.AccountName;
                 collection.AccountCode = Entity.AccountCode;

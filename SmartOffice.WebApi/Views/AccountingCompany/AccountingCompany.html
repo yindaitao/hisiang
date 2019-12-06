@@ -42,8 +42,24 @@
                                     </div>
                                     <div class="col-sm-8">
                                         <div class="input-class">
-                                            <select class="form-control input-xs" 
+                                            <select class="form-control input-xs"
                                                     data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code', value:AccountingCompany.Activated"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">收款公司</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(AccountingCompany.BPName())}">
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                           ,bindField:AccountingCompany.BPName
+                                           ,bindTitle:'收款公司'
+                                           ,selectEvent:selectBusinessNameEvent.bind(AccountingCompany,AccountingCompany,null)
+                                           ,changedEvent:changeBusinessNameEvent.bind(AccountingCompany,AccountingCompany)
+                                           ,enable:OrderDisable()===false">
+                                            </my-inputselectbox>
                                         </div>
                                     </div>
                                 </div>
