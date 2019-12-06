@@ -91,7 +91,7 @@ define(['Enumerator', 'EmployeeModel'],
                         //gridView 初始化
                         self.EmployeeSalaryItemGridView.initializer({
                             objectName: "EmployeeSalaryItemGridView",
-                            tableId: self.modelId + "-SalaryItem-gridview1",
+                            tableId: self.modelId + "-SalaryItem-gridview",
                             isNavigator: false,
                             model: myModel.EmployeeSalaryItem,
                             models: self.Employee.EmployeeSalarys,
@@ -391,6 +391,18 @@ define(['Enumerator', 'EmployeeModel'],
                         }
                     }
                 }
+
+
+
+                //银行水单上传文件
+                self.bankCardUploadComplatedEvent = function (fileObject) {
+                    try {
+                        self.Employee.BankCardAttachment(fileObject[0].filePath);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
             }
 
             //漏斗选择器
