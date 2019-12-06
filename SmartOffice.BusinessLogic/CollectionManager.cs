@@ -59,6 +59,7 @@ namespace SmartOffice.BusinessLogic
             return GetRecordsForCurrentUser(cri, currentUserId);
         }
 
+
         /// <summary>
         /// 作废、完结操作
         /// </summary>
@@ -109,7 +110,13 @@ namespace SmartOffice.BusinessLogic
                     requestEntity.Attachments = Entity.Attachments;
                     requestEntity.FinalState = Enumerator.emFinalState.Finish;
                     requestEntity.PayDate = Entity.PayDate;
-                    if (Entity.CollectionType == null) throw new Exception("请选择从哪个账户支付");
+                    #region 使用备用金
+                    if (Entity.CollectionType == null) throw new Exception("请选择哪个账户收款");
+                    if (Entity.CollectionType == Enumerator.emCollectionType.OtherCash)
+                    {
+                        PettyCashIn(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Remarks);
+                    }
+                    #endregion
                 }
                 #endregion
                 var secResult = parser.Save<ICollectionRequest>(requestEntity);

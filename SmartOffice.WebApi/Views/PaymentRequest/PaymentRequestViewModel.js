@@ -350,10 +350,14 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 return false;
                             }
                         }
-                        //分摊总金额是否等于报销总金额
-                        if (self.PaymentRequest.WriteOffAmount() !== self.PaymentRequest.Amount()) {
-                            app.message("分摊金额 ！= 需支付金额");
-                            return false;
+                        if (PaymentRequest.ReimbursementType() === 'Share' || PaymentRequest.ReimbursementType() === 'Other') {
+                            //分摊总金额是否等于报销总金额
+                            if (self.PaymentRequest.WriteOffAmount() !== self.PaymentRequest.Amount()) {
+                                app.message("分摊金额 ！= 需支付金额");
+                                return false;
+                            }
+                        } else {
+                            self.PaymentRequest.Amount = self.PaymentRequest.Amount;
                         }
                         //验证明细表格是否有其他（费用名称）
                         {
