@@ -49,6 +49,15 @@
       </Field>
       <Field Name="Formula" Description="公式" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
+      <Field Name="IsEmployeeSalary" Description="关联员工薪资信息" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="ESFieldCode" Description="员工薪资字段代码" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="ESFieldName" Description="员工薪资字段名称" DbType="nvarchar(200)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
       <Field Name="IsVisible" Description="是否可见" DbType="char" PSize="1" SSize="" DefaultValue="Y" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>

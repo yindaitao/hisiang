@@ -920,7 +920,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 汇报对象
         /// </summary>
-        [PropertyMapping(FieldName = "SuperiorName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeeId", RightField = "SuperiorId")]
+        [PropertyMapping(FieldName = "SuperiorName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "SuperiorId", RightField = "EmployeeId")]
         public System.String SuperiorName
         {
             get { return this.GetPropertyValue<System.String>("SuperiorName"); }
