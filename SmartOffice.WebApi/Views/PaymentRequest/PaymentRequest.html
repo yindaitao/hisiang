@@ -206,7 +206,8 @@
                                            ,bindField:PaymentRequest.BPName
                                            ,bindTitle:'收款公司'
                                            ,selectEvent:selectBusinessNameEvent.bind(PaymentRequest,PaymentRequest,null)
-                                           ,changedEvent:changeBusinessNameEvent.bind(PaymentRequest,PaymentRequest)">
+                                           ,changedEvent:changeBusinessNameEvent.bind(PaymentRequest,PaymentRequest)
+                                           ,enable:OrderDisable()===false">
                                                 </my-inputselectbox>
                                             </div>
                                         </div>
