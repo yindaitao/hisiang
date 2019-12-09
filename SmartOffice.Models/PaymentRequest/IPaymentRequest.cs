@@ -22,6 +22,11 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
+        /// 最终状态
+        /// </summary>
+        Enumerator.emFinalState  FinalState { get; set; }
+        
+        /// <summary>
         /// 审批次数
         /// </summary>
         System.Int32?  ApprovalCount { get; set; }
@@ -35,14 +40,9 @@ namespace SmartOffice.Models
         /// 付费的客户公司
         /// </summary>
         System.String  CompanyName { get; set; }
-
+        
         /// <summary>
-        /// 最终状态
-        /// </summary>
-        Enumerator.emFinalState FinalState { get; set; }
-
-        /// <summary>
-        /// 付款日期
+        /// 最晚付款日期
         /// </summary>
         System.DateTime  DocDate { get; set; }
         
@@ -125,6 +125,16 @@ namespace SmartOffice.Models
         /// 支付方式
         /// </summary>
         Enumerator.emPayType  PayType { get; set; }
+        
+        /// <summary>
+        /// 是否需要开票
+        /// </summary>
+        Enumerator.emYesOrNo  Invoice { get; set; }
+        
+        /// <summary>
+        /// 是否先票后款
+        /// </summary>
+        Enumerator.emYesOrNo InvoiceFirst { get; set; }
         
         /// <summary>
         /// 需支付金额

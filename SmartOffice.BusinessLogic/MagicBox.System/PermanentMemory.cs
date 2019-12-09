@@ -519,6 +519,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.Currency = request.Currency;
                                     newObj.InvCompanyId = request.InvCompanyId;
                                     newObj.InvOrganizationCode = request.InvOrganizationCode;
+                                    newObj.Invoice = request.Invoice;
                                     foreach (var oldLine in request.CollectionRequestLines)
                                     {
                                         var newLine = newObj.CollectionLines.New();

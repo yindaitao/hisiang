@@ -33,7 +33,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
             //收款核销
             self.Collection = new myModel.Collection({});
 
-            //列表1【分摊明细】
+            //列表1【发票信息】
             self.CollectionLineGridView = new MagicBox.GridView();
 
             //借款余额
@@ -60,7 +60,17 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-
+                    //gridView 初始化
+                    {
+                        //gridView1 初始化【发票信息】
+                        self.CollectionLineGridView.initializer({
+                            objectName: "CollectionLineGridView",
+                            tableId: self.modelId + "-gridview",
+                            isNavigator: false,
+                            model: myModel.CollectionLine,
+                            models: self.Collection.CollectionLines,
+                        });
+                    }
 
                     /*-------------------------------------------------------------*/
 
@@ -72,7 +82,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     ko.computed(function () {
                         var State = self.CollectionLineGridView.loading();
                         
-                        if (flagData() === true) {
+                        if (flagData() === true && State === false) {
                             if (self.Collection.Canceled() === "Yes"//单据已取消
                                 || self.Collection.DocStatus() === "Close"//单据已关闭
                             ) {
