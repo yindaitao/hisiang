@@ -110,7 +110,11 @@
     <Compile Include="CollectionRequest\ICollectionRequestLine.cs" />
     <Compile Include="CollectionRequest\ICollectionRequestLines.cs" />
     <Compile Include="Collection\Collection.cs" />
+    <Compile Include="Collection\CollectionLine.cs" />
+    <Compile Include="Collection\CollectionLines.cs" />
     <Compile Include="Collection\ICollection.cs" />
+    <Compile Include="Collection\ICollectionLine.cs" />
+    <Compile Include="Collection\ICollectionLines.cs" />
     <Compile Include="Company\Company.cs" />
     <Compile Include="Company\ICompany.cs" />
     <Compile Include="Contract\Contract.cs" />

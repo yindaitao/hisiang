@@ -265,7 +265,83 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="row" data-bind="visible:Collection.Invoice()==='Yes'">
+                                <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                    <li class="active">
+                                        <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">发票信息</a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+                                    <!--发票信息-->
+                                    <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active">
+                                        <div class="panel-tab">
+                                            <div class="row">
+                                               
+                                                <div id="HtmlStringTemplate-gridview" class="CollectionLines-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="30">#</th>
+                                                                <th width="120">票据日期</th>
+                                                                <th width="80">金额</th>
+                                                                <th width="100">单据张数</th>
+                                                                <th width="180">发票类型</th>
+                                                                <th width="100">附件</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach:Collection.CollectionLines">
+                                                            <tr>
+                                                                <th width="30" data-bind="text:$index()+1"></th>
 
+                                                                <td width="120">
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
+                                                                                 ,bindField:DocDate
+                                                                                 ,bindTitle:'开票日期'
+                                                                                 ,enable:$parent.OrderDisable()===false">
+                                                                    </my-inputdatebox>
+                                                                </td>
+                                                                <td width="80" data-bind="text:Amount" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false"></td>
+                                                                <td width="100" data-bind="text:Count" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false"></td>
+
+                                                                <td width="180">
+                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
+                                                                                   ,bindField:VatName
+                                                                                   ,bindTitle:'发票类型'
+                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false">
+                                                                    </my-inputselectbox>
+                                                                </td>
+                                                                <td width="100">
+                                                                    <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Imgs())"
+                                                                               params="element:'HtmlStringTemplate-upload-'+$index()
+                                                                           ,title:'上传发票'
+                                                                           ,uploadType:'.pdf'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
+                                                                           ,enable:$parent.OrderDisable()===false">
+                                                                    </my-upload>
+                                                                    <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                        <tfoot>
+                                                            <tr>
+                                                                <td colspan="2"></td>
+                                                                <td data-bind="text:sum.costAmountTotal"></td>
+                                                                <td data-bind="text:sum.costQtyTotal"></td>
+                                                                <td colspan="2"></td>
+                                                            </tr>
+                                                        </tfoot>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <hr />
+                            </div>
                             <hr />
                             <div class="row">
                                 <div class="col-sm-5">
@@ -305,39 +381,38 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <div class="col-sm-5">
-                                    <label class="control-label">创建人</label>
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">创建人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Collection.Creator,disable:true">
+                                    </div>
                                 </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Collection.Creator,disable:true">
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
                                 <div class="col-sm-4">
-                                    <label class="control-label">创建时间</label>
+                                    <div class="col-sm-4">
+                                        <label class="control-label">创建时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Collection.CreateDate,disable:true">
+                                    </div>
                                 </div>
-                                <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Collection.CreateDate,disable:true">
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">修改人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Collection.Updator,disable:true">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="col-sm-2">
-                                <div class="col-sm-5">
-                                    <label class="control-label">修改人</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Collection.Updator,disable:true">
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
                                 <div class="col-sm-4">
-                                    <label class="control-label">修改时间</label>
-                                </div>
-                                <div class="col-sm-8">
-                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Collection.UpdateDate,disable:true">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">修改时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Collection.UpdateDate,disable:true">
+                                    </div>
                                 </div>
                             </div>
                         </div>

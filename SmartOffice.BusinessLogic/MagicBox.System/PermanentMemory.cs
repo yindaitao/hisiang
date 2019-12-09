@@ -519,7 +519,18 @@ namespace MagicBox.BusinessLogic
                                     newObj.Currency = request.Currency;
                                     newObj.InvCompanyId = request.InvCompanyId;
                                     newObj.InvOrganizationCode = request.InvOrganizationCode;
-
+                                    foreach (var oldLine in request.CollectionRequestLines)
+                                    {
+                                        var newLine = newObj.CollectionLines.New();
+                                        newLine.LineNum = oldLine.LineNum;
+                                        newLine.Amount = oldLine.Amount;
+                                        newLine.DocDate = oldLine.DocDate;
+                                        newLine.Count = oldLine.Count;
+                                        newLine.VatCode = oldLine.VatCode;
+                                        newLine.VatRate = oldLine.VatRate;
+                                        newLine.ImgName = oldLine.ImgName;
+                                        newLine.Imgs = oldLine.Imgs;
+                                    }
                                     var result = parser.Save<ICollection>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                                     break;
