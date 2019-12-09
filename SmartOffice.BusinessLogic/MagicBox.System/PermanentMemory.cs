@@ -456,6 +456,8 @@ namespace MagicBox.BusinessLogic
                                     newObj.Currency = request.Currency;
                                     newObj.InvCompanyId = request.InvCompanyId;
                                     newObj.InvOrganizationCode = request.InvOrganizationCode;
+                                    newObj.Invoice = request.Invoice;
+                                    newObj.InvoiceFirst = request.InvoiceFirst;
 
                                     foreach (var item in request.PaymentRequestDividingLines)//分摊明细
                                     {
