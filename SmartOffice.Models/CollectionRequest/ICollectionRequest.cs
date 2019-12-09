@@ -42,7 +42,7 @@ namespace SmartOffice.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
-        /// 收款日期
+        /// 单据日期
         /// </summary>
         System.DateTime  DocDate { get; set; }
         
@@ -117,6 +117,11 @@ namespace SmartOffice.Models
         Enumerator.emPayType  PayType { get; set; }
         
         /// <summary>
+        /// 是否开票
+        /// </summary>
+        Enumerator.emYesOrNo  Invoice { get; set; }
+        
+        /// <summary>
         /// 需支付金额
         /// </summary>
         System.Decimal  Amount { get; set; }
@@ -153,6 +158,11 @@ namespace SmartOffice.Models
         
         #endregion
         #region Collection
+		
+        /// <summary>
+        /// 发票信息集合
+        /// </summary>
+        ICollectionRequestLines CollectionRequestLines { get; }
 		
         #endregion
     }

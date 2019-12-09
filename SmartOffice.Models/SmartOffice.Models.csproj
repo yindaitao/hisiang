@@ -104,7 +104,11 @@
     <Compile Include="BusinessTravel\IBusinessTravelRepaymentLine.cs" />
     <Compile Include="BusinessTravel\IBusinessTravelRepaymentLines.cs" />
     <Compile Include="CollectionRequest\CollectionRequest.cs" />
+    <Compile Include="CollectionRequest\CollectionRequestLine.cs" />
+    <Compile Include="CollectionRequest\CollectionRequestLines.cs" />
     <Compile Include="CollectionRequest\ICollectionRequest.cs" />
+    <Compile Include="CollectionRequest\ICollectionRequestLine.cs" />
+    <Compile Include="CollectionRequest\ICollectionRequestLines.cs" />
     <Compile Include="Collection\Collection.cs" />
     <Compile Include="Collection\ICollection.cs" />
     <Compile Include="Company\Company.cs" />
