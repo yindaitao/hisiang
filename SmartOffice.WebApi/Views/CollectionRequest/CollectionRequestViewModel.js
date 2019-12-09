@@ -272,6 +272,36 @@ define(['Enumerator', 'CollectionRequestModel'],
                                 return false;
                             }
                         }
+                        //验证明细内容-报销明细
+                        {
+                            var isNull = false;
+                            $.each(self.CollectionRequest.CollectionRequestLines(), function (index, data) {
+                              
+                                if (Common.Utilities.isEmpty(data.DocDate())) {
+                                    app.message("发票信息,第" + (index + 1) + "行，请选择发票日期");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.Amount())) {
+                                    app.message("发票信息,第" + (index + 1) + "行，请输入金额");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.Count())) {
+                                    app.message("发票信息,第" + (index + 1) + "行，请填写单据数量");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.VatName())) {
+                                    app.message("发票信息,第" + (index + 1) + "行，请选择发票类型");
+                                    isNull = true;
+                                    return false;
+                                }
+                            });
+                            if (isNull) {
+                                return false;
+                            }
+                        }
                         self.DoSave();
                     } catch (e) {
                         app.message(e);
@@ -281,6 +311,10 @@ define(['Enumerator', 'CollectionRequestModel'],
                 //执行保存
                 self.DoSave = function () {
 
+                    //子对象删除行处理
+                    DeleteDataList.forEach(function (line) {
+                        self.CollectionRequest.CollectionRequestLines().push(line);
+                    });
                     var saveUrl = "";
                     if (self.baseFrom() === "approveNote") {
                         saveUrl = "api/CollectionRequest/ApproveingSave";
@@ -340,8 +374,50 @@ define(['Enumerator', 'CollectionRequestModel'],
                         app.message(e);
                     }
                 };
+
+                //gridview(发票信息)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList = [];
+
+                    //添加行
+                    self.newLineEvent = function () {
+                        try {
+                            self.CollectionRequestLineGridView.addRow({
+                                DocEntry: self.CollectionRequest.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.CollectionRequest.CollectionRequestLines().concat(DeleteDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.CollectionRequest.CollectionRequestLines().concat(DeleteDataList)),
+                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent = function () {
+                        try {
+                            var line = self.CollectionRequestLineGridView.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList.push(line);
+                                self.CollectionRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.CollectionRequestLineGridView.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
               
-                //上传文件
+                //上传文件（支付水单）
                 self.uploadComplatedEvent = function (fileObject) {
                     try {
                         console.log(fileObject);
@@ -351,6 +427,16 @@ define(['Enumerator', 'CollectionRequestModel'],
                     }
                 }
 
+                //上传文件（发票）
+                self.uploadComplatedEvent1 = function (line, fileObject) {
+                    try {
+                        var files = "";
+                        line.Imgs(files + fileObject[0].filePath);
+                        line.ImgName(files + fileObject[0].rawFileName);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
 
                 //审批过程
                 self.approveProcessEvent = function () {
@@ -387,6 +473,10 @@ define(['Enumerator', 'CollectionRequestModel'],
                         self.CollectionRequest.ApproveStatus(null);
                         self.CollectionRequest.ApprovalCount(null);
 
+                        for (var i = 0; i < self.CollectionRequest.CollectionRequestLines().length; i++) {
+                            var line = self.CollectionRequest.CollectionRequestLines()[i];
+                            line.UIStatus("New");
+                        }
 
                     } catch (e) {
                         app.message(e);
@@ -1183,6 +1273,8 @@ define(['Enumerator', 'CollectionRequestModel'],
                         }
                     };
                 }
+
+
 
             }
 
