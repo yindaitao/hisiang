@@ -90,7 +90,7 @@
         </ValidDataType>
       </Field>
 
-      <Field Name="Invoice" Description="是否开票" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Invoice" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+      <Field Name="Invoice" Description="是否需要开票" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Invoice" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>
           <ValidValue Name="No" Value="N" Description="否"/>

@@ -47,6 +47,14 @@ namespace SmartOffice.BusinessLogic
         /// <returns></returns>
         public WebApiResponse AutoReceipt(Reimbursement Entity, int currentUserId, BusinessObjectParser parser)
         {
+            if (String.IsNullOrEmpty(Entity.BPCode))
+            {
+                return new WebApiResponse
+                {
+                    RecordCount = 0,
+                    data = "收款公司为空"
+                };
+            }
             var cria = new Criteria();
             var con = cria.Conditions.New();
             con.FieldName = "BPCode";
@@ -187,7 +195,7 @@ namespace SmartOffice.BusinessLogic
                     #endregion
                     //如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单
                     var receResult = AutoReceipt(Entity, currentUserId, parser);
-                    if (receResult.RecordCount <= 0) throw new Exception(receResult.data.ToString());
+                    if (receResult.RecordCount < 0) throw new Exception(receResult.data.ToString());
 
                 }
                 #endregion

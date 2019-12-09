@@ -35,6 +35,8 @@ define(['Enumerator', 'CollectionRequestModel'],
             //收款核销
             self.CollectionRequest = new myModel.CollectionRequest({});
 
+            //列表1【发票信息】
+            self.CollectionRequestLineGridView = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
@@ -61,7 +63,17 @@ define(['Enumerator', 'CollectionRequestModel'],
             self.initialize = function () {
                 try {
 
-                    
+                    //gridView 初始化
+                    {
+                        //gridView1 初始化【发票信息】
+                        self.CollectionRequestLineGridView.initializer({
+                            objectName: "CollectionRequestLineGridView",
+                            tableId: self.modelId + "-gridview",
+                            isNavigator: false,
+                            model: myModel.CollectionRequestLine,
+                            models: self.CollectionRequest.CollectionRequestLines,
+                        });
+                    }
                     /*-------------------------------------------------------------*/
 
                     //初始化数据
@@ -94,8 +106,8 @@ define(['Enumerator', 'CollectionRequestModel'],
                     }
                     //gridView 加载数据状态
                     ko.computed(function () {
-
-                        if (flagData() === true && borrowBalanceflagData() === true) {
+                        var State = self.CollectionRequestLineGridView.loading();
+                        if (flagData() === true && borrowBalanceflagData() === true && State === false) {
                             if ((self.CollectionRequest.Canceled() === "Yes"//单据已取消
                                 || self.CollectionRequest.DocStatus() === "Close"//单据已关闭
                                 || self.CollectionRequest.FinalState() === 'Finish'//单据审批完成
