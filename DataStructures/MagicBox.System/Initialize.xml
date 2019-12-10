@@ -23,10 +23,20 @@
       <Field Name="Day" Description="每天标准工时" DbType="int" PSize="" SSize="" DefaultValue="8" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Week" Description="每周工作时间" DbType="int" PSize="" SSize="" DefaultValue="5" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Month" Description="每月工作时间" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="21.75" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-
+      <Field Name="AttendanceMode" Description="考勤统计方式" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="AttendanceMode" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emAttendanceMode" Description="">
+          <ValidValue Name="NaturalMonth" Value="N" Description="按自然月"/>
+          <ValidValue Name="Agile" Value="A" Description="灵活配置"/>
+        </ValidDataType>
+      </Field>
       <Field Name="StartDate" Description="计薪开始日期" DbType="int" PSize="" SSize="" DefaultValue="25" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="EndDate" Description="计薪结束日期" DbType="int" PSize="" SSize="" DefaultValue="26" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-
+      <Field Name="EndDateBelong" Description="计薪结束日期归属" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="EndDateBelong" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emEndDateBelong" Description="">
+          <ValidValue Name="LastMonth" Value="L" Description="归属上一月"/>
+          <ValidValue Name="NextMonth" Value="N" Description="归属下一月"/>
+        </ValidDataType>
+      </Field>
       <Field Name="SickLeave" Description="病假代码" DbType="nvarchar(30)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="PersonalLeave" Description="事假代码" DbType="nvarchar(30)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       
