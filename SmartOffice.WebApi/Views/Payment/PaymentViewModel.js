@@ -273,9 +273,11 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                     return false;
                                 }
                             }
-                            if (Common.Utilities.isEmpty(self.Payment.PayType())) {
-                                app.message("请选择分支付方式");
-                                return false;
+                            if (self.Payment.Amount() > 0) {
+                                if (Common.Utilities.isEmpty(self.Payment.PayType())) {
+                                    app.message("请选择分支付方式");
+                                    return false;
+                                }
                             }
                             if (Common.Utilities.isEmpty(self.Payment.CostTypeCode())) {
                                 app.message("请选择费用类型");

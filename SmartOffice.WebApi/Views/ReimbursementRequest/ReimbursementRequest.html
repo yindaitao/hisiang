@@ -451,7 +451,7 @@
                                                         </my-buttonfile>
                                                         <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
                                                     </div>
-                                                    <div class="col-sm-4">
+                                                    <div class="col-sm-3">
                                                         <div class="input-group">
                                                             <input class="form-control input-xs" type="text" placeholder="" data-bind="value:EditText" />
                                                             <div class="input-group-btn">
@@ -467,6 +467,10 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    <div class="col-sm-3">
+                                                        <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:selectedAll">全选</button>-->
+                                                        <!--<button type="button" class="btn btn-xs btn-default" data-bind="click:selectNo">全不选</button>-->
+                                                    </div>
                                                 </div>
                                             </div>
                                             <hr />
@@ -475,6 +479,13 @@
                                                     <thead>
                                                         <tr>
                                                             <th width="30">#</th>
+                                                            <th width="23">
+                                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                                                          bindTrueValue:'Yes',
+                                                                                          bindClick:allSelectedEvent.bind($data,$data,$element,$context),
+                                                                                          bindField:AllSelectedCheckbox">
+                                                                </my-inputcheckbox>
+                                                            </th>
                                                             <th width="120">部门</th>
                                                             <th width="120">姓名</th>
                                                             <th width="120">数量</th>
@@ -485,6 +496,13 @@
                                                     <tbody data-bind="foreach:ReimbursementRequest.ReimbursementRequestDividingLines">
                                                         <tr>
                                                             <td width="30" data-bind="text:$index()+1"></td>
+                                                            <td width="23">
+                                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                                                          bindTrueValue:'Yes',
+                                                                                          bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
+                                                                                          bindField:Choosed">
+                                                                </my-inputcheckbox>
+                                                            </td>
                                                             <td width="120" data-bind="text:InvOrganizationName"></td>
                                                             <td width="120">
                                                                 <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)

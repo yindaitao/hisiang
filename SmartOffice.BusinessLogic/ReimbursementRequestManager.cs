@@ -199,7 +199,7 @@ namespace SmartOffice.BusinessLogic
                 if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                 var borrow = result.BusinessObjects.FirstOrDefault();
                 if (borrow == null) throw new Exception("借款单不存在，请检查");
-                if (borrow.OpenAmount <= line.Amount)
+                if (borrow.OpenAmount > line.Amount)
                 {
                     throw new Exception("您冲销的金额，已大于您的借款金额，请检查");
                 }

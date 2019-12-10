@@ -310,9 +310,11 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     return false;
                                 }
                             }
-                            if (Common.Utilities.isEmpty(self.Reimbursement.PayType())) {
-                                app.message("请选择分支付方式");
-                                return false;
+                            if (self.Reimbursement.Amount() > 0) {
+                                if (Common.Utilities.isEmpty(self.Reimbursement.PayType())) {
+                                    app.message("请选择分支付方式");
+                                    return false;
+                                }
                             }
                             if (Common.Utilities.isEmpty(self.Reimbursement.CostTypeCode())) {
                                 app.message("请选择费用类型");

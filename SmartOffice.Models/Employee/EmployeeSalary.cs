@@ -86,11 +86,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 薪资项目
         /// </summary>
-        [PropertyMapping(FieldName = "SalaryItem", DbType = typeof(String))]
-        public System.String SalaryItem
+        [PropertyMapping(FieldName = "SBICode", DbType = typeof(String))]
+        public System.String SBICode
         {
-            get { return this.GetPropertyValue<System.String>("SalaryItem"); }
-            set { this.SetPropertyValue<System.String>("SalaryItem", value); }
+            get { return this.GetPropertyValue<System.String>("SBICode"); }
+            set { this.SetPropertyValue<System.String>("SBICode", value); }
+        }
+        
+        /// <summary>
+        /// 薪资项目
+        /// </summary>
+        [PropertyMapping(FieldName = "SBIName", DbType = typeof(String), IsLink = true, LinkTable = "SalaryBaseItem", ShowField = "Name", LeftField = "SBICode", RightField = "Code")]
+        public System.String SBIName
+        {
+            get { return this.GetPropertyValue<System.String>("SBIName"); }
+            set { this.SetPropertyValue<System.String>("SBIName", value); }
         }
         
         /// <summary>

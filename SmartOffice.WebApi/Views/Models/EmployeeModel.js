@@ -561,11 +561,11 @@ define([], function () {
 			}, self.Remarks);
 			
 			//薪资项目
-			self.SalaryItem = ko.observable(entity.SalaryItem);
-			self.SalaryItem.subscribe(function (oldValue) {
+			self.SBICode = ko.observable(entity.SBICode);
+			self.SBICode.subscribe(function (oldValue) {
 				//todo
-			}, self.SalaryItem, "beforeChange");
-			self.SalaryItem.subscribe(function (newValue) {
+			}, self.SBICode, "beforeChange");
+			self.SBICode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -573,7 +573,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.SalaryItem);
+			}, self.SBICode);
+			
+			//薪资项目
+			self.SBIName = ko.observable(entity.SBIName);
+			self.SBIName.subscribe(function (oldValue) {
+				//todo
+			}, self.SBIName, "beforeChange");
+			self.SBIName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SBIName);
 			
 			//金额
 			self.Amount = ko.observable(entity.Amount);

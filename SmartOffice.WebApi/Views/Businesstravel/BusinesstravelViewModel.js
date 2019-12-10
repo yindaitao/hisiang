@@ -292,9 +292,11 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                     return false;
                                 }
                             }
-                            if (Common.Utilities.isEmpty(self.BusinessTravel.PayType())) {
-                                app.message("请选择分支付方式");
-                                return false;
+                            if (self.BusinessTravel.Amount() > 0) {
+                                if (Common.Utilities.isEmpty(self.BusinessTravel.PayType())) {
+                                    app.message("请选择分支付方式");
+                                    return false;
+                                }
                             }
                             if (Common.Utilities.isEmpty(self.BusinessTravel.CostTypeCode())) {
                                 app.message("请选择费用类型");

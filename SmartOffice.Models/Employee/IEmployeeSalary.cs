@@ -19,7 +19,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 薪资项目
         /// </summary>
-        System.String  SalaryItem { get; set; }
+        System.String  SBICode { get; set; }
+        
+        /// <summary>
+        /// 薪资项目
+        /// </summary>
+        System.String  SBIName { get; set; }
         
         /// <summary>
         /// 金额

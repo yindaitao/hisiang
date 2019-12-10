@@ -331,9 +331,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     return false;
                                 }
                             }
-                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.PayType())) {
-                                app.message("请选择分支付方式");
-                                return false;
+                            if (self.ReimbursementRequest.Amount() > 0) {
+                                if (Common.Utilities.isEmpty(self.ReimbursementRequest.PayType())) {
+                                    app.message("请选择分支付方式");
+                                    return false;
+                                }
                             }
                             if (Common.Utilities.isEmpty(self.ReimbursementRequest.CostTypeCode())) {
                                 app.message("请选择费用类型");
@@ -720,23 +722,94 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     //删除行
                     self.deleteLineEvent3 = function () {
                         try {
-                            var line = self.ReimbursementRequestLineGridView3.selectedRow;
-                            if (Common.Utilities.isEmpty(line)) {
-                                app.message("未选中任何行");
-                                return;
+
+                            for (var i in self.selectedList()) {
+                                var reimbursement = self.selectedList()[i];
+                                //新添加的行可以直接删除，不需要传到后台
+                                if (reimbursement.UIStatus() !== "New") {
+                                    reimbursement.UIStatus("Delete");
+                                    DeleteDataList3.push(reimbursement);
+                                    self.ReimbursementRequest.UIStatus("Modify");
+                                }
+                                self.ReimbursementRequest.ReimbursementRequestDividingLines.remove(reimbursement);
                             }
-                            //新添加的行可以直接删除，不需要传到后台
-                            if (line.UIStatus() !== "New") {
-                                line.UIStatus("Delete");
-                                DeleteDataList3.push(line);
-                                self.ReimbursementRequest.UIStatus("Modify");
-                            }
-                            self.isSave(true);
-                            self.ReimbursementRequestLineGridView3.deleteRow();
+
+                            //var line = self.ReimbursementRequestLineGridView3.selectedRow;
+                            //if (Common.Utilities.isEmpty(line)) {
+                            //    app.message("未选中任何行");
+                            //    return;
+                            //}
+                            ////新添加的行可以直接删除，不需要传到后台
+                            //if (line.UIStatus() !== "New") {
+                            //    line.UIStatus("Delete");
+                            //    DeleteDataList3.push(line);
+                            //    self.ReimbursementRequest.UIStatus("Modify");
+                            //}
+                            //self.isSave(true);
+                            //self.ReimbursementRequestLineGridView3.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
                     }
+
+
+                    //全选
+                    {
+                        self.AllSelectedCheckbox = ko.observable("No");
+                        self.selectedList = ko.observableArray();
+                        self.enableDelete = ko.observable(false);
+                        ko.computed(function () {
+                            if (self.selectedList().length > 0) {
+                                self.enableDelete(true);
+                            } else {
+                                self.enableDelete(false);
+                            }
+                        });
+                        //全选操作
+                        self.allSelectedEvent = function (obj, element, context) {
+                            try {
+                                if (self.AllSelectedCheckbox() === "Yes") {
+                                    for (var i in self.ReimbursementRequest.ReimbursementRequestDividingLines()) {
+                                        var line = self.ReimbursementRequest.ReimbursementRequestDividingLines()[i];
+                                        if (line.Choosed() !== "Yes") {
+                                            line.Choosed("Yes");
+                                            self.selectedList.push(line);
+                                        }
+                                    }
+                                } else {
+                                    for (var i in self.selectedList()) {
+                                        var line = self.selectedList()[i];
+                                        line.Choosed("No");
+                                    }
+                                    self.selectedList([]);
+                                }
+                                console.log("选择了" + self.selectedList().length);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+
+                        //行选择操作
+                        self.selectedEvent = function (line, element, context) {
+                            try {
+                                if (line.Choosed() === "Yes") {
+                                    self.selectedList.push(line);
+                                } else {
+                                    for (var i in self.selectedList()) {
+                                        var arg = self.selectedList()[i];
+                                        if (arg === line) {
+                                            self.selectedList.remove(arg);
+                                        }
+                                    };
+                                }
+                                console.log("选择了" + self.selectedList().length);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        }
+
+                    }
+
                 }
 
 
@@ -1031,7 +1104,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         } catch (e) {
                             app.message(e);
                         }
-
                     }
 
                 }

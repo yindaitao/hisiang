@@ -358,9 +358,11 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                     return false;
                                 }
                             }
-                            if (Common.Utilities.isEmpty(self.BusinessTravelRequest.PayType())) {
-                                app.message("请选择分支付方式");
-                                return false;
+                            if (self.BusinessTravelRequest.Amount() > 0) {
+                                if (Common.Utilities.isEmpty(self.BusinessTravelRequest.PayType())) {
+                                    app.message("请选择分支付方式");
+                                    return false;
+                                }
                             }
                             if (Common.Utilities.isEmpty(self.BusinessTravelRequest.CostTypeCode())) {
                                 app.message("请选择费用类型");
@@ -724,16 +726,16 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                             BorrowReason: selectedData.Remarks,
                                             UIStatus: "New"
                                         }, false, {
-                                                AmountChanged: function (line, newValue, arg2, arg3, arg4) {
-                                                    if (line.OpenAmount() < newValue) {
-                                                        app.message("本次还款金额不能大于未还的金额");
-                                                        line.Amount(line.AmountOldValue);
-                                                        return false;
-                                                    }
-                                                    console.log(newValue);
-                                                    return true;
+                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
+                                                if (line.OpenAmount() < newValue) {
+                                                    app.message("本次还款金额不能大于未还的金额");
+                                                    line.Amount(line.AmountOldValue);
+                                                    return false;
                                                 }
-                                            });
+                                                console.log(newValue);
+                                                return true;
+                                            }
+                                        });
                                     });
                                 },
                                 noSelectedValueCallBack: function () {
@@ -1032,7 +1034,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                             LineNum: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
                                             VisOrder: Common.Utilities.GetNextLineNum(self.BusinessTravelRequest.BusinessTravelRequestDividingLines().concat(DeleteDataList3)),
                                             Count: parseFloat(line["数量"]),
-                                            Amount: parseFloat(line["金额"].replace(',','')),
+                                            Amount: parseFloat(line["金额"].replace(',', '')),
                                             DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
                                             UIStatus: "New"
                                         });

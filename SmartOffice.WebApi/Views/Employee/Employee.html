@@ -1232,7 +1232,13 @@
                                                         <th width="30" data-bind="text:$index()+1"></th>
 
                                                         <td width="150">
-                                                            <input type="text" class="input-xs" data-bind="value:SalaryItem,valueUpdate:'afterkeydown'" />
+                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalaryItem-'+($index()+1)
+                                                                                   ,bindField:SBIName
+                                                                                   ,bindTitle:'费用名称'
+                                                                                   ,selectEvent:$parent.selectedSalaryItemEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeSalaryItemEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false">
+                                                            </my-inputselectbox>
                                                         </td>
                                                         <td width="70">
                                                             <input type="text" class="input-xs isnumber" data-bind="value:Amount,valueUpdate:'afterkeydown'" />
