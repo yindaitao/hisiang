@@ -62,93 +62,78 @@ namespace SmartOffice.BusinessLogic
         /// <summary>
         /// 公司内部自动生成收款单
         /// </summary>
-        /// <param name="Entity">实体</param>
-        /// <param name="currentUserId">当前用户</param>
+        /// <param name="Entity"></param>
+        /// <param name="parser"></param>
         /// <returns></returns>
-        public WebApiResponse AutoReceipt(Payment Entity, int currentUserId)
+        public WebApiResponse AutoReceipt(Payment Entity, int currentUserId, BusinessObjectParser parser)
         {
-            var parser = new BusinessObjectParser();
-            try
+            if (String.IsNullOrEmpty(Entity.BPCode))
             {
-
-                var cria = new Criteria();
-                var con = cria.Conditions.New();
-                con.FieldName = "BPCode";
-                con.ConditionType = emConditionType.FieldValue;
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = Entity.BPCode;
-                con.Relationship = Relationship.AND;
-                var searResult1 = parser.Search<IBusinessPartner>(cria);
-                var searResult1B = searResult1.BusinessObjects.First();
-                if (searResult1B.BPType == Enumerator.emBPType.BranchOffice)
+                return new WebApiResponse
                 {
-                    var collection = new Collection();
-                    collection.BaseEntry = Entity.DocEntry.ToString();
-                    collection.BaseType = Entity.ObjectType;
-                    collection.CreateDate = Convert.ToDateTime(Entity.UpdateDate);
-                    collection.CreatorId = Convert.ToInt32(Entity.UpdatorId);
-                    collection.Canceled = Entity.Canceled;
-                    collection.Closed = Entity.Closed;
-                    collection.DocStatus = Entity.DocStatus;
-                    collection.Approve = Entity.Approve;
-                    collection.ApproveStatus = Entity.ApproveStatus;
-                    collection.ApproveComments = Entity.ApproveComments;
-                    collection.ApprovalCount = Entity.ApprovalCount;
-                    collection.FinalState = Entity.FinalState;
-                    collection.Remarks = Entity.Remarks;
-                    collection.DocDate = Entity.DocDate;
-                    collection.BPCode = Entity.InvCompanyId;
-                    collection.BPName = Entity.InvCompanyName;
-                    collection.CompanyId = Entity.InvCompanyId;
-                    collection.CompanyName = Entity.InvCompanyName;
-                    collection.Bank = Entity.Bank;
-                    collection.AccountName = Entity.AccountName;
-                    collection.AccountCode = Entity.AccountCode;
-                    collection.Currency = Entity.Currency;
-                    collection.CostTypeCode = Entity.CostTypeCode;
-                    collection.CostTypeName = Entity.CostTypeName;
-                    collection.CostTypeType = Entity.CostTypeType;
-                    collection.ContractEntry = Entity.ContractEntry;
-                    collection.ContractCode = Entity.ContractCode;
-                    collection.ContractName = Entity.ContractName;
-                    collection.ContractTerm = Entity.ContractTerm;
-                    collection.PayType = Entity.PayType;
-                    collection.Amount = Entity.Amount;
-                    collection.InvCompanyId = Entity.BPCode;
-                    collection.InvCompanyName = Entity.BPName;
-                    collection.InvOrganizationCode = Entity.InvOrganizationCode;
-                    collection.InvOrganizationName = Entity.InvOrganizationName;
-                    collection.IsInspectAgain = Enumerator.emYesOrNo.Yes;
-                    collection.InspectUserId = Entity.InspectUserId;
-                    collection.InspectUserName = Entity.InspectUserName;
-                    if (Entity.PaymentType == Enumerator.emPaymentType.Company) {
-                        collection.CollectionType = Enumerator.emCollectionType.Company;
-                    } else {
-                        collection.CollectionType = Enumerator.emCollectionType.OtherCash;
-                    }
-                   
-                    collection.VoucherNo = Entity.VoucherNo;
-                    collection.PayDate = Entity.PayDate;
-                    collection.BankCode = Entity.BankCode;
-                    collection.BankAccount = Entity.BankAccount;
-                    collection.CommiessionCurrency = Entity.CommiessionCurrency;
-                    collection.Commiession = Entity.Commiession;
-                    collection.Attachments = Entity.Attachments;
-                    collection.IsJE = Enumerator.emYesOrNo.Yes;
-                    collection.JournalEntry = Entity.JournalEntry;
-                    var conllectiona = parser.Save<ICollection>(collection);
-                    if (conllectiona.ResultFlag == false) { throw new Exception("错误:" + conllectiona.ResultMessage); }
-                }
+                    RecordCount = 0,
+                    data = "收款公司为空"
+                };
+            }
+            var cria = new Criteria();
+            var con = cria.Conditions.New();
+            con.FieldName = "BPCode";
+            con.ConditionType = emConditionType.FieldValue;
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = Entity.BPCode;
+            con.Relationship = Relationship.AND;
+            var searResult1 = parser.Search<IBusinessPartner>(cria);
+            var searResult1B = searResult1.BusinessObjects.First();
 
-            }
-            catch (Exception ex)
+            var criB = new Criteria();
+            var conl = criB.Conditions.New();
+            con.FieldName = "ACCode";
+            con.ConditionType = emConditionType.FieldValue;
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = Entity.InvCompanyId;
+            con.Relationship = Relationship.AND;
+            var searResult2 = parser.Search<IAccountingCompany>(cria);
+            var searResult1A = searResult2.BusinessObjects.First();
+
+            if (searResult1B.BPType == Enumerator.emBPType.BranchOffice)
             {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                throw ex;
+                var collection = new Collection();
+                collection.BaseEntry = Entity.DocEntry.ToString();
+                collection.BaseType = Entity.ObjectType;
+                collection.CreateDate = Convert.ToDateTime(Entity.UpdateDate);
+                collection.CreatorId = Convert.ToInt32(Entity.UpdatorId);
+                collection.DocDate = Entity.DocDate;
+                collection.BPCode = searResult1A.BPCode;
+                collection.BPName = searResult1A.BPName;
+                collection.CompanyId = searResult1B.InvCompanyId;
+                collection.CompanyName = searResult1B.InvCompanyName;
+                collection.Bank = Entity.Bank;
+                collection.AccountName = Entity.AccountName;
+                collection.AccountCode = Entity.AccountCode;
+                collection.Currency = Entity.Currency;
+                collection.CostTypeCode = Entity.CostTypeCode;
+                collection.CostTypeName = Entity.CostTypeName;
+                collection.CostTypeType = Entity.CostTypeType;
+                collection.ContractEntry = Entity.ContractEntry;
+                collection.ContractCode = Entity.ContractCode;
+                collection.ContractName = Entity.ContractName;
+                collection.ContractTerm = Entity.ContractTerm;
+                collection.PayType = Entity.PayType;
+                collection.Amount = Entity.Amount;
+                //业务伙伴中标记了该业务伙伴的记账公司，所以直接获取业务伙伴的记账公司
+                collection.InvCompanyId = searResult1B.InvCompanyId;
+                collection.InvCompanyName = searResult1B.InvCompanyName;
+                collection.InvOrganizationCode = Entity.InvOrganizationCode;
+                collection.InvOrganizationName = Entity.InvOrganizationName;
+                collection.Attachments = Entity.Attachments;
+
+                var cm = new CollectionManager();
+                return cm.Save(collection, currentUserId, parser);
             }
-            return new WebApiResponse()
+            return new WebApiResponse
             {
-              
+                RecordCount = 1,
+                data = null
             };
         }
 
@@ -202,12 +187,20 @@ namespace SmartOffice.BusinessLogic
                     requestEntity.Attachments = Entity.Attachments;
                     requestEntity.FinalState = Enumerator.emFinalState.Finish;
                     requestEntity.PayDate = Entity.PayDate;
+                    #region 使用备用金
                     if (Entity.PaymentType == null) throw new Exception("请选择从哪个账户支付");
+                    if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
+                    {
+                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Remarks);
+                    }
+                    #endregion
+                    //如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单
+                    var receResult = AutoReceipt(Entity, currentUserId, parser);
+                    if (receResult.RecordCount < 0) throw new Exception(receResult.data.ToString());
                 }
                 #endregion
                 var secResult = parser.Save<IPaymentRequest>(requestEntity);
                 if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
-
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }

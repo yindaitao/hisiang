@@ -49,6 +49,19 @@
       </Field>
       <Field Name="Formula" Description="公式" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
+      <Field Name="Type" Description="类型" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="类型">
+          <ValidValue Name="A" Value="1" Description="员工主数据"/>
+          <ValidValue Name="B" Value="2" Description="员工薪资数据"/>
+          <ValidValue Name="C" Value="3" Description="记件/记时数据"/>
+          <ValidValue Name="D" Value="4" Description="上月结存数据"/>
+          <ValidValue Name="E" Value="5" Description="考勤数据"/>
+          <ValidValue Name="F" Value="6" Description="公式"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="Value" Description="值" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+
       <Field Name="IsVisible" Description="是否可见" DbType="char" PSize="1" SSize="" DefaultValue="Y" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>

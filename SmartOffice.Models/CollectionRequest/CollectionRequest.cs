@@ -252,7 +252,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 收款日期
+        /// 单据日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "DocDate", DbType = typeof(DateTime))]
@@ -404,6 +404,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否开票
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Invoice", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo Invoice
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Invoice"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Invoice", value); }
+        }
+        
+        /// <summary>
         /// 需支付金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
@@ -522,12 +533,24 @@ namespace SmartOffice.Models
         #endregion
         #region Collection
         
+        /// <summary>
+        /// 发票信息集合
+        /// </summary>
+        private ICollectionRequestLines _CollectionRequestLines;
+        /// <summary>
+        /// 发票信息集合
+        /// </summary>
+        public ICollectionRequestLines CollectionRequestLines { get { return _CollectionRequestLines; } }
+        
         #endregion
         /// <summary>
         /// 收款申请构造函数
         /// </summary>
         public CollectionRequest()
         {
+            
+            _CollectionRequestLines = new CollectionRequestLines(this);            
+            base.SetPropertyValue<ICollectionRequestLines>("CollectionRequestLines", _CollectionRequestLines);
             
             this.ObjectType = "CollectionRequest";
         }

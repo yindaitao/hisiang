@@ -36,8 +36,11 @@ define(['Enumerator', 'EmployeeModel'],
             //列表1(教育)
             self.EmployeeLineGridView = new MagicBox.GridView();
 
-            ////列表2(工作)
+            //列表2(工作)
             self.EmployeeLineGridView1 = new MagicBox.GridView();
+
+            //列表3(薪资)
+            self.EmployeeSalaryGridView = new MagicBox.GridView();
 
             var flagData = ko.observable(false);
 
@@ -85,11 +88,22 @@ define(['Enumerator', 'EmployeeModel'],
                             models: self.Employee.EmployeeWorkingLines,
                         });
 
+                        //gridView 初始化
+                        self.EmployeeSalaryGridView.initializer({
+                            objectName: "EmployeeSalaryGridView",
+                            tableId: self.modelId + "-Salary-gridview",
+                            isNavigator: false,
+                            model: myModel.EmployeeSalary,
+                            models: self.Employee.EmployeeSalarys,
+                        });
+
 
                         //gridView 加载数据状态
                         ko.computed(function () {
-                            var State = self.EmployeeLineGridView.loading();
-                            if (flagData() === true && State === false) {
+                            var State1 = self.EmployeeLineGridView.loading();
+                            var State2 = self.EmployeeLineGridView1.loading();
+                            var State3 = self.EmployeeSalaryGridView.loading();
+                            if (flagData() === true && State1 === false && State2 === false && State3 === false) {
                                 app.loading(false);
                             }
                             else {
@@ -189,8 +203,16 @@ define(['Enumerator', 'EmployeeModel'],
                             return false;
                         }
                         //子对象删除行处理
-                        DeleteDataList.forEach(function (line) {
+                        DeleteDataList1.forEach(function (line) {
                             self.Employee.EmployeeEduLines().push(line);
+                        });
+                        //子对象删除行处理
+                        DeleteDataList2.forEach(function (line) {
+                            self.Employee.EmployeeWorkingLines().push(line);
+                        });
+                        //子对象删除行处理
+                        DeleteDataList3.forEach(function (line) {
+                            self.Employee.EmployeeSalarys().push(line);
                         });
 
 
@@ -199,14 +221,8 @@ define(['Enumerator', 'EmployeeModel'],
                             function (response) {
                                 if (response.RecordCount >= 1) {
                                     dataloading(response.data.EmployeeId);
-                                    if (options.Method === "Search") {
-                                        if (options.callback) {
-                                            options.callback();
-                                        }
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.Employee(response.data));
-                                        self.isSave(false);
+                                    if (options.callback) {
+                                        options.callback();
                                     }
                                     toastr.success('保存成功!');
                                     app.loading(false);
@@ -237,17 +253,15 @@ define(['Enumerator', 'EmployeeModel'],
                 //gridview添加行删除行处理
                 {
                     //被删除行的集合
-                    var DeleteDataList = [];
+                    var DeleteDataList1 = [];
 
                     //添加行
                     self.newLineEvent = function () {
-                        console.log("1111111");
-                        //console.log(self.EmployeeLineGridView.addRow());
                         try {
                             self.EmployeeLineGridView.addRow({
                                 EmployeeId: self.Employee.EmployeeId(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeEduLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeEduLines().concat(DeleteDataList)),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeEduLines().concat(DeleteDataList1)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeEduLines().concat(DeleteDataList1)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -267,7 +281,7 @@ define(['Enumerator', 'EmployeeModel'],
                             //新添加的行可以直接删除，不需要传到后台
                             if (line.UIStatus() !== "New") {
                                 line.UIStatus("Delete");
-                                DeleteDataList.push(line);
+                                DeleteDataList1.push(line);
                                 self.Employee.UIStatus("Modify");
                             }
                             self.isSave(true);
@@ -288,19 +302,18 @@ define(['Enumerator', 'EmployeeModel'],
                     };
                 }
 
+                //gridview2（工作经历）
                 {
                     //被删除行的集合
-                    var DeleteDataList1 = [];
+                    var DeleteDataList2 = [];
 
                     //添加行
                     self.newLineEvent1 = function () {
-                        console.log("1111111");
-                        //console.log(self.EmployeeLineGridView.addRow());
                         try {
                             self.EmployeeLineGridView1.addRow({
                                 EmployeeId: self.Employee.EmployeeId(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList1)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList1)),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList2)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeWorkingLines().concat(DeleteDataList2)),
                                 UIStatus: "New"
                             });
                         } catch (e) {
@@ -320,17 +333,70 @@ define(['Enumerator', 'EmployeeModel'],
                             //新添加的行可以直接删除，不需要传到后台
                             if (line.UIStatus() !== "New") {
                                 line.UIStatus("Delete");
-                                DeleteDataList1.push(line);
+                                DeleteDataList2.push(line);
                                 self.Employee.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.EmployeeLineGridView1
-                                .deleteRow();
+                            self.EmployeeLineGridView1.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
                     }
                 }
+
+                //gridview3（薪资）
+                {
+                    //被删除行的集合
+                    var DeleteDataList3 = [];
+
+                    //添加行
+                    self.newLineEventSalary = function () {
+                        try {
+                            self.EmployeeSalaryGridView.addRow({
+                                EmployeeId: self.Employee.EmployeeId(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Employee.EmployeeSalarys().concat(DeleteDataList3)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.Employee.EmployeeSalarys().concat(DeleteDataList3)),
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+
+                    //删除行
+                    self.deleteLineEventSalary = function () {
+                        try {
+                            var line = self.EmployeeSalaryGridView.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList3.push(line);
+                                self.Employee.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.EmployeeSalaryGridView.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+
+
+                //银行水单上传文件
+                self.bankCardUploadComplatedEvent = function (fileObject) {
+                    try {
+                        self.Employee.BankCardAttachment(fileObject[0].filePath);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
             }
 
             //漏斗选择器
@@ -364,7 +430,6 @@ define(['Enumerator', 'EmployeeModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.Code = ko.observable(entity.Code);
                                     myself.Name = ko.observable(entity.Name);
-                                    //myself.Type = ko.observable(entity.Type);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -373,17 +438,11 @@ define(['Enumerator', 'EmployeeModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.RoleId(selectedData.Code);
                                     obj.JobTitle(selectedData.Name);
-                                    //if (selectedData.Type === "BackupCash") {
-                                    //    obj.IsPettyCash("Yes");
-                                    //} else {
-                                    //    obj.IsPettyCash("No");
-                                    //}
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        //obj.CostTypeCode(null);
-                                        //obj.CostTypeName(null);
-                                        //obj.IsPettyCash(null);
+                                        obj.RoleId(null);
+                                        obj.JobTitle(null);
                                     }
                                 }
                             };
@@ -399,7 +458,6 @@ define(['Enumerator', 'EmployeeModel'],
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.RoleId(null);
                                 obj.JobTitle(null);
-                                //obj.IsPettyCash(null);
                                 return;
                             }
                             app.loading(true);
@@ -416,24 +474,18 @@ define(['Enumerator', 'EmployeeModel'],
                                 },
                             };
                             var response = Common.Utilities.ajaxAsync("api/Role/GetRecords", criteria);
-                            //if (response.RecordCount >= 1) {
-                            //    if (response.RecordCount === 1) {
-                            //        obj.CostTypeCode(response.data[0].Code);
-                            //        obj.CostTypeName(response.data[0].Name);
-                            //        if (selectedData.Type === "BackupCash") {
-                            //            obj.IsPettyCash("Yes");
-                            //        } else {
-                            //            obj.IsPettyCash("No");
-                            //        }
-                            //    } else {
-                            //        self.selectCostTypeNameEvent(obj, conditions);
-                            //    }
-                            //} else {
-                            //    obj.CostTypeCode(null);
-                            //    obj.CostTypeName(null);
-                            //    obj.IsPettyCash(null);
-                            //    app.message("您输入的值不存在，请重新输入");
-                            //}
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.RoleId(response.data[0].Code);
+                                    obj.JobTitle(response.data[0].Name);
+                                } else {
+                                    self.selectJobTitleEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.RoleId(null);
+                                obj.JobTitle(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
                         }
                         catch (e) {
                             app.message(e);
@@ -442,7 +494,6 @@ define(['Enumerator', 'EmployeeModel'],
                         }
                     }
                 }
-
 
                 /////////////汇报对象/////////////////////////////////////////////////////////
                 {
@@ -473,7 +524,6 @@ define(['Enumerator', 'EmployeeModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.EmployeeId = ko.observable(entity.EmployeeId);
                                     myself.EmployeeName = ko.observable(entity.EmployeeName);
-                                    //myself.Type = ko.observable(entity.Type);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -482,17 +532,11 @@ define(['Enumerator', 'EmployeeModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.SuperiorId(selectedData.EmployeeId);
                                     obj.SuperiorName(selectedData.EmployeeName);
-                                    //if (selectedData.Type === "BackupCash") {
-                                    //    obj.IsPettyCash("Yes");
-                                    //} else {
-                                    //    obj.IsPettyCash("No");
-                                    //}
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.SuperiorId(null);
                                         obj.SuperiorName(null);
-                                        //obj.IsPettyCash(null);
                                     }
                                 }
                             };
@@ -508,7 +552,6 @@ define(['Enumerator', 'EmployeeModel'],
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.SuperiorId(null);
                                 obj.SuperiorName(null);
-                                //obj.IsPettyCash(null);
                                 return;
                             }
                             app.loading(true);
@@ -525,24 +568,23 @@ define(['Enumerator', 'EmployeeModel'],
                                 },
                             };
                             var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
-                            //if (response.RecordCount >= 1) {
-                            //    if (response.RecordCount === 1) {
-                            //        obj.CostTypeCode(response.data[0].Code);
-                            //        obj.CostTypeName(response.data[0].Name);
-                            //        if (selectedData.Type === "BackupCash") {
-                            //            obj.IsPettyCash("Yes");
-                            //        } else {
-                            //            obj.IsPettyCash("No");
-                            //        }
-                            //    } else {
-                            //        self.selectCostTypeNameEvent(obj, conditions);
-                            //    }
-                            //} else {
-                            //    obj.CostTypeCode(null);
-                            //    obj.CostTypeName(null);
-                            //    obj.IsPettyCash(null);
-                            //    app.message("您输入的值不存在，请重新输入");
-                            //}
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.SuperiorId(response.data[0].EmployeeId);
+                                    obj.SuperiorName(response.data[0].EmployeeName);
+                                    if (selectedData.Type === "BackupCash") {
+                                        obj.IsPettyCash("Yes");
+                                    } else {
+                                        obj.IsPettyCash("No");
+                                    }
+                                } else {
+                                    self.selectSuperiorNameEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.SuperiorId(null);
+                                obj.SuperiorName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
                         }
                         catch (e) {
                             app.message(e);
@@ -779,6 +821,103 @@ define(['Enumerator', 'EmployeeModel'],
                             return;
                         }
                     }
+                }
+
+                //行选择
+                {
+
+                    /////////////工资项目/////////////////////////////////////////////////////////
+                    {
+                        //获取执行人
+                        self.selectedSalaryItemEvent = function (line, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                ];
+                                if (conditions > 0) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/SalaryBaseItem/GetRecords",
+                                    isSingle: true,
+                                    title: "薪资项目",
+                                    searchField: "名称",
+                                    primaryKey: "SBIName",
+                                    init: {
+                                        fields: [
+                                            { name: "Name", description: "名称", width: 150 },
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.Code = ko.observable(entity.Code);
+                                        myself.Name = ko.observable(entity.Name);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        line.SBICode(selectedData.Code);
+                                        line.SBIName(selectedData.Name);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            line.SBICode(null);
+                                            line.SBIName(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //执行人的值改变时触发
+                        self.changeSalaryItemEvent = function (line, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    line.SBICode(null);
+                                    line.SBIName(null);
+                                    return;
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions,
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/Vat/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        line.SBICode(response.data[0].Code);
+                                        line.SBIName(response.data[0].Name);
+                                    } else {
+                                        self.selectedSalaryItemEvent(line, conditions);
+                                    }
+                                } else {
+                                    line.SBICode(null);
+                                    line.SBIName(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        }
+                    }
+
                 }
             }
 

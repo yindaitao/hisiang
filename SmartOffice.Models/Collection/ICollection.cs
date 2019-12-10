@@ -42,7 +42,7 @@ namespace SmartOffice.Models
         Enumerator.emFinalState  FinalState { get; set; }
         
         /// <summary>
-        /// 收款日期
+        /// 单据日期
         /// </summary>
         System.DateTime  DocDate { get; set; }
         
@@ -114,7 +114,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emPayType PayType { get; set; }
+        Enumerator.emPayType  PayType { get; set; }
+        
+        /// <summary>
+        /// 是否需要开票
+        /// </summary>
+        Enumerator.emYesOrNo  Invoice { get; set; }
         
         /// <summary>
         /// 金额
@@ -152,24 +157,9 @@ namespace SmartOffice.Models
         System.String  BaseEntry { get; set; }
         
         /// <summary>
-        /// 是否复核
-        /// </summary>
-        Enumerator.emYesOrNo  IsInspectAgain { get; set; }
-        
-        /// <summary>
-        /// 复核人Id
-        /// </summary>
-        System.Int32?  InspectUserId { get; set; }
-        
-        /// <summary>
-        /// 复核人名称
-        /// </summary>
-        System.String  InspectUserName { get; set; }
-        
-        /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emCollectionType? CollectionType { get; set; }
+        Enumerator.emCollectionType?  CollectionType { get; set; }
         
         /// <summary>
         /// 凭证号
@@ -223,6 +213,11 @@ namespace SmartOffice.Models
         
         #endregion
         #region Collection
+		
+        /// <summary>
+        /// 发票信息集合
+        /// </summary>
+        ICollectionLines CollectionLines { get; }
 		
         #endregion
     }

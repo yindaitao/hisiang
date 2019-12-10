@@ -16,33 +16,22 @@
                         <div class="row">
                             <div class="col-sm-6">
                                 <!--复核操作控制-->
-                                <!--ko if:(BusinessTravel.IsInspectAgain()==='No'||BusinessTravel.IsInspectAgain()===''||BusinessTravel.IsInspectAgain()===undefined)&&BusinessTravel.Canceled()!=='Yes'-->
+                                <!--ko if:BusinessTravel.Canceled()!=='Yes'-->
                                 <!-- ko if:(BusinessTravel.Closed()==='No' && BusinessTravel.DocStatus()==='Open'&&BusinessTravel.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent">作废</button>
-                                <button type="button" class="btn btn-default  btn-sm" data-bind="click:saveEvent,enable:isSave">保存</button>
-                                <button type="button" class="btn btn-warning  btn-sm" data-bind="click:DoInspectAgain">复核</button>
-                                <!-- /ko -->
-                                <!-- /ko -->
-                                <!--ko if:BusinessTravel.IsInspectAgain()==='Yes'-->
-                                <!-- ko if:(BusinessTravel.Closed()==='No' && BusinessTravel.DocStatus()==='Open'&&BusinessTravel.Canceled()==='No') -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
-
+                                <!--ko if:BusinessTravel.Closed()==='Yes' && BusinessTravel.DocStatus()==='Close'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:jouranlAccountEvent">凭证</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
-                                <!--ko if:BusinessTravel.IsInspectAgain()==='Yes'-->
-                                <div class="checkbox-custom checkbox-default">
-                                    <input id="InspectAgainBox2" disabled type="checkbox" checked="checked" />
-                                    <label for="InspectAgainBox2">已复核</label>&nbsp;&nbsp;复核人:<span data-bind="text:BusinessTravel.InspectUserName()"></span>
-                                </div>
-                                <!--/ko-->
+                                <!-- /ko -->
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">
                                 <!-- ko if:BusinessTravel.Canceled()==='Yes'-->
                                 <span class="label label-danger label-tag-lg">已作废</span>
                                 <!-- /ko -->
-                                <!-- ko if:BusinessTravel.Canceled()==="No"&&BusinessTravel.IsInspectAgain()==='Yes' -->
+                                <!-- ko if:BusinessTravel.Canceled()==="No" -->
                                 <!-- ko if: (BusinessTravel.Closed()==='No' && BusinessTravel.DocStatus()==='Open')-->
                                 <span class="label label-success label-tag-lg">未完结</span>
                                 <!-- /ko -->
@@ -351,7 +340,7 @@
                                                             <th width="90">到达地点</th>
                                                             <th width="90">交通工具</th>
                                                             <th width="80">金额</th>
-                                                            <th width="80">含税金额</th>
+                                                            <th width="80">记税金额</th>
                                                             <th width="60">张数</th>
                                                             <th width="120">发票类型</th>
                                                             <th width="100">发票</th>

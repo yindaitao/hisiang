@@ -299,7 +299,7 @@ define(['Enumerator', 'CollectionModel', 'CollectionViewModel'],
                         var orderList = "";
                         for (var i in self.selectedList()) {
                             var Collection = self.selectedList()[i];
-                            if (Collection.IsInspectAgain() === "Yes") {
+                            if (Collection.Canceled() === "No" && Collection.Closed() === "Yes" && Collection.DocStatus() === "Close") {
                                 orderList += Collection.DocEntry() + ",";
                             }
                         }

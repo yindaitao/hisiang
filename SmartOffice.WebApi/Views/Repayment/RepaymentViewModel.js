@@ -38,23 +38,6 @@ define(['Enumerator', 'RepaymentModel'],
             //列表
             self.RepaymentLineGridView = new MagicBox.GridView();
 
-            //是否复核
-            self.IsInspectAgainFlag = ko.observable(false);
-            self.IsInspectAgainFlag.subscribe(function (val) {
-                if (self.Repayment.IsInspectAgain() === "No" || self.Repayment.IsInspectAgain() === "N") {
-                    if (val) {
-                        app.message("确定复核?", "YesNo", function (result) {
-                            if (result) {
-                                self.DoInspectAgain();
-                            }
-                            else {
-                                self.IsInspectAgainFlag(false);
-                            }
-                        });
-                    }
-                }
-            });
-
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -140,9 +123,6 @@ define(['Enumerator', 'RepaymentModel'],
                                 app.loading(true);
                                 self.OrderDisable(true);
                             }
-                            if (self.Repayment.IsInspectAgain() === "Yes" || self.Repayment.IsInspectAgain() === "Y") {
-                                self.IsInspectAgainFlag(true);
-                            }
                         });
                     }
 
@@ -226,16 +206,6 @@ define(['Enumerator', 'RepaymentModel'],
                     }
                 };
 
-                //复核处理
-                self.DoInspectAgain = function () {
-                    app.loading(true);
-                    self.Repayment.IsInspectAgain("Yes");
-                    self.Repayment.InspectUserId(app.user.userId());
-                    self.Repayment.InspectUserName(app.user.userName());
-                    self.Repayment.UIStatus("Modify");
-                    self.saveEvent();
-                };
-
                 //作废事件
                 self.cancelEvent = function () {
                     try {
@@ -243,10 +213,7 @@ define(['Enumerator', 'RepaymentModel'],
                             if (result) {
                                 app.loading(true);
                                 self.Repayment.Canceled("Yes");
-                                //self.Repayment.ApproveStatus("Rejected");
                                 self.Repayment.FinalState("Finish");
-                                //self.Repayment.UpdatorId(app.user.userId());
-                                //self.Repayment.UpdateDate(new Date().format("yyyy-MM-dd"));
                                 self.Repayment.UIStatus("Modify");
                                 self.saveEvent();
                             }

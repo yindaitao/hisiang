@@ -46,7 +46,8 @@
         PaymentListViewModel: "Views/Payment/PaymentListViewModel",
         SalarySolutionListViewModel: "Views/SalarySolution/SalarySolutionListViewModel",
         CollectionRequestListViewModel: "Views/CollectionRequest/CollectionRequestListViewModel",
-        CollectionListViewModel: "Views/Collection/CollectionListViewModel"
+        CollectionListViewModel: "Views/Collection/CollectionListViewModel",
+        SalaryBaseItemViewModel: "Views/SalaryBaseItem/SalaryBaseItemViewModel"
     }
 });
 define([
@@ -95,6 +96,7 @@ define([
     'SalarySolutionListViewModel',
     'CollectionRequestListViewModel',
     'CollectionListViewModel',
+    'SalaryBaseItemViewModel',
     'Views/Common.js'
 
 ], function (
@@ -142,7 +144,8 @@ define([
     PaymentListViewModel,
     SalarySolutionListViewModel,
     CollectionRequestListViewModel,
-    CollectionListViewModel
+    CollectionListViewModel,
+    SalaryBaseItemViewModel
 ) {
     return new function () {
         var self = this;
@@ -664,7 +667,7 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Payment/PaymentList.html",
                         factory: PaymentListViewModel,
-                        initialize: function(mySelf) {
+                        initialize: function (mySelf) {
                             mySelf.initialize();
                         }
                     });
@@ -705,7 +708,20 @@ define([
                         }
                     });
                     break;
-              
+                case "SalaryBaseItem":
+                    //工资基本项目
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/SalaryBaseItem/SalaryBaseItem.html",
+                        factory: SalaryBaseItemViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+
+
                 default:
                     app.message("正在建设中……");
                     return;

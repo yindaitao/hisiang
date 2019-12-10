@@ -205,21 +205,6 @@ define([], function () {
 				}
 			}, self.OrganizationName);
 			
-			//是否复核
-			self.IsInspectAgain = ko.observable(entity.IsInspectAgain);
-			self.IsInspectAgain.subscribe(function (oldValue) {
-				//todo
-			}, self.IsInspectAgain, "beforeChange");
-			self.IsInspectAgain.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.IsInspectAgain);
-			
 			//最终状态
 			self.FinalState = ko.observable(entity.FinalState);
 			self.FinalState.subscribe(function (oldValue) {

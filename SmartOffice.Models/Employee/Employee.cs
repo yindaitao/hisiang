@@ -159,7 +159,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 用户编码名称
         /// </summary>
-        [PropertyMapping(FieldName = "UserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "UserId", RightField = "UserId")]
+        [PropertyMapping(FieldName = "UserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserCode", LeftField = "UserId", RightField = "UserId")]
         public System.String UserName
         {
             get { return this.GetPropertyValue<System.String>("UserName"); }
@@ -855,7 +855,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("WorkingAge"); }
             set { this.SetPropertyValue<System.Int32?>("WorkingAge", value); }
         }
-
+        
         /// <summary>
         /// 所属公司Id
         /// </summary>
@@ -865,9 +865,9 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
             set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
         }
-
+        
         /// <summary>
-        /// 所属公司
+        /// 记账公司
         /// </summary>
         [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvCompanyId", RightField = "Code")]
         public System.String InvCompanyName
@@ -875,7 +875,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
             set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
         }
-
+        
         /// <summary>
         /// 部门代码
         /// </summary>
@@ -920,72 +920,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 汇报对象
         /// </summary>
-        [PropertyMapping(FieldName = "SuperiorName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "EmployeeId", RightField = "SuperiorId")]
+        [PropertyMapping(FieldName = "SuperiorName", DbType = typeof(String), IsLink = true, LinkTable = "Employee", ShowField = "EmployeeName", LeftField = "SuperiorId", RightField = "EmployeeId")]
         public System.String SuperiorName
         {
             get { return this.GetPropertyValue<System.String>("SuperiorName"); }
             set { this.SetPropertyValue<System.String>("SuperiorName", value); }
-        }
-        
-        /// <summary>
-        /// 薪酬生效时间
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "PayDate", DbType = typeof(DateTime))]
-        public System.DateTime? PayDate
-        {
-            get { return this.GetPropertyValue<System.DateTime?>("PayDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("PayDate", value); }
-        }
-        
-        /// <summary>
-        /// 基本工资
-        /// </summary>
-        [PropertyMapping(FieldName = "BaseWage", DbType = typeof(Decimal))]
-        public System.Decimal BaseWage
-        {
-            get { return this.GetPropertyValue<System.Decimal>("BaseWage"); }
-            set { this.SetPropertyValue<System.Decimal>("BaseWage", value); }
-        }
-        
-        /// <summary>
-        /// 试用期工资
-        /// </summary>
-        [PropertyMapping(FieldName = "TrialWage", DbType = typeof(Decimal))]
-        public System.Decimal TrialWage
-        {
-            get { return this.GetPropertyValue<System.Decimal>("TrialWage"); }
-            set { this.SetPropertyValue<System.Decimal>("TrialWage", value); }
-        }
-        
-        /// <summary>
-        /// 岗位工资
-        /// </summary>
-        [PropertyMapping(FieldName = "RoleWage", DbType = typeof(Decimal))]
-        public System.Decimal RoleWage
-        {
-            get { return this.GetPropertyValue<System.Decimal>("RoleWage"); }
-            set { this.SetPropertyValue<System.Decimal>("RoleWage", value); }
-        }
-        
-        /// <summary>
-        /// 绩效工资
-        /// </summary>
-        [PropertyMapping(FieldName = "PerformanceWage", DbType = typeof(Decimal))]
-        public System.Decimal PerformanceWage
-        {
-            get { return this.GetPropertyValue<System.Decimal>("PerformanceWage"); }
-            set { this.SetPropertyValue<System.Decimal>("PerformanceWage", value); }
-        }
-        
-        /// <summary>
-        /// 纳税标准
-        /// </summary>
-        [PropertyMapping(FieldName = "TaxesValue", DbType = typeof(Decimal))]
-        public System.Decimal TaxesValue
-        {
-            get { return this.GetPropertyValue<System.Decimal>("TaxesValue"); }
-            set { this.SetPropertyValue<System.Decimal>("TaxesValue", value); }
         }
         
         /// <summary>
@@ -1084,6 +1023,15 @@ namespace SmartOffice.Models
         /// </summary>
         public IEmployeeWorkingLines EmployeeWorkingLines { get { return _EmployeeWorkingLines; } }
         
+        /// <summary>
+        /// 薪资情况集合
+        /// </summary>
+        private IEmployeeSalarys _EmployeeSalarys;
+        /// <summary>
+        /// 薪资情况集合
+        /// </summary>
+        public IEmployeeSalarys EmployeeSalarys { get { return _EmployeeSalarys; } }
+        
         #endregion
         /// <summary>
         /// 员工主数据构造函数
@@ -1096,6 +1044,9 @@ namespace SmartOffice.Models
             
             _EmployeeWorkingLines = new EmployeeWorkingLines(this);            
             base.SetPropertyValue<IEmployeeWorkingLines>("EmployeeWorkingLines", _EmployeeWorkingLines);
+            
+            _EmployeeSalarys = new EmployeeSalarys(this);            
+            base.SetPropertyValue<IEmployeeSalarys>("EmployeeSalarys", _EmployeeSalarys);
             
             this.ObjectType = "Employee";
         }

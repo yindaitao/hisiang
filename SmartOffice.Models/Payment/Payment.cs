@@ -252,7 +252,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 付款日期
+        /// 最晚付款日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "DocDate", DbType = typeof(DateTime))]
@@ -426,6 +426,28 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否需要开票
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Invoice", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo Invoice
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Invoice"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Invoice", value); }
+        }
+        
+        /// <summary>
+        /// 是否先票后款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "InvoiceFirst", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo InvoiceFirst
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("InvoiceFirst"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("InvoiceFirst", value); }
+        }
+        
+        /// <summary>
         /// 需支付金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
@@ -493,37 +515,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("BaseEntry"); }
             set { this.SetPropertyValue<System.String>("BaseEntry", value); }
-        }
-        
-        /// <summary>
-        /// 是否复核
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsInspectAgain", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo IsInspectAgain
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsInspectAgain"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsInspectAgain", value); }
-        }
-        
-        /// <summary>
-        /// 复核人Id
-        /// </summary>
-        [PropertyMapping(FieldName = "InspectUserId", DbType = typeof(Int32))]
-        public System.Int32? InspectUserId
-        {
-            get { return this.GetPropertyValue<System.Int32?>("InspectUserId"); }
-            set { this.SetPropertyValue<System.Int32?>("InspectUserId", value); }
-        }
-        
-        /// <summary>
-        /// 复核人名称
-        /// </summary>
-        [PropertyMapping(FieldName = "InspectUserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "InspectUserId", RightField = "UserId")]
-        public System.String InspectUserName
-        {
-            get { return this.GetPropertyValue<System.String>("InspectUserName"); }
-            set { this.SetPropertyValue<System.String>("InspectUserName", value); }
         }
         
         /// <summary>
@@ -696,6 +687,15 @@ namespace SmartOffice.Models
         /// </summary>
         public IPaymentDividingLines PaymentDividingLines { get { return _PaymentDividingLines; } }
         
+        /// <summary>
+        /// 发票信息集合
+        /// </summary>
+        private IPaymentLines _PaymentLines;
+        /// <summary>
+        /// 发票信息集合
+        /// </summary>
+        public IPaymentLines PaymentLines { get { return _PaymentLines; } }
+        
         #endregion
         /// <summary>
         /// 付款单构造函数
@@ -705,6 +705,9 @@ namespace SmartOffice.Models
             
             _PaymentDividingLines = new PaymentDividingLines(this);            
             base.SetPropertyValue<IPaymentDividingLines>("PaymentDividingLines", _PaymentDividingLines);
+            
+            _PaymentLines = new PaymentLines(this);            
+            base.SetPropertyValue<IPaymentLines>("PaymentLines", _PaymentLines);
             
             this.ObjectType = "Payment";
         }

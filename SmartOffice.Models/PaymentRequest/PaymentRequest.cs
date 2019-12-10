@@ -181,6 +181,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 最终状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "FinalState", DbType = typeof(String), DefaultValue = "W")]
+        public Enumerator.emFinalState FinalState
+        {
+            get { return this.GetPropertyValue<Enumerator.emFinalState>("FinalState"); }
+            set { this.SetPropertyValue<Enumerator.emFinalState>("FinalState", value); }
+        }
+        
+        /// <summary>
         /// 审批意见
         /// </summary>
         [PropertyMapping(FieldName = "ApproveComments", DbType = typeof(String))]
@@ -239,20 +250,9 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-
+        
         /// <summary>
-        /// 最终状态
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "FinalState", DbType = typeof(String), DefaultValue = "W")]
-        public Enumerator.emFinalState FinalState
-        {
-            get { return this.GetPropertyValue<Enumerator.emFinalState>("FinalState"); }
-            set { this.SetPropertyValue<Enumerator.emFinalState>("FinalState", value); }
-        }
-
-        /// <summary>
-        /// 付款日期
+        /// 最晚付款日期
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "DocDate", DbType = typeof(DateTime))]
@@ -423,6 +423,28 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emPayType>("PayType"); }
             set { this.SetPropertyValue<Enumerator.emPayType>("PayType", value); }
+        }
+        
+        /// <summary>
+        /// 是否需要开票
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Invoice", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo Invoice
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Invoice"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Invoice", value); }
+        }
+        
+        /// <summary>
+        /// 是否先票后款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "InvoiceFirst", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo InvoiceFirst
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("InvoiceFirst"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("InvoiceFirst", value); }
         }
         
         /// <summary>

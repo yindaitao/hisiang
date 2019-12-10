@@ -531,22 +531,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-            }, self.ApproveStatus);
-
-            //最终状态
-            self.FinalState = ko.observable(entity.FinalState);
-            self.FinalState.subscribe(function (oldValue) {
-                //todo
-            }, self.FinalState, "beforeChange");
-            self.FinalState.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.FinalState);
+			}, self.ApproveStatus);
+			
+			//最终状态
+			self.FinalState = ko.observable(entity.FinalState);
+			self.FinalState.subscribe(function (oldValue) {
+				//todo
+			}, self.FinalState, "beforeChange");
+			self.FinalState.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.FinalState);
 			
 			//审批意见
 			self.ApproveComments = ko.observable(entity.ApproveComments);
@@ -638,7 +638,7 @@ define([], function () {
 				}
 			}, self.Remarks);
 			
-			//付款日期
+			//最晚付款日期
 			self.DocDate = ko.observable(entity.DocDate);
 			self.DocDate.subscribe(function (oldValue) {
 				//todo
@@ -892,6 +892,36 @@ define([], function () {
 					}
 				}
 			}, self.PayType);
+			
+			//是否需要开票
+			self.Invoice = ko.observable(entity.Invoice);
+			self.Invoice.subscribe(function (oldValue) {
+				//todo
+			}, self.Invoice, "beforeChange");
+			self.Invoice.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Invoice);
+			
+			//是否先票后款
+			self.InvoiceFirst = ko.observable(entity.InvoiceFirst);
+			self.InvoiceFirst.subscribe(function (oldValue) {
+				//todo
+			}, self.InvoiceFirst, "beforeChange");
+			self.InvoiceFirst.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvoiceFirst);
 			
 			//需支付金额
 			self.Amount = ko.observable(entity.Amount);

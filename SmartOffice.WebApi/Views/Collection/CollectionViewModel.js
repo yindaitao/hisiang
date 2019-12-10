@@ -33,7 +33,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
             //收款核销
             self.Collection = new myModel.Collection({});
 
-            //列表1【分摊明细】
+            //列表1【发票信息】
             self.CollectionLineGridView = new MagicBox.GridView();
 
             //借款余额
@@ -60,7 +60,17 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-
+                    //gridView 初始化
+                    {
+                        //gridView1 初始化【发票信息】
+                        self.CollectionLineGridView.initializer({
+                            objectName: "CollectionLineGridView",
+                            tableId: self.modelId + "-gridview",
+                            isNavigator: false,
+                            model: myModel.CollectionLine,
+                            models: self.Collection.CollectionLines,
+                        });
+                    }
 
                     /*-------------------------------------------------------------*/
 
@@ -72,7 +82,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     ko.computed(function () {
                         var State = self.CollectionLineGridView.loading();
                         
-                        if (flagData() === true) {
+                        if (flagData() === true && State === false) {
                             if (self.Collection.Canceled() === "Yes"//单据已取消
                                 || self.Collection.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -229,16 +239,6 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     } catch (e) {
                         app.message(e);
                     }
-                };
-
-                //复核处理
-                self.DoInspectAgain = function () {
-                    app.loading(true);
-                    self.Collection.IsInspectAgain("Yes");
-                    self.Collection.InspectUserId(app.user.userId());
-                    self.Collection.InspectUserName(app.user.userName());
-                    self.Collection.UIStatus("Modify");
-                    self.saveEvent();
                 };
 
                 //保存事件
@@ -1050,6 +1050,110 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     }
                 }
 
+                //表格 - 漏斗
+                {
+
+                    /////////////发票类型/////////////////////////////////////////////////////////
+                    {
+                        //获取执行人
+                        self.selectedVatEvent = function (line, conditions) {
+                            try {
+                                var conds = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                ];
+                                if (conditions > 0) {
+                                    conds = conditions;
+                                }
+                                var args = {
+                                    url: "api/Vat/GetRecords",
+                                    isSingle: true,
+                                    title: "发票类型",
+                                    searchField: "名称",
+                                    primaryKey: "VatName",
+                                    init: {
+                                        fields: [
+                                            { name: "Name", description: "名称", width: 150 },
+                                            { name: "Rate", description: "税率", width: 80 },
+                                            { name: "Code", description: "代码", width: 60 },
+                                        ]
+                                    },
+                                    model: function (entity) {
+                                        var myself = this;
+                                        myself.Choosed = ko.observable(false);
+                                        myself.Code = ko.observable(entity.Code);
+                                        myself.Name = ko.observable(entity.Name);
+                                        myself.Rate = ko.observable(entity.Rate);
+                                    },
+                                    searchCriteria: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conds
+                                    },
+                                    selectedCallBack: function (selectedData) {
+                                        line.VatCode(selectedData.Code);
+                                        line.VatName(selectedData.Name);
+                                        line.VatRate(selectedData.Rate);
+                                    },
+                                    noSelectedValueCallBack: function () {
+                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            line.VatCode(null);
+                                            line.VatName(null);
+                                            line.VatRate(null);
+                                        }
+                                    }
+                                };
+                                Common.ChooseFormList.show(app, args);
+                            } catch (e) {
+                                app.message(e);
+                            }
+                        };
+
+                        //执行人的值改变时触发
+                        self.changeVatEvent = function (line, value) {
+                            try {
+                                if (Common.Utilities.isEmpty(value)) {
+                                    line.VatCode(null);
+                                    line.VatName(null);
+                                    line.VatRate(null);
+                                    return;
+                                }
+                                app.loading(true);
+                                var conditions = [
+                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
+                                ];
+                                //获取执行人
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: conditions,
+                                    },
+                                };
+                                var response = Common.Utilities.ajaxAsync("api/Vat/GetRecords", criteria);
+                                if (response.RecordCount >= 1) {
+                                    if (response.RecordCount === 1) {
+                                        line.VatCode(response.data[0].Code);
+                                        line.VatName(response.data[0].Name);
+                                        line.VatRate(response.data[0].Rate);
+                                    } else {
+                                        self.selectedVatEvent(line, conditions);
+                                    }
+                                } else {
+                                    line.VatCode(null);
+                                    line.VatName(null);
+                                    line.VatRate(null);
+                                    app.message("您输入的值不存在，请重新输入");
+                                }
+                            }
+                            catch (e) {
+                                app.message(e);
+                            } finally {
+                                app.loading(false);
+                            }
+                        }
+                    }
+
+                }
             }
 
 

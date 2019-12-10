@@ -303,9 +303,9 @@ define(['Enumerator', 'BusinessTravelModel', 'BusinessTravelViewModel'],
                         app.loading(true);
                         var orderList = "";
                         for (var i in self.selectedList()) {
-                            var businesstravel = self.selectedList()[i];
-                            if (businesstravel.IsInspectAgain() === "Yes") {
-                                orderList += businesstravel.DocEntry() + ",";
+                            var businessTravel = self.selectedList()[i];
+                            if (businessTravel.Canceled() === "No" && businessTravel.Closed()==="Yes" && businessTravel.DocStatus() === "Close") {
+                                orderList += businessTravel.DocEntry() + ",";
                             }
                         }
                         orderList = orderList.substring(0, orderList.length - 1);

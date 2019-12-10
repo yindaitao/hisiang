@@ -299,7 +299,7 @@ define(['Enumerator', 'PaymentModel', 'PaymentViewModel'],
                         var orderList = "";
                         for (var i in self.selectedList()) {
                             var Payment = self.selectedList()[i];
-                            if (Payment.IsInspectAgain() === "Yes") {
+                            if (Payment.Canceled() === "No" && Payment.Closed() === "Yes" && Payment.DocStatus() === "Close") {
                                 orderList += Payment.DocEntry() + ",";
                             }
                         }

@@ -69,11 +69,6 @@ namespace SmartOffice.BusinessLogic
                     con.Operation = emOperateSymbol.EQUAL;
                     con.ConditionValue = currentUserId;
                     con.BracketCloseNum = 1;
-                    con.Relationship = Relationship.AND;
-                    con = cri.Conditions.New();
-                    con.FieldName = "IsInspectAgain";
-                    con.ConditionValue = emOperateSymbol.EQUAL;
-                    con.ConditionValue = "Y";
                 }
                 //财务总监
                 if (user.IsCFO == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && user.IsFinance != MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
@@ -96,11 +91,6 @@ namespace SmartOffice.BusinessLogic
                     con.Operation = emOperateSymbol.EQUAL;
                     con.ConditionValue = currentUserId;
                     con.BracketCloseNum = 1;
-                    con.Relationship = Relationship.AND;
-                    con = cri.Conditions.New();
-                    con.FieldName = "IsInspectAgain";
-                    con.ConditionValue = emOperateSymbol.EQUAL;
-                    con.ConditionValue = "N";
                 }
                 //既是财务总监也是财务人员
                 if (user.IsFinance == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && user.IsCFO == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)

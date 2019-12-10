@@ -404,6 +404,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否需要开票
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Invoice", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo Invoice
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Invoice"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("Invoice", value); }
+        }
+        
+        /// <summary>
         /// 金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
@@ -474,38 +485,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 是否复核
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsInspectAgain", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo IsInspectAgain
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsInspectAgain"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsInspectAgain", value); }
-        }
-        
-        /// <summary>
-        /// 复核人Id
-        /// </summary>
-        [PropertyMapping(FieldName = "InspectUserId", DbType = typeof(Int32))]
-        public System.Int32? InspectUserId
-        {
-            get { return this.GetPropertyValue<System.Int32?>("InspectUserId"); }
-            set { this.SetPropertyValue<System.Int32?>("InspectUserId", value); }
-        }
-        
-        /// <summary>
-        /// 复核人名称
-        /// </summary>
-        [PropertyMapping(FieldName = "InspectUserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "InspectUserId", RightField = "UserId")]
-        public System.String InspectUserName
-        {
-            get { return this.GetPropertyValue<System.String>("InspectUserName"); }
-            set { this.SetPropertyValue<System.String>("InspectUserName", value); }
-        }
-        
-        /// <summary>
-        /// 收款支付方式
+        /// 支付方式
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "CollectionType", DbType = typeof(String))]
@@ -665,12 +645,24 @@ namespace SmartOffice.Models
         #endregion
         #region Collection
         
+        /// <summary>
+        /// 发票信息集合
+        /// </summary>
+        private ICollectionLines _CollectionLines;
+        /// <summary>
+        /// 发票信息集合
+        /// </summary>
+        public ICollectionLines CollectionLines { get { return _CollectionLines; } }
+        
         #endregion
         /// <summary>
         /// 收款单构造函数
         /// </summary>
         public Collection()
         {
+            
+            _CollectionLines = new CollectionLines(this);            
+            base.SetPropertyValue<ICollectionLines>("CollectionLines", _CollectionLines);
             
             this.ObjectType = "Collection";
         }

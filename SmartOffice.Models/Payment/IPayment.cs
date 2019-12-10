@@ -42,7 +42,7 @@ namespace SmartOffice.Models
         Enumerator.emFinalState  FinalState { get; set; }
         
         /// <summary>
-        /// 付款日期
+        /// 最晚付款日期
         /// </summary>
         System.DateTime  DocDate { get; set; }
         
@@ -104,7 +104,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 合同名称
         /// </summary>
-        System.String ContractName { get; set; }
+        System.String  ContractName { get; set; }
         
         /// <summary>
         /// 合同条款
@@ -125,6 +125,16 @@ namespace SmartOffice.Models
         /// 支付方式
         /// </summary>
         Enumerator.emPayType  PayType { get; set; }
+        
+        /// <summary>
+        /// 是否需要开票
+        /// </summary>
+        Enumerator.emYesOrNo  Invoice { get; set; }
+        
+        /// <summary>
+        /// 是否先票后款
+        /// </summary>
+        Enumerator.emYesOrNo  InvoiceFirst { get; set; }
         
         /// <summary>
         /// 需支付金额
@@ -162,24 +172,9 @@ namespace SmartOffice.Models
         System.String  BaseEntry { get; set; }
         
         /// <summary>
-        /// 是否复核
-        /// </summary>
-        Enumerator.emYesOrNo  IsInspectAgain { get; set; }
-        
-        /// <summary>
-        /// 复核人Id
-        /// </summary>
-        System.Int32?  InspectUserId { get; set; }
-        
-        /// <summary>
-        /// 复核人名称
-        /// </summary>
-        System.String  InspectUserName { get; set; }
-        
-        /// <summary>
         /// 支付方式
         /// </summary>
-        Enumerator.emPaymentType? PaymentType { get; set; }
+        Enumerator.emPaymentType?  PaymentType { get; set; }
         
         /// <summary>
         /// 凭证号
@@ -238,6 +233,11 @@ namespace SmartOffice.Models
         /// 付款申请分摊指定明细集合
         /// </summary>
         IPaymentDividingLines PaymentDividingLines { get; }
+		
+        /// <summary>
+        /// 发票信息集合
+        /// </summary>
+        IPaymentLines PaymentLines { get; }
 		
         #endregion
     }

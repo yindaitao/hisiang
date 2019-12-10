@@ -238,6 +238,12 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                 }
             };
 
+            //下拉款值改变时，将分摊明细表清空
+            self.selectChange = function () {
+                self.Reimbursement.ReimbursementDividingLines([]);
+                console.log(self.Reimbursement.ReimbursementDividingLines());
+            };
+
             //事件处理
             {
 
@@ -294,16 +300,6 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                     }
                 };
 
-                //复核处理
-                self.DoInspectAgain = function () {
-                    app.loading(true);
-                    self.Reimbursement.IsInspectAgain("Yes");
-                    self.Reimbursement.InspectUserId(app.user.userId());
-                    self.Reimbursement.InspectUserName(app.user.userName());
-                    self.Reimbursement.UIStatus("Modify");
-                    self.saveEvent();
-                };
-
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
@@ -320,9 +316,11 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     return false;
                                 }
                             }
-                            if (Common.Utilities.isEmpty(self.Reimbursement.PayType())) {
-                                app.message("请选择分支付方式");
-                                return false;
+                            if (self.Reimbursement.Amount() > 0) {
+                                if (Common.Utilities.isEmpty(self.Reimbursement.PayType())) {
+                                    app.message("请选择分支付方式");
+                                    return false;
+                                }
                             }
                             if (Common.Utilities.isEmpty(self.Reimbursement.CostTypeCode())) {
                                 app.message("请选择费用类型");
