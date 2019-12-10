@@ -368,6 +368,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                     }
                 };
 
+                //下拉款值改变时，将分摊明细表清空
+                self.selectChange = function () {
+                    self.PaymentRequest.PaymentRequestDividingLines([]);
+                    console.log(self.PaymentRequest.PaymentRequestDividingLines());
+                };
+
                 //执行保存
                 self.DoSave = function () {
 

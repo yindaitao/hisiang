@@ -74,7 +74,8 @@
                                                                     data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Payment.ReimbursementType,
-                                                                optionsCaption:'请选择'" />
+                                                                optionsCaption:'请选择',
+                                                                    click:selectChange" />
                                                         </div>
                                                     </div>
                                                 </div>
@@ -305,11 +306,7 @@
                                 <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active">
                                     <div class="panel-tab">
                                         <div class="row">
-                                            <div class="row">
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent1">添加行</button>
-                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent1">删除行</button>
-                                            </div>
-                                            <hr />
+                                           
                                             <div id="HtmlStringTemplate-gridview" class="PaymentLines-gridview">
                                                 <table>
                                                     <thead>
