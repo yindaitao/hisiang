@@ -295,7 +295,7 @@
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
                                                                            ,autoClosedUploadForm:true
-                                                                           ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
+                                                                           ,successCallback:$parent.uploadComplatedEvent1.bind($data,$data)
                                                                            ,enable:$parent.OrderDisable()===false">
                                                                     </my-upload>
                                                                     <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
