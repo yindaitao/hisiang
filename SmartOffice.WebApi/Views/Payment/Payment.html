@@ -315,6 +315,7 @@
                                                     <thead>
                                                         <tr>
                                                             <th width="30">#</th>
+                                                            <th width="80">发票号</th>
                                                             <th width="120">票据日期</th>
                                                             <th width="80">金额</th>
                                                             <th width="100">单据张数</th>
@@ -325,7 +326,9 @@
                                                     <tbody data-bind="foreach:Payment.PaymentLines">
                                                         <tr>
                                                             <th width="30" data-bind="text:$index()+1"></th>
-
+                                                            <td width="120">
+                                                                <input class="form-control input-xs" type="text" placeholder="发票号" data-bind="value:VatEntity">
+                                                            </td>
                                                             <td width="120">
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-'+($index()+1)
                                                                                  ,bindField:DocDate
