@@ -109,11 +109,11 @@
                                                     <thead>
                                                         <tr>
                                                             <th width="30">#</th>
+                                                            <th width="40">顺序</th>
                                                             <th width="90" data-field="FieldCode">代码</th>
                                                             <th width="150" data-field="FieldName">名称</th>
-                                                            <th width="60" data-field="IsFormula" data-emtype="Yes" data-emname="emYesOrNo">计算公式</th>
-                                                            <th width="60" data-field="IsVisible" data-emtype="Yes" data-emname="emYesOrNo">可见</th>
-                                                            <th width="60" data-field="IsEdit" data-emtype="Yes" data-emname="emYesOrNo">可编辑</th>
+                                                            <th width="100" data-field="SalaryItemType" data-emtype="Yes" data-emname="emSalaryItemType">类型</th>
+                                                            <th width="250" data-field="Value">值</th>
                                                             <th width="160" data-field="CreateDate">创建时间</th>
                                                             <th width="160" data-field="UpdateDate">更新时间</th>
                                                             <th width="120" data-field="Remarks">备注</th>
@@ -122,27 +122,19 @@
                                                     <tbody data-bind="foreach:SalaryItemList">
                                                         <tr>
                                                             <td width="30" data-bind="text:$index()+1"></td>
+                                                            <td width="40" data-bind="text:VisOrder"></td>
                                                             <td width="150">
                                                                 <a href="#" data-bind="text:FieldCode,click:$parent.showSalaryItemDetail"></a>
                                                             </td>
                                                             <td width="150">
                                                                 <a href="#" data-bind="text:FieldName,click:$parent.showSalaryItemDetail"></a>
                                                             </td>
-                                                            <td width="6">
+                                                            <td width="100">
                                                                 <select disabled class="form-control input-xs"
-                                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
-                                                                        ,value:IsFormula" />
+                                                                        data-bind="options:Enumerator.emSalaryItemType,optionsText:'Name',optionsValue:'Code'
+                                                                        ,value:SalaryItemType" />
                                                             </td>
-                                                            <td width="60">
-                                                                <select disabled class="form-control input-xs"
-                                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
-                                                                        ,value:IsVisible" />
-                                                            </td>
-                                                            <td width="60">
-                                                                <select disabled class="form-control input-xs"
-                                                                        data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code'
-                                                                        ,value:IsEdit" />
-                                                            </td>
+                                                            <td width="250" data-bind="text:Value"></td>
                                                             <td width="160" data-bind="text:CreateDate"></td>
                                                             <td width="160" data-bind="text:UpdateDate"></td>
                                                             <td width="120" data-bind="text:Remarks"></td>
