@@ -298,7 +298,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
-                        debugger
                         var isNull = false;
                         app.loading(true);
                         //保存前验证
@@ -355,10 +354,13 @@ define(['Enumerator', 'PaymentRequestModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.sum.amountTotal() !== self.PaymentRequest.Amount()) {
-                            app.message("分摊总金额 ！= 需支付金额");
-                            return false;
+                        if (self.PaymentRequest.ReimbursementType() === "Share" || self.PaymentRequest.ReimbursementType() === 'Other') {
+                            if (self.sum.amountTotal() !== self.PaymentRequest.Amount()) {
+                                app.message("分摊总金额 ！= 需支付金额");
+                                return false;
+                            }
                         }
+                        
                       
                         self.DoSave();
                     } catch (e) {
@@ -368,7 +370,6 @@ define(['Enumerator', 'PaymentRequestModel'],
 
                 //执行保存
                 self.DoSave = function () {
-                    debugger
 
                     //子对象删除行处理
                     DeleteDataList3.forEach(function (line) {
