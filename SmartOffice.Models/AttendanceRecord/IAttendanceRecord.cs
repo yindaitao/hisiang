@@ -22,9 +22,14 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
-        /// 考勤编码
+        /// 付费的客户公司Id
         /// </summary>
-        System.String  ARCode { get; set; }
+        System.String  CompanyId { get; set; }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        System.String  CompanyName { get; set; }
         
         /// <summary>
         /// 员工Id

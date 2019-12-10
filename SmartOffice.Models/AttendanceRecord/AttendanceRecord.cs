@@ -169,13 +169,23 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 考勤编码
+        /// 付费的客户公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "ARCode", DbType = typeof(String))]
-        public System.String ARCode
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
+        public System.String CompanyId
         {
-            get { return this.GetPropertyValue<System.String>("ARCode"); }
-            set { this.SetPropertyValue<System.String>("ARCode", value); }
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
+        }
+        
+        /// <summary>
+        /// 付费的客户公司
+        /// </summary>
+        [PropertyMapping(FieldName = "CompanyName", DbType = typeof(String), IsLink = true, LinkTable = "Company", ShowField = "CompanyName", LeftField = "CompanyId", RightField = "CompanyId")]
+        public System.String CompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("CompanyName"); }
+            set { this.SetPropertyValue<System.String>("CompanyName", value); }
         }
         
         /// <summary>
