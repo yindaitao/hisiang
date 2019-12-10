@@ -472,6 +472,21 @@ define([], function () {
 				}
 			}, self.VatRate);
 			
+			//发票号
+			self.VatEntity = ko.observable(entity.VatEntity);
+			self.VatEntity.subscribe(function (oldValue) {
+				//todo
+			}, self.VatEntity, "beforeChange");
+			self.VatEntity.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VatEntity);
+			
 			//金额
 			self.Amount = ko.observable(entity.Amount);
 			self.Amount.subscribe(function (oldValue) {

@@ -147,6 +147,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 发票号
+        /// </summary>
+        [PropertyMapping(FieldName = "VatEntity", DbType = typeof(String))]
+        public System.String VatEntity
+        {
+            get { return this.GetPropertyValue<System.String>("VatEntity"); }
+            set { this.SetPropertyValue<System.String>("VatEntity", value); }
+        }
+        
+        /// <summary>
         /// 金额
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]

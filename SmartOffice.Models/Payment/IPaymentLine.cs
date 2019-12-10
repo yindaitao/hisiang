@@ -27,6 +27,11 @@ namespace SmartOffice.Models
         System.Decimal  VatRate { get; set; }
         
         /// <summary>
+        /// 发票号
+        /// </summary>
+        System.String  VatEntity { get; set; }
+        
+        /// <summary>
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
