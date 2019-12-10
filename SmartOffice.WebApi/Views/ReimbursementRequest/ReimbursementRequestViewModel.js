@@ -276,6 +276,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 }
             };
 
+            //下拉款值改变时，将分摊明细表清空
+            self.selectChange = function () {
+                self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
+                console.log(self.ReimbursementRequest.ReimbursementRequestDividingLines());
+            };
+
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);

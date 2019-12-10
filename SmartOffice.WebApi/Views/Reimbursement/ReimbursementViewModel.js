@@ -238,6 +238,12 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                 }
             };
 
+            //下拉款值改变时，将分摊明细表清空
+            self.selectChange = function () {
+                self.Reimbursement.ReimbursementDividingLines([]);
+                console.log(self.Reimbursement.ReimbursementDividingLines());
+            };
+
             //事件处理
             {
 

@@ -273,6 +273,12 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                 }
             };
 
+            //下拉款值改变时，将分摊明细表清空
+            self.selectChange = function () {
+                self.BusinessTravel.BusinessTravelDividingLines([]);
+                console.log(self.BusinessTravel.BusinessTravelDividingLines());
+            };
+
             //事件处理
             {
 

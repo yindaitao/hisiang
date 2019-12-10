@@ -30,11 +30,30 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="MagicBox.BusinessLogic">
+      <HintPath>..\Dlls\MagicBox.BusinessLogic.dll</HintPath>
+    </Reference>
     <Reference Include="MagicBox.Common">
       <HintPath>..\Dlls\MagicBox.Common.dll</HintPath>
     </Reference>
     <Reference Include="MagicBox.Core">
       <HintPath>..\Dlls\MagicBox.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="MagicBox.Database, Version=2.0.7228.28759, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Dlls\MagicBox.Database.dll</HintPath>
+    </Reference>
+    <Reference Include="MagicBox.Log">
+      <HintPath>..\Dlls\MagicBox.Log.dll</HintPath>
+    </Reference>
+    <Reference Include="MagicBox.WebApi">
+      <HintPath>..\Dlls\MagicBox.WebApi.dll</HintPath>
+    </Reference>
+    <Reference Include="MagicBox.WebSocket">
+      <HintPath>..\Dlls\MagicBox.WebSocket.dll</HintPath>
+    </Reference>
+    <Reference Include="MagicBox.WeChat">
+      <HintPath>..\Dlls\MagicBox.WeChat.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>

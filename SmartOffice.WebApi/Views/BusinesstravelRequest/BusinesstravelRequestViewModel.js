@@ -285,6 +285,12 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 }
             };
 
+            //下拉款值改变时，将分摊明细表清空
+            self.selectChange = function () {
+                self.BusinessTravelRequest.BusinessTravelRequestDividingLines([]);
+                console.log(self.BusinessTravelRequest.BusinessTravelRequestDividingLines());
+            };
+
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);

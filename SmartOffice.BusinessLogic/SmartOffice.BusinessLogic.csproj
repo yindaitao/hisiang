@@ -48,6 +48,9 @@
     <Reference Include="MagicBox.Log">
       <HintPath>..\Dlls\MagicBox.Log.dll</HintPath>
     </Reference>
+    <Reference Include="MagicBox.WebApi">
+      <HintPath>..\Dlls\MagicBox.WebApi.dll</HintPath>
+    </Reference>
     <Reference Include="MagicBox.WebSocket">
       <HintPath>..\Dlls\MagicBox.WebSocket.dll</HintPath>
     </Reference>

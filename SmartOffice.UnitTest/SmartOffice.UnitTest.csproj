@@ -38,18 +38,29 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="MagicBox.BusinessLogic, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+    <Reference Include="MagicBox.BusinessLogic, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null">
+      <HintPath>..\Dlls\MagicBox.BusinessLogic.dll</HintPath>
+    </Reference>
     <Reference Include="MagicBox.Common">
       <HintPath>..\Dlls\MagicBox.Common.dll</HintPath>
     </Reference>
     <Reference Include="MagicBox.Core">
       <HintPath>..\Dlls\MagicBox.Core.dll</HintPath>
     </Reference>
+    <Reference Include="MagicBox.Database">
+      <HintPath>..\Dlls\MagicBox.Database.dll</HintPath>
+    </Reference>
     <Reference Include="MagicBox.Log">
       <HintPath>..\Dlls\MagicBox.Log.dll</HintPath>
     </Reference>
     <Reference Include="MagicBox.WebApi">
       <HintPath>..\Dlls\MagicBox.WebApi.dll</HintPath>
+    </Reference>
+    <Reference Include="MagicBox.WebSocket">
+      <HintPath>..\Dlls\MagicBox.WebSocket.dll</HintPath>
+    </Reference>
+    <Reference Include="MagicBox.WeChat">
+      <HintPath>..\Dlls\MagicBox.WeChat.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Owin.Security.OAuth, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" />
     <Reference Include="Microsoft.VisualStudio.TestPlatform.TestFramework, Version=14.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
