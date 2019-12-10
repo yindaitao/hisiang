@@ -62,6 +62,16 @@ namespace SmartOffice.Models
         System.String  Formula { get; set; }
         
         /// <summary>
+        /// 类型
+        /// </summary>
+        Enumerator.emSalaryItemType  Type { get; set; }
+        
+        /// <summary>
+        /// 值
+        /// </summary>
+        System.String  Value { get; set; }
+        
+        /// <summary>
         /// 是否可见
         /// </summary>
         Enumerator.emYesOrNo  IsVisible { get; set; }

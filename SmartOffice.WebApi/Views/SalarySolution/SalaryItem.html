@@ -65,16 +65,21 @@
                                 </div>
                             </div>
                             <div class="row">
-                                <div class="col-sm-1">
-                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:SalaryItem.IsFormula,
-                                                          bindTitle:'公式'">
-                                    </my-inputcheckbox>
+                                <div class="col-sm-2">
+                                    <label class="control-label">项目名称</label>
                                 </div>
-                                <div class="col-sm-11" data-bind="visible:SalaryItem.IsFormula()==='Yes'">
-                                    <textarea class="form-control input-xs" rows="6" placeholder="公式"
-                                              data-bind="value:SalaryItem.Formula,valueUpdate:'afterkeydown'"></textarea>
+                                <div class="col-sm-6">
+                                    <select class="form-control input-xs"
+                                            data-bind="options:Enumerator.emSalaryItemType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:SalaryItem.Type,
+                                                                optionsCaption:'请选择'" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <textarea class="form-control input-xs" rows="6"
+                                              data-bind="value:SalaryItem.Value,valueUpdate:'afterkeydown'"></textarea>
                                 </div>
                             </div>
                             <div class="row">

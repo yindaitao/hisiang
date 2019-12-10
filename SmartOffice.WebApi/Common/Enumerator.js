@@ -4,6 +4,17 @@
 define();
 //绑定到下拉列表框
 var Enumerator = {
+
+    //类型
+    emSalaryItemType: ko.observableArray([
+        { Code: "A", Name: "员工主数据", },
+        { Code: "B", Name: "员工薪资数据", },
+        { Code: "C", Name: "记件/记时数据", },
+        { Code: "D", Name: "上月结存数据", },
+        { Code: "E", Name: "考勤数据", },
+        { Code: "F", Name: "公式", },
+    ]),
+
     //调整方式
     emAdjustMethod: ko.observableArray([
         { Code: "Rise", Name: "加薪", },
@@ -216,6 +227,7 @@ var Enumerator = {
         { Code: "Share", Name: "分摊费用", },
         { Code: "Other", Name: "部门费用", },
         { Code: "Internal", Name: "内部往来费用", },
+        { Code: "Union", Name: "工会会费", },
     ]),
 
     //用户类型

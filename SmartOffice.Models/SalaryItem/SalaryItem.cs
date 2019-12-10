@@ -250,6 +250,27 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "Type", DbType = typeof(String))]
+        public Enumerator.emSalaryItemType Type
+        {
+            get { return this.GetPropertyValue<Enumerator.emSalaryItemType>("Type"); }
+            set { this.SetPropertyValue<Enumerator.emSalaryItemType>("Type", value); }
+        }
+        
+        /// <summary>
+        /// 值
+        /// </summary>
+        [PropertyMapping(FieldName = "Value", DbType = typeof(String))]
+        public System.String Value
+        {
+            get { return this.GetPropertyValue<System.String>("Value"); }
+            set { this.SetPropertyValue<System.String>("Value", value); }
+        }
+        
+        /// <summary>
         /// 是否可见
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
