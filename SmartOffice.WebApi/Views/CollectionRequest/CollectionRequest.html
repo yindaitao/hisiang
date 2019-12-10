@@ -250,7 +250,7 @@
                                         <div class="panel-tab">
                                             <div class="row">
                                                 <div class="row">
-                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent,enable:CollectionRequest.CollectionRequestLines().length<=0">添加行</button>
                                                     <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
                                                 </div>
                                                 <hr />
