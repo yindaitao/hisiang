@@ -10,6 +10,38 @@ namespace SmartOffice
     {
 
         /// <summary>
+        /// 类型
+        /// </summary>
+        public enum emSalaryItemType
+        {
+
+            [Value("1")]
+            [Description("员工主数据")]
+            A,
+
+            [Value("2")]
+            [Description("员工薪资数据")]
+            B,
+
+            [Value("3")]
+            [Description("记件/记时数据")]
+            C,
+
+            [Value("4")]
+            [Description("上月结存数据")]
+            D,
+
+            [Value("5")]
+            [Description("考勤数据")]
+            E,
+
+            [Value("6")]
+            [Description("公式")]
+            F,
+
+        }
+
+        /// <summary>
         /// 记账类型（财务费用发生时）
         /// </summary>
         public enum emJEType
@@ -542,6 +574,9 @@ namespace SmartOffice
             [Description("内部往来费用")]
             Internal,
 
+            [Value("U")]
+            [Description("工会会费")]
+            Union,
         }
 
         /// <summary>

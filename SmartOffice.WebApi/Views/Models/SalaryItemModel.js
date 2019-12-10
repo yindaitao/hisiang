@@ -370,6 +370,36 @@ define([], function () {
 				}
 			}, self.Formula);
 			
+			//类型
+			self.Type = ko.observable(entity.Type);
+			self.Type.subscribe(function (oldValue) {
+				//todo
+			}, self.Type, "beforeChange");
+			self.Type.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Type);
+			
+			//值
+			self.Value = ko.observable(entity.Value);
+			self.Value.subscribe(function (oldValue) {
+				//todo
+			}, self.Value, "beforeChange");
+			self.Value.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Value);
+			
 			//是否可见
 			self.IsVisible = ko.observable(entity.IsVisible);
 			self.IsVisible.subscribe(function (oldValue) {
