@@ -48,7 +48,7 @@
                                     </div>
                                     <div class="col-sm-4">
                                         <div class="input-class">
-                                            <select class="form-control input-xs" data-bind="options:Enumerator.emWorkType,optionsText:'Name',optionsValue:'Code', value:Schedule.WorkType"></select>
+                                            <select class="form-control input-xs" data-bind="options:Enumerator.emWorkType,optionsText:'Name',optionsValue:'Code', value:Schedule.WorkType,click:visibleSchedule"></select>
                                         </div>
                                     </div>
                                 </div>
@@ -76,6 +76,7 @@
                                 </div>
                             </div>
                             <div class="row">
+                                <!-- ko if:Schedule.WorkType() === 'Third' -->
                                 <div class="col-sm-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第一段最早上班时间</label>
@@ -94,10 +95,12 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="第一段最晚上班时间" data-bind="value:Schedule.FirstLatestOnTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第一段最晚上班时间" data-bind="value:Schedule.FirstLatestOnTime,valueUpdate:'afterkeydown'"/>
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
+                                <!-- ko if:Schedule.WorkType() === 'Third' || Schedule.WorkType() === 'Second' -->
                                 <div class="col-sm-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第一段标准上班时间</label>
@@ -109,6 +112,8 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
+                                <!-- ko if:Schedule.WorkType() === 'Third' -->
                                 <div class="col-sm-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第一段标准下班时间</label>
@@ -120,8 +125,10 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
                             </div>
                             <div class="row">
+                                <!-- ko if:Schedule.WorkType() === 'Third' -->
                                 <div class="col-sm-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第二段标准上班时间</label>
@@ -133,6 +140,8 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
+                                <!-- ko if:Schedule.WorkType() === 'Third' || Schedule.WorkType() === 'Second' -->
                                 <div class="col-lg-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第二段标准下班时间</label>
@@ -144,6 +153,8 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
+                                <!-- ko if:Schedule.WorkType() === 'Third' -->
                                 <div class="col-sm-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第二段最早下班时间</label>
@@ -166,6 +177,7 @@
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
                             </div>
 
                             <div class="row">
