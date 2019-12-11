@@ -1,0 +1,34 @@
+using System;
+using MagicBox;
+using MagicBox.Core;
+
+namespace SmartOffice.Models
+{
+    /// <summary>
+    /// 工资表-员工
+    /// </summary>
+    public interface ISalaryLine : IBusinessObjectBase , IDocumentLine
+    {
+        #region properties
+        
+        /// <summary>
+        /// 字段名称
+        /// </summary>
+        System.String  FieldCode { get; set; }
+        
+        /// <summary>
+        /// 项目名称
+        /// </summary>
+        System.String  FieldName { get; set; }
+        
+        /// <summary>
+        /// 值
+        /// </summary>
+        System.String  Value { get; set; }
+        
+        #endregion
+        #region Collection
+		
+        #endregion
+    }
+}

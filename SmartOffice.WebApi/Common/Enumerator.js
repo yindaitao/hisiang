@@ -5,6 +5,14 @@ define();
 //绑定到下拉列表框
 var Enumerator = {
 
+
+    //字段类型
+    emFieldType: ko.observableArray([
+        { Code: "String", Name: "字符串", },
+        { Code: "Decimal", Name: "数值", },
+        { Code: "DateTime", Name: "日期", },
+    ]),
+
     //类型
     emSalaryItemType: ko.observableArray([
         { Code: "A", Name: "员工主数据", },

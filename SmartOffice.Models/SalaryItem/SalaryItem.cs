@@ -209,6 +209,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 顺序号
+        /// </summary>
+        [PropertyMapping(FieldName = "VisOrder", DbType = typeof(Int32))]
+        public System.Int32 VisOrder
+        {
+            get { return this.GetPropertyValue<System.Int32>("VisOrder"); }
+            set { this.SetPropertyValue<System.Int32>("VisOrder", value); }
+        }
+        
+        /// <summary>
         /// 字段名称
         /// </summary>
         [PropertyMapping(FieldName = "FieldCode", DbType = typeof(String))]
@@ -229,35 +239,14 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 计算公式
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsFormula", DbType = typeof(String), DefaultValue = "N")]
-        public Enumerator.emYesOrNo IsFormula
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsFormula"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsFormula", value); }
-        }
-        
-        /// <summary>
-        /// 公式
-        /// </summary>
-        [PropertyMapping(FieldName = "Formula", DbType = typeof(String))]
-        public System.String Formula
-        {
-            get { return this.GetPropertyValue<System.String>("Formula"); }
-            set { this.SetPropertyValue<System.String>("Formula", value); }
-        }
-        
-        /// <summary>
         /// 类型
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "Type", DbType = typeof(String))]
-        public Enumerator.emSalaryItemType Type
+        [PropertyMapping(FieldName = "SalaryItemType", DbType = typeof(String))]
+        public Enumerator.emSalaryItemType SalaryItemType
         {
-            get { return this.GetPropertyValue<Enumerator.emSalaryItemType>("Type"); }
-            set { this.SetPropertyValue<Enumerator.emSalaryItemType>("Type", value); }
+            get { return this.GetPropertyValue<Enumerator.emSalaryItemType>("SalaryItemType"); }
+            set { this.SetPropertyValue<Enumerator.emSalaryItemType>("SalaryItemType", value); }
         }
         
         /// <summary>
@@ -293,33 +282,14 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 显示类型
-        /// </summary>
-        [PropertyMapping(FieldName = "ShowType", DbType = typeof(String))]
-        public System.String ShowType
-        {
-            get { return this.GetPropertyValue<System.String>("ShowType"); }
-            set { this.SetPropertyValue<System.String>("ShowType", value); }
-        }
-        
-        /// <summary>
         /// 字段类型
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "FieldType", DbType = typeof(String))]
-        public System.String FieldType
+        public Enumerator.emFieldType? FieldType
         {
-            get { return this.GetPropertyValue<System.String>("FieldType"); }
-            set { this.SetPropertyValue<System.String>("FieldType", value); }
-        }
-        
-        /// <summary>
-        /// 数据来源
-        /// </summary>
-        [PropertyMapping(FieldName = "Source", DbType = typeof(String))]
-        public System.String Source
-        {
-            get { return this.GetPropertyValue<System.String>("Source"); }
-            set { this.SetPropertyValue<System.String>("Source", value); }
+            get { return this.GetPropertyValue<Enumerator.emFieldType?>("FieldType"); }
+            set { this.SetPropertyValue<Enumerator.emFieldType?>("FieldType", value); }
         }
         
         /// <summary>

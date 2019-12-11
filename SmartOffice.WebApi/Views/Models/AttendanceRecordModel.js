@@ -1206,12 +1206,12 @@ define([], function () {
 				}
 			}, self.DocStatus);
 			
-			//考勤编码
-			self.ARCode = ko.observable(entity.ARCode);
-			self.ARCode.subscribe(function (oldValue) {
+			//付费的客户公司Id
+			self.CompanyId = ko.observable(entity.CompanyId);
+			self.CompanyId.subscribe(function (oldValue) {
 				//todo
-			}, self.ARCode, "beforeChange");
-			self.ARCode.subscribe(function (newValue) {
+			}, self.CompanyId, "beforeChange");
+			self.CompanyId.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -1219,7 +1219,22 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.ARCode);
+			}, self.CompanyId);
+			
+			//付费的客户公司
+			self.CompanyName = ko.observable(entity.CompanyName);
+			self.CompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.CompanyName, "beforeChange");
+			self.CompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CompanyName);
 			
 			//员工Id
 			self.UserId = ko.observable(entity.UserId);

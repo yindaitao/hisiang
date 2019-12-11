@@ -340,6 +340,7 @@
     <Content Include="Views\Collection\CollectionList.html" />
     <Content Include="Views\Collection\CollectionListViewModel.js" />
     <Content Include="Views\Collection\CollectionViewModel.js" />
+    <Content Include="Views\Models\SalaryModel.js" />
     <Content Include="Views\Payment\Payment.css" />
     <Content Include="Views\Payment\Payment.html" />
     <Content Include="Views\Payment\PaymentList.html" />

@@ -310,6 +310,21 @@ define([], function () {
 				}
 			}, self.BaseName);
 			
+			//顺序号
+			self.VisOrder = ko.observable(entity.VisOrder);
+			self.VisOrder.subscribe(function (oldValue) {
+				//todo
+			}, self.VisOrder, "beforeChange");
+			self.VisOrder.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VisOrder);
+			
 			//字段名称
 			self.FieldCode = ko.observable(entity.FieldCode);
 			self.FieldCode.subscribe(function (oldValue) {
@@ -340,42 +355,12 @@ define([], function () {
 				}
 			}, self.FieldName);
 			
-			//计算公式
-			self.IsFormula = ko.observable(entity.IsFormula);
-			self.IsFormula.subscribe(function (oldValue) {
-				//todo
-			}, self.IsFormula, "beforeChange");
-			self.IsFormula.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.IsFormula);
-			
-			//公式
-			self.Formula = ko.observable(entity.Formula);
-			self.Formula.subscribe(function (oldValue) {
-				//todo
-			}, self.Formula, "beforeChange");
-			self.Formula.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Formula);
-			
 			//类型
-			self.Type = ko.observable(entity.Type);
-			self.Type.subscribe(function (oldValue) {
+			self.SalaryItemType = ko.observable(entity.SalaryItemType);
+			self.SalaryItemType.subscribe(function (oldValue) {
 				//todo
-			}, self.Type, "beforeChange");
-			self.Type.subscribe(function (newValue) {
+			}, self.SalaryItemType, "beforeChange");
+			self.SalaryItemType.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -383,7 +368,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Type);
+			}, self.SalaryItemType);
 			
 			//值
 			self.Value = ko.observable(entity.Value);
@@ -430,21 +415,6 @@ define([], function () {
 				}
 			}, self.IsEdit);
 			
-			//显示类型
-			self.ShowType = ko.observable(entity.ShowType);
-			self.ShowType.subscribe(function (oldValue) {
-				//todo
-			}, self.ShowType, "beforeChange");
-			self.ShowType.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.ShowType);
-			
 			//字段类型
 			self.FieldType = ko.observable(entity.FieldType);
 			self.FieldType.subscribe(function (oldValue) {
@@ -459,21 +429,6 @@ define([], function () {
 					}
 				}
 			}, self.FieldType);
-			
-			//数据来源
-			self.Source = ko.observable(entity.Source);
-			self.Source.subscribe(function (oldValue) {
-				//todo
-			}, self.Source, "beforeChange");
-			self.Source.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.Source);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

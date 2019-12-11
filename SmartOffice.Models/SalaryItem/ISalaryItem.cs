@@ -42,6 +42,11 @@ namespace SmartOffice.Models
         System.String  BaseName { get; set; }
         
         /// <summary>
+        /// 顺序号
+        /// </summary>
+        System.Int32  VisOrder { get; set; }
+        
+        /// <summary>
         /// 字段名称
         /// </summary>
         System.String  FieldCode { get; set; }
@@ -52,19 +57,9 @@ namespace SmartOffice.Models
         System.String  FieldName { get; set; }
         
         /// <summary>
-        /// 计算公式
-        /// </summary>
-        Enumerator.emYesOrNo  IsFormula { get; set; }
-        
-        /// <summary>
-        /// 公式
-        /// </summary>
-        System.String  Formula { get; set; }
-        
-        /// <summary>
         /// 类型
         /// </summary>
-        Enumerator.emSalaryItemType  Type { get; set; }
+        Enumerator.emSalaryItemType  SalaryItemType { get; set; }
         
         /// <summary>
         /// 值
@@ -82,19 +77,9 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo  IsEdit { get; set; }
         
         /// <summary>
-        /// 显示类型
-        /// </summary>
-        System.String  ShowType { get; set; }
-        
-        /// <summary>
         /// 字段类型
         /// </summary>
-        System.String  FieldType { get; set; }
-        
-        /// <summary>
-        /// 数据来源
-        /// </summary>
-        System.String  Source { get; set; }
+        Enumerator.emFieldType?  FieldType { get; set; }
         
         #endregion
         #region Collection
