@@ -161,14 +161,14 @@ define(['Enumerator', 'ScheduleModel', 'ScheduleListViewModel'],
                         function (res) {
                             if (res.RecordCount > 0) {
                                 res.data.forEach(item => {
-                                    if (item.ScheduleCode() === self.Schedule.ScheduleCode()) {
+                                    if (item.ScheduleCode === self.Schedule.ScheduleCode()) {
                                         return;
                                     } else {
-                                        var endTimeB = item.EndValidDate();
+                                        var endTimeB = item.EndValidDate;
                                         endTimeB = endTimeB.replace(/-/g, '/');
                                         var time4 = new Date(endTimeB);
                                         time4 = time4.getTime();
-                                        var startTimeB = item.StartValidDate();
+                                        var startTimeB = item.StartValidDate;
                                         startTimeB = startTimeB.replace(/-/g, '/');
                                         var time3 = new Date(startTimeB);
                                         time3 = time3.getTime();
