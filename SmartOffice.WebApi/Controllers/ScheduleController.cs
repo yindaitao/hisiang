@@ -14,6 +14,7 @@ namespace SmartOffice.WebApi.Controllers
     /// <summary>
     /// 排班
     /// </summary>
+    [Authorize]
     public class ScheduleController : ApiControllerManager
     {
         /// <summary>

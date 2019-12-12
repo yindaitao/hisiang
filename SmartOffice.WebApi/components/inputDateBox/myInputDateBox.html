@@ -3,7 +3,7 @@
     <input class="form-control input-xs" type="text"
            data-bind="value:myBindField,valueUpdate:'afterkeydown',
            attr:{placeholder:myBindFieldName},
-           event:{focus:myFocus},
+           event:{focus:myFocus,change:myChangedEvent.bind($data,$data.myBindField())},
            enable:myEnable"
            placeholder="选择日期">
     <span class="input-group-addon" style="padding: 0px 0px;background-color: #FFFFFF">

@@ -316,6 +316,9 @@
     <Content Include="Views\AccountingCompany\AccountingCompanyList.html" />
     <Content Include="Views\AccountingCompany\AccountingCompanyListViewModel.js" />
     <Content Include="Views\AccountingCompany\AccountingCompanyViewModel.js" />
+    <Content Include="Views\Salary\Salary.css" />
+    <Content Include="Views\Salary\Salary.html" />
+    <Content Include="Views\Salary\SalaryViewModel.js" />
     <Content Include="Views\AttendanceRecord\AttendanceRecordDetailLine.html" />
     <Content Include="Views\AttendanceRecord\AttendanceRecordDetailLineViewModel.js" />
     <Content Include="Views\BacklogList\BacklogList.css" />
@@ -810,6 +813,7 @@
     <Compile Include="Controllers\PaymentController.cs" />
     <Compile Include="Controllers\SalaryBaseItemController.cs" />
     <Compile Include="Controllers\SalaryItemController.cs" />
+    <Compile Include="Controllers\SalaryController.cs" />
     <Compile Include="Controllers\SalarySolutionController.cs" />
     <Compile Include="Controllers\PaymentRequestController.cs" />
     <Compile Include="Controllers\StaffTransferController.cs" />

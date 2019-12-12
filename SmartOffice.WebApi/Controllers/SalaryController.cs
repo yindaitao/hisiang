@@ -1,0 +1,83 @@
+﻿using MagicBox.BusinessLogic;
+using MagicBox.Common.WebApi;
+using MagicBox.WebApi;
+using SmartOffice.BusinessLogic;
+using SmartOffice.Models;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web.Http;
+
+namespace SmartOffice.WebApi.Controllers
+{
+    /// <summary>
+    /// 薪资表
+    /// </summary>
+    [Authorize]
+    public class SalaryController : ApiControllerManager
+    {
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetRecords")]
+        public ReportResult GetRecords(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                return manager.GetSalary(CurrentUserId, request.Parameter.ToString());
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 计算薪资数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/SalaryCalculate")]
+        public ReportResult SalaryCalculate(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                return manager.SalaryCalculate(CurrentUserId, request.Parameter.ToString());
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [Route("api/Salary/Save")]
+        [HttpPost]
+        public WebApiResponse Save(Salary Entity)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+    }
+}

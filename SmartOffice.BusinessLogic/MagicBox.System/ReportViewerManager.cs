@@ -428,7 +428,7 @@ namespace MagicBox.BusinessLogic
                 //获取报表数据
                 var table = ReportData(SQL, reportParameter.ReportParameters, CurrentUserId, branchId, Organization);
 
-                return Table2ReportResult(table, request);
+                return ConvertToReportResult(table, request);
             }
             catch (Exception ex)
             {
@@ -521,14 +521,22 @@ namespace MagicBox.BusinessLogic
                 parameters[0].Value = "%" + arrPara[1] + "%";
                 var db = MagicBox.Database.DatabaseFactory.CreateDatabase();
                 DataTable dt = db.ExecuteDataTable(strSql.ToString(), parameters);
-                return Table2ReportResult(dt, request);
+                return ConvertToReportResult(dt, request);
             }
             catch (Exception ex)
             {
                 throw ex;
             }
         }
-        private ReportResult Table2ReportResult(DataTable dt, WebApiRequest request)
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="dt"></param>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        public static ReportResult ConvertToReportResult(DataTable dt, WebApiRequest request)
         {
             //组织返回结果
             ReportResult result = new ReportResult();
@@ -552,10 +560,6 @@ namespace MagicBox.BusinessLogic
                 if (last >= dt.Rows.Count)
                     last = dt.Rows.Count;
                 var newTable = dt.Clone();
-                //System.Data.DataView dv = table.DefaultView;
-                //dv.RowFilter = "TopicID = 27";
-                ////System.Data.DataTable dt2 = dv.ToTable();
-                //var dvt = dv.ToTable();
 
                 for (var i = first; i < last; i++)
                 {

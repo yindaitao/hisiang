@@ -1,0 +1,74 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">薪资表</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="Salary">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="col-sm-3">
+                                    <label class="control-label">请选择日期</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
+                                                                                 ,bindField:currentYearMonth
+                                                                                 ,bindSelectType:'Month'
+                                                                                 ,bindTitle:'选择月份'
+                                                     ,changedEvent:dataChangedEvent">
+                                    </my-inputdatebox>
+                                </div>
+                            </div>
+                            <div class="col-sm-1 text-center">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryCalculateEvent">薪资计算</button>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="Salary-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="20"></th>
+                                            <!-- ko foreach:fields-->
+                                            <th width="80" data-bind="text:Name"></th>
+                                            <!-- /ko -->
+
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:results">
+                                        <tr>
+                                            <td data-bind="text:$index()+1"></td>
+                                            <!-- ko foreach:$parent.fields-->
+                                            <td data-bind="text:$parent[$data.Name]"></td>
+                                            <!-- /ko -->
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <div class="col-sm-12">
+                        <div class="col-sm-4 text-left">
+                            <button type="button" class="btn btn-default btn-sm" data-bind="">提交审核</button>
+                        </div>
+                        <div class="col-sm-4 col-sm-offset-4 text-right">
+                            <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

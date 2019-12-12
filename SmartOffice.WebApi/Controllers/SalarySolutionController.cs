@@ -14,6 +14,7 @@ namespace SmartOffice.WebApi.Controllers
     /// <summary>
     /// 薪酬方案
     /// </summary>
+    [Authorize]
     public class SalarySolutionController : ApiControllerManager
     {
         /// <summary>
