@@ -111,12 +111,13 @@ var myListFromToolbarViewModel = function (params) {
         };
         self.emSelectedValue = ko.observable();
         //枚举选项改变时触发
-        self.emSelectChange = function () {
+        self.emSelectChange = function (arg1, arg2, arg3, arg4) {
+            console.log("mylistFromToolbar");
             if (Common.Utilities.isEmpty(self.emSelectedValue())) {
                 return params.searchEvent(self.currentSearchField(), self.emSelectedValue());
             }
             else {
-                var _value = self.emSelectedValue().substr(0, 1);
+                var _value = self.emSelectedValue();
                 return params.searchEvent(self.currentSearchField(), _value);
             }
         };
@@ -146,7 +147,7 @@ var myListFromToolbarViewModel = function (params) {
         //检索
         self.mySearchEvent = function () {
             if (self.DropOrInput() === "Drop") {
-                self.currentFieldValue(self.emSelectedValue().substr(0, 1));
+                self.currentFieldValue(self.emSelectedValue());
             }
             return params.searchEvent(self.currentSearchField(), self.currentFieldValue());
         }
@@ -314,7 +315,7 @@ var myListFromToolbarViewModel = function (params) {
                                 cons.push({
                                     FieldName: thisSelf.conditions()[i].FieldName(),
                                     Operation: thisSelf.conditions()[i].Operation(),
-                                    ConditionValue: thisSelf.conditions()[i].FieldIsDropDown() === "Yes" ? thisSelf.conditions()[i].FieldSelectValue().substr(0, 1) : thisSelf.conditions()[i].ConditionValue(),
+                                    ConditionValue: thisSelf.conditions()[i].FieldIsDropDown() === "Yes" ? thisSelf.conditions()[i].FieldSelectValue() : thisSelf.conditions()[i].ConditionValue(),
                                     Relationship: thisSelf.conditions()[i].Relationship()
                                 });
                             }

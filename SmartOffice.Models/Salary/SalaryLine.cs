@@ -139,11 +139,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 值
         /// </summary>
-        [PropertyMapping(FieldName = "Value", DbType = typeof(String))]
-        public System.String Value
+        [PropertyMapping(FieldName = "Value", DbType = typeof(Decimal))]
+        public System.Decimal Value
         {
-            get { return this.GetPropertyValue<System.String>("Value"); }
-            set { this.SetPropertyValue<System.String>("Value", value); }
+            get { return this.GetPropertyValue<System.Decimal>("Value"); }
+            set { this.SetPropertyValue<System.Decimal>("Value", value); }
         }
         
         /// <summary>

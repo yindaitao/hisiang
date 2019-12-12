@@ -44,7 +44,6 @@
       <Field Name="FieldName" Description="项目名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="SalaryItemType" Description="类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emSalaryItemType" Description="类型">
-          <ValidValue Name="A" Value="1" Description="员工主数据"/>
           <ValidValue Name="B" Value="2" Description="员工薪资数据"/>
           <ValidValue Name="C" Value="3" Description="记件/记时数据"/>
           <ValidValue Name="D" Value="4" Description="上月结存数据"/>

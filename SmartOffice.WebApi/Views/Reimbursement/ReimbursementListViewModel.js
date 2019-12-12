@@ -170,6 +170,7 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
             //查找事件
             self.searchEvent = function (columnName, fieldValue) {
                 try {
+                    console.log("dddddddddddddddddd");
                     var conds = []; self.Conditions = [];
                     if (!Common.Utilities.isEmpty(fieldValue)) {
                         if (Common.Utilities.isEmpty(columnName.Code)) {

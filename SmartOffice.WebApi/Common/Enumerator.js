@@ -1,460 +1,418 @@
-﻿/**********************************************************************************
-    业务对象枚举值
-**********************************************************************************/
-define();
+﻿define();
 //绑定到下拉列表框
 var Enumerator = {
-
-
-    //字段类型
-    emFieldType: ko.observableArray([
-        { Code: "String", Name: "字符串", },
-        { Code: "Decimal", Name: "数值", },
-        { Code: "DateTime", Name: "日期", },
-    ]),
-
-    //类型
-    emSalaryItemType: ko.observableArray([
-        { Code: "A", Name: "员工主数据", },
-        { Code: "B", Name: "员工薪资数据", },
-        { Code: "C", Name: "记件/记时数据", },
-        { Code: "D", Name: "上月结存数据", },
-        { Code: "E", Name: "考勤数据", },
-        { Code: "F", Name: "公式", },
-    ]),
-
-    //调整方式
-    emAdjustMethod: ko.observableArray([
-        { Code: "Rise", Name: "加薪", },
-        { Code: "Down", Name: "降薪", },
-    ]),
-
-    //处罚类型
-    emPunishType: ko.observableArray([
-        { Code: "WARN", Name: "警告", },
-        { Code: "DEMERIT", Name: "记过", },
-        { Code: "FINE", Name: "罚款", },
-        { Code: "SALARY", Name: "罚月薪", },
-        { Code: "REWARD", Name: "罚奖金", },
-    ]),
-
-    //执行方式
-    emExecuteMonthd: ko.observableArray([
-        { Code: "ONCE", Name: "一次罚", },
-        { Code: "TIMES", Name: "分期罚", },
-    ]),
-
-    //执行时间
-    emExecuteTime: ko.observableArray([
-        { Code: "NOW", Name: "当前", },
-        { Code: "NEXTMONTH", Name: "次月", },
-    ]),
-
-    //罚奖金的处罚方式
-    emBonusType: ko.observableArray([
-        { Code: "SCALE", Name: "按比例", },
-        { Code: "AMOUNT", Name: "按金额", },
-    ]),
-
-    //使用范围
-    emLimit: ko.observableArray([
-        { Code: "All", Name: "全部", },
-        { Code: "Part", Name: "指定人员", },
-    ]),
-
-    //合同状态
-    emContractStatus: ko.observableArray([
-        { Code: "Draft", Name: "草稿", },
-        { Code: "Run", Name: "履约中", },
-        { Code: "Stop", Name: "已到期", },
-        { Code: "Invaild", Name: "作废", },
-    ]),
-
     //
     emYesOrNo: ko.observableArray([
-        { Code: "Yes", Name: "是", },
-        { Code: "No", Name: "否", },
-    ]),
-
-    //业务伙伴类型
-    emBPType: ko.observableArray([
-        { Code: "BranchOffice", Name: "内部", },
-        { Code: "OtherOffice", Name: "往来", },
-    ]),
-
-    //账单单据状态
-    emDocStatus: ko.observableArray([
-        { Code: "Open", Name: "未清", },
-        { Code: "Close", Name: "已清", },
-    ]),
-
-    //审批类型
-    emApproveStatus: ko.observableArray([
-        { Code: "Pending", Name: "待审核", },
-        { Code: "Approved", Name: "已批准", },
-        { Code: "Rejected", Name: "已拒绝", },
-    ]),
-
-    //选择类型
-    emChooseType: ko.observableArray([
-        { Code: "Single", Name: "单选", },
-        { Code: "Multiple", Name: "多选", },
-    ]),
-
-    //可选值类型
-    emSelectValueType: ko.observableArray([
-        { Code: "Sequence", Name: "序列", },
-        { Code: "Reference", Name: "参考值", },
-    ]),
-
-    emYesOrNo: ko.observableArray([
-        { Code: "Yes", Name: "是", },
-        { Code: "No", Name: "否", },
-    ]),
-
-    //性别
-    emSex: ko.observableArray([
-        { Code: "Male", Name: "男", },
-        { Code: "Female", Name: "女", },
-    ]),
-
-    //户口性质
-    emRegistStatus: ko.observableArray([
-        { Code: "BDCZ", Name: "本地城镇", },
-        { Code: "BDNC", Name: "本地农村", },
-        { Code: "WBCZ", Name: "外埠城镇", },
-        { Code: "WBNY", Name: "外埠农业", },
-        { Code: "BSZD", Name: "本市征地", },
-        { Code: "GATRY", Name: "港澳台人员", },
-        { Code: "WJRY", Name: "外籍人员", },
-    ]),
-
-    //婚姻状况
-    emMaritalStatus: ko.observableArray([
-        { Code: "WH", Name: "未婚", },
-        { Code: "YH", Name: "已婚", },
-        { Code: "LY", Name: "离异", },
-        { Code: "SO", Name: "丧偶", },
-    ]),
-
-    //员工状态
-    emEmployeeStatus: ko.observableArray([
-        { Code: "OnTheJobNoConfirmed", Name: "未转正", },
-        { Code: "OnTheJobConfirmed", Name: "在职", },
-        { Code: "LeaveJob", Name: "离职", },
-        { Code: "Else", Name: "其他", },
-    ]),
-
-    //聘用形式
-    emEmployType: ko.observableArray([
-        { Code: "LD", Name: "劳动", },
-        { Code: "LWJZ", Name: "劳务（兼职）", },
-        { Code: "LWTX", Name: "劳务（退休）", },
-        { Code: "SXXY", Name: "实习协议", },
-    ]),
-
-    //单据还款状态
-    emItemStatus: ko.observableArray([
-        { Code: "Open", Name: "未清", },
-        { Code: "Close", Name: "已清", },
-    ]),
-
-    //金额数量管理
-    emAdvanceType: ko.observableArray([
-        { Code: "Amount", Name: "金额", },
-        { Code: "Quantity", Name: "数量", },
-    ]),
-
-    //使用范围
-    emUsedLimit: ko.observableArray([
-        { Code: "Public", Name: "公用", },
-        { Code: "Department", Name: "指定部门", },
-        { Code: "User", Name: "指定人员", },
-    ]),
-
-    //车辆归属
-    emVehicleBelong: ko.observableArray([
-        { Code: "Private", Name: "私有车辆", },
-        { Code: "Common", Name: "公有车辆", },
-    ]),
-
-    //支付方式
-    emShareType: ko.observableArray([
-        { Code: "All", Name: "全员分摊", },
-        { Code: "Part", Name: "指定分摊", },
-    ]),
-
-    //交通工具类型
-    emTrafficType: ko.observableArray([
-        { Code: "Aircraft", Name: "飞机", },
-        { Code: "Gaotie", Name: "高铁", },
-        { Code: "Huoche", Name: "火车", },
-        { Code: "Bus", Name: "客车", },
-        { Code: "Ship", Name: "轮船", },
-        { Code: "Taxi", Name: "出租车", },
-        { Code: "PublicBus", Name: "公交车", },
-        { Code: "Zuche", Name: "自驾租赁", },
-        { Code: "Myself", Name: "自驾私车", },
-        { Code: "Common", Name: "自驾公车", },
-        { Code: "Other", Name: "其他工具", },
-    ]),
-
-    //费用类型
-    emDetailType: ko.observableArray([
-        { Code: "Traffic", Name: "交通费用", },
-        { Code: "Other", Name: "其他费用", },
+        { Code: "Yes", Value: "Y", Name: "是", },
+        { Code: "No", Value: "N", Name: "否", },
     ]),
 
     //
-    emInvoiceType: ko.observableArray([
-        { Code: "Dedicated", Name: "专用发票", },
-        { Code: "Common", Name: "普通发票", },
-    ]),
-
-    //
-    emVatCategory: ko.observableArray([
-        { Code: "Income", Name: "收入", },
-        { Code: "Spending", Name: "支出", },
-        { Code: "Common", Name: "公共项", },
-    ]),
-
-    //费用类型
-    emCostType: ko.observableArray([
-        { Code: "Person", Name: "私人费用", },
-        { Code: "Share", Name: "分摊费用", },
-        { Code: "Other", Name: "部门费用", },
-        { Code: "Internal", Name: "内部往来费用", },
-        { Code: "BackupCash", Name: "备用金", },
-        { Code: "Vehicle", Name: "车辆费用", },
-        { Code: "Traffic", Name: "差旅费用", },
-    ]),
-
-    //报销类型
-    emReimbursementType: ko.observableArray([
-        { Code: "Person", Name: "私人费用", },
-        { Code: "Share", Name: "分摊费用", },
-        { Code: "Other", Name: "部门费用", },
-        { Code: "Internal", Name: "内部往来费用", },
-        { Code: "Union", Name: "工会会费", },
-    ]),
-
-    //用户类型
-    emUserType: ko.observableArray([
-        { Code: "Manager", Name: "超级账号", },
-        { Code: "OPManager", Name: "运营商管理员", },
-        { Code: "OPUser", Name: "运营商账号", },
-        { Code: "UserManager", Name: "用户管理员", },
-        { Code: "User", Name: "用户账号", },
-    ]),
-
-    //权限类型
-    emAuthType: ko.observableArray([
-        { Code: "Menu", Name: "菜单", },
-        { Code: "Document", Name: "单据", },
-        { Code: "Report", Name: "报表", },
-    ]),
-
-    //菜单类型
-    emMenuType: ko.observableArray([
-        { Code: "System", Name: "系统", },
-        { Code: "User", Name: "自定义", },
-    ]),
-
-    //菜单数据类型
-    emMenuDataType: ko.observableArray([
-        { Code: "Collection", Name: "集合菜单", },
-        { Code: "Menu", Name: "功能菜单", },
-        { Code: "Object", Name: "数据对象", },
-        { Code: "Report", Name: "报表", },
-    ]),
-
-    //
-    emOrganizationType: ko.observableArray([
-        { Code: "Branch", Name: "分支机构", },
-        { Code: "Department", Name: "部门", },
-    ]),
-
-    //记账类型（财务费用发生时）
-    emJEType: ko.observableArray([
-        { Code: "Management", Name: "管理费用", },
-        { Code: "Sale", Name: "销售费用", },
-    ]),
-
-    //任务类型
-    emTaskType: ko.observableArray([
-        { Code: "Outside", Name: "外部接口", },
-        { Code: "Inside", Name: "内部消息", },
-    ]),
-
-    //审批类型
-    emApproveStatus: ko.observableArray([
-        { Code: "Pending", Name: "待审核", },
-        { Code: "Approved", Name: "已批准", },
-        { Code: "Rejected", Name: "已拒绝", },
-        { Code: "SApproving", Name: "审批中", },
-        { Code: "Draftsaving", Name: "草    稿", },
-    ]),
-
-    emApproveStatus4Note: ko.observableArray([
-        { Code: "Pending", Name: "待审核", },
-        { Code: "Approved", Name: "已批准", },
-        { Code: "Rejected", Name: "已拒绝", },
-    ]),
-
-    //支付方式
-    emPayType: ko.observableArray([
-        { Code: "ToRequestUser", Name: "转账给申请人", },
-        { Code: "ToThirdUser", Name: "转账给第三人(需备注)", },
-        { Code: "BankToUser", Name: "银行转账(需备注)", },
-        { Code: "MoneyToUser", Name: "现金支付", },
-        { Code: "Repayment", Name: "冲借款", },
-        { Code: "ToUserByInvonice", Name: "按发票汇款", },
-        { Code: "ToBank", Name: "银行托收", },
-        { Code: "RequestCheque", Name: "申请支票", },
-        { Code: "OtherMoneyPay", Name: "其他现金支付", },
-        { Code: "OtherBankPay", Name: "其他银行汇款", },
-        { Code: "NoPayment", Name: "无需支付", },
-    ]),
-
-    //还款方式
-    emRePayType: ko.observableArray([
-        { Code: "Bank", Name: "银行转账", },
-        { Code: "Business", Name: "业务成本支出", },
-        { Code: "Cash", Name: "现金还款", },
-    ]),
-
-    //支付方式
-    emPaymentType: ko.observableArray([
-        { Code: "Company", Name: "公司账户", },
-        { Code: "OtherCash", Name: "备用金", },
-    ]),
-
-    //余额方向
-    emDirection: ko.observableArray([
-        { Code: "Out", Name: "出", },
-        { Code: "In", Name: "入", },
-    ]),
-
-    //报表参数类型
-    emParameterType: ko.observableArray([
-        { Code: "AnyValue", Name: "任何值", },
-        { Code: "Numeric", Name: "数值", },
-        { Code: "Datatime", Name: "日期", },
-        { Code: "Sequence", Name: "序列", },
-        { Code: "Reference", Name: "参考值", },
-    ]),
-
-    //报表类型
-    emReportType: ko.observableArray([
-        { Code: "Document", Name: "单据", },
-        { Code: "Report", Name: "报表", },
+    emMessageType: ko.observableArray([
+        { Code: "System", Value: "S", Name: "系统消息", },
+        { Code: "Email", Value: "E", Name: "邮件", },
+        { Code: "WeChat", Value: "W", Name: "微信", },
+        { Code: "DingDing", Value: "D", Name: "钉钉", },
+        { Code: "SMS", Value: "M", Name: "短信", },
     ]),
 
     //单据状态
     emDocStatus: ko.observableArray([
-        { Code: "New", Name: "新增", },
-        { Code: "Cancel", Name: "取消", },
-        { Code: "Close", Name: "关闭", },
+        { Code: "Open", Value: "O", Name: "未清", },
+        { Code: "Close", Value: "C", Name: "已清", },
     ]),
 
-    //消息类型
-    emMessageType: ko.observableArray([
-        { Code: "System", Name: "系统消息", },
-        { Code: "Email", Name: "邮件", },
+    //审批类型
+    emApproveStatus: ko.observableArray([
+        { Code: "Pending", Value: "P", Name: "待审核", },
+        { Code: "Approved", Value: "A", Name: "已批准", },
+        { Code: "Rejected", Value: "R", Name: "拒绝", },
     ]),
-    //==============================================//
 
-    //最终状态类型
-    emFinalState: ko.observableArray([
-        { Code: "Waitting", Name: "未完结", },
-        { Code: "Finish", Name: "已完结", },
-        { Code: "Delete", Name: "已作废", },
+    //审批类型
+    emApproveType: ko.observableArray([
+        { Code: "Internal", Value: "1", Name: "内部单据", },
+        { Code: "External", Value: "2", Name: "外部单据", },
+    ]),
+
+    //内容类型
+    emContentType: ko.observableArray([
+        { Code: "Text", Value: "1", Name: "文本", },
+        { Code: "HTML", Value: "2", Name: "HTML片段", },
+        { Code: "HTMLLink", Value: "3", Name: "HTML链接片段", },
+        { Code: "Link", Value: "4", Name: "链接", },
     ]),
 
     //单据状态
     emLineStatus: ko.observableArray([
-        { Code: "Open", Name: "未清", },
-        { Code: "Close", Name: "已清", },
+        { Code: "Open", Value: "O", Name: "未清", },
+        { Code: "Close", Value: "C", Name: "已清", },
     ]),
 
-    //指定使用范围
-    emAdvanceUseLimitType: ko.observableArray([
-        { Code: "Common", Name: "公用", },
-        { Code: "SomeOrganization", Name: "指定部门", },
-        { Code: "SomePeople", Name: "指定人员", },
+    //权限类型
+    emAuthType: ko.observableArray([
+        { Code: "Menu", Value: "M", Name: "菜单", },
+        { Code: "Document", Value: "D", Name: "单据", },
+        { Code: "Report", Value: "R", Name: "报表", },
     ]),
 
-    //明细分类
-    emAdvancePayDetailType: ko.observableArray([
-        { Code: "ByCount", Name: "按数量消耗", },
-        { Code: "ByAmount", Name: "按金额消耗", },
+    //支付方式
+    emPayType: ko.observableArray([
+        { Code: "ToRequestUser", Value: "A", Name: "转账给申请人", },
+        { Code: "ToThirdUser", Value: "W", Name: "转账给第三人(需备注)", },
+        { Code: "BankToUser", Value: "B", Name: "银行转账(需备注)", },
+        { Code: "MoneyToUser", Value: "C", Name: "现金支付", },
+        { Code: "Repayment", Value: "P", Name: "冲借款", },
+        { Code: "ToUserByInvonice", Value: "D", Name: "按发票汇款", },
+        { Code: "ToBank", Value: "E", Name: "银行托收", },
+        { Code: "RequestCheque", Value: "F", Name: "申请支票", },
+        { Code: "OtherMoneyPay", Value: "G", Name: "其他现金支付", },
+        { Code: "OtherBankPay", Value: "H", Name: "其他银行汇款", },
     ]),
 
-    //参与方式
-    emMeetingType: ko.observableArray([
-        { Code: "Live", Name: "现场", },
-        { Code: "Video", Name: "视频", },
-        { Code: "Audio", Name: "电话", },
+    //最终状态类型
+    emFinalState: ko.observableArray([
+        { Code: "Waitting", Value: "W", Name: "未完结", },
+        { Code: "Finish", Value: "F", Name: "已完结", },
+        { Code: "Delete", Value: "D", Name: "已作废", },
+    ]),
+
+    //支付方式
+    emPaymentType: ko.observableArray([
+        { Code: "Company", Value: "C", Name: "公司账户", },
+        { Code: "OtherCash", Value: "OC", Name: "备用金", },
+    ]),
+
+    //单据还款状态
+    emItemStatus: ko.observableArray([
+        { Code: "Open", Value: "O", Name: "未清", },
+        { Code: "Close", Value: "C", Name: "已清", },
+    ]),
+
+    //
+    emBPType: ko.observableArray([
+        { Code: "BranchOffice", Value: "B", Name: "内部", },
+        { Code: "OtherOffice", Value: "O", Name: "往来", },
+    ]),
+
+    //报销类型
+    emReimbursementType: ko.observableArray([
+        { Code: "Person", Value: "P", Name: "私人费用", },
+        { Code: "Share", Value: "S", Name: "分摊费用", },
+        { Code: "Other", Value: "O", Name: "部门费用", },
+        { Code: "Internal", Value: "T", Name: "内部往来费用", },
+        { Code: "Union", Value: "U", Name: "工会会费", },
+    ]),
+
+    //分摊类型
+    emShareType: ko.observableArray([
+        { Code: "All", Value: "A", Name: "全员分摊", },
+        { Code: "Part", Value: "G", Name: "指定分摊", },
+    ]),
+
+    //费用类型
+    emDetailType: ko.observableArray([
+        { Code: "Traffic", Value: "T", Name: "交通费用", },
+        { Code: "Other", Value: "O", Name: "其他费用", },
+    ]),
+
+    //交通工具类型
+    emTrafficType: ko.observableArray([
+        { Code: "Aircraft", Value: "A", Name: "飞机", },
+        { Code: "Gaotie", Value: "G", Name: "高铁", },
+        { Code: "Huoche", Value: "H", Name: "火车", },
+        { Code: "Bus", Value: "B", Name: "客车", },
+        { Code: "Ship", Value: "S", Name: "轮船", },
+        { Code: "Taxi", Value: "T", Name: "出租车", },
+        { Code: "PublicBus", Value: "P", Name: "公交车", },
+        { Code: "Zuche", Value: "Z", Name: "自驾租赁", },
+        { Code: "Myself", Value: "M", Name: "自驾私车", },
+        { Code: "Common", Value: "C", Name: "自驾公车", },
+        { Code: "Other", Value: "O", Name: "其他工具", },
+    ]),
+
+    //支付方式
+    emCollectionType: ko.observableArray([
+        { Code: "Company", Value: "C", Name: "公司账户", },
+        { Code: "OtherCash", Value: "OC", Name: "备用金", },
+    ]),
+
+    //费用类型
+    emCostType: ko.observableArray([
+        { Code: "Person", Value: "P", Name: "个人费用", },
+        { Code: "Share", Value: "S", Name: "分摊费用", },
+        { Code: "Other", Value: "O", Name: "部门费用", },
+        { Code: "Internal", Value: "T", Name: "内部往来费用", },
+        { Code: "BackupCash", Value: "B", Name: "备用金", },
+    ]),
+
+    //金额数量管理
+    emAdvanceType: ko.observableArray([
+        { Code: "Amount", Value: "A", Name: "金额", },
+        { Code: "Quantity", Value: "Q", Name: "数量", },
+    ]),
+
+    //使用范围
+    emUsedLimit: ko.observableArray([
+        { Code: "Public", Value: "P", Name: "公用", },
+        { Code: "Department", Value: "D", Name: "指定部门", },
+        { Code: "User", Value: "U", Name: "指定人员", },
+    ]),
+
+    //性别
+    emSex: ko.observableArray([
+        { Code: "Male", Value: "M", Name: "男", },
+        { Code: "Female", Value: "F", Name: "女", },
+    ]),
+
+    //户口性质
+    emRegistStatus: ko.observableArray([
+        { Code: "BDCZ", Value: "1", Name: "本地城镇", },
+        { Code: "BDNC", Value: "2", Name: "本地农村", },
+        { Code: "WBCZ", Value: "3", Name: "外埠城镇", },
+        { Code: "WBNY", Value: "4", Name: "外埠农业", },
+        { Code: "BSZD", Value: "5", Name: "本市征地", },
+        { Code: "GATRY", Value: "6", Name: "港澳台人员", },
+        { Code: "WJRY", Value: "7", Name: "外籍人员", },
+    ]),
+
+    //婚姻状况
+    emMaritalStatus: ko.observableArray([
+        { Code: "WH", Value: "1", Name: "未婚", },
+        { Code: "YH", Value: "2", Name: "已婚", },
+        { Code: "LY", Value: "3", Name: "离异", },
+        { Code: "SO", Value: "4", Name: "丧偶", },
+    ]),
+
+    //员工状态
+    emEmployeeStatus: ko.observableArray([
+        { Code: "OnTheJobNoConfirmed", Value: "O", Name: "未转正", },
+        { Code: "OnTheJobConfirmed", Value: "C", Name: "在职", },
+        { Code: "LeaveJob", Value: "L", Name: "离职", },
+        { Code: "Else", Value: "E", Name: "其他", },
+    ]),
+
+    //聘用形式
+    emEmployType: ko.observableArray([
+        { Code: "LD", Value: "1", Name: "劳动", },
+        { Code: "LWJZ", Value: "2", Name: "劳务（兼职）", },
+        { Code: "LWTX", Value: "3", Name: "劳务（退休）", },
+        { Code: "SXXY", Value: "4", Name: "实习协议", },
+    ]),
+
+    //加班类型
+    emExtraWorkType: ko.observableArray([
+        { Code: "Actucl", Value: "A", Name: "按实际加班时长计算", },
+        { Code: "Fixed", Value: "F", Name: "按固定加班时长计算", },
+    ]),
+
+    //加班补偿
+    emCompensate: ko.observableArray([
+        { Code: "Overtime", Value: "O", Name: "加班费", },
+        { Code: "Rest", Value: "R", Name: "倒休", },
+    ]),
+
+    //加班时长单位
+    emExtraWorkDate: ko.observableArray([
+        { Code: "Hour", Value: "H", Name: "小时", },
+        { Code: "Day", Value: "D", Name: "天", },
+    ]),
+
+    //外出类型
+    emGooutType: ko.observableArray([
+        { Code: "Goout", Value: "G", Name: "外出", },
+        { Code: "BusinessTravel", Value: "B", Name: "出差", },
+    ]),
+
+    //请假单位
+    emGooutDate: ko.observableArray([
+        { Code: "Hour", Value: "H", Name: "小时", },
+        { Code: "Day", Value: "D", Name: "天", },
+        { Code: "Week", Value: "W", Name: "周", },
+        { Code: "Month", Value: "M", Name: "月", },
+        { Code: "Year", Value: "Y", Name: "年", },
+    ]),
+
+    //
+    emScheduleType: ko.observableArray([
+        { Code: "RestDay", Value: "R", Name: "休息日", },
+        { Code: "Holiday", Value: "H", Name: "节假日", },
+    ]),
+
+    //
+    emAttendanceMode: ko.observableArray([
+        { Code: "NaturalMonth", Value: "N", Name: "按自然月", },
+        { Code: "Agile", Value: "A", Name: "灵活配置", },
+    ]),
+
+    //
+    emEndDateBelong: ko.observableArray([
+        { Code: "LastMonth", Value: "L", Name: "归属上一月", },
+        { Code: "NextMonth", Value: "N", Name: "归属下一月", },
     ]),
 
     //请假单位
     emLeaveDate: ko.observableArray([
-        { Code: "Hour", Name: "小时" },
-        { Code: "Day", Name: "天" },
-        { Code: "Week", Name: "周" },
-        { Code: "Month", Name: "月" }
+        { Code: "Hour", Value: "H", Name: "小时", },
+        { Code: "Day", Value: "D", Name: "天", },
+        { Code: "Week", Value: "W", Name: "周", },
+        { Code: "Month", Value: "M", Name: "月", },
     ]),
-    //出差时间单位
-    emGooutDate: ko.observableArray([
-        { Code: "Hour", Name: "小时" },
-        { Code: "Day", Name: "天" },
-        { Code: "Week", Name: "周" },
-        { Code: "Month", Name: "月" },
-        { Code: "Year", Name: "年" }
+
+    //参与方式
+    emMeetingType: ko.observableArray([
+        { Code: "Live", Value: "L", Name: "现场", },
+        { Code: "Video", Value: "V", Name: "视频", },
+        { Code: "Audio", Value: "A", Name: "电话", },
     ]),
-    //加班单位
-    emExtraWorkType: ko.observableArray([
-        { Code: "Actucl", Name: "按实际加班时长计算" },
-        { Code: "Fixed", Name: "按固定加班时长计算" }
+
+    //菜单类型
+    emMenuType: ko.observableArray([
+        { Code: "System", Value: "S", Name: "系统", },
+        { Code: "User", Value: "U", Name: "自定义", },
     ]),
-    //加班时间单位
-    emExtraWorkDate: ko.observableArray([
-        { Code: "Hour", Name: "小时" },
-        { Code: "Day", Name: "天" }
+
+    //菜单数据类型
+    emMenuDataType: ko.observableArray([
+        { Code: "Collection", Value: "C", Name: "集合菜单", },
+        { Code: "Menu", Value: "M", Name: "功能菜单", },
+        { Code: "Object", Value: "O", Name: "单据对象", },
+        { Code: "Report", Value: "R", Name: "报表", },
     ]),
+
+    //使用范围
+    emLimit: ko.observableArray([
+        { Code: "All", Value: "A", Name: "全部", },
+        { Code: "Part", Value: "P", Name: "指定人员", },
+    ]),
+
+    //
+    emOrganizationType: ko.observableArray([
+        { Code: "Branch", Value: "B", Name: "分支机构", },
+        { Code: "Department", Value: "D", Name: "部门", },
+    ]),
+
+    //记账类型（财务费用发生时）
+    emJEType: ko.observableArray([
+        { Code: "Management", Value: "M", Name: "管理", },
+        { Code: "Sale", Value: "S", Name: "销售", },
+    ]),
+
+    //余额方向
+    emDirection: ko.observableArray([
+        { Code: "Out", Value: "O", Name: "出", },
+        { Code: "In", Value: "I", Name: "入", },
+    ]),
+
+    //报表类型
+    emReportType: ko.observableArray([
+        { Code: "Document", Value: "D", Name: "单据", },
+        { Code: "Report", Value: "R", Name: "报表", },
+    ]),
+
+    //还款方式
+    emRePayType: ko.observableArray([
+        { Code: "Bank", Value: "B", Name: "银行转账", },
+        { Code: "Business", Value: "D", Name: "业务成本支出", },
+        { Code: "Cash", Value: "C", Name: "现金还款", },
+    ]),
+
+    //选择类型
+    emChooseType: ko.observableArray([
+        { Code: "Single", Value: "S", Name: "单选", },
+        { Code: "Multiple", Value: "M", Name: "多选", },
+    ]),
+
+    //参数类型
+    emParameterType: ko.observableArray([
+        { Code: "AnyValue", Value: "A", Name: "任何值", },
+        { Code: "Numeric", Value: "N", Name: "数值", },
+        { Code: "Datatime", Value: "D", Name: "日期", },
+    ]),
+
+    //调整方式
+    emAdjustMethod: ko.observableArray([
+        { Code: "Rise", Value: "R", Name: "加薪", },
+        { Code: "Down", Value: "D", Name: "降薪", },
+    ]),
+
+    //类型
+    emSalaryItemType: ko.observableArray([
+        { Code: "B", Value: "2", Name: "员工薪资数据", },
+        { Code: "C", Value: "3", Name: "记件/记时数据", },
+        { Code: "D", Value: "4", Name: "上月结存数据", },
+        { Code: "E", Value: "5", Name: "考勤数据", },
+        { Code: "F", Value: "6", Name: "公式", },
+    ]),
+
+    //字段类型
+    emFieldType: ko.observableArray([
+        { Code: "String", Value: "1", Name: "字符串", },
+        { Code: "Decimal", Value: "2", Name: "数值", },
+        { Code: "DateTime", Value: "3", Name: "日期", },
+    ]),
+
+    //
+    emWorkType: ko.observableArray([
+        { Code: "First", Value: "1", Name: "固定工作时间", },
+        { Code: "Second", Value: "2", Name: "8小时工作制", },
+        { Code: "Third", Value: "3", Name: "灵活时段制", },
+    ]),
+
+    //
+    emAttendanceAccording: ko.observableArray([
+        { Code: "Wifi", Value: "W", Name: "锁定Wifi打卡", },
+        { Code: "LatLng", Value: "L", Name: "锁定经纬度打卡", },
+    ]),
+
+    //合同状态
+    emContractStatus: ko.observableArray([
+        { Code: "Draft", Value: "D", Name: "草稿", },
+        { Code: "Run", Value: "R", Name: "履约中", },
+        { Code: "Stop", Value: "S", Name: "已到期", },
+        { Code: "Invaild", Value: "I", Name: "作废", },
+    ]),
+
+    //用户类型
+    emUserType: ko.observableArray([
+        { Code: "Manager", Value: "MA", Name: "超级账号", },
+        { Code: "OPManager", Value: "OM", Name: "运营商管理员", },
+        { Code: "OPUser", Value: "OU", Name: "运营商账号", },
+        { Code: "UserManager", Value: "UM", Name: "用户管理员", },
+        { Code: "User", Value: "UR", Name: "用户账号", },
+    ]),
+
+    //
+    emInvoiceType: ko.observableArray([
+        { Code: "Dedicated", Value: "D", Name: "记税", },
+        { Code: "Common", Value: "C", Name: "不记税", },
+    ]),
+
+    //
+    emVatCategory: ko.observableArray([
+        { Code: "Income", Value: "I", Name: "收入", },
+        { Code: "Spending", Value: "S", Name: "支出", },
+        { Code: "Common", Value: "C", Name: "公共项", },
+    ]),
+
+    //车辆归属
+    emVehicleBelong: ko.observableArray([
+        { Code: "Private", Value: "P", Name: "私有车辆", },
+        { Code: "Common", Value: "C", Name: "公有车辆", },
+    ]),
+
     //数据来源
     emDataFrom: ko.observableArray([
-        { Code: "BackStage", Name: "管理后台", },
-        { Code: "MiniProgram", Name: "小程序", },
-        { Code: "Other", Name: "其他来源", },
+        { Code: "BackStage", Value: "S", Name: "管理后台", },
+        { Code: "MiniProgram", Value: "M", Name: "小程序", },
+        { Code: "Other", Value: "O", Name: "其他来源", },
     ]),
+
     //打卡类型
     emCheckType: ko.observableArray([
-        { Code: "General", Name: "正常打卡" },
-        { Code: "Repair", Name: "补打" }
+        { Code: "General", Value: "G", Name: "正常打卡", },
+        { Code: "Repair", Value: "R", Name: "补打", },
     ]),
-    //打卡类型
-    emWorkType: ko.observableArray([
-        { Code: "First", Name: "固定工作时间" },
-        { Code: "Second", Name: "8小时工作制" },
-        { Code: "Third", Name: "灵活时段制" }
-    ]),
-    emGooutType: ko.observableArray([
-        { Code: "Goout", Name: "外出" },
-        { Code: "BusinessTravel", Name: "出差" }
-    ]),
-    emScheduleType: ko.observable([
-        { Code: "RestDay", Name: "休息日" },
-        { Code: "Holiday", Name: "节假日" }
-    ]),
-    //打卡所按分类
-    emAttendanceAccording: ko.observableArray([
-        { Code: "Wifi", Name: "锁定Wifi打卡" },
-        { Code: "LatLng", Name: "锁定经纬度打卡" }
-    ]),
-    //支付方式
-    emCollectionType: ko.observableArray([
-        { Code: "Company", Name: "公司账户", },
-        { Code: "OtherCash", Name: "备用金", },
-    ]),
+
 }
+

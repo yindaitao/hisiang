@@ -24,7 +24,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 值
         /// </summary>
-        System.String  Value { get; set; }
+        System.Decimal  Value { get; set; }
         
         #endregion
         #region Collection
