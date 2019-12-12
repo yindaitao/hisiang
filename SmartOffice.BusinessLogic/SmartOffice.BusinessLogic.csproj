@@ -89,6 +89,7 @@
     <Compile Include="PaymentManager.cs" />
     <Compile Include="SalaryBaseItemManager.cs" />
     <Compile Include="SalaryItemManager.cs" />
+    <Compile Include="SalaryManager.cs" />
     <Compile Include="SalarySolutionManager.cs" />
     <Compile Include="PaymentRequestManager.cs" />
     <Compile Include="StaffTransferManager.cs" />

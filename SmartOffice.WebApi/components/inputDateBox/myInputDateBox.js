@@ -113,5 +113,7 @@ var myInputDateBoxViewModel = function (params) {
         $('#' + elementId).datetimepicker(onlyday);
     }
 
+    //值变化时事件
+    self.myChangedEvent = params.changedEvent === undefined ? function () { } : params.changedEvent;
 
 }

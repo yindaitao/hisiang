@@ -34,6 +34,7 @@ namespace MagicBox.BusinessLogic
         /// 数据
         /// </summary>
         public DataTable data { get; set; }
+
     }
 
     /// <summary>

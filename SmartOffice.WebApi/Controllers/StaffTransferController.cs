@@ -14,6 +14,7 @@ namespace SmartOffice.WebApi.Controllers
     /// <summary>
     /// 加班
     /// </summary>
+    [Authorize]
     public class StaffTransferController : ApiControllerManager
     {
         /// <summary>

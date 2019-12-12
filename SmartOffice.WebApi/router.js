@@ -47,7 +47,8 @@
         SalarySolutionListViewModel: "Views/SalarySolution/SalarySolutionListViewModel",
         CollectionRequestListViewModel: "Views/CollectionRequest/CollectionRequestListViewModel",
         CollectionListViewModel: "Views/Collection/CollectionListViewModel",
-        SalaryBaseItemViewModel: "Views/SalaryBaseItem/SalaryBaseItemViewModel"
+        SalaryBaseItemViewModel: "Views/SalaryBaseItem/SalaryBaseItemViewModel",
+        SalaryViewModel: "Views/Salary/SalaryViewModel"
     }
 });
 define([
@@ -97,6 +98,7 @@ define([
     'CollectionRequestListViewModel',
     'CollectionListViewModel',
     'SalaryBaseItemViewModel',
+    'SalaryViewModel',
     'Views/Common.js'
 
 ], function (
@@ -145,7 +147,8 @@ define([
     SalarySolutionListViewModel,
     CollectionRequestListViewModel,
     CollectionListViewModel,
-    SalaryBaseItemViewModel
+    SalaryBaseItemViewModel,
+    SalaryViewModel
 ) {
     return new function () {
         var self = this;
@@ -715,6 +718,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/SalaryBaseItem/SalaryBaseItem.html",
                         factory: SalaryBaseItemViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "Salary":
+                    //工资表
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Salary/Salary.html",
+                        factory: SalaryViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
