@@ -153,24 +153,24 @@ define(['Enumerator', 'LeaveModel'],
                                     Common.Utilities.ajaxAsync("api/HolidaySchedule/GetRecords", ajaxJSON, function (ret) {
                                         if (ret.RecordCount > 0) {
                                             for (var n in ret.data) {
-                                                if (ret.data[n].Date === date) {
-                                                    this.itemData.LeaveHours = 0;
-                                                    uni.showModal({
-                                                        title: "提示",
-                                                        content: "当前时间为" + this.HolidayScheduleList[i].Name + "，不需要请假",
-                                                        showCancel: false
-                                                    })
-                                                    return;
-                                                } else {
-                                                    if (hour1 < beginHour && hour2 < beginHour) {
-                                                        uni.showModal({
-                                                            title: "提示",
-                                                            content: "还没开始上班，不需要请假",
-                                                            showCancel: false
-                                                        })
-                                                        return;
-                                                    }
-                                                }
+                                                //if (ret.data[n].Date === date) {
+                                                //    this.itemData.LeaveHours = 0;
+                                                //    uni.showModal({
+                                                //        title: "提示",
+                                                //        content: "当前时间为" + this.HolidayScheduleList[i].Name + "，不需要请假",
+                                                //        showCancel: false
+                                                //    })
+                                                //    return;
+                                                //} else {
+                                                //    if (hour1 < beginHour && hour2 < beginHour) {
+                                                //        uni.showModal({
+                                                //            title: "提示",
+                                                //            content: "还没开始上班，不需要请假",
+                                                //            showCancel: false
+                                                //        })
+                                                //        return;
+                                                //    }
+                                                //}
                                             }
                                         }
                                     }, function (error) {
