@@ -28,6 +28,8 @@ define(['Enumerator', 'ScheduleModel'],
 
             self.ScheduleLineGridView = new MagicBox.GridView();
 
+            self.checkUserUse = ko.observable(true);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -117,6 +119,7 @@ define(['Enumerator', 'ScheduleModel'],
                                                             app.message("该排班的时间与已有排班重合，请重新选择");
                                                             return false;
                                                         } else {
+                                                            self.checkUserUse(false);
                                                             console.log("该排版的时间与已有排班不重合");
                                                         }
                                                     } else if (time1 > time3) {
@@ -124,6 +127,7 @@ define(['Enumerator', 'ScheduleModel'],
                                                             app.message("该排班的时间与已有排班重合，请重新选择");
                                                             return false;
                                                         } else {
+                                                            self.checkUserUse(false);
                                                             console.log("该排班的时间与已有排班不重合");
                                                         }
                                                     } else if (time1 === time3 || time2 === time4) {
@@ -462,7 +466,10 @@ define(['Enumerator', 'ScheduleModel'],
                                     line.OrganizationName(selectedData.OrganizationName);
                                     line.UserId(selectedData.UserId);
                                     line.UserName(selectedData.UserName);
-                                    self.checkUser(line);
+                                    if (self.checkUserUse() === true) {
+                                        console.log("$$$$$$$$$$&&&&&&&&&&");
+                                        self.checkUser(line);
+                                    }
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {
