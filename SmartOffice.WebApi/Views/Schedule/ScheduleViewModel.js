@@ -82,6 +82,66 @@ define(['Enumerator', 'ScheduleModel'],
                         models: self.Schedule.ScheduleLines
                     });
 
+                    {
+                        //验证是否和其他排班时间有重合
+                        ko.computed(function () {
+                            if (!Common.Utilities.isEmpty(self.Schedule.EndValidDate()) && !Common.Utilities.isEmpty(self.Schedule.StartValidDate())) {
+                                var endTime = self.Schedule.EndValidDate();
+                                endTime = endTime.replace(/-/g, '/');
+                                var time2 = new Date(endTime);
+                                time2 = time2.getTime();
+                                var startTime = self.Schedule.StartValidDate();
+                                startTime = startTime.replace(/-/g, '/');
+                                var time1 = new Date(startTime);
+                                time1 = time1.getTime();
+                                console.log(time1, time2);
+                                var criteria = {};
+                                Common.Utilities.ajax("api/Schedule/GetRecords", JSON.stringify(criteria),
+                                    function (res) {
+                                        if (res.RecordCount > 0) {
+                                            for (var n in res.data) {
+                                                if (res.data[n].ScheduleCode === self.Schedule.ScheduleCode()) {
+                                                    return;
+                                                } else {
+                                                    var endTimeB = res.data[n].EndValidDate;
+                                                    endTimeB = endTimeB.replace(/-/g, '/');
+                                                    var time4 = new Date(endTimeB);
+                                                    time4 = time4.getTime();
+                                                    var startTimeB = res.data[n].StartValidDate;
+                                                    startTimeB = startTimeB.replace(/-/g, '/');
+                                                    var time3 = new Date(startTimeB);
+                                                    time3 = time3.getTime();
+                                                    console.log(time3, time4);
+                                                    if (time1 < time3) {
+                                                        if (time2 >= time3) {
+                                                            app.message("该排班的时间与已有排班重合，请重新选择");
+                                                            return false;
+                                                        } else {
+                                                            console.log("该排版的时间与已有排班不重合");
+                                                        }
+                                                    } else if (time1 > time3) {
+                                                        if (time1 <= time4) {
+                                                            app.message("该排班的时间与已有排班重合，请重新选择");
+                                                            return false;
+                                                        } else {
+                                                            console.log("该排班的时间与已有排班不重合");
+                                                        }
+                                                    } else if (time1 === time3 || time2 === time4) {
+                                                        app.message("该排班的时间与已有排班重合，请重新选择");
+                                                        return false;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    function (err) {
+                                        app.message(err);
+                                    });
+                            } else {
+                                return;
+                            }
+                        });  
+                    }
                 }
                 catch (e) {
                     app.message(e);
@@ -141,65 +201,6 @@ define(['Enumerator', 'ScheduleModel'],
                     }
                 } else {
                     console.log("您还未输入时间");
-                }
-            };
-
-            //验证是否和其他排班时间有重合
-            self.computeTime = function () {
-                if (!Common.Utilities.isEmpty(self.Schedule.EndValidDate()) && !Common.Utilities.isEmpty(self.Schedule.StartValidDate())) {
-                    var endTime = self.Schedule.EndValidDate();
-                    endTime = endTime.replace(/-/g, '/');
-                    var time2 = new Date(endTime);
-                    time2 = time2.getTime();
-                    var startTime = self.Schedule.StartValidDate();
-                    startTime = startTime.replace(/-/g, '/');
-                    var time1 = new Date(startTime);
-                    time1 = time1.getTime();
-                    console.log(time1, time2);
-                    var criteria = {};
-                    Common.Utilities.ajax("api/Schedule/GetRecords", JSON.stringify(criteria),
-                        function (res) {
-                            if (res.RecordCount > 0) {
-                                for (var n in res.data) {
-                                    if (res.data[n].ScheduleCode === self.Schedule.ScheduleCode()) {
-                                        return;
-                                    } else {
-                                        var endTimeB = res.data[n].EndValidDate;
-                                        endTimeB = endTimeB.replace(/-/g, '/');
-                                        var time4 = new Date(endTimeB);
-                                        time4 = time4.getTime();
-                                        var startTimeB = res.data[n].StartValidDate;
-                                        startTimeB = startTimeB.replace(/-/g, '/');
-                                        var time3 = new Date(startTimeB);
-                                        time3 = time3.getTime();
-                                        console.log(time3, time4);
-                                        if (time1 < time3) {
-                                            if (time2 >= time3) {
-                                                app.message("该排版的时间与已有排班重合，请重新选择");
-                                                return false;
-                                            } else {
-                                                console.log("该排版的时间与已有排班不重合");
-                                            }
-                                        } else if (time1 > time3) {
-                                            if (time1 <= time4) {
-                                                app.message("该排版的时间与已有排班重合，请重新选择");
-                                                return false;
-                                            } else {
-                                                console.log("该排版的时间与已有排班不重合");
-                                            }
-                                        } else if (time1 === time3 || time2 === time4) {
-                                            app.message("该排版的时间与已有排班重合，请重新选择");
-                                            return false;
-                                        }
-                                    }
-                                }
-                            }
-                        },
-                        function (err) {
-                            app.message(err);
-                        });
-                } else {
-                    return;
                 }
             };
 
