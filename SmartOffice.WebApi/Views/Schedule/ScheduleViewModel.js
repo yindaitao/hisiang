@@ -3,12 +3,11 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ScheduleModel: "Views/Models/ScheduleModel",
-        ScheduleListViewModel: "/Views/Models/ScheduleListViewModel"
+        ScheduleModel: "Views/Models/ScheduleModel"
     }
 });
-define(['Enumerator', 'ScheduleModel', 'ScheduleListViewModel'],
-    function (Enumerator, ScheduleModel, ScheduleListViewModel) {
+define(['Enumerator', 'ScheduleModel'],
+    function (Enumerator, ScheduleModel) {
         var ScheduleViewModel = function (app, options) {
             var self = this;
             //对象名称
@@ -137,6 +136,7 @@ define(['Enumerator', 'ScheduleModel', 'ScheduleListViewModel'],
                     var reg = /^([0-1][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])$/;
                     if (!reg.test(time())) {
                         app.message("时间格式输入错误,应为：'xx:xx:xx',请检查格式");
+                        time("");
                         return false;
                     }
                 } else {
@@ -160,15 +160,15 @@ define(['Enumerator', 'ScheduleModel', 'ScheduleListViewModel'],
                     Common.Utilities.ajax("api/Schedule/GetRecords", JSON.stringify(criteria),
                         function (res) {
                             if (res.RecordCount > 0) {
-                                res.data.forEach(item => {
-                                    if (item.ScheduleCode === self.Schedule.ScheduleCode()) {
+                                for (var n in res.data) {
+                                    if (res.data[n].ScheduleCode === self.Schedule.ScheduleCode()) {
                                         return;
                                     } else {
-                                        var endTimeB = item.EndValidDate;
+                                        var endTimeB = res.data[n].EndValidDate;
                                         endTimeB = endTimeB.replace(/-/g, '/');
                                         var time4 = new Date(endTimeB);
                                         time4 = time4.getTime();
-                                        var startTimeB = item.StartValidDate;
+                                        var startTimeB = res.data[n].StartValidDate;
                                         startTimeB = startTimeB.replace(/-/g, '/');
                                         var time3 = new Date(startTimeB);
                                         time3 = time3.getTime();
@@ -192,7 +192,7 @@ define(['Enumerator', 'ScheduleModel', 'ScheduleListViewModel'],
                                             return false;
                                         }
                                     }
-                                });
+                                }
                             }
                         },
                         function (err) {
@@ -209,12 +209,12 @@ define(['Enumerator', 'ScheduleModel', 'ScheduleListViewModel'],
                 Common.Utilities.ajax("api/Schedule/GetRecords", JSON.stringify(criteria),
                     function (res) {
                         if (res.RecordCount > 0) {
-                            res.data.forEach(item => {
-                                if (item.ScheduleCode === self.Schedule.ScheduleCode()) {
+                            for (var i in res.data) {
+                                if (res.data[i].ScheduleCode === self.Schedule.ScheduleCode()) {
                                     return;
                                 } else {
-                                    item.ScheduleLines.forEach(_item => {
-                                        if (line.UserId() === _item.UserId) {
+                                    for (var j in res.data[i].ScheduleLines) {
+                                        if (line.UserId() === res.data[i].ScheduleLines[j].UserId) {
                                             app.message("该人员已有排班");
                                             line.CompanyId(null);
                                             line.OrganizationCode(null);
@@ -224,9 +224,9 @@ define(['Enumerator', 'ScheduleModel', 'ScheduleListViewModel'],
                                             line.UserName(null);
                                             return false;
                                         }
-                                    });
+                                    }
                                 }
-                            });
+                            }
                         }
                     },
                     function (err) {
@@ -342,6 +342,7 @@ define(['Enumerator', 'ScheduleModel', 'ScheduleListViewModel'],
                                 return false;
                             }
                         }
+                        self.computeTime();
                         Common.Utilities.ajax("api/Schedule/Save", ko.toJSON(self.Schedule),
                             //执行成功
                             function (response) {
