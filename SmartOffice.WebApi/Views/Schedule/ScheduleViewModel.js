@@ -121,6 +121,119 @@ define(['Enumerator', 'ScheduleModel', 'ScheduleListViewModel'],
                 bindUIModel.CompanyName(app.user.companyname());
             };
 
+            //控制上班下班时间文本框显示隐藏
+            self.visibleSchedule = function () {
+                if (self.Schedule.WorkType() === 'First') {
+                    self.Schedule.FirstOnTime("08:00:00");
+                    self.Schedule.SecondOffTime("18:00:00");
+                } else {
+                    self.Schedule.FirstOnTime("");
+                    self.Schedule.SecondOffTime("");
+                }
+            };
+
+            self.checkTime = function (time) {
+                if (!Common.Utilities.isEmpty(time())) {
+                    var reg = /^([0-1][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])$/;
+                    if (!reg.test(time())) {
+                        app.message("时间格式输入错误,应为：'xx:xx:xx',请检查格式");
+                        return false;
+                    }
+                } else {
+                    console.log("您还未输入时间");
+                }
+            };
+
+            //验证是否和其他排班时间有重合
+            self.computeTime = function () {
+                if (!Common.Utilities.isEmpty(self.Schedule.EndValidDate()) && !Common.Utilities.isEmpty(self.Schedule.StartValidDate())) {
+                    var endTime = self.Schedule.EndValidDate();
+                    endTime = endTime.replace(/-/g, '/');
+                    var time2 = new Date(endTime);
+                    time2 = time2.getTime();
+                    var startTime = self.Schedule.StartValidDate();
+                    startTime = startTime.replace(/-/g, '/');
+                    var time1 = new Date(startTime);
+                    time1 = time1.getTime();
+                    console.log(time1, time2);
+                    var criteria = {};
+                    Common.Utilities.ajax("api/Schedule/GetRecords", JSON.stringify(criteria),
+                        function (res) {
+                            if (res.RecordCount > 0) {
+                                res.data.forEach(item => {
+                                    if (item.ScheduleCode() === self.Schedule.ScheduleCode()) {
+                                        return;
+                                    } else {
+                                        var endTimeB = item.EndValidDate();
+                                        endTimeB = endTimeB.replace(/-/g, '/');
+                                        var time4 = new Date(endTimeB);
+                                        time4 = time4.getTime();
+                                        var startTimeB = item.StartValidDate();
+                                        startTimeB = startTimeB.replace(/-/g, '/');
+                                        var time3 = new Date(startTimeB);
+                                        time3 = time3.getTime();
+                                        console.log(time3, time4);
+                                        if (time1 < time3) {
+                                            if (time2 >= time3) {
+                                                app.message("该排版的时间与已有排班重合，请重新选择");
+                                                return false;
+                                            } else {
+                                                console.log("该排版的时间与已有排班不重合");
+                                            }
+                                        } else if (time1 > time3) {
+                                            if (time1 <= time4) {
+                                                app.message("该排版的时间与已有排班重合，请重新选择");
+                                                return false;
+                                            } else {
+                                                console.log("该排版的时间与已有排班不重合");
+                                            }
+                                        } else if (time1 === time3 || time2 === time4) {
+                                            app.message("该排版的时间与已有排班重合，请重新选择");
+                                            return false;
+                                        }
+                                    }
+                                });
+                            }
+                        },
+                        function (err) {
+                            app.message(err);
+                        });
+                } else {
+                    return;
+                }
+            };
+
+            //验证在已有排班中是否有选中的这个人
+            self.checkUser = function (line) {
+                var criteria = {};
+                Common.Utilities.ajax("api/Schedule/GetRecords", JSON.stringify(criteria),
+                    function (res) {
+                        if (res.RecordCount > 0) {
+                            res.data.forEach(item => {
+                                if (item.ScheduleCode === self.Schedule.ScheduleCode()) {
+                                    return;
+                                } else {
+                                    item.ScheduleLines.forEach(_item => {
+                                        if (line.UserId() === _item.UserId) {
+                                            app.message("该人员已有排班");
+                                            line.CompanyId(null);
+                                            line.OrganizationCode(null);
+                                            line.CompanyName(null);
+                                            line.OrganizationName(null);
+                                            line.UserId(null);
+                                            line.UserName(null);
+                                            return false;
+                                        }
+                                    });
+                                }
+                            });
+                        }
+                    },
+                    function (err) {
+                        app.message(err);
+                    });
+            };
+
             //添加行
             self.newLineEvent = function () {
                 try {
@@ -347,6 +460,7 @@ define(['Enumerator', 'ScheduleModel', 'ScheduleListViewModel'],
                                     line.OrganizationName(selectedData.OrganizationName);
                                     line.UserId(selectedData.UserId);
                                     line.UserName(selectedData.UserName);
+                                    self.checkUser(line);
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {

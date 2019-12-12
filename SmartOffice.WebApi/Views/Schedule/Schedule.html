@@ -48,7 +48,7 @@
                                     </div>
                                     <div class="col-sm-4">
                                         <div class="input-class">
-                                            <select class="form-control input-xs" data-bind="options:Enumerator.emWorkType,optionsText:'Name',optionsValue:'Code', value:Schedule.WorkType"></select>
+                                            <select class="form-control input-xs" data-bind="options:Enumerator.emWorkType,optionsText:'Name',optionsValue:'Code', value:Schedule.WorkType,click:visibleSchedule"></select>
                                         </div>
                                     </div>
                                 </div>
@@ -70,12 +70,14 @@
                                 <div class="col-sm-2">
                                     <div class="input-class">
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndValidDate',
-                                                                        bindField:Schedule.EndValidDate,bindTitle:'结束日期'">
+                                                                        bindField:Schedule.EndValidDate,bindTitle:'结束日期'"
+                                                         data-bind="event: {blur: computeTime}">
                                         </my-inputdatebox>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
+                                <!-- ko if:Schedule.WorkType() === 'Third' -->
                                 <div class="col-sm-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第一段最早上班时间</label>
@@ -83,7 +85,7 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="第一段最早上班时间" data-bind="value:Schedule.FirstEarliestOnTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第一段最早上班时间" data-bind="value:Schedule.FirstEarliestOnTime,valueUpdate:'afterkeydown',event: {blur: checkTime(Schedule.FirstEarliestOnTime)}" />
                                         </div>
                                     </div>
                                 </div>
@@ -94,10 +96,12 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="第一段最晚上班时间" data-bind="value:Schedule.FirstLatestOnTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第一段最晚上班时间" data-bind="value:Schedule.FirstLatestOnTime,valueUpdate:'afterkeydown',event: {blur: checkTime(Schedule.FirstLatestOnTime)}"/>
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
+                                <!-- ko if:Schedule.WorkType() === 'Third' || Schedule.WorkType() === 'Second' -->
                                 <div class="col-sm-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第一段标准上班时间</label>
@@ -105,10 +109,12 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="第一段标准上班时间" data-bind="value:Schedule.FirstOnTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第一段标准上班时间" data-bind="value:Schedule.FirstOnTime,valueUpdate:'afterkeydown',event: {blur: checkTime(Schedule.FirstOnTime)}" />
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
+                                <!-- ko if:Schedule.WorkType() === 'Third' -->
                                 <div class="col-sm-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第一段标准下班时间</label>
@@ -116,12 +122,14 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="第一段标准下班时间" data-bind="value:Schedule.FirstOffTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第一段标准下班时间" data-bind="value:Schedule.FirstOffTime,valueUpdate:'afterkeydown',event: {blur: checkTime(Schedule.FirstOffTime)}" />
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
                             </div>
                             <div class="row">
+                                <!-- ko if:Schedule.WorkType() === 'Third' -->
                                 <div class="col-sm-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第二段标准上班时间</label>
@@ -129,10 +137,12 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="第二段标准上班时间" data-bind="value:Schedule.SecondOnTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第二段标准上班时间" data-bind="value:Schedule.SecondOnTime,valueUpdate:'afterkeydown',event: {blur: checkTime(Schedule.SecondOnTime)}" />
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
+                                <!-- ko if:Schedule.WorkType() === 'Third' || Schedule.WorkType() === 'Second' -->
                                 <div class="col-lg-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第二段标准下班时间</label>
@@ -140,10 +150,12 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="第二段标准下班时间" data-bind="value:Schedule.SecondOffTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第二段标准下班时间" data-bind="value:Schedule.SecondOffTime,valueUpdate:'afterkeydown',event: {blur: checkTime(Schedule.SecondOffTime)}" />
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
+                                <!-- ko if:Schedule.WorkType() === 'Third' -->
                                 <div class="col-sm-3">
                                     <div class="col-sm-6">
                                         <label class="control-label">第二段最早下班时间</label>
@@ -151,7 +163,7 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="第二段最早下班时间" data-bind="value:Schedule.SecondEarliestOffTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第二段最早下班时间" data-bind="value:Schedule.SecondEarliestOffTime,valueUpdate:'afterkeydown',event: {blur: checkTime(Schedule.SecondEarliestOffTime)}" />
                                         </div>
                                     </div>
                                 </div>
@@ -162,10 +174,11 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="第二段最晚下班时间" data-bind="value:Schedule.SecondLatestOffTime,valueUpdate:'afterkeydown'" />
+                                                   placeholder="第二段最晚下班时间" data-bind="value:Schedule.SecondLatestOffTime,valueUpdate:'afterkeydown',event: {blur: checkTime(Schedule.SecondLatestOffTime)}" />
                                         </div>
                                     </div>
                                 </div>
+                                <!-- /ko -->
                             </div>
 
                             <div class="row">

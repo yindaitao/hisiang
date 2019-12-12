@@ -367,7 +367,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 app.message("请添加报销明细");
                                 return false;
                             }
-                            if (self.ReimbursementRequest.ReimbursementType() === "Share") {
+                            if (self.ReimbursementRequest.ReimbursementType() === "Share" || self.ReimbursementRequest.ReimbursementType() === 'Other') {
                                 if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
                                     app.message("请添加分摊明细");
                                     return false;
