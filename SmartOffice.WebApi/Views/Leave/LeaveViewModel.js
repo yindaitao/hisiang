@@ -119,70 +119,23 @@ define(['Enumerator', 'LeaveModel'],
                                 startTime = startTime.replace(/-/g, '/');
                                 var time1 = new Date(startTime);
                                 time1 = time1.getTime();
-                                if (self.Leave.LeaveHoursText() === 'Hour') {
-                                    var ajaxJSON = {};
-                                    Common.Utilities.ajaxAsync("api/HolidayType/GetCurrentMonthGooutAndTripList", ajaxJSON, function (res) {
-                                        if (response.RecordCount > 0) {
-                                            for (var i in res.data) {
-                                                var d = new Date(res.data[i].DataDate);
-                                                let MM = d.getMonth() + 1;
-                                                MM = MM < 10 ? ('0' + MM) : MM;
-                                                let DD = d.getDate();
-                                                DD = DD < 10 ? ('0' + DD) : DD;
-                                                var times = d.getFullYear() + '-' + MM + '-' + DD;
-                                                var endTime1 = endTime.slice(0, 9);
-                                                if (times === endTime1) {
-                                                    var type = "";
-                                                    if (!Common.Utilities.isEmpty(res.data[i].Goout)) {
-                                                        type = "外出";
-                                                    } else if (!Common.Utilities.isEmpty(res.data[i].Trip)) {
-                                                        type = "出差";
-                                                    } else if (!Common.Utilities.isEmpty(res.data[i].Leave)) {
-                                                        type = "请假";
-                                                    }
-                                                    if (!Common.Utilities.isEmpty(type)) {
-                                                        app.message(times + "这天你已经申请了" + type);
-                                                    }
-                                                    self.Leave.LeaveHours = 0;
-                                                }
-                                            }
-                                        }
-                                    }, function (error) {
-                                        app.message(error);
-                                    });
-                                    Common.Utilities.ajaxAsync("api/HolidaySchedule/GetRecords", ajaxJSON, function (ret) {
-                                        if (ret.RecordCount > 0) {
-                                            for (var n in ret.data) {
-                                                //if (ret.data[n].Date === date) {
-                                                //    this.itemData.LeaveHours = 0;
-                                                //    uni.showModal({
-                                                //        title: "提示",
-                                                //        content: "当前时间为" + this.HolidayScheduleList[i].Name + "，不需要请假",
-                                                //        showCancel: false
-                                                //    })
-                                                //    return;
-                                                //} else {
-                                                //    if (hour1 < beginHour && hour2 < beginHour) {
-                                                //        uni.showModal({
-                                                //            title: "提示",
-                                                //            content: "还没开始上班，不需要请假",
-                                                //            showCancel: false
-                                                //        })
-                                                //        return;
-                                                //    }
-                                                //}
-                                            }
-                                        }
-                                    }, function (error) {
-                                        app.message(error);
-                                    });
-                                } //else if (self.Leave.LeaveHoursText() === 'Day') {
-
-                                //} else if (self.Leave.LeaveHoursText() === 'Week') {
-
-                                //} else if (self.Leave.LeaveHoursText() === 'Month') {
-
-                                //}
+                                self.Leave.BeginDate.subscribe(function (oldValue) {
+                                    //todo
+                                }, self.Leave.BeginDate, "beforeChange");
+                                self.Leave.BeginDate.subscribe(function (newValue) {
+                                    if (!Common.Utilities.isEmpty(self.Leave.EndDate()) && time2 < time1) {
+                                        self.Leave.EndDate("");
+                                    }
+                                }, self.Leave.BeginDate);
+                                self.Leave.EndDate.subscribe(function (oldValue) {
+                                    //todo
+                                }, self.Leave.EndDate, "beforeChange");
+                                self.Leave.EndDate.subscribe(function (newValue) {
+                                    if (!Common.Utilities.isEmpty(self.Leave.BeginDate()) && time2 < time1) {
+                                        self.Leave.EndDate("");
+                                    }
+                                }, self.Leave.EndDate);
+                                self.computeHours(endTime, startTime);
                             }
                         });
                     }
@@ -228,6 +181,72 @@ define(['Enumerator', 'LeaveModel'],
             self.changeHoursText = function () {
                 self.Leave.BeginDate("");
                 self.Leave.EndDate("");
+            };
+
+            //计算请假时长
+            self.computeHours = function (endTime, startTime) {
+                if (self.Leave.LeaveHoursText() === 'Hour') {
+                    var ajaxJSON = {};
+                    Common.Utilities.ajax("api/HolidayType/GetCurrentMonthGooutAndTripList", JSON.stringify(ajaxJSON),
+                        function (res) {
+                            if (res.RecordCount > 0) {
+                                for (var i in res.data) {
+                                    var d = new Date(res.data[i].DataDate);
+                                    let MM = d.getMonth() + 1;
+                                    MM = MM < 10 ? ('0' + MM) : MM;
+                                    let DD = d.getDate();
+                                    DD = DD < 10 ? ('0' + DD) : DD;
+                                    var times = d.getFullYear() + '/' + MM + '/' + DD;
+                                    var endTime1 = endTime.slice(0, 10);
+                                    if (times === endTime1) {
+                                        var type = "";
+                                        if (!Common.Utilities.isEmpty(res.data[i].Goout)) {
+                                            type = "外出";
+                                        } else if (!Common.Utilities.isEmpty(res.data[i].Trip)) {
+                                            type = "出差";
+                                        } else if (!Common.Utilities.isEmpty(res.data[i].Leave)) {
+                                            type = "请假";
+                                        }
+                                        console.log(type);
+                                        if (!Common.Utilities.isEmpty(type)) {
+                                            app.message(times + "这天你已经申请了" + type);
+                                            self.Leave.BeginDate("");
+                                            self.Leave.EndDate("");
+                                        }
+                                        self.Leave.LeaveHours = 0;
+                                    }
+                                }
+                            }
+                        }, function (error) {
+                            app.message(error);
+                        });
+                    Common.Utilities.ajax("api/HolidaySchedule/GetRecords", JSON.stringify(ajaxJSON),
+                        function (ret) {
+                            if (ret.RecordCount > 0) {
+                                for (var n in ret.data) {
+                                    var date = endTime.slice(0, 10);
+                                    date = date.replace(/\//g, '-');
+                                    if (ret.data[n].Date === date) {
+                                        self.Leave.LeaveHours = 0;
+                                        app.message("当前时间为" + ret.data[n].Name + "，不需要请假");
+                                        self.Leave.BeginDate("");
+                                        self.Leave.EndDate("");
+                                        return;
+                                    } else {
+                                        console.log("还没开始上班，不需要请假");
+                                    }
+                                }
+                            }
+                        }, function (error) {
+                            app.message(error);
+                        });
+                } //else if (self.Leave.LeaveHoursText() === 'Day') {
+
+                //} else if (self.Leave.LeaveHoursText() === 'Week') {
+
+                //} else if (self.Leave.LeaveHoursText() === 'Month') {
+
+                //}
             };
 
             //事件处理
