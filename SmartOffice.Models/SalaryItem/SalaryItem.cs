@@ -260,6 +260,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 工资构成（基本项目）
+        /// </summary>
+        [PropertyMapping(FieldName = "SBIName", DbType = typeof(String), IsLink = true, LinkTable = "SalaryBaseItem", ShowField = "Name", LeftField = "Value", RightField = "Code")]
+        public System.String SBIName
+        {
+            get { return this.GetPropertyValue<System.String>("SBIName"); }
+            set { this.SetPropertyValue<System.String>("SBIName", value); }
+        }
+        
+        /// <summary>
         /// 是否可见
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

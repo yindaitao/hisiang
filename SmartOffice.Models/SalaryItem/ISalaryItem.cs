@@ -67,6 +67,11 @@ namespace SmartOffice.Models
         System.String  Value { get; set; }
         
         /// <summary>
+        /// 工资构成（基本项目）
+        /// </summary>
+        System.String  SBIName { get; set; }
+        
+        /// <summary>
         /// 是否可见
         /// </summary>
         Enumerator.emYesOrNo  IsVisible { get; set; }

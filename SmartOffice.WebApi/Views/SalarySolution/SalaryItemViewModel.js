@@ -172,7 +172,11 @@ define(['Enumerator', 'SalaryItemModel'],
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    CreateNewObject(myModel.SalaryItem, "", self.SalaryItem);
+                                    if (options.Method === "New") {
+                                        CreateNewObject(myModel.SalaryItem, "", self.SalaryItem);
+                                    } else {
+                                        dataloading(response.data.DocEntry);
+                                    }
                                     self.isSave(true);
                                     console.log("------------------");
                                     if (options.callback) {
@@ -204,10 +208,117 @@ define(['Enumerator', 'SalaryItemModel'],
                     }
                 };
 
+                //上一条
+                self.previousEvent = function () {
+
+                    var docEntry = self.SalaryItem.DocEntry() - 1;
+                    dataloading(docEntry);
+                }
+
+                //下一条
+                self.nextEvent = function () {
+
+                    var docEntry = self.SalaryItem.DocEntry() + 1;
+                    dataloading(docEntry);
+
+                }
+
             }
 
             //漏斗
             {
+
+                /////////////员工薪资项目/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectedSalaryItemEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            ];
+                            if (conditions > 0) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/SalaryBaseItem/GetRecords",
+                                isSingle: true,
+                                title: "薪资项目",
+                                searchField: "名称",
+                                primaryKey: "SBIName",
+                                init: {
+                                    fields: [
+                                        { name: "Name", description: "名称", width: 150 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.Code = ko.observable(entity.Code);
+                                    myself.Name = ko.observable(entity.Name);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.Value(selectedData.Code);
+                                    line.SBIName(selectedData.Name);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        line.Value(null);
+                                        line.SBIName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //执行人的值改变时触发
+                    self.changeSalaryItemEvent = function (line, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                line.Value(null);
+                                line.SBIName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Vat/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.Value(response.data[0].Code);
+                                    line.SBIName(response.data[0].Name);
+                                } else {
+                                    self.selectedSalaryItemEvent(line, conditions);
+                                }
+                            } else {
+                                line.Value(null);
+                                line.SBIName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
 
             }
 

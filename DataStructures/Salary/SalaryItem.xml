@@ -44,15 +44,19 @@
       <Field Name="FieldName" Description="项目名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="SalaryItemType" Description="类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emSalaryItemType" Description="类型">
+          <ValidValue Name="A" Value="1" Description="手工输入数据"/>
           <ValidValue Name="B" Value="2" Description="员工薪资数据"/>
           <ValidValue Name="C" Value="3" Description="记件/记时数据"/>
           <ValidValue Name="D" Value="4" Description="上月结存数据"/>
           <ValidValue Name="E" Value="5" Description="考勤数据"/>
           <ValidValue Name="F" Value="6" Description="公式"/>
+          <ValidValue Name="G" Value="7" Description="固定值"/>
         </ValidDataType>
       </Field>
       <Field Name="Value" Description="值" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
 
+      <Field Name="SBIName" Description="工资构成（基本项目）" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="SalaryBaseItem" ShowField="Name" LeftField="Value"  RightField="Code"/>/>
+      
       <Field Name="IsVisible" Description="是否可见" DbType="char" PSize="1" SSize="" DefaultValue="Y" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>

@@ -134,7 +134,10 @@
                                                                         data-bind="options:Enumerator.emSalaryItemType,optionsText:'Name',optionsValue:'Code'
                                                                         ,value:SalaryItemType" />
                                                             </td>
-                                                            <td width="250" data-bind="text:Value"></td>
+                                                            <td width="250">
+                                                                <span data-bind="text:Value,visible:SalaryItemType()!=='B'"></span>
+                                                                <span data-bind="text:SBIName,visible:SalaryItemType()==='B'"></span>
+                                                            </td>
                                                             <td width="160" data-bind="text:CreateDate"></td>
                                                             <td width="160" data-bind="text:UpdateDate"></td>
                                                             <td width="120" data-bind="text:Remarks"></td>

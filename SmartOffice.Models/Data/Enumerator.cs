@@ -35,6 +35,10 @@ namespace SmartOffice
         public enum emSalaryItemType
         {
 
+            [Value("1")]
+            [Description("手工输入数据")]
+            A,
+
             [Value("2")]
             [Description("员工薪资数据")]
             B,
@@ -54,6 +58,10 @@ namespace SmartOffice
             [Value("6")]
             [Description("公式")]
             F,
+
+            [Value("7")]
+            [Description("固定值")]
+            G,
 
         }
 

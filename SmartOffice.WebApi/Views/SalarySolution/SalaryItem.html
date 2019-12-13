@@ -23,6 +23,10 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
 
                             </div>
+                            <div class="col-sm-6">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:previousEvent,enable:isSave()===false">上一条</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:nextEvent,enable:isSave()===false">下一条</button>
+                            </div>
                         </div>
                         <hr>
                         <div class="row" data-bind="allDisable:OrderDisable">
@@ -72,7 +76,7 @@
                                     <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
                                                           bindTrueValue:'Yes',
                                                           bindField:SalaryItem.IsEdit,
-                                                          bindTitle:'中编辑'">
+                                                          bindTitle:'可编辑'">
                                     </my-inputcheckbox>
                                 </div>
                             </div>
@@ -89,11 +93,21 @@
                                                                 optionsCaption:'请选择'" />
                                     </div>
                                 </div>
+                                <div class="col-sm-6 col-sm-pull-2" data-bind="visible:SalaryItem.SalaryItemType()==='B'">
+                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SBIName'
+                                                       ,bindField:SalaryItem.SBIName
+                                                       ,bindTitle:'请选择工资项目'
+                                                       ,selectEvent:selectedSalaryItemEvent.bind(SalaryItem,SalaryItem,null)
+                                                       ,changedEvent:changeSalaryItemEvent.bind(SalaryItem,SalaryItem)">
+                                    </my-inputselectbox>
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <textarea class="form-control input-xs" rows="6"
-                                              data-bind="value:SalaryItem.Value,valueUpdate:'afterkeydown'"></textarea>
+                                              data-bind="visible:SalaryItem.SalaryItemType()!=='A' && SalaryItem.SalaryItemType()!=='B'
+                                              ,value:SalaryItem.Value
+                                              ,valueUpdate:'afterkeydown'"></textarea>
                                 </div>
                             </div>
                             <hr />

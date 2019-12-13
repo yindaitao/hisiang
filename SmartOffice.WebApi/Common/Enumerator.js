@@ -338,11 +338,13 @@ var Enumerator = {
 
     //类型
     emSalaryItemType: ko.observableArray([
+        { Code: "A", Value: "1", Name: "手工输入数据", },
         { Code: "B", Value: "2", Name: "员工薪资数据", },
         { Code: "C", Value: "3", Name: "记件/记时数据", },
         { Code: "D", Value: "4", Name: "上月结存数据", },
         { Code: "E", Value: "5", Name: "考勤数据", },
         { Code: "F", Value: "6", Name: "公式", },
+        { Code: "G", Value: "7", Name: "固定值", },
     ]),
 
     //字段类型
