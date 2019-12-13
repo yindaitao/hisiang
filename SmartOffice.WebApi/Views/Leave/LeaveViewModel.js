@@ -181,6 +181,7 @@ define(['Enumerator', 'LeaveModel'],
             self.changeHoursText = function () {
                 self.Leave.BeginDate("");
                 self.Leave.EndDate("");
+                self.Leave.LeaveHours = 0;
             };
 
             //计算请假时长
@@ -239,14 +240,35 @@ define(['Enumerator', 'LeaveModel'],
                             }
                         }, function (error) {
                             app.message(error);
-                        });
-                } //else if (self.Leave.LeaveHoursText() === 'Day') {
-
-                //} else if (self.Leave.LeaveHoursText() === 'Week') {
-
-                //} else if (self.Leave.LeaveHoursText() === 'Month') {
-
-                //}
+                    });
+                    var endTimeH = parseInt(endTime.slice(11, 13));
+                    var BeginTimeH = parseInt(startTime.slice(11, 13));
+                    self.Leave.LeaveHours(endTimeH - BeginTimeH);
+                    return;
+                } else if (self.Leave.LeaveHoursText() === 'Day') {
+                    var endTimeD = parseInt(endTime.slice(8, 10));
+                    var BeginTimeD = parseInt(startTime.slice(8, 10));
+                    self.Leave.LeaveHours(endTimeD - BeginTimeD);
+                    return;
+                } else if (self.Leave.LeaveHoursText() === 'Week') {
+                    var endTimeDW = parseInt(endTime.slice(8, 10));
+                    var BeginTimeDW = parseInt(startTime.slice(8, 10));
+                    console.log(endTimeDW, BeginTimeDW);
+                    //self.Leave.LeaveHours(endTimeDW - BeginTimeDW);
+                    return;
+                } else if (self.Leave.LeaveHoursText() === 'Month') {
+                    var endTimeY = parseInt(endTime.slice(0, 4));
+                    var beginTimeY = parseInt(startTime.slice(0, 4));
+                    var endTimeM = parseInt(endTime.slice(5, 7));
+                    var beginTimeM = parseInt(startTime.slice(5, 7));
+                    if (endTimeY === beginTimeY) {
+                        self.Leave.LeaveHours(endTimeM - beginTimeM);
+                    } else {
+                        var yearM = (endTimeY - beginTimeY) * 12;
+                        self.Leave.LeaveHours(yearM + endTimeM - beginTimeM + 1);
+                    }
+                    return;
+                }
             };
 
             //事件处理

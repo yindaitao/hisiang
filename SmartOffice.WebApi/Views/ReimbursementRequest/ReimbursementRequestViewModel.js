@@ -279,6 +279,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
             //下拉款值改变时，将分摊明细表清空
             self.selectChange = function () {
                 self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
+                self.ReimbursementRequest.ShareType("");
                 console.log(self.ReimbursementRequest.ReimbursementRequestDividingLines());
             };
 

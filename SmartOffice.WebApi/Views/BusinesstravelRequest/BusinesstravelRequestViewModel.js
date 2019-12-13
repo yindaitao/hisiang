@@ -288,6 +288,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
             //下拉款值改变时，将分摊明细表清空
             self.selectChange = function () {
                 self.BusinessTravelRequest.BusinessTravelRequestDividingLines([]);
+                self.BusinessTravelRequest.ShareType("");
                 console.log(self.BusinessTravelRequest.BusinessTravelRequestDividingLines());
             };
 
