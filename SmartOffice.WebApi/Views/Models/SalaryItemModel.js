@@ -385,6 +385,21 @@ define([], function () {
 				}
 			}, self.Value);
 			
+			//工资构成（基本项目）
+			self.SBIName = ko.observable(entity.SBIName);
+			self.SBIName.subscribe(function (oldValue) {
+				//todo
+			}, self.SBIName, "beforeChange");
+			self.SBIName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SBIName);
+			
 			//是否可见
 			self.IsVisible = ko.observable(entity.IsVisible);
 			self.IsVisible.subscribe(function (oldValue) {
