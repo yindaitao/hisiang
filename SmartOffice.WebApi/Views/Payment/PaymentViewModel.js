@@ -221,6 +221,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
             //下拉款值改变时，将分摊明细表清空
             self.selectChange = function () {
                 self.Payment.PaymentDividingLines([]);
+                self.Payment.ShareType("");
                 console.log(self.Payment.PaymentDividingLines());
             };
 

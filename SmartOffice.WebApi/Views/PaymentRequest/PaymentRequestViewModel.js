@@ -371,6 +371,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                 //下拉款值改变时，将分摊明细表清空
                 self.selectChange = function () {
                     self.PaymentRequest.PaymentRequestDividingLines([]);
+                    self.PaymentRequest.ShareType("");
                     console.log(self.PaymentRequest.PaymentRequestDividingLines());
                 };
 
