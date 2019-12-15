@@ -63,7 +63,7 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
-      <Field Name="IsEdit" Description="是否可编辑" DbType="char" PSize="1" SSize="" DefaultValue="Y" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+      <!--<Field Name="IsEdit" Description="是否可编辑" DbType="char" PSize="1" SSize="" DefaultValue="Y" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>
           <ValidValue Name="No" Value="N" Description="否"/>
@@ -76,7 +76,7 @@
           <ValidValue Name="Decimal" Value="2" Description="数值"/>
           <ValidValue Name="DateTime" Value="3" Description="日期"/>
         </ValidDataType>
-      </Field>
+      </Field>-->
     </Table>
   </TableStructure>
   <ObjectStructure>
