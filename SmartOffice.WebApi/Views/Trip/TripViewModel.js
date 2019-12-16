@@ -83,6 +83,44 @@ define(['Enumerator', 'TripModel'],
                             app.loading(true);
                         }
                     });
+                    {
+                        //计算时长
+                        ko.computed(function () {
+                            if (!Common.Utilities.isEmpty(self.Trip.EndDate()) && !Common.Utilities.isEmpty(self.Trip.BeginDate())) {
+                                var endTime = self.Trip.EndDate();
+                                var startTime = self.Trip.BeginDate();
+                                endTime = endTime + ' 00:00:00';
+                                startTime = startTime + ' 00:00:00';
+                                endTime = endTime.replace(/-/g, '/');
+                                var time2 = new Date(endTime);
+                                time2 = time2.getTime();
+                                startTime = startTime.replace(/-/g, '/');
+                                var time1 = new Date(startTime);
+                                time1 = time1.getTime();
+                                self.Trip.BeginDate.subscribe(function (oldValue) {
+                                    //todo
+                                }, self.Trip.BeginDate, "beforeChange");
+                                self.Trip.BeginDate.subscribe(function (newValue) {
+                                    if (!Common.Utilities.isEmpty(self.Trip.EndDate()) && time2 < time1) {
+                                        self.Trip.EndDate("");
+                                    }
+                                }, self.Trip.BeginDate);
+                                self.Trip.EndDate.subscribe(function (oldValue) {
+                                    //todo
+                                }, self.Trip.EndDate, "beforeChange");
+                                self.Trip.EndDate.subscribe(function (newValue) {
+                                    if (!Common.Utilities.isEmpty(self.Trip.BeginDate()) && time2 < time1) {
+                                        self.Trip.EndDate("");
+                                    }
+                                }, self.Trip.EndDate);
+                                var endTimeD = parseInt(endTime.slice(8, 10));
+                                var BeginTimeD = parseInt(startTime.slice(8, 10));
+                                self.Trip.TripHours(endTimeD - BeginTimeD);
+                                console.log("Day Day Day");
+                                console.log(self.Trip.TripHours());
+                            }
+                        });
+                    }
                     self.TripCompanionGridView.initializer({
                         objectName: "TripCompanionGridView",
                         tableId: self.modelId + "-trip-Line-gridview",

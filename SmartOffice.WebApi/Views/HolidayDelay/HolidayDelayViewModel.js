@@ -54,7 +54,6 @@ define(['Enumerator', 'HolidayDelayModel'],
                                     Common.Utilities.ajax("api/HolidayDelay/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.HolidayDelay, response.data[0], self.HolidayDelay);
-                                            debugger
                                         }
                                         flagData(true);
                                     }, function (error) {
