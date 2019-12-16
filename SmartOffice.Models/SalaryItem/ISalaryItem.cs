@@ -76,16 +76,6 @@ namespace SmartOffice.Models
         /// </summary>
         Enumerator.emYesOrNo  IsVisible { get; set; }
         
-        /// <summary>
-        /// 是否可编辑
-        /// </summary>
-        Enumerator.emYesOrNo  IsEdit { get; set; }
-        
-        /// <summary>
-        /// 字段类型
-        /// </summary>
-        Enumerator.emFieldType?  FieldType { get; set; }
-        
         #endregion
         #region Collection
 		
