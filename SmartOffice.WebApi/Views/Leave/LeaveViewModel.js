@@ -181,7 +181,6 @@ define(['Enumerator', 'LeaveModel'],
             self.changeHoursText = function () {
                 self.Leave.BeginDate("");
                 self.Leave.EndDate("");
-                document.getElementById('inputHours').value = "";
                 self.Leave.LeaveHours(0);
                 console.log(self.Leave.LeaveHours());
             };
@@ -216,7 +215,7 @@ define(['Enumerator', 'LeaveModel'],
                                             self.Leave.BeginDate("");
                                             self.Leave.EndDate("");
                                         }
-                                        self.Leave.LeaveHours = ko.observable(0);
+                                        self.Leave.LeaveHours(0);
                                     }
                                 }
                             }
@@ -230,7 +229,7 @@ define(['Enumerator', 'LeaveModel'],
                                     var date = endTime.slice(0, 10);
                                     date = date.replace(/\//g, '-');
                                     if (ret.data[n].Date === date) {
-                                        self.Leave.LeaveHours = ko.observable(0);
+                                        self.Leave.LeaveHours(0);
                                         console.log(self.Leave.LeaveHours());
                                         app.message("当前时间为" + ret.data[n].Name + "，不需要请假");
                                         self.Leave.BeginDate("");
@@ -250,28 +249,22 @@ define(['Enumerator', 'LeaveModel'],
                     if (self.Leave.LeaveHours()>8) {
                         self.Leave.LeaveHours(8);
                     }
-                    console.log("HourHour");
-                    console.log(self.Leave.LeaveHours());
                     return;
                 } else if (self.Leave.LeaveHoursText() === 'Day') {
                     var endTimeD = parseInt(endTime.slice(8, 10));
                     var BeginTimeD = parseInt(startTime.slice(8, 10));
-                    self.Leave.LeaveHours(endTimeD - BeginTimeD);
+                    self.Leave.LeaveHours(endTimeD - BeginTimeD + 1);
                     if (self.isSalary() === "Yes") {
                         if (self.Leave.LeaveHours() > self.salaryDays()) {
                             app.message("您的" + self.Leave.HolidayTypeName() + "只剩" + self.salaryDays() + "天了");
                             self.Leave.LeaveHours(0);
                         }
                     }
-                    console.log("Day Day Day");
-                    console.log(self.Leave.LeaveHours());
                     return;
                 } else if (self.Leave.LeaveHoursText() === 'Week') {
                     var endTimeDW = parseInt(endTime.slice(8, 10));
                     var BeginTimeDW = parseInt(startTime.slice(8, 10));
-                    self.Leave.LeaveHours((endTimeDW - BeginTimeDW)/7);
-                    console.log("Week Week Week");
-                    console.log(self.Leave.LeaveHours());
+                    self.Leave.LeaveHours((endTimeDW - BeginTimeDW + 1)/7);
                     return;
                 } else if (self.Leave.LeaveHoursText() === 'Month') {
                     var endTimeY = parseInt(endTime.slice(0, 4));
@@ -279,13 +272,11 @@ define(['Enumerator', 'LeaveModel'],
                     var endTimeM = parseInt(endTime.slice(5, 7));
                     var beginTimeM = parseInt(startTime.slice(5, 7));
                     if (endTimeY === beginTimeY) {
-                        self.Leave.LeaveHours(endTimeM - beginTimeM+1);
+                        self.Leave.LeaveHours(endTimeM - beginTimeM + 1);
                     } else {
                         var yearM = (endTimeY - beginTimeY) * 12;
                         self.Leave.LeaveHours(yearM + endTimeM - beginTimeM + 1);
                     }
-                    console.log("month month");
-                    console.log(self.Leave.LeaveHours());
                     return;
                 }
             };
