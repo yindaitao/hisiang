@@ -168,6 +168,14 @@ define(['Enumerator', 'GooutModel'],
                 bindUIModel.CompanyName(app.user.companyname());
             };
 
+            //当外出时长单位改变时
+            self.changeHoursText = function () {
+                self.Goout.BeginDate("");
+                self.Goout.EndDate("");
+                self.Goout.Hours(0);
+                console.log(self.Goout.Hours());
+            };
+
             //计算外出时长
             self.computeHours = function (endTime, startTime) {
                 if (self.Goout.GooutHoursText() === 'Hour') {
@@ -247,7 +255,7 @@ define(['Enumerator', 'GooutModel'],
                 } else if (self.Goout.GooutHoursText() === 'Week') {
                     var endTimeDW = parseInt(endTime.slice(8, 10));
                     var BeginTimeDW = parseInt(startTime.slice(8, 10));
-                    self.Goout.Hours((endTimeDW - BeginTimeDW + 1) / 7);
+                    self.Goout.Hours(((endTimeDW - BeginTimeDW + 1) / 7).toFixed(2));
                     if (self.Goout.Hours() < 0) {
                         self.Goout.Hours(0);
                         self.Goout.EndDate("");

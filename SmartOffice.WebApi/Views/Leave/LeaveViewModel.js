@@ -275,7 +275,7 @@ define(['Enumerator', 'LeaveModel'],
                 } else if (self.Leave.LeaveHoursText() === 'Week') {
                     var endTimeDW = parseInt(endTime.slice(8, 10));
                     var BeginTimeDW = parseInt(startTime.slice(8, 10));
-                    self.Leave.LeaveHours((endTimeDW - BeginTimeDW + 1) / 7);
+                    self.Leave.LeaveHours(((endTimeDW - BeginTimeDW + 1) / 7).toFixed(2));
                     if (self.Leave.LeaveHours() < 0) {
                         self.Leave.LeaveHours(0);
                         self.Leave.EndDate("");
