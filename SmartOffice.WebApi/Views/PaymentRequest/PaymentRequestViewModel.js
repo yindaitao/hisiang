@@ -199,7 +199,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             var uiStatus = self.PaymentRequest.UIStatus();
                             var status = self.PaymentRequest.Status();
                             if (!Common.Utilities.isEmpty(self.PaymentRequest.ReimbursementType())) {
-                                if (self.PaymentRequest.ReimbursementType() === 'Share' || self.PaymentRequest.ReimbursementType() === 'Other') {
+                                if (self.PaymentRequest.ReimbursementType() === 'Share') {
                                     self.PaymentRequest.Amount(self.sum.amountTotal().Digits2());
                                 } else {
                                     self.PaymentRequest.Amount(self.PaymentRequest.Amount());
@@ -302,7 +302,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         app.loading(true);
                         //保存前验证
                         {
-                            if (self.PaymentRequest.ReimbursementType() === "Share" || self.PaymentRequest.ReimbursementType() === 'Other') {
+                            if (self.PaymentRequest.ReimbursementType() === "Share") {
                                 if (Common.Utilities.isEmpty(self.PaymentRequest.ShareType())) {
                                     app.message("请选择分摊类型");
                                     return false;
@@ -354,7 +354,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.PaymentRequest.ReimbursementType() === "Share" || self.PaymentRequest.ReimbursementType() === 'Other') {
+                        if (self.PaymentRequest.ReimbursementType() === "Share") {
                             if (self.sum.amountTotal() !== self.PaymentRequest.Amount()) {
                                 app.message("分摊总金额 ！= 需支付金额");
                                 return false;
