@@ -395,7 +395,13 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 app.message("请添加报销明细");
                                 return false;
                             }
-                            if (self.BusinessTravelRequest.ReimbursementType() === "Share" || self.BusinessTravelRequest.ReimbursementType() === 'Other') {
+                            if (self.BusinessTravelRequest.ReimbursementType() === "Share") {
+                                if (self.BusinessTravelRequest.BusinessTravelRequestDividingLines().length <= 0) {
+                                    app.message("请添加分摊明细");
+                                    return false;
+                                }
+                            }
+                            if (!Common.Utilities.isEmpty(self.BusinessTravelRequest.ShareType())) {
                                 if (self.BusinessTravelRequest.BusinessTravelRequestDividingLines().length <= 0) {
                                     app.message("请添加分摊明细");
                                     return false;
