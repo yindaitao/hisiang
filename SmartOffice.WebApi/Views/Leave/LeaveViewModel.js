@@ -101,8 +101,29 @@ define(['Enumerator', 'LeaveModel'],
                                 var endTime = self.Leave.EndDate();
                                 var startTime = self.Leave.BeginDate();
                                 if (self.Leave.LeaveHoursText() === 'Hour') {
-                                    endTime = endTime + ':00:00';
-                                    startTime = startTime + ':00:00';
+                                    if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
+                                        if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
+                                            if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
+                                                endTime = endTime + ':00:00';
+                                                startTime = startTime + ':00:00';
+                                            } else {
+                                                self.Leave.BeginDate("");
+                                                self.Leave.EndDate("");
+                                                app.message("当请假时长为小时，只能请一天");
+                                                return;
+                                            }
+                                        } else {
+                                            self.Leave.BeginDate("");
+                                            self.Leave.EndDate("");
+                                            app.message("当请假时长为小时，只能请一天");
+                                            return;
+                                        }
+                                    } else {
+                                        self.Leave.BeginDate("");
+                                        self.Leave.EndDate("");
+                                        app.message("当请假时长为小时，只能请一天");
+                                        return;
+                                    }
                                 } else if (self.Leave.LeaveHoursText() === 'Day') {
                                     endTime = endTime + ' 00:00:00';
                                     startTime = startTime + ' 00:00:00';
@@ -119,22 +140,6 @@ define(['Enumerator', 'LeaveModel'],
                                 startTime = startTime.replace(/-/g, '/');
                                 var time1 = new Date(startTime);
                                 time1 = time1.getTime();
-                                self.Leave.BeginDate.subscribe(function (oldValue) {
-                                    //todo
-                                }, self.Leave.BeginDate, "beforeChange");
-                                self.Leave.BeginDate.subscribe(function (newValue) {
-                                    if (!Common.Utilities.isEmpty(self.Leave.EndDate()) && time2 < time1) {
-                                        self.Leave.EndDate("");
-                                    }
-                                }, self.Leave.BeginDate);
-                                self.Leave.EndDate.subscribe(function (oldValue) {
-                                    //todo
-                                }, self.Leave.EndDate, "beforeChange");
-                                self.Leave.EndDate.subscribe(function (newValue) {
-                                    if (!Common.Utilities.isEmpty(self.Leave.BeginDate()) && time2 < time1) {
-                                        self.Leave.EndDate("");
-                                    }
-                                }, self.Leave.EndDate);
                                 self.computeHours(endTime, startTime);
                             }
                         });
@@ -181,7 +186,8 @@ define(['Enumerator', 'LeaveModel'],
             self.changeHoursText = function () {
                 self.Leave.BeginDate("");
                 self.Leave.EndDate("");
-                self.Leave.LeaveHours = 0;
+                self.Leave.LeaveHours(0);
+                console.log(self.Leave.LeaveHours());
             };
 
             //计算请假时长
@@ -208,13 +214,12 @@ define(['Enumerator', 'LeaveModel'],
                                         } else if (!Common.Utilities.isEmpty(res.data[i].Leave)) {
                                             type = "请假";
                                         }
-                                        console.log(type);
                                         if (!Common.Utilities.isEmpty(type)) {
                                             app.message(times + "这天你已经申请了" + type);
                                             self.Leave.BeginDate("");
                                             self.Leave.EndDate("");
                                         }
-                                        self.Leave.LeaveHours = 0;
+                                        self.Leave.LeaveHours(0);
                                     }
                                 }
                             }
@@ -228,33 +233,53 @@ define(['Enumerator', 'LeaveModel'],
                                     var date = endTime.slice(0, 10);
                                     date = date.replace(/\//g, '-');
                                     if (ret.data[n].Date === date) {
-                                        self.Leave.LeaveHours = 0;
+                                        self.Leave.LeaveHours(0);
                                         app.message("当前时间为" + ret.data[n].Name + "，不需要请假");
                                         self.Leave.BeginDate("");
                                         self.Leave.EndDate("");
                                         return;
                                     } else {
-                                        console.log("还没开始上班，不需要请假");
+                                        return;
                                     }
                                 }
                             }
                         }, function (error) {
                             app.message(error);
-                    });
+                        });
                     var endTimeH = parseInt(endTime.slice(11, 13));
                     var BeginTimeH = parseInt(startTime.slice(11, 13));
                     self.Leave.LeaveHours(endTimeH - BeginTimeH);
+                    if (self.Leave.LeaveHours() < 0) {
+                        self.Leave.LeaveHours(0);
+                        self.Leave.EndDate("");
+                    }
+                    if (self.Leave.LeaveHours()>8) {
+                        self.Leave.LeaveHours(8);
+                    }
                     return;
                 } else if (self.Leave.LeaveHoursText() === 'Day') {
                     var endTimeD = parseInt(endTime.slice(8, 10));
                     var BeginTimeD = parseInt(startTime.slice(8, 10));
-                    self.Leave.LeaveHours(endTimeD - BeginTimeD);
+                    self.Leave.LeaveHours(endTimeD - BeginTimeD + 1);
+                    if (self.Leave.LeaveHours() < 0) {
+                        self.Leave.LeaveHours(0);
+                        self.Leave.EndDate("");
+                    }
+                    if (self.isSalary() === "Yes") {
+                        if (self.Leave.LeaveHours() > self.salaryDays()) {
+                            app.message("您的" + self.Leave.HolidayTypeName() + "只剩" + self.salaryDays() + "天了");
+                            self.Leave.LeaveHours(0);
+                        }
+                    }
                     return;
                 } else if (self.Leave.LeaveHoursText() === 'Week') {
                     var endTimeDW = parseInt(endTime.slice(8, 10));
                     var BeginTimeDW = parseInt(startTime.slice(8, 10));
-                    console.log(endTimeDW, BeginTimeDW);
-                    //self.Leave.LeaveHours(endTimeDW - BeginTimeDW);
+                    self.Leave.LeaveHours(((endTimeDW - BeginTimeDW + 1) / 7).toFixed(2));
+                    if (self.Leave.LeaveHours() < 0) {
+                        self.Leave.LeaveHours(0);
+                        self.Leave.EndDate("");
+                    }
                     return;
                 } else if (self.Leave.LeaveHoursText() === 'Month') {
                     var endTimeY = parseInt(endTime.slice(0, 4));
@@ -262,10 +287,14 @@ define(['Enumerator', 'LeaveModel'],
                     var endTimeM = parseInt(endTime.slice(5, 7));
                     var beginTimeM = parseInt(startTime.slice(5, 7));
                     if (endTimeY === beginTimeY) {
-                        self.Leave.LeaveHours(endTimeM - beginTimeM);
+                        self.Leave.LeaveHours(endTimeM - beginTimeM + 1);
                     } else {
                         var yearM = (endTimeY - beginTimeY) * 12;
                         self.Leave.LeaveHours(yearM + endTimeM - beginTimeM + 1);
+                    }
+                    if (self.Leave.LeaveHours() < 0) {
+                        self.Leave.LeaveHours(0);
+                        self.Leave.EndDate("");
                     }
                     return;
                 }

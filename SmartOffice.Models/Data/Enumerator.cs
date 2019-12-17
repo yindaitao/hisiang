@@ -10,26 +10,6 @@ namespace SmartOffice
     {
 
         /// <summary>
-        /// 字段类型
-        /// </summary>
-        public enum emFieldType
-        {
-
-            [Value("1")]
-            [Description("字符串")]
-            String,
-
-            [Value("2")]
-            [Description("数值")]
-            Decimal,
-
-            [Value("3")]
-            [Description("日期")]
-            DateTime,
-
-        }
-
-        /// <summary>
         /// 类型
         /// </summary>
         public enum emSalaryItemType

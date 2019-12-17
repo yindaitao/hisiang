@@ -1,0 +1,148 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">工资明细</h4>
+                </div>
+
+                <div class="viewform-body small">
+                    <div class="SalaryDetail-frame">
+                        <div class="row">
+                            <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="col-sm-3">
+                                                <label class="control-label">年度</label>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="input-class">
+                                                    <input class="form-control input-text input-xs" disabled type="text" placeholder="年度" data-bind="value:Salary.Year,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="col-sm-3">
+                                                <label class="control-label">月份</label>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="input-class">
+                                                    <input class="form-control input-text input-xs" disabled type="text" placeholder="月份" data-bind="value:Salary.Month,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-1">
+                                            <label class="control-label">员工</label>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" disabled placeholder="工号" data-bind="value:Salary.EmployeeId,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="input-class">
+                                                <input class="form-control input-text input-xs" type="text" disabled placeholder="姓名" data-bind="value:Salary.EmployeeName,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 text-right">
+                                        <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保存</button>
+                                    </div>
+                            </div>
+                            <div class="row">
+                                <div id="HtmlStringTemplate-gridview" class="SalaryDetail-gridview">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th width="30">#</th>
+                                                <th width="150">项目</th>
+                                                <th width="100">金额</th>
+                                                <th width="100">备注</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody data-bind="foreach:Salary.SalaryLines">
+                                            <tr>
+                                                <th width="30" data-bind="text:$index()+1"></th>
+                                                <td width="150">
+                                                    <input type="text" class="input-xs" data-bind="value:FieldName" />
+                                                </td>
+                                                <td width="100">
+                                                    <input type="text" class="input-xs isnumber" data-bind="value:Value,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
+                                                </td>
+                                                <td width="100">
+                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">备注</label>
+                                </div>
+                                <div class="col-sm-10">
+                                    <textarea class="form-control input-xs" rows="3" placeholder="备注"
+                                              data-bind="value:Salary.Remarks,valueUpdate:'afterkeydown'"></textarea>
+                                </div>
+                            </div>
+                            <hr />
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Salary.Creator,valueUpdate:'afterkeydown'">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">创建时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Salary.CreateDate,valueUpdate:'afterkeydown'">
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Salary.Updator,valueUpdate:'afterkeydown'">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="col-sm-4">
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Salary.UpdateDate,valueUpdate:'afterkeydown'">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

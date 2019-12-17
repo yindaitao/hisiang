@@ -69,6 +69,18 @@
                                 </div>
                             </div>
                             <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">单位</label>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs" data-bind="options:Enumerator.emGooutDate,optionsText:'Name',optionsValue:'Code', value:Goout.GooutHoursText,click:changeHoursText"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <div class="col-sm-1">
                                     <label class="control-label">外出事由</label>
                                 </div>
@@ -85,9 +97,23 @@
                                 </div>
                                 <div class="col-sm-3">
                                     <div class="input-class">
+                                        <!-- ko if:Goout.GooutHoursText() === 'Month' -->
+                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
+                                                       bindField:Goout.BeginDate,bindTitle:'开始日期',
+                                                         bindSelectType:'Month'">
+                                        </my-inputdatebox>
+                                        <!-- /ko -->
+                                        <!-- ko if:Goout.GooutHoursText() === 'Day' || Goout.GooutHoursText() === 'Week'-->
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
                                                        bindField:Goout.BeginDate,bindTitle:'开始日期'">
                                         </my-inputdatebox>
+                                        <!-- /ko -->
+                                        <!-- ko if:Goout.GooutHoursText() === 'Hour' -->
+                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
+                                                       bindField:Goout.BeginDate,bindTitle:'开始日期',
+                                                          bindSelectType:'Hour'">
+                                        </my-inputdatebox>
+                                        <!-- /ko -->
                                     </div>
                                 </div>
                                 <div class="col-sm-1">
@@ -95,9 +121,23 @@
                                 </div>
                                 <div class="col-sm-3">
                                     <div class="input-class">
+                                        <!-- ko if:Goout.GooutHoursText() === 'Month' -->
+                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
+                                                       bindField:Goout.EndDate,bindTitle:'结束日期',
+                                                       bindSelectType:'Month'">
+                                        </my-inputdatebox>
+                                        <!-- /ko -->
+                                        <!-- ko if:Goout.GooutHoursText() === 'Day' || Goout.GooutHoursText() === 'Week' -->
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
                                                        bindField:Goout.EndDate,bindTitle:'结束日期'">
                                         </my-inputdatebox>
+                                        <!-- /ko -->
+                                        <!-- ko if:Goout.GooutHoursText() === 'Hour' -->
+                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
+                                                       bindField:Goout.EndDate,bindTitle:'结束日期',
+                                                         bindSelectType:'Hour'">
+                                        </my-inputdatebox>
+                                        <!-- /ko -->
                                     </div>
                                 </div>
                             </div>
@@ -107,15 +147,7 @@
                                 </div>
                                 <div class="col-sm-3">
                                     <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="请假时长" data-bind="value:Goout.Hours,valueUpdate:'afterkeydown'" />
-                                    </div>
-                                </div>
-                                <div class="col-sm-1">
-                                    <label class="control-label">单位</label>
-                                </div>
-                                <div class="col-sm-3">
-                                    <div class="input-class">
-                                        <select class="form-control input-xs" data-bind="options:Enumerator.emGooutDate,optionsText:'Name',optionsValue:'Code', value:Goout.GooutHoursText"></select>
+                                        <input class="form-control input-text input-xs" disabled type="text" placeholder="外出时长" data-bind="value:Goout.Hours,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                             </div>

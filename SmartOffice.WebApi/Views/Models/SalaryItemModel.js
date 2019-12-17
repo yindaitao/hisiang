@@ -414,36 +414,6 @@ define([], function () {
 					}
 				}
 			}, self.IsVisible);
-			
-			//是否可编辑
-			self.IsEdit = ko.observable(entity.IsEdit);
-			self.IsEdit.subscribe(function (oldValue) {
-				//todo
-			}, self.IsEdit, "beforeChange");
-			self.IsEdit.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.IsEdit);
-			
-			//字段类型
-			self.FieldType = ko.observable(entity.FieldType);
-			self.FieldType.subscribe(function (oldValue) {
-				//todo
-			}, self.FieldType, "beforeChange");
-			self.FieldType.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.FieldType);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

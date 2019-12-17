@@ -318,6 +318,8 @@
     <Content Include="Views\AccountingCompany\AccountingCompanyViewModel.js" />
     <Content Include="Views\Salary\Salary.css" />
     <Content Include="Views\Salary\Salary.html" />
+    <Content Include="Views\Salary\SalaryDetail.html" />
+    <Content Include="Views\Salary\SalaryDetailViewModel.js" />
     <Content Include="Views\Salary\SalaryViewModel.js" />
     <Content Include="Views\AttendanceRecord\AttendanceRecordDetailLine.html" />
     <Content Include="Views\AttendanceRecord\AttendanceRecordDetailLineViewModel.js" />

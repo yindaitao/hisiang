@@ -230,7 +230,6 @@ var Enumerator = {
         { Code: "Day", Value: "D", Name: "天", },
         { Code: "Week", Value: "W", Name: "周", },
         { Code: "Month", Value: "M", Name: "月", },
-        { Code: "Year", Value: "Y", Name: "年", },
     ]),
 
     //
@@ -345,13 +344,6 @@ var Enumerator = {
         { Code: "E", Value: "5", Name: "考勤数据", },
         { Code: "F", Value: "6", Name: "公式", },
         { Code: "G", Value: "7", Name: "固定值", },
-    ]),
-
-    //字段类型
-    emFieldType: ko.observableArray([
-        { Code: "String", Value: "1", Name: "字符串", },
-        { Code: "Decimal", Value: "2", Name: "数值", },
-        { Code: "DateTime", Value: "3", Name: "日期", },
     ]),
 
     //
