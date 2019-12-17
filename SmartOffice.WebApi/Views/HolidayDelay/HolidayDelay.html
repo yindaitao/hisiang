@@ -101,9 +101,7 @@
                                 </div>
                                 <div class="col-sm-3">
                                     <div class="input-class">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
-                                                       bindField:HolidayDelay.StopDate,bindTitle:'截止时间'">
-                                        </my-inputdatebox>
+                                        <input class="form-control input-text input-xs" disabled type="text" placeholder="截止时间" data-bind="value:HolidayDelay.StopDate,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                                 <!--<div class="col-sm-1">
@@ -123,7 +121,7 @@
                                 </div>
                                 <div class="col-sm-3">
                                     <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="number" placeholder="天数" data-bind="value:HolidayDelay.Days,valueUpdate:'afterkeydown'" />
+                                        <input class="form-control input-text input-xs" type="text" placeholder="天数" data-bind="value:HolidayDelay.Days,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                                 <!--<div class="col-sm-1">

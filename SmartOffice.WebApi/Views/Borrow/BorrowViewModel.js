@@ -158,6 +158,84 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                 }
             };
 
+            //打开详情
+            self.openDetail = function (value) {
+                try {
+                    //ToDo
+                    app.loading(true);
+                    var args = {};
+                    console.log("&&&&&&&&&&");
+                    console.log(value);
+                    switch (value.ObjectType()) {
+                        case "报销申请":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "ReimbursementRequest",
+                                BusinessObjectType: requirejs("ReimbursementRequestViewModel"),
+                                html: "Views/ReimbursementRequest/ReimbursementRequest.html",
+                                baseObject: value
+                            };
+                            break;
+                        case "报销单":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "Reimbursement",
+                                BusinessObjectType: requirejs("ReimbursementViewModel"),
+                                html: "Views/Reimbursement/Reimbursement.html",
+                                baseObject: value
+                            };
+                            break;
+                        case "差旅报销申请":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "BusinessTravelRequest",
+                                BusinessObjectType: requirejs("BusinessTravelRequestViewModel"),
+                                html: "Views/BusinessTravelRequest/BusinessTravelRequest.html",
+                                baseObject: value
+                            };
+                            break;
+                        case "差旅报销单":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "BusinessTravel",
+                                BusinessObjectType: requirejs("BusinessTravelViewModel"),
+                                html: "Views/BusinessTravel/BusinessTravel.html",
+                                baseObject: value
+                            };
+                            break;
+                        case "还款申请":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "RepaymentRequest",
+                                BusinessObjectType: requirejs("RepaymentRequestViewModel"),
+                                html: "Views/RepaymentRequest/RepaymentRequest.html",
+                                baseObject: value
+                            };
+                            break;
+                        case "还款单":
+                            args = {
+                                app: app,
+                                Method: "Search",
+                                BusinessObjectName: "Repayment",
+                                BusinessObjectType: requirejs("RepaymentViewModel"),
+                                html: "Views/Repayment/Repayment.html",
+                                baseObject: value
+                            };
+                            break;
+
+                        default:
+                    }
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
             //事件处理
             {
                 //作废事件
