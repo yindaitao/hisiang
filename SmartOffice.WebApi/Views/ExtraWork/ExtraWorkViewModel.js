@@ -26,6 +26,10 @@ define(['Enumerator', 'ExtraWorkModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
+            //标准上班时间和标准下班时间
+            self.FirstOnTime = "";
+            self.SecondOffTime = "";
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -80,12 +84,85 @@ define(['Enumerator', 'ExtraWorkModel'],
                         }
                     });
 
-
-
+                    {
+                        //计算时长
+                        ko.computed(function () {
+                            if (!Common.Utilities.isEmpty(self.ExtraWork.EndDate()) && !Common.Utilities.isEmpty(self.ExtraWork.BeginDate())) {
+                                self.getSchedule();
+                                var endTime = self.ExtraWork.EndDate();
+                                var startTime = self.ExtraWork.BeginDate();
+                                if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
+                                    if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
+                                        if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
+                                            endTime = endTime + ':00:00';
+                                            startTime = startTime + ':00:00';
+                                            var endTimeH = parseInt(endTime.slice(11, 13));
+                                            var BeginTimeH = parseInt(startTime.slice(11, 13));
+                                            self.ExtraWork.Hours(endTimeH - BeginTimeH);
+                                            if (self.ExtraWork.Hours() < 0) {
+                                                self.ExtraWork.Hours(0);
+                                                self.ExtraWork.EndDate("");
+                                            }
+                                            if (self.ExtraWork.Hours() > 8) {
+                                                self.ExtraWork.Hours(8);
+                                            }
+                                        } else {
+                                            self.ExtraWork.BeginDate("");
+                                            self.ExtraWork.EndDate("");
+                                            self.ExtraWork.Hours(0);
+                                            app.message("只能申请一天");
+                                            return;
+                                        }
+                                    } else {
+                                        self.ExtraWork.BeginDate("");
+                                        self.ExtraWork.EndDate("");
+                                        self.ExtraWork.Hours(0);
+                                        app.message("只能申请一天");
+                                        return;
+                                    }
+                                } else {
+                                    self.ExtraWork.BeginDate("");
+                                    self.ExtraWork.EndDate("");
+                                    self.ExtraWork.Hours(0);
+                                    app.message("只能申请一天");
+                                    return;
+                                }
+                            }
+                        });
+                    }
                 }
                 catch (e) {
                     app.message(e);
                 }
+            };
+
+            //获取标准上班时间和标准下班时间
+            self.getSchedule = function () {
+                var ajaxJSON = {};
+                Common.Utilities.ajax("api/Schedule/GetRecords", ajaxJSON,
+                    //执行成功
+                    function (res) {
+                        if (res.RecordCount >= 1) {
+                            for (var i in res.data) {
+                                var ScheduleLines = res.data[i].ScheduleLines;
+                                for (var j in ScheduleLines) {
+
+                                    if (ScheduleLines[j].UserId.toString() === app.user.userId().toString()) {
+                                        self.FirstOnTime(ScheduleLines[j].FirstOnTime);
+                                        self.SecondOffTime(ScheduleLines[j].SecondOffTime);
+                                    }
+                                }
+                            }
+                        }
+                        else {
+                            app.message(response.data);
+                        }
+                    },
+                    //执行错误
+                    function (e) {
+                        app.message(e);
+                    }
+                );
             };
 
             //关闭
