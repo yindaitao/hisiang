@@ -79,11 +79,11 @@
       <Field Name="HExtraWorkMeal" Description="节假日加班餐补(次数)" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
       <Field Name="Meals" Description="餐补（次数）" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="DataSource" Description="数据来源" DbType="char" PSize="1" SSize="" DefaultValue="A" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
-        <ValidDataType Name="emDocStatus" Description="数据来源">
-          <ValidValue Name="A" Value="1" Description="考勤系统"/>
-          <ValidValue Name="B" Value="2" Description="第三方系统（钉钉，微信等）"/>
-          <ValidValue Name="C" Value="3" Description="线下导入数据"/>
+      <Field Name="DataSourceFrom" Description="数据来源" DbType="char" PSize="1" SSize="" DefaultValue="A" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emDataSourceFrom" Description="数据来源">
+          <ValidValue Name="A" Value="A" Description="考勤系统"/>
+          <ValidValue Name="B" Value="B" Description="第三方系统（钉钉，微信等）"/>
+          <ValidValue Name="C" Value="C" Description="线下导入数据"/>
         </ValidDataType>
       </Field>
 

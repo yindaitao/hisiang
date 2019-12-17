@@ -132,7 +132,7 @@ namespace SmartOffice.Models
         System.Decimal  GExtraWorkHours { get; set; }
         
         /// <summary>
-        /// 正常班延时(费用-元)
+        /// 正常班延时餐补(次数)
         /// </summary>
         System.Decimal  GExtraWorkMeal { get; set; }
         
@@ -142,7 +142,7 @@ namespace SmartOffice.Models
         System.Decimal  RExtraWorkHours { get; set; }
         
         /// <summary>
-        /// 周末加班(费用-元)
+        /// 周末加班餐补(次数)
         /// </summary>
         System.Decimal  RExtraWorkMeal { get; set; }
         
@@ -152,9 +152,19 @@ namespace SmartOffice.Models
         System.Decimal  HExtraWorkHours { get; set; }
         
         /// <summary>
-        /// 节假日加班(费用-元)
+        /// 节假日加班餐补(次数)
         /// </summary>
         System.Decimal  HExtraWorkMeal { get; set; }
+        
+        /// <summary>
+        /// 餐补（次数）
+        /// </summary>
+        System.Decimal  Meals { get; set; }
+        
+        /// <summary>
+        /// 数据来源
+        /// </summary>
+        Enumerator.emDataSourceFrom  DataSourceFrom { get; set; }
         
         /// <summary>
         /// 加班费用合计

@@ -1536,7 +1536,7 @@ define([], function () {
 				}
 			}, self.GExtraWorkHours);
 			
-			//正常班延时(费用-元)
+			//正常班延时餐补(次数)
 			self.GExtraWorkMeal = ko.observable(entity.GExtraWorkMeal);
 			self.GExtraWorkMeal.subscribe(function (oldValue) {
 				//todo
@@ -1566,7 +1566,7 @@ define([], function () {
 				}
 			}, self.RExtraWorkHours);
 			
-			//周末加班(费用-元)
+			//周末加班餐补(次数)
 			self.RExtraWorkMeal = ko.observable(entity.RExtraWorkMeal);
 			self.RExtraWorkMeal.subscribe(function (oldValue) {
 				//todo
@@ -1596,7 +1596,7 @@ define([], function () {
 				}
 			}, self.HExtraWorkHours);
 			
-			//节假日加班(费用-元)
+			//节假日加班餐补(次数)
 			self.HExtraWorkMeal = ko.observable(entity.HExtraWorkMeal);
 			self.HExtraWorkMeal.subscribe(function (oldValue) {
 				//todo
@@ -1610,6 +1610,36 @@ define([], function () {
 					}
 				}
 			}, self.HExtraWorkMeal);
+			
+			//餐补（次数）
+			self.Meals = ko.observable(entity.Meals);
+			self.Meals.subscribe(function (oldValue) {
+				//todo
+			}, self.Meals, "beforeChange");
+			self.Meals.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Meals);
+			
+			//数据来源
+			self.DataSourceFrom = ko.observable(entity.DataSourceFrom);
+			self.DataSourceFrom.subscribe(function (oldValue) {
+				//todo
+			}, self.DataSourceFrom, "beforeChange");
+			self.DataSourceFrom.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DataSourceFrom);
 			
 			//加班费用合计
 			self.ExtraWorkTotalMeal = ko.observable(entity.ExtraWorkTotalMeal);
