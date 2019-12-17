@@ -10,6 +10,14 @@ using System.Linq;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
+    /// 工资表状态
+    /// </summary>
+    public class SalaryStatusManager : DocumentData<SalaryStatus>
+    {
+
+    }
+
+    /// <summary>
     /// 薪资表
     /// </summary>
     public class SalaryManager : DocumentData<Salary>
@@ -151,4 +159,5 @@ namespace SmartOffice.BusinessLogic
         }
 
     }
+
 }

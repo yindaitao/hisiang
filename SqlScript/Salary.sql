@@ -45,15 +45,35 @@ Begin
 		------------------------------------------------------------------------------------------		
 		------------------------------------------------------------------------------------------
 		Insert Into #RunLog (RowId,Content,StartDate) Values (2,N'重新计算',GETDATE())
+		
+		--判断当前月份是否可以重新计算
+		IF Exists(
+					SELECT *
+					FROM SalaryStatus
+					Where Canceled = 'N' And ((Closed = 'Y' And DocStatus = 'C') Or Approve = 'Y')
+						And CompanyId = @CompanyId 
+						And [YEAR] =SUBSTRING(@YearMonth,0,5) And [Month] = SUBSTRING(@YearMonth,6,2)
+					)
+		Begin
+			Declare @message nvarchar(max)
+			Set @message = '【'+@YearMonth+'】月份的薪资数据已审核不允许重新计算';
+			Throw 510000,@message,1
+		End
 
 		--重新计算
 		Delete T1
 		From Salary T0
 			left join SalaryLine T1 On T0.DocEntry = T1.DocEntry
-		Where T0.Canceled = 'N' And T0.Closed = 'N' And T0.DocStatus = 'O' And T0.Approve = 'N'
+		Where T0.Canceled = 'N' And T0.Closed = 'N' And T0.DocStatus = 'O'
 			And T0.CompanyId = @CompanyId 
 			And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
-		Delete salary 
+
+		Delete Salary 
+		Where Canceled = 'N' And Closed = 'N' And DocStatus = 'O'
+			And CompanyId = @CompanyId 
+			And [YEAR] =SUBSTRING(@YearMonth,0,5) And [Month] = SUBSTRING(@YearMonth,6,2)
+
+		Delete SalaryStatus
 		Where Canceled = 'N' And Closed = 'N' And DocStatus = 'O' And Approve = 'N'
 			And CompanyId = @CompanyId 
 			And [YEAR] =SUBSTRING(@YearMonth,0,5) And [Month] = SUBSTRING(@YearMonth,6,2)
@@ -63,8 +83,11 @@ Begin
 		------------------------------------------------------------------------------------------
 		Insert Into #RunLog (RowId,Content,StartDate) Values (3,N'获取需要发薪水的人员（在职，已离职，临时）',GETDATE())
 
-		--获取需要发薪水的人员（在职，已离职，临时）
+		--薪资状态表
+		Insert Into SalaryStatus (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Approve,ApproveStatus,ApproveComments,ApproveNoteEntry,Remarks,[Year],[Month])
+			Values ((select Count(*) from SalaryStatus),(select Count(*) from SalaryStatus),'SalaryStatus',-1,GetDate(),null,null,1,@CompanyId,'N','N','O','N',null,null,null,null,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2))
 
+		--获取需要发薪水的人员（在职，已离职，临时）
 		Insert Into Salary (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Remarks,[Year],[Month],EmployeeId)
 			Select ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocEntry
 				,ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocNum

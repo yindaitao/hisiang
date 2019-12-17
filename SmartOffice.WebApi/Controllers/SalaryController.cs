@@ -31,7 +31,7 @@ namespace SmartOffice.WebApi.Controllers
         {
             try
             {
-                var manager = new SalaryManager();
+                var manager = new SalaryStatusManager();
                 return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
