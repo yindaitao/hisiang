@@ -392,7 +392,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 正常班延时(费用-元)
+        /// 正常班延时餐补(次数)
         /// </summary>
         [PropertyMapping(FieldName = "GExtraWorkMeal", DbType = typeof(Decimal))]
         public System.Decimal GExtraWorkMeal
@@ -412,7 +412,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 周末加班(费用-元)
+        /// 周末加班餐补(次数)
         /// </summary>
         [PropertyMapping(FieldName = "RExtraWorkMeal", DbType = typeof(Decimal))]
         public System.Decimal RExtraWorkMeal
@@ -432,13 +432,34 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 节假日加班(费用-元)
+        /// 节假日加班餐补(次数)
         /// </summary>
         [PropertyMapping(FieldName = "HExtraWorkMeal", DbType = typeof(Decimal))]
         public System.Decimal HExtraWorkMeal
         {
             get { return this.GetPropertyValue<System.Decimal>("HExtraWorkMeal"); }
             set { this.SetPropertyValue<System.Decimal>("HExtraWorkMeal", value); }
+        }
+        
+        /// <summary>
+        /// 餐补（次数）
+        /// </summary>
+        [PropertyMapping(FieldName = "Meals", DbType = typeof(Decimal))]
+        public System.Decimal Meals
+        {
+            get { return this.GetPropertyValue<System.Decimal>("Meals"); }
+            set { this.SetPropertyValue<System.Decimal>("Meals", value); }
+        }
+        
+        /// <summary>
+        /// 数据来源
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "DataSourceFrom", DbType = typeof(String), DefaultValue = "A")]
+        public Enumerator.emDataSourceFrom DataSourceFrom
+        {
+            get { return this.GetPropertyValue<Enumerator.emDataSourceFrom>("DataSourceFrom"); }
+            set { this.SetPropertyValue<Enumerator.emDataSourceFrom>("DataSourceFrom", value); }
         }
         
         /// <summary>

@@ -986,6 +986,25 @@ namespace SmartOffice
             [Description("往来")]
             OtherOffice
         }
+        /// <summary>
+        /// 数据来源
+        /// </summary>
+        public enum emDataSourceFrom
+        {
+
+            [Value("A")]
+            [Description("考勤系统")]
+            A,
+
+            [Value("B")]
+            [Description("第三方系统（钉钉，微信等）")]
+            B,
+
+            [Value("C")]
+            [Description("线下导入数据")]
+            C
+
+        }
     }
 }
 
