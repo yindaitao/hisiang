@@ -64,22 +64,23 @@ Begin
 		Insert Into #RunLog (RowId,Content,StartDate) Values (3,N'获取需要发薪水的人员（在职，已离职，临时）',GETDATE())
 
 		--获取需要发薪水的人员（在职，已离职，临时）
-		Insert Into Salary
-		Select ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocEntry
-			,ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocNum
-			,'Salary',-1,getdate(),null,null,1,T0.CompanyId,'N','N','O','N',null,null,null,null
-			,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2),T0.EmployeeId
-		From Employee T0
-		Where T0.Activated = 'Y' And T0.CompanyId = @CompanyId
-			And (T0.TermDate >= @StartDate Or ISNULL(T0.TermDate,'') = '') 	
 
-		Insert Into SalaryLine
-		Select T0.DocEntry,ROW_NUMBER() Over(partition by T0.DocEntry Order by T1.VisOrder),'Salary'
-			,ROW_NUMBER() Over(partition by T0.DocEntry Order by T1.VisOrder),1,null,'O','N','N',T1.FieldCode,T1.FieldName,0
-		From Salary T0,SalaryItem T1
-		Where T0.CompanyId = @CompanyId And T1.CompanyId = @CompanyId
-			And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
-		Order by T0.DocEntry,T1.VisOrder
+		Insert Into Salary (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Remarks,[Year],[Month],EmployeeId)
+			Select ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocEntry
+				,ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocNum
+				,'Salary',-1,getdate(),null,null,1,T0.CompanyId,'N','N','O',null
+				,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2),T0.EmployeeId
+			From Employee T0
+			Where T0.Activated = 'Y' And T0.CompanyId = @CompanyId
+				And (T0.TermDate >= @StartDate Or ISNULL(T0.TermDate,'') = '') 	
+
+		Insert Into SalaryLine (DocEntry,LineNum,ObjType,VisOrder,[Version],Remarks,LineStatus,Closed,Canceled,FieldCode,FieldName,[Value])
+			Select T0.DocEntry,ROW_NUMBER() Over(partition by T0.DocEntry Order by T1.VisOrder),'Salary'
+				,ROW_NUMBER() Over(partition by T0.DocEntry Order by T1.VisOrder),1,null,'O','N','N',T1.FieldCode,T1.FieldName,0
+			From Salary T0,SalaryItem T1
+			Where T0.CompanyId = @CompanyId And T1.CompanyId = @CompanyId
+				And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
+			Order by T0.DocEntry,T1.VisOrder
 	
 		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 3
 		------------------------------------------------------------------------------------------

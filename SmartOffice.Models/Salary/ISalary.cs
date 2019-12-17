@@ -5,9 +5,9 @@ using MagicBox.Core;
 namespace SmartOffice.Models
 {
     /// <summary>
-    /// 工资表
+    /// 工资明细表
     /// </summary>
-    public interface ISalary : IBusinessObjectBase , IDocument, IApprove
+    public interface ISalary : IBusinessObjectBase , IDocument
     {
         #region properties
         

@@ -21,7 +21,7 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="CurrentUserId"></param>
         /// <param name="YearMonht"></param>
-        public ReportResult GetSalary(int CurrentUserId, string YearMonth)
+        public ReportResult GetSalaryDetail(int CurrentUserId, string YearMonth)
         {
             var user = UserManager.GetUser(CurrentUserId);
             var cri = new Criteria();
@@ -75,10 +75,9 @@ namespace SmartOffice.BusinessLogic
             var salary = result.BusinessObjects.FirstOrDefault();
             if (salary != null)
             {
-                if (salary.Approve == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes
-                        && salary.ApproveStatus == MagicBox.Core.Data.Enumerator.emApproveStatus.Approved
-                        && salary.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes
-                        && salary.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close
+                if (
+                    salary.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes
+                    && salary.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close
                         )
                 {
                     throw new Exception($"【{YearMonth}】月份数据已记账，不允许重新计算");

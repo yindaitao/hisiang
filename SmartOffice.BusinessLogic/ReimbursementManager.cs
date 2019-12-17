@@ -171,13 +171,13 @@ namespace SmartOffice.BusinessLogic
                     }
                     #endregion
                     #region 有冲销借款，重新计算借款剩余情况
-                    if (requestEntity.IsRepaymentBorrow == Enumerator.emYesOrNo.Yes)
+                    if (Entity.IsRepaymentBorrow == Enumerator.emYesOrNo.Yes)
                     {
-                        foreach (var item in requestEntity.ReimbursementRequestRepaymentLines)
+                        foreach (var item in Entity.ReimbursementRepaymentLines)
                         {
                             #region 借款单回写
                             var borrowEntity = GetBorrowInfo(item.BaseEntry, parser);
-                            borrowEntity.OpenAmount -= item.Amount;
+                            borrowEntity.OpenAmount -= Entity.ReimbursementAmount;
                             if (borrowEntity.OpenAmount < 0)
                             {
                                 throw new Exception("本次还款金额大于未还金额，请检查");
