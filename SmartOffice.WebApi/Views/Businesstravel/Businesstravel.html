@@ -217,6 +217,7 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-4">
+                                    <!-- ko if:BusinessTravel.Amount() > 0 -->
                                     <div class="row">
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">从哪里付</label>
@@ -232,7 +233,9 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <!-- /ko -->
                                     <div class="row">
+                                        <!-- ko if:BusinessTravel.Amount() > 0 -->
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">凭证号</label>
                                         </div>
@@ -243,6 +246,12 @@
                                                        ,css:{requireVerification:Common.Utilities.isEmpty(BusinessTravel.VoucherNo())}" />
                                             </div>
                                         </div>
+                                        <!-- /ko -->
+                                        <!-- ko if:BusinessTravel.Amount() === 0 -->
+                                        <div class="col-sm-3 text-right">
+                                            <label class="control-label">处理日期</label>
+                                        </div>
+                                        <!-- /ko -->
                                         <div class="col-sm-4">
                                             <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(BusinessTravel.PayDate())}">
                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',

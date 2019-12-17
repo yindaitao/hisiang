@@ -347,7 +347,6 @@ define(['Enumerator', 'ScheduleModel'],
                                 return false;
                             }
                         }
-                        self.computeTime();
                         Common.Utilities.ajax("api/Schedule/Save", ko.toJSON(self.Schedule),
                             //执行成功
                             function (response) {

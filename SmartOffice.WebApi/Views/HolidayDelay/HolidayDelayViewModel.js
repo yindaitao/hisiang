@@ -83,6 +83,24 @@ define(['Enumerator', 'HolidayDelayModel'],
                             app.loading(true);
                         }
                     });
+                    {
+                        //获取为休完的年假
+                        ko.computed(function () {
+                            if (!Common.Utilities.isEmpty(self.HolidayDelay.Days())) {
+                                Common.Utilities.ajax("api/HolidayType/GetRestDays", "01", function (res) {
+                                    if (res.RecordCount > 0) {
+                                        if (self.HolidayDelay.Days() > res.data.restDays) {
+                                            app.message("您的可延期年假只剩" + res.data.restDays + "天");
+                                            self.HolidayDelay.Days(0);
+                                            return false;
+                                        }
+                                    }
+                                }, function (error) {
+                                    app.message(error);
+                                });
+                            }
+                        });
+                    }
 
                 }
                 catch (e) {
@@ -119,19 +137,8 @@ define(['Enumerator', 'HolidayDelayModel'],
                 //bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                self.residueRestDay("01");
-            };
-
-            //获取未休完的年假
-            self.residueRestDay = function (type) {
-                //self.Leave.HolidayType()
-                Common.Utilities.ajax("api/HolidayType/GetRestDays", type, function (res) {
-                    if (res.RecordCount > 0) {
-                        console.log(res.data.RestDay);
-                    }
-                }, function (error) {
-                    app.message(error);
-                });
+                var StopYear = (new Date()).getFullYear() + parseInt(1) + "-03-01";
+                bindUIModel.StopDate(StopYear);
             };
 
             //事件处理
