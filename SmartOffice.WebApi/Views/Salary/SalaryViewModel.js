@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        SalaryModel: "Views/Models/SalaryModel"
+        SalaryModel: "Views/Models/SalaryModel",
+        SalaryDetailViewModel: "Views/Salary/SalaryDetailViewModel"
     }
 });
-define(['Enumerator', 'SalaryModel'],
-    function (Enumerator, SalaryModel) {
+define(['Enumerator', 'SalaryModel', 'SalaryDetailViewModel'],
+    function (Enumerator, SalaryModel, SalaryDetailViewModel) {
         var SalaryViewModel = function (app, options) {
             var self = this;
 
@@ -42,6 +43,8 @@ define(['Enumerator', 'SalaryModel'],
             //有需要保存的数据
             self.isSave = true;
 
+            self.selectedRowCount = ko.observable(-1);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -64,6 +67,7 @@ define(['Enumerator', 'SalaryModel'],
                         else
                             app.loading(true);
                     });
+
 
                 } catch (e) {
                     app.message(e);
@@ -109,6 +113,39 @@ define(['Enumerator', 'SalaryModel'],
                             data: self.currentYearMonth()
                         };
                         self.SalaryGridView.dataLoading(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //编辑某人工资数据
+                self.editSomebodySalaryEvent = function myfunction() {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            modelForm: true,
+                            BusinessObjectName: "SalaryDetail",
+                            BusinessObjectType: SalaryDetailViewModel,
+                            html: "Views/Salary/SalaryDetail.html",
+                            Method: "Search",
+                            Models: null,
+                            baseObject: {
+                                EmployeeId: function () {
+                                    return self.results()[self.SalaryGridView.selectedRowIndex]["工号"];
+                                },
+                                Year: function () {
+                                    return self.currentYearMonth().substr(0, 4);
+                                },
+                                Month: function () {
+                                    return self.currentYearMonth().substr(self.currentYearMonth().length - 2, 2);
+                                }
+                            },
+                            callback: function () {
+                                self.SalaryGridView.refresh();
+                            }
+                        };
+                        Common.Utilities.show(args);
                     } catch (e) {
                         app.message(e);
                     }

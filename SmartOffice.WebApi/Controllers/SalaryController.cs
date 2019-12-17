@@ -60,6 +60,26 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 获取工资项目明细
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetSalaryLines")]
+        public WebApiResponse GetSalaryLines(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>

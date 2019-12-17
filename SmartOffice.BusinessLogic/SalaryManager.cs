@@ -1,4 +1,5 @@
 ﻿using MagicBox.BusinessLogic;
+using MagicBox.Common.WebApi;
 using MagicBox.Core;
 using MagicBox.Log;
 using SmartOffice.Models;
@@ -122,6 +123,32 @@ namespace SmartOffice.BusinessLogic
             var dt = parser.ExecuteDataTable($"EXEC SP_SALARYSHOW '{user.CompanyId}','{YearMonth}'");
 
             return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
+        }
+
+        /// <summary>
+        /// 获取指定用户
+        /// </summary>
+        /// <param name="CurrentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetSalaryLines(int CurrentUserId, string EmployeeId, string Year, string Month)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "EmployeeId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = EmployeeId;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "Year";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = Year.Substring(0, 4);
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "Month";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = Month.Substring(Month.Length - 2);
+
+            return base.GetRecordsForCurrentUser(cri, CurrentUserId);
         }
 
     }

@@ -281,28 +281,6 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 是否可编辑
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "IsEdit", DbType = typeof(String), DefaultValue = "Y")]
-        public Enumerator.emYesOrNo IsEdit
-        {
-            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsEdit"); }
-            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsEdit", value); }
-        }
-        
-        /// <summary>
-        /// 字段类型
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "FieldType", DbType = typeof(String))]
-        public Enumerator.emFieldType? FieldType
-        {
-            get { return this.GetPropertyValue<Enumerator.emFieldType?>("FieldType"); }
-            set { this.SetPropertyValue<Enumerator.emFieldType?>("FieldType", value); }
-        }
-        
-        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

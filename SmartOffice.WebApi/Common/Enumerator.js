@@ -346,13 +346,6 @@ var Enumerator = {
         { Code: "G", Value: "7", Name: "固定值", },
     ]),
 
-    //字段类型
-    emFieldType: ko.observableArray([
-        { Code: "String", Value: "1", Name: "字符串", },
-        { Code: "Decimal", Value: "2", Name: "数值", },
-        { Code: "DateTime", Value: "3", Name: "日期", },
-    ]),
-
     //
     emWorkType: ko.observableArray([
         { Code: "First", Value: "1", Name: "固定工作时间", },
