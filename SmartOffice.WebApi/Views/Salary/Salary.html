@@ -28,7 +28,9 @@
                                 </div>
                             </div>
                             <div class="col-sm-1 text-center">
+                                <!-- ko if:SalaryStatus.Approve()==='No'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryCalculateEvent">薪资计算</button>
+                                <!-- /ko -->
                             </div>
                             <div class="col-sm-7 text-right">
                                 <!--ko if:SalaryStatus.Canceled()==='No'-->
@@ -45,9 +47,6 @@
                                 <!-- ko if: SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
                                 <span data-bind="text:SalaryStatus.ApproveComments"></span>
-                                <!-- /ko -->
-                                <!--ko if:SalaryStatus.ApprovalCount()>=2 -->
-                                <span class="label label-warning label-tag-lg">第<span data-bind="text:SalaryStatus.ApprovalCount()"></span>次审批</span>
                                 <!-- /ko -->
                                 <!-- /ko -->
                             </div>

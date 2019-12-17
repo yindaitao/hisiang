@@ -107,11 +107,11 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         [Route("api/Salary/Save")]
         [HttpPost]
-        public WebApiResponse Save(Salary Entity)
+        public WebApiResponse Save(SalaryStatus Entity)
         {
             try
             {
-                var manager = new SalaryManager();
+                var manager = new SalaryStatusManager();
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)

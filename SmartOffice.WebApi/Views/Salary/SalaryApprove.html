@@ -1,0 +1,15 @@
+﻿<div class="row">
+    <div class="col-sm-1">
+        <label class="control-label">备注</label>
+    </div>
+    <div class="col-sm-10">
+        <textarea class="form-control input-xs" rows="3" placeholder="备注"
+                  data-bind="value:SalaryStatus.Remarks,valueUpdate:'afterkeydown'"></textarea>
+    </div>
+</div>
+
+<div class='row'>
+    <hr />
+    <button class="btn btn-default btn-left" data-bind="click:eventHandle.confirm">确定</button>
+    <button class="btn btn-default btn-right" data-bind="click:eventHandle.cancel">取消</button>
+</div>

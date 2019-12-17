@@ -92,6 +92,9 @@ define(['Enumerator',  'SalaryStatusModel', 'SalaryDetailViewModel'],
                         Common.Utilities.ajax("api/Salary/GetRecords", JSON.stringify(criteria), function (response) {
                             if (response.RecordCount >= 1) {
                                 Common.Utilities.InitNewObject(myModel.SalaryStatus, response.data[0], self.SalaryStatus);
+                            } else {
+                                self.SalaryStatus.Approve("No");
+                                self.SalaryStatus.Canceled("No");
                             }
                             flagData(true);
                         }, function (error) {
@@ -173,7 +176,60 @@ define(['Enumerator',  'SalaryStatusModel', 'SalaryDetailViewModel'],
                 }
 
                 //提交审核
-                self.sbumitApproveEvent = function () { }
+                self.sbumitApproveEvent = function () {
+                    try {
+                        app.loading(true);
+                        var htmlContent = Common.Utilities.getHtmlString("Views/Salary/SalaryApprove.html");
+                        //使用正则全部匹配
+                        var reg = new RegExp("HtmlStringTemplate", "g");
+                        var newString = self.modelId;
+                        htmlContent = htmlContent.replace(reg, newString);
+                       
+                        var args = {
+                            init: {
+                                title: "工资表审批",
+                                data: {
+                                    SalaryStatus: self.SalaryStatus,
+                                },
+                                htmlContent: htmlContent
+                            },
+                            bindEventHandle: {
+                                confirm: function () {
+                                    var thisSelf = this;
+
+                                    Common.Utilities.ajax("api/Salary/Save", ko.toJSON(self.SalaryStatus),
+                                        //执行成功
+                                        function (response) {
+                                            if (response.RecordCount >= 1) {
+                                                console.log("保存");
+                                                
+                                            }
+                                            else {
+                                                app.message(response.data);
+                                            }
+                                        },
+                                        //执行错误
+                                        function (e) {
+                                            app.message(e);
+                                        }
+                                    );
+
+                                    //
+                                    console.log("提交审批");
+
+                                    thisSelf.closing();
+                                },
+                                cancel: function () {
+                                    var thisSelf = this;
+                                    thisSelf.closing();
+                                }
+                            }
+                        };
+                        Common.message.ShowCustomer(app, args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
 
                 //审核进度
                 self.approveProcessEvent = function () {
