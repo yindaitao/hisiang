@@ -230,7 +230,6 @@ var Enumerator = {
         { Code: "Day", Value: "D", Name: "天", },
         { Code: "Week", Value: "W", Name: "周", },
         { Code: "Month", Value: "M", Name: "月", },
-        { Code: "Year", Value: "Y", Name: "年", },
     ]),
 
     //

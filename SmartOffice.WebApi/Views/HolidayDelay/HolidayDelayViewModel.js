@@ -65,7 +65,6 @@ define(['Enumerator', 'HolidayDelayModel'],
                     }
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        
                         if (flagData() === true) {
                             if (self.HolidayDelay.Canceled() === "No"&& self.HolidayDelay.Closed() === "No"
                                 && ((self.HolidayDelay.Approve() === "Yes"
@@ -120,6 +119,19 @@ define(['Enumerator', 'HolidayDelayModel'],
                 //bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
+                self.residueRestDay("01");
+            };
+
+            //获取未休完的年假
+            self.residueRestDay = function (type) {
+                //self.Leave.HolidayType()
+                Common.Utilities.ajax("api/HolidayType/GetRestDays", type, function (res) {
+                    if (res.RecordCount > 0) {
+                        console.log(res.data.RestDay);
+                    }
+                }, function (error) {
+                    app.message(error);
+                });
             };
 
             //事件处理
