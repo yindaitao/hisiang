@@ -30,6 +30,31 @@
                             <div class="col-sm-1 text-center">
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryCalculateEvent">薪资计算</button>
                             </div>
+                            <div class="col-sm-7 text-right">
+                                <!--ko if:Salary.Canceled()==='No'-->
+                                <!-- ko if:Salary.Approve()==='Yes'&&Salary.ApproveStatus()==='Pending'-->
+                                <span class="label label-info label-tag-lg">审批中</span>
+                                <button type="button" class="btn btn-default btn-xs" data-bind="click:approveProcessEvent">
+                                    <span class="glyphicon glyphicon-paperclip"></span>
+                                </button>
+                                <!-- /ko -->
+                                <!-- ko if:Salary.Approve()==='Yes'&&Salary.ApproveStatus()==='Approved'&&Salary.Closed()==='Yes'&&Salary.DocStatus()==='Close'&&Salary.FinalState()!=='Finish'-->
+                                <span data-bind="text:Salary.ApproveComments"></span>
+                                <span class="label label-success label-tag-lg">审批通过，等待财务付款</span>
+                                <!-- /ko -->
+                                <!-- ko if: Salary.ApproveStatus()==='Rejected'&&(Salary.Closed()==='No' && Salary.DocStatus()==='Open') -->
+                                <span class="label label-warning label-tag-lg">已拒绝</span>
+                                <span data-bind="text:Salary.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!-- ko if:Salary.FinalState()==='Finish' -->
+                                <span class="label label-success label-tag-lg">已结案<span data-bind="text:Salary.PayDate"></span></span>
+                                <span data-bind="text:Salary.ApproveComments"></span>
+                                <!-- /ko -->
+                                <!--ko if:Salary.ApprovalCount()>=2 -->
+                                <span class="label label-warning label-tag-lg">第<span data-bind="text:Salary.ApprovalCount()"></span>次审批</span>
+                                <!-- /ko -->
+                                <!-- /ko -->
+                            </div>
                         </div>
                         <hr />
                         <div class="row">

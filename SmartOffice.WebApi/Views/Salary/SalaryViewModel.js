@@ -45,6 +45,8 @@ define(['Enumerator', 'SalaryModel', 'SalaryDetailViewModel'],
 
             self.selectedRowCount = ko.observable(-1);
 
+            var flagData = ko.observable(false);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -58,11 +60,12 @@ define(['Enumerator', 'SalaryModel', 'SalaryDetailViewModel'],
                         models: self.results
                     });
 
+                    flagData(true);
 
                     //gridView 加载数据状态
                     ko.computed(function () {
                         var State = self.SalaryGridView.loading();
-                        if (State === false)
+                        if (flagData() === true && State === false)
                             app.loading(false);
                         else
                             app.loading(true);
@@ -79,11 +82,32 @@ define(['Enumerator', 'SalaryModel', 'SalaryDetailViewModel'],
                 //日期变化时
                 self.dataChangedEvent = function (value) {
                     try {
+                        //获取薪资
+                        var criteria = {
+                            type: options.Method,
+                            Parameter: {
+                                Conditions: [
+                                    { FieldName: "Year", Operation: "EQUAL", ConditionValue: self.currentYearMonth().substr(0, 4), Relationship: "AND" },
+                                    { FieldName: "Month", Operation: "EQUAL", ConditionValue: self.currentYearMonth().substr(self.currentYearMonth().length - 2, 2), Relationship: "AND" }
+                                ]
+                            }
+                        };
+                        Common.Utilities.ajax("api/Salary/GetRecords", JSON.stringify(criteria), function (response) {
+                            if (response.RecordCount >= 1) {
+                                Common.Utilities.InitNewObject(myModel.Salary, response.data[0], self.Salary);
+                            }
+                            flagData(true);
+                        }, function (error) {
+                            flagData(false);
+                            app.message(error);
+                        });
+
+                        //获取薪资明细
                         self.fields([]);
                         self.results([]);
                         //报表没有参数
                         var args = {
-                            url: "api/Salary/GetRecords",
+                            url: "api/Salary/GetSalaryDetail",
                             type: "POST",
                             dataType: "json",
                             contentType: "application/json",

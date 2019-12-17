@@ -333,6 +333,8 @@
     <Compile Include="SalarySolution\SalarySolution.cs" />
     <Compile Include="SalarySolution\SalarySolutionLine.cs" />
     <Compile Include="SalarySolution\SalarySolutionLines.cs" />
+    <Compile Include="SalaryStatus\ISalaryStatus.cs" />
+    <Compile Include="SalaryStatus\SalaryStatus.cs" />
     <Compile Include="Salary\ISalary.cs" />
     <Compile Include="Salary\ISalaryLine.cs" />
     <Compile Include="Salary\ISalaryLines.cs" />
