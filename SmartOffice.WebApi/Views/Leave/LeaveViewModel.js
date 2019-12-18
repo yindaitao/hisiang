@@ -362,6 +362,19 @@ define(['Enumerator', 'LeaveModel'],
                             app.message("请输选择所属部门");
                             return false;
                         }
+                        if (self.Leave.LeaveHoursText === 'Hour') {
+                            self.Leave.EndDate(self.Leave.EndDate() + ' 00:00:00');
+                            self.Leave.BeginDate(self.Leave.BeginDate() + ' 00:00:00');
+                        } else if (self.Leave.LeaveHoursText === 'Day') {
+                            self.Leave.EndDate(self.Leave.EndDate() + ' 00:00:00');
+                            self.Leave.BeginDate(self.Leave.BeginDate() + ' 00:00:00');
+                        } else if (self.Leave.LeaveHoursText() === 'Week') {
+                            self.Leave.EndDate(self.Leave.EndDate() + ' 00:00:00');
+                            self.Leave.BeginDate(self.Leave.BeginDate() + ' 00:00:00');
+                        } else if (self.Leave.LeaveHoursText() === 'Month') {
+                            self.Leave.EndDate(self.Leave.EndDate() + '-01 00:00:00');
+                            self.Leave.BeginDate(self.Leave.BeginDate() + '-01 00:00:00');
+                        }
                         self.Leave.Canceled("No");
                         Common.Utilities.ajax("api/Leave/Save", ko.toJSON(self.Leave),
                             //执行成功

@@ -54,6 +54,12 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(Leave entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
+            if (entity.BeginDate > entity.EndDate) {
+                throw new Exception("开始时间不能大于结束时间，请检查");
+            }
+            var HolidayTypeManager = new HolidayTypeManager();
+            var GetCurrentMonthGooutAndTrip = HolidayTypeManager.GetCurrentMonthGooutAndTripList(currentUserId);
+            
             SaveInApprove(parser, entity, currentUserId);
             return new WebApiResponse()
             {
