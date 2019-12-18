@@ -319,6 +319,7 @@
     <Content Include="Views\Models\SalaryStatusModel.js" />
     <Content Include="Views\Salary\Salary.css" />
     <Content Include="Views\Salary\Salary.html" />
+    <Content Include="Views\Salary\SalaryApprove.html" />
     <Content Include="Views\Salary\SalaryDetail.html" />
     <Content Include="Views\Salary\SalaryDetailViewModel.js" />
     <Content Include="Views\Salary\SalaryViewModel.js" />

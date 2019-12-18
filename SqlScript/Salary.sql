@@ -7,6 +7,9 @@ Begin
 
 		Begin TRAN
 
+		
+		Declare @message nvarchar(max)
+
 		--Declare @YearMonth nvarchar(7)
 		--SET @YearMonth = '2019-11'
 
@@ -43,17 +46,55 @@ Begin
 
 		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 1
 		------------------------------------------------------------------------------------------		
+		Declare @ARCounter int,@ARPCounter int
+		SET @ARCounter =0
+		SET @ARPCounter=0
+		--判断考勤数据是否已进行审核
+		SELECT @ARCounter = Count(*) 
+		FROM AttendanceRecord t0
+		Where T0.Canceled = 'N' And T0.[ARDateYear] =SUBSTRING(@YearMonth,0,5) And T0.ARDateMonth = SUBSTRING(@YearMonth,6,2)
+
+		SELECT @ARCounter = Count(*) 
+		FROM AttendanceRecord t0
+		Where T0.Canceled = 'N' And T0.Closed = 'Y' And T0.DocStatus = 'C'
+			 And T0.[ARDateYear] =SUBSTRING(@YearMonth,0,5) And T0.ARDateMonth = SUBSTRING(@YearMonth,6,2)
+
+		IF @ARCounter =0 OR @ARCounter <> @ARPCounter
+		Begin
+			Set @message = '【'+@YearMonth+'】月份的考勤数据未确认，请先确认考勤';
+			Throw 520000,@message,1
+		End
+
 		------------------------------------------------------------------------------------------
 		Insert Into #RunLog (RowId,Content,StartDate) Values (2,N'重新计算',GETDATE())
+		
+		--判断当前月份是否可以重新计算
+		IF Exists(
+					SELECT *
+					FROM SalaryStatus
+					Where Canceled = 'N' And ((Closed = 'Y' And DocStatus = 'C') Or Approve = 'Y')
+						And CompanyId = @CompanyId 
+						And [YEAR] =SUBSTRING(@YearMonth,0,5) And [Month] = SUBSTRING(@YearMonth,6,2)
+					)
+		Begin
+			Set @message = '【'+@YearMonth+'】月份的薪资数据已审核不允许重新计算';
+			Throw 510000,@message,1
+		End
 
 		--重新计算
 		Delete T1
 		From Salary T0
 			left join SalaryLine T1 On T0.DocEntry = T1.DocEntry
-		Where T0.Canceled = 'N' And T0.Closed = 'N' And T0.DocStatus = 'O' And T0.Approve = 'N'
+		Where T0.Canceled = 'N' And T0.Closed = 'N' And T0.DocStatus = 'O'
 			And T0.CompanyId = @CompanyId 
 			And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
-		Delete salary 
+
+		Delete Salary 
+		Where Canceled = 'N' And Closed = 'N' And DocStatus = 'O'
+			And CompanyId = @CompanyId 
+			And [YEAR] =SUBSTRING(@YearMonth,0,5) And [Month] = SUBSTRING(@YearMonth,6,2)
+
+		Delete SalaryStatus
 		Where Canceled = 'N' And Closed = 'N' And DocStatus = 'O' And Approve = 'N'
 			And CompanyId = @CompanyId 
 			And [YEAR] =SUBSTRING(@YearMonth,0,5) And [Month] = SUBSTRING(@YearMonth,6,2)
@@ -63,8 +104,11 @@ Begin
 		------------------------------------------------------------------------------------------
 		Insert Into #RunLog (RowId,Content,StartDate) Values (3,N'获取需要发薪水的人员（在职，已离职，临时）',GETDATE())
 
-		--获取需要发薪水的人员（在职，已离职，临时）
+		--薪资状态表
+		Insert Into SalaryStatus (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Approve,ApproveStatus,ApproveComments,ApproveNoteEntry,Remarks,[Year],[Month])
+			Values ((select Count(*) from SalaryStatus),(select Count(*) from SalaryStatus),'SalaryStatus',-1,GetDate(),null,null,1,@CompanyId,'N','N','O','N',null,null,null,null,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2))
 
+		--获取需要发薪水的人员（在职，已离职，临时）
 		Insert Into Salary (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Remarks,[Year],[Month],EmployeeId)
 			Select ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocEntry
 				,ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocNum
@@ -354,6 +398,7 @@ Begin
 		Begin
 			Rollback Tran
 		End
+		SELECT ERROR_NUMBER() AS ErrorNumber,ERROR_MESSAGE() AS ErrorMessage;
 	End CATCH
 End
 
@@ -401,3 +446,24 @@ BEGIN
 
 	EXEC(@SQL)
 END
+
+Go
+
+Alter PROC SP_SalaryApproveContent
+	@CompanyId nvarchar(50),
+	@YearMonth nvarchar(7)
+AS
+BEGIN
+	
+	Declare @Year nvarchar(4)
+	Declare @Month nvarchar(2)
+	SET @Year = SUBSTRING(@YearMonth,0,5) 
+	SET @Month = SUBSTRING(@YearMonth,6,2)
+
+	Select '【'+@YearMonth+'】月份员工人数为【'+ Cast(Count(*) as nvarchar(max)) +'】人，需支付薪酬为【'+ Cast(Cast(ROUND(SUM(ISNULL(T1.Value,0)),2) as numeric(19,2)) as nvarchar(max))   +'】' Content
+	From Salary T0
+		LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+	Where T0.[Year] = @Year And T0.[Month] = @Month
+		And T0.CompanyId = @CompanyId
+		And T1.FieldCode = 'N'
+End

@@ -3,12 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        SalaryModel: "Views/Models/SalaryModel",
+        SalaryStatusModel: "Views/Models/SalaryStatusModel",
         SalaryDetailViewModel: "Views/Salary/SalaryDetailViewModel"
     }
 });
-define(['Enumerator', 'SalaryModel', 'SalaryDetailViewModel'],
-    function (Enumerator, SalaryModel, SalaryDetailViewModel) {
+define(['Enumerator',  'SalaryStatusModel', 'SalaryDetailViewModel'],
+    function (Enumerator,  SalaryStatusModel, SalaryDetailViewModel) {
         var SalaryViewModel = function (app, options) {
             var self = this;
 
@@ -19,16 +19,13 @@ define(['Enumerator', 'SalaryModel', 'SalaryDetailViewModel'],
             self.modelId = options.modelId;
 
             //Model
-            var myModel = new SalaryModel();
+            var myModel = new SalaryStatusModel();
 
             //列表
             self.SalaryGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.Salary = new myModel.Salary({});
-
-            //绑定对象到UI
-            self.SalaryList = ko.observableArray();
+            self.SalaryStatus = new myModel.SalaryStatus({});
 
             //当前月份
             self.currentYearMonth = ko.observable();
@@ -94,7 +91,10 @@ define(['Enumerator', 'SalaryModel', 'SalaryDetailViewModel'],
                         };
                         Common.Utilities.ajax("api/Salary/GetRecords", JSON.stringify(criteria), function (response) {
                             if (response.RecordCount >= 1) {
-                                Common.Utilities.InitNewObject(myModel.Salary, response.data[0], self.Salary);
+                                Common.Utilities.InitNewObject(myModel.SalaryStatus, response.data[0], self.SalaryStatus);
+                            } else {
+                                self.SalaryStatus.Approve("No");
+                                self.SalaryStatus.Canceled("No");
                             }
                             flagData(true);
                         }, function (error) {
@@ -170,6 +170,74 @@ define(['Enumerator', 'SalaryModel', 'SalaryDetailViewModel'],
                             }
                         };
                         Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //提交审核
+                self.sbumitApproveEvent = function () {
+                    try {
+                        app.loading(true);
+                        var htmlContent = Common.Utilities.getHtmlString("Views/Salary/SalaryApprove.html");
+                        //使用正则全部匹配
+                        var reg = new RegExp("HtmlStringTemplate", "g");
+                        var newString = self.modelId;
+                        htmlContent = htmlContent.replace(reg, newString);
+                       
+                        var args = {
+                            init: {
+                                title: "工资表审批",
+                                data: {
+                                    SalaryStatus: self.SalaryStatus,
+                                },
+                                htmlContent: htmlContent
+                            },
+                            bindEventHandle: {
+                                confirm: function () {
+                                    var thisSelf = this;
+
+                                    Common.Utilities.ajax("api/Salary/Save", ko.toJSON(self.SalaryStatus),
+                                        //执行成功
+                                        function (response) {
+                                            if (response.RecordCount >= 1) {
+                                                console.log("保存");
+                                                
+                                            }
+                                            else {
+                                                app.message(response.data);
+                                            }
+                                        },
+                                        //执行错误
+                                        function (e) {
+                                            app.message(e);
+                                        }
+                                    );
+
+                                    //
+                                    console.log("提交审批");
+
+                                    thisSelf.closing();
+                                },
+                                cancel: function () {
+                                    var thisSelf = this;
+                                    thisSelf.closing();
+                                }
+                            }
+                        };
+                        Common.message.ShowCustomer(app, args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //审核进度
+                self.approveProcessEvent = function () {
+                    try {
+                        var criteria = {
+                            approveNoteEntry: self.SalaryStatus.ApproveNoteEntry()
+                        };
+                        Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {
                         app.message(e);
                     }

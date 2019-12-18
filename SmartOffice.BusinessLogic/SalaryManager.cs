@@ -10,6 +10,63 @@ using System.Linq;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
+    /// 工资表状态
+    /// </summary>
+    public class SalaryStatusManager : DocumentData<SalaryStatus>
+    {
+        public SalaryStatusManager()
+        {
+            ApproveObjectEvent += SalaryStatusManager_ApproveObjectEvent;
+        }
+
+        private void SalaryStatusManager_ApproveObjectEvent(SalaryStatus entity, FlowEntity flowEntity)
+        {
+            try
+            {
+                flowEntity.BusinessObjectName = "Salary";
+                flowEntity.BusinessObjectType = "SalaryViewModel";
+                flowEntity.BusienssObjectHtml = "Views/Salary/Salary.html";
+
+                var content = approveContent(entity);
+                flowEntity.RequestContent = content;
+
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
+
+        private string approveContent(SalaryStatus entity)
+        {
+            //审核内容
+            var content = $@"
+备注：{entity.Remarks}
+";
+            return content;
+        }
+
+        /// <summary>
+        /// 提交审批
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="CurrentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(SalaryStatus entity, int CurrentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            entity.Approve = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+            entity.ApproveStatus = MagicBox.Core.Data.Enumerator.emApproveStatus.Pending;
+            SaveInApprove(parser, entity, CurrentUserId);
+            return new WebApiResponse()
+            {
+                RecordCount = 1,
+                data = entity
+            };
+        }
+    }
+
+    /// <summary>
     /// 薪资表
     /// </summary>
     public class SalaryManager : DocumentData<Salary>
@@ -56,67 +113,13 @@ namespace SmartOffice.BusinessLogic
         public ReportResult SalaryCalculate(int CurrentUserId, string YearMonth)
         {
             var user = UserManager.GetUser(CurrentUserId);
-
             var parser = new BusinessObjectParser();
-            #region 判断选择月份的薪资数据是否已记账
-            var cri = new Criteria();
-            var con = cri.Conditions.New();
-            con.FieldName = "Year";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = YearMonth.Substring(0, 4);
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "Month";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = YearMonth.Substring(YearMonth.Length - 2);
-
-            var result = parser.Search<ISalary>(cri);
-            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-            var salary = result.BusinessObjects.FirstOrDefault();
-            if (salary != null)
-            {
-                if (
-                    salary.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes
-                    && salary.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close
-                        )
-                {
-                    throw new Exception($"【{YearMonth}】月份数据已记账，不允许重新计算");
-                }
-            }
-            #endregion
-
-            #region 考勤
-            cri = new Criteria();
-            cri.LoadChildren = emLoadChildren.NoLoad;
-            con = cri.Conditions.New();
-            con.FieldName = "ARDateYear";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = YearMonth.Substring(0, 4);
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "ARDateMonth";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = YearMonth.Substring(YearMonth.Length - 2);
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "Closed";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "Y";
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "DocStatus";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "C";
-
-            var ARResult = parser.Search<IAttendanceRecord>(cri);
-            if (ARResult.ResultFlag == false) throw new Exception(ARResult.ResultMessage);
-            var ar = ARResult.BusinessObjects.FirstOrDefault();
-            if (ar == null) throw new Exception($"【{YearMonth}】月份未尚未确认考勤数据，请先确认考勤后再计算薪资");
-            #endregion
-            #region 计件或计时
-            #endregion
             //计算薪资
-            parser.ExecuteScalar($"EXEC SP_SALARYCALCULATE '{user.CompanyId}','{YearMonth}'");
+            var resultDT = parser.ExecuteDataTable($"EXEC SP_SALARYCALCULATE '{user.CompanyId}','{YearMonth}'");
+            if (resultDT.Columns[0].ColumnName == "ErrorNumber")
+            {
+                throw new Exception(resultDT.Rows[0]["ErrorMessage"].ToString());
+            }
 
             //显示数据
             var dt = parser.ExecuteDataTable($"EXEC SP_SALARYSHOW '{user.CompanyId}','{YearMonth}'");
@@ -124,31 +127,6 @@ namespace SmartOffice.BusinessLogic
             return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
         }
 
-        /// <summary>
-        /// 获取指定用户
-        /// </summary>
-        /// <param name="CurrentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse GetSalaryLines(int CurrentUserId, string EmployeeId, string Year, string Month)
-        {
-            var cri = new Criteria();
-            var con = cri.Conditions.New();
-            con.FieldName = "EmployeeId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = EmployeeId;
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "Year";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = Year.Substring(0, 4);
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "Month";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = Month.Substring(Month.Length - 2);
-
-            return base.GetRecordsForCurrentUser(cri, CurrentUserId);
-        }
-
     }
+
 }
