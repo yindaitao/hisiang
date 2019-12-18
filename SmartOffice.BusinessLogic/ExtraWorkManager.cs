@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 请假
+    /// 加班
     /// </summary>
     public class ExtraWorkManager:DocumentData<ExtraWork>
     {

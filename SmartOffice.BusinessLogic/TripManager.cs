@@ -8,7 +8,7 @@ using System;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 请假
+    /// 出差
     /// </summary>
     public class TripManager : DocumentData<Trip>
     {

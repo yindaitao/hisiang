@@ -12,7 +12,7 @@ using System.Web.Http;
 namespace SmartOffice.WebApi.Controllers
 {
     /// <summary>
-    /// 请假
+    /// 年假延期
     /// </summary>
     public class HolidayDelayController : ApiControllerManager
     {
