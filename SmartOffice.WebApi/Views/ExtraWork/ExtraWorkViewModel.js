@@ -27,8 +27,11 @@ define(['Enumerator', 'ExtraWorkModel'],
             self.OrderDisable = ko.observable(false);
 
             //标准上班时间和标准下班时间
-            self.FirstOnTime = "";
-            self.SecondOffTime = "";
+            self.FirstOnTime = ko.observable();
+            self.SecondOffTime = ko.observable();
+            // 系统初始化表里的每天工作时长
+            self.InitializeDay = ko.observable();
+            self.HolidayScheduleList = ko.observableArray();
 
             //ViewModel初始化
             self.initialize = function () {
@@ -89,6 +92,8 @@ define(['Enumerator', 'ExtraWorkModel'],
                         ko.computed(function () {
                             if (!Common.Utilities.isEmpty(self.ExtraWork.EndDate()) && !Common.Utilities.isEmpty(self.ExtraWork.BeginDate())) {
                                 self.getSchedule();
+                                self.getHolidaySchedule();
+                                self.getInitialize();
                                 var endTime = self.ExtraWork.EndDate();
                                 var startTime = self.ExtraWork.BeginDate();
                                 if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
@@ -96,15 +101,58 @@ define(['Enumerator', 'ExtraWorkModel'],
                                         if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
                                             endTime = endTime + ':00:00';
                                             startTime = startTime + ':00:00';
+                                            endTime = endTime.replace(/-/g, '/');
+                                            var time2 = new Date(endTime);
+                                            time2 = time2.getTime();
+                                            startTime = startTime.replace(/-/g, '/');
+                                            var time1 = new Date(startTime);
+                                            time1 = time1.getTime();
+                                            var endDate1 = endTime.slice(0,10) + " " + self.SecondOffTime();
+                                            endDate1 = endDate1.replace(/-/g, '/');
+                                            var Etime = new Date(endDate1);
+                                            Etime = Etime.getTime();
+                                            var endOnTime = endTime.slice(0, 10) + " " + self.FirstOnTime();
+                                            endOnTime = endOnTime.replace(/-/g, '/');
+                                            var EOtime = new Date(endOnTime);
+                                            EOtime = EOtime.getTime();
                                             var endTimeH = parseInt(endTime.slice(11, 13));
                                             var BeginTimeH = parseInt(startTime.slice(11, 13));
-                                            self.ExtraWork.Hours(endTimeH - BeginTimeH);
+                                            for (var i in self.HolidayScheduleList()) {
+                                                var date = endTime.slice(0, 10);
+                                                var date1 = self.HolidayScheduleList()[i].Date.replace(/-/g, '/');
+                                                if (date1 === date) {
+                                                    self.ExtraWork.Hours(endTimeH - BeginTimeH);
+                                                    if (self.ExtraWork.Hours() > self.InitializeDay()) {
+                                                        self.ExtraWork.Hours(self.InitializeDay());
+                                                    }
+                                                    return;
+                                                } else {
+                                                    var FirstOnTime = self.FirstOnTime();
+                                                    var SecondOffTime = self.SecondOffTime();
+                                                    FirstOnTime = FirstOnTime.slice(0, 2);
+                                                    SecondOffTime = SecondOffTime.slice(0, 2);
+                                                    if (startTime.slice(11, 13) < FirstOnTime && endTime.slice(11, 13) < FirstOnTime) {
+                                                        console.log("还没开始上班");
+                                                        self.ExtraWork.Hours(0);
+                                                        return;
+                                                    }
+                                                    // 开始时间小于18点
+                                                    if (startTime.slice(11, 13) < SecondOffTime) {
+                                                        // 结束时间小于18点
+                                                        if (endTime.slice(11, 13) < SecondOffTime) {
+                                                            app.message("当前时间为上班时间，不算加班");
+                                                            return;
+                                                        } else if (endTime.slice(11, 13) >= SecondOffTime) {
+                                                            self.ExtraWork.Hours((endTime.slice(11, 13) - SecondOffTime).toFixed(2));
+                                                        }
+                                                    } else if (FirstOnTime >= SecondOffTime) {
+                                                        self.ExtraWork.Hours((endTime.slice(11, 13) - startTime.slice(11, 13)).toFixed(2));
+                                                    }
+                                                }
+                                            }
                                             if (self.ExtraWork.Hours() < 0) {
                                                 self.ExtraWork.Hours(0);
                                                 self.ExtraWork.EndDate("");
-                                            }
-                                            if (self.ExtraWork.Hours() > 8) {
-                                                self.ExtraWork.Hours(8);
                                             }
                                         } else {
                                             self.ExtraWork.BeginDate("");
@@ -146,10 +194,9 @@ define(['Enumerator', 'ExtraWorkModel'],
                             for (var i in res.data) {
                                 var ScheduleLines = res.data[i].ScheduleLines;
                                 for (var j in ScheduleLines) {
-
                                     if (ScheduleLines[j].UserId.toString() === app.user.userId().toString()) {
-                                        self.FirstOnTime(ScheduleLines[j].FirstOnTime);
-                                        self.SecondOffTime(ScheduleLines[j].SecondOffTime);
+                                        self.FirstOnTime(res.data[i].FirstOnTime);
+                                        self.SecondOffTime(res.data[i].SecondOffTime);
                                     }
                                 }
                             }
@@ -164,6 +211,44 @@ define(['Enumerator', 'ExtraWorkModel'],
                     }
                 );
             };
+            // 获取公休时间表的数据
+            self.getHolidaySchedule = function () {
+                var ajaxJSON = {};
+                Common.Utilities.ajax("api/HolidaySchedule/GetRecords", ajaxJSON,
+                    //执行成功
+                    function (res) {
+                        if (res.RecordCount >= 1) {
+                            self.HolidayScheduleList(res.data);
+                        }
+                        else {
+                            app.message(res.data);
+                        }
+                    },
+                    //执行错误
+                    function (e) {
+                        app.message(e);
+                    }
+                );
+            };
+            // 获取系统初始化表格的数据
+            self.getInitialize = function () {
+                var ajaxJSON = {};
+                Common.Utilities.ajax("api/Initialize/GetInitialize", ajaxJSON,
+                    //执行成功
+                    function (res) {
+                        if (res.RecordCount >= 1) {
+                            self.InitializeDay(res.data[0].Day);
+                        }
+                        else {
+                            app.message(res.data);
+                        }
+                    },
+                    //执行错误
+                    function (e) {
+                        app.message(e);
+                    }
+                );
+            }
 
             //关闭
             self.closing = function (data, event) {
