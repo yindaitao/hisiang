@@ -57,7 +57,7 @@ define(['Enumerator', 'NoticeModel'],
                                     Common.Utilities.ajax("api/Notice/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Notice, response.data[0], self.Notice);
-                                            debugger
+                                            //debugger
                                         }
                                         flagData(true);
                                     }, function (error) {

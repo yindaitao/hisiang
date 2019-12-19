@@ -218,7 +218,8 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                                 //模态窗体
                                 $("#" + args.modelId + "Form").viewform({
                                     backdrop: false,//无背景
-                                    keyboard: false//单击空白位置不关闭窗体
+                                    keyboard: false,//单击空白位置不关闭窗体
+                                    position: args.position
                                 });
                             }
                             /**************************************/
@@ -511,12 +512,14 @@ define(['Login', "MessageBox", "ApproveMessage", "Platform",
                                     htmlURL: "MagicBox.System/ApproveMessage/ApproveMessage.html",
                                     factory: ApproveMessage,
                                     initialize: function (mySelf) {
-                                        mySelf.initialize();
+                                        position = mySelf.initialize();
                                     }
                                 });
+                               
                                 var options = {
                                     modelId: modelId,
-                                    content: message
+                                    content: message,
+                                    position: { top: window.innerHeight - 300, left: window.innerWidth -400  }
                                 };
                                 self.navigateToApproveMessage(options);
                             }
