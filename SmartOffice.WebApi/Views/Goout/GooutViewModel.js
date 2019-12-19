@@ -26,10 +26,19 @@ define(['Enumerator', 'GooutModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
+            //标准上班时间和标准下班时间
+            self.FirstOnTime = ko.observable();
+            self.SecondOffTime = ko.observable();
+
+            // 系统初始化表里的每天工作时长
+            self.InitializeDay = ko.observable();
+            self.HolidayScheduleList = ko.observableArray();
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     app.loading(false);
+                    self.getSchedule();
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
@@ -238,8 +247,77 @@ define(['Enumerator', 'GooutModel'],
                     });
                     var endTimeH = parseInt(endTime.slice(11, 13));
                     var BeginTimeH = parseInt(startTime.slice(11, 13));
-
-                    self.Goout.Hours(endTimeH - BeginTimeH);
+                    if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
+                        if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
+                            if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
+                                var endDate1 = endTime.slice(0, 10) + " " + self.SecondOffTime();
+                                endDate1 = endDate1.replace(/-/g, '/');
+                                var Etime = new Date(endDate1);
+                                Etime = Etime.getTime();
+                                var endOnTime = endTime.slice(0, 10) + " " + self.FirstOnTime();
+                                endOnTime = endOnTime.replace(/-/g, '/');
+                                var EOtime = new Date(endOnTime);
+                                EOtime = EOtime.getTime();
+                                var endTimeM = parseInt(endTime.slice(14, 16));
+                                var BeginTimeM = parseInt(startTime.slice(14, 16));
+                                for (var i in self.HolidayScheduleList()) {
+                                    var date = endTime.slice(0, 10);
+                                    var date1 = self.HolidayScheduleList()[i].Date.replace(/-/g, '/');
+                                    if (date1 === date) {
+                                        app.message("当前时间不是上班时间，不需要申请外出");
+                                        return;
+                                    } else {
+                                        var FirstOnTime = self.FirstOnTime();
+                                        var SecondOffTime = self.SecondOffTime();
+                                        FirstOnTime = FirstOnTime.slice(0, 2);
+                                        SecondOffTime = SecondOffTime.slice(0, 2);
+                                        if (startTime.slice(11, 13) < FirstOnTime && endTime.slice(11, 13) < FirstOnTime) {
+                                            app.message("当前时间不是上班时间，不需要申请外出");
+                                            self.Goout.Hours(0);
+                                            return;
+                                        }
+                                        // 开始时间小于18点
+                                        if (startTime.slice(11, 13) < SecondOffTime) {
+                                            // 结束时间大于8点
+                                            if (endTime.slice(11, 13) > FirstOnTime) {
+                                                self.Goout.Hours((endTime.slice(11, 13) - FirstOnTime + endTimeM / 60).toFixed(2));
+                                                return;
+                                            } else if (endTime.slice(11, 13) >= SecondOffTime) {
+                                                self.Goout.Hours((SecondOffTime - startTime.slice(11, 13) + BeginTimeM / 60).toFixed(2));
+                                                return;
+                                            }
+                                        } else if (startTime.slice(11, 13) >= SecondOffTime) {
+                                            app.message("当前时间不是上班时间，不需要申请外出");
+                                            self.Goout.Hours(0);
+                                            return;
+                                        } else if (startTime.slice(11, 13) <= FirstOnTime && endTime.slice(11, 13) >= SecondOffTime) {
+                                            self.Goout.Hours(self.InitializeDay());
+                                            self.Goout.Hours(0);
+                                            return;
+                                        }
+                                    }
+                                }
+                            } else {
+                                self.Goout.BeginDate("");
+                                self.Goout.EndDate("");
+                                self.Goout.Hours(0);
+                                app.message("当前单位为小时，只能申请一天");
+                                return;
+                            }
+                        } else {
+                            self.Goout.BeginDate("");
+                            self.Goout.EndDate("");
+                            self.Goout.Hours(0);
+                            app.message("当前单位为小时，只能申请一天");
+                            return;
+                        }
+                    } else {
+                        self.Goout.BeginDate("");
+                        self.Goout.EndDate("");
+                        self.Goout.Hours(0);
+                        app.message("当前单位为小时，只能申请一天");
+                        return;
+                    }
                     if (self.Goout.Hours() < 0) {
                         self.Goout.Hours(0);
                         self.Goout.EndDate("");
@@ -247,6 +325,7 @@ define(['Enumerator', 'GooutModel'],
                     if (self.Goout.Hours() > 8) {
                         self.Goout.Hours(8);
                     }
+                    self.Goout.Hours(endTimeH - BeginTimeH);
                     return;
                 } else if (self.Goout.GooutHoursText() === 'Day') {
                     var endTimeD = parseInt(endTime.slice(8, 10));
@@ -269,13 +348,13 @@ define(['Enumerator', 'GooutModel'],
                 } else if (self.Goout.GooutHoursText() === 'Month') {
                     var endTimeY = parseInt(endTime.slice(0, 4));
                     var beginTimeY = parseInt(startTime.slice(0, 4));
-                    var endTimeM = parseInt(endTime.slice(5, 7));
-                    var beginTimeM = parseInt(startTime.slice(5, 7));
+                    var endTimeM1 = parseInt(endTime.slice(5, 7));
+                    var beginTimeM1 = parseInt(startTime.slice(5, 7));
                     if (endTimeY === beginTimeY) {
-                        self.Goout.Hours(endTimeM - beginTimeM + 1);
+                        self.Goout.Hours(endTimeM1 - beginTimeM1 + 1);
                     } else {
                         var yearM = (endTimeY - beginTimeY) * 12;
-                        self.Goout.Hours(yearM + endTimeM - beginTimeM + 1);
+                        self.Goout.Hours(yearM + endTimeM1 - beginTimeM1 + 1);
                     }
                     if (self.Goout.Hours() < 0) {
                         self.Goout.Hours(0);
@@ -287,6 +366,72 @@ define(['Enumerator', 'GooutModel'],
 
             //事件处理
             {
+                //获取标准上班时间和标准下班时间
+                self.getSchedule = function () {
+                    var ajaxJSON = {};
+                    Common.Utilities.ajax("api/Schedule/GetRecords", ajaxJSON,
+                        //执行成功
+                        function (res) {
+                            if (res.RecordCount >= 1) {
+                                for (var i in res.data) {
+                                    var ScheduleLines = res.data[i].ScheduleLines;
+                                    for (var j in ScheduleLines) {
+                                        if (ScheduleLines[j].UserId.toString() === app.user.userId().toString()) {
+                                            self.FirstOnTime(res.data[i].FirstOnTime);
+                                            self.SecondOffTime(res.data[i].SecondOffTime);
+                                        }
+                                    }
+                                }
+                            }
+                            else {
+                                app.message(response.data);
+                            }
+                        },
+                        //执行错误
+                        function (e) {
+                            app.message(e);
+                        }
+                    );
+                };
+                // 获取系统初始化表格的数据
+                self.getInitialize = function () {
+                    var ajaxJSON = {};
+                    Common.Utilities.ajax("api/Initialize/GetInitialize", ajaxJSON,
+                        //执行成功
+                        function (res) {
+                            if (res.RecordCount >= 1) {
+                                self.InitializeDay(res.data[0].Day);
+                            }
+                            else {
+                                app.message(res.data);
+                            }
+                        },
+                        //执行错误
+                        function (e) {
+                            app.message(e);
+                        }
+                    );
+                }
+                // 获取公休时间表的数据
+                self.getHolidaySchedule = function () {
+                    var ajaxJSON = {};
+                    Common.Utilities.ajax("api/HolidaySchedule/GetRecords", ajaxJSON,
+                        //执行成功
+                        function (res) {
+                            if (res.RecordCount >= 1) {
+                                self.HolidayScheduleList(res.data);
+                            }
+                            else {
+                                app.message(res.data);
+                            }
+                        },
+                        //执行错误
+                        function (e) {
+                            app.message(e);
+                        }
+                    );
+                };
+
                 //作废事件
                 self.cancelEvent = function () {
                     try {
