@@ -40,12 +40,22 @@ namespace SmartOffice.Models
         /// 部门名称
         /// </summary>
         System.String  OrganizationName { get; set; }
-
+        
         /// <summary>
-        /// 出差详情
+        /// 出发时间
         /// </summary>
-        System.String BeginDateAndStartPlace { get; set; }
-
+        System.DateTime  BeginDate { get; set; }
+        
+        /// <summary>
+        /// 到达时间
+        /// </summary>
+        System.DateTime  EndDate { get; set; }
+        
+        /// <summary>
+        /// 出差详情(包含出发地点,到达地点等详细信息)
+        /// </summary>
+        System.String  BeginDateAndStartPlace { get; set; }
+        
         /// <summary>
         /// 出差时长
         /// </summary>

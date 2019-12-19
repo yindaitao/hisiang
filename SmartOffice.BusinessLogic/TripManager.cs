@@ -31,6 +31,7 @@ namespace SmartOffice.BusinessLogic
                 var content = $@"出差申请
 单据编号：{entity.DocEntry}
 出差详情：{entity.BeginDateAndStartPlace}
+出发时间：{entity.BeginDate.ToString("yyyy-MM-dd")}  到达时间：{entity.EndDate.ToString("yyyy-MM-dd")}
 出差事由：{entity.Cause}
 申请人：{entity.Creator}
 同行人：{name}
