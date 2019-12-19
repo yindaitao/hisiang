@@ -54,7 +54,7 @@ define(['Enumerator', 'StaffContractModel'],
                                     Common.Utilities.ajax("api/StaffContract/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.StaffContract, response.data[0], self.StaffContract);
-                                            debugger
+                                            //debugger
                                         }
                                         flagData(true);
                                     }, function (error) {

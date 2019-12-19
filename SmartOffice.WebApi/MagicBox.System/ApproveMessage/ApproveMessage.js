@@ -29,9 +29,7 @@ define([],
             /*-------------------------------------------------------------------------------*/
             self.initialize = function () {
                 try {
-
-                    $("#" + self.modelId + "Form").css("top", (window.innerHeight - 300) + "px");
-                    $("#" + self.modelId + "Form").css("left", (window.innerWidth - 500) + "px");
+                 
                     $("#" + self.modelId).delegate(".businessObjectEvent", "click", function () {
                         //debugger
                         var businessData = $(this).attr("data-bo");
@@ -61,7 +59,7 @@ define([],
                     //设置自动关闭的时间
                     var stop = setTimeout(function () {
                         self.closing();
-                    }, 120000);
+                    }, 30000);
 
                     //取消消失
                     $(".ApproveMessage-frame").click(function () {
@@ -83,9 +81,6 @@ define([],
                 }
             }
 
-            self.onMessage = function () {
-                alert("点击了消息提示……");
-            }
         }
         return ApproveMessageViewModel;
     });

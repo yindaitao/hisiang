@@ -288,7 +288,12 @@ define(function () {
 
                         windowCss = Object.assign(windowCss, { "top": centerTop, "left": centerLeft });
                     } else {
-                        windowCss = Object.assign(windowCss, { "top": top, "left": left });
+                        if (option.position) {
+                            windowCss = Object.assign(windowCss, { "top": option.position.top, "left": option.position.left });
+
+                        } else {
+                            windowCss = Object.assign(windowCss, { "top": top, "left": left });
+                        }
                     }
                     $this.css(windowCss);
                     data.show(_relatedTarget);

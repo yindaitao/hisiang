@@ -57,7 +57,7 @@ define(['Enumerator', 'PunishModel'],
                                     Common.Utilities.ajax("api/Punish/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
                                             Common.Utilities.InitNewObject(myModel.Punish, response.data[0], self.Punish);
-                                            debugger
+                                            //debugger
                                         }
                                         flagData(true);
                                     }, function (error) {
