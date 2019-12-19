@@ -12,7 +12,7 @@ using System.Web.Http;
 namespace SmartOffice.WebApi.Controllers
 {
     /// <summary>
-    /// 请假
+    /// 出差
     /// </summary>
     public class TripController : ApiControllerManager
     {

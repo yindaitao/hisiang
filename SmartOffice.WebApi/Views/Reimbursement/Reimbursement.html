@@ -251,6 +251,7 @@
                                         </div>
                                         <!-- /ko -->
                                         <div class="row">
+                                            <!-- ko if:Reimbursement.Amount() > 0 -->
                                             <div class="col-sm-3 text-right">
                                                 <label class="control-label">凭证号</label>
                                             </div>
@@ -260,6 +261,12 @@
                                                            data-bind="value:Reimbursement.VoucherNo,valueUpdate:'afterkeydown',css:{requireVerification:Common.Utilities.isEmpty(Reimbursement.VoucherNo())}" />
                                                 </div>
                                             </div>
+                                            <!-- /ko -->
+                                            <!-- ko if:Reimbursement.Amount() === 0 -->
+                                            <div class="col-sm-3 text-right">
+                                                <label class="control-label">处理日期</label>
+                                            </div>
+                                            <!-- /ko -->
                                             <div class="col-sm-4">
                                                 <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(Reimbursement.PayDate())}">
                                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',

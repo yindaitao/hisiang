@@ -224,7 +224,7 @@ var Enumerator = {
         { Code: "BusinessTravel", Value: "B", Name: "出差", },
     ]),
 
-    //请假单位
+    //外出单位
     emGooutDate: ko.observableArray([
         { Code: "Hour", Value: "H", Name: "小时", },
         { Code: "Day", Value: "D", Name: "天", },

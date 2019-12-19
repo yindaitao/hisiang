@@ -249,60 +249,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("ApproveNoteEntry"); }
             set { this.SetPropertyValue<System.Int32?>("ApproveNoteEntry", value); }
         }
-        
+
         /// <summary>
-        /// 出发时间
+        /// 出差详情
         /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "BeginDate", DbType = typeof(DateTime))]
-        public System.DateTime BeginDate
+        [PropertyMapping(FieldName = "BeginDateAndStartPlace", DbType = typeof(String))]
+        public System.String BeginDateAndStartPlace
         {
-            get { return this.GetPropertyValue<System.DateTime>("BeginDate"); }
-            set { this.SetPropertyValue<System.DateTime>("BeginDate", value); }
+            get { return this.GetPropertyValue<System.String>("BeginDateAndStartPlace"); }
+            set { this.SetPropertyValue<System.String>("BeginDateAndStartPlace", value); }
         }
-        
-        /// <summary>
-        /// 到达时间
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "EndDate", DbType = typeof(DateTime))]
-        public System.DateTime EndDate
-        {
-            get { return this.GetPropertyValue<System.DateTime>("EndDate"); }
-            set { this.SetPropertyValue<System.DateTime>("EndDate", value); }
-        }
-        
-        /// <summary>
-        /// 出发地点
-        /// </summary>
-        [PropertyMapping(FieldName = "StartPlace", DbType = typeof(String))]
-        public System.String StartPlace
-        {
-            get { return this.GetPropertyValue<System.String>("StartPlace"); }
-            set { this.SetPropertyValue<System.String>("StartPlace", value); }
-        }
-        
-        /// <summary>
-        /// 达到地点
-        /// </summary>
-        [PropertyMapping(FieldName = "ArrivePlace", DbType = typeof(String))]
-        public System.String ArrivePlace
-        {
-            get { return this.GetPropertyValue<System.String>("ArrivePlace"); }
-            set { this.SetPropertyValue<System.String>("ArrivePlace", value); }
-        }
-        
-        /// <summary>
-        /// 交通工具类型
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "TrafficType", DbType = typeof(String))]
-        public Enumerator.emTrafficType? TrafficType
-        {
-            get { return this.GetPropertyValue<Enumerator.emTrafficType?>("TrafficType"); }
-            set { this.SetPropertyValue<Enumerator.emTrafficType?>("TrafficType", value); }
-        }
-        
+
         /// <summary>
         /// 出差时长
         /// </summary>

@@ -55,6 +55,7 @@
                                     </div>
                                 </div>
                             </div>
+                            <!-- ko if:ExtraWork.Canceled()==='Yes' -->
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="col-sm-2">
@@ -67,6 +68,7 @@
                                     </div>
                                 </div>
                             </div>
+                            <!-- /ko -->
                             <div class="row">
                                 <div class="col-sm-1">
                                     <label class="control-label">加班事由</label>
@@ -85,7 +87,8 @@
                                 <div class="col-sm-3">
                                     <div class="input-class">
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
-                                                       bindField:ExtraWork.BeginDate,bindTitle:'开始日期'">
+                                                       bindField:ExtraWork.BeginDate,bindTitle:'开始日期',
+                                                         bindSelectType:'Hour'">
                                         </my-inputdatebox>
                                     </div>
                                 </div>
@@ -95,7 +98,8 @@
                                 <div class="col-sm-3">
                                     <div class="input-class">
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
-                                                       bindField:ExtraWork.EndDate,bindTitle:'结束日期'">
+                                                       bindField:ExtraWork.EndDate,bindTitle:'结束日期',
+                                                         bindSelectType:'Hour'">
                                         </my-inputdatebox>
                                     </div>
                                 </div>

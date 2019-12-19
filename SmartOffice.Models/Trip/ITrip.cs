@@ -40,32 +40,12 @@ namespace SmartOffice.Models
         /// 部门名称
         /// </summary>
         System.String  OrganizationName { get; set; }
-        
+
         /// <summary>
-        /// 出发时间
+        /// 出差详情
         /// </summary>
-        System.DateTime  BeginDate { get; set; }
-        
-        /// <summary>
-        /// 到达时间
-        /// </summary>
-        System.DateTime  EndDate { get; set; }
-        
-        /// <summary>
-        /// 出发地点
-        /// </summary>
-        System.String  StartPlace { get; set; }
-        
-        /// <summary>
-        /// 达到地点
-        /// </summary>
-        System.String  ArrivePlace { get; set; }
-        
-        /// <summary>
-        /// 交通工具类型
-        /// </summary>
-        Enumerator.emTrafficType?  TrafficType { get; set; }
-        
+        System.String BeginDateAndStartPlace { get; set; }
+
         /// <summary>
         /// 出差时长
         /// </summary>

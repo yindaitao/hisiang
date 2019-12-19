@@ -8,7 +8,7 @@ using System;
 namespace SmartOffice.BusinessLogic
 {
     /// <summary>
-    /// 请假
+    /// 年假延期
     /// </summary>
     public class HolidayDelayManager : DocumentData<HolidayDelay>
     {

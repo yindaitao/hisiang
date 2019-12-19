@@ -19,19 +19,40 @@ namespace SmartOffice.WebApi.Controllers
     [Authorize]
     public class SalaryController : ApiControllerManager
     {
+
+        /// <summary>
+        /// 获取工资项目明细
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetRecords")]
+        public WebApiResponse GetRecords(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryStatusManager();
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
         /// <summary>
         /// 获取数据
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
         [HttpPost]
-        [Route("api/Salary/GetRecords")]
-        public ReportResult GetRecords(WebApiRequest request)
+        [Route("api/Salary/GetSalaryDetail")]
+        public ReportResult GetSalaryDetail(WebApiRequest request)
         {
             try
             {
                 var manager = new SalaryManager();
-                return manager.GetSalary(CurrentUserId, request.Parameter.ToString());
+                return manager.GetSalaryDetail(CurrentUserId, request.Parameter.ToString());
             }
             catch (Exception ex)
             {
@@ -86,11 +107,11 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         [Route("api/Salary/Save")]
         [HttpPost]
-        public WebApiResponse Save(Salary Entity)
+        public WebApiResponse Save(SalaryStatus Entity)
         {
             try
             {
-                var manager = new SalaryManager();
+                var manager = new SalaryStatusManager();
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
