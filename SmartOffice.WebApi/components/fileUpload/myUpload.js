@@ -21,8 +21,11 @@ var myFileUploadViewModel = function (params) {
     self.myUploadType = ko.observable(params.uploadType);
 
     //上传路径
+    self.uploadPath = ko.observable();
+
+    //上传路径
     if (!Common.Utilities.isEmpty(params.uploadPath)) {
-        self.uploadPath = ko.observable(params.uploadPath);
+        self.uploadPath(params.uploadPath);
     }
 
     //上传按钮样式
