@@ -215,3 +215,6 @@
     margin-top: 8px;
 }
 
+.MagicBox-GridView tbody td .row * {
+    width: auto !important;
+}

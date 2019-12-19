@@ -310,7 +310,7 @@
                                                             <th width="80">金额</th>
                                                             <th width="100">单据张数</th>
                                                             <th width="180">发票类型</th>
-                                                            <th width="100">附件</th>
+                                                            <th width="106">附件</th>
                                                             <th width="100">备注</th>
                                                         </tr>
                                                     </thead>
@@ -354,15 +354,27 @@
                                                                                    ,enable:$parent.OrderDisable()===false">
                                                                 </my-inputselectbox>
                                                             </td>
-                                                            <td width="100">
-                                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Imgs())"
-                                                                           params="element:'HtmlStringTemplate-upload-'+$index()
+                                                            <td width="106">
+                                                                <div class="row" data-bind="visible:Common.Utilities.isEmpty(Imgs())">
+                                                                    <div class="col-sm-6">
+                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Imgs())"
+                                                                                   params="element:'HtmlStringTemplate-upload-'+$index()
                                                                            ,title:'上传发票'
                                                                            ,uploadType:'.pdf'
                                                                            ,autoClosedUploadForm:true
                                                                            ,successCallback:$parent.uploadComplatedEvent.bind($data,$data)
                                                                            ,enable:$parent.OrderDisable()===false">
-                                                                </my-upload>
+                                                                        </my-upload>
+                                                                    </div>
+                                                                    <div class="col-sm-6">
+                                                                        <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-'+$index()},visible:Common.Utilities.isEmpty(Imgs())"
+                                                                                   params="element:'HtmlStringTemplate-upload-'+$index()
+                                                                           ,title:'手机上传'
+                                                                           ,buttonClickEvent:$parent.showUploaderQRCodeEvent.bind($data,$data)
+                                                                           ,enable:$parent.OrderDisable()===false">
+                                                                        </my-upload>
+                                                                    </div>
+                                                                </div>
                                                                 <a data-bind="text:ImgName,attr:{href:Imgs()},visible:Common.Utilities.isEmpty(Imgs())===false" target="view_window"></a>
                                                             </td>
                                                             <td width="100">
