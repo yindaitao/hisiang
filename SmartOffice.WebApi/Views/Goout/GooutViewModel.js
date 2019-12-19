@@ -90,10 +90,8 @@ define(['Enumerator', 'GooutModel'],
                                     if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
                                         if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
                                             if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
-                                                endTime = endTime + ':00:00';
-                                                startTime = startTime + ':00:00';
-                                                self.Goout.EndDate(self.Goout.EndDate() + ':00:00');
-                                                self.Goout.BeginDate(self.Goout.BeginDate() + ':00:00');
+                                                endTime = endTime + ':00';
+                                                startTime = startTime + ':00';
                                             } else {
                                                 self.Goout.BeginDate("");
                                                 self.Goout.EndDate("");
@@ -128,6 +126,10 @@ define(['Enumerator', 'GooutModel'],
                                 startTime = startTime.replace(/-/g, '/');
                                 var time1 = new Date(startTime);
                                 time1 = time1.getTime();
+                                if (time1 > time2) {
+                                    self.Goout.Hours(0);
+                                    self.Goout.EndDate("");
+                                }
                                 self.computeHours(endTime, startTime);
                             }
                         });
@@ -233,9 +235,10 @@ define(['Enumerator', 'GooutModel'],
                             }
                         }, function (error) {
                             app.message(error);
-                        });
+                    });
                     var endTimeH = parseInt(endTime.slice(11, 13));
                     var BeginTimeH = parseInt(startTime.slice(11, 13));
+
                     self.Goout.Hours(endTimeH - BeginTimeH);
                     if (self.Goout.Hours() < 0) {
                         self.Goout.Hours(0);

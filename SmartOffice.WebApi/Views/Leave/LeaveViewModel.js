@@ -104,10 +104,8 @@ define(['Enumerator', 'LeaveModel'],
                                     if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
                                         if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
                                             if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
-                                                endTime = endTime + ':00:00';
-                                                startTime = startTime + ':00:00';
-                                                self.Leave.EndDate(self.Leave.EndDate() + ':00:00');
-                                                self.Leave.BeginDate(self.Leave.BeginDate() + ':00:00');
+                                                endTime = endTime + ':00';
+                                                startTime = startTime + ':00';
                                             } else {
                                                 self.Leave.BeginDate("");
                                                 self.Leave.EndDate("");

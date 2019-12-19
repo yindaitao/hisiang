@@ -33,8 +33,8 @@ namespace SmartOffice.BusinessLogic
                 var ExtraWorkHoursText = MagicBox.Common.ConvertEx.GetEnumDescription(typeof(SmartOffice.Enumerator.emExtraWorkDate), entity.ExtraWorkHoursText);
                 var content = $@"加班申请
 单据编号：{entity.DocEntry}
-开始时间：{entity.BeginDate.ToString("yyyy-MM-dd")} 
-结束时间：{entity.EndDate.ToString("yyyy-MM-dd")}
+开始时间：{entity.BeginDate.ToString("yyyy-MM-dd HH:mm:ss")} 
+结束时间：{entity.EndDate.ToString("yyyy-MM-dd HH:mm:ss")}
 加班时长：{entity.Hours} {ExtraWorkHoursText}
 加班事由：{entity.Cause}
 ";

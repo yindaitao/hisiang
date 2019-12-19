@@ -37,6 +37,9 @@ define(['Enumerator', 'ExtraWorkModel'],
             self.initialize = function () {
                 try {
                     app.loading(false);
+                    self.getSchedule();
+                    self.getHolidaySchedule();
+                    self.getInitialize();
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
@@ -90,14 +93,10 @@ define(['Enumerator', 'ExtraWorkModel'],
                     {
                         //计算时长
                         ko.computed(function () {
+                            
                             if (!Common.Utilities.isEmpty(self.ExtraWork.EndDate()) && !Common.Utilities.isEmpty(self.ExtraWork.BeginDate())) {
-                                self.getSchedule();
-                                self.getHolidaySchedule();
-                                self.getInitialize();
                                 var endTime = self.ExtraWork.EndDate();
                                 var startTime = self.ExtraWork.BeginDate();
-                                endTime = endTime + ':00:00';
-                                startTime = startTime + ':00:00';
                                 endTime = endTime.replace(/-/g, '/');
                                 var time2 = new Date(endTime);
                                 time2 = time2.getTime();
@@ -121,11 +120,13 @@ define(['Enumerator', 'ExtraWorkModel'],
                                             EOtime = EOtime.getTime();
                                             var endTimeH = parseInt(endTime.slice(11, 13));
                                             var BeginTimeH = parseInt(startTime.slice(11, 13));
+                                            var endTimeM = parseInt(endTime.slice(14,16));
+                                            var BeginTimeM = parseInt(startTime.slice(14, 16));
                                             for (var i in self.HolidayScheduleList()) {
                                                 var date = endTime.slice(0, 10);
                                                 var date1 = self.HolidayScheduleList()[i].Date.replace(/-/g, '/');
                                                 if (date1 === date) {
-                                                    self.ExtraWork.Hours(endTimeH - BeginTimeH);
+                                                    self.ExtraWork.Hours(endTimeH - BeginTimeH + ((endTimeM - BeginTimeM) / 60).toFixed(2));
                                                     if (self.ExtraWork.Hours() > self.InitializeDay()) {
                                                         self.ExtraWork.Hours(self.InitializeDay());
                                                     }
@@ -147,10 +148,10 @@ define(['Enumerator', 'ExtraWorkModel'],
                                                             app.message("当前时间为上班时间，不算加班");
                                                             return;
                                                         } else if (endTime.slice(11, 13) >= SecondOffTime) {
-                                                            self.ExtraWork.Hours((endTime.slice(11, 13) - SecondOffTime).toFixed(2));
+                                                            self.ExtraWork.Hours((endTime.slice(11, 13) - SecondOffTime + endTimeM / 60).toFixed(2));
                                                         }
                                                     } else if (FirstOnTime >= SecondOffTime) {
-                                                        self.ExtraWork.Hours((endTime.slice(11, 13) - startTime.slice(11, 13)).toFixed(2));
+                                                        self.ExtraWork.Hours((endTime.slice(11, 13) - startTime.slice(11, 13) + (endTimeM - BeginTimeM) / 60).toFixed(2));
                                                     }
                                                 }
                                             }
@@ -175,9 +176,6 @@ define(['Enumerator', 'ExtraWorkModel'],
                                     app.message("只能申请一天");
                                     return;
                                 }
-
-                                self.ExtraWork.EndDate(self.ExtraWork.EndDate() + ':00:00');
-                                self.ExtraWork.BeginDate(self.ExtraWork.BeginDate() + ':00:00');
                             }
                         });
                     }
