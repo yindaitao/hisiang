@@ -282,6 +282,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 用户确认状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "ApproveStatus", DbType = typeof(String), DefaultValue = "P")]
+        public Enumerator.emApproveStatus ApproveStatus
+        {
+            get { return this.GetPropertyValue<Enumerator.emApproveStatus>("ApproveStatus"); }
+            set { this.SetPropertyValue<Enumerator.emApproveStatus>("ApproveStatus", value); }
+        }
+        
+        /// <summary>
         /// 考勤年份
         /// </summary>
         [PropertyMapping(FieldName = "ARDateYear", DbType = typeof(String))]
