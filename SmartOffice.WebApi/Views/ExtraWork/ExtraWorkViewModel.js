@@ -353,7 +353,6 @@ define(['Enumerator', 'ExtraWorkModel'],
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
-                                    self.closing();
                                     app.loading(false);
                                     if (options.callback) {
                                         options.callback();
