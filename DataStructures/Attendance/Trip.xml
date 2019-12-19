@@ -53,27 +53,11 @@
       </Field>
       <Field Name="ApproveComments" Description="审批意见" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="ApproveNoteEntry" Description="审批流水号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-     
+
       <Field Name="BeginDate" Description="出发时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="EndDate" Description="到达时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
-      <Field Name="StartPlace" Description="出发地点" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="ArrivePlace" Description="达到地点" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
-      <Field Name="TrafficType" Description="交通工具类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
-        <ValidDataType Name="emTrafficType" Description="交通工具类型">
-          <ValidValue Name="Aircraft" Value="A" Description="飞机-aircraft"/>
-          <ValidValue Name="Gaotie" Value="G" Description="高铁-gaotie"/>
-          <ValidValue Name="Huoche" Value="H" Description="火车-huoche"/>
-          <ValidValue Name="Bus" Value="B" Description="客车-bus"/>
-          <ValidValue Name="Ship" Value="S" Description="轮船-ship"/>
-          <ValidValue Name="Taxi" Value="T" Description="出租车-taxi"/>
-          <ValidValue Name="PublicBus" Value="P" Description="公交车-public"/>
-          <ValidValue Name="Zuche" Value="Z" Description="自驾租赁-zuche"/>
-          <ValidValue Name="Myself" Value="M" Description="自驾私车-myself"/>
-          <ValidValue Name="Common" Value="C" Description="自驾公车-common"/>
-          <ValidValue Name="Other" Value="O" Description="其他工具-other"/>
-        </ValidDataType>
-      </Field>
+      
+      <Field Name="BeginDateAndStartPlace" Description="出差详情(包含出发地点,到达地点等详细信息)" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="TripHours" Description="出差时长" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       
       <Field Name="Cause" Description="出差事由" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>

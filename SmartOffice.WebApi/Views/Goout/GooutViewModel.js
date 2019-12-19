@@ -11,7 +11,7 @@ define(['Enumerator', 'GooutModel'],
         var GooutViewModel = function (app, options) {
             var self = this;
             //对象名称
-            self.myName = "LeaveInfo";
+            self.myName = "GooutInfo";
             //对象的唯一Id
             self.modelId = options.modelId;
 
@@ -180,38 +180,38 @@ define(['Enumerator', 'GooutModel'],
             self.computeHours = function (endTime, startTime) {
                 if (self.Goout.GooutHoursText() === 'Hour') {
                     var ajaxJSON = {};
-                    Common.Utilities.ajax("api/HolidayType/GetCurrentMonthGooutAndTripList", JSON.stringify(ajaxJSON),
-                        function (res) {
-                            if (res.RecordCount > 0) {
-                                for (var i in res.data) {
-                                    var d = new Date(res.data[i].DataDate);
-                                    let MM = d.getMonth() + 1;
-                                    MM = MM < 10 ? ('0' + MM) : MM;
-                                    let DD = d.getDate();
-                                    DD = DD < 10 ? ('0' + DD) : DD;
-                                    var times = d.getFullYear() + '/' + MM + '/' + DD;
-                                    var endTime1 = endTime.slice(0, 10);
-                                    if (times === endTime1) {
-                                        var type = "";
-                                        if (!Common.Utilities.isEmpty(res.data[i].Goout)) {
-                                            type = "外出";
-                                        } else if (!Common.Utilities.isEmpty(res.data[i].Trip)) {
-                                            type = "出差";
-                                        } else if (!Common.Utilities.isEmpty(res.data[i].Leave)) {
-                                            type = "外出";
-                                        }
-                                        if (!Common.Utilities.isEmpty(type)) {
-                                            app.message(times + "这天你已经申请了" + type);
-                                            self.Goout.BeginDate("");
-                                            self.Goout.EndDate("");
-                                        }
-                                        self.Goout.Hours(0);
-                                    }
-                                }
-                            }
-                        }, function (error) {
-                            app.message(error);
-                        });
+                    //Common.Utilities.ajax("api/HolidayType/GetCurrentMonthGooutAndTripList", JSON.stringify(ajaxJSON),
+                    //    function (res) {
+                    //        if (res.RecordCount > 0) {
+                    //            for (var i in res.data) {
+                    //                var d = new Date(res.data[i].DataDate);
+                    //                let MM = d.getMonth() + 1;
+                    //                MM = MM < 10 ? ('0' + MM) : MM;
+                    //                let DD = d.getDate();
+                    //                DD = DD < 10 ? ('0' + DD) : DD;
+                    //                var times = d.getFullYear() + '/' + MM + '/' + DD;
+                    //                var endTime1 = endTime.slice(0, 10);
+                    //                if (times === endTime1) {
+                    //                    var type = "";
+                    //                    if (!Common.Utilities.isEmpty(res.data[i].Goout)) {
+                    //                        type = "外出";
+                    //                    } else if (!Common.Utilities.isEmpty(res.data[i].Trip)) {
+                    //                        type = "出差";
+                    //                    } else if (!Common.Utilities.isEmpty(res.data[i].Goout)) {
+                    //                        type = "外出";
+                    //                    }
+                    //                    if (!Common.Utilities.isEmpty(type)) {
+                    //                        app.message(times + "这天你已经申请了" + type);
+                    //                        self.Goout.BeginDate("");
+                    //                        self.Goout.EndDate("");
+                    //                    }
+                    //                    self.Goout.Hours(0);
+                    //                }
+                    //            }
+                    //        }
+                    //    }, function (error) {
+                    //        app.message(error);
+                    //    });
                     Common.Utilities.ajax("api/HolidaySchedule/GetRecords", JSON.stringify(ajaxJSON),
                         function (ret) {
                             if (ret.RecordCount > 0) {
@@ -334,6 +334,21 @@ define(['Enumerator', 'GooutModel'],
                             app.message("请输入外出事由");
                             return false;
                         }
+                        if (self.Goout.GooutHoursText() === 'Hour') {
+                            self.Goout.EndDate(self.Goout.EndDate() + ':00:00');
+                            self.Goout.BeginDate(self.Goout.BeginDate() + ':00:00');
+                            console.log(self.Goout.EndDate());
+                            console.log(self.Goout.BeginDate());
+                        } else if (self.Goout.GooutHoursText === 'Day') {
+                            self.Goout.EndDate(self.Goout.EndDate() + ' 00:00:00');
+                            self.Goout.BeginDate(self.Goout.BeginDate() + ' 00:00:00');
+                        } else if (self.Goout.GooutHoursText() === 'Week') {
+                            self.Goout.EndDate(self.Goout.EndDate() + ' 00:00:00');
+                            self.Goout.BeginDate(self.Goout.BeginDate() + ' 00:00:00');
+                        } else if (self.Goout.GooutHoursText() === 'Month') {
+                            self.Goout.EndDate(self.Goout.EndDate() + '-01 00:00:00');
+                            self.Goout.BeginDate(self.Goout.BeginDate() + '-01 00:00:00');
+                        }
                         self.Goout.Canceled("No");
                         Common.Utilities.ajax("api/Goout/Save", ko.toJSON(self.Goout),
                             //执行成功
@@ -350,7 +365,6 @@ define(['Enumerator', 'GooutModel'],
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
-                                    self.closing();
                                     app.loading(false);
                                     if (options.callback) {
                                         options.callback();

@@ -38,11 +38,25 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
 
             });
 
+            //批量导入模板路径
+            self.ImportTemplatePath = ko.observable('');
+
             //通用查询条件
             self.Conditions = [];
 
             //有需要保存的数据
             self.isSave = true;
+
+            self.isSave = ko.computed(function () {
+                var result = false;
+                for (var i in self.AttendanceRecordList()) {
+                    var line = self.AttendanceRecordList()[i];
+                    if (line.Status() === true || line.UIStatus() !== "Original")
+                        result = true;
+                }
+                return result;
+            });
+
 
             //ViewModel初始化
             self.initialize = function () {
@@ -62,17 +76,20 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         tableId: self.modelId + "-gridview"
                     });
 
-                    //gridView 加载数据
-                    //self.AttendanceRecordGridView.dataLoading({
-                    //    url: "api/AttendanceRecord/GetRecords",
-                    //    model: myModel.AttendanceRecord,
-                    //    models: self.AttendanceRecord,
-                    //    data: {
-                    //        LoadChildren: "NoLoad",
-                    //        Conditions: self.Conditions
-                    //    }
-                    //});
+                    self.AttendanceRecord.SelectOrgName(app.user.companyname());
+                    self.AttendanceRecord.SelectOrgCode(app.user.company());
+                    self.AttendanceRecord.SelectOrgType('Branch');
 
+                    $($('#' + self.modelId + '-upload2').children().get(0)).removeClass('btn-xs').addClass('btn-sm');
+
+                    //获取模板下载路径
+                    Common.Utilities.ajax("api/AttendanceRecord/GetImportTemplatePath", {}, function (response) {
+                        console.log("模板路径");
+                        console.log(response);
+                        self.ImportTemplatePath(response);
+                    }, function (error) {
+
+                    });
                 } catch (e) {
                     app.message(e);
                 }
@@ -100,6 +117,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         app.message(e);
                     }
                 };
+
                 //生成排班按钮
                 self.CreateAttendanceRecord = function () {
                     if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectDate())) {
@@ -146,7 +164,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                 };
 
                 //查询/刷新按钮
-                self.SearchBtnClick = function () {
+                self.SearchBtnClick = function (columnName, fieldValue) {
                     if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectDate())) {
                         toastr.error("请选择查询月份");
                         return false;
@@ -155,6 +173,37 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         toastr.error("请选择公司、或者部门、或者人员");
                         return false;
                     }
+                    var conds = [];
+                    self.Conditions = [
+                        { FieldName: "SelectOrgCode", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgCode(), Relationship: "AND" },
+                        { FieldName: "SelectOrgType", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgType(), Relationship: "AND" },
+                        { FieldName: "SelectDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
+                    ];
+                    console.log(fieldValue);
+                    console.log(columnName);
+                    if (!Common.Utilities.isEmpty(fieldValue)) {
+                        if (Common.Utilities.isEmpty(columnName.Code)) {
+                            app.message("请选择查询依据的字段名称");
+                            return;
+                        }
+                        if (columnName.Code === 'DocStatusClosed') {
+                            if (fieldValue === '未归档') {
+                                conds.push({ FieldName: 'DocStatus', Operation: "EQUAL", ConditionValue: 'O', Relationship: "AND" });
+                                conds.push({ FieldName: 'Closed', Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" });
+                            }
+                            if (fieldValue === '已归档') {
+                                conds.push({ FieldName: 'DocStatus', Operation: "EQUAL", ConditionValue: 'C', Relationship: "AND" });
+                                conds.push({ FieldName: 'Closed', Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
+                            }
+                        }
+                        else {
+                            conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
+                        }
+                    }
+                    ko.utils.arrayForEach(conds, function (item, index) {
+                        self.Conditions.push(item);
+                    });
+
                     //gridView 加载数据
                     self.AttendanceRecordGridView.dataLoading({
                         url: "api/AttendanceRecord/GetRecords",
@@ -162,13 +211,34 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         models: self.AttendanceRecordList,
                         data: {
                             LoadChildren: "Load",
-                            Conditions: [
-                                { FieldName: "SelectOrgCode", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgCode(), Relationship: "AND" },
-                                { FieldName: "SelectOrgType", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgType(), Relationship: "AND" },
-                                { FieldName: "SelectDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
-                            ]
+                            Conditions: self.Conditions
                         }
                     });
+                };
+
+                //保存按钮事件
+                self.SaveBtnClick = function () {
+                    try {
+                        app.loading(true);
+                        var handleDataList = [];
+                        for (var i in self.AttendanceRecordList()) {
+                            var line = self.AttendanceRecordList()[i];
+                            if (line.UIStatus() === "New" || line.UIStatus() === "Modify") {
+
+                                handleDataList.push(line);
+                            }
+                        }
+
+                        Common.Utilities.ajax("api/AttendanceRecord/SaveList", ko.toJSON(handleDataList), function (response) {
+                            self.AttendanceRecordGridView.refresh();
+                            app.loading(false);
+                            toastr.success('保存成功!');
+                        }, function (error) {
+                            app.message(error);
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
                 };
 
                 //存档按钮
@@ -184,6 +254,40 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                                 app.loading(false);
                             });
                         }
+                    });
+                };
+
+                //查询按钮事件
+                self.searchEvent = function () { };
+
+                //高级查询按钮事件
+                self.advancedSearchEvent = function () { };
+
+                //发送用户确认
+                self.SendToUserConfirm = function () {
+                    if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectDate())) {
+                        toastr.error("请选择查询月份");
+                        return false;
+                    }
+                    let cons = [
+                        { FieldName: "ARDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" },
+                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                    ];
+                    var criteria = {
+                        type: 'Search',
+                        Parameter: {
+                            Conditions: cons
+                        }
+                    };
+                    app.loading(true);
+                    Common.Utilities.ajax("api/AttendanceRecord/SendToUserConfirm", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            toastr.error(response.data);
+                        }
+                        app.loading(false);
+                    }, function (error) {
+                        app.message(error);
+                        app.loading(false);
                     });
                 };
             }
@@ -260,21 +364,36 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                 }
             }
 
+            //时间选择改变事件
+            {
+                self.DateInputChange = function (value) {
+                    self.SearchBtnClick();
+                };
+            }
+
+            //导入成功事件
+            {
+                self.ImportSuccessEvent = function (file, value) {
+                    console.log("33333333333333333");
+                };
+            }
+
+
             //关闭
             self.closing = function (data, event) {
                 var args = {
                     modelId: options.modelId
                 };
-                //if (self.isSave()) {
-                //    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
-                //        if (result) {
-                //            app.AttendanceRecordClose(args);
-                //        }
-                //    });
-                //}
-                //else {
-                app.AttendanceRecordClose(args);
-                //}
+                if (self.isSave()) {
+                    app.message("有未保存数据，是否要关闭此窗体？", "YesNo", function (result) {
+                        if (result) {
+                            app.AttendanceRecordClose(args);
+                        }
+                    });
+                }
+                else {
+                    app.AttendanceRecordClose(args);
+                }
             };
 
         };

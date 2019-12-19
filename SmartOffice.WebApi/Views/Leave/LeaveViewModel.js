@@ -194,38 +194,38 @@ define(['Enumerator', 'LeaveModel'],
             self.computeHours = function (endTime, startTime) {
                 if (self.Leave.LeaveHoursText() === 'Hour') {
                     var ajaxJSON = {};
-                    Common.Utilities.ajax("api/HolidayType/GetCurrentMonthGooutAndTripList", JSON.stringify(ajaxJSON),
-                        function (res) {
-                            if (res.RecordCount > 0) {
-                                for (var i in res.data) {
-                                    var d = new Date(res.data[i].DataDate);
-                                    let MM = d.getMonth() + 1;
-                                    MM = MM < 10 ? ('0' + MM) : MM;
-                                    let DD = d.getDate();
-                                    DD = DD < 10 ? ('0' + DD) : DD;
-                                    var times = d.getFullYear() + '/' + MM + '/' + DD;
-                                    var endTime1 = endTime.slice(0, 10);
-                                    if (times === endTime1) {
-                                        var type = "";
-                                        if (!Common.Utilities.isEmpty(res.data[i].Goout)) {
-                                            type = "外出";
-                                        } else if (!Common.Utilities.isEmpty(res.data[i].Trip)) {
-                                            type = "出差";
-                                        } else if (!Common.Utilities.isEmpty(res.data[i].Leave)) {
-                                            type = "请假";
-                                        }
-                                        if (!Common.Utilities.isEmpty(type)) {
-                                            app.message(times + "这天你已经申请了" + type);
-                                            self.Leave.BeginDate("");
-                                            self.Leave.EndDate("");
-                                        }
-                                        self.Leave.LeaveHours(0);
-                                    }
-                                }
-                            }
-                        }, function (error) {
-                            app.message(error);
-                        });
+                    //Common.Utilities.ajax("api/HolidayType/GetCurrentMonthGooutAndTripList", JSON.stringify(ajaxJSON),
+                    //    function (res) {
+                    //        if (res.RecordCount > 0) {
+                    //            for (var i in res.data) {
+                    //                var d = new Date(res.data[i].DataDate);
+                    //                let MM = d.getMonth() + 1;
+                    //                MM = MM < 10 ? ('0' + MM) : MM;
+                    //                let DD = d.getDate();
+                    //                DD = DD < 10 ? ('0' + DD) : DD;
+                    //                var times = d.getFullYear() + '/' + MM + '/' + DD;
+                    //                var endTime1 = endTime.slice(0, 10);
+                    //                if (times === endTime1) {
+                    //                    var type = "";
+                    //                    if (!Common.Utilities.isEmpty(res.data[i].Goout)) {
+                    //                        type = "外出";
+                    //                    } else if (!Common.Utilities.isEmpty(res.data[i].Trip)) {
+                    //                        type = "出差";
+                    //                    } else if (!Common.Utilities.isEmpty(res.data[i].Leave)) {
+                    //                        type = "请假";
+                    //                    }
+                    //                    if (!Common.Utilities.isEmpty(type)) {
+                    //                        app.message(times + "这天你已经申请了" + type);
+                    //                        self.Leave.BeginDate("");
+                    //                        self.Leave.EndDate("");
+                    //                    }
+                    //                    self.Leave.LeaveHours(0);
+                    //                }
+                    //            }
+                    //        }
+                    //    }, function (error) {
+                    //        app.message(error);
+                    //    });
                     Common.Utilities.ajax("api/HolidaySchedule/GetRecords", JSON.stringify(ajaxJSON),
                         function (ret) {
                             if (ret.RecordCount > 0) {
@@ -362,6 +362,19 @@ define(['Enumerator', 'LeaveModel'],
                             app.message("请输选择所属部门");
                             return false;
                         }
+                        if (self.Leave.LeaveHoursText() === 'Hour') {
+                            self.Leave.EndDate(self.Leave.EndDate() + ':00:00');
+                            self.Leave.BeginDate(self.Leave.BeginDate() + ':00:00');
+                        } else if (self.Leave.LeaveHoursText() === 'Day') {
+                            self.Leave.EndDate(self.Leave.EndDate() + ' 00:00:00');
+                            self.Leave.BeginDate(self.Leave.BeginDate() + ' 00:00:00');
+                        } else if (self.Leave.LeaveHoursText() === 'Week') {
+                            self.Leave.EndDate(self.Leave.EndDate() + ' 00:00:00');
+                            self.Leave.BeginDate(self.Leave.BeginDate() + ' 00:00:00');
+                        } else if (self.Leave.LeaveHoursText() === 'Month') {
+                            self.Leave.EndDate(self.Leave.EndDate() + '-01 00:00:00');
+                            self.Leave.BeginDate(self.Leave.BeginDate() + '-01 00:00:00');
+                        }
                         self.Leave.Canceled("No");
                         Common.Utilities.ajax("api/Leave/Save", ko.toJSON(self.Leave),
                             //执行成功
@@ -378,7 +391,6 @@ define(['Enumerator', 'LeaveModel'],
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
-                                    self.closing();
                                     app.loading(false);
                                     if (options.callback) {
                                         options.callback();

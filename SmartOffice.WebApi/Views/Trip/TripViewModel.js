@@ -97,27 +97,13 @@ define(['Enumerator', 'TripModel'],
                                 startTime = startTime.replace(/-/g, '/');
                                 var time1 = new Date(startTime);
                                 time1 = time1.getTime();
-                                self.Trip.BeginDate.subscribe(function (oldValue) {
-                                    //todo
-                                }, self.Trip.BeginDate, "beforeChange");
-                                self.Trip.BeginDate.subscribe(function (newValue) {
-                                    if (!Common.Utilities.isEmpty(self.Trip.EndDate()) && time2 < time1) {
-                                        self.Trip.EndDate("");
-                                    }
-                                }, self.Trip.BeginDate);
-                                self.Trip.EndDate.subscribe(function (oldValue) {
-                                    //todo
-                                }, self.Trip.EndDate, "beforeChange");
-                                self.Trip.EndDate.subscribe(function (newValue) {
-                                    if (!Common.Utilities.isEmpty(self.Trip.BeginDate()) && time2 < time1) {
-                                        self.Trip.EndDate("");
-                                    }
-                                }, self.Trip.EndDate);
+                                if (time1 > time2) {
+                                    self.Trip.EndDate("");
+                                    self.Trip.TripHours(0);
+                                }
                                 var endTimeD = parseInt(endTime.slice(8, 10));
                                 var BeginTimeD = parseInt(startTime.slice(8, 10));
                                 self.Trip.TripHours(endTimeD - BeginTimeD);
-                                console.log("Day Day Day");
-                                console.log(self.Trip.TripHours());
                             }
                         });
                     }
@@ -255,18 +241,6 @@ define(['Enumerator', 'TripModel'],
                             app.message("请输选择到达时间");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Trip.StartPlace())) {
-                            app.message("请输入出发地点");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Trip.ArrivePlace())) {
-                            app.message("请输入达到地点");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Trip.TrafficType())) {
-                            app.message("请选择交通工具");
-                            return false;
-                        }
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
                             self.Trip.TripCompanions().push(line);
@@ -288,7 +262,6 @@ define(['Enumerator', 'TripModel'],
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
-                                    self.closing();
                                     app.loading(false);
                                     if (options.callback) {
                                         options.callback();

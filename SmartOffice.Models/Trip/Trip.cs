@@ -273,34 +273,13 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 出发地点
+        /// 出差详情(包含出发地点,到达地点等详细信息)
         /// </summary>
-        [PropertyMapping(FieldName = "StartPlace", DbType = typeof(String))]
-        public System.String StartPlace
+        [PropertyMapping(FieldName = "BeginDateAndStartPlace", DbType = typeof(String))]
+        public System.String BeginDateAndStartPlace
         {
-            get { return this.GetPropertyValue<System.String>("StartPlace"); }
-            set { this.SetPropertyValue<System.String>("StartPlace", value); }
-        }
-        
-        /// <summary>
-        /// 达到地点
-        /// </summary>
-        [PropertyMapping(FieldName = "ArrivePlace", DbType = typeof(String))]
-        public System.String ArrivePlace
-        {
-            get { return this.GetPropertyValue<System.String>("ArrivePlace"); }
-            set { this.SetPropertyValue<System.String>("ArrivePlace", value); }
-        }
-        
-        /// <summary>
-        /// 交通工具类型
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "TrafficType", DbType = typeof(String))]
-        public Enumerator.emTrafficType? TrafficType
-        {
-            get { return this.GetPropertyValue<Enumerator.emTrafficType?>("TrafficType"); }
-            set { this.SetPropertyValue<Enumerator.emTrafficType?>("TrafficType", value); }
+            get { return this.GetPropertyValue<System.String>("BeginDateAndStartPlace"); }
+            set { this.SetPropertyValue<System.String>("BeginDateAndStartPlace", value); }
         }
         
         /// <summary>

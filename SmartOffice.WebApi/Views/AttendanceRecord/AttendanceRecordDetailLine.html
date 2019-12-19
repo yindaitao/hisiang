@@ -62,36 +62,36 @@
                                             <th width="70">旷工</th>
                                             <th width="70">迟到</th>
                                             <th width="70">早退</th>
-                                            <th width="80">应出勤天数</th>
-                                            <th width="120">实际出勤天数</th>
+                                            <th width="80">应出勤</th>
+                                            <th width="100">实际出勤</th>
                                             <th width="70">延时(小时)</th>
-                                            <th width="70">费用(元)</th>
+                                            <th width="70">费用(次数)</th>
                                             <th width="70">周末(小时)</th>
-                                            <th width="70">费用(元)</th>
+                                            <th width="70">费用(次数)</th>
                                             <th width="70">法定(小时)</th>
-                                            <th width="70">费用(元)</th>
-                                            <th width="100">加班费小计(元)</th>
+                                            <th width="70">费用(次数)</th>
+                                            <th width="100">餐补(次数)</th>
                                         </tr>
                                     </thead>
-                                    <tbody data-bind="foreach:AttendanceRecordList">
+                                    <tbody data-bind="foreach:AttendanceRecord.AttendanceRecordTotalLines">
                                         <tr>
                                             <th width="30" data-bind="text:$index()+1"></th>
-                                            <td width="100"><a href="#" data-bind="text:UserName,click:$parent.showDetail"></a></td>
-                                            <td width="100"><input type="text" class="input-xs" data-bind="value:ARDate" /></td>
-                                            <td width="70"><input type="text" class="input-xs" data-bind="value:SickLeave" /></td>
-                                            <td width="70"><input type="text" class="input-xs" data-bind="value:PersonalLeave" /></td>
-                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Absence" /></td>
-                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Late" /></td>
-                                            <td width="70"><input type="text" class="input-xs" data-bind="value:Early" /></td>
-                                            <td width="80"><input type="text" class="input-xs" data-bind="value:StandardAttendanceCount" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:ActualAttendanceCount" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:GExtraWorkHours" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:GExtraWorkMeal" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:RExtraWorkHours" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:RExtraWorkMeal" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:HExtraWorkHours" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:HExtraWorkMeal" /></td>
-                                            <td width="120"><input type="text" class="input-xs" data-bind="value:ExtraWorkTotalMeal" /></td>
+                                            <td width="100" data-bind="text:UserName"></td>
+                                            <td width="100" data-bind="text:ARDate"></td>
+                                            <td width="70" data-bind="text:SickLeave"></td>
+                                            <td width="70" data-bind="text:PersonalLeave"></td>
+                                            <td width="70" data-bind="text:Absence"></td>
+                                            <td width="70" data-bind="text:Late"></td>
+                                            <td width="70" data-bind="text:Early"></td>
+                                            <td width="80" data-bind="text:StandardAttendanceCount"></td>
+                                            <td width="120" data-bind="text:ActualAttendanceCount"></td>
+                                            <td width="120" data-bind="text:GExtraWorkHours"></td>
+                                            <td width="120" data-bind="text:GExtraWorkMeal"></td>
+                                            <td width="120" data-bind="text:RExtraWorkHours"></td>
+                                            <td width="120" data-bind="text:RExtraWorkMeal"></td>
+                                            <td width="120" data-bind="text:HExtraWorkHours"></td>
+                                            <td width="120" data-bind="text:HExtraWorkMeal"></td>
+                                            <td width="120" data-bind="text:ExtraWorkTotalMeal"></td>
                                         </tr>
                                     </tbody>
                                     <!--<tfoot>
@@ -103,13 +103,6 @@
                                         </tr>
                                     </tfoot>-->
                                 </table>
-                            </div>
-                        </div>
-                        <hr />
-                        <div class="row">
-                            <div class="col-sm-12">
-                                <button type="button" class="btn btn-default btn-sm" data-bind="">发送确认并存档</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="">存档</button>
                             </div>
                         </div>
                     </div>

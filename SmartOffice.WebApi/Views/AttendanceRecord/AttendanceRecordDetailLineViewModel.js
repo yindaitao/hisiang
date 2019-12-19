@@ -21,7 +21,7 @@ define(['Enumerator', 'AttendanceRecordModel'],
             var myModel = new AttendanceRecordModel();
 
             //列表
-            self.AttendanceRecordGridView = new MagicBox.GridView();
+            self.AttendanceRecordTotalLineGridView = new MagicBox.GridView();
 
             //绑定对象到UI
             self.AttendanceRecord = new myModel.AttendanceRecord({});
@@ -41,9 +41,12 @@ define(['Enumerator', 'AttendanceRecordModel'],
             self.initialize = function (obj) {
                 try {
                     //gridView 初始化
-                    self.AttendanceRecordGridView.initializer({
-                        objectName: "AttendanceRecordGridView",
-                        tableId: self.modelId + "-gridview"
+                    self.AttendanceRecordTotalLineGridView.initializer({
+                        objectName: "AttendanceRecordTotalLineGridView",
+                        tableId: self.modelId + "-gridview",
+                        isNavigator: false,
+                        model: myModel.AttendanceRecordTotalLine,
+                        models: self.AttendanceRecord.AttendanceRecordTotalLines
                     });
 
                     //初始化数据
@@ -51,7 +54,7 @@ define(['Enumerator', 'AttendanceRecordModel'],
                         switch (options.Method) {
                             case "Search"://创建新订单
                                 {
-                                    self.AttendanceRecord=options.baseObject;
+                                    dataloading();
                                     app.loading(false);
                                 }
                                 break;
@@ -66,6 +69,25 @@ define(['Enumerator', 'AttendanceRecordModel'],
                 } catch (e) {
                     app.message(e);
                 }
+            };
+
+            var dataloading = function (value) {
+                var docEntry = value ? value : options.baseObject.DocEntry();
+                var criteria = {
+                    type: options.Method,
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/AttendanceRecord/GetRecordsArr", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.AttendanceRecord, response.data[0], self.AttendanceRecord);
+                    }
+                }, function (error) {
+                    app.message(error);
+                });
             };
 
             //按钮事件

@@ -52,19 +52,9 @@ namespace SmartOffice.Models
         System.DateTime  EndDate { get; set; }
         
         /// <summary>
-        /// 出发地点
+        /// 出差详情(包含出发地点,到达地点等详细信息)
         /// </summary>
-        System.String  StartPlace { get; set; }
-        
-        /// <summary>
-        /// 达到地点
-        /// </summary>
-        System.String  ArrivePlace { get; set; }
-        
-        /// <summary>
-        /// 交通工具类型
-        /// </summary>
-        Enumerator.emTrafficType?  TrafficType { get; set; }
+        System.String  BeginDateAndStartPlace { get; set; }
         
         /// <summary>
         /// 出差时长

@@ -593,12 +593,12 @@ define([], function () {
 				}
 			}, self.EndDate);
 			
-			//出发地点
-			self.StartPlace = ko.observable(entity.StartPlace);
-			self.StartPlace.subscribe(function (oldValue) {
+			//出差详情(包含出发地点,到达地点等详细信息)
+			self.BeginDateAndStartPlace = ko.observable(entity.BeginDateAndStartPlace);
+			self.BeginDateAndStartPlace.subscribe(function (oldValue) {
 				//todo
-			}, self.StartPlace, "beforeChange");
-			self.StartPlace.subscribe(function (newValue) {
+			}, self.BeginDateAndStartPlace, "beforeChange");
+			self.BeginDateAndStartPlace.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -606,37 +606,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.StartPlace);
-			
-			//达到地点
-			self.ArrivePlace = ko.observable(entity.ArrivePlace);
-			self.ArrivePlace.subscribe(function (oldValue) {
-				//todo
-			}, self.ArrivePlace, "beforeChange");
-			self.ArrivePlace.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.ArrivePlace);
-			
-			//交通工具类型
-			self.TrafficType = ko.observable(entity.TrafficType);
-			self.TrafficType.subscribe(function (oldValue) {
-				//todo
-			}, self.TrafficType, "beforeChange");
-			self.TrafficType.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.TrafficType);
+			}, self.BeginDateAndStartPlace);
 			
 			//出差时长
 			self.TripHours = ko.observable(entity.TripHours);
