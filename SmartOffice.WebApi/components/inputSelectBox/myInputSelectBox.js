@@ -18,6 +18,13 @@ var myInputSelectBoxViewModel = function (params) {
 
     var oldValue = null;
 
+    self.isResetWidth = ko.observable(false);
+
+    //是否重新调整宽度
+    if (params.resetWidth) {
+        self.isResetWidth(true);
+    }
+
     //获取焦点
     self.myFocusIn = function () {
         oldValue = self.myBindFieldValue();

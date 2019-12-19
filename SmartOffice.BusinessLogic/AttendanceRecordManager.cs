@@ -10,6 +10,10 @@ using System.Threading.Tasks;
 using MagicBox.Log;
 using System.Data;
 using MagicBox.Models;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
+using SmartOffice.BusinessLogic.Common.OpenXMl;
+using System.Configuration;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -65,7 +69,7 @@ namespace SmartOffice.BusinessLogic
                 }
                 #region 查询组织架构下所有用户
                 List<User> listUser = new List<User>();
-                if (SelOrgType == "Organization")
+                if (SelOrgType == "Organization" || SelOrgType == "Department" || SelOrgType == "Branch")
                 {
                     var response = new UserManager().GetUserListForOrganization(SelOrgCode);
                     if (response.RecordCount > 0)
@@ -103,6 +107,18 @@ namespace SmartOffice.BusinessLogic
                 con1.Operation = emOperateSymbol.EQUAL;
                 con1.ConditionValue = Convert.ToDateTime(SelDate + "-01").ToString("yyyy-MM");
                 con1.Relationship = Relationship.AND;
+                foreach (var item in cri.Conditions)
+                {
+                    if (item.FieldName != "ARDate" && item.FieldName != "SelectOrgCode" && item.FieldName != "SelectOrgType" && item.FieldName != "SelectDate")
+                    {
+                        con1 = cri1.Conditions.New();
+                        con1.FieldName = item.FieldName;
+                        con1.Operation = item.Operation;
+                        con1.ConditionValue = item.ConditionValue;
+                        con1.Relationship = item.Relationship;
+                    }
+                }
+
                 if (listUser.Count == 0)
                 {
                     return new WebApiResponse() { RecordCount = 0, data = null };
@@ -348,5 +364,267 @@ namespace SmartOffice.BusinessLogic
             }
 
         }
+
+        /// <summary>
+        /// 保存列表
+        /// </summary>
+        /// <param name="EntityList">实体集合</param>
+        /// <param name="currentUserId">当前用户</param>
+        /// <returns></returns>
+        public WebApiResponse SaveList(IList<AttendanceRecord> EntityList, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                foreach (var entity in EntityList)
+                {
+                    var result = Save(entity, currentUserId, parser);
+                    if (result.RecordCount <= 0) throw new Exception(result.data.ToString());
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = EntityList.Count,
+                    data = EntityList
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+        }
+
+        /// <summary>
+        /// 发送用户确认
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="CurrentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse SendToUserConfirm(WebApiRequest request, int CurrentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            var SearchCriteria = Newtonsoft.Json.JsonConvert.DeserializeObject<UICriteria>(request.Parameter.ToString());
+            var cri = new Criteria();
+            MagicBoxSystemUtilities.CreateCriteria(cri, SearchCriteria);
+            var retList = parser.Search<AttendanceRecord>(cri);
+            if (!retList.ResultFlag)
+            {
+                throw new Exception("异常:" + retList.ResultMessage.ToString());
+            }
+            var EntityList = retList.BusinessObjects.ToList();
+            parser.BeginTransaction();
+            var index = 0;
+            try
+            {
+                foreach (var item in EntityList)
+                {
+                    if (item.IsSendToUser == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                    {
+                        continue;
+                    }
+                    item.UIStatus = Enumerator.emUIStatus.Modify;
+                    item.IsSendToUser = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    item.UpdatorId = CurrentUserId;
+                    item.UpdateDate = DateTime.Now;
+                    parser.Save<AttendanceRecord>(item);
+                    index++;
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw new Exception("异常:" + ex.Message.ToString());
+            }
+            return new WebApiResponse() { RecordCount = EntityList.Count, data = "已发送，发送成功:" + index + "条" };
+        }
+
+        /// <summary>
+        /// 批量导入考勤
+        /// </summary>
+        /// <param name="FileName">文件名</param>
+        /// <param name="CurrentUserId">当前用户Id</param>
+        /// <returns></returns>
+        public WebApiResponse SaveImport(string FileName, int CurrentUserId)
+        {
+            var List = this.ParserExcelData(FileName, CurrentUserId);
+            var parser = new BusinessObjectParser();
+            parser.BeginTransaction();
+            try
+            {
+                foreach (var item in List)
+                {
+                    parser.Save<AttendanceRecord>(item);
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw new Exception("异常:" + ex.Message.ToString());
+            }
+
+            return new WebApiResponse() { RecordCount = List.Count, data = "导入成功" };
+        }
+
+
+        public String GetImportTemplatePath()
+        {
+            return "";
+        }
+
+        #region 解析Excel
+        /// <summary>
+        /// 解析Excel
+        /// </summary>
+        /// <param name="strFileName"></param>
+        /// <param name="CurrentUserId"></param>
+        /// <returns></returns>
+        public List<AttendanceRecord> ParserExcelData(String strFileName, int CurrentUserId)
+        {
+
+            var _tab = new List<AttendanceRecord>();
+            #region 解析
+            using (SpreadsheetDocument doc = SpreadsheetDocument.Open(strFileName, false))
+            {
+                Sheet sheet1 = doc.WorkbookPart.Workbook.Descendants<Sheet>().First();
+                WorksheetPart wsp = (WorksheetPart)doc.WorkbookPart.GetPartById(sheet1.Id);
+                Worksheet wsheet = wsp.Worksheet;
+
+                #region 解析数据
+                foreach (Row row in wsheet.Descendants<Row>())
+                {
+                    //第一行是标题不解析，直接跳过
+                    if (row.RowIndex <= 1) continue;
+                    #region 解析列数据
+                    var impo = new AttendanceRecord();
+                    var rowNum = row.RowIndex.InnerText;
+                    #region 用户名称:Col-A
+                    var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                    var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    impo.UserName = BaseCode;
+                    #endregion
+                    #region 考勤年月:Col-B
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    if (string.IsNullOrEmpty(BaseCode))
+                    {
+                        throw new Exception("【客户】不能为空！行号：" + rowNum);
+                    }
+                    impo.ARDate = BaseCode;
+                    #endregion
+                    #region 请病假时:Col-C
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "C" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    if (string.IsNullOrEmpty(BaseCode))
+                    {
+                        throw new Exception("【项目名】不能为空！行号：" + rowNum);
+                    }
+                    impo.SickLeave = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 请事假值:Col-D
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "D" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    impo.PersonalLeave = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 旷工次数:Col-E
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "E" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    if (string.IsNullOrEmpty(BaseCode))
+                    {
+                        throw new Exception("【执行人】不能为空！行号：" + rowNum);
+                    }
+                    impo.Absence = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 迟到次数:Col-F
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "F" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    if (string.IsNullOrEmpty(BaseCode))
+                    {
+                        throw new Exception("【执行日期】不能为空！行号：" + rowNum);
+                    }
+                    impo.Late = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 早退次数:Col-G
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "G" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    if (string.IsNullOrEmpty(BaseCode))
+                    {
+                        throw new Exception("【微博/KOL】不能为空！行号：" + rowNum);
+                    }
+                    impo.Early = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 应勤天数:Col-H
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "H" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    impo.StandardAttendanceCount = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 实际天数:Col-I
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "I" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    if (string.IsNullOrEmpty(BaseCode))
+                    {
+                        throw new Exception("【平台】不能为空！行号：" + rowNum);
+                    }
+                    impo.ActualAttendanceCount = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 上班延时:Col-J
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "J" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    if (string.IsNullOrEmpty(BaseCode))
+                    {
+                        throw new Exception("【服务形式】不能为空！行号：" + rowNum);
+                    }
+                    impo.GExtraWorkHours = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 上餐次数:Col-K
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "K" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    impo.GExtraWorkMeal = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 周末加时:Col-L
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "L" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    impo.RExtraWorkHours = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 周餐次数:Col-M
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "M" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    impo.RExtraWorkMeal = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 法定加时:Col-N
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "N" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    impo.HExtraWorkHours = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 法餐次数:Col-O
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "O" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    impo.HExtraWorkMeal = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #region 餐补次数:Col-P
+                    ocell = row.Descendants<Cell>().Where(c => c.CellReference == "P" + row.RowIndex).FirstOrDefault();
+                    BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                    impo.Meals = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                    #endregion
+                    #endregion
+
+                    #region Not NULL 字段赋值
+                    impo.CreatorId = CurrentUserId;
+                    impo.CreateDate = DateTime.Now;
+                    impo.DataSourceFrom = Enumerator.emDataSourceFrom.A;
+                    impo.IsSendToUser = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    #endregion
+                    _tab.Add(impo);
+                }
+                #endregion
+            }
+            #endregion
+            return _tab;
+        }
+
+        #endregion
     }
 }

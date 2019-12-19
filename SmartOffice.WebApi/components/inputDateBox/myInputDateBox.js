@@ -16,6 +16,13 @@ var myInputDateBoxViewModel = function (params) {
     //字段描述
     self.myBindFieldName = params.bindTitle;
 
+    self.isResetWidth = ko.observable(false);
+
+    //是否重新调整宽度
+    if (params.resetWidth) {
+        self.isResetWidth(true);
+    }
+
     //规定日期选择(默认选择年月日)
     self.minView = ko.observable(2);
     self.startView = ko.observable(2);

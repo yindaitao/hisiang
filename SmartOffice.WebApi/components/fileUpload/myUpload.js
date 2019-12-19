@@ -25,11 +25,21 @@ var myFileUploadViewModel = function (params) {
         self.uploadPath = ko.observable(params.uploadPath);
     }
 
+    //上传按钮样式
+    self.btnClass = ko.observable('');
+    if (Common.Utilities.isEmpty(params.btnClass)) {
+        self.btnClass('btn-xs');
+    }
+    if (!Common.Utilities.isEmpty(params.btnClass)) {
+        self.btnClass(params.btnClass);
+    }
+
     //自动关闭上传窗体
     self.myAutoClosedUploadForm = ko.observable(params.autoClosedUploadForm);
 
     //是否一直显示按钮
     self.myAllwaysShow = ko.observable(params.allwaysShow === true ? true : false);
+
     //上传是否完成
     self.isComplated = ko.observable(false);
 
@@ -68,6 +78,9 @@ var myFileUploadViewModel = function (params) {
             //input框变化时
             input.change(function (event) {
                 try {
+                    //清除之前
+                    self.fileList([]);
+
                     var files = event.target.files;
                     for (var i = 0; i < files.length; i++) {
                         var file = files[i];
@@ -132,9 +145,9 @@ var myFileUploadViewModel = function (params) {
                 } else {
                     postURL = "api/Upload/PostFile";
                 }
-                //if (!Common.Utilities.isEmpty(self.uploadPath())) {
-                //    postURL = self.uploadPath();
-                //}
+                if (!Common.Utilities.isEmpty(self.uploadPath())) {
+                    postURL = self.uploadPath();
+                }
                 //自定义URL
                 if (params.uploadOptions && params.uploadOptions.url) {
                     postURL = params.uploadOptions.url;

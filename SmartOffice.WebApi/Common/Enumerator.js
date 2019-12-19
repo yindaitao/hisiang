@@ -409,9 +409,9 @@ var Enumerator = {
     ]),
     //数据来源
     emDataSourceFrom: ko.observableArray([
-        { Code: "A", Name: "考勤系统", },
-        { Code: "B", Name: "第三方系统（钉钉，微信等）", },
-        { Code: "C", Name: "线下导入数据", },
+        { Code: "A", Value: "A", Name: "考勤系统" },
+        { Code: "B", Value: "B", Name: "第三方系统（钉钉，微信等）" },
+        { Code: "C", Value: "C", Name: "线下导入数据" }
     ]),
-}
+};
 
