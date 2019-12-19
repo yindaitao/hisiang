@@ -115,6 +115,7 @@
     <Compile Include="PrintReportManager.cs" />
     <Compile Include="ScheduleManager.cs" />
     <Compile Include="TripManager.cs" />
+    <Compile Include="MagicBox.System\TempFileManager.cs" />
     <Compile Include="WMTemplateManager.cs" />
     <Compile Include="WorkRecordManager.cs" />
     <Compile Include="WriteOffForBorrowManager.cs" />

@@ -351,6 +351,8 @@
     <Compile Include="StaffContract\StaffContract.cs" />
     <Compile Include="StaffTransfer\IStaffTransfer.cs" />
     <Compile Include="StaffTransfer\StaffTransfer.cs" />
+    <Compile Include="MagicBox.System\TempFilePath\ITempFilePath.cs" />
+    <Compile Include="MagicBox.System\TempFilePath\TempFilePath.cs" />
     <Compile Include="Trip\ITrip.cs" />
     <Compile Include="Trip\ITripCompanion.cs" />
     <Compile Include="Trip\ITripCompanions.cs" />
