@@ -88,7 +88,7 @@
                                     <div class="input-class">
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-DocDate',
                                                        bindField:ExtraWork.BeginDate,bindTitle:'开始日期',
-                                                         bindSelectType:'Hour'">
+                                                         bindSelectType:'Minute'">
                                         </my-inputdatebox>
                                     </div>
                                 </div>
@@ -99,7 +99,7 @@
                                     <div class="input-class">
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
                                                        bindField:ExtraWork.EndDate,bindTitle:'结束日期',
-                                                         bindSelectType:'Hour'">
+                                                         bindSelectType:'Minute'">
                                         </my-inputdatebox>
                                     </div>
                                 </div>
@@ -119,17 +119,6 @@
                                 <div class="col-sm-3">
                                     <div class="input-class">
                                         <select class="form-control input-xs" data-bind="options:Enumerator.emExtraWorkDate,optionsText:'Name',optionsValue:'Code', value:ExtraWork.ExtraWorkHoursText" disabled></select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label">备注</label>
-                                </div>
-                                <div class="col-sm-11">
-                                    <div class="input-class">
-                                        <textarea class="form-control input-xs" rows="4" data-bind="value:ExtraWork.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
                                     </div>
                                 </div>
                             </div>

@@ -34,7 +34,8 @@ namespace SmartOffice.BusinessLogic
                 var content = $@"{GooutType}申请
 单据编号：{entity.DocEntry}
 单据类型：{GooutType}
-开始时间：{entity.BeginDate.ToString("yyyy-MM-dd")} 结束时间{entity.EndDate.ToString("yyyy-MM-dd")}
+开始时间：{entity.BeginDate.ToString("yyyy-MM-dd HH:mm:ss")} 
+结束时间：{entity.EndDate.ToString("yyyy-MM-dd HH:mm:ss")}
 {GooutType}时长：{entity.Hours}{GooutHoursText}
 {GooutType}事由：{entity.Cause}
 备注：{entity.Remarks}

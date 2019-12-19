@@ -144,6 +144,8 @@ var Enumerator = {
         { Code: "Other", Value: "O", Name: "部门费用", },
         { Code: "Internal", Value: "T", Name: "内部往来费用", },
         { Code: "BackupCash", Value: "B", Name: "备用金", },
+        { Code: "Vehicle", Value: "V", Name: "车辆费用", },
+        { Code: "Traffic", Value: "F", Name: "差旅费用", },
     ]),
 
     //金额数量管理

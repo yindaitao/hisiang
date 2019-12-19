@@ -96,7 +96,7 @@ define(['Enumerator', '/components/MagicBox/tree/js/tree.js'],
                 var Code = line.Code();
 
 
-                debugger
+                //debugger
                 line.Activated("No");
                 line.UIStatus("Modify");
 
