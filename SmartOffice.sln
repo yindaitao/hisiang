@@ -37,6 +37,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DataStructures", "DataStruc
 		DataStructures\RecruitRequest.xml = DataStructures\RecruitRequest.xml
 		DataStructures\ReimbursementType.xml = DataStructures\ReimbursementType.xml
 		DataStructures\Role.xml = DataStructures\Role.xml
+		DataStructures\TempFilePath.xml = DataStructures\TempFilePath.xml
 		DataStructures\Vat.xml = DataStructures\Vat.xml
 		DataStructures\VehicleManagement.xml = DataStructures\VehicleManagement.xml
 	EndProjectSection

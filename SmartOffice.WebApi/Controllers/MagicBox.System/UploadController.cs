@@ -1,4 +1,6 @@
-﻿using MagicBox.Log;
+﻿using MagicBox.Core;
+using MagicBox.Log;
+using MagicBox.Models;
 using MagicBox.WebApi;
 using Newtonsoft.Json;
 using System;
@@ -6,6 +8,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -22,6 +25,99 @@ namespace MagicBox.Controllers
     [Authorize]
     public class UploadController : ApiController
     {
+        /// <summary>
+        /// 匿名上传文件
+        /// </summary>
+        /// <returns></returns>
+        [Zip]
+        [HttpPost]
+        [AllowAnonymous]
+        [Route("api/Upload/File")]
+        public async Task<HttpResponseMessage> AnonymousFile()
+        {
+            #region check
+            var code = System.Web.HttpContext.Current.Request.QueryString["code"];
+            if (string.IsNullOrEmpty(code))
+            {
+                throw new HttpResponseException(HttpStatusCode.NotFound);
+            }
+
+            //检查code值是否在数据库中存在
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "Code";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = code;
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<ITempFilePath>(cri);
+            if (result.ResultFlag == false)
+            {
+                throw new HttpResponseException(new HttpResponseMessage
+                {
+                    StatusCode = HttpStatusCode.NotFound,
+                    Content = new StringContent(result.ResultMessage)
+                });
+            }
+            var tfp = result.BusinessObjects.FirstOrDefault();
+            if (tfp == null)
+            {
+                throw new HttpResponseException(new HttpResponseMessage
+                {
+                    StatusCode = HttpStatusCode.NotFound,
+                    Content = new StringContent("临时文件不存在")
+                });
+            }
+
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+            //文件存放的地址
+            string filePath = ConfigurationManager.AppSettings["files"].ToString();
+            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
+            var provider = new MyStreamProvider(filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                var uploadFiles = new List<uploadFile>();
+                // This illustrates how to get the file names for uploaded files.
+                for (int i = 0; i < provider.FileData.Count; i++)
+                {
+                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
+                    string fileName = file.LocalFileName;
+
+                    var fileInfo = new FileInfo(file.LocalFileName);
+                    var varPath = urlconvertor(fileInfo.FullName);
+                    uploadFiles.Add(new uploadFile
+                    {
+                        filePath = varPath,//fileInfo.FullName,
+                        fileSize = fileInfo.Length,
+                        rawFileName = file.OldFileName,
+                        newFileName = fileInfo.Name
+                    });
+
+                }
+                #region 保存文件路径到临时文件
+                tfp.FilePath = uploadFiles[0].filePath;
+                tfp.FileName = uploadFiles[0].rawFileName;
+                var resultSave = parser.Save<ITempFilePath>(tfp);
+                #endregion
+                return new HttpResponseMessage()
+                {
+                    Content = new StringContent(Newtonsoft.Json.JsonConvert.SerializeObject(uploadFiles))
+                };
+            }
+            catch (Exception e)
+            {
+                Logger.Writer(e);
+                return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, e);
+            }
+        }
+
         [Zip]
         [HttpPost]
         [Route("api/Upload/PostFile")]

@@ -249,9 +249,31 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("ApproveNoteEntry"); }
             set { this.SetPropertyValue<System.Int32?>("ApproveNoteEntry", value); }
         }
-
+        
         /// <summary>
-        /// 出差详情
+        /// 出发时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "BeginDate", DbType = typeof(DateTime))]
+        public System.DateTime BeginDate
+        {
+            get { return this.GetPropertyValue<System.DateTime>("BeginDate"); }
+            set { this.SetPropertyValue<System.DateTime>("BeginDate", value); }
+        }
+        
+        /// <summary>
+        /// 到达时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "EndDate", DbType = typeof(DateTime))]
+        public System.DateTime EndDate
+        {
+            get { return this.GetPropertyValue<System.DateTime>("EndDate"); }
+            set { this.SetPropertyValue<System.DateTime>("EndDate", value); }
+        }
+        
+        /// <summary>
+        /// 出差详情(包含出发地点,到达地点等详细信息)
         /// </summary>
         [PropertyMapping(FieldName = "BeginDateAndStartPlace", DbType = typeof(String))]
         public System.String BeginDateAndStartPlace
@@ -259,7 +281,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("BeginDateAndStartPlace"); }
             set { this.SetPropertyValue<System.String>("BeginDateAndStartPlace", value); }
         }
-
+        
         /// <summary>
         /// 出差时长
         /// </summary>

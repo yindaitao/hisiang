@@ -304,6 +304,11 @@
     <Content Include="MagicBox.System\Report\html\Report.html" />
     <Content Include="MagicBox.System\Report\js\Report.js" />
     <Content Include="Platform\QRCode.html" />
+    <Content Include="plugins\qrcode\qrcode.js" />
+    <Content Include="plugins\qrcode\qrcode.min.js" />
+    <Content Include="publicPage\qrcode.html" />
+    <Content Include="publicPage\uploader.html" />
+    <Content Include="publicPage\uploader.js" />
     <Content Include="Scripts\toastr\toastr.css" />
     <Content Include="Scripts\toastr\toastr.min.css" />
     <Content Include="Scripts\toastr\toastr.min.js" />
@@ -812,7 +817,7 @@
     <Compile Include="Controllers\AttendanceRecordController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\JournalEntryController.cs" />
-    <Compile Include="Controllers\CommonController.cs" />
+    <Compile Include="Controllers\MagicBox.System\TempFileController.cs" />
     <Compile Include="Controllers\CollectionRequestController.cs" />
     <Compile Include="Controllers\CollectionController.cs" />
     <Compile Include="Controllers\PaymentController.cs" />

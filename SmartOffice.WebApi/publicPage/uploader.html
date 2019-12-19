@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>请选择发票文件</title>
+    <link href="../Content/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container">
+        <div class="center-block text-center" data-bind="if:fileList().length<=0">
+            <button class="btn btn-info btn-lg active" id="selectFiles" style="
+    margin-top: 50%;
+">
+                请选择要上传的文件
+            </button>
+            <input type="file" multiple style="display:none" />
+        </div>
+        <div class="center-block" data-bind="if:fileList().length>0" style="margin-top:40%;">
+            <div class="panel-group" data-bind="foreach:fileList">
+                <div class="panel-group">
+                    <div class="row">
+                        <div class="col-md-10">
+                            <span class="label label-info" data-bind="text:fileName"></span>
+                        </div>
+                        <div class="col-md-2">
+                            <span class="label label-default" data-bind="text:uploadSize()+' / '+fileSize"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="progress">
+                                <div class="progress-bar"
+                                     role="progressbar"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100"
+                                     style="min-width: 2em;"
+                                     data-bind="attr:{'aria-valuenow':rate},text:progressbarValue,style:{width:progressbarValue}">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body text-center">
+                <div data-bind="if:isComplated()===false">
+                    <button class="btn btn-primary" data-bind="click:upload">开始上传</button>
+                    <button class="btn btn-default" data-bind="click:cancel">取消</button>
+                </div>
+                <div data-bind="if:isComplated()===true">
+                    <button class="btn btn-success btn-block" data-bind="click:complated">上传成功</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../Scripts/jquery-2.2.4.min.js"></script>
+    <script src="../Scripts/bootstrap.min.js"></script>
+    <script src="../Scripts/knockout-3.4.2.js"></script>
+    <script src="uploader.js"></script>
+</body>
+</html>

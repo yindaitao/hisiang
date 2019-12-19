@@ -96,17 +96,21 @@ define(['Enumerator', 'ExtraWorkModel'],
                                 self.getInitialize();
                                 var endTime = self.ExtraWork.EndDate();
                                 var startTime = self.ExtraWork.BeginDate();
+                                endTime = endTime + ':00:00';
+                                startTime = startTime + ':00:00';
+                                endTime = endTime.replace(/-/g, '/');
+                                var time2 = new Date(endTime);
+                                time2 = time2.getTime();
+                                startTime = startTime.replace(/-/g, '/');
+                                var time1 = new Date(startTime);
+                                time1 = time1.getTime();
+                                if (time1>time2) {
+                                    self.ExtraWork.Hours(0);
+                                    self.ExtraWork.EndDate("");
+                                }
                                 if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
                                     if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
                                         if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
-                                            endTime = endTime + ':00:00';
-                                            startTime = startTime + ':00:00';
-                                            endTime = endTime.replace(/-/g, '/');
-                                            var time2 = new Date(endTime);
-                                            time2 = time2.getTime();
-                                            startTime = startTime.replace(/-/g, '/');
-                                            var time1 = new Date(startTime);
-                                            time1 = time1.getTime();
                                             var endDate1 = endTime.slice(0,10) + " " + self.SecondOffTime();
                                             endDate1 = endDate1.replace(/-/g, '/');
                                             var Etime = new Date(endDate1);
@@ -149,10 +153,6 @@ define(['Enumerator', 'ExtraWorkModel'],
                                                         self.ExtraWork.Hours((endTime.slice(11, 13) - startTime.slice(11, 13)).toFixed(2));
                                                     }
                                                 }
-                                            }
-                                            if (self.ExtraWork.Hours() < 0) {
-                                                self.ExtraWork.Hours(0);
-                                                self.ExtraWork.EndDate("");
                                             }
                                         } else {
                                             self.ExtraWork.BeginDate("");

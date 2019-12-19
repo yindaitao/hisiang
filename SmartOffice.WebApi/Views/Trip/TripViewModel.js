@@ -84,42 +84,28 @@ define(['Enumerator', 'TripModel'],
                         }
                     });
                     {
-                        ////计算时长
-                        //ko.computed(function () {
-                        //    if (!Common.Utilities.isEmpty(self.Trip.EndDate()) && !Common.Utilities.isEmpty(self.Trip.BeginDate())) {
-                        //        var endTime = self.Trip.EndDate();
-                        //        var startTime = self.Trip.BeginDate();
-                        //        endTime = endTime + ' 00:00:00';
-                        //        startTime = startTime + ' 00:00:00';
-                        //        endTime = endTime.replace(/-/g, '/');
-                        //        var time2 = new Date(endTime);
-                        //        time2 = time2.getTime();
-                        //        startTime = startTime.replace(/-/g, '/');
-                        //        var time1 = new Date(startTime);
-                        //        time1 = time1.getTime();
-                        //        self.Trip.BeginDate.subscribe(function (oldValue) {
-                        //            //todo
-                        //        }, self.Trip.BeginDate, "beforeChange");
-                        //        self.Trip.BeginDate.subscribe(function (newValue) {
-                        //            if (!Common.Utilities.isEmpty(self.Trip.EndDate()) && time2 < time1) {
-                        //                self.Trip.EndDate("");
-                        //            }
-                        //        }, self.Trip.BeginDate);
-                        //        self.Trip.EndDate.subscribe(function (oldValue) {
-                        //            //todo
-                        //        }, self.Trip.EndDate, "beforeChange");
-                        //        self.Trip.EndDate.subscribe(function (newValue) {
-                        //            if (!Common.Utilities.isEmpty(self.Trip.BeginDate()) && time2 < time1) {
-                        //                self.Trip.EndDate("");
-                        //            }
-                        //        }, self.Trip.EndDate);
-                        //        var endTimeD = parseInt(endTime.slice(8, 10));
-                        //        var BeginTimeD = parseInt(startTime.slice(8, 10));
-                        //        self.Trip.TripHours(endTimeD - BeginTimeD);
-                        //        console.log("Day Day Day");
-                        //        console.log(self.Trip.TripHours());
-                        //    }
-                        //});
+                        //计算时长
+                        ko.computed(function () {
+                            if (!Common.Utilities.isEmpty(self.Trip.EndDate()) && !Common.Utilities.isEmpty(self.Trip.BeginDate())) {
+                                var endTime = self.Trip.EndDate();
+                                var startTime = self.Trip.BeginDate();
+                                endTime = endTime + ' 00:00:00';
+                                startTime = startTime + ' 00:00:00';
+                                endTime = endTime.replace(/-/g, '/');
+                                var time2 = new Date(endTime);
+                                time2 = time2.getTime();
+                                startTime = startTime.replace(/-/g, '/');
+                                var time1 = new Date(startTime);
+                                time1 = time1.getTime();
+                                if (time1 > time2) {
+                                    self.Trip.EndDate("");
+                                    self.Trip.TripHours(0);
+                                }
+                                var endTimeD = parseInt(endTime.slice(8, 10));
+                                var BeginTimeD = parseInt(startTime.slice(8, 10));
+                                self.Trip.TripHours(endTimeD - BeginTimeD);
+                            }
+                        });
                     }
                     self.TripCompanionGridView.initializer({
                         objectName: "TripCompanionGridView",
@@ -253,18 +239,6 @@ define(['Enumerator', 'TripModel'],
                         }
                         if (Common.Utilities.isEmpty(self.Trip.EndDate())) {
                             app.message("请输选择到达时间");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Trip.StartPlace())) {
-                            app.message("请输入出发地点");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Trip.ArrivePlace())) {
-                            app.message("请输入达到地点");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Trip.TrafficType())) {
-                            app.message("请选择交通工具");
                             return false;
                         }
                         //子对象删除行处理

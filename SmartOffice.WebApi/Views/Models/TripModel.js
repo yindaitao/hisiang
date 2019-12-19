@@ -112,22 +112,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-            }, self.Remarks);
-
-            //出差详情
-            self.BeginDateAndStartPlace = ko.observable(entity.BeginDateAndStartPlace);
-            self.BeginDateAndStartPlace.subscribe(function (oldValue) {
-                //todo
-            }, self.BeginDateAndStartPlace, "beforeChange");
-            self.BeginDateAndStartPlace.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.BeginDateAndStartPlace);
+			}, self.Remarks);
 			
 			//行状态
 			self.LineStatus = ko.observable(entity.LineStatus);
@@ -577,6 +562,51 @@ define([], function () {
 					}
 				}
 			}, self.ApproveNoteEntry);
+			
+			//出发时间
+			self.BeginDate = ko.observable(entity.BeginDate);
+			self.BeginDate.subscribe(function (oldValue) {
+				//todo
+			}, self.BeginDate, "beforeChange");
+			self.BeginDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BeginDate);
+			
+			//到达时间
+			self.EndDate = ko.observable(entity.EndDate);
+			self.EndDate.subscribe(function (oldValue) {
+				//todo
+			}, self.EndDate, "beforeChange");
+			self.EndDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EndDate);
+			
+			//出差详情(包含出发地点,到达地点等详细信息)
+			self.BeginDateAndStartPlace = ko.observable(entity.BeginDateAndStartPlace);
+			self.BeginDateAndStartPlace.subscribe(function (oldValue) {
+				//todo
+			}, self.BeginDateAndStartPlace, "beforeChange");
+			self.BeginDateAndStartPlace.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BeginDateAndStartPlace);
 			
 			//出差时长
 			self.TripHours = ko.observable(entity.TripHours);
