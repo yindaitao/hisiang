@@ -150,7 +150,7 @@ define(['Enumerator', 'ExtraWorkModel'],
                                                         } else if (endTime.slice(11, 13) >= SecondOffTime) {
                                                             self.ExtraWork.Hours((endTime.slice(11, 13) - SecondOffTime + endTimeM / 60).toFixed(2));
                                                         }
-                                                    } else if (FirstOnTime >= SecondOffTime) {
+                                                    } else if (startTime.slice(11, 13) >= SecondOffTime) {
                                                         self.ExtraWork.Hours((endTime.slice(11, 13) - startTime.slice(11, 13) + (endTimeM - BeginTimeM) / 60).toFixed(2));
                                                     }
                                                 }

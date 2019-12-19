@@ -26,7 +26,6 @@
                                         <tr>
                                             <th width="30">#</th>
                                             <th width="60" data-field="DocEntry">单号</th>
-                                            <th width="80" data-field="ExtraWorkType" data-emtype="Yes" data-emname="emExtraWorkType">加班类型</th>
                                             <th width="150" data-field="Cause">加班事由</th>
                                             <th width="100" data-field="Creator">创建人</th>
                                             <th width="100" data-field="BeginDate">开始时间</th>
@@ -46,10 +45,6 @@
                                             <td width="30" data-bind="text:$index()+1"></td>
                                             <td width="60">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
-                                            </td>
-                                            <td width="80">
-                                                <select disabled class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emExtraWorkType,optionsText:'Name',optionsValue:'Code',value:ExtraWorkType" />
                                             </td>
                                             <td width="150" data-bind="text:Cause"></td>
                                             <td width="100" data-bind="text:Creator"></td>
