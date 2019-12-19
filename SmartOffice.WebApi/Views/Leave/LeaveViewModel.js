@@ -363,8 +363,8 @@ define(['Enumerator', 'LeaveModel'],
                             return false;
                         }
                         if (self.Leave.LeaveHoursText === 'Hour') {
-                            self.Leave.EndDate(self.Leave.EndDate() + ' 00:00:00');
-                            self.Leave.BeginDate(self.Leave.BeginDate() + ' 00:00:00');
+                            self.Leave.EndDate(self.Leave.EndDate() + ':00:00');
+                            self.Leave.BeginDate(self.Leave.BeginDate() + ':00:00');
                         } else if (self.Leave.LeaveHoursText === 'Day') {
                             self.Leave.EndDate(self.Leave.EndDate() + ' 00:00:00');
                             self.Leave.BeginDate(self.Leave.BeginDate() + ' 00:00:00');
