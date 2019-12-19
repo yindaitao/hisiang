@@ -175,6 +175,9 @@ define(['Enumerator', 'ExtraWorkModel'],
                                     app.message("只能申请一天");
                                     return;
                                 }
+
+                                self.ExtraWork.EndDate(self.ExtraWork.EndDate() + ':00:00');
+                                self.ExtraWork.BeginDate(self.ExtraWork.BeginDate() + ':00:00');
                             }
                         });
                     }
@@ -335,8 +338,6 @@ define(['Enumerator', 'ExtraWorkModel'],
                             app.message("请输入加班事由");
                             return false;
                         }
-                        self.ExtraWork.EndDate(self.ExtraWork.EndDate() + ':00:00');
-                        self.ExtraWork.BeginDate(self.ExtraWork.BeginDate() + ':00:00');
                         self.ExtraWork.Canceled("No");
                         Common.Utilities.ajax("api/ExtraWork/Save", ko.toJSON(self.ExtraWork),
                             //执行成功

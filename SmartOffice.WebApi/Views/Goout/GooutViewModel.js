@@ -92,6 +92,8 @@ define(['Enumerator', 'GooutModel'],
                                             if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
                                                 endTime = endTime + ':00:00';
                                                 startTime = startTime + ':00:00';
+                                                self.Goout.EndDate(self.Goout.EndDate() + ':00:00');
+                                                self.Goout.BeginDate(self.Goout.BeginDate() + ':00:00');
                                             } else {
                                                 self.Goout.BeginDate("");
                                                 self.Goout.EndDate("");
@@ -333,21 +335,6 @@ define(['Enumerator', 'GooutModel'],
                         if (Common.Utilities.isEmpty(self.Goout.Cause())) {
                             app.message("请输入外出事由");
                             return false;
-                        }
-                        if (self.Goout.GooutHoursText() === 'Hour') {
-                            self.Goout.EndDate(self.Goout.EndDate() + ':00:00');
-                            self.Goout.BeginDate(self.Goout.BeginDate() + ':00:00');
-                            console.log(self.Goout.EndDate());
-                            console.log(self.Goout.BeginDate());
-                        } else if (self.Goout.GooutHoursText === 'Day') {
-                            self.Goout.EndDate(self.Goout.EndDate() + ' 00:00:00');
-                            self.Goout.BeginDate(self.Goout.BeginDate() + ' 00:00:00');
-                        } else if (self.Goout.GooutHoursText() === 'Week') {
-                            self.Goout.EndDate(self.Goout.EndDate() + ' 00:00:00');
-                            self.Goout.BeginDate(self.Goout.BeginDate() + ' 00:00:00');
-                        } else if (self.Goout.GooutHoursText() === 'Month') {
-                            self.Goout.EndDate(self.Goout.EndDate() + '-01 00:00:00');
-                            self.Goout.BeginDate(self.Goout.BeginDate() + '-01 00:00:00');
                         }
                         self.Goout.Canceled("No");
                         Common.Utilities.ajax("api/Goout/Save", ko.toJSON(self.Goout),

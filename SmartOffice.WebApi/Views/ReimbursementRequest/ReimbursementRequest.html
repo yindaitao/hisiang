@@ -118,7 +118,7 @@
                                                         data-bind="options:Enumerator.emShareType
                                                                 ,optionsText:'Name',optionsValue:'Code'
                                                                 ,value:ReimbursementRequest.ShareType
-                                                                ,optionsCaption:'请选择'" />
+                                                                ,optionsCaption:'请选择',enable:ReimbursementRequest.ReimbursementType()!=='Other'" />
                                             </div>
                                         </div>
                                     </div>
@@ -532,7 +532,7 @@
                                                     </tbody>
                                                     <tfoot>
                                                         <tr>
-                                                            <td colspan="3"></td>
+                                                            <td colspan="4"></td>
                                                             <td data-bind="text:sum.qtyTotal"></td>
                                                             <td data-bind="text:sum.amountTotal"></td>
                                                             <td></td>
