@@ -87,7 +87,6 @@
         </ValidDataType>
       </Field>
 
-
       <Field Name="ExtraWorkTotalMeal" Description="加班费用合计" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       
       <Field Name="SelectType" Description="选择查询类型[1:汇总,2:明细]" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsVirtual="Yes"/>

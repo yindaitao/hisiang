@@ -1,7 +1,6 @@
 ﻿define();
 var myButtonFileViewModel = function (params) {
     var self = this;
-
     self.modelId = params.element;
 
     //是否可用
@@ -21,6 +20,7 @@ var myButtonFileViewModel = function (params) {
             //input框变化时
             input.change(function (event) {
                 try {
+
                     var files = event.target.files;
                     if (params.successCallback) params.successCallback(files, self.gridViewId());
                 }

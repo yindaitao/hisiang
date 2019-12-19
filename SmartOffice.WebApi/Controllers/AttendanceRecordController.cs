@@ -5,6 +5,14 @@ using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Web.Http;
+using System.Threading.Tasks;
+using System.Net.Http;
+using System.Net;
+using System.Configuration;
+using System.Web;
+using MagicBox.Controllers;
+using static MagicBox.Controllers.UploadController;
+using System.IO;
 
 namespace SmartOffice.Controllers
 {
@@ -14,6 +22,72 @@ namespace SmartOffice.Controllers
     [Authorize]
     public class AttendanceRecordController : ApiControllerManager
     {
+        /// <summary>
+        /// 考勤表导入
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/PostFileCheckUserInfo")]
+        public async Task<WebApiResponse> PostFileCheckUserInfo()
+        {
+            #region check
+            // Check if the request contains multipart/form-data.
+            if (Request.Content.IsMimeMultipartContent() == false)
+            {
+                throw new HttpResponseException(HttpStatusCode.UnsupportedMediaType);
+            }
+            #endregion
+            //文件存放的地址
+            string filePath = ConfigurationManager.AppSettings["files"].ToString();
+            filePath = HttpContext.Current.Request.PhysicalApplicationPath + filePath;
+            var provider = new MyStreamProvider(filePath);
+            try
+            {
+                // Read the form data and return an async task.
+                await Request.Content.ReadAsMultipartAsync(provider);
+
+                var uploadFiles = new List<uploadFile>();
+
+                // This illustrates how to get the file names for uploaded files.
+                for (int i = 0; i < provider.FileData.Count; i++)
+                {
+                    var file = new MyMultipartFileData(provider.FileData[i].Headers, provider.FileData[i].LocalFileName);
+                    string fileName = file.LocalFileName;
+
+                    var fileInfo = new FileInfo(file.LocalFileName);
+                    var varPath = urlconvertor(fileInfo.FullName);
+                    uploadFiles.Add(new uploadFile
+                    {
+                        filePath = varPath,//fileInfo.FullName,
+                        fileSize = fileInfo.Length,
+                        rawFileName = file.OldFileName,
+                        newFileName = fileInfo.Name
+                    });
+                    var manager = new ReimbursementRequestManager();
+                    var list = "上传成功了";// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
+                    return new WebApiResponse()
+                    {
+                        RecordCount = 1,
+                        data = list
+                    };
+
+                }
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = null
+                };
+            }
+            catch (Exception e)
+            {
+                //throw new MyHttpException(e);
+                return new WebApiResponse()
+                {
+                    RecordCount = 0,
+                    data = e.Message
+                };
+            }
+        }
 
         /// <summary>
         /// 获取单据下一个编号
@@ -34,6 +108,43 @@ namespace SmartOffice.Controllers
             }
         }
 
+        /// <summary>
+        /// 获取批量导入模板下载地址
+        /// </summary>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/GetImportTemplatePath")]
+        public string GetImportTemplatePath()
+        {
+            try
+            {
+                return Request.RequestUri.Scheme + "://" + Request.RequestUri.Host + ":" + Request.RequestUri.Port + "/template/考勤表模板.xlsx";
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/GetRecordsArr")]
+        public WebApiResponse GetRecordsArr(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new AttendanceRecordManager();
+                return manager.GetRecords(request);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
 
         /// <summary>
         /// 获取数据
@@ -115,5 +226,55 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
+
+        /// <summary>
+        /// 保存数组
+        /// </summary>
+        /// <param name="EntityList">实体集合</param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/SaveList")]
+        public WebApiResponse SaveList(IList<AttendanceRecord> EntityList)
+        {
+            try
+            {
+                var manager = new AttendanceRecordManager();
+                return manager.SaveList(EntityList, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 发送用户确认
+        /// </summary>
+        /// <param name="EntityList">发送用户确认</param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/SendToUserConfirm")]
+        public WebApiResponse SendToUserConfirm(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new AttendanceRecordManager();
+                return manager.SendToUserConfirm(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        #region MyRegion
+        private string urlconvertor(string imagesurl1)
+        {
+            string tmpRootDir = HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
+            string imagesurl2 = imagesurl1.Replace(tmpRootDir, ""); //转换成相对路径
+            imagesurl2 = imagesurl2.Replace(@"\", @"/");
+            return imagesurl2;
+        }
+        #endregion
     }
 }
