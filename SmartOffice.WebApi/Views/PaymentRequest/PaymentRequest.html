@@ -107,7 +107,7 @@
                                                         data-bind="options:Enumerator.emShareType
                                                                 ,optionsText:'Name',optionsValue:'Code'
                                                                 ,value:PaymentRequest.ShareType
-                                                                ,optionsCaption:'请选择'" />
+                                                                ,optionsCaption:'请选择',enable:PaymentRequest.ReimbursementType()!=='Other'" />
                                             </div>
                                         </div>
                                     </div>
