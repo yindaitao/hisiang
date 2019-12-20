@@ -39,6 +39,8 @@ define(['Enumerator', 'GooutModel'],
                 try {
                     app.loading(false);
                     self.getSchedule();
+                    self.getHolidaySchedule();
+                    self.getInitialize();
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
@@ -271,27 +273,35 @@ define(['Enumerator', 'GooutModel'],
                                         var SecondOffTime = self.SecondOffTime();
                                         FirstOnTime = FirstOnTime.slice(0, 2);
                                         SecondOffTime = SecondOffTime.slice(0, 2);
-                                        if (startTime.slice(11, 13) < FirstOnTime && endTime.slice(11, 13) < FirstOnTime) {
-                                            app.message("当前时间不是上班时间，不需要申请外出");
-                                            self.Goout.Hours(0);
-                                            return;
-                                        }
-                                        // 开始时间小于18点
-                                        if (startTime.slice(11, 13) < SecondOffTime) {
-                                            // 结束时间大于8点
-                                            if (endTime.slice(11, 13) > FirstOnTime) {
+                                        // 开始时间小于8点
+                                        if (startTime.slice(11, 13) <= FirstOnTime) {
+                                            if (endTime.slice(11, 13) <= FirstOnTime) {
+                                                app.message("当前时间不是上班时间，不需要申请外出");
+                                                self.Goout.Hours(0);
+                                                return;
+                                            } else if (endTime.slice(11, 13) > FirstOnTime && endTime.slice(11, 13) < SecondOffTime) {
                                                 self.Goout.Hours((endTime.slice(11, 13) - FirstOnTime + endTimeM / 60).toFixed(2));
                                                 return;
                                             } else if (endTime.slice(11, 13) >= SecondOffTime) {
-                                                self.Goout.Hours((SecondOffTime - startTime.slice(11, 13) + BeginTimeM / 60).toFixed(2));
+                                                self.Goout.Hours(self.InitializeDay());
+                                                console.log(self.Goout.Hours());
+                                                return;
+                                            }
+                                        } else if (startTime.slice(11, 13) > FirstOnTime) {
+                                            if (endTime.slice(11, 13) > FirstOnTime) {
+                                                if (endTime.slice(11, 13) < SecondOffTime) {
+                                                    self.Goout.Hours((endTime.slice(11, 13) - startTime.slice(11, 13) + (endTimeM - BeginTimeM) / 60).toFixed(2));
+                                                    return;
+                                                } else if (endTime.slice(11, 13) >= SecondOffTime) {
+                                                    self.Goout.Hours((SecondOffTime - startTime.slice(11, 13) - BeginTimeM / 60).toFixed(2));
+                                                    return;
+                                                }
+                                            } else if (endTime.slice(11, 13) >= SecondOffTime && endTime.slice(11, 13) < SecondOffTime) {
+                                                self.Goout.Hours((SecondOffTime - startTime.slice(11, 13) - BeginTimeM / 60).toFixed(2));
                                                 return;
                                             }
                                         } else if (startTime.slice(11, 13) >= SecondOffTime) {
                                             app.message("当前时间不是上班时间，不需要申请外出");
-                                            self.Goout.Hours(0);
-                                            return;
-                                        } else if (startTime.slice(11, 13) <= FirstOnTime && endTime.slice(11, 13) >= SecondOffTime) {
-                                            self.Goout.Hours(self.InitializeDay());
                                             self.Goout.Hours(0);
                                             return;
                                         }
@@ -322,10 +332,9 @@ define(['Enumerator', 'GooutModel'],
                         self.Goout.Hours(0);
                         self.Goout.EndDate("");
                     }
-                    if (self.Goout.Hours() > 8) {
-                        self.Goout.Hours(8);
+                    if (self.Goout.Hours() > self.InitializeDay()) {
+                        self.Goout.Hours(self.InitializeDay());
                     }
-                    self.Goout.Hours(endTimeH - BeginTimeH);
                     return;
                 } else if (self.Goout.GooutHoursText() === 'Day') {
                     var endTimeD = parseInt(endTime.slice(8, 10));

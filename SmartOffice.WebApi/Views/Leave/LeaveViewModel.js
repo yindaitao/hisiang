@@ -44,11 +44,15 @@ define(['Enumerator', 'LeaveModel'],
 
             // 系统初始化表里的每天工作时长
             self.InitializeDay = ko.observable();
+            self.HolidayScheduleList = ko.observableArray();
 
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     app.loading(false);
+                    self.getSchedule();
+                    self.getHolidaySchedule();
+                    self.getInitialize();
                     //初始化数据
                     {
                         var flagData = ko.observable(false);
@@ -279,27 +283,35 @@ define(['Enumerator', 'LeaveModel'],
                                         var SecondOffTime = self.SecondOffTime();
                                         FirstOnTime = FirstOnTime.slice(0, 2);
                                         SecondOffTime = SecondOffTime.slice(0, 2);
-                                        if (startTime.slice(11, 13) < FirstOnTime && endTime.slice(11, 13) < FirstOnTime) {
-                                            app.message("当前时间不是上班时间，不需要请假");
-                                            self.Leave.LeaveHours(0);
-                                            return;
-                                        }
-                                        // 开始时间小于18点
-                                        if (startTime.slice(11, 13) < SecondOffTime) {
-                                            // 结束时间大于8点
-                                            if (endTime.slice(11, 13) > FirstOnTime) {
+                                        // 开始时间小于8点
+                                        if (startTime.slice(11, 13) <= FirstOnTime) {
+                                            if (endTime.slice(11, 13) <= FirstOnTime) {
+                                                app.message("当前时间不是上班时间，不需要请假");
+                                                self.Leave.LeaveHours(0);
+                                                return;
+                                            } else if (endTime.slice(11, 13) > FirstOnTime && endTime.slice(11, 13) < SecondOffTime) {
                                                 self.Leave.LeaveHours((endTime.slice(11, 13) - FirstOnTime + endTimeM / 60).toFixed(2));
                                                 return;
                                             } else if (endTime.slice(11, 13) >= SecondOffTime) {
-                                                self.Leave.LeaveHours((SecondOffTime - startTime.slice(11, 13) + BeginTimeM / 60).toFixed(2));
+                                                self.Leave.LeaveHours(self.InitializeDay());
+                                                console.log(self.Leave.LeaveHours());
+                                                return;
+                                            }
+                                        } else if (startTime.slice(11, 13) > FirstOnTime) {
+                                            if (endTime.slice(11, 13) > FirstOnTime) {
+                                                if (endTime.slice(11, 13) < SecondOffTime) {
+                                                    self.Leave.LeaveHours((endTime.slice(11, 13) - startTime.slice(11, 13) + (endTimeM - BeginTimeM) / 60).toFixed(2));
+                                                    return;
+                                                } else if (endTime.slice(11, 13) >= SecondOffTime) {
+                                                    self.Leave.LeaveHours((SecondOffTime - startTime.slice(11, 13) - BeginTimeM / 60).toFixed(2));
+                                                    return;
+                                                }
+                                            } else if (endTime.slice(11, 13) >= SecondOffTime && endTime.slice(11, 13) < SecondOffTime) {
+                                                self.Leave.LeaveHours((SecondOffTime - startTime.slice(11, 13) - BeginTimeM / 60).toFixed(2));
                                                 return;
                                             }
                                         } else if (startTime.slice(11, 13) >= SecondOffTime) {
                                             app.message("当前时间不是上班时间，不需要请假");
-                                            self.Leave.LeaveHours(0);
-                                            return;
-                                        } else if (startTime.slice(11, 13) <= FirstOnTime && endTime.slice(11, 13) >= SecondOffTime) {
-                                            self.Leave.LeaveHours(self.InitializeDay());
                                             self.Leave.LeaveHours(0);
                                             return;
                                         }
@@ -330,10 +342,9 @@ define(['Enumerator', 'LeaveModel'],
                         self.Leave.LeaveHours(0);
                         self.Leave.EndDate("");
                     }
-                    if (self.Leave.LeaveHours()>8) {
-                        self.Leave.LeaveHours(8);
+                    if (self.Leave.LeaveHours() > self.InitializeDay()) {
+                        self.Leave.LeaveHours(self.InitializeDay());
                     }
-                    self.Goout.Hours(endTimeH - BeginTimeH);
                     return;
                 } else if (self.Leave.LeaveHoursText() === 'Day') {
                     var endTimeD = parseInt(endTime.slice(8, 10));
