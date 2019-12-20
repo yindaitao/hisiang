@@ -243,7 +243,7 @@ define(['Enumerator', 'GooutModel'],
                                         self.Goout.EndDate("");
                                         return;
                                     } else {
-                                        return;
+                                        console.log("工作日");
                                     }
                                 }
                             }

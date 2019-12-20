@@ -243,13 +243,9 @@ define(['Enumerator', 'LeaveModel'],
                     Common.Utilities.ajax("api/HolidaySchedule/GetRecords", JSON.stringify(ajaxJSON),
                         function (ret) {
                             if (ret.RecordCount > 0) {
-                                console.log(ret.data);
+                                var date = endTime.slice(0, 10);
+                                date = date.replace(/\//g, '-');
                                 for (var n in ret.data) {
-                                    var date = endTime.slice(0, 10);
-                                    date = date.replace(/\//g, '-');
-                                    console.log("&&&&&&&&&&&************");
-                                    console.log(ret.data[n].Date);
-                                    console.log(date);
                                     if (ret.data[n].Date === date) {
                                         self.Leave.LeaveHours(0);
                                         app.message("当前时间为" + ret.data[n].Name + "，不需要请假");
@@ -257,7 +253,7 @@ define(['Enumerator', 'LeaveModel'],
                                         self.Leave.EndDate("");
                                         return;
                                     } else {
-                                        return;
+                                        console.log("工作日");
                                     }
                                 }
                             }
