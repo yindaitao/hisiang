@@ -1371,6 +1371,21 @@ define([], function () {
 				}
 			}, self.IsConfirm);
 			
+			//用户确认状态
+			self.ApproveStatus = ko.observable(entity.ApproveStatus);
+			self.ApproveStatus.subscribe(function (oldValue) {
+				//todo
+			}, self.ApproveStatus, "beforeChange");
+			self.ApproveStatus.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ApproveStatus);
+			
 			//考勤年份
 			self.ARDateYear = ko.observable(entity.ARDateYear);
 			self.ARDateYear.subscribe(function (oldValue) {

@@ -77,6 +77,11 @@ namespace SmartOffice.Models
         Enumerator.emYesOrNo  IsConfirm { get; set; }
         
         /// <summary>
+        /// 用户确认状态
+        /// </summary>
+        Enumerator.emApproveStatus  ApproveStatus { get; set; }
+        
+        /// <summary>
         /// 考勤年份
         /// </summary>
         System.String  ARDateYear { get; set; }

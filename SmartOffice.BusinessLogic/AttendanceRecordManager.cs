@@ -227,6 +227,7 @@ namespace SmartOffice.BusinessLogic
                 }
                 #endregion
 
+
                 #region 执行存储过程
                 string strSql = @"exec SP_AttendanceRecordTotalLine '" + UEntity.CompanyId + "','" + allUserId + "','M','" + Convert.ToDateTime(ARDate + "-01").ToString("yyyy-MM") + "'," + currentUserId + "";
                 DataTable Tab = parser.ExecuteDataTable(strSql);
@@ -257,106 +258,109 @@ namespace SmartOffice.BusinessLogic
                 }
                 var UEntity = seaUserInfo.BusinessObjects.FirstOrDefault();
 
+                string strSql = "exec P_CloseDocStatus '" + UEntity.CompanyId + "','" + Convert.ToDateTime(ARDate + "-01").ToString("yyyy-MM") + "'," + currentUserId + "";
+                DataTable Tab = parser.ExecuteDataTable(strSql);
+
                 #region 查询组织架构下所有用户
-                List<User> listUser = new List<User>();
-                var response = new UserManager().GetUserListForOrganization(UEntity.CompanyId);
-                if (response.RecordCount > 0)
-                {
-                    listUser = Newtonsoft.Json.JsonConvert.DeserializeObject<List<User>>(Newtonsoft.Json.JsonConvert.SerializeObject(response.data).ToString());
-                }
+                //List<User> listUser = new List<User>();
+                //var response = new UserManager().GetUserListForOrganization(UEntity.CompanyId);
+                //if (response.RecordCount > 0)
+                //{
+                //    listUser = Newtonsoft.Json.JsonConvert.DeserializeObject<List<User>>(Newtonsoft.Json.JsonConvert.SerializeObject(response.data).ToString());
+                //}
                 #endregion
 
-                cri = new Criteria();
-                con = cri.Conditions.New();
-                con.FieldName = "ARDate";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = ARDate;
-                con.Relationship = Relationship.AND;
-                if (listUser.Count == 0)
-                {
-                    return new WebApiResponse() { RecordCount = 0, data = null };
-                }
-                if (listUser.Count == 1)
-                {
-                    con = cri.Conditions.New();
-                    con.FieldName = "UserId";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = listUser[0].UserId;
-                }
-                if (listUser.Count == 2)
-                {
-                    con = cri.Conditions.New();
-                    con.FieldName = "UserId";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = listUser[0].UserId;
-                    con.BracketOpenNum = 1;
-                    con.Relationship = Relationship.OR;
-                    con = cri.Conditions.New();
-                    con.FieldName = "UserId";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = listUser[1].UserId;
-                    con.BracketCloseNum = 1;
-                }
-                if (listUser.Count > 2)
-                {
-                    con = cri.Conditions.New();
-                    con.FieldName = "UserId";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = listUser[0].UserId;
-                    con.Relationship = Relationship.OR;
-                    con.BracketOpenNum = 1;
+                //cri = new Criteria();
+                //con = cri.Conditions.New();
+                //con.FieldName = "ARDate";
+                //con.Operation = emOperateSymbol.EQUAL;
+                //con.ConditionValue = ARDate;
+                //con.Relationship = Relationship.AND;
+                //if (listUser.Count == 0)
+                //{
+                //    return new WebApiResponse() { RecordCount = 0, data = null };
+                //}
+                //if (listUser.Count == 1)
+                //{
+                //    con = cri.Conditions.New();
+                //    con.FieldName = "UserId";
+                //    con.Operation = emOperateSymbol.EQUAL;
+                //    con.ConditionValue = listUser[0].UserId;
+                //}
+                //if (listUser.Count == 2)
+                //{
+                //    con = cri.Conditions.New();
+                //    con.FieldName = "UserId";
+                //    con.Operation = emOperateSymbol.EQUAL;
+                //    con.ConditionValue = listUser[0].UserId;
+                //    con.BracketOpenNum = 1;
+                //    con.Relationship = Relationship.OR;
+                //    con = cri.Conditions.New();
+                //    con.FieldName = "UserId";
+                //    con.Operation = emOperateSymbol.EQUAL;
+                //    con.ConditionValue = listUser[1].UserId;
+                //    con.BracketCloseNum = 1;
+                //}
+                //if (listUser.Count > 2)
+                //{
+                //    con = cri.Conditions.New();
+                //    con.FieldName = "UserId";
+                //    con.Operation = emOperateSymbol.EQUAL;
+                //    con.ConditionValue = listUser[0].UserId;
+                //    con.Relationship = Relationship.OR;
+                //    con.BracketOpenNum = 1;
 
-                    for (int i = 1; i < listUser.Count - 1; i++)
-                    {
-                        con = cri.Conditions.New();
-                        con.FieldName = "UserId";
-                        con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = listUser[i].UserId;
-                        con.Relationship = Relationship.OR;
-                    }
+                //    for (int i = 1; i < listUser.Count - 1; i++)
+                //    {
+                //        con = cri.Conditions.New();
+                //        con.FieldName = "UserId";
+                //        con.Operation = emOperateSymbol.EQUAL;
+                //        con.ConditionValue = listUser[i].UserId;
+                //        con.Relationship = Relationship.OR;
+                //    }
 
-                    con = cri.Conditions.New();
-                    con.FieldName = "UserId";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = listUser[listUser.Count - 1].UserId;
-                    con.BracketCloseNum = 1;
-                }
-                var ret = parser.Search<AttendanceRecord>(cri);
-                if (!ret.ResultFlag)
-                {
-                    throw new Exception("数据异常:" + ret.ResultMessage.ToString());
-                }
-                parser.BeginTransaction();
-                try
-                {
-                    foreach (var item in ret.BusinessObjects.ToList())
-                    {
-                        item.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                        item.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
-                        item.UpdatorId = currentUserId;
-                        item.UIStatus = Enumerator.emUIStatus.Delete;
-                        foreach (var _item in item.AttendanceRecordTotalLines)
-                        {
-                            _item.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                            _item.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Close;
-                            _item.UIStatus = Enumerator.emUIStatus.Modify;
-                        }
-                        foreach (var _item in item.AttendanceRecordDetailLines)
-                        {
-                            _item.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                            _item.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Close;
-                            _item.UIStatus = Enumerator.emUIStatus.Modify;
-                        }
-                        parser.Save<AttendanceRecord>(item);
-                    }
-                    parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
-                    return new WebApiResponse() { RecordCount = ret.BusinessObjects.ToList().Count, data = "存档成功" };
-                }
-                catch (Exception)
-                {
-                    parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                }
-                return new WebApiResponse() { RecordCount = 0, data = "存档失败" };
+                //    con = cri.Conditions.New();
+                //    con.FieldName = "UserId";
+                //    con.Operation = emOperateSymbol.EQUAL;
+                //    con.ConditionValue = listUser[listUser.Count - 1].UserId;
+                //    con.BracketCloseNum = 1;
+                //}
+                //var ret = parser.Search<AttendanceRecord>(cri);
+                //if (!ret.ResultFlag)
+                //{
+                //    throw new Exception("数据异常:" + ret.ResultMessage.ToString());
+                //}
+                //parser.BeginTransaction();
+                //try
+                //{
+                //    foreach (var item in ret.BusinessObjects.ToList())
+                //    {
+                //        item.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                //        item.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                //        item.UpdatorId = currentUserId;
+                //        item.UIStatus = Enumerator.emUIStatus.Delete;
+                //        foreach (var _item in item.AttendanceRecordTotalLines)
+                //        {
+                //            _item.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                //            _item.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Close;
+                //            _item.UIStatus = Enumerator.emUIStatus.Modify;
+                //        }
+                //        foreach (var _item in item.AttendanceRecordDetailLines)
+                //        {
+                //            _item.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                //            _item.LineStatus = MagicBox.Core.Data.Enumerator.emLineStatus.Close;
+                //            _item.UIStatus = Enumerator.emUIStatus.Modify;
+                //        }
+                //        parser.Save<AttendanceRecord>(item);
+                //    }
+                //    parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                //    return new WebApiResponse() { RecordCount = ret.BusinessObjects.ToList().Count, data = "存档成功" };
+                //}
+                //catch (Exception)
+                //{
+                //    parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                //}
+                return new WebApiResponse() { RecordCount = 1, data = "存档成功" };
             }
             catch (Exception ex)
             {
@@ -428,6 +432,7 @@ namespace SmartOffice.BusinessLogic
                     item.IsSendToUser = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                     item.UpdatorId = CurrentUserId;
                     item.UpdateDate = DateTime.Now;
+                    item.SendCount = string.IsNullOrEmpty(item.SendCount.ToString()) ? 1 : item.SendCount + 1;
                     parser.Save<AttendanceRecord>(item);
                     index++;
                 }
