@@ -23,6 +23,7 @@
       <Field Name="Subject" Description="消息主题" DbType="nvarchar" PSize="1000" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="MessageDate" Description="消息日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Content" Description="消息内容" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="ShowContent" Description="消息内容(显示内容)" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="MessageType" Description="消息类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emMessageType" Description="">
           <ValidValue Name="System" Value="S" Description="系统消息"/>
@@ -62,7 +63,7 @@
           <ValidValue Name="Close" Value="C" Description="已清"/>
         </ValidDataType>
       </Field>
-        
+
     </Table>
 
   </TableStructure>

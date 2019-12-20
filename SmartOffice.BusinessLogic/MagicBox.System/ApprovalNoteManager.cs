@@ -152,24 +152,6 @@ namespace MagicBox.BusinessLogic
             }
         }
 
-        public DataTable GetRecordsone(int CurrentUserId)
-        {
-            try
-            {
-                var parser = new BusinessObjectParser();
-                Criteria cri = new Criteria();
-                cri.QueryString = @"select BusinessType, count(BusinessType) as SL from ApprovalNote where Canceled='N' and Closed='N' and DocStatus='O' and ApproveStatus='P' and CreatorId='{0}'
-group by BusinessType; ";
-                cri.QueryString = string.Format(cri.QueryString, CurrentUserId);
-                DataTable dt = parser.Search(cri);
-                return dt;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-
         /// <summary>
         /// 
         /// </summary>
@@ -1050,8 +1032,6 @@ group by BusinessType; ";
         public WebApiResponse CancelApproveFlow(string businessOrderNo)
         {
             var parser = new BusinessObjectParser();
-
-            #region apporvalNote
             var cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "BusinessOrderNo";
@@ -1062,6 +1042,7 @@ group by BusinessType; ";
             try
             {
                 parser.BeginTransaction();
+                #region apporvalNote
                 foreach (var an in result.BusinessObjects)
                 {
                     an.Canceled = Core.Data.Enumerator.emYesOrNo.Yes;
