@@ -21,7 +21,7 @@
         ChatViewModel: "/Chat/chatViewModel",
         firstPageViewModel: "/firstPage/firstPage",
         CompanyListViewModel: "/MagicBox.System/Company/CompanyListViewModel",
-        AlertMessageListModel: "/MagicBox.System/AlertMessage/AlertMessageListModel",
+        MessageRecordsListModel: "/MagicBox.System/MessageRecords/MessageRecordsListModel",
         RoleListViewModel: "/MagicBox.System/Role/RoleListViewModel",
         BusinessObjectListViewModel: "/MagicBox.System/BusinessObject/BusinessObjectListViewModel",
         /*=====================================================================================*/
@@ -32,13 +32,13 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
     , 'ReportManager', 'ReportEditor', 'ReportViewer', 'InitializeViewModel', 'Debug', 'PersonalProfile',
     /*=====================================================================================*/
     "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
-    "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "AlertMessageListModel", "RoleListViewModel", "BusinessObjectListViewModel"
+    "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "MessageRecordsListModel", "RoleListViewModel", "BusinessObjectListViewModel"
 ],
     function (Layout, MagicBoxGridview, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
         , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug, PersonalProfile
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,
-        ChatViewModel, firstPageViewModel, CompanyListViewModel, AlertMessageListModel, RoleListViewModel, BusinessObjectListViewModel
+        ChatViewModel, firstPageViewModel, CompanyListViewModel, MessageRecordsListModel, RoleListViewModel, BusinessObjectListViewModel
     ) {
         return function Platform(app) {
             var self = this;
@@ -259,13 +259,13 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                 }
                             });
                             break;
-                        case "AlertMessageList":
+                        case "MessageRecordsList":
                             //警报
                             app.register({
                                 modelId: modelId,
                                 modelType: ModelCode,
-                                htmlURL: "MagicBox.System/AlertMessage/AlertMessageList.html",
-                                factory: AlertMessageListModel,
+                                htmlURL: "MagicBox.System/MessageRecords/MessageRecordsList.html",
+                                factory: MessageRecordsListModel,
                                 initialize: function (mySelf) {
                                     mySelf.initialize();
                                 }

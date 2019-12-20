@@ -13,10 +13,10 @@
                 </div>
 
                 <div class="viewform-body">
-                    <div class="AlertMessageList">
+                    <div class="MessageRecordsList">
                         <div class="row">
                             <div class="col-sm-4">
-                                <!-- ko if: isName() === "AlertMessageList"-->
+                                <!-- ko if: isName() === "MessageRecordsList"-->
                                     <button type="button" class="btn btn-default" data-bind="click: ClearRead">清除未读</button>
                                     <button type="button" class="btn btn-default" data-bind="click: ClearWholeRead">全部清除</button>
 
@@ -30,7 +30,7 @@
                         </div>
                         <hr>
                         <div class="row">
-                            <div id="HtmlStringTemplate-gridview" class="AlertMessageList-gridview">
+                            <div id="HtmlStringTemplate-gridview" class="MessageRecordsList-gridview">
                                 <table>
                                     <thead>
                                         <tr>
@@ -47,7 +47,7 @@
                                             <th width="80" data-field="UpdateDate">更新时间</th>
                                         </tr>
                                     </thead>
-                                    <tbody data-bind="foreach:AlertMessageList">
+                                    <tbody data-bind="foreach:MessageRecordsList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
                                             <td width="80">

@@ -10,16 +10,16 @@ namespace MagicBox.Models
     /// <summary>
     /// 警报消息
     /// </summary>
-    public class AlertMessage : BusinessObjectBase, IAlertMessage
+    public class MessageRecords : BusinessObjectBase, IMessageRecords
     {
         /// <summary>
         /// 警报消息
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "AlertMessage")]
+		[PropertyMapping(PropertyType = true, TableName = "MessageRecords")]
         public override string TableName
         {
-            get { return "AlertMessage"; }
+            get { return "MessageRecords"; }
         }
         #region properties
         
@@ -332,10 +332,10 @@ namespace MagicBox.Models
         /// <summary>
         /// 警报消息构造函数
         /// </summary>
-        public AlertMessage()
+        public MessageRecords()
         {
             
-            this.ObjectType = "AlertMessage";
+            this.ObjectType = "MessageRecords";
         }
     }
 }

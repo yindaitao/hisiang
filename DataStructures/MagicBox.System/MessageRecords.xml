@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <DataStructure>
   <TableStructure>
-    <Table  Name="AlertMessage" Description="警报消息" Type="Document"  ClassName="AlertMessage">
+    <Table  Name="MessageRecords" Description="警报消息" Type="Document"  ClassName="MessageRecords">
       <Field Name="DocEntry" Description="单据编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="DocNum" Description="单据编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
@@ -68,7 +68,7 @@
 
   </TableStructure>
   <ObjectStructure>
-    <Object ObjectType="Document" ObjectCode="AlertMessage" ObjectName="警报" TableName="AlertMessage" NameSpace="AlertMessage" IsLog="Yes">
+    <Object ObjectType="Document" ObjectCode="MessageRecords" ObjectName="警报" TableName="MessageRecords" NameSpace="MessageRecords" IsLog="Yes">
       <ChildTables>
       </ChildTables>
     </Object>

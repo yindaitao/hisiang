@@ -1,6 +1,6 @@
 /**************************************************************
     MagicBox自动生成
-    "AlertMessage" - 警报
+    "MessageRecords" - 警报
 ***************************************************************/
 require.config({
     //版本号
@@ -19,7 +19,7 @@ define([], function () {
 		
 
 		//警报消息
-		myModel.AlertMessage = function (entity) {
+		myModel.MessageRecords = function (entity) {
 			var self = this;		
 			
 			self.Status = ko.observable(false);

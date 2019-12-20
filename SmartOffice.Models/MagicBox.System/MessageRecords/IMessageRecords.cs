@@ -8,7 +8,7 @@ namespace MagicBox.Models
     /// <summary>
     /// 警报消息
     /// </summary>
-    public interface IAlertMessage : IBusinessObjectBase , IDocument
+    public interface IMessageRecords : IBusinessObjectBase , IDocument
     {
         #region properties
         

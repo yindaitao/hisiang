@@ -11,8 +11,154 @@ namespace MagicBox.BusinessLogic
     /// <summary>
     /// 消息管理
     /// </summary>
-    public static class MessageManager
+    public class MessageRecordsManager : MasterData<MessageRecords>
     {
+        /// <summary>
+        /// 发送审批记录
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="OriginatorId"></param>
+        /// <param name="TargetEntry"></param>
+        /// <param name="ToUser"></param>
+        /// <param name="ObjectType"></param>
+        public static void SendApproveMessage(BusinessObjectParser parser, int OriginatorId, int? TargetEntry, int ToUser, string ObjectType)
+        {
+            var Subject = "审批";
+            string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
+            string BusinessObject = "审批请求";
+            if (string.IsNullOrEmpty(ObjectType) == false)
+            {
+                BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
+            }
+            string approveContent = "【" + Originator
+                + "】新建一条【"
+                + BusinessObject + "】；审批单据编码：<a class=\"businessObjectEvent\" data-bo=\""
+                + "ApprovalNote:DocEntry:"
+                + TargetEntry.ToString() + "\" href=\"#\">"
+                + TargetEntry.ToString() + "</a>";
+            string message = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
+                + approveContent + "</h5>";
+
+            SendMessage(parser, TargetEntry, null, ToUser, Subject, message);
+        }
+
+        /// <summary>
+        /// 发送消息记录
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="TargetEntry"></param>
+        /// <param name="FromUser"></param>
+        /// <param name="ToUser"></param>
+        /// <param name="Subject"></param>
+        /// <param name="message"></param>
+        public static void SendMessage(BusinessObjectParser parser, int? TargetEntry, int? FromUser, int ToUser, string Subject, string message)
+        {
+            try
+            {
+                #region write alert message quanue
+                var am = new MessageRecords();
+                am.TargetEntry = TargetEntry;
+                am.From = FromUser;
+                am.To = ToUser;
+                am.Subject = Subject;
+                am.Content = message;
+                am.isRead = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                am.MessageType = MagicBoxEnumerator.emMessageType.System;
+                am.MessageDate = DateTime.Now;
+                am.CreatorId = -1;
+                am.CreateDate = DateTime.Now;
+                var amSaveResult = parser.Save<IMessageRecords>(am);
+                if (amSaveResult.ResultFlag == false) throw new Exception(amSaveResult.ResultMessage);
+                #endregion
+
+                //推送弹出消息
+                MessageRecordsManager.SendMessage(am.DocEntry, parser);
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
+
+        /// <summary>
+        /// 关闭未的消息记录
+        /// </summary>
+        /// <param name="parser"></param>
+        /// <param name="TargetEntry"></param>
+        /// <param name="toUser"></param>
+        public static void CloseMessageRecords(BusinessObjectParser parser, int TargetEntry, int toUser)
+        {
+            try
+            {
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "MessageType";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "S";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "isRead";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = "N";
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "TargetEntry";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = TargetEntry;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "To";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = toUser;
+
+                var result = parser.Search<IMessageRecords>(cri);
+                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                foreach (var am in result.BusinessObjects)
+                {
+                    am.isRead = Core.Data.Enumerator.emYesOrNo.Yes;
+                    var saveResult = parser.Save<IMessageRecords>(am);
+                    if (saveResult.ResultFlag == false) throw new Exception(result.ResultMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
+
+        /// <summary>
+        /// 保存数据
+        /// </summary>
+        /// <param name="Entities"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(IList<MessageRecords> Entities, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                var newUIEntities = new List<object>();
+                foreach (var Entity in Entities)
+                {
+                    var result = SaveInApprove(Entity, currentUserId);
+                    if (result.RecordCount < 1) throw new Exception(result.data.ToString());
+                    newUIEntities.Add(result.data);
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = newUIEntities.Count,
+                    data = newUIEntities
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+        }
+
 
         /// <summary>
         /// 按指定的警报记录发送信息
@@ -27,7 +173,7 @@ namespace MagicBox.BusinessLogic
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = DocEntry;
             if (parser == null) parser = new BusinessObjectParser();
-            var result = parser.Search<IAlertMessage>(cri);
+            var result = parser.Search<IMessageRecords>(cri);
             foreach (var am in result.BusinessObjects)
             {
                 #region 推送站内消息
@@ -98,156 +244,7 @@ namespace MagicBox.BusinessLogic
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = currentUserId;
             var parser = new BusinessObjectParser();
-            return parser.SearchCounter<IAlertMessage>(cri);
-        }
-    }
-
-    public class AlertMessageManager:MasterData<AlertMessage>
-    {
-        /// <summary>
-        /// 发送审批记录
-        /// </summary>
-        /// <param name="parser"></param>
-        /// <param name="OriginatorId"></param>
-        /// <param name="TargetEntry"></param>
-        /// <param name="ToUser"></param>
-        /// <param name="ObjectType"></param>
-        public static void SendApproveMessage(BusinessObjectParser parser, int OriginatorId, int? TargetEntry, int ToUser, string ObjectType)
-        {
-            var Subject = "审批";
-            string Originator = MagicBoxSystemUtilities.GetBusinessObject<IUser>(parser, "UserId", OriginatorId).UserName;
-            string BusinessObject = "审批请求";
-            if (string.IsNullOrEmpty(ObjectType) == false)
-            {
-                BusinessObject = MagicBoxSystemUtilities.GetBusinessObject<IBusinessObject>(parser, "ObjectCode", ObjectType).ObjectName;
-            }
-            string approveContent = "【" + Originator
-                + "】新建一条【"
-                + BusinessObject + "】；审批单据编码：<a class=\"businessObjectEvent\" data-bo=\""
-                + "ApprovalNote:DocEntry:"
-                + TargetEntry.ToString() + "\" href=\"#\">"
-                + TargetEntry.ToString() + "</a>";
-            string message = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
-                + approveContent + "</h5>";
-
-            SendMessage(parser, TargetEntry, null, ToUser, Subject, message);
-        }
-
-        /// <summary>
-        /// 发送消息记录
-        /// </summary>
-        /// <param name="parser"></param>
-        /// <param name="TargetEntry"></param>
-        /// <param name="FromUser"></param>
-        /// <param name="ToUser"></param>
-        /// <param name="Subject"></param>
-        /// <param name="message"></param>
-        public static void SendMessage(BusinessObjectParser parser, int? TargetEntry, int? FromUser, int ToUser, string Subject, string message)
-        {
-            try
-            {
-                #region write alert message quanue
-                var am = new AlertMessage();
-                am.TargetEntry = TargetEntry;
-                am.From = FromUser;
-                am.To = ToUser;
-                am.Subject = Subject;
-                am.Content = message;
-                am.isRead = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                am.MessageType = MagicBoxEnumerator.emMessageType.System;
-                am.MessageDate = DateTime.Now;
-                am.CreatorId = -1;
-                am.CreateDate = DateTime.Now;
-                var amSaveResult = parser.Save<IAlertMessage>(am);
-                if (amSaveResult.ResultFlag == false) throw new Exception(amSaveResult.ResultMessage);
-                #endregion
-
-                //推送弹出消息
-                MessageManager.SendMessage(am.DocEntry, parser);
-            }
-            catch (Exception ex)
-            {
-                Logger.Writer(ex);
-            }
-        }
-
-        /// <summary>
-        /// 关闭未的消息记录
-        /// </summary>
-        /// <param name="parser"></param>
-        /// <param name="TargetEntry"></param>
-        /// <param name="toUser"></param>
-        public static void CloseAlertMessage(BusinessObjectParser parser, int TargetEntry, int toUser)
-        {
-            try
-            {
-                var cri = new Criteria();
-                var con = cri.Conditions.New();
-                con.FieldName = "MessageType";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = "S";
-                con.Relationship = Relationship.AND;
-                con = cri.Conditions.New();
-                con.FieldName = "isRead";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = "N";
-                con.Relationship = Relationship.AND;
-                con = cri.Conditions.New();
-                con.FieldName = "TargetEntry";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = TargetEntry;
-                con.Relationship = Relationship.AND;
-                con = cri.Conditions.New();
-                con.FieldName = "To";
-                con.Operation = emOperateSymbol.EQUAL;
-                con.ConditionValue = toUser;
-
-                var result = parser.Search<IAlertMessage>(cri);
-                if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-                foreach (var am in result.BusinessObjects)
-                {
-                    am.isRead = Core.Data.Enumerator.emYesOrNo.Yes;
-                    var saveResult = parser.Save<IAlertMessage>(am);
-                    if (saveResult.ResultFlag == false) throw new Exception(result.ResultMessage);
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.Writer(ex);
-            }
-        }
-
-        /// <summary>
-        /// 保存数据
-        /// </summary>
-        /// <param name="Entities"></param>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse Save(IList<AlertMessage> Entities, int currentUserId)
-        {
-            var parser = new BusinessObjectParser();
-            try
-            {
-                parser.BeginTransaction();
-                var newUIEntities = new List<object>();
-                foreach (var Entity in Entities)
-                {
-                    var result = SaveInApprove(Entity, currentUserId);
-                    if (result.RecordCount < 1) throw new Exception(result.data.ToString());
-                    newUIEntities.Add(result.data);
-                }
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
-                return new WebApiResponse
-                {
-                    RecordCount = newUIEntities.Count,
-                    data = newUIEntities
-                };
-            }
-            catch (Exception ex)
-            {
-                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
-                throw ex;
-            }
+            return parser.SearchCounter<IMessageRecords>(cri);
         }
     }
 

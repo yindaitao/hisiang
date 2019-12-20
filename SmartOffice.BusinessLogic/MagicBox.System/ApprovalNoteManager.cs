@@ -319,7 +319,7 @@ namespace MagicBox.BusinessLogic
                                     content += "拒绝了您的申请！";
                                     break;
                             }
-                            AlertMessageManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批提醒", content);
+                            MessageRecordsManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批提醒", content);
                             #endregion
 
                             #region 给发起人推送微信消息
@@ -379,7 +379,7 @@ namespace MagicBox.BusinessLogic
                             #region 推送审批结果的消息
 
                             //推送自己一条消息，表示数据已处理
-                            AlertMessageManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批完成消息", message);
+                            MessageRecordsManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批完成消息", message);
 
                             #region 给发起人推送微信消息
                             var subject = "您提交的申请单" + sourceAppNoteEntity.BusinessOrderNo + "已审批完成！";
@@ -466,7 +466,7 @@ namespace MagicBox.BusinessLogic
                                 _content += "拒绝了您的申请！";
                                 break;
                         }
-                        AlertMessageManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批提醒", _content);
+                        MessageRecordsManager.SendMessage(parser, null, sourceAppNoteEntity.Approver, sourceAppNoteEntity.Originator, "审批提醒", _content);
                         #endregion
 
                         #region 给发起人推送微信消息
@@ -541,7 +541,7 @@ namespace MagicBox.BusinessLogic
                 #endregion
 
                 //关闭未读信息
-                AlertMessageManager.CloseAlertMessage(parser, note.DocEntry, sourceAppNoteEntity.Approver);
+                MessageRecordsManager.CloseMessageRecords(parser, note.DocEntry, sourceAppNoteEntity.Approver);
             }
         }
 
@@ -669,7 +669,7 @@ namespace MagicBox.BusinessLogic
                         + approveNote.DocEntry.ToString() + "</a>";
                     string message = "<h4>您有一条审批需要处理；<span class=\"label label-danger\" data-bind=\"click:onMessage\">New</span></h4><h5>详细信息："
                         + approveContent + "</h5>";
-                    AlertMessageManager.SendMessage(parser, null, Entity.Approver, approveNote.CreatorId, "审批", message);
+                    MessageRecordsManager.SendMessage(parser, null, Entity.Approver, approveNote.CreatorId, "审批", message);
                 }
                 catch (Exception exx)
                 {
@@ -906,7 +906,7 @@ namespace MagicBox.BusinessLogic
                                     #endregion
 
                                     #region write alert message quanue
-                                    AlertMessageManager.SendApproveMessage(parser, sendUserId, approveNote.DocEntry, approveNote.CreatorId, approveNote.BusinessType);
+                                    MessageRecordsManager.SendApproveMessage(parser, sendUserId, approveNote.DocEntry, approveNote.CreatorId, approveNote.BusinessType);
                                     #endregion
 
                                     #region 微信消息提醒-审批人

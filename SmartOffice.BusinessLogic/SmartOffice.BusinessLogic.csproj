@@ -149,7 +149,7 @@
     <Compile Include="RepaymentRequestManager.cs" />
     <Compile Include="VatManager.cs" />
     <Compile Include="CostTypeManager.cs" />
-    <Compile Include="MagicBox.System\AlertMessageManager.cs" />
+    <Compile Include="MagicBox.System\MessageRecordsManager.cs" />
     <Compile Include="MagicBox.System\ApprovalNoteManager.cs" />
     <Compile Include="MagicBox.System\ApprovalStageManager.cs" />
     <Compile Include="MagicBox.System\ApprovalTemplateManager.cs" />

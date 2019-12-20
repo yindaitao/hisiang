@@ -215,9 +215,9 @@
     <Content Include="Images\MP\man.png" />
     <Content Include="Images\MP\userbg.png" />
     <Content Include="Images\Person.png" />
-    <Content Include="MagicBox.System\AlertMessage\AlertMessage.css" />
-    <Content Include="MagicBox.System\AlertMessage\AlertMessageList.html" />
-    <Content Include="MagicBox.System\AlertMessage\AlertMessageListModel.js" />
+    <Content Include="MagicBox.System\MessageRecords\MessageRecords.css" />
+    <Content Include="MagicBox.System\MessageRecords\MessageRecordsList.html" />
+    <Content Include="MagicBox.System\MessageRecords\MessageRecordsListModel.js" />
     <Content Include="MagicBox.System\ApproveMessage\AlterShow.html" />
     <Content Include="MagicBox.System\BusinessObject\BusinessObject.css" />
     <Content Include="MagicBox.System\BusinessObject\BusinessObjectList.html" />
@@ -268,7 +268,7 @@
     <Content Include="MagicBox.System\Initialize\InitializeViewModel.js" />
     <Content Include="MagicBox.System\Menu\html\Menu.html" />
     <Content Include="MagicBox.System\Menu\js\MenuViewModel.js" />
-    <Content Include="MagicBox.System\Models\AlertMessageModel.js" />
+    <Content Include="MagicBox.System\Models\MessageRecordsModel.js" />
     <Content Include="MagicBox.System\Models\ApprovalNoteModel.js" />
     <Content Include="MagicBox.System\Models\ApprovalStageModel.js" />
     <Content Include="MagicBox.System\Models\ApprovalTemplateModel.js" />

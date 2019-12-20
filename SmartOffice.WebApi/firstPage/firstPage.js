@@ -34,15 +34,15 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
                     }
                 };
 
-                Common.Utilities.ajax("api/AlertMessage/GetAlertMessage", JSON.stringify(criteria), function (data) {
+                Common.Utilities.ajax("api/MessageRecords/GetMessageRecords", JSON.stringify(criteria), function (data) {
                     if (data.RecordCount >= 1) {
                         self.unreadRecordAlertCounter(data.RecordCount);
                         {
                             var args = {
                                 app: app,
-                                BusinessObjectName: "AlertMessageList",
-                                BusinessObjectType: require('AlertMessageListModel'),
-                                html: "MagicBox.System/AlertMessage/AlertMessageList.html",
+                                BusinessObjectName: "MessageRecordsList",
+                                BusinessObjectType: require('MessageRecordsListModel'),
+                                html: "MagicBox.System/MessageRecords/MessageRecordsList.html",
                                 Method: "New",
                                 Models: null,
                                 baseObject: { ContractType: function () { return ContractType; } }
@@ -59,9 +59,9 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
                         app.loading(true);
                         var args = {
                             app: app,
-                            BusinessObjectName: "AlertMessageList",
-                            BusinessObjectType: require('AlertMessageListModel'),
-                            html: "MagicBox.System/AlertMessage/AlertMessageList.html",
+                            BusinessObjectName: "MessageRecordsList",
+                            BusinessObjectType: require('MessageRecordsListModel'),
+                            html: "MagicBox.System/MessageRecords/MessageRecordsList.html",
                             Method: "New",
                             Models: null,
                             baseObject: { ContractType: function () { return ContractType; } }
@@ -77,7 +77,7 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
             self.unreadApproveListCounter = ko.observable(0);
 
             //加载警报消息
-            self.showAlertMessageEvent = function () { }
+            self.showMessageRecordsEvent = function () { }
 
             //未读的限时通讯消息数
             self.unreadRecordChatCounter = ko.observable(0);

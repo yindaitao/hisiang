@@ -14,19 +14,19 @@ namespace SmartOffice.WebApi.Controllers.MagicBox.System
     /// <summary>
     /// 警报消息
     /// </summary>
-    public class AlertMessageController : ApiControllerManager
+    public class MessageRecordsController : ApiControllerManager
     {
         /// <summary>
         /// 获取数据
         /// </summary>
         [Zip]
         [HttpPost]
-        [Route("api/AlertMessage/GetAlertMessage")]
-        public WebApiResponse GetAlertMessage(WebApiRequest request)
+        [Route("api/MessageRecords/GetMessageRecords")]
+        public WebApiResponse GetMessageRecords(WebApiRequest request)
         {
             try
             {
-                var manager = new AlertMessageManager();
+                var manager = new MessageRecordsManager();
                 return manager.GetRecords(request);
             }
             catch (Exception ex)
@@ -40,12 +40,12 @@ namespace SmartOffice.WebApi.Controllers.MagicBox.System
         /// </summary>
         [Zip]
         [HttpPost]
-        [Route("api/AlertMessage/Save")]
-        public WebApiResponse Save(List<AlertMessage> Entities)
+        [Route("api/MessageRecords/Save")]
+        public WebApiResponse Save(List<MessageRecords> Entities)
         {
             try
             {
-                var manager = new AlertMessageManager();
+                var manager = new MessageRecordsManager();
                 return manager.Save(Entities, CurrentUserId);
             }
             catch (Exception ex)

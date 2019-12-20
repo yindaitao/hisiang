@@ -27,7 +27,7 @@ namespace MagicBox.Controllers
         {
             try
             {
-                return MessageManager.GetOnlineUser(CurrentUserId);
+                return MessageRecordsManager.GetOnlineUser(CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -42,7 +42,7 @@ namespace MagicBox.Controllers
         {
             try
             {
-                return MessageManager.GetUnreadMessageCounter(CurrentUserId);
+                return MessageRecordsManager.GetUnreadMessageCounter(CurrentUserId);
             }
             catch (Exception ex)
             {

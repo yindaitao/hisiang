@@ -63,7 +63,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.UnitTest", "Sma
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox.System", "{0865E06C-C300-4B9C-A3A7-F1D6CF8068B2}"
 	ProjectSection(SolutionItems) = preProject
-		DataStructures\MagicBox.System\AlertMessage.xml = DataStructures\MagicBox.System\AlertMessage.xml
 		DataStructures\MagicBox.System\ApprovalNote.xml = DataStructures\MagicBox.System\ApprovalNote.xml
 		DataStructures\MagicBox.System\ApprovalOrder.xml = DataStructures\MagicBox.System\ApprovalOrder.xml
 		DataStructures\MagicBox.System\ApprovalStage.xml = DataStructures\MagicBox.System\ApprovalStage.xml
@@ -72,6 +71,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MagicBox.System", "MagicBox
 		DataStructures\MagicBox.System\Company.xml = DataStructures\MagicBox.System\Company.xml
 		DataStructures\MagicBox.System\Initialize.xml = DataStructures\MagicBox.System\Initialize.xml
 		DataStructures\MagicBox.System\Menu.xml = DataStructures\MagicBox.System\Menu.xml
+		DataStructures\MagicBox.System\MessageRecords.xml = DataStructures\MagicBox.System\MessageRecords.xml
 		DataStructures\MagicBox.System\Organization.xml = DataStructures\MagicBox.System\Organization.xml
 		DataStructures\MagicBox.System\PrintReport.xml = DataStructures\MagicBox.System\PrintReport.xml
 		DataStructures\MagicBox.System\Report.xml = DataStructures\MagicBox.System\Report.xml
