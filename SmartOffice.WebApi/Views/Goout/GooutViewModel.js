@@ -106,18 +106,21 @@ define(['Enumerator', 'GooutModel'],
                                             } else {
                                                 self.Goout.BeginDate("");
                                                 self.Goout.EndDate("");
+                                                self.Goout.Hours(0);
                                                 app.message("当外出时长为小时，只能选一天");
                                                 return;
                                             }
                                         } else {
                                             self.Goout.BeginDate("");
                                             self.Goout.EndDate("");
+                                            self.Goout.Hours(0);
                                             app.message("当外出时长为小时，只能选一天");
                                             return;
                                         }
                                     } else {
                                         self.Goout.BeginDate("");
                                         self.Goout.EndDate("");
+                                        self.Goout.Hours(0);
                                         app.message("当外出时长为小时，只能选一天");
                                         return;
                                     }

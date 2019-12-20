@@ -120,18 +120,21 @@ define(['Enumerator', 'LeaveModel'],
                                             } else {
                                                 self.Leave.BeginDate("");
                                                 self.Leave.EndDate("");
+                                                self.Leave.LeaveHours(0);
                                                 app.message("当请假时长为小时，只能请一天");
                                                 return;
                                             }
                                         } else {
                                             self.Leave.BeginDate("");
                                             self.Leave.EndDate("");
+                                            self.Leave.LeaveHours(0);
                                             app.message("当请假时长为小时，只能请一天");
                                             return;
                                         }
                                     } else {
                                         self.Leave.BeginDate("");
                                         self.Leave.EndDate("");
+                                        self.Leave.LeaveHours(0);
                                         app.message("当请假时长为小时，只能请一天");
                                         return;
                                     }
@@ -240,9 +243,13 @@ define(['Enumerator', 'LeaveModel'],
                     Common.Utilities.ajax("api/HolidaySchedule/GetRecords", JSON.stringify(ajaxJSON),
                         function (ret) {
                             if (ret.RecordCount > 0) {
+                                console.log(ret.data);
                                 for (var n in ret.data) {
                                     var date = endTime.slice(0, 10);
                                     date = date.replace(/\//g, '-');
+                                    console.log("&&&&&&&&&&&************");
+                                    console.log(ret.data[n].Date);
+                                    console.log(date);
                                     if (ret.data[n].Date === date) {
                                         self.Leave.LeaveHours(0);
                                         app.message("当前时间为" + ret.data[n].Name + "，不需要请假");
