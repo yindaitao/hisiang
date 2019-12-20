@@ -52,7 +52,7 @@ namespace SmartOffice.Models
         System.DateTime  EndDate { get; set; }
         
         /// <summary>
-        /// 出差详情(包含出发地点,到达地点等详细信息)
+        /// 行程及交通工具(包含出发地点,到达地点等详细信息)
         /// </summary>
         System.String  BeginDateAndStartPlace { get; set; }
         

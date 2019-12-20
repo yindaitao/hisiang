@@ -209,6 +209,26 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 微信上班前提醒时间
+        /// </summary>
+        [PropertyMapping(FieldName = "BeforeWork", DbType = typeof(Int32))]
+        public System.Int32? BeforeWork
+        {
+            get { return this.GetPropertyValue<System.Int32?>("BeforeWork"); }
+            set { this.SetPropertyValue<System.Int32?>("BeforeWork", value); }
+        }
+        
+        /// <summary>
+        /// 微信下班后提醒时间
+        /// </summary>
+        [PropertyMapping(FieldName = "AfterWork", DbType = typeof(Int32))]
+        public System.Int32? AfterWork
+        {
+            get { return this.GetPropertyValue<System.Int32?>("AfterWork"); }
+            set { this.SetPropertyValue<System.Int32?>("AfterWork", value); }
+        }
+        
+        /// <summary>
         /// 弹性工作制
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
