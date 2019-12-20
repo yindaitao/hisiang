@@ -62,6 +62,16 @@ namespace SmartOffice.Models
         System.DateTime?  EndValidDate { get; set; }
         
         /// <summary>
+        /// 微信上班前提醒时间
+        /// </summary>
+        System.Int32?  BeforeWork { get; set; }
+        
+        /// <summary>
+        /// 微信下班后提醒时间
+        /// </summary>
+        System.Int32?  AfterWork { get; set; }
+        
+        /// <summary>
         /// 弹性工作制
         /// </summary>
         Enumerator.emWorkType  WorkType { get; set; }

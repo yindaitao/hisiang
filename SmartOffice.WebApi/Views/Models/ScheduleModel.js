@@ -518,6 +518,36 @@ define([], function () {
 				}
 			}, self.EndValidDate);
 			
+			//微信上班前提醒时间
+			self.BeforeWork = ko.observable(entity.BeforeWork);
+			self.BeforeWork.subscribe(function (oldValue) {
+				//todo
+			}, self.BeforeWork, "beforeChange");
+			self.BeforeWork.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BeforeWork);
+			
+			//微信下班后提醒时间
+			self.AfterWork = ko.observable(entity.AfterWork);
+			self.AfterWork.subscribe(function (oldValue) {
+				//todo
+			}, self.AfterWork, "beforeChange");
+			self.AfterWork.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AfterWork);
+			
 			//弹性工作制
 			self.WorkType = ko.observable(entity.WorkType);
 			self.WorkType.subscribe(function (oldValue) {

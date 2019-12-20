@@ -271,9 +271,9 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.DateTime>("EndDate"); }
             set { this.SetPropertyValue<System.DateTime>("EndDate", value); }
         }
-        
+
         /// <summary>
-        /// 出差详情(包含出发地点,到达地点等详细信息)
+        /// 行程及交通工具(包含出发地点,到达地点等详细信息)
         /// </summary>
         [PropertyMapping(FieldName = "BeginDateAndStartPlace", DbType = typeof(String))]
         public System.String BeginDateAndStartPlace

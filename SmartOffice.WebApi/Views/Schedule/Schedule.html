@@ -24,54 +24,32 @@
                         <hr>
                         <div class="row">
                             <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label">排班编码</label>
-                                </div>
-                                <div class="col-sm-2">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="排班编码" data-bind="value:Schedule.ScheduleCode,valueUpdate:'afterkeydown'" />
-                                    </div>
-                                </div>
-                                <div class="col-sm-1">
-                                    <label class="control-label">排班名称</label>
-                                </div>
-                                <div class="col-sm-2">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs" type="text" placeholder="排班编码" data-bind="value:Schedule.ScheduleName,valueUpdate:'afterkeydown'" />
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-8">
                                     <div class="col-sm-2">
-                                        <label class="control-label">工作制</label>
+                                        <label class="control-label">排班编码</label>
                                     </div>
-                                    <div class="col-sm-4">
+                                    <div class="col-sm-3">
                                         <div class="input-class">
-                                            <select class="form-control input-xs" data-bind="options:Enumerator.emWorkType,optionsText:'Name',optionsValue:'Code', value:Schedule.WorkType,click:visibleSchedule"></select>
+                                            <input class="form-control input-text input-xs" type="text" placeholder="排班编码" data-bind="value:Schedule.ScheduleCode,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label class="control-label">排班名称</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="排班编码" data-bind="value:Schedule.ScheduleName,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-1">
-                                    <label class="control-label">排班生效日期</label>
-                                </div>
-                                <div class="col-sm-2">
-                                    <div class="input-class">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-FirstEarliestOnTime',
-                                                                            bindField:Schedule.StartValidDate,bindTitle:'开始日期'">
-                                        </my-inputdatebox>
+                                <div class="col-md-4">
+                                    <div class="col-sm-2 col-sm-pull-2">
+                                        <label class="control-label">工作制</label>
                                     </div>
-                                </div>
-                                <div class="col-sm-1">
-                                    <label class="control-label">排班结束日期</label>
-                                </div>
-                                <div class="col-sm-2">
-                                    <div class="input-class">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndValidDate',
-                                                                        bindField:Schedule.EndValidDate,bindTitle:'结束日期'">
-                                        </my-inputdatebox>
+                                    <div class="col-sm-5 col-sm-pull-1">
+                                        <div class="input-class">
+                                            <select class="form-control input-xs" data-bind="options:Enumerator.emWorkType,optionsText:'Name',optionsValue:'Code', value:Schedule.WorkType,click:visibleSchedule"></select>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -95,7 +73,7 @@
                                     <div class="col-sm-6">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
-                                                   placeholder="第一段最晚上班时间" data-bind="value:Schedule.FirstLatestOnTime,valueUpdate:'afterkeydown',event: {blur: checkTime(Schedule.FirstLatestOnTime)}"/>
+                                                   placeholder="第一段最晚上班时间" data-bind="value:Schedule.FirstLatestOnTime,valueUpdate:'afterkeydown',event: {blur: checkTime(Schedule.FirstLatestOnTime)}" />
                                         </div>
                                     </div>
                                 </div>
@@ -181,11 +159,33 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-sm-6">
+                                <div class="col-md-8">
                                     <div class="col-sm-2">
+                                        <label class="control-label">排班生效日期</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-FirstEarliestOnTime',
+                                                                            bindField:Schedule.StartValidDate,bindTitle:'开始日期'">
+                                            </my-inputdatebox>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label class="control-label">排班结束日期</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndValidDate',
+                                                                        bindField:Schedule.EndValidDate,bindTitle:'结束日期'">
+                                            </my-inputdatebox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-3 col-sm-pull-3">
                                         <label class="control-label">考勤打卡方式</label>
                                     </div>
-                                    <div class="col-sm-4">
+                                    <div class="col-sm-5 col-sm-pull-2">
                                         <div class="input-class">
                                             <select class="form-control input-xs" data-bind="options:Enumerator.emAttendanceAccording,optionsText:'Name',optionsValue:'Code', value:Schedule.AttendanceAccording,optionsCaption:'请选择'"></select>
                                         </div>
@@ -194,11 +194,11 @@
                             </div>
                             <!-- ko if:Schedule.AttendanceAccording() === 'LatLng' -->
                             <div class="row">
-                                <div class="col-sm-6">
+                                <div class="col-sm-8">
                                     <div class="col-sm-2">
                                         <label class="control-label">经度</label>
                                     </div>
-                                    <div class="col-sm-4">
+                                    <div class="col-sm-3">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
                                                    placeholder="114.559402" data-bind="value:Schedule.Longitude,valueUpdate:'afterkeydown'" />
@@ -207,18 +207,18 @@
                                     <div class="col-sm-2">
                                         <label class="control-label">纬度</label>
                                     </div>
-                                    <div class="col-sm-4">
+                                    <div class="col-sm-3">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
                                                    placeholder="36.619621" data-bind="value:Schedule.Latitude,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-6">
-                                    <div class="col-sm-2">
+                                <div class="col-sm-4">
+                                    <div class="col-sm-2 col-sm-pull-2">
                                         <label class="control-label">限制半径</label>
                                     </div>
-                                    <div class="col-sm-4">
+                                    <div class="col-sm-5 col-sm-pull-1">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text"
                                                    placeholder="请输入限制半径" data-bind="value:Schedule.LimitRadius,valueUpdate:'afterkeydown'" />
@@ -227,13 +227,35 @@
                                 </div>
                             </div>
                             <!-- /ko -->
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">上班前微信提醒时间</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="上班前微信提醒时间" data-bind="value:Schedule.BeforeWork,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label class="control-label">下班后微信提醒时间</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text"
+                                                   placeholder="下班后微信提醒时间" data-bind="value:Schedule.AfterWork,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <!-- ko if:Schedule.AttendanceAccording() === 'Wifi' -->
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="col-sm-1">
                                         <label class="control-label">请输入Mac地址</label>
                                     </div>
-                                    <div class="col-sm-11">
+                                    <div class="col-sm-8">
                                         <div class="input-class">
                                             <textarea class="form-control input-xs" rows="3" data-bind="value:Schedule.WifiMac,valueUpdate:'afterkeydown'" placeholder="请输入MAC地址，从小程序查看，如果多个路由器请用‘,’分开"></textarea>
                                         </div>

@@ -198,13 +198,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                             //记录状态
                             var uiStatus = self.PaymentRequest.UIStatus();
                             var status = self.PaymentRequest.Status();
-                            if (!Common.Utilities.isEmpty(self.PaymentRequest.ReimbursementType())) {
-                                if (self.PaymentRequest.ReimbursementType() === 'Share') {
-                                    self.PaymentRequest.Amount(self.sum.amountTotal().Digits2());
-                                } else {
-                                    self.PaymentRequest.Amount(self.PaymentRequest.Amount());
-                                }
-                            }
 
                             //回写状态
                             self.PaymentRequest.UIStatus(uiStatus);
