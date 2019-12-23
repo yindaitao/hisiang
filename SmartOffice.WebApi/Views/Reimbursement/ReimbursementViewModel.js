@@ -431,7 +431,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.Reimbursement.ReimbursementAmount() - self.Reimbursement.WriteOffAmount() !== self.Reimbursement.Amount()) {
+                        if ((self.Reimbursement.ReimbursementAmount() - self.Reimbursement.WriteOffAmount()).Digits2() !== self.Reimbursement.Amount().Digits2()) {
                             app.message("报销金额 - 冲销金额 ！= 需支付金额");
                             return false;
                         }

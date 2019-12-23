@@ -485,7 +485,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.BusinessTravelRequest.ReimbursementAmount() - self.BusinessTravelRequest.WriteOffAmount() !== self.BusinessTravelRequest.Amount()) {
+                        
+                        if ((self.BusinessTravelRequest.ReimbursementAmount() - self.BusinessTravelRequest.WriteOffAmount()).Digits2() !== self.BusinessTravelRequest.Amount().Digits2()) {
                             app.message("报销金额 - 冲销金额 ！= 需支付金额");
                             return false;
                         }

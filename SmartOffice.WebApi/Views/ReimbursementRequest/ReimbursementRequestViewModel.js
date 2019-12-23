@@ -458,7 +458,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.ReimbursementRequest.ReimbursementAmount() - self.ReimbursementRequest.WriteOffAmount() !== self.ReimbursementRequest.Amount()) {
+                        if ((self.ReimbursementRequest.ReimbursementAmount() - self.ReimbursementRequest.WriteOffAmount()).Digits2() !== self.ReimbursementRequest.Amount().Digits2()) {
                             app.message("报销金额 - 冲销金额 ！= 需支付金额");
                             return false;
                         }
@@ -883,7 +883,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         var eachOrganization = function (obj, array) {
                             if (array === undefined) {
                                 array = [];
-                                array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                //除了离职员工外
+                                array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" });
                             }
                             ko.utils.arrayForEach(obj, function (item, index) {
 
