@@ -218,7 +218,6 @@
     <Content Include="MagicBox.System\MessageRecords\MessageRecords.css" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecordsList.html" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecordsListModel.js" />
-    <Content Include="MagicBox.System\ApproveMessage\AlterShow.html" />
     <Content Include="MagicBox.System\BusinessObject\BusinessObject.css" />
     <Content Include="MagicBox.System\BusinessObject\BusinessObjectList.html" />
     <Content Include="MagicBox.System\BusinessObject\BusinessObjectListViewModel.js" />
