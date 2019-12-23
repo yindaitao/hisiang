@@ -303,5 +303,58 @@ namespace MagicBox.BusinessLogic
             };
         }
 
+        /// <summary>
+        /// 获取组织下的所有用户
+        /// </summary>
+        /// <param name="organizationCode"></param>
+        /// <returns></returns>
+        public WebApiResponse GetAllUserListForOrganization(string organizationCode)
+        {
+            var orgList = OrganizationManager.GetOrganizationForOrganization(organizationCode);
+            var cri = new Criteria();
+            ICondition con = null;
+            foreach (var org in orgList)
+            {
+                con = cri.Conditions.New();
+                con.FieldName = "OrganizationCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = org.Code;
+                con.Relationship = Relationship.OR;
+            }
+            var firstcon = cri.Conditions.FirstOrDefault();
+            firstcon.BracketOpenNum = 1;
+            var lastcon = cri.Conditions.LastOrDefault();
+            lastcon.BracketCloseNum = 1;
+            lastcon.Relationship = Relationship.AND;
+            //con = cri.Conditions.New();
+            //con.BracketOpenNum = 1;
+            //con.FieldName = "UserType";
+            //con.Operation = emOperateSymbol.NOT_EQUAL;
+            //con.ConditionValue = "MA";
+            //con.Relationship = Relationship.AND;
+            //con = cri.Conditions.New();
+            //con.FieldName = "UserType";
+            //con.Operation = emOperateSymbol.NOT_EQUAL;
+            //con.ConditionValue = "OM";
+            //con.Relationship = Relationship.AND;
+            //con = cri.Conditions.New();
+            //con.FieldName = "UserType";
+            //con.Operation = emOperateSymbol.NOT_EQUAL;
+            //con.ConditionValue = "OU";
+            //con.Relationship = Relationship.AND;
+            //con = cri.Conditions.New();
+            //con.FieldName = "UserType";
+            //con.Operation = emOperateSymbol.NOT_EQUAL;
+            //con.ConditionValue = "UM";
+            //con.BracketCloseNum = 1;
+            var parser = new BusinessObjectParser();
+            var result = parser.Search<IUser>(cri);
+            if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+            return new WebApiResponse
+            {
+                RecordCount = result.BusinessObjects.Count,
+                data = result.BusinessObjects
+            };
+        }
     }
 }
