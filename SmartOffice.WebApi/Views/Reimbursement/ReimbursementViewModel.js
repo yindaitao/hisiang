@@ -624,6 +624,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                             if (array === undefined) {
                                 array = [];
                                 array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                array.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" });
                             }
                             ko.utils.arrayForEach(obj, function (item, index) {
 

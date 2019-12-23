@@ -884,8 +884,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             if (array === undefined) {
                                 array = [];
                                 //除了离职员工外
-                                array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" });
+                                array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                array.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" });
                             }
                             ko.utils.arrayForEach(obj, function (item, index) {
 
@@ -946,10 +946,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                     Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(line.code()),
                                                         function (res) {
                                                             if (res.length > 0) {
-
                                                                 var conds = eachOrganization(res);
                                                                 if (conds.length > 0) {
-                                                                    conds[1]["BracketOpenNum"] = 1;
+                                                                    conds[2]["BracketOpenNum"] = 1;
                                                                     conds[conds.length - 1]["BracketCloseNum"] = 1;
                                                                 }
 
