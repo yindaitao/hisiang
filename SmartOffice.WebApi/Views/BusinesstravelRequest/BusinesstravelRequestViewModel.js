@@ -485,7 +485,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.BusinessTravelRequest.ReimbursementAmount() - self.BusinessTravelRequest.WriteOffAmount() !== self.BusinessTravelRequest.Amount()) {
+                        
+                        if ((self.BusinessTravelRequest.ReimbursementAmount() - self.BusinessTravelRequest.WriteOffAmount()).Digits2() !== self.BusinessTravelRequest.Amount().Digits2()) {
                             app.message("报销金额 - 冲销金额 ！= 需支付金额");
                             return false;
                         }
@@ -897,6 +898,7 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                             LoadChildren: "NoLoad",
                                             Conditions: [
                                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
                                                 { FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "AND" },
                                             ]
                                         }
