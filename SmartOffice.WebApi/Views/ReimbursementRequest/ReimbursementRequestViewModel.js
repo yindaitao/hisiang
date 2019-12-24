@@ -965,12 +965,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                                     Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
                                                                         function (res) {
                                                                             if (res.RecordCount > 0) {
-                                                                                var avgAmount = (self.ReimbursementRequest.Amount() / res.RecordCount).Digits2();
+                                                                                var avgAmount = (self.ReimbursementRequest.ReimbursementAmount() / res.RecordCount).Digits2();
                                                                                 var sumAvgAmount = 0.0;
                                                                                 //自动添加行
                                                                                 ko.utils.arrayForEach(res.data, function (item, index) {
                                                                                     if (res.RecordCount === (index + 1)) {
-                                                                                        avgAmount = (self.ReimbursementRequest.Amount() - sumAvgAmount).Digits2();
+                                                                                        avgAmount = (self.ReimbursementRequest.ReimbursementAmount() - sumAvgAmount).Digits2();
                                                                                     }
                                                                                     self.ReimbursementRequestLineGridView3.addRow({
                                                                                         DocEntry: self.ReimbursementRequest.DocEntry(),

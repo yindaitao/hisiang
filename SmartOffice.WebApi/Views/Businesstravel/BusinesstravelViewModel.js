@@ -923,12 +923,12 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                                                     Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
                                                                         function (res) {
                                                                             if (res.RecordCount > 0) {
-                                                                                var avgAmount = (self.BusinessTravel.Amount() / res.RecordCount).Digits2();
+                                                                                var avgAmount = (self.BusinessTravel.ReimbursementAmount() / res.RecordCount).Digits2();
                                                                                 var sumAvgAmount = 0.0;
                                                                                 //自动添加行
                                                                                 ko.utils.arrayForEach(res.data, function (item, index) {
                                                                                     if (res.RecordCount === (index + 1)) {
-                                                                                        avgAmount = (self.BusinessTravel.Amount() - sumAvgAmount).Digits2();
+                                                                                        avgAmount = (self.BusinessTravel.ReimbursementAmount() - sumAvgAmount).Digits2();
                                                                                     }
                                                                                     self.BusinessTravelLineGridView3.addRow({
                                                                                         DocEntry: self.BusinessTravel.DocEntry(),
