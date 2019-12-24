@@ -9,6 +9,71 @@ namespace MagicBox
 {
     public class MagicBoxEnumerator : MagicBox.Core.Data.Enumerator
     {
+
+        /// <summary>
+        /// 展示方式
+        /// </summary>
+        public enum emShowType
+        {
+
+            [Value("M")]
+            [Description("二维表")]
+            Matrix,
+
+            [Value("T")]
+            [Description("文本内容")]
+            Text,
+
+        }
+
+        /// <summary>
+        /// 频率类型
+        /// </summary>
+        public enum emFrequencyType
+        {
+
+            [Value("Y")]
+            [Description("每年")]
+            Year,
+
+            [Value("M")]
+            [Description("每月")]
+            Month,
+
+            [Value("W")]
+            [Description("每周")]
+            Week,
+
+            [Value("D")]
+            [Description("每日")]
+            Day,
+
+            [Value("I")]
+            [Description("间隔")]
+            Interval,
+
+        }
+
+        /// <summary>
+        /// 间隔时间（当频率类型为间隔时有效）
+        /// </summary>
+        public enum emIntervalType
+        {
+
+            [Value("H")]
+            [Description("时")]
+            Hour,
+
+            [Value("M")]
+            [Description("分")]
+            Minute,
+
+            [Value("S")]
+            [Description("秒")]
+            Second,
+
+        }
+
         /// <summary>
         /// UI对象状态
         /// </summary>

@@ -185,6 +185,12 @@
     <Compile Include="JournalEntry\JournalEntry.cs" />
     <Compile Include="Leave\ILeave.cs" />
     <Compile Include="Leave\Leave.cs" />
+    <Compile Include="MagicBox.System\Alert\Alert.cs" />
+    <Compile Include="MagicBox.System\Alert\AlertLine.cs" />
+    <Compile Include="MagicBox.System\Alert\AlertLines.cs" />
+    <Compile Include="MagicBox.System\Alert\IAlert.cs" />
+    <Compile Include="MagicBox.System\Alert\IAlertLine.cs" />
+    <Compile Include="MagicBox.System\Alert\IAlertLines.cs" />
     <Compile Include="MagicBox.System\MessageRecords\MessageRecords.cs" />
     <Compile Include="MagicBox.System\MessageRecords\IMessageRecords.cs" />
     <Compile Include="MagicBox.System\ApprovalNote\ApprovalNote.cs" />

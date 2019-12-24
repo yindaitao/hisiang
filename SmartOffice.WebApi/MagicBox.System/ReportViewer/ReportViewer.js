@@ -43,7 +43,7 @@ define(['Enumerator', 'ReportModel'],
 
             //获取
             var getReport = function () {
-                console.log("加载参数……");
+                self.ReportParameters([]);
                 Common.Utilities.ajax("api/ReportViewer/GetReportParameters", JSON.stringify(self.ReportId()), function (response) {
                     if (response.RecordCount >= 1) {
 

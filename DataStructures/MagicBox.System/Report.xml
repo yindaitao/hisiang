@@ -76,6 +76,8 @@
           <ValidValue Name="AnyValue" Value="A" Description="任何值"/>
           <ValidValue Name="Numeric" Value="N" Description="数值"/>
           <ValidValue Name="Datatime" Value="D" Description="日期"/>
+          <ValidValue Name="Sequence" Value="S" Description="序列"/>
+          <ValidValue Name="Reference" Value="R" Description="参考值"/>
         </ValidDataType>
       </Field>
       <Field Name="SelectValue" Description="可选值" DbType="nvarchar(max)" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
