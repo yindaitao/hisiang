@@ -155,6 +155,11 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                 }
                             }
 
+                            if (self.Payment.Amount() > 0 && self.Payment.PaymentType() === 'NoNeedPay') {
+                                app.message("需要支付的金额不为零，不能选择无需支付");
+                                self.Payment.PaymentType("");
+                            }
+
                             //记录状态
                             var uiStatus = self.Payment.UIStatus();
                             var status = self.Payment.Status();
@@ -282,6 +287,12 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                         app.message("请添加发票信息");
                                         return false;
                                     }
+                                }
+
+                                if (self.Payment.Amount() > 0 && self.Payment.PaymentType() === 'NoNeedPay') {
+                                    app.message("需要支付的金额不为零，不能选择无需支付");
+                                    self.Payment.PaymentType("");
+                                    return false;
                                 }
                                 app.loading(true);
                                 self.Payment.Canceled("No");

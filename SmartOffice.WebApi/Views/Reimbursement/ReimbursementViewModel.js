@@ -176,6 +176,11 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 }
                             }
 
+                            if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() === 'NoNeedPay') {
+                                app.message("需要支付的金额不为零，不能选择无需支付");
+                                self.Reimbursement.PaymentType("");
+                            }
+
                             //记录状态
                             var uiStatus = self.Reimbursement.UIStatus();
                             var status = self.Reimbursement.Status();
@@ -286,6 +291,11 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                         app.message("请选择受理银行！");
                                         return false;
                                     }
+                                }
+                                if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() === 'NoNeedPay') {
+                                    app.message("需要支付的金额不为零，不能选择无需支付");
+                                    self.Reimbursement.PaymentType("");
+                                    return false;
                                 }
                                 app.loading(true);
                                 self.Reimbursement.Canceled("No");

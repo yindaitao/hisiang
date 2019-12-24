@@ -39,7 +39,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 交通工具类型
         /// </summary>
-        Enumerator.emTrafficType  TrafficType { get; set; }
+        Enumerator.emTrafficType?  TrafficType { get; set; }
         
         /// <summary>
         /// 报销日期
@@ -80,12 +80,7 @@ namespace SmartOffice.Models
         /// 金额
         /// </summary>
         System.Decimal  Amount { get; set; }
-
-        /// <summary>
-        /// 含税金额
-        /// </summary>
-        System.Decimal? AmountVat { get; set; }
-
+        
         /// <summary>
         /// 单据张数
         /// </summary>
@@ -100,6 +95,11 @@ namespace SmartOffice.Models
         /// 图片路径
         /// </summary>
         System.String  Imgs { get; set; }
+        
+        /// <summary>
+        /// 含税金额
+        /// </summary>
+        System.Decimal  AmountVat { get; set; }
         
         #endregion
         #region Collection

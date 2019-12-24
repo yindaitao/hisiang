@@ -129,7 +129,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 发票类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "VatName", DbType = typeof(String), DefaultValue = "1", IsLink = true, LinkTable = "Vat", ShowField = "Name", LeftField = "VatCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "VatName", DbType = typeof(String), IsLink = true, LinkTable = "Vat", ShowField = "Name", LeftField = "VatCode", RightField = "Code")]
         public System.String VatName
         {
             get { return this.GetPropertyValue<System.String>("VatName"); }

@@ -126,6 +126,11 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                             var uiStatus = self.Collection.UIStatus();
                             var status = self.Collection.Status();
 
+                            if (self.Collection.Amount() > 0 && self.Collection.CollectionType() === 'NoNeedPay') {
+                                app.message("需要支付的金额不为零，不能选择无需支付");
+                                self.Collection.CollectionType("");
+                            }
+
                             //self.Collection.ReimbursementAmount(self.sum.costAmountTotal());
                             //self.Collection.WriteOffAmount(self.sum.writeOffAmountTotal());
                             //self.Collection.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
@@ -226,6 +231,11 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                         app.message("请选择受理银行！");
                                         return false;
                                     }
+                                }
+                                if (self.Collection.Amount() > 0 && self.Collection.CollectionType() === 'NoNeedPay') {
+                                    app.message("需要支付的金额不为零，不能选择无需支付");
+                                    self.Collection.CollectionType("");
+                                    return false;
                                 }
                                 app.loading(true);
                                 self.Collection.Canceled("No");

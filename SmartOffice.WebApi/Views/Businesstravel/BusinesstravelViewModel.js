@@ -212,6 +212,12 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                 }
                             }
 
+                            if (self.BusinessTravel.Amount() > 0 && self.BusinessTravel.PaymentType() === 'NoNeedPay') {
+                                app.message("需要支付的金额不为零，不能选择无需支付");
+                                self.BusinessTravel.PaymentType("");
+                                return false;
+                            }
+
                             //记录状态
                             var uiStatus = self.BusinessTravel.UIStatus();
                             var status = self.BusinessTravel.Status();
@@ -339,6 +345,11 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                     app.message("请添加冲销明细");
                                     return false;
                                 }
+                            }
+                            if (self.BusinessTravel.Amount() > 0 && self.BusinessTravel.PaymentType() === 'NoNeedPay') {
+                                app.message("需要支付的金额不为零，不能选择无需支付");
+                                self.BusinessTravel.PaymentType("");
+                                return false;
                             }
                         }
                         //验证明细内容-报销明细

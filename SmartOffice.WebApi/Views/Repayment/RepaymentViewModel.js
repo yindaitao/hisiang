@@ -123,6 +123,11 @@ define(['Enumerator', 'RepaymentModel'],
                                 app.loading(true);
                                 self.OrderDisable(true);
                             }
+
+                            if (self.Repayment.Amount() > 0 && self.Repayment.PaymentType() === 'NoNeedPay') {
+                                app.message("需要支付的金额不为零，不能选择无需支付");
+                                self.Repayment.PaymentType("");
+                            }
                         });
                     }
 

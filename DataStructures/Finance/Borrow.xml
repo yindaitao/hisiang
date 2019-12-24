@@ -97,6 +97,7 @@
         <ValidDataType Name="emPaymentType" Description="支付方式">
           <ValidValue Name="Company" Value="C" Description="公司账户"/>
           <ValidValue Name="OtherCash" Value="OC" Description="备用金"/>
+          <ValidValue Name="NoNeedPay" Value="NP" Description="无需支付"/>
         </ValidDataType>
       </Field>
 

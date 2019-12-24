@@ -364,7 +364,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 所属公司
+        /// 记账公司
         /// </summary>
         [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ACName", LeftField = "InvCompanyId", RightField = "ACCode")]
         public System.String InvCompanyName
@@ -527,6 +527,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 付款日期
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "PayDate", DbType = typeof(DateTime))]
+        public System.DateTime? PayDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("PayDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("PayDate", value); }
+        }
+        
+        /// <summary>
         /// 受理银行
         /// </summary>
         [PropertyMapping(FieldName = "BankCode", DbType = typeof(String))]
@@ -585,18 +596,28 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Attachments"); }
             set { this.SetPropertyValue<System.String>("Attachments", value); }
         }
-
+        
         /// <summary>
-        /// 财务处理日期
+        /// 是否记账
         /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "PayDate", DbType = typeof(DateTime))]
-        public System.DateTime? PayDate
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsJE", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsJE
         {
-            get { return this.GetPropertyValue<System.DateTime?>("PayDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("PayDate", value); }
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsJE"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsJE", value); }
         }
-
+        
+        /// <summary>
+        /// 财务凭证号
+        /// </summary>
+        [PropertyMapping(FieldName = "JournalEntry", DbType = typeof(String))]
+        public System.String JournalEntry
+        {
+            get { return this.GetPropertyValue<System.String>("JournalEntry"); }
+            set { this.SetPropertyValue<System.String>("JournalEntry", value); }
+        }
+        
         /// <summary>
         /// UI状态
         /// </summary>

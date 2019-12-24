@@ -174,10 +174,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "TrafficType", DbType = typeof(String))]
-        public Enumerator.emTrafficType TrafficType
+        public Enumerator.emTrafficType? TrafficType
         {
-            get { return this.GetPropertyValue<Enumerator.emTrafficType>("TrafficType"); }
-            set { this.SetPropertyValue<Enumerator.emTrafficType>("TrafficType", value); }
+            get { return this.GetPropertyValue<Enumerator.emTrafficType?>("TrafficType"); }
+            set { this.SetPropertyValue<Enumerator.emTrafficType?>("TrafficType", value); }
         }
         
         /// <summary>
@@ -224,7 +224,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 发票类型名称
         /// </summary>
-        [PropertyMapping(FieldName = "VatName", DbType = typeof(String), DefaultValue = "1", IsLink = true, LinkTable = "Vat", ShowField = "Name", LeftField = "VatCode", RightField = "Code")]
+        [PropertyMapping(FieldName = "VatName", DbType = typeof(String), IsLink = true, LinkTable = "Vat", ShowField = "Name", LeftField = "VatCode", RightField = "Code")]
         public System.String VatName
         {
             get { return this.GetPropertyValue<System.String>("VatName"); }
@@ -260,17 +260,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
         }
-
-        /// <summary>
-        /// 含税金额
-        /// </summary>
-        [PropertyMapping(FieldName = "AmountVat", DbType = typeof(Decimal))]
-        public System.Decimal? AmountVat
-        {
-            get { return this.GetPropertyValue<System.Decimal?>("AmountVat"); }
-            set { this.SetPropertyValue<System.Decimal?>("AmountVat", value); }
-        }
-
+        
         /// <summary>
         /// 单据张数
         /// </summary>
@@ -299,6 +289,16 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Imgs"); }
             set { this.SetPropertyValue<System.String>("Imgs", value); }
+        }
+        
+        /// <summary>
+        /// 含税金额
+        /// </summary>
+        [PropertyMapping(FieldName = "AmountVat", DbType = typeof(Decimal))]
+        public System.Decimal AmountVat
+        {
+            get { return this.GetPropertyValue<System.Decimal>("AmountVat"); }
+            set { this.SetPropertyValue<System.Decimal>("AmountVat", value); }
         }
         
         /// <summary>

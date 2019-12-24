@@ -34,12 +34,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 分摊人Id
         /// </summary>
-        System.String EmployeeId { get; set; }
+        System.String  EmployeeId { get; set; }
         
         /// <summary>
         /// 分摊人名称
         /// </summary>
-        System.String EmployeeName { get; set; }
+        System.String  EmployeeName { get; set; }
         
         /// <summary>
         /// 发生日期

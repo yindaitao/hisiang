@@ -22,6 +22,16 @@ namespace SmartOffice.Models
         System.String  Updator { get; set; }
         
         /// <summary>
+        /// 审批意见
+        /// </summary>
+        System.String  ApproveComments { get; set; }
+        
+        /// <summary>
+        /// 审批流水号
+        /// </summary>
+        System.Int32?  ApproveNoteEntry { get; set; }
+        
+        /// <summary>
         /// 付费的客户公司Id
         /// </summary>
         System.String  CompanyId { get; set; }
@@ -107,7 +117,7 @@ namespace SmartOffice.Models
         System.String  InvCompanyId { get; set; }
         
         /// <summary>
-        /// 所属公司
+        /// 记账公司
         /// </summary>
         System.String  InvCompanyName { get; set; }
         
@@ -187,6 +197,11 @@ namespace SmartOffice.Models
         System.String  VoucherNo { get; set; }
         
         /// <summary>
+        /// 付款日期
+        /// </summary>
+        System.DateTime?  PayDate { get; set; }
+        
+        /// <summary>
         /// 受理银行
         /// </summary>
         System.String  BankCode { get; set; }
@@ -215,15 +230,20 @@ namespace SmartOffice.Models
         /// 支付水单
         /// </summary>
         System.String  Attachments { get; set; }
-
+        
         /// <summary>
-        /// 财务处理日期
+        /// 是否记账
         /// </summary>
-        System.DateTime? PayDate { get; set; }
-
+        Enumerator.emYesOrNo  IsJE { get; set; }
+        
+        /// <summary>
+        /// 财务凭证号
+        /// </summary>
+        System.String  JournalEntry { get; set; }
+        
         #endregion
         #region Collection
-
+		
         /// <summary>
         /// 差旅报销明细集合
         /// </summary>
