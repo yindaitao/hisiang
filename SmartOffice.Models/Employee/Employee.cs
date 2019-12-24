@@ -287,6 +287,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否参与考勤
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsJoinAttendance", DbType = typeof(String), DefaultValue = "Y")]
+        public Enumerator.emYesOrNo IsJoinAttendance
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsJoinAttendance"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsJoinAttendance", value); }
+        }
+        
+        /// <summary>
         /// 性别
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

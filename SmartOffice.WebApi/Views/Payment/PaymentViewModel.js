@@ -611,6 +611,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                             LoadChildren: "NoLoad",
                                             Conditions: [
                                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
                                                 { FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "AND" },
                                             ]
                                         }

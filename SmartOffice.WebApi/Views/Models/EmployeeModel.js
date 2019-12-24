@@ -1039,6 +1039,21 @@ define([], function () {
 				}
 			}, self.Country);
 			
+			//是否参与考勤
+			self.IsJoinAttendance = ko.observable(entity.IsJoinAttendance);
+			self.IsJoinAttendance.subscribe(function (oldValue) {
+				//todo
+			}, self.IsJoinAttendance, "beforeChange");
+			self.IsJoinAttendance.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsJoinAttendance);
+			
 			//性别
 			self.Sex = ko.observable(entity.Sex);
 			self.Sex.subscribe(function (oldValue) {

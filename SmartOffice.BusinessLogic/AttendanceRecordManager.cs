@@ -71,7 +71,7 @@ namespace SmartOffice.BusinessLogic
                 List<User> listUser = new List<User>();
                 if (SelOrgType == "Organization" || SelOrgType == "Department" || SelOrgType == "Branch")
                 {
-                    var response = new UserManager().GetUserListForOrganization(SelOrgCode);
+                    var response = new UserManager().GetAllUserListForOrganization(SelOrgCode);
                     if (response.RecordCount > 0)
                     {
                         listUser = Newtonsoft.Json.JsonConvert.DeserializeObject<List<User>>(Newtonsoft.Json.JsonConvert.SerializeObject(response.data).ToString());
