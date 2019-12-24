@@ -215,12 +215,18 @@
     <Content Include="Images\MP\man.png" />
     <Content Include="Images\MP\userbg.png" />
     <Content Include="Images\Person.png" />
+    <Content Include="MagicBox.System\Alert\Alert.css" />
+    <Content Include="MagicBox.System\Alert\Alert.html" />
+    <Content Include="MagicBox.System\Alert\AlertList.html" />
+    <Content Include="MagicBox.System\Alert\AlertListViewModel.js" />
+    <Content Include="MagicBox.System\Alert\AlertViewModel.js" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecords.css" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecordsList.html" />
     <Content Include="MagicBox.System\MessageRecords\MessageRecordsListModel.js" />
     <Content Include="MagicBox.System\BusinessObject\BusinessObject.css" />
     <Content Include="MagicBox.System\BusinessObject\BusinessObjectList.html" />
     <Content Include="MagicBox.System\BusinessObject\BusinessObjectListViewModel.js" />
+    <Content Include="MagicBox.System\Models\AlertModel.js" />
     <Content Include="MagicBox.System\Models\BusinessObjectModel.js" />
     <Content Include="MagicBox.System\Models\RoleModel.js" />
     <Content Include="MagicBox.System\Models\WMTemplateModel.js" />
@@ -816,6 +822,7 @@
     <Compile Include="Controllers\AttendanceRecordController.cs" />
     <Compile Include="Controllers\BacklogController.cs" />
     <Compile Include="Controllers\JournalEntryController.cs" />
+    <Compile Include="Controllers\MagicBox.System\AlertController.cs" />
     <Compile Include="Controllers\MagicBox.System\TempFileController.cs" />
     <Compile Include="Controllers\CollectionRequestController.cs" />
     <Compile Include="Controllers\CollectionController.cs" />

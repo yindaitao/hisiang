@@ -1,6 +1,29 @@
 ﻿define();
 //绑定到下拉列表框
 var Enumerator = {
+
+    //展示方式
+    emShowType: ko.observableArray([
+        { Code: "Matrix", Value: "M", Name: "二维表", },
+        { Code: "Text", Value: "T", Name: "文本内容", },
+    ]),
+
+    //频率类型
+    emFrequencyType: ko.observableArray([
+        { Code: "Year", Value: "Y", Name: "每年", },
+        { Code: "Month", Value: "M", Name: "每月", },
+        { Code: "Week", Value: "W", Name: "每周", },
+        { Code: "Day", Value: "D", Name: "每日", },
+        { Code: "Interval", Value: "I", Name: "间隔", },
+    ]),
+
+    //间隔时间（当频率类型为间隔时有效）
+    emIntervalType: ko.observableArray([
+        { Code: "Hour", Value: "H", Name: "时", },
+        { Code: "Minute", Value: "M", Name: "分", },
+        { Code: "Second", Value: "S", Name: "秒", },
+    ]),
+
     //
     emYesOrNo: ko.observableArray([
         { Code: "Yes", Value: "Y", Name: "是", },
@@ -329,6 +352,8 @@ var Enumerator = {
         { Code: "AnyValue", Value: "A", Name: "任何值", },
         { Code: "Numeric", Value: "N", Name: "数值", },
         { Code: "Datatime", Value: "D", Name: "日期", },
+        { Code: "Sequence", Value: "S",  Name: "序列", },
+        { Code: "Reference", Value: "R",  Name: "参考值", },
     ]),
 
     //调整方式

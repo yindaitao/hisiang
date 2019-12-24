@@ -87,6 +87,7 @@
     <Compile Include="JournalEntryManager.cs" />
     <Compile Include="CollectionRequestManager.cs" />
     <Compile Include="CollectionManager.cs" />
+    <Compile Include="MagicBox.System\AlertManager.cs" />
     <Compile Include="PaymentManager.cs" />
     <Compile Include="SalaryBaseItemManager.cs" />
     <Compile Include="SalaryItemManager.cs" />
