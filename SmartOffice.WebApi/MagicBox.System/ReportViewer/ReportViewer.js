@@ -243,6 +243,7 @@ define(['Enumerator', 'ReportModel'],
                                                 },
                                                 searchEvent: function () {
                                                     try {
+                                                        console.log("------------------");
                                                         //报表查询参数对象
                                                         var reportParameterSalectObject = this;
                                                         //查询条件
@@ -254,7 +255,7 @@ define(['Enumerator', 'ReportModel'],
                                                             dataType: "json",
                                                             contentType: "application/json",
                                                             data: {
-                                                                isSingle: reportParameterSalectObject.isSingle(),
+                                                                isSingle: reportParameterSalectObject.isSingle,
                                                                 ParameterRequest: {
                                                                     Conditions: [
                                                                         {
