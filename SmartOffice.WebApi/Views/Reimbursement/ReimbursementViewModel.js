@@ -688,7 +688,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
 
                                                                 var conds = eachOrganization(res);
                                                                 if (conds.length > 0) {
-                                                                    conds[1]["BracketOpenNum"] = 1;
+                                                                    conds[2]["BracketOpenNum"] = 1;
                                                                     conds[conds.length - 1]["BracketCloseNum"] = 1;
                                                                 }
 

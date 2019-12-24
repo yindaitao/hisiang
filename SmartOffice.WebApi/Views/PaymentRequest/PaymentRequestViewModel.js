@@ -537,6 +537,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             if (array === undefined) {
                                 array = [];
                                 array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                                array.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" });
                             }
                             ko.utils.arrayForEach(obj, function (item, index) {
 
@@ -600,7 +601,7 @@ define(['Enumerator', 'PaymentRequestModel'],
 
                                                                 var conds = eachOrganization(res);
                                                                 if (conds.length > 0) {
-                                                                    conds[1]["BracketOpenNum"] = 1;
+                                                                    conds[2]["BracketOpenNum"] = 1;
                                                                     conds[conds.length - 1]["BracketCloseNum"] = 1;
                                                                 }
 
@@ -623,6 +624,9 @@ define(['Enumerator', 'PaymentRequestModel'],
                                                                                 ko.utils.arrayForEach(res.data, function (item, index) {
                                                                                     if (res.RecordCount === (index + 1)) {
                                                                                         avgAmount = (self.PaymentRequest.Amount() - sumAvgAmount).Digits2();
+                                                                                    }
+                                                                                    if (Common.Utilities.isEmpty(avgAmount) || avgAmount.toString() === "NaN") {
+                                                                                        avgAmount = 0;
                                                                                     }
                                                                                     self.PaymentRequestLineGridView.addRow({
                                                                                         DocEntry: self.PaymentRequest.DocEntry(),
