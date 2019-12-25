@@ -176,10 +176,10 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 }
                             }
 
-                            if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() === 'NoNeedPay') {
-                                app.message("需要支付的金额不为零，不能选择无需支付");
-                                self.Reimbursement.PaymentType("");
-                            }
+                            //if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() === 'NoNeedPay') {
+                            //    app.message("需要支付的金额不为零，不能选择无需支付");
+                            //    self.Reimbursement.PaymentType("");
+                            //}
 
                             //记录状态
                             var uiStatus = self.Reimbursement.UIStatus();
@@ -278,7 +278,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
-                                if (Common.Utilities.isEmpty(self.Reimbursement.VoucherNo()) && self.Reimbursement.Amount() > 0) {
+                                if (Common.Utilities.isEmpty(self.Reimbursement.VoucherNo()) && self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() !== 'NoNeedPay') {
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
@@ -286,17 +286,17 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     app.message("处理日期不能为空！");
                                     return false;
                                 }
-                                if (self.Reimbursement.Amount() > 0) {
+                                if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() !== 'NoNeedPay') {
                                     if (Common.Utilities.isEmpty(self.Reimbursement.BankName())) {
                                         app.message("请选择受理银行！");
                                         return false;
                                     }
                                 }
-                                if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() === 'NoNeedPay') {
-                                    app.message("需要支付的金额不为零，不能选择无需支付");
-                                    self.Reimbursement.PaymentType("");
-                                    return false;
-                                }
+                                //if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() === 'NoNeedPay') {
+                                //    app.message("需要支付的金额不为零，不能选择无需支付");
+                                //    self.Reimbursement.PaymentType("");
+                                //    return false;
+                                //}
                                 app.loading(true);
                                 self.Reimbursement.Canceled("No");
                                 self.Reimbursement.Closed("Yes");

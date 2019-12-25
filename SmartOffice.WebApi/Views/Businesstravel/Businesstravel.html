@@ -235,7 +235,7 @@
                                     </div>
                                     <!-- /ko -->
                                     <div class="row">
-                                        <!-- ko if:BusinessTravel.Amount() > 0 -->
+                                        <!-- ko if:BusinessTravel.Amount() > 0 && BusinessTravel.PaymentType() !== 'NoNeedPay'-->
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">凭证号</label>
                                         </div>
@@ -247,7 +247,7 @@
                                             </div>
                                         </div>
                                         <!-- /ko -->
-                                        <!-- ko if:BusinessTravel.Amount() === 0 -->
+                                        <!-- ko if:BusinessTravel.Amount() === 0 || BusinessTravel.PaymentType() === 'NoNeedPay' -->
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">处理日期</label>
                                         </div>
@@ -260,7 +260,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <!-- ko if:BusinessTravel.Amount() > 0 -->
+                                    <!-- ko if:BusinessTravel.Amount() > 0 && BusinessTravel.PaymentType() !== 'NoNeedPay'-->
                                     <div class="row">
                                         <div class="col-sm-3 text-right">
                                             <label class="control-label">受理账户</label>
