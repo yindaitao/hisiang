@@ -166,7 +166,7 @@
                                                         <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="报销日期" data-bind="value:Reimbursement.DocDate,valueUpdate:'afterkeydown'" />
                                                     </div>
                                                 </div>
-                                                <!-- ko if:Reimbursement.Amount() > 0 -->
+                                                <!-- ko if:Reimbursement.Amount() > 0-->
                                                 <div class="row">
                                                     <div class="col-sm-3 text-right">
                                                         <label class="control-label">支付方式</label>
@@ -233,7 +233,7 @@
                                         </div>
                                     </div>
                                     <div class="col-sm-4">
-                                        <!-- ko if:Reimbursement.Amount() > 0 -->
+                                        <!-- ko if:Reimbursement.Amount() > 0-->
                                         <div class="row">
                                             <div class="col-sm-3 text-right">
                                                 <label class="control-label">从哪里付</label>
@@ -251,7 +251,7 @@
                                         </div>
                                         <!-- /ko -->
                                         <div class="row">
-                                            <!-- ko if:Reimbursement.Amount() > 0 -->
+                                            <!-- ko if:Reimbursement.Amount() > 0 && Reimbursement.PaymentType() !== 'NoNeedPay'-->
                                             <div class="col-sm-3 text-right">
                                                 <label class="control-label">凭证号</label>
                                             </div>
@@ -262,7 +262,7 @@
                                                 </div>
                                             </div>
                                             <!-- /ko -->
-                                            <!-- ko if:Reimbursement.Amount() === 0 -->
+                                            <!-- ko if:Reimbursement.Amount() === 0 || Reimbursement.PaymentType() === 'NoNeedPay'-->
                                             <div class="col-sm-3 text-right">
                                                 <label class="control-label">处理日期</label>
                                             </div>
@@ -275,7 +275,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <!-- ko if:Reimbursement.Amount() > 0 -->
+                                        <!-- ko if:Reimbursement.Amount() > 0 && Reimbursement.PaymentType() !== 'NoNeedPay'-->
                                         <div class="row">
                                             <div class="col-sm-3 text-right">
                                                 <label class="control-label">受理账户</label>

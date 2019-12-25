@@ -229,6 +229,7 @@
                                         </div>
                                         <!-- /ko -->
                                         <div class="row">
+                                            <!-- ko if:Payment.Amount() > 0 && Payment.PaymentType() !== 'NoNeedPay'-->
                                             <div class="col-sm-3 text-right">
                                                 <label class="control-label">凭证号</label>
                                             </div>
@@ -238,6 +239,12 @@
                                                            data-bind="value:Payment.VoucherNo,valueUpdate:'afterkeydown',css:{requireVerification:Common.Utilities.isEmpty(Payment.VoucherNo())}" />
                                                 </div>
                                             </div>
+                                            <!-- /ko -->
+                                            <!-- ko if:Payment.Amount() === 0 || Payment.PaymentType() === 'NoNeedPay'-->
+                                            <div class="col-sm-3 text-right">
+                                                <label class="control-label">处理日期</label>
+                                            </div>
+                                            <!-- /ko -->
                                             <div class="col-sm-4">
                                                 <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(Payment.PayDate())}">
                                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
@@ -246,7 +253,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <!-- ko if:Payment.Amount() > 0 -->
+                                        <!-- ko if:Payment.Amount() > 0 && Reimbursement.PaymentType() !== 'NoNeedPay'-->
                                         <div class="row">
                                             <div class="col-sm-3 text-right">
                                                 <label class="control-label">受理账户</label>

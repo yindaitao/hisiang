@@ -176,6 +176,11 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 }
                             }
 
+                            //if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() === 'NoNeedPay') {
+                            //    app.message("需要支付的金额不为零，不能选择无需支付");
+                            //    self.Reimbursement.PaymentType("");
+                            //}
+
                             //记录状态
                             var uiStatus = self.Reimbursement.UIStatus();
                             var status = self.Reimbursement.Status();
@@ -273,7 +278,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
-                                if (Common.Utilities.isEmpty(self.Reimbursement.VoucherNo()) && self.Reimbursement.Amount() > 0) {
+                                if (Common.Utilities.isEmpty(self.Reimbursement.VoucherNo()) && self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() !== 'NoNeedPay') {
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
@@ -281,12 +286,17 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     app.message("处理日期不能为空！");
                                     return false;
                                 }
-                                if (self.Reimbursement.Amount() > 0) {
+                                if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() !== 'NoNeedPay') {
                                     if (Common.Utilities.isEmpty(self.Reimbursement.BankName())) {
                                         app.message("请选择受理银行！");
                                         return false;
                                     }
                                 }
+                                //if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() === 'NoNeedPay') {
+                                //    app.message("需要支付的金额不为零，不能选择无需支付");
+                                //    self.Reimbursement.PaymentType("");
+                                //    return false;
+                                //}
                                 app.loading(true);
                                 self.Reimbursement.Canceled("No");
                                 self.Reimbursement.Closed("Yes");
@@ -705,12 +715,12 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                                                     Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
                                                                         function (res) {
                                                                             if (res.RecordCount > 0) {
-                                                                                var avgAmount = (self.Reimbursement.Amount() / res.RecordCount).Digits2();
+                                                                                var avgAmount = (self.Reimbursement.ReimbursementAmount() / res.RecordCount).Digits2();
                                                                                 var sumAvgAmount = 0.0;
                                                                                 //自动添加行
                                                                                 ko.utils.arrayForEach(res.data, function (item, index) {
                                                                                     if (res.RecordCount === (index + 1)) {
-                                                                                        avgAmount = (self.Reimbursement.Amount() - sumAvgAmount).Digits2();
+                                                                                        avgAmount = (self.Reimbursement.ReimbursementAmount() - sumAvgAmount).Digits2();
                                                                                     }
                                                                                     self.ReimbursementLineGridView3.addRow({
                                                                                         DocEntry: self.Reimbursement.DocEntry(),

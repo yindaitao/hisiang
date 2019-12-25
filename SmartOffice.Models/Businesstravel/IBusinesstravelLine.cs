@@ -7,79 +7,79 @@ namespace SmartOffice.Models
     /// <summary>
     /// 差旅报销明细
     /// </summary>
-    public interface IBusinessTravelLine : IBusinessObjectBase , IDocumentLine
+    public interface IBusinessTravelLine : IBusinessObjectBase, IDocumentLine
     {
         #region properties
-        
+
         /// <summary>
         /// 费用类型
         /// </summary>
-        Enumerator.emDetailType  DetailType { get; set; }
-        
+        Enumerator.emDetailType DetailType { get; set; }
+
         /// <summary>
         /// 出发日期
         /// </summary>
-        System.DateTime?  DocDateStart { get; set; }
-        
+        System.DateTime? DocDateStart { get; set; }
+
         /// <summary>
         /// 到达日期
         /// </summary>
-        System.DateTime?  DocDateArrive { get; set; }
-        
+        System.DateTime? DocDateArrive { get; set; }
+
         /// <summary>
         /// 出发地点
         /// </summary>
-        System.String  StartPlace { get; set; }
-        
+        System.String StartPlace { get; set; }
+
         /// <summary>
         /// 达到地点
         /// </summary>
-        System.String  ArrivePlace { get; set; }
-        
+        System.String ArrivePlace { get; set; }
+
         /// <summary>
         /// 交通工具类型
         /// </summary>
-        Enumerator.emTrafficType  TrafficType { get; set; }
-        
+        Enumerator.emTrafficType TrafficType { get; set; }
+
         /// <summary>
         /// 报销日期
         /// </summary>
-        System.DateTime  DocDate { get; set; }
-        
+        System.DateTime DocDate { get; set; }
+
         /// <summary>
         /// 报销类型
         /// </summary>
-        System.String  ReimbursementTypeCode { get; set; }
-        
+        System.String ReimbursementTypeCode { get; set; }
+
         /// <summary>
         /// 报销类型名称
         /// </summary>
-        System.String  ReimbursementTypeName { get; set; }
-        
+        System.String ReimbursementTypeName { get; set; }
+
         /// <summary>
         /// 发票类型
         /// </summary>
-        System.String  VatCode { get; set; }
-        
+        System.String VatCode { get; set; }
+
         /// <summary>
         /// 发票类型名称
         /// </summary>
-        System.String  VatName { get; set; }
-        
+        System.String VatName { get; set; }
+
         /// <summary>
         /// 税率
         /// </summary>
-        System.Decimal  VatRate { get; set; }
-        
+        System.Decimal VatRate { get; set; }
+
         /// <summary>
         /// 币种
         /// </summary>
-        System.String  Currency { get; set; }
-        
+        System.String Currency { get; set; }
+
         /// <summary>
         /// 金额
         /// </summary>
-        System.Decimal  Amount { get; set; }
+        System.Decimal Amount { get; set; }
 
         /// <summary>
         /// 含税金额
@@ -89,21 +89,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 单据张数
         /// </summary>
-        System.Int32?  Count { get; set; }
-        
+        System.Int32? Count { get; set; }
+
         /// <summary>
         /// 图片名称
         /// </summary>
-        System.String  ImgName { get; set; }
-        
+        System.String ImgName { get; set; }
+
         /// <summary>
         /// 图片路径
         /// </summary>
-        System.String  Imgs { get; set; }
-        
+        System.String Imgs { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

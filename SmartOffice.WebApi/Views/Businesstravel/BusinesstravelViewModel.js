@@ -212,6 +212,12 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                 }
                             }
 
+                            //if (self.BusinessTravel.Amount() > 0 && self.BusinessTravel.PaymentType() === 'NoNeedPay') {
+                            //    app.message("需要支付的金额不为零，不能选择无需支付");
+                            //    self.BusinessTravel.PaymentType("");
+                            //    return false;
+                            //}
+
                             //记录状态
                             var uiStatus = self.BusinessTravel.UIStatus();
                             var status = self.BusinessTravel.Status();
@@ -340,6 +346,11 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                     return false;
                                 }
                             }
+                            //if (self.BusinessTravel.Amount() > 0 && self.BusinessTravel.PaymentType() === 'NoNeedPay') {
+                            //    app.message("需要支付的金额不为零，不能选择无需支付");
+                            //    self.BusinessTravel.PaymentType("");
+                            //    return false;
+                            //}
                         }
                         //验证明细内容-报销明细
                         {
@@ -495,7 +506,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
-                                if (Common.Utilities.isEmpty(self.BusinessTravel.VoucherNo()) && self.BusinessTravel.Amount > 0) {
+                                if (Common.Utilities.isEmpty(self.BusinessTravel.VoucherNo()) && self.BusinessTravel.Amount > 0 && self.BusinessTravel.PaymentType() !== 'NoNeedPay') {
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
@@ -503,7 +514,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                     app.message("处理日期不能为空！");
                                     return false;
                                 }
-                                if (self.BusinessTravel.Amount() > 0) {
+                                if (self.BusinessTravel.Amount() > 0 && self.BusinessTravel.PaymentType() !== 'NoNeedPay') {
                                     if (Common.Utilities.isEmpty(self.BusinessTravel.BankName())) {
                                         app.message("请选择受理银行！");
                                         return false;
@@ -923,12 +934,12 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                                                     Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
                                                                         function (res) {
                                                                             if (res.RecordCount > 0) {
-                                                                                var avgAmount = (self.BusinessTravel.Amount() / res.RecordCount).Digits2();
+                                                                                var avgAmount = (self.BusinessTravel.ReimbursementAmount() / res.RecordCount).Digits2();
                                                                                 var sumAvgAmount = 0.0;
                                                                                 //自动添加行
                                                                                 ko.utils.arrayForEach(res.data, function (item, index) {
                                                                                     if (res.RecordCount === (index + 1)) {
-                                                                                        avgAmount = (self.BusinessTravel.Amount() - sumAvgAmount).Digits2();
+                                                                                        avgAmount = (self.BusinessTravel.ReimbursementAmount() - sumAvgAmount).Digits2();
                                                                                     }
                                                                                     self.BusinessTravelLineGridView3.addRow({
                                                                                         DocEntry: self.BusinessTravel.DocEntry(),

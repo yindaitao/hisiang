@@ -104,6 +104,7 @@ var Enumerator = {
     emPaymentType: ko.observableArray([
         { Code: "Company", Value: "C", Name: "公司账户", },
         { Code: "OtherCash", Value: "OC", Name: "备用金", },
+        { Code: "NoNeedPay", Value: "NP", Name: "无需支付", }
     ]),
 
     //单据还款状态
@@ -158,6 +159,13 @@ var Enumerator = {
     emCollectionType: ko.observableArray([
         { Code: "Company", Value: "C", Name: "公司账户", },
         { Code: "OtherCash", Value: "OC", Name: "备用金", },
+        { Code: "NoNeedPay", Value: "NP", Name: "无需支付", }
+    ]),
+
+    //借款和还款中的支付方式
+    emBorrowPayType: ko.observableArray([
+        { Code: "Company", Value: "C", Name: "公司账户", },
+        { Code: "OtherCash", Value: "OC", Name: "备用金", }
     ]),
 
     //费用类型
