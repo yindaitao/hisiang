@@ -7,48 +7,48 @@ namespace SmartOffice.Models
     /// <summary>
     /// 普通报销分摊指定明细
     /// </summary>
-    public interface IReimbursementDividingLine : IBusinessObjectBase , IDocumentLine
+    public interface IReimbursementDividingLine : IBusinessObjectBase, IDocumentLine
     {
         #region properties
-        
+
         /// <summary>
         /// 金额
         /// </summary>
-        System.Decimal  Amount { get; set; }
-        
+        System.Decimal Amount { get; set; }
+
         /// <summary>
         /// 数量
         /// </summary>
-        System.Int32?  Count { get; set; }
-        
+        System.Int32? Count { get; set; }
+
         /// <summary>
         /// 所属部门Id
         /// </summary>
-        System.String  InvOrganizationCode { get; set; }
-        
+        System.String InvOrganizationCode { get; set; }
+
         /// <summary>
         /// 所属部门名称
         /// </summary>
-        System.String  InvOrganizationName { get; set; }
-        
+        System.String InvOrganizationName { get; set; }
+
         /// <summary>
         /// 分摊人Id
         /// </summary>
-        System.String  EmployeeId { get; set; }
-        
+        System.String EmployeeId { get; set; }
+
         /// <summary>
         /// 分摊人名称
         /// </summary>
-        System.String  EmployeeName { get; set; }
-        
+        System.String EmployeeName { get; set; }
+
         /// <summary>
         /// 发生日期
         /// </summary>
-        System.DateTime?  DocDate { get; set; }
-        
+        System.DateTime? DocDate { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

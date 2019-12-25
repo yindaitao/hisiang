@@ -253,7 +253,7 @@ namespace MagicBox.BusinessLogic
                                     borrow.DocNum = borrowrequest.DocNum;
                                     borrow.Amount = borrowrequest.Amount;
                                     borrow.BaseType = borrowrequest.ObjectType;
-                                    borrow.BaseEntry = borrowrequest.DocEntry.ToString();
+                                    borrow.BaseEntry = borrowrequest.DocEntry;
                                     borrow.CreateDate = borrowrequest.CreateDate;
                                     borrow.Creator = borrowrequest.Creator;
                                     borrow.CreatorId = borrowrequest.CreatorId;
