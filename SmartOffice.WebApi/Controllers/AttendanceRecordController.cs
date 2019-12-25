@@ -267,6 +267,19 @@ namespace SmartOffice.Controllers
             }
         }
 
+        /// <summary>
+        /// 小程序获取当前用户选择月份的考勤汇总(计算)
+        /// </summary>
+        /// <param name="Entity">考勤实体</param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/GetAttendanceRecordsBySelectMonth")]
+        public WebApiResponse GetAttendanceRecordsBySelectMonth(AttendanceRecord Entity)
+        {
+            var manager = new AttendanceRecordManager();
+            return manager.GetAttendanceRecordsBySelectMonth(Entity, CurrentUserId);
+        }
+
         #region MyRegion
         private string urlconvertor(string imagesurl1)
         {
