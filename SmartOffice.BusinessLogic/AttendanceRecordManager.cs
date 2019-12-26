@@ -474,6 +474,50 @@ namespace SmartOffice.BusinessLogic
             return new WebApiResponse() { RecordCount = List.Count, data = "导入成功" };
         }
 
+        /// <summary>
+        /// 小程序获取当前用户选择月份的考勤汇总(计算)
+        /// </summary>
+        /// <param name="Entity">实体</param>
+        /// <param name="currentUserId">当前用户</param>
+        /// <returns></returns>
+        public WebApiResponse GetAttendanceRecordsBySelectMonth(AttendanceRecord Entity, int currentUserId)
+        {
+            if (string.IsNullOrEmpty(Entity.ARDate))
+            {
+                throw new Exception("选择日期为空");
+            }
+            StringBuilder strSql = new StringBuilder();
+            var user = UserManager.GetUser(currentUserId);
+            strSql.Append("EXEC SP_AttendanceRecordTotalLineByOneUser '" + user.CompanyId + "'," + user.UserId + ",'M','" + Convert.ToDateTime(Entity.ARDate + "-01").ToString("yyyy-MM") + "'");
+            var parser = new BusinessObjectParser();
+            var ret = parser.ExecuteDataTable(strSql.ToString());
+            if (ret == null || ret.Rows.Count <= 0)
+            {
+                return new WebApiResponse() { RecordCount = 0, data = null };
+            }
+            #region DataTableToEntity
+            ReturnAttendanceEntity rEntity = new ReturnAttendanceEntity();
+            rEntity.ActualAttendanceCount = string.IsNullOrEmpty(ret.Rows[0]["实际出勤天数"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["实际出勤天数"].ToString());
+            rEntity.Early = string.IsNullOrEmpty(ret.Rows[0]["早退"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["早退"].ToString());
+            rEntity.GExtraWorkHours = string.IsNullOrEmpty(ret.Rows[0]["工作日加班"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["工作日加班"].ToString());
+            rEntity.GExtraWorkMeal = string.IsNullOrEmpty(ret.Rows[0]["工作日加班费用"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["工作日加班费用"].ToString());
+            rEntity.HExtraWorkHours = string.IsNullOrEmpty(ret.Rows[0]["法定假日加班"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["法定假日加班"].ToString());
+            rEntity.HExtraWorkMeal = string.IsNullOrEmpty(ret.Rows[0]["法定假日加班费用"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["法定假日加班费用"].ToString());
+            rEntity.HoursTotal = string.IsNullOrEmpty(ret.Rows[0]["加班合计"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["加班合计"].ToString());
+            rEntity.Late = string.IsNullOrEmpty(ret.Rows[0]["迟到"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["迟到"].ToString());
+            rEntity.LeaveWithSalary = string.IsNullOrEmpty(ret.Rows[0]["带薪假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["带薪假"].ToString());
+            rEntity.LeaveWithSalaryLast = string.IsNullOrEmpty(ret.Rows[0]["带薪假剩余"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["带薪假剩余"].ToString());
+            rEntity.LeaveWithSalaryTotal = string.IsNullOrEmpty(ret.Rows[0]["带薪假总数"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["带薪假总数"].ToString());
+            rEntity.MealsTotal = string.IsNullOrEmpty(ret.Rows[0]["餐费用合计"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["餐费用合计"].ToString());
+            rEntity.NeglectWork = string.IsNullOrEmpty(ret.Rows[0]["旷工"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["旷工"].ToString());
+            rEntity.PersonLeave = string.IsNullOrEmpty(ret.Rows[0]["事假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["事假"].ToString());
+            rEntity.RExtraWorkHours = string.IsNullOrEmpty(ret.Rows[0]["周末加班"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["周末加班"].ToString());
+            rEntity.RExtraWorkMeal = string.IsNullOrEmpty(ret.Rows[0]["周末加班费用"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["周末加班费用"].ToString());
+            rEntity.SickLeave = string.IsNullOrEmpty(ret.Rows[0]["病假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["病假"].ToString());
+            rEntity.StandardAttendanceCount = string.IsNullOrEmpty(ret.Rows[0]["应出勤天数"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["应出勤天数"].ToString());
+            #endregion
+            return new WebApiResponse() { RecordCount = 1, data = rEntity };
+        }
 
         public String GetImportTemplatePath()
         {
@@ -632,4 +676,82 @@ namespace SmartOffice.BusinessLogic
 
         #endregion
     }
+
+    #region 返回实体
+    class ReturnAttendanceEntity
+    {
+        /// <summary>
+        /// 病假
+        /// </summary>
+        public decimal? SickLeave { get; set; }
+        /// <summary>
+        /// 事假
+        /// </summary>
+        public decimal? PersonLeave { get; set; }
+        /// <summary>
+        /// 带薪假
+        /// </summary>
+        public decimal? LeaveWithSalary { get; set; }
+        /// <summary>
+        /// 带薪假剩余
+        /// </summary>
+        public decimal? LeaveWithSalaryLast { get; set; }
+        /// <summary>
+        /// 带薪假总数
+        /// </summary>
+        public decimal? LeaveWithSalaryTotal { get; set; }
+        /// <summary>
+        /// 迟到
+        /// </summary>
+        public decimal? Late { get; set; }
+        /// <summary>
+        /// 早退
+        /// </summary>
+        public decimal? Early { get; set; }
+        /// <summary>
+        /// 旷工
+        /// </summary>
+        public decimal? NeglectWork { get; set; }
+        /// <summary>
+        /// 应出勤
+        /// </summary>
+        public decimal? StandardAttendanceCount { get; set; }
+        /// <summary>
+        /// 实际出勤
+        /// </summary>
+        public decimal? ActualAttendanceCount { get; set; }
+        /// <summary>
+        /// 工作日加班(小时)
+        /// </summary>
+        public decimal? GExtraWorkHours { get; set; }
+        /// <summary>
+        /// 工作日加班餐补(次数)
+        /// </summary>
+        public decimal? GExtraWorkMeal { get; set; }
+        /// <summary>
+        /// 周末加班(小时)
+        /// </summary>
+        public decimal? RExtraWorkHours { get; set; }
+        /// <summary>
+        /// 周末加班餐补(次数)
+        /// </summary>
+        public decimal? RExtraWorkMeal { get; set; }
+        /// <summary>
+        /// 法定假日加班(小时)
+        /// </summary>
+        public decimal? HExtraWorkHours { get; set; }
+        /// <summary>
+        /// 法定假日加班餐补(次数)
+        /// </summary>
+        public decimal? HExtraWorkMeal { get; set; }
+        /// <summary>
+        /// 加班小时合计(小时)
+        /// </summary>
+        public decimal? HoursTotal { get; set; }
+        /// <summary>
+        /// 餐补次数合计(次数)
+        /// </summary>
+        public decimal? MealsTotal { get; set; }
+    }
+    #endregion
 }

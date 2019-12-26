@@ -180,7 +180,9 @@ define(['Enumerator', 'VatModel'],
                         Creator: app.user.userName(),
                         CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
                         Remarks: null,
+                        //CompanyId: app.user.company(),
                         UIStatus: "New",
+                        Activated: "Yes"
                     });
                 } catch (e) {
                     app.message(e);

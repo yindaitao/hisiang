@@ -551,6 +551,62 @@ namespace MagicBox.BusinessLogic
                             }
                             #endregion
                             break;
+                        case "Leave"://请假
+                            switch ((bo as IApprove).ApproveStatus)
+                            {
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    var request = (bo as ILeave);
+                                    request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                    var ret = parser.Save<ILeave>(request);
+                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                    break;
+                                default:
+                                    break;
+                            }
+                            break;
+                        case "Goout"://外出
+                            switch ((bo as IApprove).ApproveStatus)
+                            {
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    var request = (bo as IGoout);
+                                    request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                    var ret = parser.Save<IGoout>(request);
+                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                    break;
+                                default:
+                                    break;
+                            }
+                            break;
+                        case "Trip"://出差
+                            switch ((bo as IApprove).ApproveStatus)
+                            {
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    var request = (bo as ITrip);
+                                    request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                    var ret = parser.Save<ITrip>(request);
+                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                    break;
+                                default:
+                                    break;
+                            }
+                            break;
+                        case "ExtraWork"://加班
+                            switch ((bo as IApprove).ApproveStatus)
+                            {
+                                case Core.Data.Enumerator.emApproveStatus.Approved:
+                                    var request = (bo as IExtraWork);
+                                    request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
+                                    request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
+                                    var ret = parser.Save<IExtraWork>(request);
+                                    if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
+                                    break;
+                                default:
+                                    break;
+                            }
+                            break;
                         default:
                             break;
                     }
