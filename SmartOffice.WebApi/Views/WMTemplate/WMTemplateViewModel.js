@@ -157,19 +157,13 @@ define(['Enumerator', 'WMTemplateModel'],
 
                                     Common.Utilities.InitNewObject(myModel.WMTemplate, response.data, self.WMTemplate);
                                     if (options.Method === "Search") {
-                                        app.loading(false);
-                                        self.isSave(false);
-                                    }
-                                    else {
-                                        options.Models.splice(0, 0, new myModel.WMTemplate(response.data));
-                                        self.isSave(false);
-                                    }
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
+                                    }                                    
                                     toastr.success('保存成功!');
-                                    self.closing();
-                                    app.loading(false);
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
+                                  
+                                    app.loading(false);                                    
                                 }
                                 else {
                                     app.message(response.data);

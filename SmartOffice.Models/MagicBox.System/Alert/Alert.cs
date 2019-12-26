@@ -203,10 +203,10 @@ namespace MagicBox.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "IntervalType", DbType = typeof(String))]
-        public MagicBoxEnumerator.emIntervalType IntervalType
+        public MagicBoxEnumerator.emIntervalType? IntervalType
         {
-            get { return this.GetPropertyValue<MagicBoxEnumerator.emIntervalType>("IntervalType"); }
-            set { this.SetPropertyValue<MagicBoxEnumerator.emIntervalType>("IntervalType", value); }
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emIntervalType?>("IntervalType"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emIntervalType?>("IntervalType", value); }
         }
         
         /// <summary>
@@ -217,6 +217,39 @@ namespace MagicBox.Models
         {
             get { return this.GetPropertyValue<System.String>("Frequency"); }
             set { this.SetPropertyValue<System.String>("Frequency", value); }
+        }
+        
+        /// <summary>
+        /// 是否正在运行
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isRunning", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo isRunning
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isRunning"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isRunning", value); }
+        }
+        
+        /// <summary>
+        /// 启动时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "StartDate", DbType = typeof(DateTime))]
+        public System.DateTime? StartDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("StartDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("StartDate", value); }
+        }
+        
+        /// <summary>
+        /// 停止时间
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "StopDate", DbType = typeof(DateTime))]
+        public System.DateTime? StopDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("StopDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("StopDate", value); }
         }
         
         /// <summary>

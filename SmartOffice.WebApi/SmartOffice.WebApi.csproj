@@ -848,7 +848,7 @@
     <Compile Include="Controllers\HolidayTypeController.cs" />
     <Compile Include="Controllers\HolidayDelayController.cs" />
     <Compile Include="Controllers\LeaveController.cs" />
-    <Compile Include="Controllers\MagicBox.System\AlertMessageController.cs" />
+    <Compile Include="Controllers\MagicBox.System\MessageRecordsController.cs" />
     <Compile Include="Controllers\MagicBox.System\RoleController.cs" />
     <Compile Include="Controllers\PettyCashDetailsController.cs" />
     <Compile Include="Controllers\PettyCashController.cs" />

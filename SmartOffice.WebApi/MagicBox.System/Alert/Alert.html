@@ -121,8 +121,10 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th width="20">#</th>
-                                                                    <th width="120">批准者</th>
-                                                                    <th width="120">组织机构</th>
+                                                                    <th width="120">名称</th>
+                                                                    <th width="60">微信</th>
+                                                                    <th width="60">邮件</th>
+                                                                    <th width="260">邮件地址（多人用逗号分隔）</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody data-bind="foreach:AlertLines">
@@ -136,13 +138,18 @@
                                                                        changedEvent:$parent.changeUserEvent.bind($data,$data)">
                                                                         </my-inputselectbox>
                                                                     </td>
-                                                                    <td width="120">
-                                                                        <my-inputselectbox params="vm:$parent,
-                                                                       element:'HtmlStringTemplate-inputselectbox-UserId-'+($index()+1),
-                                                                       bindField:OrganizationName,
-                                                                       selectEvent:$parent.selectedUserEvent.bind($data,$data,null),
-                                                                       changedEvent:$parent.changeUserEvent.bind($data,$data)">
-                                                                        </my-inputselectbox>
+                                                                    <td width="60">
+                                                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-'+($index()+1),
+                                                                                          bindTrueValue:'Yes',
+                                                                                          bindField:isWechat,">
+                                                                        </my-inputcheckbox>
+                                                                        <!--<input type="text" class="input-xs" data-bind="value:isWechat,valueUpdate:'afterkeydown'">-->
+                                                                    </td>
+                                                                    <td width="60">
+                                                                        <input type="text" class="input-xs" data-bind="value:isEmail,valueUpdate:'afterkeydown'">
+                                                                    </td>
+                                                                    <td width="260">
+                                                                        <input type="text" class="input-xs" data-bind="value:EmailAddress,valueUpdate:'afterkeydown'">
                                                                     </td>
                                                                 </tr>
                                                             </tbody>

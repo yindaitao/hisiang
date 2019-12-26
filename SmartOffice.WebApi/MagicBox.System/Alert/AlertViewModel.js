@@ -270,13 +270,11 @@ define(['Enumerator', 'AlertModel'],
                             selectedCallBack: function (selectedData) {
                                 line.UserId(selectedData.UserId);
                                 line.UserName(selectedData.UserName);
-                                line.OrganizationName(selectedData.OrganizationName);
                             },
                             noSelectedValueCallBack: function () {
                                 if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                     line.UserId(null);
                                     line.UserName(null);
-                                    line.OrganizationName(null);
                                 }
                             }
                         };
@@ -312,15 +310,13 @@ define(['Enumerator', 'AlertModel'],
                             if (response.RecordCount === 1) {
                                 line.UserId(response.data[0].UserId);
                                 line.UserName(response.data[0].UserName);
-                                line.OrganizationName(response.data[0].OrganizationName);
 
                             } else {
-                                self.selectedUserEvent(line, conditions)
+                                self.selectedUserEvent(line, conditions);
                             }
                         } else {
                             line.UserId(null);
                             line.UserName(null);
-                            line.OrganizationName(null);
                             app.message("您输入的值不存在，请重新输入");
                         }
                     }

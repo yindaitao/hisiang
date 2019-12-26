@@ -45,26 +45,41 @@ namespace MagicBox.Models
         /// 查询语句
         /// </summary>
         System.String  QueryString { get; set; }
-
+        
         /// <summary>
         /// 展示方式
         /// </summary>
         MagicBoxEnumerator.emShowType  ShowType { get; set; }
-
+        
         /// <summary>
         /// 频率类型
         /// </summary>
         MagicBoxEnumerator.emFrequencyType  FrequencyType { get; set; }
-
+        
         /// <summary>
         /// 间隔时间（当频率类型为间隔时有效）
         /// </summary>
-        MagicBoxEnumerator.emIntervalType  IntervalType { get; set; }
+        MagicBoxEnumerator.emIntervalType?  IntervalType { get; set; }
         
         /// <summary>
         /// 频率值
         /// </summary>
         System.String  Frequency { get; set; }
+        
+        /// <summary>
+        /// 是否正在运行
+        /// </summary>
+        MagicBoxEnumerator.emYesOrNo  isRunning { get; set; }
+        
+        /// <summary>
+        /// 启动时间
+        /// </summary>
+        System.DateTime?  StartDate { get; set; }
+        
+        /// <summary>
+        /// 停止时间
+        /// </summary>
+        System.DateTime?  StopDate { get; set; }
         
         #endregion
         #region Collection

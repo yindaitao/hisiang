@@ -188,6 +188,7 @@
     <Compile Include="MagicBox.System\Alert\Alert.cs" />
     <Compile Include="MagicBox.System\Alert\AlertLine.cs" />
     <Compile Include="MagicBox.System\Alert\AlertLines.cs" />
+    <Compile Include="MagicBox.System\Alert\SendMessageEntity.cs" />
     <Compile Include="MagicBox.System\Alert\IAlert.cs" />
     <Compile Include="MagicBox.System\Alert\IAlertLine.cs" />
     <Compile Include="MagicBox.System\Alert\IAlertLines.cs" />
