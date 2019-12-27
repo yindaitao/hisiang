@@ -456,7 +456,7 @@ namespace MagicBox.BusinessLogic
                 .Replace("{url}", tuple.Item5)//模板跳转链接（海外帐号没有跳转能力）
                 .Replace("{miniprogramAppId}", tuple.Item3)//跳小程序所需数据，不需跳小程序可不用传该数据
                 .Replace("{DocEntry}", MessageRecordsEntry.ToString())
-                .Replace("{first}", replace(subject))
+                .Replace("{first}", replace("尊敬的用户，您好\r\n此消息由系统自动发出，请您尽快处理以下内容"))
                 .Replace("{keyword1}", replace(keyword1))
                 .Replace("{keyword2}", replace(keyword2))
                 .Replace("{remark}", "\\r\\n" + replace(Content) + "\\r\\n");

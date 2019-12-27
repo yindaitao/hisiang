@@ -159,6 +159,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WinServices", "WinServices"
 		Dlls\WinServices\MagicBox.WindowsServices.Manager.exe = Dlls\WinServices\MagicBox.WindowsServices.Manager.exe
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.UnitTest", "SmartOffice.UnitTest\SmartOffice.UnitTest.csproj", "{CE59A3F1-3B4F-478A-B001-102F9F65988C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -181,6 +183,10 @@ Global
 		{481F03FF-2A81-4386-9251-9DBAF2E8F938}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{481F03FF-2A81-4386-9251-9DBAF2E8F938}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{481F03FF-2A81-4386-9251-9DBAF2E8F938}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE59A3F1-3B4F-478A-B001-102F9F65988C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE59A3F1-3B4F-478A-B001-102F9F65988C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE59A3F1-3B4F-478A-B001-102F9F65988C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE59A3F1-3B4F-478A-B001-102F9F65988C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
