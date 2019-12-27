@@ -30,7 +30,7 @@ var Enumerator = {
         { Code: "No", Value: "N", Name: "否", },
     ]),
 
-    //
+    //展示方式
     emMessageType: ko.observableArray([
         { Code: "System", Value: "S", Name: "系统消息", },
         { Code: "Email", Value: "E", Name: "邮件", },

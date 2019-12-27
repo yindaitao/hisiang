@@ -72,7 +72,51 @@ namespace MagicBox.BusinessLogic
                 #endregion
 
                 //推送弹出消息
-                MessageRecordsManager.SendMessage(am.DocEntry, parser);
+                SendInternalMessage(am.DocEntry, parser);
+            }
+            catch (Exception ex)
+            {
+                Logger.Writer(ex);
+            }
+        }
+
+        /// <summary>
+        /// 发送消息记录
+        /// </summary>
+        /// <param name="ToUser"></param>
+        /// <param name="Subject"></param>
+        /// <param name="message"></param>
+        public static void SendMessage(int ToUser, string subject, string content, string toMailAddress = null, string keyword1 = null, string keyword2 = null)
+        {
+            try
+            {
+                #region write alert message quanue
+                var mr = new MessageRecords();
+                mr.To = ToUser;
+                mr.Subject = subject;
+                mr.Content = content;
+                mr.isRead = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                mr.MessageType = MagicBoxEnumerator.emMessageType.System;
+                mr.MessageDate = DateTime.Now;
+                mr.CreatorId = -1;
+                mr.CreateDate = DateTime.Now;
+                var parser = new BusinessObjectParser();
+                var amSaveResult = parser.Save<IMessageRecords>(mr);
+                if (amSaveResult.ResultFlag == false) throw new Exception(amSaveResult.ResultMessage);
+                #endregion
+
+                //推送站内消息
+                SendInternalMessage(mr.DocEntry, parser);
+
+                if (string.IsNullOrEmpty(keyword1) == false && string.IsNullOrEmpty(keyword2) == false)
+                {
+                    PushWechatManager.SendAlertMessageToWx(ToUser, mr.DocEntry, subject, keyword1, keyword2, content);
+                }
+                if (string.IsNullOrEmpty(toMailAddress) == false)
+                {
+                    //var email = new MagicBox.Common.Email();
+                    //email.SendAsync()
+                }
             }
             catch (Exception ex)
             {
@@ -165,7 +209,7 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="DocEntry"></param>
         /// <param name="parser"></param>
-        public static void SendMessage(int DocEntry, BusinessObjectParser parser = null)
+        private static void SendInternalMessage(int DocEntry, BusinessObjectParser parser = null)
         {
             var cri = new Criteria();
             var con = cri.Conditions.New();
@@ -248,7 +292,7 @@ namespace MagicBox.BusinessLogic
         }
     }
 
-    public class PushWeiXinManager
+    public class PushWechatManager
     {
         /// <summary>
         /// 获取微信的配置信息
@@ -300,9 +344,18 @@ namespace MagicBox.BusinessLogic
             return result.BusinessObjects.FirstOrDefault();
         }
 
+        /// <summary>
+        /// 替换成微信可以识别的换行符
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        private static string replace(string value)
+        {
+            return string.IsNullOrEmpty(value) ? null : value.Replace("\r\n", "\\r\\n").Replace("\n", "\\r\\n");
+        }
 
         /// <summary>
-        /// 
+        /// 推送审批消息
         /// </summary>
         /// <param name="sendUser">发送人</param>
         /// <param name="TargetEntry">审批记录号</param>
@@ -379,9 +432,41 @@ namespace MagicBox.BusinessLogic
             Logger.Writer(wechatResult);
         }
 
-        private static string replace(string value)
+        /// <summary>
+        /// 推送警报提醒消息
+        /// </summary>
+        /// <param name="ToUser">发送人</param>
+        /// <param name="MessageRecordsEntry">消息记录的单据号</param>
+        /// <param name="subject">标题</param>
+        /// <param name="keyword1">内容项1</param>
+        /// <param name="keyword2">内容项2</param>
+        /// <param name="Content">内容</param>
+        /// <param name="template_id">模板Id</param>
+        /// <returns></returns>
+        public static string SendAlertMessageToWx(int ToUser, int MessageRecordsEntry,
+            string subject, string keyword1, string keyword2, string Content = null,
+            string template_id = "TM00541")
         {
-            return string.IsNullOrEmpty(value) ? null : value.Replace("\r\n", "\\r\\n").Replace("\n", "\\r\\n");
+            var tuple = GetWechatConfig();//获取微信配置信息
+            var tempObj = GetTemplate(template_id);//获取模板信息
+            if (tempObj == null) throw new Exception("公众号的消息模板不存在，请登陆公众号进行设置");
+            var user = UserManager.GetUser(ToUser);//获取用户信息
+            var json = tempObj.content.Replace("{WeChatOpenId}", user.WechatOpenID)
+                .Replace("{template_id}", tempObj.template_id)
+                .Replace("{url}", tuple.Item5)//模板跳转链接（海外帐号没有跳转能力）
+                .Replace("{miniprogramAppId}", tuple.Item3)//跳小程序所需数据，不需跳小程序可不用传该数据
+                .Replace("{DocEntry}", MessageRecordsEntry.ToString())
+                .Replace("{first}", replace(subject))
+                .Replace("{keyword1}", replace(keyword1))
+                .Replace("{keyword2}", replace(keyword2))
+                .Replace("{remark}", "\\r\\n" + replace(Content) + "\\r\\n");
+
+            var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(tuple.Item1, tuple.Item2);
+            Logger.Writer(json);
+            var wechatResult = MagicBox.WeChat.SDK.sendMessage(json, ac.access_token);
+            Logger.Writer(wechatResult);
+            return wechatResult;
         }
+
     }
 }

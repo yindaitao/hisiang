@@ -94,6 +94,48 @@ namespace MagicBox.Models
         }
         
         /// <summary>
+        /// 用户名称
+        /// </summary>
+        [PropertyMapping(FieldName = "UserName", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "UserId", RightField = "UserId")]
+        public System.String UserName
+        {
+            get { return this.GetPropertyValue<System.String>("UserName"); }
+            set { this.SetPropertyValue<System.String>("UserName", value); }
+        }
+        
+        /// <summary>
+        /// 微信
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isWechat", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo isWechat
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isWechat"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isWechat", value); }
+        }
+        
+        /// <summary>
+        /// 邮件
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "isEmail", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo isEmail
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isEmail"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isEmail", value); }
+        }
+        
+        /// <summary>
+        /// 邮件地址（多个请用逗号分隔）
+        /// </summary>
+        [PropertyMapping(FieldName = "EmailAddress", DbType = typeof(String))]
+        public System.String EmailAddress
+        {
+            get { return this.GetPropertyValue<System.String>("EmailAddress"); }
+            set { this.SetPropertyValue<System.String>("EmailAddress", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

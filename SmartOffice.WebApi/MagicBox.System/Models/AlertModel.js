@@ -128,6 +128,66 @@ define([], function () {
 					}
 				}
 			}, self.UserId);
+			
+			//用户名称
+			self.UserName = ko.observable(entity.UserName);
+			self.UserName.subscribe(function (oldValue) {
+				//todo
+			}, self.UserName, "beforeChange");
+			self.UserName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.UserName);
+			
+			//微信
+			self.isWechat = ko.observable(entity.isWechat);
+			self.isWechat.subscribe(function (oldValue) {
+				//todo
+			}, self.isWechat, "beforeChange");
+			self.isWechat.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isWechat);
+			
+			//邮件
+			self.isEmail = ko.observable(entity.isEmail);
+			self.isEmail.subscribe(function (oldValue) {
+				//todo
+			}, self.isEmail, "beforeChange");
+			self.isEmail.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isEmail);
+			
+			//邮件地址（多个请用逗号分隔）
+			self.EmailAddress = ko.observable(entity.EmailAddress);
+			self.EmailAddress.subscribe(function (oldValue) {
+				//todo
+			}, self.EmailAddress, "beforeChange");
+			self.EmailAddress.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EmailAddress);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -457,6 +517,51 @@ define([], function () {
 					}
 				}
 			}, self.Frequency);
+			
+			//是否正在运行
+			self.isRunning = ko.observable(entity.isRunning);
+			self.isRunning.subscribe(function (oldValue) {
+				//todo
+			}, self.isRunning, "beforeChange");
+			self.isRunning.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.isRunning);
+			
+			//启动时间
+			self.StartDate = ko.observable(entity.StartDate);
+			self.StartDate.subscribe(function (oldValue) {
+				//todo
+			}, self.StartDate, "beforeChange");
+			self.StartDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.StartDate);
+			
+			//停止时间
+			self.StopDate = ko.observable(entity.StopDate);
+			self.StopDate.subscribe(function (oldValue) {
+				//todo
+			}, self.StopDate, "beforeChange");
+			self.StopDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.StopDate);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

@@ -716,7 +716,7 @@ namespace MagicBox.BusinessLogic
             {
                 var businessType = BusinessObjectManager.GetBusinessObject(approveNote.BusinessType).ObjectName;
                 var template_Id = "OPENTM414066315";
-                PushWeiXinManager.SendApproveMessageToWx(approveNote.OriginatorName,
+                PushWechatManager.SendApproveMessageToWx(approveNote.OriginatorName,
                     approveNote.DocEntry, approveNote.BusinessOrderNo, approveNote.Approver,
                     "有一个单据申请需要您审批", businessType, template_Id, approveNote.RequestContent);
             }
@@ -737,7 +737,7 @@ namespace MagicBox.BusinessLogic
             {
                 var businessType = BusinessObjectManager.GetBusinessObject(approveNote.BusinessType).ObjectName;
                 var template_Id = "OPENTM407139553";
-                PushWeiXinManager.SendApproveResultMessageToWx(approveNote.DocEntry, approveNote.BusinessOrderNo
+                PushWechatManager.SendApproveResultMessageToWx(approveNote.DocEntry, approveNote.BusinessOrderNo
                     , status, approveNote.RequestContent, approveNote.ApprovalComments,
                     approveNote.Originator, businessType, template_Id, subject);
 
