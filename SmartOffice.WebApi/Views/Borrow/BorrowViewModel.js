@@ -268,7 +268,9 @@ define(['Enumerator', 'BorrowModel', 'WriteOffForBorrowModel', 'ChooseFormList']
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
-                                self.Borrow.PayDate((new Date()).format("yyyy-MM-dd"));
+                                if (Common.Utilities.isEmpty(self.Borrow.PayDate())) {
+                                    self.Borrow.PayDate((new Date()).format("yyyy-MM-dd"));
+                                }
                                 if (Common.Utilities.isEmpty(self.Borrow.BankName())) {
                                     app.message("请选择受理银行！");
                                     return false;

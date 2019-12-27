@@ -235,9 +235,11 @@
                                             </div>
                                         </div>
                                         <div class="col-sm-3">
-                                            <div class="input-class">
-                                                <input class="form-control input-text input-xs" type="text" placeholder="处理日期" disabled
-                                                       data-bind="value:Borrow.PayDate,valueUpdate:'afterkeydown'" />
+                                            <div>
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-PayDate'
+                                                             ,bindField:Borrow.PayDate,bindTitle:'处理日期'
+                                                             ">
+                                                </my-inputdatebox>
                                             </div>
                                         </div>
                                     </div>
