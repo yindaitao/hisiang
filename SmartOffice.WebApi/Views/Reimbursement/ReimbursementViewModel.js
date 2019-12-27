@@ -276,10 +276,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.Reimbursement.PayDate())) {
-                                    app.message("处理日期不能为空！");
-                                    return false;
-                                }
+                                self.Reimbursement.PayDate((new Date()).format("yyyy-MM-dd"));
                                 if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() !== 'NoNeedPay') {
                                     if (Common.Utilities.isEmpty(self.Reimbursement.BankName())) {
                                         app.message("请选择受理银行！");

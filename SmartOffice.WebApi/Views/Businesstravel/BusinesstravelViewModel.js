@@ -499,10 +499,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.BusinessTravel.PayDate())) {
-                                    app.message("处理日期不能为空！");
-                                    return false;
-                                }
+                                self.BusinessTravel.PayDate((new Date()).format("yyyy-MM-dd"));
                                 if (self.BusinessTravel.Amount() > 0 && self.BusinessTravel.PaymentType() !== 'NoNeedPay') {
                                     if (Common.Utilities.isEmpty(self.BusinessTravel.BankName())) {
                                         app.message("请选择受理银行！");

@@ -255,10 +255,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.Payment.PayDate())) {
-                                    app.message("处理日期不能为空！");
-                                    return false;
-                                }
+                                self.Payment.PayDate((new Date()).format("yyyy-MM-dd"));
                                 if (self.Payment.Amount() > 0) {
                                     if (Common.Utilities.isEmpty(self.Payment.BankName())) {
                                         app.message("请选择受理银行！");
