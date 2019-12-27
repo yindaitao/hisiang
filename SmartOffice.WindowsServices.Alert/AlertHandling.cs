@@ -20,6 +20,11 @@ namespace SmartOffice.WindowsServices.Alert
 {
     public class AlertHandling : IWindowsService
     {
+        bool stop = false;
+        public AlertHandling()
+        {
+            stop = false;
+        }
         public void Run()
         {
             try
@@ -28,16 +33,6 @@ namespace SmartOffice.WindowsServices.Alert
                 var parser = new BusinessObjectParser();
                 while (true)
                 {
-                    //var cri = new Criteria();
-                    //var con = cri.Conditions.New();
-                    //con.FieldName = "Activated";
-                    //con.Operation = emOperateSymbol.EQUAL;
-                    //con.ConditionValue = "Y";
-                    //con.Relationship = Relationship.AND;
-                    //con = cri.Conditions.New();
-                    //con.FieldName = "isRunning";
-                    //con.Operation = emOperateSymbol.EQUAL;
-                    //con.ConditionValue = "Y";
                     var result = parser.Search<IAlert>();
                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
                     foreach (var alert in result.BusinessObjects)
@@ -72,16 +67,18 @@ namespace SmartOffice.WindowsServices.Alert
                     }
 
                     Thread.Sleep(1000);
+                    if (stop) break;
                 }
-
             }
             catch (Exception ex)
             {
                 Logger.Writer(ex);
             }
         }
-
+        #region run
         object Locker = new object();
+        bool isRunning = false;
+
         /// <summary>
         /// 获取配置信息指定的频率
         /// </summary>
@@ -215,7 +212,7 @@ namespace SmartOffice.WindowsServices.Alert
                 Logger.Writer(ex);
             }
         }
-        bool isRunning = false;
+
         private void running(object state)
         {
             try
@@ -253,9 +250,9 @@ namespace SmartOffice.WindowsServices.Alert
 
         private void sendMessage(IAlertLines alertLines, string subject, string content)
         {
-            var oaURL = ConfigurationManager.AppSettings["OAURL"];
-            var oaUser = ConfigurationManager.AppSettings["oaUser"];
-            var oaPwd = ConfigurationManager.AppSettings["oaPwd"];
+            var oaURL = ConfigurationManager.AppSettings["SOUrl"];
+            var oaUser = ConfigurationManager.AppSettings["SOUser"];
+            var oaPwd = ConfigurationManager.AppSettings["SOPwd"];
             var headers = new WebHeaderCollection();
             headers.Add("Authorization", "Basic bWFnaWM6MTIzNA==");
             if (WebApiMethod.Login(oaURL + "/Token", oaUser, oaPwd, headers))
@@ -267,7 +264,7 @@ namespace SmartOffice.WindowsServices.Alert
                         var entity = new SendMessageEntity
                         {
                             toUser = line.UserId,
-                            subject = subject,
+                            //subject = subject,
                             content = content,
                             keyword1 = subject,
                             keyword2 = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff")
@@ -297,9 +294,19 @@ namespace SmartOffice.WindowsServices.Alert
         {
 
         }
+        #endregion
 
         public void Stop()
         {
+            try
+            {
+                stop = true;
+            }
+            catch (Exception ex)
+            {
+
+                Logger.Writer(ex);
+            }
         }
     }
 }

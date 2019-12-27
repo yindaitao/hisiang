@@ -25,6 +25,13 @@
 
       <Field Name="QueryString" Description="查询语句" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
+      <Field Name="AlertType" Description="处理类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emAlertType" Description="处理类型">
+          <ValidValue Name="Option" Value="O" Description="操作"/>
+          <ValidValue Name="Alert" Value="A" Description="提醒"/>
+        </ValidDataType>
+      </Field>
+      
       <Field Name="ShowType" Description="展示方式" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emShowType" Description="展示方式">
           <ValidValue Name="Matrix" Value="M" Description="二维表"/>

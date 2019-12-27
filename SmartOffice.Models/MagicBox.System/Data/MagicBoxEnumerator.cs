@@ -11,6 +11,22 @@ namespace MagicBox
     {
 
         /// <summary>
+        /// 处理类型
+        /// </summary>
+        public enum emAlertType
+        {
+
+            [Value("O")]
+            [Description("操作")]
+            Option,
+
+            [Value("A")]
+            [Description("提醒")]
+            Alert,
+
+        }
+
+        /// <summary>
         /// 展示方式
         /// </summary>
         public enum emShowType

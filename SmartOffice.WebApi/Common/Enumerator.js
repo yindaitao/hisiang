@@ -2,6 +2,12 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //处理类型
+    emAlertType: ko.observableArray([
+        { Code: "Option", Value: "O", Name: "操作", },
+        { Code: "Alert", Value: "A", Name: "提醒", },
+    ]),
+
     //展示方式
     emShowType: ko.observableArray([
         { Code: "Matrix", Value: "M", Name: "二维表", },

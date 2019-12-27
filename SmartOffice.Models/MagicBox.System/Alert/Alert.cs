@@ -177,14 +177,25 @@ namespace MagicBox.Models
         }
         
         /// <summary>
+        /// 处理类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "AlertType", DbType = typeof(String))]
+        public MagicBoxEnumerator.emAlertType AlertType
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emAlertType>("AlertType"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emAlertType>("AlertType", value); }
+        }
+        
+        /// <summary>
         /// 展示方式
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "ShowType", DbType = typeof(String))]
-        public MagicBoxEnumerator.emShowType ShowType
+        public MagicBoxEnumerator.emShowType? ShowType
         {
-            get { return this.GetPropertyValue<MagicBoxEnumerator.emShowType>("ShowType"); }
-            set { this.SetPropertyValue<MagicBoxEnumerator.emShowType>("ShowType", value); }
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emShowType?>("ShowType"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emShowType?>("ShowType", value); }
         }
         
         /// <summary>
