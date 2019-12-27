@@ -223,13 +223,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                 }
             };
 
-            //下拉款值改变时，将分摊明细表清空
-            self.selectChange = function () {
-                self.Payment.PaymentDividingLines([]);
-                self.Payment.ShareType("");
-                console.log(self.Payment.PaymentDividingLines());
-            };
-
             //事件处理
             {
 
@@ -543,6 +536,34 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                             app.message(e);
                         }
                     }
+
+
+                    //下拉款值改变时，将分摊明细表清空
+                    self.selectChange = function (value) {
+                        try {
+                            if (value !== "Share") {
+                                self.Payment.ShareType("");
+                                DeleteDataList3 = [];
+                                self.Payment.PaymentDividingLines().forEach(function (PaymentDividing) {
+                                    //var PaymentDividing = self.Payment.PaymentDividingLines()[a];
+                                    if (PaymentDividing.UIStatus() !== "New") {
+                                        PaymentDividing.UIStatus("Delete");
+                                        DeleteDataList3.push(PaymentDividing);
+                                        self.Payment.UIStatus("Modify");
+                                    } else {
+                                        console.log("PaymentDividing.UIStatus() === 'New'");
+                                    }
+
+                                });
+                                self.Payment.PaymentDividingLines([]);
+                            } else {
+                                console.log("不需要清空分摊明细");
+                            }
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
                 }
 
                 //上传文件（发票）

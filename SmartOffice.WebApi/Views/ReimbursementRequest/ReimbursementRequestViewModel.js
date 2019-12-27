@@ -219,8 +219,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             var uiStatus = self.ReimbursementRequest.UIStatus();
                             var status = self.ReimbursementRequest.Status();
 
-                            self.ReimbursementRequest.ReimbursementAmount(self.sum.costAmountTotal());
-                            self.ReimbursementRequest.WriteOffAmount(self.sum.writeOffAmountTotal());
+                            self.ReimbursementRequest.ReimbursementAmount(self.sum.costAmountTotal().Digits2());
+                            self.ReimbursementRequest.WriteOffAmount(self.sum.writeOffAmountTotal().Digits2());
                             self.ReimbursementRequest.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
 
                             //回写状态
@@ -274,13 +274,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 else {
                     app.ReimbursementRequestClose(args);
                 }
-            };
-
-            //下拉款值改变时，将分摊明细表清空
-            self.selectChange = function () {
-                self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
-                self.ReimbursementRequest.ShareType("");
-                console.log(self.ReimbursementRequest.ReimbursementRequestDividingLines());
             };
 
             //新对象初始化赋值
@@ -764,6 +757,36 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             app.message(e);
                         }
                     }
+
+
+                    //下拉款值改变时，将分摊明细表清空
+                    self.selectChange = function (value) {
+                        try {
+                            console.log(value);
+                            if (value !== "Share") {
+                                self.ReimbursementRequest.ShareType("");
+                                DeleteDataList3 = [];
+                                self.ReimbursementRequest.ReimbursementRequestDividingLines().forEach(function (reimbursementRequestDividing) {
+                                    //var reimbursementRequestDividing = self.ReimbursementRequest.ReimbursementRequestDividingLines()[a];
+                                    if (reimbursementRequestDividing.UIStatus() !== "New") {
+                                        reimbursementRequestDividing.UIStatus("Delete");
+                                        DeleteDataList3.push(reimbursementRequestDividing);
+                                        self.ReimbursementRequest.UIStatus("Modify");
+                                    } else {
+                                        console.log("reimbursementRequestDividing.UIStatus() === 'New'");
+                                        console.log(self.ReimbursementRequest.ReimbursementRequestDividingLines());
+                                    }
+                                    
+                                });
+                                self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
+                            } else {
+                                console.log("不需要清空分摊明细");
+                            }
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
 
 
                     //全选

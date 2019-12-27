@@ -279,11 +279,6 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                 }
             };
 
-            //下拉款值改变时，将分摊明细表清空
-            self.selectChange = function () {
-                self.BusinessTravel.BusinessTravelDividingLines([]);
-                console.log(self.BusinessTravel.BusinessTravelDividingLines());
-            };
 
             //事件处理
             {
@@ -788,6 +783,30 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                             }
                             self.isSave(true);
                             self.BusinessTravelLineGridView3.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //下拉款值改变时，将分摊明细表清空
+                    self.selectChange = function (value) {
+                        try {
+                            if (value !== "Share") {
+                                self.BusinessTravel.ShareType("");
+                                for (var a in self.BusinessTravel.BusinessTravelDividingLines()) {
+                                    var businessTravelDividingLines = self.BusinessTravel.BusinessTravelDividingLines()[a];
+                                    if (businessTravelDividingLines.UIStatus() !== "New") {
+                                        businessTravelDividingLines.UIStatus("Delete");
+                                        DeleteDataList3.push(businessTravelDividingLines);
+                                        self.BusinessTravel.UIStatus("Modify");
+                                    } else {
+                                        self.BusinessTravel.BusinessTravelDividingLines.remove(businessTravelDividingLines);
+                                    }
+                                }
+                                console.log(self.BusinessTravel.BusinessTravelDividingLines());
+                            } else {
+                                console.log("不需要清空分摊明细");
+                            }
                         } catch (e) {
                             app.message(e);
                         }

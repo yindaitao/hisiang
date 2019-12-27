@@ -128,7 +128,7 @@ namespace SmartOffice.BusinessLogic
             #region 判断分摊金额是否等报销金额
             if (entity.ShareType != null)
             {
-                if (entity.BusinessTravelRequestDividingLines.Sum(key => key.Amount) != entity.ReimbursementAmount)
+                if (entity.BusinessTravelRequestDividingLines.ToList().FindAll(key => key.UIStatus != Enumerator.emUIStatus.Delete).Sum(key => key.Amount) != entity.ReimbursementAmount)
                 {
                     throw new Exception("分摊金额不等于报销金额，请检查");
                 }

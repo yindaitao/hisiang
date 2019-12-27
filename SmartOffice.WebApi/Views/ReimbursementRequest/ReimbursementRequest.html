@@ -104,7 +104,7 @@
                                                                 optionsValue:'Code',
                                                                 value:ReimbursementRequest.ReimbursementType,
                                                                 optionsCaption:'请选择',
-                                                        click:selectChange" />
+                                                        ,event: {change: selectChange.bind(ReimbursementRequest.ReimbursementType(),ReimbursementRequest.ReimbursementType())}" />
                                             </div>
                                         </div>
                                     </div>
