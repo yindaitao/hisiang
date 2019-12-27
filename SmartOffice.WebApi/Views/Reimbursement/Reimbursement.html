@@ -268,10 +268,9 @@
                                             </div>
                                             <!-- /ko -->
                                             <div class="col-sm-4">
-                                                <div data-bind="css:{requireVerification:Common.Utilities.isEmpty(Reimbursement.PayDate())}">
-                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
-                                                       bindField:Reimbursement.PayDate,bindTitle:'处理日期'">
-                                                    </my-inputdatebox>
+                                                <div class="input-class">
+                                                    <input class="form-control input-text input-xs" type="text" placeholder="处理日期" disabled
+                                                           data-bind="value:Reimbursement.PayDate,valueUpdate:'afterkeydown'" />
                                                 </div>
                                             </div>
                                         </div>
