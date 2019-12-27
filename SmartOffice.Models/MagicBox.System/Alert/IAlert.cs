@@ -47,9 +47,14 @@ namespace MagicBox.Models
         System.String  QueryString { get; set; }
         
         /// <summary>
+        /// 处理类型
+        /// </summary>
+        MagicBoxEnumerator.emAlertType  AlertType { get; set; }
+        
+        /// <summary>
         /// 展示方式
         /// </summary>
-        MagicBoxEnumerator.emShowType  ShowType { get; set; }
+        MagicBoxEnumerator.emShowType?  ShowType { get; set; }
         
         /// <summary>
         /// 频率类型

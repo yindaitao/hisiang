@@ -458,6 +458,21 @@ define([], function () {
 				}
 			}, self.QueryString);
 			
+			//处理类型
+			self.AlertType = ko.observable(entity.AlertType);
+			self.AlertType.subscribe(function (oldValue) {
+				//todo
+			}, self.AlertType, "beforeChange");
+			self.AlertType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AlertType);
+			
 			//展示方式
 			self.ShowType = ko.observable(entity.ShowType);
 			self.ShowType.subscribe(function (oldValue) {

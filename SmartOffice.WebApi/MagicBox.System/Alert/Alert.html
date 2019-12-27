@@ -13,158 +13,197 @@
                 </div>
                 <div class="viewform-body">
                     <div class="Alert-frame">
-                        <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===false">添加</button>
-                        <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
-                        <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
+                        <div class="row">
+                            <div class="col-sm-8">
+                                <button type="button" class="btn btn-default" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default" data-bind="click:deleteEvent,enable:isSave()===false">删除</button>
+                                <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
+                            </div>
+                            <div class="col-sm-4">
+                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-isRunning',
+                                                                                          bindTrueValue:'Yes',
+                                                                                          bindField:Alert.isRunning,
+                                                                  bindTitle:'运行状态'">
+                                </my-inputcheckbox>
 
+                                <!-- ko if:Alert.isRunning() === 'Yes' -->
+                                <span class="label label-success label-tag-lg">正在运行</span>
+                                <!-- /ko -->
+                            </div>
+                        </div>
                         <hr />
                         <div class="row">
-                            <div class="row">
+                            <div data-bind="allDisable:Alert.isRunning() === 'Yes'">
                                 <div class="row">
-                                    <div class="col-sm-8">
-                                        <div class="col-sm-1">
-                                            <label class="control-label">编码</label>
-                                        </div>
-                                        <div class="col-sm-2">
-                                            <input class="form-control input-xs" type="text" placeholder="编码" data-bind="value:Alert.Code,valueUpdate:'afterkeydown',enable:Alert.UIStatus()==='New'" />
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <input class="form-control input-xs" type="text" placeholder="名称" data-bind="value:Alert.Name,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <div class="col-sm-4">
-                                            <label class="control-label">活动状态</label>
-                                        </div>
+                                    <div class="row">
                                         <div class="col-sm-8">
-                                            <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name'
-                                                    ,optionsValue:'Code',value:Alert.Activated" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-sm-1">
-                                        <label class="control-label">展示方式</label>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <select class="form-control input-xs"
-                                                data-bind="options:Enumerator.emShowType,optionsText:'Name',
-                                                                optionsValue:'Code',
-                                                                value:Alert.ShowType,
-                                                                optionsCaption:'请选择'
-                                                " />
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-sm-4">
-                                        <div class="col-sm-3">
-                                            <label class="control-label">频率类型</label>
-                                        </div>
-                                        <div class="col-sm-9">
-                                            <select class="form-control input-xs"
-                                                    data-bind="options:Enumerator.emFrequencyType,optionsText:'Name',
-                                                                optionsValue:'Code',
-                                                                value:Alert.FrequencyType,
-                                                                optionsCaption:'请选择'
-                                                " />
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <!-- ko if:Alert.FrequencyType()==='Interval' -->
-                                        <div class="col-sm-3">
-                                            <label class="control-label">间隔时间</label>
+                                            <div class="col-sm-1">
+                                                <label class="control-label">编码</label>
+                                            </div>
+                                            <div class="col-sm-2">
+                                                <input class="form-control input-xs" type="text" placeholder="编码" data-bind="value:Alert.Code,valueUpdate:'afterkeydown',enable:Alert.UIStatus()==='New'" />
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <input class="form-control input-xs" type="text" placeholder="名称" data-bind="value:Alert.Name,valueUpdate:'afterkeydown'" />
+                                            </div>
                                         </div>
                                         <div class="col-sm-4">
-                                            <select class="form-control input-xs"
-                                                    data-bind="options:Enumerator.emIntervalType,optionsText:'Name',
-                                                                optionsValue:'Code',
-                                                                value:Alert.IntervalType,
-                                                                optionsCaption:'请选择'
-                                                " />
-                                        </div>
-                                        <!-- /ko -->
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-sm-1">
-                                        <label class="control-label">频率值</label>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <input class="form-control input-xs" type="text" placeholder="频率值" data-bind="value:Alert.Frequency,valueUpdate:'afterkeydown'" />
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-6">
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <textarea class="form-control input-xs" rows="14" placeholder="查询条件" data-bind="value:Alert.QueryString"></textarea>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-sm-6">
-                                    <div class="row">
-                                        <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
-                                            <li class="active">
-                                                <a href="#HtmlStringTemplate-Alert-tabinfo">通知提醒人员</a>
-                                            </li>
-                                        </ul>
-                                        <div class="tab-content">
-                                            <div id="HtmlStringTemplate-Alert-tabinfo" class="tab-pane fade in active">
-                                                <div class="panel-tab Alert-panel-tab">
-                                                    <div class="row">
-                                                        <button type="button" class="btn btn-default  btn-xs" data-bind="click: newLine">添加行</button>
-                                                        <button type="button" class="btn btn-default  btn-xs" data-bind="click: newDelete">删除行</button>
-                                                    </div>
-                                                    <div id="HtmlStringTemplate-gridview" class="Alert-line-gridview">
-                                                        <table>
-                                                            <thead>
-                                                                <tr>
-                                                                    <th width="20">#</th>
-                                                                    <th width="120">名称</th>
-                                                                    <th width="60">微信</th>
-                                                                    <th width="60">邮件</th>
-                                                                    <th width="260">邮件地址（多人用逗号分隔）</th>
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody data-bind="foreach:AlertLines">
-                                                                <tr>
-                                                                    <td data-bind="text:$index()+1"></td>
-                                                                    <td width="120">
-                                                                        <my-inputselectbox params="vm:$parent,
-                                                                       element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1),
-                                                                       bindField:UserName,
-                                                                       selectEvent:$parent.selectedUserEvent.bind($data,$data,null),
-                                                                       changedEvent:$parent.changeUserEvent.bind($data,$data)">
-                                                                        </my-inputselectbox>
-                                                                    </td>
-                                                                    <td width="60">
-                                                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-'+($index()+1),
-                                                                                          bindTrueValue:'Yes',
-                                                                                          bindField:isWechat,">
-                                                                        </my-inputcheckbox>
-                                                                        <!--<input type="text" class="input-xs" data-bind="value:isWechat,valueUpdate:'afterkeydown'">-->
-                                                                    </td>
-                                                                    <td width="60">
-                                                                        <input type="text" class="input-xs" data-bind="value:isEmail,valueUpdate:'afterkeydown'">
-                                                                    </td>
-                                                                    <td width="260">
-                                                                        <input type="text" class="input-xs" data-bind="value:EmailAddress,valueUpdate:'afterkeydown'">
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
-                                                    </div>
+                                            <div class="col-sm-8 col-sm-offset-4">
+                                                <div class="col-sm-5">
+                                                    <label class="control-label">活动状态</label>
+                                                </div>
+                                                <div class="col-sm-5">
+                                                    <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name'
+                                                    ,optionsValue:'Code',value:Alert.Activated" />
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-3">
+                                                <label class="control-label">操作方式</label>
+                                            </div>
+                                            <div class="col-sm-5">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emAlertType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Alert.AlertType,
+                                                                optionsCaption:'请选择'
+                                                " />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <!-- ko if:Alert.AlertType()==='Alert' -->
+                                            <div class="col-sm-3">
+                                                <label class="control-label">展示方式</label>
+                                            </div>
+                                            <div class="col-sm-5">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emShowType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Alert.ShowType,
+                                                                optionsCaption:'请选择'
+                                                " />
+                                            </div>
+                                            <!-- /ko -->
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-3">
+                                                <label class="control-label">频率类型</label>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emFrequencyType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Alert.FrequencyType,
+                                                                optionsCaption:'请选择'
+                                                " />
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-2">
+                                            <!-- ko if:Alert.FrequencyType()==='Interval' -->
+                                            <div class="col-sm-6">
+                                                <label class="control-label">间隔时间</label>
+                                            </div>
+                                            <div class="col-sm-5">
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emIntervalType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Alert.IntervalType,
+                                                                optionsCaption:'请选择'
+                                                " />
+                                            </div>
+                                            <!-- /ko -->
+                                        </div>
+                                        <div class="col-sm-4">
+                                            <div class="col-sm-3">
+                                                <label class="control-label">频率值</label>
+                                            </div>
+                                            <div class="col-sm-4">
+                                                <input class="form-control input-xs" type="text" placeholder="频率值" data-bind="value:Alert.Frequency,valueUpdate:'afterkeydown'" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <textarea class="form-control input-xs" rows="4" placeholder="备注" data-bind="value:Alert.Remarks"></textarea>
+                                <div class="row">
+                                    <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                        <li class="active">
+                                            <a href="#HtmlStringTemplate-Query-tabinfo">操作语句</a>
+                                        </li>
+                                        <li data-bind="visible:Alert.AlertType() === 'Alert'">
+                                            <a href="#HtmlStringTemplate-User-tabinfo">通知提醒人员</a>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div id="HtmlStringTemplate-Query-tabinfo" class="tab-pane fade in active">
+                                            <div class="panel-tab Alert-panel-tab">
+                                                <div class="row">
+                                                    <div class="col-sm-12">
+                                                        <textarea class="form-control input-xs" rows="15" placeholder="查询条件" data-bind="value:Alert.QueryString"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id="HtmlStringTemplate-User-tabinfo" class="tab-pane fade" data-bind="visible:Alert.AlertType() === 'Alert'">
+                                            <div class="panel-tab Alert-panel-tab">
+                                                <div class="row">
+                                                    <button type="button" class="btn btn-default  btn-xs" data-bind="click: newLine">添加行</button>
+                                                    <button type="button" class="btn btn-default  btn-xs" data-bind="click: newDelete">删除行</button>
+                                                </div>
+                                                <div id="HtmlStringTemplate-gridview" class="Alert-line-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="20">#</th>
+                                                                <th width="100">名称</th>
+                                                                <th width="40">微信</th>
+                                                                <th width="50">邮件</th>
+                                                                <th width="260">邮件地址（多人用逗号分隔）</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach:AlertLines">
+                                                            <tr>
+                                                                <td data-bind="text:$index()+1"></td>
+                                                                <td width="100">
+                                                                    <my-inputselectbox params="vm:$parent,
+                                                                                           element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1),
+                                                                                           bindField:UserName,
+                                                                                           selectEvent:$parent.selectedUserEvent.bind($data,$data,null),
+                                                                                           changedEvent:$parent.changeUserEvent.bind($data,$data)">
+                                                                    </my-inputselectbox>
+                                                                </td>
+                                                                <td width="40">
+                                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-'+($index()+1),
+                                                                                          bindTrueValue:'Yes',
+                                                                                          bindField:isWechat,">
+                                                                    </my-inputcheckbox>
+                                                                </td>
+                                                                <td width="50">
+                                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-'+($index()+1),
+                                                                                          bindTrueValue:'Yes',
+                                                                                          bindField:isEmail,">
+                                                                    </my-inputcheckbox>
+                                                                </td>
+                                                                <td width="260">
+                                                                    <input type="text" class="input-xs" data-bind="enable:isEmail()==='Yes',value:EmailAddress,valueUpdate:'afterkeydown'">
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <textarea class="form-control input-xs" rows="4" placeholder="备注" data-bind="value:Alert.Remarks"></textarea>
+                                    </div>
                                 </div>
                             </div>
                         </div>
