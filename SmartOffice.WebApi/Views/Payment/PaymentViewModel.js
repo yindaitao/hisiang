@@ -223,13 +223,6 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                 }
             };
 
-            //下拉款值改变时，将分摊明细表清空
-            self.selectChange = function () {
-                self.Payment.PaymentDividingLines([]);
-                self.Payment.ShareType("");
-                console.log(self.Payment.PaymentDividingLines());
-            };
-
             //事件处理
             {
 
@@ -262,21 +255,14 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.Payment.PayDate())) {
-                                    app.message("处理日期不能为空！");
-                                    return false;
-                                }
+                                self.Payment.PayDate((new Date()).format("yyyy-MM-dd"));
                                 if (self.Payment.Amount() > 0) {
                                     if (Common.Utilities.isEmpty(self.Payment.BankName())) {
                                         app.message("请选择受理银行！");
                                         return false;
                                     }
                                 }
-                                if (self.Payment.ReimbursementType() === "Share" || self.Payment.ReimbursementType() === 'Other') {
-                                    if (Common.Utilities.isEmpty(self.Payment.ShareType())) {
-                                        app.message("请选择分摊类型");
-                                        return false;
-                                    }
+                                if (self.Payment.ReimbursementType() === "Share") {
                                     if (self.Payment.PaymentDividingLines().length <= 0) {
                                         app.message("请添加分摊明细");
                                         return false;
@@ -319,15 +305,9 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                 app.message("请选择报销类型");
                                 return false;
                             }
-                            if (self.Payment.ReimbursementType() === "Share") {
-                                if (Common.Utilities.isEmpty(self.Payment.ShareType())) {
-                                    app.message("请选择分摊类型");
-                                    return false;
-                                }
-                            }
                             if (self.Payment.Amount() > 0) {
                                 if (Common.Utilities.isEmpty(self.Payment.PayType())) {
-                                    app.message("请选择分支付方式");
+                                    app.message("请选择支付方式");
                                     return false;
                                 }
                             }
@@ -344,11 +324,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                 return false;
                             }
                             
-                            if (self.Payment.ReimbursementType() === "Share" || self.Payment.ReimbursementType() === 'Other') {
-                                if (Common.Utilities.isEmpty(self.Payment.ShareType())) {
-                                    app.message("请选择分摊类型");
-                                    return false;
-                                }
+                            if (self.Payment.ReimbursementType() === "Share") {
                                 if (self.Payment.PaymentDividingLines().length <= 0) {
                                     app.message("请添加分摊明细");
                                     return false;
@@ -543,6 +519,34 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                             app.message(e);
                         }
                     }
+
+
+                    //下拉款值改变时，将分摊明细表清空
+                    self.selectChange = function (value) {
+                        try {
+                            if (value !== "Share") {
+                                self.Payment.ShareType("");
+                                DeleteDataList3 = [];
+                                self.Payment.PaymentDividingLines().forEach(function (PaymentDividing) {
+                                    //var PaymentDividing = self.Payment.PaymentDividingLines()[a];
+                                    if (PaymentDividing.UIStatus() !== "New") {
+                                        PaymentDividing.UIStatus("Delete");
+                                        DeleteDataList3.push(PaymentDividing);
+                                        self.Payment.UIStatus("Modify");
+                                    } else {
+                                        console.log("PaymentDividing.UIStatus() === 'New'");
+                                    }
+
+                                });
+                                self.Payment.PaymentDividingLines([]);
+                            } else {
+                                console.log("不需要清空分摊明细");
+                            }
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
                 }
 
                 //上传文件（发票）

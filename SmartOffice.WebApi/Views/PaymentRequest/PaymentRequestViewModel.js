@@ -296,10 +296,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                         //保存前验证
                         {
                             if (self.PaymentRequest.ReimbursementType() === "Share") {
-                                if (Common.Utilities.isEmpty(self.PaymentRequest.ShareType())) {
-                                    app.message("请选择分摊类型");
-                                    return false;
-                                }
                                 if (self.PaymentRequest.PaymentRequestDividingLines().length <= 0) {
                                     app.message("请添加分摊明细");
                                     return false;
@@ -361,12 +357,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                     }
                 };
 
-                //下拉款值改变时，将分摊明细表清空
-                self.selectChange = function () {
-                    self.PaymentRequest.PaymentRequestDividingLines([]);
-                    self.PaymentRequest.ShareType("");
-                    console.log(self.PaymentRequest.PaymentRequestDividingLines());
-                };
 
                 //执行保存
                 self.DoSave = function () {
@@ -478,6 +468,32 @@ define(['Enumerator', 'PaymentRequestModel'],
                             app.message(e);
                         }
                     };
+
+                    //下拉款值改变时，将分摊明细表清空
+                    self.selectChange = function (value) {
+                        try {
+                            if (value !== "Share") {
+                                self.PaymentRequest.ShareType("");
+                                DeleteDataList3 = [];
+                                self.PaymentRequest.PaymentRequestDividingLines().forEach(function (paymentRequestDividing) {
+                                    //var paymentRequestDividing = self.PaymentRequest.PaymentRequestDividingLines()[a];
+                                    if (paymentRequestDividing.UIStatus() !== "New") {
+                                        paymentRequestDividing.UIStatus("Delete");
+                                        DeleteDataList3.push(paymentRequestDividing);
+                                        self.PaymentRequest.UIStatus("Modify");
+                                    } else {
+                                        console.log("paymentRequestDividing.UIStatus() === 'New'");
+                                    }
+
+                                });
+                                self.PaymentRequest.PaymentRequestDividingLines([]);
+                            } else {
+                                console.log("不需要清空分摊明细");
+                            }
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
                 }
 
 

@@ -103,7 +103,7 @@ namespace SmartOffice.BusinessLogic
                         {
                             #region 借款单回写
                             var borrowEntity = GetBorrowInfo(item.BaseEntry, parser);
-                            borrowEntity.OpenAmount -= Entity.ReimbursementAmount;
+                            borrowEntity.OpenAmount -= item.Amount;
                             if (borrowEntity.OpenAmount < 0)
                             {
                                 throw new Exception("本次还款金额大于未还金额，请检查");

@@ -227,8 +227,8 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             var uiStatus = self.BusinessTravelRequest.UIStatus();
                             var status = self.BusinessTravelRequest.Status();
                             self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(self.BusinessTravelRequest.AllowanceAmount())).Digits2());
-                            self.BusinessTravelRequest.ReimbursementAmount(self.sum.costAmountTotal());
-                            self.BusinessTravelRequest.WriteOffAmount(self.sum.writeOffAmountTotal());
+                            self.BusinessTravelRequest.ReimbursementAmount(self.sum.costAmountTotal().Digits2());
+                            self.BusinessTravelRequest.WriteOffAmount(self.sum.writeOffAmountTotal().Digits2());
                             self.BusinessTravelRequest.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
 
                             //回写状态
@@ -285,12 +285,6 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                 }
             };
 
-            //下拉款值改变时，将分摊明细表清空
-            self.selectChange = function () {
-                self.BusinessTravelRequest.BusinessTravelRequestDividingLines([]);
-                self.BusinessTravelRequest.ShareType("");
-                console.log(self.BusinessTravelRequest.BusinessTravelRequestDividingLines());
-            };
 
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
@@ -359,15 +353,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 app.message("请选择报销类型");
                                 return false;
                             }
-                            if (self.BusinessTravelRequest.ReimbursementType() === "Share") {
-                                if (Common.Utilities.isEmpty(self.BusinessTravelRequest.ShareType())) {
-                                    app.message("请选择分摊类型");
-                                    return false;
-                                }
-                            }
                             if (self.BusinessTravelRequest.Amount() > 0) {
                                 if (Common.Utilities.isEmpty(self.BusinessTravelRequest.PayType())) {
-                                    app.message("请选择分支付方式");
+                                    app.message("请选择支付方式");
                                     return false;
                                 }
                             }
@@ -826,6 +814,32 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                             }
                             self.isSave(true);
                             self.BusinessTravelRequestLineGridView3.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //下拉款值改变时，将分摊明细表清空
+                    self.selectChange = function (value) {
+                        try {
+                            if (value !== "Share") {
+                                self.BusinessTravelRequest.ShareType("");
+                                DeleteDataList3 = [];
+                                self.BusinessTravelRequest.BusinessTravelRequestDividingLines().forEach(function (businessTravelRequestDividing) {
+                                    //var businessTravelRequestDividing = self.BusinessTravelRequest.BusinessTravelRequestDividingLines()[a];
+                                    if (businessTravelRequestDividing.UIStatus() !== "New") {
+                                        businessTravelRequestDividing.UIStatus("Delete");
+                                        DeleteDataList3.push(businessTravelRequestDividing);
+                                        self.BusinessTravelRequest.UIStatus("Modify");
+                                    } else {
+                                        console.log("businessTravelRequestDividing.UIStatus() === 'New'");
+                                    }
+
+                                });
+                                self.BusinessTravelRequest.BusinessTravelRequestDividingLines([]);
+                            } else {
+                                console.log("不需要清空分摊明细");
+                            }
                         } catch (e) {
                             app.message(e);
                         }

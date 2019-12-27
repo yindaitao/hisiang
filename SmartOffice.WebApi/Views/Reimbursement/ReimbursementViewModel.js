@@ -243,12 +243,6 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                 }
             };
 
-            //下拉款值改变时，将分摊明细表清空
-            self.selectChange = function () {
-                self.Reimbursement.ReimbursementDividingLines([]);
-                self.Reimbursement.ShareType("");
-                console.log(self.Reimbursement.ReimbursementDividingLines());
-            };
 
             //事件处理
             {
@@ -282,10 +276,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.Reimbursement.PayDate())) {
-                                    app.message("处理日期不能为空！");
-                                    return false;
-                                }
+                                self.Reimbursement.PayDate((new Date()).format("yyyy-MM-dd"));
                                 if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() !== 'NoNeedPay') {
                                     if (Common.Utilities.isEmpty(self.Reimbursement.BankName())) {
                                         app.message("请选择受理银行！");
@@ -321,15 +312,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 app.message("请选择报销类型");
                                 return false;
                             }
-                            if (self.Reimbursement.ReimbursementType() === "Share") {
-                                if (Common.Utilities.isEmpty(self.Reimbursement.ShareType())) {
-                                    app.message("请选择分摊类型");
-                                    return false;
-                                }
-                            }
                             if (self.Reimbursement.Amount() > 0) {
                                 if (Common.Utilities.isEmpty(self.Reimbursement.PayType())) {
-                                    app.message("请选择分支付方式");
+                                    app.message("请选择支付方式");
                                     return false;
                                 }
                             }
@@ -568,6 +553,32 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                             }
                             self.isSave(true);
                             self.ReimbursementLineGridView3.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //下拉款值改变时，将分摊明细表清空
+                    self.selectChange = function (value) {
+                        try {
+                            if (value !== "Share") {
+                                self.Reimbursement.ShareType("");
+                                DeleteDataList3 = [];
+                                self.Reimbursement.ReimbursementDividingLines().forEach(function (reimbursementDividing) {
+                                    //var reimbursementDividing = self.Reimbursement.ReimbursementDividingLines()[a];
+                                    if (reimbursementDividing.UIStatus() !== "New") {
+                                        reimbursementDividing.UIStatus("Delete");
+                                        DeleteDataList3.push(reimbursementDividing);
+                                        self.Reimbursement.UIStatus("Modify");
+                                    } else {
+                                        console.log("reimbursementDividing.UIStatus() === 'New'");
+                                    }
+
+                                });
+                                self.Reimbursement.ReimbursementDividingLines([]);
+                            } else {
+                                console.log("不需要清空分摊明细");
+                            }
                         } catch (e) {
                             app.message(e);
                         }

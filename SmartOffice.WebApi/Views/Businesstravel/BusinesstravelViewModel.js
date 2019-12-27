@@ -279,11 +279,6 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                 }
             };
 
-            //下拉款值改变时，将分摊明细表清空
-            self.selectChange = function () {
-                self.BusinessTravel.BusinessTravelDividingLines([]);
-                console.log(self.BusinessTravel.BusinessTravelDividingLines());
-            };
 
             //事件处理
             {
@@ -298,15 +293,9 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                 app.message("请选择报销类型");
                                 return false;
                             }
-                            if (self.BusinessTravel.ReimbursementType() === "Share") {
-                                if (Common.Utilities.isEmpty(self.BusinessTravel.ShareType())) {
-                                    app.message("请选择分摊类型");
-                                    return false;
-                                }
-                            }
                             if (self.BusinessTravel.Amount() > 0) {
                                 if (Common.Utilities.isEmpty(self.BusinessTravel.PayType())) {
-                                    app.message("请选择分支付方式");
+                                    app.message("请选择支付方式");
                                     return false;
                                 }
                             }
@@ -510,10 +499,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.BusinessTravel.PayDate())) {
-                                    app.message("处理日期不能为空！");
-                                    return false;
-                                }
+                                self.BusinessTravel.PayDate((new Date()).format("yyyy-MM-dd"));
                                 if (self.BusinessTravel.Amount() > 0 && self.BusinessTravel.PaymentType() !== 'NoNeedPay') {
                                     if (Common.Utilities.isEmpty(self.BusinessTravel.BankName())) {
                                         app.message("请选择受理银行！");
@@ -788,6 +774,30 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                             }
                             self.isSave(true);
                             self.BusinessTravelLineGridView3.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //下拉款值改变时，将分摊明细表清空
+                    self.selectChange = function (value) {
+                        try {
+                            if (value !== "Share") {
+                                self.BusinessTravel.ShareType("");
+                                for (var a in self.BusinessTravel.BusinessTravelDividingLines()) {
+                                    var businessTravelDividingLines = self.BusinessTravel.BusinessTravelDividingLines()[a];
+                                    if (businessTravelDividingLines.UIStatus() !== "New") {
+                                        businessTravelDividingLines.UIStatus("Delete");
+                                        DeleteDataList3.push(businessTravelDividingLines);
+                                        self.BusinessTravel.UIStatus("Modify");
+                                    } else {
+                                        self.BusinessTravel.BusinessTravelDividingLines.remove(businessTravelDividingLines);
+                                    }
+                                }
+                                console.log(self.BusinessTravel.BusinessTravelDividingLines());
+                            } else {
+                                console.log("不需要清空分摊明细");
+                            }
                         } catch (e) {
                             app.message(e);
                         }
