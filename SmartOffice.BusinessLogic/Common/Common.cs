@@ -98,7 +98,7 @@ namespace SmartOffice
         /// <param name="ObjectType"></param>
         /// <param name="DocEntry"></param>
         /// <param name="parser"></param>
-        public static void PettyCashOut(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser, string Remarks = null)
+        public static void PettyCashOut(string BankCode, decimal Amount, string ObjectType, string DocEntry, int CurrentUserId, BusinessObjectParser parser, decimal Commiession = 0, string Remarks = null)
         {
             var user = UserManager.GetUser(CurrentUserId);
             #region 备用金账户
@@ -111,7 +111,7 @@ namespace SmartOffice
             if (resultPC.ResultFlag == false) throw new Exception(resultPC.ResultMessage);
             var pettyCash = resultPC.BusinessObjects.FirstOrDefault();
             if (pettyCash == null) throw new Exception("备用金账户不存在，请检查");
-            pettyCash.Balance -= Amount;
+            pettyCash.Balance -= Amount + Commiession;
             if (pettyCash.Balance < 0) throw new Exception("备用金余额不足，请检查");
             var resultSavePC = parser.Save<IPettyCash>(pettyCash);
             if (resultSavePC.ResultFlag == false) throw new Exception(resultSavePC.ResultMessage);
@@ -124,7 +124,7 @@ namespace SmartOffice
             pettyCashDetail.BaseType = ObjectType;
             pettyCashDetail.BaseEntry = DocEntry;
             pettyCashDetail.PettyCashCode = pettyCash.PettyCashCode;
-            pettyCashDetail.Amount = Amount;
+            pettyCashDetail.Amount = Amount + Commiession;
             pettyCashDetail.Direction = emDirection.Out;
             pettyCashDetail.Remarks = Remarks;
             var resultSavePCD = parser.Save<IPettyCashDetails>(pettyCashDetail);

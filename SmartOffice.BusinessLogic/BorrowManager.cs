@@ -94,7 +94,8 @@ namespace SmartOffice.BusinessLogic
                 #region 重新获取凭证号，并做更新
                 if (method == emSaveMethod.Finish)
                 {
-                    if (Entity.OpenAmount>0) {
+                    if (Entity.OpenAmount > 0)
+                    {
                         BankVoucherNoOut<IBorrow>(Entity, parser);
                     }
                 }
@@ -137,7 +138,7 @@ namespace SmartOffice.BusinessLogic
                     #region 使用备用金
                     if (Entity.PaymentType.HasValue && Entity.PaymentType != Enumerator.emPaymentType.Company)
                     {
-                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser);
+                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Commiession);
                     }
                     #endregion
                 }

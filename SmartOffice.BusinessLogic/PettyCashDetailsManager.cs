@@ -34,7 +34,7 @@ namespace SmartOffice.BusinessLogic
                 }
                 else
                 {
-                    SmartOffice.Common.PettyCashOut(entity.PettyCashCode, entity.Amount, entity.ObjectType, entity.DocEntry.ToString(), currentUserId, parser, entity.Remarks);
+                    SmartOffice.Common.PettyCashOut(entity.PettyCashCode, entity.Amount, entity.ObjectType, entity.DocEntry.ToString(), currentUserId, parser, 0, entity.Remarks);
                 }
 
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
