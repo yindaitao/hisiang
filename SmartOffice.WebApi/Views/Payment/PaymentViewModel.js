@@ -265,11 +265,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                         return false;
                                     }
                                 }
-                                if (self.Payment.ReimbursementType() === "Share" || self.Payment.ReimbursementType() === 'Other') {
-                                    if (Common.Utilities.isEmpty(self.Payment.ShareType())) {
-                                        app.message("请选择分摊类型");
-                                        return false;
-                                    }
+                                if (self.Payment.ReimbursementType() === "Share") {
                                     if (self.Payment.PaymentDividingLines().length <= 0) {
                                         app.message("请添加分摊明细");
                                         return false;
@@ -312,15 +308,9 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                 app.message("请选择报销类型");
                                 return false;
                             }
-                            if (self.Payment.ReimbursementType() === "Share") {
-                                if (Common.Utilities.isEmpty(self.Payment.ShareType())) {
-                                    app.message("请选择分摊类型");
-                                    return false;
-                                }
-                            }
                             if (self.Payment.Amount() > 0) {
                                 if (Common.Utilities.isEmpty(self.Payment.PayType())) {
-                                    app.message("请选择分支付方式");
+                                    app.message("请选择支付方式");
                                     return false;
                                 }
                             }
@@ -337,11 +327,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                 return false;
                             }
                             
-                            if (self.Payment.ReimbursementType() === "Share" || self.Payment.ReimbursementType() === 'Other') {
-                                if (Common.Utilities.isEmpty(self.Payment.ShareType())) {
-                                    app.message("请选择分摊类型");
-                                    return false;
-                                }
+                            if (self.Payment.ReimbursementType() === "Share") {
                                 if (self.Payment.PaymentDividingLines().length <= 0) {
                                     app.message("请添加分摊明细");
                                     return false;

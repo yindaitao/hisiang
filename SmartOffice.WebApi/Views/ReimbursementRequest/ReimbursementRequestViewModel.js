@@ -325,15 +325,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 app.message("请选择报销类型");
                                 return false;
                             }
-                            if (self.ReimbursementRequest.ReimbursementType() === "Share") {
-                                if (Common.Utilities.isEmpty(self.ReimbursementRequest.ShareType())) {
-                                    app.message("请选择分摊类型");
-                                    return false;
-                                }
-                            }
                             if (self.ReimbursementRequest.Amount() > 0) {
                                 if (Common.Utilities.isEmpty(self.ReimbursementRequest.PayType())) {
-                                    app.message("请选择分支付方式");
+                                    app.message("请选择支付方式");
                                     return false;
                                 }
                             }

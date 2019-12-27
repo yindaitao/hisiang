@@ -353,15 +353,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 app.message("请选择报销类型");
                                 return false;
                             }
-                            if (self.BusinessTravelRequest.ReimbursementType() === "Share") {
-                                if (Common.Utilities.isEmpty(self.BusinessTravelRequest.ShareType())) {
-                                    app.message("请选择分摊类型");
-                                    return false;
-                                }
-                            }
                             if (self.BusinessTravelRequest.Amount() > 0) {
                                 if (Common.Utilities.isEmpty(self.BusinessTravelRequest.PayType())) {
-                                    app.message("请选择分支付方式");
+                                    app.message("请选择支付方式");
                                     return false;
                                 }
                             }

@@ -296,10 +296,6 @@ define(['Enumerator', 'PaymentRequestModel'],
                         //保存前验证
                         {
                             if (self.PaymentRequest.ReimbursementType() === "Share") {
-                                if (Common.Utilities.isEmpty(self.PaymentRequest.ShareType())) {
-                                    app.message("请选择分摊类型");
-                                    return false;
-                                }
                                 if (self.PaymentRequest.PaymentRequestDividingLines().length <= 0) {
                                     app.message("请添加分摊明细");
                                     return false;
