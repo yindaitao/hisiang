@@ -191,7 +191,7 @@ namespace SmartOffice.BusinessLogic
                     if (Entity.PaymentType == null) throw new Exception("请选择从哪个账户支付");
                     if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
                     {
-                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Remarks);
+                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Commiession, Entity.Remarks);
                     }
                     #endregion
                     //如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单

@@ -94,7 +94,10 @@ define(['Enumerator', 'GooutModel'],
                     {
                         //计算外出时长
                         ko.computed(function () {
-                            if (!Common.Utilities.isEmpty(self.Goout.EndDate()) && !Common.Utilities.isEmpty(self.Goout.BeginDate())) {
+                            console.log("^&*&(^%^#@!@#$%^&*()(*&^%$#@!@#$%^&");
+                            console.log(self.Goout.GooutHoursText());
+                            console.log(self.Goout.UIStatus());
+                            if (!Common.Utilities.isEmpty(self.Goout.EndDate()) && !Common.Utilities.isEmpty(self.Goout.BeginDate()) && self.Goout.Hours() === 0) {
                                 var endTime = self.Goout.EndDate();
                                 var startTime = self.Goout.BeginDate();
                                 if (self.Goout.GooutHoursText() === 'Hour') {
@@ -186,195 +189,6 @@ define(['Enumerator', 'GooutModel'],
                 bindUIModel.CompanyName(app.user.companyname());
             };
 
-            //当外出时长单位改变时
-            self.changeHoursText = function () {
-                self.Goout.BeginDate("");
-                self.Goout.EndDate("");
-                self.Goout.Hours(0);
-                console.log(self.Goout.Hours());
-            };
-
-            //计算外出时长
-            self.computeHours = function (endTime, startTime) {
-                if (self.Goout.GooutHoursText() === 'Hour') {
-                    var ajaxJSON = {};
-                    //Common.Utilities.ajax("api/HolidayType/GetCurrentMonthGooutAndTripList", JSON.stringify(ajaxJSON),
-                    //    function (res) {
-                    //        if (res.RecordCount > 0) {
-                    //            for (var i in res.data) {
-                    //                var d = new Date(res.data[i].DataDate);
-                    //                let MM = d.getMonth() + 1;
-                    //                MM = MM < 10 ? ('0' + MM) : MM;
-                    //                let DD = d.getDate();
-                    //                DD = DD < 10 ? ('0' + DD) : DD;
-                    //                var times = d.getFullYear() + '/' + MM + '/' + DD;
-                    //                var endTime1 = endTime.slice(0, 10);
-                    //                if (times === endTime1) {
-                    //                    var type = "";
-                    //                    if (!Common.Utilities.isEmpty(res.data[i].Goout)) {
-                    //                        type = "外出";
-                    //                    } else if (!Common.Utilities.isEmpty(res.data[i].Trip)) {
-                    //                        type = "出差";
-                    //                    } else if (!Common.Utilities.isEmpty(res.data[i].Goout)) {
-                    //                        type = "外出";
-                    //                    }
-                    //                    if (!Common.Utilities.isEmpty(type)) {
-                    //                        app.message(times + "这天你已经申请了" + type);
-                    //                        self.Goout.BeginDate("");
-                    //                        self.Goout.EndDate("");
-                    //                    }
-                    //                    self.Goout.Hours(0);
-                    //                }
-                    //            }
-                    //        }
-                    //    }, function (error) {
-                    //        app.message(error);
-                    //    });
-                    Common.Utilities.ajax("api/HolidaySchedule/GetRecords", JSON.stringify(ajaxJSON),
-                        function (ret) {
-                            if (ret.RecordCount > 0) {
-                                for (var n in ret.data) {
-                                    var date = endTime.slice(0, 10);
-                                    date = date.replace(/\//g, '-');
-                                    if (ret.data[n].Date === date) {
-                                        self.Goout.Hours(0);
-                                        app.message("当前时间为" + ret.data[n].Name + "，不需要申请外出");
-                                        self.Goout.BeginDate("");
-                                        self.Goout.EndDate("");
-                                        return;
-                                    } else {
-                                        console.log("工作日");
-                                    }
-                                }
-                            }
-                        }, function (error) {
-                            app.message(error);
-                    });
-                    var endTimeH = parseInt(endTime.slice(11, 13));
-                    var BeginTimeH = parseInt(startTime.slice(11, 13));
-                    if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
-                        if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
-                            if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
-                                var endDate1 = endTime.slice(0, 10) + " " + self.SecondOffTime();
-                                endDate1 = endDate1.replace(/-/g, '/');
-                                var Etime = new Date(endDate1);
-                                Etime = Etime.getTime();
-                                var endOnTime = endTime.slice(0, 10) + " " + self.FirstOnTime();
-                                endOnTime = endOnTime.replace(/-/g, '/');
-                                var EOtime = new Date(endOnTime);
-                                EOtime = EOtime.getTime();
-                                var endTimeM = parseInt(endTime.slice(14, 16));
-                                var BeginTimeM = parseInt(startTime.slice(14, 16));
-                                for (var i in self.HolidayScheduleList()) {
-                                    var date = endTime.slice(0, 10);
-                                    var date1 = self.HolidayScheduleList()[i].Date.replace(/-/g, '/');
-                                    if (date1 === date) {
-                                        app.message("当前时间不是上班时间，不需要申请外出");
-                                        return;
-                                    } else {
-                                        var FirstOnTime = self.FirstOnTime();
-                                        var SecondOffTime = self.SecondOffTime();
-                                        FirstOnTime = FirstOnTime.slice(0, 2);
-                                        SecondOffTime = SecondOffTime.slice(0, 2);
-                                        // 开始时间小于8点
-                                        if (startTime.slice(11, 13) <= FirstOnTime) {
-                                            if (endTime.slice(11, 13) <= FirstOnTime) {
-                                                app.message("当前时间不是上班时间，不需要申请外出");
-                                                self.Goout.Hours(0);
-                                                return;
-                                            } else if (endTime.slice(11, 13) > FirstOnTime && endTime.slice(11, 13) < SecondOffTime) {
-                                                self.Goout.Hours((endTime.slice(11, 13) - FirstOnTime + endTimeM / 60).toFixed(2));
-                                                return;
-                                            } else if (endTime.slice(11, 13) >= SecondOffTime) {
-                                                self.Goout.Hours(self.InitializeDay());
-                                                console.log(self.Goout.Hours());
-                                                return;
-                                            }
-                                        } else if (startTime.slice(11, 13) > FirstOnTime) {
-                                            if (endTime.slice(11, 13) > FirstOnTime) {
-                                                if (endTime.slice(11, 13) < SecondOffTime) {
-                                                    self.Goout.Hours((endTime.slice(11, 13) - startTime.slice(11, 13) + (endTimeM - BeginTimeM) / 60).toFixed(2));
-                                                    return;
-                                                } else if (endTime.slice(11, 13) >= SecondOffTime) {
-                                                    self.Goout.Hours((SecondOffTime - startTime.slice(11, 13) - BeginTimeM / 60).toFixed(2));
-                                                    return;
-                                                }
-                                            } else if (endTime.slice(11, 13) >= SecondOffTime && endTime.slice(11, 13) < SecondOffTime) {
-                                                self.Goout.Hours((SecondOffTime - startTime.slice(11, 13) - BeginTimeM / 60).toFixed(2));
-                                                return;
-                                            }
-                                        } else if (startTime.slice(11, 13) >= SecondOffTime) {
-                                            app.message("当前时间不是上班时间，不需要申请外出");
-                                            self.Goout.Hours(0);
-                                            return;
-                                        }
-                                    }
-                                }
-                            } else {
-                                self.Goout.BeginDate("");
-                                self.Goout.EndDate("");
-                                self.Goout.Hours(0);
-                                app.message("当前单位为小时，只能申请一天");
-                                return;
-                            }
-                        } else {
-                            self.Goout.BeginDate("");
-                            self.Goout.EndDate("");
-                            self.Goout.Hours(0);
-                            app.message("当前单位为小时，只能申请一天");
-                            return;
-                        }
-                    } else {
-                        self.Goout.BeginDate("");
-                        self.Goout.EndDate("");
-                        self.Goout.Hours(0);
-                        app.message("当前单位为小时，只能申请一天");
-                        return;
-                    }
-                    if (self.Goout.Hours() < 0) {
-                        self.Goout.Hours(0);
-                        self.Goout.EndDate("");
-                    }
-                    if (self.Goout.Hours() > self.InitializeDay()) {
-                        self.Goout.Hours(self.InitializeDay());
-                    }
-                    return;
-                } else if (self.Goout.GooutHoursText() === 'Day') {
-                    var endTimeD = parseInt(endTime.slice(8, 10));
-                    var BeginTimeD = parseInt(startTime.slice(8, 10));
-                    self.Goout.Hours(endTimeD - BeginTimeD + 1);
-                    if (self.Goout.Hours() < 0) {
-                        self.Goout.Hours(0);
-                        self.Goout.EndDate("");
-                    }
-                    return;
-                } else if (self.Goout.GooutHoursText() === 'Week') {
-                    var endTimeDW = parseInt(endTime.slice(8, 10));
-                    var BeginTimeDW = parseInt(startTime.slice(8, 10));
-                    self.Goout.Hours(((endTimeDW - BeginTimeDW + 1) / 7).toFixed(2));
-                    if (self.Goout.Hours() < 0) {
-                        self.Goout.Hours(0);
-                        self.Goout.EndDate("");
-                    }
-                    return;
-                } else if (self.Goout.GooutHoursText() === 'Month') {
-                    var endTimeY = parseInt(endTime.slice(0, 4));
-                    var beginTimeY = parseInt(startTime.slice(0, 4));
-                    var endTimeM1 = parseInt(endTime.slice(5, 7));
-                    var beginTimeM1 = parseInt(startTime.slice(5, 7));
-                    if (endTimeY === beginTimeY) {
-                        self.Goout.Hours(endTimeM1 - beginTimeM1 + 1);
-                    } else {
-                        var yearM = (endTimeY - beginTimeY) * 12;
-                        self.Goout.Hours(yearM + endTimeM1 - beginTimeM1 + 1);
-                    }
-                    if (self.Goout.Hours() < 0) {
-                        self.Goout.Hours(0);
-                        self.Goout.EndDate("");
-                    }
-                    return;
-                }
-            };
 
             //事件处理
             {
@@ -442,6 +256,196 @@ define(['Enumerator', 'GooutModel'],
                             app.message(e);
                         }
                     );
+                };
+
+                //当外出时长单位改变时
+                self.changeHoursText = function () {
+                    self.Goout.BeginDate("");
+                    self.Goout.EndDate("");
+                    self.Goout.Hours(0);
+                    console.log(self.Goout.Hours());
+                };
+
+                //计算外出时长
+                self.computeHours = function (endTime, startTime) {
+                    if (self.Goout.GooutHoursText() === 'Hour') {
+                        var ajaxJSON = {};
+                        //Common.Utilities.ajax("api/HolidayType/GetCurrentMonthGooutAndTripList", JSON.stringify(ajaxJSON),
+                        //    function (res) {
+                        //        if (res.RecordCount > 0) {
+                        //            for (var i in res.data) {
+                        //                var d = new Date(res.data[i].DataDate);
+                        //                let MM = d.getMonth() + 1;
+                        //                MM = MM < 10 ? ('0' + MM) : MM;
+                        //                let DD = d.getDate();
+                        //                DD = DD < 10 ? ('0' + DD) : DD;
+                        //                var times = d.getFullYear() + '/' + MM + '/' + DD;
+                        //                var endTime1 = endTime.slice(0, 10);
+                        //                if (times === endTime1) {
+                        //                    var type = "";
+                        //                    if (!Common.Utilities.isEmpty(res.data[i].Goout)) {
+                        //                        type = "外出";
+                        //                    } else if (!Common.Utilities.isEmpty(res.data[i].Trip)) {
+                        //                        type = "出差";
+                        //                    } else if (!Common.Utilities.isEmpty(res.data[i].Goout)) {
+                        //                        type = "外出";
+                        //                    }
+                        //                    if (!Common.Utilities.isEmpty(type)) {
+                        //                        app.message(times + "这天你已经申请了" + type);
+                        //                        self.Goout.BeginDate("");
+                        //                        self.Goout.EndDate("");
+                        //                    }
+                        //                    self.Goout.Hours(0);
+                        //                }
+                        //            }
+                        //        }
+                        //    }, function (error) {
+                        //        app.message(error);
+                        //    });
+                        Common.Utilities.ajax("api/HolidaySchedule/GetRecords", JSON.stringify(ajaxJSON),
+                            function (ret) {
+                                if (ret.RecordCount > 0) {
+                                    for (var n in ret.data) {
+                                        var date = endTime.slice(0, 10);
+                                        date = date.replace(/\//g, '-');
+                                        if (ret.data[n].Date === date) {
+                                            self.Goout.Hours(0);
+                                            app.message("当前时间为" + ret.data[n].Name + "，不需要申请外出");
+                                            self.Goout.BeginDate("");
+                                            self.Goout.EndDate("");
+                                            return;
+                                        } else {
+                                            console.log("工作日");
+                                        }
+                                    }
+                                }
+                            }, function (error) {
+                                app.message(error);
+                            });
+                        var endTimeH = parseInt(endTime.slice(11, 13));
+                        var BeginTimeH = parseInt(startTime.slice(11, 13));
+                        if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
+                            if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
+                                if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
+                                    var endDate1 = endTime.slice(0, 10) + " " + self.SecondOffTime();
+                                    endDate1 = endDate1.replace(/-/g, '/');
+                                    var Etime = new Date(endDate1);
+                                    Etime = Etime.getTime();
+                                    var endOnTime = endTime.slice(0, 10) + " " + self.FirstOnTime();
+                                    endOnTime = endOnTime.replace(/-/g, '/');
+                                    var EOtime = new Date(endOnTime);
+                                    EOtime = EOtime.getTime();
+                                    var endTimeM = parseInt(endTime.slice(14, 16));
+                                    var BeginTimeM = parseInt(startTime.slice(14, 16));
+                                    for (var i in self.HolidayScheduleList()) {
+                                        var date = endTime.slice(0, 10);
+                                        var date1 = self.HolidayScheduleList()[i].Date.replace(/-/g, '/');
+                                        if (date1 === date) {
+                                            app.message("当前时间不是上班时间，不需要申请外出");
+                                            return;
+                                        } else {
+                                            var FirstOnTime = self.FirstOnTime();
+                                            var SecondOffTime = self.SecondOffTime();
+                                            FirstOnTime = FirstOnTime.slice(0, 2);
+                                            SecondOffTime = SecondOffTime.slice(0, 2);
+                                            // 开始时间小于8点
+                                            if (startTime.slice(11, 13) <= FirstOnTime) {
+                                                if (endTime.slice(11, 13) <= FirstOnTime) {
+                                                    app.message("当前时间不是上班时间，不需要申请外出");
+                                                    self.Goout.Hours(0);
+                                                    return;
+                                                } else if (endTime.slice(11, 13) > FirstOnTime && endTime.slice(11, 13) < SecondOffTime) {
+                                                    self.Goout.Hours((endTime.slice(11, 13) - FirstOnTime + endTimeM / 60).toFixed(2));
+                                                    return;
+                                                } else if (endTime.slice(11, 13) >= SecondOffTime) {
+                                                    self.Goout.Hours(self.InitializeDay());
+                                                    console.log(self.Goout.Hours());
+                                                    return;
+                                                }
+                                            } else if (startTime.slice(11, 13) > FirstOnTime) {
+                                                if (endTime.slice(11, 13) > FirstOnTime) {
+                                                    if (endTime.slice(11, 13) < SecondOffTime) {
+                                                        self.Goout.Hours((endTime.slice(11, 13) - startTime.slice(11, 13) + (endTimeM - BeginTimeM) / 60).toFixed(2));
+                                                        return;
+                                                    } else if (endTime.slice(11, 13) >= SecondOffTime) {
+                                                        self.Goout.Hours((SecondOffTime - startTime.slice(11, 13) - BeginTimeM / 60).toFixed(2));
+                                                        return;
+                                                    }
+                                                } else if (endTime.slice(11, 13) >= SecondOffTime && endTime.slice(11, 13) < SecondOffTime) {
+                                                    self.Goout.Hours((SecondOffTime - startTime.slice(11, 13) - BeginTimeM / 60).toFixed(2));
+                                                    return;
+                                                }
+                                            } else if (startTime.slice(11, 13) >= SecondOffTime) {
+                                                app.message("当前时间不是上班时间，不需要申请外出");
+                                                self.Goout.Hours(0);
+                                                return;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    self.Goout.BeginDate("");
+                                    self.Goout.EndDate("");
+                                    self.Goout.Hours(0);
+                                    app.message("当前单位为小时，只能申请一天");
+                                    return;
+                                }
+                            } else {
+                                self.Goout.BeginDate("");
+                                self.Goout.EndDate("");
+                                self.Goout.Hours(0);
+                                app.message("当前单位为小时，只能申请一天");
+                                return;
+                            }
+                        } else {
+                            self.Goout.BeginDate("");
+                            self.Goout.EndDate("");
+                            self.Goout.Hours(0);
+                            app.message("当前单位为小时，只能申请一天");
+                            return;
+                        }
+                        if (self.Goout.Hours() < 0) {
+                            self.Goout.Hours(0);
+                            self.Goout.EndDate("");
+                        }
+                        if (self.Goout.Hours() > self.InitializeDay()) {
+                            self.Goout.Hours(self.InitializeDay());
+                        }
+                        return;
+                    } else if (self.Goout.GooutHoursText() === 'Day') {
+                        var endTimeD = parseInt(endTime.slice(8, 10));
+                        var BeginTimeD = parseInt(startTime.slice(8, 10));
+                        self.Goout.Hours(endTimeD - BeginTimeD + 1);
+                        if (self.Goout.Hours() < 0) {
+                            self.Goout.Hours(0);
+                            self.Goout.EndDate("");
+                        }
+                        return;
+                    } else if (self.Goout.GooutHoursText() === 'Week') {
+                        var endTimeDW = parseInt(endTime.slice(8, 10));
+                        var BeginTimeDW = parseInt(startTime.slice(8, 10));
+                        self.Goout.Hours(((endTimeDW - BeginTimeDW + 1) / 7).toFixed(2));
+                        if (self.Goout.Hours() < 0) {
+                            self.Goout.Hours(0);
+                            self.Goout.EndDate("");
+                        }
+                        return;
+                    } else if (self.Goout.GooutHoursText() === 'Month') {
+                        var endTimeY = parseInt(endTime.slice(0, 4));
+                        var beginTimeY = parseInt(startTime.slice(0, 4));
+                        var endTimeM1 = parseInt(endTime.slice(5, 7));
+                        var beginTimeM1 = parseInt(startTime.slice(5, 7));
+                        if (endTimeY === beginTimeY) {
+                            self.Goout.Hours(endTimeM1 - beginTimeM1 + 1);
+                        } else {
+                            var yearM = (endTimeY - beginTimeY) * 12;
+                            self.Goout.Hours(yearM + endTimeM1 - beginTimeM1 + 1);
+                        }
+                        if (self.Goout.Hours() < 0) {
+                            self.Goout.Hours(0);
+                            self.Goout.EndDate("");
+                        }
+                        return;
+                    }
                 };
 
                 //作废事件

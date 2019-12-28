@@ -92,7 +92,7 @@ namespace SmartOffice.BusinessLogic
                     #region 使用备用金
                     if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
                     {
-                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Remarks);
+                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Commiession, Entity.Remarks);
                     }
                     #endregion
 

@@ -222,7 +222,9 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
-                                self.Collection.PayDate((new Date()).format("yyyy-MM-dd"));
+                                if (Common.Utilities.isEmpty(self.Collection.PayDate())) {
+                                    self.Collection.PayDate((new Date()).format("yyyy-MM-dd"));
+                                }
                                 if (self.Collection.Amount() > 0) {
                                     if (Common.Utilities.isEmpty(self.Collection.BankName())) {
                                         app.message("请选择受理银行！");
