@@ -18,6 +18,7 @@ var Enumerator = {
     emAlertUserType: ko.observableArray([
         { Code: "BySpecify", Value: "S", Name: "指定人员", },
         { Code: "ByMatrix", Value: "M", Name: "按表格指定", },
+        { Code: "ByEmail", Value: "E", Name: "对外发邮件", },
     ]),
 
     //频率类型

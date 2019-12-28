@@ -281,7 +281,17 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isRunning"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isRunning", value); }
         }
-        
+
+        /// <summary>
+        /// 邮件地址（多个请用分号分隔）
+        /// </summary>
+        [PropertyMapping(FieldName = "EmailAddress", DbType = typeof(String))]
+        public System.String EmailAddress
+        {
+            get { return this.GetPropertyValue<System.String>("EmailAddress"); }
+            set { this.SetPropertyValue<System.String>("EmailAddress", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

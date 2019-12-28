@@ -607,7 +607,22 @@ define([], function () {
 					}
 				}
 			}, self.isRunning);
-				
+
+            //邮件地址（多个请用分号分隔）
+            self.EmailAddress = ko.observable(entity.EmailAddress);
+            self.EmailAddress.subscribe(function (oldValue) {
+                //todo
+            }, self.EmailAddress, "beforeChange");
+            self.EmailAddress.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.EmailAddress);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

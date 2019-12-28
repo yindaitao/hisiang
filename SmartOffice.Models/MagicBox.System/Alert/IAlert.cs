@@ -95,10 +95,15 @@ namespace MagicBox.Models
         /// 是否正在运行
         /// </summary>
         MagicBoxEnumerator.emYesOrNo  isRunning { get; set; }
-        
+
+        /// <summary>
+        /// 邮件地址（多个请用分号分隔）
+        /// </summary>
+        System.String EmailAddress { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 审批阶段-行集合
         /// </summary>

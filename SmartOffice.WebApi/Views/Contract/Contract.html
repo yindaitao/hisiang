@@ -44,103 +44,112 @@
                         <hr>
                         <div class="row">
                             <div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">编码</label>
+                                <div class="col-sm-1">
+                                    <label class="control-label">业务伙伴</label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Contract.BPCode())}">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:Contract.ShortName
+                                                               ,bindTitle:'简称'
+                                                               ,selectEvent:selectBusinessPartnerEvent.bind(Contract,Contract,null)
+                                                               ,changedEvent:changeBusinessPartnerEvent.bind(Contract,Contract)
+                                                               ,enable:OrderDisable()===false">
+                                        </my-inputselectbox>
                                     </div>
-                                    <div class="col-sm-7">
+                                </div>
+                                <div class="col-sm-5">
+                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Contract.BPCode())}">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:Contract.BPName
+                                                               ,bindTitle:'业务伙伴名称'
+                                                               ,selectEvent:selectBusinessPartnerEvent.bind(Contract,Contract,null)
+                                                               ,changedEvent:changeBusinessPartnerEvent.bind(Contract,Contract)
+                                                               ,enable:OrderDisable()===false">
+                                        </my-inputselectbox>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="col-sm-4 text-right">
+                                        <label class="control-label">状态</label>
+                                    </div>
+                                    <div class="col-sm-8">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="编码" data-bind="value:Contract.BPCode,valueUpdate:'afterkeydown'" />
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emContractStatus,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:Contract.ContractStatus,
+                                                                optionsCaption:'请选择',
+
+                                                " />
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">简码</label>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">合同编码</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Contract.ContractCode())}">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="合同编码" data-bind="value:Contract.ContractCode,valueUpdate:'afterkeydown'" />
                                     </div>
-                                    <div class="col-sm-7">
+                                </div>
+                                <div class="col-sm-5">
+                                    <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Contract.ContractName())}">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="合同名称" data-bind="value:Contract.ContractName,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">签订日期</label>
+                                    </div>
+                                    <div class="col-sm-9">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="简码" data-bind="value:Contract.ShortName,valueUpdate:'afterkeydown'" />
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-RegDate'
+                                                             ,bindField:Contract.RegDate
+                                                             ,bindTitle:'签订日期'">
+                                            </my-inputdatebox>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-
-
                             <div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">合同编号</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="编码" data-bind="value:Contract.BPCode,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">合同名称</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="简码" data-bind="value:Contract.ShortName,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">合同签订时间</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="合同签订时间" data-bind="value:Contract.RegDate,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
                                         <label class="control-label">合同开始时间</label>
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="合同开始时间" data-bind="value:Contract.StartDate,valueUpdate:'afterkeydown'" />-->
                                             <div class="input-class">
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox4',
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-StartDate',
                                                        bindField:Contract.StartDate,bindTitle:'合同开始时间'"></my-inputdatebox>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
                                         <label class="control-label">合同结束时间</label>
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="合同结束时间" data-bind="value:Contract.EndDate,valueUpdate:'afterkeydown'" />-->
                                             <div class="input-class">
-                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox5',
+                                                <my-inputdatebox params="element:'HtmlStringTemplate-EndDate',
                                                        bindField:Contract.EndDate,bindTitle:'合同结束时间'"></my-inputdatebox>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
 
-
                             <div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
                                         <label class="control-label">合同类型</label>
                                     </div>
                                     <div class="col-sm-7">
@@ -149,19 +158,8 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">合同状态</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="合同状态" data-bind="value:Contract.ContractStatus,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
+                                <div class="col-md-6">
+                                    <div class="col-sm-3">
                                         <label class="control-label">合同期限</label>
                                     </div>
                                     <div class="col-sm-7">
@@ -170,51 +168,46 @@
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
 
-
-
                             <div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
                                         <label class="control-label">甲方名称</label>
                                     </div>
-                                    <div class="col-sm-7">
+                                    <div class="col-sm-9">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text" placeholder="甲方名称" data-bind="value:Contract.First,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">甲方签人信息</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="甲方签人信息" data-bind="value:Contract.FirstContent,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
                                         <label class="control-label">乙方名称</label>
                                     </div>
-                                    <div class="col-sm-7">
+                                    <div class="col-sm-9">
                                         <div class="input-class">
                                             <input class="form-control input-text input-xs" type="text" placeholder="乙方名称" data-bind="value:Contract.Second,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
+                            </div>
 
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">乙方签约人信息</label>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">签约人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="甲方签约人信息" data-bind="value:Contract.FirstContent,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">签约人</label>
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
@@ -222,138 +215,101 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">合同文件</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="合同文件" data-bind="value:Contract.FilePath,valueUpdate:'afterkeydown'" />-->
-                                            <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Contract.FilePath())"
-                                                       params="element:'HtmlStringTemplate-upload'
-                                                                                ,title:'合同文件'
-                                                                                ,autoClosedUploadForm:true
-                                                                                ,successCallback:uploadComplatedEvent">
-                                            </my-upload>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
-
 
                             <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-sm-1">
-                                        <label class="control-label">合同条款</label>
+                                <div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(Contract.Attachment())">
+                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Contract.Attachment())"
+                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'合同文件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent.bind(Contract,Contract)">
+                                    </my-upload>
+                                </div>
+                                <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(Contract.Attachment())===false">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">合同附件</label>
                                     </div>
-                                    <div class="col-sm-11">
-                                        <div class="input-class">
-                                            <textarea class="form-control input-xs" rows="4" data-bind="value:Contract.ContractTerm,valueUpdate:'afterkeydown'" placeholder="合同条款"></textarea>
-                                        </div>
+                                    <div class="col-sm-10">
+                                        <a data-bind="text:Contract.Attachment,attr:{href:Contract.FilePath()},visible:Common.Utilities.isEmpty(Contract.Attachment())===false" target="view_window"></a>
                                     </div>
                                 </div>
                             </div>
 
-
-
-                            <!--表格-->
-                            <!--<div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade">-->
-                                <div class="row">
-
-
-
-
-                                    <div class="row">
-                                        <div class="row">
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-
-                                        </div>
-                                        <hr />
-                                        <div id="HtmlStringTemplate-gridview" class="ContractLines-gridview">
-                                            <table>
-                                                <thead>
-                                                    <tr>
-                                                        <th width="30">序号</th>
-                                                        <th width="100">单据编号</th>
-                                                        <th width="120">行号</th>
-                                                        <th width="80">对象</th>
-                                                        <th width="100">顺序号</th>
-                                                        <th width="100">数据版本</th>
-                                                        <th width="100">备注</th>
-                                                        <th width="100">行状态</th>
-                                                        <th width="100">关闭</th>
-                                                        <th width="100">取消</th>
-
-
-                                                        <th width="100">条款</th>
-                                                        <th width="100">金额</th>
-                                                        <th width="100">日期</th>
-                                                        <th width="100">其他说明</th>
-
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="_tbody" data-bind="foreach:Contract.ContractLines">
-                                                    <tr>
-                                                        <th width="30" data-bind="text:$index()+1"></th>
-
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:DocEntry,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="120">
-                                                            <input type="text" class="input-xs" data-bind="value:LineNum,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="80">
-                                                            <input type="text" class="input-xs" data-bind="value:ObjType,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:VisOrder,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:Version,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:LineStatus,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:Closed,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:Canceled,valueUpdate:'afterkeydown'" />
-                                                        </td>
-
-
-
-
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:Term,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" />
-                                                        </td>
-                                                        <td width="100">
-                                                            <!--<input type="text" class="input-xs" data-bind="value:Payment,valueUpdate:'afterkeydown'" />-->
-                                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2-'+($index()+1)
-                         ,bindField:Payment
-                         ,bindTitle:'日期'
-                         ">
-                                                            </my-inputdatebox>
-                                                        </td>
-                                                        <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:Content,valueUpdate:'afterkeydown'" />
-                                                        </td>
-
-                                                    </tr>
-                                                </tbody>
-                                            </table>
+                            <div class="row">
+                                <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                    <li class="active">
+                                        <a href="#HtmlStringTemplate-term-tabinfo">合同条款</a>
+                                    </li>
+                                    <li>
+                                        <a href="#HtmlStringTemplate-payment-tabinfo">付款信息</a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div id="HtmlStringTemplate-term-tabinfo" class="tab-pane fade in active">
+                                        <div class="panel-tab Contract-panel-tab">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <textarea class="form-control input-xs" rows="10" placeholder="合同条款"
+                                                              data-bind="value:Contract.ContractTerm,valueUpdate:'afterkeydown'" />
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
+                                    <div id="HtmlStringTemplate-payment-tabinfo" class="tab-pane fade">
+                                        <div class="panel-tab Contract-panel-tab">
+                                            <div class="row">
+                                                <div class="row">
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                                </div>
+                                                <hr />
+                                                <div id="HtmlStringTemplate-gridview" class="ContractTerm-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="20">#</th>
+                                                                <th width="100">条款</th>
+                                                                <th width="100">金额</th>
+                                                                <th width="100">日期</th>
+                                                                <th width="100">其他说明</th>
+                                                                <th width="100">备注</th>
 
-                                
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="_tbody" data-bind="foreach:Contract.ContractPaymentTerms">
+                                                            <tr>
+                                                                <th width="20" data-bind="text:$index()+1"></th>
 
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:Term,valueUpdate:'afterkeydown'" />
+                                                                </td>
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" />
+                                                                </td>
+                                                                <td width="100">
+                                                                    <my-inputdatebox params="element:'HtmlStringTemplate-Payment-'+($index()+1)
+                                                                                                         ,bindField:Payment
+                                                                                                         ,bindTitle:'日期'
+                                                                                                         ">
+                                                                    </my-inputdatebox>
+                                                                </td>
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:Content,valueUpdate:'afterkeydown'" />
+                                                                </td>
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                                </td>
+
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
                             <div class="row">
                                 <div class="col-sm-1">
@@ -365,52 +321,51 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-sm-2">
-                                    <div class="col-sm-5">
-                                        <label class="control-label">创建人</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Contract.Creator,valueUpdate:'afterkeydown'">
-                                    </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">创建人</label>
                                 </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:Contract.Creator,valueUpdate:'afterkeydown'">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
                                 <div class="col-sm-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">创建时间</label>
-                                    </div>
-                                    <div class="col-sm-8">
-                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Contract.CreateDate,valueUpdate:'afterkeydown'">
-                                    </div>
+                                    <label class="control-label">创建时间</label>
                                 </div>
-                                <div class="col-sm-2">
-                                    <div class="col-sm-5">
-                                        <label class="control-label">修改人</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Contract.Updator,valueUpdate:'afterkeydown'">
-                                    </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:Contract.CreateDate,valueUpdate:'afterkeydown'">
                                 </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">修改人</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:Contract.Updator,valueUpdate:'afterkeydown'">
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
                                 <div class="col-sm-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">修改时间</label>
-                                    </div>
-                                    <div class="col-sm-8">
-                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Contract.UpdateDate,valueUpdate:'afterkeydown'">
-                                    </div>
+                                    <label class="control-label">修改时间</label>
+                                </div>
+                                <div class="col-sm-8">
+                                    <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:Contract.UpdateDate,valueUpdate:'afterkeydown'">
                                 </div>
                             </div>
                         </div>
                     </div>
+
+                    <div class="viewform-footer">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    </div>
+
+
                 </div>
-
-                <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
-                </div>
-
-
             </div>
         </div>
     </div>
-        </div>
     <!-- /ko -->
 </div>

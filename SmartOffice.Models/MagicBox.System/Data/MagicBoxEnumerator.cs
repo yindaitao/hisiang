@@ -56,6 +56,10 @@ namespace MagicBox
             [Description("按表格指定")]
             ByMatrix,
 
+            [Value("E")]
+            [Description("对外发邮件")]
+            ByEmail,
+
         }
 
         /// <summary>

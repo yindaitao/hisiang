@@ -128,7 +128,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row" data-bind="visible:Alert.ShowType()==='Matrix'">
+                                    <div class="row">
                                         <div class="col-sm-3">
                                             <div class="col-sm-6">
                                                 <label class="control-label">提醒人员方式</label>
@@ -144,30 +144,40 @@
                                             </div>
                                         </div>
                                         <div class="col-sm-9">
-                                            <!-- ko if:Alert.AlertUserType()==='ByMatrix' -->
-                                            <div class="col-sm-4">
+                                            <div class="row" data-bind="visible:Alert.ShowType()==='Matrix'">
+                                                <!-- ko if:Alert.AlertUserType()==='ByMatrix' -->
                                                 <div class="col-sm-4">
-                                                    <label class="control-label">人员列名</label>
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">人员列名</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <input class="form-control input-xs" type="text" placeholder="人员列名" data-bind="value:Alert.ColNameForUser,valueUpdate:'afterkeydown'" />
+                                                    </div>
                                                 </div>
-                                                <div class="col-sm-7">
-                                                    <input class="form-control input-xs" type="text" placeholder="人员列名" data-bind="value:Alert.ColNameForUser,valueUpdate:'afterkeydown'" />
+                                                <div class="col-sm-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">内容列名</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <input class="form-control input-xs" type="text" placeholder="内容列名" data-bind="value:Alert.ColNameForContent,valueUpdate:'afterkeydown'" />
+                                                    </div>
                                                 </div>
+                                                <div class="col-sm-4">
+                                                    <div class="col-sm-4">
+                                                        <label class="control-label">邮件列名</label>
+                                                    </div>
+                                                    <div class="col-sm-7">
+                                                        <input class="form-control input-xs" type="text" placeholder="邮件列名" data-bind="value:Alert.ColNameForEmail,valueUpdate:'afterkeydown'" />
+                                                    </div>
+                                                </div>
+                                                <!-- /ko -->
                                             </div>
-                                            <div class="col-sm-4">
-                                                <div class="col-sm-4">
-                                                    <label class="control-label">内容列名</label>
-                                                </div>
-                                                <div class="col-sm-7">
-                                                    <input class="form-control input-xs" type="text" placeholder="内容列名" data-bind="value:Alert.ColNameForContent,valueUpdate:'afterkeydown'" />
-                                                </div>
+                                            <!-- ko if:Alert.AlertUserType()==='ByEmail' -->
+                                            <div class="col-sm-2 text-right">
+                                                <label class="control-label">邮件地址</label>
                                             </div>
-                                            <div class="col-sm-4">
-                                                <div class="col-sm-4">
-                                                    <label class="control-label">邮件列名</label>
-                                                </div>
-                                                <div class="col-sm-7">
-                                                    <input class="form-control input-xs" type="text" placeholder="邮件列名" data-bind="value:Alert.ColNameForEmail,valueUpdate:'afterkeydown'" />
-                                                </div>
+                                            <div class="col-sm-8">
+                                                <input class="form-control input-xs" type="text" placeholder="邮件地址（多个地址请用分号分隔）" data-bind="value:Alert.EmailAddress,valueUpdate:'afterkeydown'" />
                                             </div>
                                             <!-- /ko -->
                                         </div>

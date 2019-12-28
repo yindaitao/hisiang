@@ -43,13 +43,16 @@
         <ValidDataType Name="emAlertUserType" Description="提醒人员方式">
           <ValidValue Name="BySpecify" Value="S" Description="指定人员"/>
           <ValidValue Name="ByMatrix" Value="M" Description="按表格指定"/>
+          <ValidValue Name="ByEmail" Value="E" Description="对外发邮件"/>
         </ValidDataType>
       </Field>
 
       <Field Name="ColNameForUser" Description="人员列名" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="ColNameForContent" Description="内容列名" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="ColNameForEmail" Description="邮件列名" DbType="nvarchar(500)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      
+
+      <Field Name="EmailAddress" Description="邮件地址（多个请用分号分隔）" DbType="nvarchar(500)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
 
       <Field Name="FrequencyType" Description="频率类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emFrequencyType" Description="频率类型">
@@ -100,7 +103,7 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
-      <Field Name="EmailAddress" Description="邮件地址（多个请用逗号分隔）" DbType="nvarchar(500)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="EmailAddress" Description="邮件地址（多个请用分号分隔）" DbType="nvarchar(500)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
     </Table>
   </TableStructure>
