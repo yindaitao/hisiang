@@ -345,11 +345,11 @@ namespace SmartOffice.Models
         /// 合同状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
-        [PropertyMapping(FieldName = "ContractStatus", DbType = typeof(String))]
-        public Enumerator.emApproveStatus? ContractStatus
+        [PropertyMapping(FieldName = "ContractStatus", DbType = typeof(String), DefaultValue = "D")]
+        public Enumerator.emContractStatus ContractStatus
         {
-            get { return this.GetPropertyValue<Enumerator.emApproveStatus?>("ContractStatus"); }
-            set { this.SetPropertyValue<Enumerator.emApproveStatus?>("ContractStatus", value); }
+            get { return this.GetPropertyValue<Enumerator.emContractStatus>("ContractStatus"); }
+            set { this.SetPropertyValue<Enumerator.emContractStatus>("ContractStatus", value); }
         }
         
         /// <summary>
@@ -357,10 +357,10 @@ namespace SmartOffice.Models
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
         [PropertyMapping(FieldName = "StartDate", DbType = typeof(DateTime))]
-        public System.DateTime? StartDate
+        public System.DateTime StartDate
         {
-            get { return this.GetPropertyValue<System.DateTime?>("StartDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("StartDate", value); }
+            get { return this.GetPropertyValue<System.DateTime>("StartDate"); }
+            set { this.SetPropertyValue<System.DateTime>("StartDate", value); }
         }
         
         /// <summary>

@@ -39,6 +39,15 @@
                                 <span class="label label-success label-tag-lg">已批准<span data-bind="text:StaffContract.PayDate"></span></span>
                                 <span data-bind="text:StaffContract.ApproveComments"></span>
                                 <!-- /ko -->
+                                <!-- ko if:StaffContract.ContractStatus() === 'Stop' -->
+                                <span class="label label-success label-tag-lg">已到期</span>
+                                <!-- /ko -->
+                                <!-- ko if:StaffContract.ContractStatus() === 'Run' -->
+                                <span class="label label-success label-tag-lg">履行中</span>
+                                <!-- /ko -->
+                                <!-- ko if:StaffContract.ContractStatus() === 'Invaild' -->
+                                <span class="label label-success label-tag-lg">作废</span>
+                                <!-- /ko -->
                             </div>
                         </div>
                         <hr>
@@ -54,36 +63,21 @@
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="col-md-4">
+                                <div class="col-sm-4 col-sm-offset-4">
                                     <div class="col-sm-4">
-                                        <label class="control-label">单据编码</label>
+                                        <label class="control-label">合同状态</label>
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="单据号" data-bind="value:StaffContract.DocNum,valueUpdate:'afterkeydown'" />
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emContractStatus,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:StaffContract.ContractStatus,
+                                                                optionsCaption:'请选择'" />
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
-                            <!--<div class="row">
-                                <div class="col-md-6">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">请假类型</label>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="input-class">
-                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
-                                                                                       bindField:StaffContract.HolidayTypeName,
-                                                                                       bindTitle:'请假类型',
-                                                                                       selectEvent:selectHolidayType.bind(null,null),
-                                                                                       changedEvent:changeHolidayType.bind($data)">
-                                            </my-inputselectbox>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>-->
                             <div class="row">
                                 <div class="col-sm-4">
                                     <div class="col-sm-4">
@@ -91,12 +85,12 @@
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-                                            <!--<input class="form-control input-text input-xs" type="text" placeholder="工号" data-bind="value:StaffContract.EmployeeId,valueUpdate:'afterkeydown'" />-->
-                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                   ,bindField:StaffContract.EmployeeId
-                   ,bindTitle:'汇报对象'
-                   ,selectEvent:selectSuperiorNameEvent.bind(StaffContract,StaffContract,null)
-                   ,changedEvent:changeSuperiorNameEvent.bind(StaffContract,StaffContract)"></my-inputselectbox>
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-EmployeeId'
+                                                       ,bindField:StaffContract.EmployeeId
+                                                       ,bindTitle:'姓名'
+                                                       ,selectEvent:selectEmployeeEvent.bind(StaffContract,StaffContract,null)
+                                                       ,changedEvent:changeEmployeeEvent.bind(StaffContract,StaffContract)">
+                                            </my-inputselectbox>
                                         </div>
                                     </div>
                                 </div>
@@ -106,8 +100,12 @@
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="姓名" data-bind="value:StaffContract.EmployeeName,valueUpdate:'afterkeydown'" />
+                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-EmployeeName'
+                                                       ,bindField:StaffContract.EmployeeName
+                                                       ,bindTitle:'姓名'
+                                                       ,selectEvent:selectEmployeeEvent.bind(StaffContract,StaffContract,null)
+                                                       ,changedEvent:changeEmployeeEvent.bind(StaffContract,StaffContract)">
+                                            </my-inputselectbox>
                                         </div>
                                     </div>
                                 </div>
@@ -118,7 +116,6 @@
                                     </div>
                                     <div class="col-sm-7">
                                         <div class="input-class">
-
                                             <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="英文名" data-bind="value:StaffContract.ForeignName,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
@@ -155,170 +152,145 @@
                             </div>
 
 
-                        </div>
-                        <hr>
-                        <div class="row">
-                            <div class="col-sm-4">
+                            <hr>
+                            <div class="row">
                                 <div class="col-sm-4">
-                                    <label class="control-label">合同编号</label>
+                                    <div class="col-sm-4">
+                                        <label class="control-label">合同编号</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="合同编号" data-bind="value:StaffContract.ContractCode,valueUpdate:'afterkeydown'" />
+                                    </div>
                                 </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-text input-xs" type="text" placeholder="合同编号" data-bind="value:StaffContract.ContractCode,valueUpdate:'afterkeydown'" />
+
+                                <div class="col-sm-8">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">合同名称</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="合同名称" data-bind="value:StaffContract.ContractName,valueUpdate:'afterkeydown'" />
+                                    </div>
                                 </div>
+
                             </div>
 
-                            <div class="col-sm-4">
+
+                            <div class="row">
                                 <div class="col-sm-4">
-                                    <label class="control-label">合同名称</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-text input-xs" type="text" placeholder="合同名称" data-bind="value:StaffContract.ContractName,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">合同签订时间</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="合同签订时间" data-bind="value:StaffContract.RegDate,valueUpdate:'afterkeydown'" />-->
-                                    <div class="input-class">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1',
+                                    <div class="col-sm-4">
+                                        <label class="control-label">签订时间</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-RegDate',
                                                        bindField:StaffContract.RegDate,bindTitle:'合同签订时间'"></my-inputdatebox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">合同类型</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="合同类型" data-bind="value:StaffContract.ContractType,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">合同期限</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="合同期限" data-bind="value:StaffContract.ContractLenght,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                             </div>
-
-                        </div>
-
-
-                        <div class="row">
-                            <div class="col-sm-4">
+                            <div class="row">
                                 <div class="col-sm-4">
-                                    <label class="control-label">合同类型</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-text input-xs" type="text" placeholder="合同类型" data-bind="value:StaffContract.ContractType,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">合同状态</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="合同状态" data-bind="value:StaffContract.ContractStatus,valueUpdate:'afterkeydown'" />-->
-                                    <div class="input-class">
-                                        <select class="form-control input-xs"
-                                                data-bind="options:Enumerator.emContractStatus,optionsText:'Name',
-                                                                optionsValue:'Code',
-                                                                value:StaffContract.ContractStatus,
-                                                                optionsCaption:'请选择'" />
+                                    <div class="col-sm-4">
+                                        <label class="control-label">合同开始时间</label>
                                     </div>
-                                </div>
-                            </div>
-
-
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">合同开始时间</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <div class="input-class">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2',
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-StartDate',
                                                        bindField:StaffContract.StartDate,bindTitle:'合同开始时间'"></my-inputdatebox>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-sm-4">
                                 <div class="col-sm-4">
-                                    <label class="control-label">合同结束时间</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <div class="input-class">
-                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3',
+                                    <div class="col-sm-4">
+                                        <label class="control-label">合同结束时间</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <div class="input-class">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
                                                        bindField:StaffContract.EndDate,bindTitle:'合同结束时间'"></my-inputdatebox>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">签订次数</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="签订次数" data-bind="value:StaffContract.Qty,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="row">
-
-
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">合同期限</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-text input-xs" type="text" placeholder="合同期限" data-bind="value:StaffContract.ContractLenght,valueUpdate:'afterkeydown'" />
+                            <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">甲方名称</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="甲方名称" data-bind="value:StaffContract.First,valueUpdate:'afterkeydown'" />
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">签订次数</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-text input-xs" type="text" placeholder="签订次数" data-bind="value:StaffContract.Qty,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">甲方名称</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-text input-xs" type="text" placeholder="签订次数" data-bind="value:StaffContract.First,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                        </div>
 
 
-                        <div class="row">
-
-
-                            <div class="col-sm-4">
+                            <div class="row">
                                 <div class="col-sm-4">
-                                    <label class="control-label">工作地</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-text input-xs" type="text" placeholder="工作地" data-bind="value:StaffContract.WorkingArea,valueUpdate:'afterkeydown'" />
+                                    <div class="col-sm-4">
+                                        <label class="control-label">工作地</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="工作地" data-bind="value:StaffContract.WorkingArea,valueUpdate:'afterkeydown'" />
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">合同文件</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <input class="form-control input-text input-xs" type="text" placeholder="合同文件" data-bind="value:StaffContract.FilePath,valueUpdate:'afterkeydown'" />
-                                </div>
-                            </div>
-                            <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">附件</label>
-                                </div>
-                                <div class="col-sm-7">
-                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="附件" data-bind="value:StaffContract.Attachment,valueUpdate:'afterkeydown'" />-->
+
+                            <div class="row">
+                                <div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(StaffContract.Attachment())">
                                     <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(StaffContract.Attachment())"
                                                params="element:'HtmlStringTemplate-upload'
-                                                                                ,title:'附件'
+                                                                                ,title:'合同文件'
                                                                                 ,autoClosedUploadForm:true
-                                                                                ,successCallback:uploadComplatedEvent">
+                                                                                ,successCallback:uploadComplatedEvent.bind(StaffContract,StaffContract)">
                                     </my-upload>
                                 </div>
+                                <div class="col-sm-7" data-bind="visible:Common.Utilities.isEmpty(StaffContract.Attachment())===false">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">合同附件</label>
+                                    </div>
+                                    <div class="col-sm-10">
+                                        <a data-bind="text:StaffContract.Attachment,attr:{href:StaffContract.FilePath()},visible:Common.Utilities.isEmpty(StaffContract.Attachment())===false" target="view_window"></a>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="row">
-                            <div class="col-sm-1">
-                                <label class="control-label">备注</label>
-                            </div>
-                            <div class="col-sm-11">
-                                <div class="input-class">
-                                    <textarea class="form-control input-xs" rows="4" data-bind="value:StaffContract.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                            <div class="row">
+                                <div class="col-sm-1">
+                                    <label class="control-label">备注</label>
+                                </div>
+                                <div class="col-sm-11">
+                                    <div class="input-class">
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:StaffContract.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                        <hr />
                         <div class="row">
                             <div class="col-sm-2">
                                 <div class="col-sm-5">
@@ -355,13 +327,10 @@
                         </div>
                     </div>
                 </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
             </div>
-
-            <div class="viewform-footer">
-                <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
-            </div>
-
-
         </div>
     </div>
     <!-- /ko -->

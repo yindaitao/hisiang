@@ -32,11 +32,6 @@ namespace SmartOffice.Models
         System.String  CompanyName { get; set; }
         
         /// <summary>
-        /// 审批流水号
-        /// </summary>
-        System.Int32?  ApproveNoteEntry { get; set; }
-        
-        /// <summary>
         /// 工号
         /// </summary>
         System.String  EmployeeId { get; set; }
@@ -94,12 +89,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 合同状态
         /// </summary>
-        Enumerator.emApproveStatus?  ContractStatus { get; set; }
+        Enumerator.emContractStatus  ContractStatus { get; set; }
         
         /// <summary>
         /// 合同开始时间
         /// </summary>
-        System.DateTime?  StartDate { get; set; }
+        System.DateTime  StartDate { get; set; }
         
         /// <summary>
         /// 合同结束时间

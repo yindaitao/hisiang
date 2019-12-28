@@ -26,14 +26,15 @@ define(['Enumerator', 'StaffContractModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
+            var flagData = ko.observable(false);
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    app.loading(false);
+
                     //初始化数据
                     {
-                        
-                        var flagData = ko.observable(false);
+
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -41,38 +42,21 @@ define(['Enumerator', 'StaffContractModel'],
                                     flagData(true);
                                 }
                                 break;
-                            case "Search"://根据单据号加载
+                            default:// "Search"://根据单据号加载
                                 {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseObject.DocEntry(), Relationship: "AND" }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/StaffContract/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.StaffContract, response.data[0], self.StaffContract);
-                                            //debugger
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
+                                    dataloading();
                                 }
                                 break;
                         }
                     }
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        
                         if (flagData() === true) {
-                            if (self.StaffContract.Canceled() === "No"&& self.StaffContract.Closed() === "No"
+                            if (self.StaffContract.Canceled() === "No" && self.StaffContract.Closed() === "No"
                                 && ((self.StaffContract.Approve() === "Yes"
                                     && self.StaffContract.ApproveStatus() === "Rejected")
-                                || self.StaffContract.Approve()==="No"
-                                || self.StaffContract.UIStatus() === "New")//进入审核并且示被拒绝
+                                    || self.StaffContract.Approve() === "No"
+                                    || self.StaffContract.UIStatus() === "New")//进入审核并且示被拒绝
                             ) {
                                 self.OrderDisable(false);
                             } else {
@@ -91,6 +75,27 @@ define(['Enumerator', 'StaffContractModel'],
                     app.message(e);
                 }
             };
+
+            var dataloading = function (value) {
+                var docEntry = value ? value : options.baseObject.DocEntry();
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: docEntry, Relationship: "AND" }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/StaffContract/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.StaffContract, response.data[0], self.StaffContract);
+                    }
+                    flagData(true);
+                }, function (error) {
+                    flagData(false);
+                    app.message(error);
+                });
+            }
 
             //关闭
             self.closing = function (data, event) {
@@ -117,10 +122,9 @@ define(['Enumerator', 'StaffContractModel'],
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
-                //bindUIModel.OrganizationCode(app.user.organization());
-                //bindUIModel.OrganizationName(app.user.organizationname());
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
+                bindUIModel.ContractStatus("Draft");
             };
 
             //事件处理
@@ -145,50 +149,22 @@ define(['Enumerator', 'StaffContractModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        //if (self.StaffContract.Days()<=0) {
-                        //    app.message("天数不能小于0");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.StaffContract.BeginDate())) {
-                        //    app.message("请选择开始日期");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.StaffContract.EndDate())) {
-                        //    app.message("请输选择结束日期");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.StaffContract.Cause())) {
-                        //    app.message("请输入请假事由");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.StaffContract.CompanyName())) {
-                        //    app.message("请输选择所属公司");
-                        //    return false;
-                        //}
-                        //if (Common.Utilities.isEmpty(self.StaffContract.OrganizationName())) {
-                        //    app.message("请输选择所属部门");
-                        //    return false;
-                        //}
                         Common.Utilities.ajax("api/StaffContract/Save", ko.toJSON(self.StaffContract),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-
-                                    Common.Utilities.InitNewObject(myModel.StaffContract, response.data, self.StaffContract);
+                                    dataloading(response.data.DocEntry);
                                     if (options.Method === "Search") {
-                                        app.loading(false);
-                                        self.isSave(false);
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
                                     }
                                     else {
                                         options.Models.splice(0, 0, new myModel.StaffContract(response.data));
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
-                                    self.closing();
                                     app.loading(false);
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
                                 }
                                 else {
                                     app.message(response.data);
@@ -227,11 +203,25 @@ define(['Enumerator', 'StaffContractModel'],
                         app.message(e);
                     }
                 };
-                self.uploadComplatedEvent = function (line, fileObject) {
+
+                //上传文件
+                self.uploadComplatedEvent = function (obj, files) {
                     try {
-                        var files = "";
-                        line.Imgs(files + fileObject[0].filePath);
-                        line.ImgName(files + fileObject[0].rawFileName);
+                        console.log(files);
+                        obj.FilePath(files[0].filePath);
+                        obj.Attachment(files[0].rawFileName);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //审批过程
+                self.approveProcessEvent = function () {
+                    try {
+                        var criteria = {
+                            approveNoteEntry: self.StaffContract.ApproveNoteEntry()
+                        };
+                        Common.BusinessLogic.approveFlow(criteria);
                     } catch (e) {
                         app.message(e);
                     }
@@ -262,102 +252,11 @@ define(['Enumerator', 'StaffContractModel'],
 
             //漏斗
             {
-                /////////////请假类型/////////////////////////////////////////////////////////
-                {
-                    //获取请假类型
-                    self.selectHolidayType = function (conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
-                            ];
-                            if (conditions) {
-                                conds = conditions;
-                            }
-                            var args = {
-                                url: "api/HolidayType/GetRecords",
-                                isSingle: true,
-                                title: "请选择类型",
-                                searchField: "类型名称",
-                                primaryKey: "Code",
-                                init: {
-                                    fields: [
-                                        { name: "Code", description: "编码", width: 80 },
-                                        { name: "Name", description: "名称", width: 200 },
-                                        //{ name: "Remarks", description: "类型描述", width: 200 }
-                                    ]
-                                },
-                                model: function (branch) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.Code = ko.observable(branch.Code);
-                                    myself.Name = ko.observable(branch.Name);
-                                    //myself.Remarks = ko.observable(branch.Remarks);
-                                    myself.Type = ko.observable(branch.Type);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    self.StaffContract.HolidayType(selectedData.Code);
-                                    self.StaffContract.HolidayTypeName(selectedData.Name);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        self.StaffContract.HolidayType(null);
-                                        self.StaffContract.HolidayTypeName(null);
-                                    }
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //类型名称发生改变时触发
-                    self.changeHolidayType = function (value) {
-                        try {
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value, Relationship: "OR", BracketOpenNum: "1" },
-                                { FieldName: "Remarks", Operation: "CONTAIN", ConditionValue: value, BracketCloseNum: "1" }
-                            ];
-                            //获取分支机构
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions
-                                }
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/Project/GetProjects", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    self.StaffContract.HolidayType(response.data[0].Code);
-                                    self.StaffContract.HolidayTypeName(response.data[0].Name);
-                                } else {
-                                    self.SelectProjectEvent(conditions);
-                                }
-                            } else {
-                                self.StaffContract.HolidayType(null);
-                                self.StaffContract.HolidayTypeName(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
-                        }
-                    };
-                }
 
                 /////////////汇报对象/////////////////////////////////////////////////////////
                 {
                     //汇报对象
-                    self.selectSuperiorNameEvent = function (obj, conditions) {
+                    self.selectEmployeeEvent = function (obj, conditions) {
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
@@ -388,7 +287,6 @@ define(['Enumerator', 'StaffContractModel'],
                                     myself.Mobile2 = ko.observable(entity.Mobile2);
                                     myself.RoleId = ko.observable(entity.RoleId);
                                     myself.JobTitle = ko.observable(entity.JobTitle);
-                                    //myself.Type = ko.observable(entity.Type);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
@@ -402,17 +300,16 @@ define(['Enumerator', 'StaffContractModel'],
                                     obj.Mobile2(selectedData.Mobile2);
                                     obj.RoleId(selectedData.RoleId);
                                     obj.JobTitle(selectedData.JobTitle);
-                                    //if (selectedData.Type === "BackupCash") {
-                                    //    obj.IsPettyCash("Yes");
-                                    //} else {
-                                    //    obj.IsPettyCash("No");
-                                    //}
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
                                         obj.EmployeeId(null);
                                         obj.EmployeeName(null);
-                                        //obj.IsPettyCash(null);
+                                        obj.ForeignName(null);
+                                        obj.Mobile1(null);
+                                        obj.Mobile2(null);
+                                        obj.RoleId(null);
+                                        obj.JobTitle(null);
                                     }
                                 }
                             };
@@ -423,18 +320,22 @@ define(['Enumerator', 'StaffContractModel'],
                     };
 
                     //值改变时触发
-                    self.changeSuperiorNameEvent = function (obj, value) {
+                    self.changeEmployeeEvent = function (obj, value) {
                         try {
                             if (Common.Utilities.isEmpty(value)) {
                                 obj.EmployeeId(null);
                                 obj.EmployeeName(null);
-                                //obj.IsPettyCash(null);
+                                obj.ForeignName(null);
+                                obj.Mobile1(null);
+                                obj.Mobile2(null);
+                                obj.RoleId(null);
+                                obj.JobTitle(null);
                                 return;
                             }
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                                { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value }
                             ];
                             //获取执行人
                             var criteria = {
@@ -445,24 +346,28 @@ define(['Enumerator', 'StaffContractModel'],
                                 },
                             };
                             var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
-                            //if (response.RecordCount >= 1) {
-                            //    if (response.RecordCount === 1) {
-                            //        obj.CostTypeCode(response.data[0].Code);
-                            //        obj.CostTypeName(response.data[0].Name);
-                            //        if (selectedData.Type === "BackupCash") {
-                            //            obj.IsPettyCash("Yes");
-                            //        } else {
-                            //            obj.IsPettyCash("No");
-                            //        }
-                            //    } else {
-                            //        self.selectCostTypeNameEvent(obj, conditions);
-                            //    }
-                            //} else {
-                            //    obj.CostTypeCode(null);
-                            //    obj.CostTypeName(null);
-                            //    obj.IsPettyCash(null);
-                            //    app.message("您输入的值不存在，请重新输入");
-                            //}
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.EmployeeId(response.data[0].EmployeeId);
+                                    obj.EmployeeName(response.data[0].EmployeeName);
+                                    obj.ForeignName(response.data[0].ForeignName);
+                                    obj.Mobile1(response.data[0].Mobile1);
+                                    obj.Mobile2(response.data[0].Mobile2);
+                                    obj.RoleId(response.data[0].RoleId);
+                                    obj.JobTitle(response.data[0].JobTitle);
+                                } else {
+                                    self.selectEmployeeEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.EmployeeId(null);
+                                obj.EmployeeName(null);
+                                obj.ForeignName(null);
+                                obj.Mobile1(null);
+                                obj.Mobile2(null);
+                                obj.RoleId(null);
+                                obj.JobTitle(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
                         }
                         catch (e) {
                             app.message(e);
@@ -474,17 +379,6 @@ define(['Enumerator', 'StaffContractModel'],
 
             }
 
-            //审批过程
-            self.approveProcessEvent = function () {
-                try {
-                    var criteria = {
-                        approveNoteEntry: self.StaffContract.ApproveNoteEntry()
-                    };
-                    Common.BusinessLogic.approveFlow(criteria);
-                } catch (e) {
-                    app.message(e);
-                }
-            };
         };
         return StaffContractViewModel;
     });

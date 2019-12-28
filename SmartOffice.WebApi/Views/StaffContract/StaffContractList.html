@@ -25,32 +25,28 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="60" data-field="DocEntry">单号</th>
+                                            <th width="60" data-field="DocEntry">流水号</th>
                                             <th width="80" data-field="EmployeeName">姓名</th>
-                                            <th width="150" data-field="ForeignName">英文名</th>
-                                            <th width="100" data-field="Mobile1">移动电话1</th>
-                                            <th width="100" data-field="JobTitle">岗位</th>
-
                                             <th width="100" data-field="ContractCode">合同编号</th>
                                             <th width="100" data-field="ContractName">合同名称</th>
-                                            <th width="100" data-field="RegDate">合同签订时间</th>
+                                            <th width="100" data-field="RegDate">签订时间</th>
                                             <th width="100" data-field="ContractType">合同类型</th>
                                             <th width="100" data-field="ContractStatus" data-emtype="Yes" data-emname="emContractStatus">合同状态</th>
-                                            <th width="100" data-field="StartDate">合同开始时间</th>
-                                            <th width="100" data-field="EndDate">合同结束时间</th>
+                                            <th width="100" data-field="StartDate">开始时间</th>
+                                            <th width="100" data-field="EndDate">结束时间</th>
                                             <th width="100" data-field="ContractLenght">合同期限</th>
                                             <th width="100" data-field="Qty">签订次数</th>
                                             <th width="100" data-field="First">甲方名称</th>
                                             <th width="100" data-field="WorkingArea">工作地</th>
                                             <th width="100" data-field="FilePath">合同文件</th>
 
-
                                             <th width="80" data-field="ApproveStatus" data-emtype="Yes" data-emname="emApproveStatus">审批状态</th>
                                             <th width="80" data-field="Canceled" data-emtype="Yes" data-emname="emYesOrNo">作废</th>
                                             <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">单据状态</th>
+
                                             <th width="100" data-field="Creator">创建人</th>
-                                            <th width="80" data-field="CreateDate">创建时间</th>
-                                            <th width="80" data-field="UpdateDate">更新时间</th>
+                                            <th width="180" data-field="CreateDate">创建时间</th>
+                                            <th width="180" data-field="UpdateDate">更新时间</th>
                                             <th width="120" data-field="Remarks">备注</th>
                                         </tr>
                                     </thead>
@@ -60,15 +56,16 @@
                                             <td width="60">
                                                 <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
                                             </td>
-                                            <td width="80" data-bind="text:EmployeeName"></td>
-                                            <td width="150" data-bind="text:ForeignName"></td>
-                                            <td width="100" data-bind="text:Mobile1"></td>
-                                            <td width="100" data-bind="text:JobTitle"></td>
+                                            <td width="80">
+                                                <a href="#" data-bind="text:EmployeeName,click:$parent.showDetail"></a>
+                                            </td>
 
-
-
-                                            <td width="100" data-bind="text:ContractCode"></td>
-                                            <td width="100" data-bind="text:ContractName"></td>
+                                            <td width="100">
+                                                <a href="#" data-bind="text:ContractCode,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="100">
+                                                <a href="#" data-bind="text:ContractName,click:$parent.showDetail"></a>
+                                            </td>
                                             <td width="100" data-bind="text:RegDate"></td>
                                             <td width="100" data-bind="text:ContractType"></td>
                                             <td width="100">
