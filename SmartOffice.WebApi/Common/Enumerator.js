@@ -13,6 +13,12 @@ var Enumerator = {
         { Code: "Matrix", Value: "M", Name: "二维表", },
         { Code: "Text", Value: "T", Name: "文本内容", },
     ]),
+    
+    //提醒人员方式(展示方式为二维表时有效)
+    emAlertUserType: ko.observableArray([
+        { Code: "BySpecify", Value: "S", Name: "指定人员", },
+        { Code: "ByMatrix", Value: "M", Name: "按表格指定", },
+    ]),
 
     //频率类型
     emFrequencyType: ko.observableArray([

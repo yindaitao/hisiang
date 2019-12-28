@@ -43,6 +43,22 @@ namespace MagicBox
         }
 
         /// <summary>
+        /// 提醒人员方式(展示方式为二维表时有效)
+        /// </summary>
+        public enum emAlertUserType
+        {
+
+            [Value("S")]
+            [Description("指定人员")]
+            BySpecify,
+
+            [Value("M")]
+            [Description("按表格指定")]
+            ByMatrix,
+
+        }
+
+        /// <summary>
         /// 频率类型
         /// </summary>
         public enum emFrequencyType

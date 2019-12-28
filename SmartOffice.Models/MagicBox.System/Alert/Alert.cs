@@ -188,7 +188,7 @@ namespace MagicBox.Models
         }
         
         /// <summary>
-        /// 展示方式
+        /// 展示方式（处理类型为提醒时有效）
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "ShowType", DbType = typeof(String))]
@@ -196,6 +196,47 @@ namespace MagicBox.Models
         {
             get { return this.GetPropertyValue<MagicBoxEnumerator.emShowType?>("ShowType"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emShowType?>("ShowType", value); }
+        }
+        
+        /// <summary>
+        /// 提醒人员方式(展示方式为二维表时有效)
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "AlertUserType", DbType = typeof(String))]
+        public MagicBoxEnumerator.emAlertUserType? AlertUserType
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emAlertUserType?>("AlertUserType"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emAlertUserType?>("AlertUserType", value); }
+        }
+        
+        /// <summary>
+        /// 人员列名
+        /// </summary>
+        [PropertyMapping(FieldName = "ColNameForUser", DbType = typeof(String))]
+        public System.String ColNameForUser
+        {
+            get { return this.GetPropertyValue<System.String>("ColNameForUser"); }
+            set { this.SetPropertyValue<System.String>("ColNameForUser", value); }
+        }
+        
+        /// <summary>
+        /// 内容列名
+        /// </summary>
+        [PropertyMapping(FieldName = "ColNameForContent", DbType = typeof(String))]
+        public System.String ColNameForContent
+        {
+            get { return this.GetPropertyValue<System.String>("ColNameForContent"); }
+            set { this.SetPropertyValue<System.String>("ColNameForContent", value); }
+        }
+        
+        /// <summary>
+        /// 邮件列名
+        /// </summary>
+        [PropertyMapping(FieldName = "ColNameForEmail", DbType = typeof(String))]
+        public System.String ColNameForEmail
+        {
+            get { return this.GetPropertyValue<System.String>("ColNameForEmail"); }
+            set { this.SetPropertyValue<System.String>("ColNameForEmail", value); }
         }
         
         /// <summary>
@@ -239,28 +280,6 @@ namespace MagicBox.Models
         {
             get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isRunning"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("isRunning", value); }
-        }
-        
-        /// <summary>
-        /// 启动时间
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "StartDate", DbType = typeof(DateTime))]
-        public System.DateTime? StartDate
-        {
-            get { return this.GetPropertyValue<System.DateTime?>("StartDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("StartDate", value); }
-        }
-        
-        /// <summary>
-        /// 停止时间
-        /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "StopDate", DbType = typeof(DateTime))]
-        public System.DateTime? StopDate
-        {
-            get { return this.GetPropertyValue<System.DateTime?>("StopDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("StopDate", value); }
         }
         
         /// <summary>

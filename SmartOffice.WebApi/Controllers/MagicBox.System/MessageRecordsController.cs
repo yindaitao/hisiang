@@ -66,7 +66,7 @@ namespace SmartOffice.WebApi.Controllers.MagicBox.System
             try
             {
                 var manager = new MessageRecordsManager();
-                MessageRecordsManager.SendMessage(entity.toUser, entity.subject, entity.content, entity.toMailAddress, entity.keyword1, entity.keyword2);
+                MessageRecordsManager.SendMessage(entity.toUser, entity.subject, entity.content, entity.toMailAddress, entity.currentDate);
                 return new WebApiResponse
                 {
                     RecordCount = 1,

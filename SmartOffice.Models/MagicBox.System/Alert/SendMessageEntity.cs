@@ -14,9 +14,9 @@ namespace SmartOffice.Models
         public int toUser { get; set; }
         public string toMailAddress { get; set; }
         public string subject { get; set; }
-        public string keyword1 { get; set; }
-        public string keyword2 { get; set; }
+        //public string keyword1 { get; set; }
         public string content { get; set; }
+        public string currentDate { get; set; }
     }
 
 }

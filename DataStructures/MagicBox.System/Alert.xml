@@ -32,12 +32,25 @@
         </ValidDataType>
       </Field>
       
-      <Field Name="ShowType" Description="展示方式" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+      <Field Name="ShowType" Description="展示方式（处理类型为提醒时有效）" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emShowType" Description="展示方式">
           <ValidValue Name="Matrix" Value="M" Description="二维表"/>
           <ValidValue Name="Text" Value="T" Description="文本内容"/>
         </ValidDataType>
       </Field>
+
+      <Field Name="AlertUserType" Description="提醒人员方式" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emAlertUserType" Description="提醒人员方式">
+          <ValidValue Name="BySpecify" Value="S" Description="指定人员"/>
+          <ValidValue Name="ByMatrix" Value="M" Description="按表格指定"/>
+        </ValidDataType>
+      </Field>
+
+      <Field Name="ColNameForUser" Description="人员列名" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="ColNameForContent" Description="内容列名" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="ColNameForEmail" Description="邮件列名" DbType="nvarchar(500)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      
+
       <Field Name="FrequencyType" Description="频率类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
         <ValidDataType Name="emFrequencyType" Description="频率类型">
           <ValidValue Name="Year" Value="Y" Description="每年"/>
@@ -63,9 +76,6 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
-      <Field Name="StartDate" Description="启动时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-      <Field Name="StopDate" Description="停止时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
-
     </Table>
     <Table Name="AlertLines" Description="审批阶段-行" Type="MasterDataLine"  ClassName="AlertLine"  CollectionClassName="AlertLines">
       <Field Name="Code" Description="编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

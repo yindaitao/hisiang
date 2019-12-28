@@ -227,6 +227,15 @@ define(['Enumerator', 'AlertModel'],
                 }
             }
 
+            //展示方式发生变化
+            self.showTypeChangedEvent = function (value) {
+                if (value === "Text") {
+                    self.Alert.AlertUserType("BySpecify");
+                } else {
+                    self.Alert.AlertUserType("ByMatrix");
+                }
+            }
+
             //////////////////////////////////////////////////////////////////////
             {
                 //获取用户

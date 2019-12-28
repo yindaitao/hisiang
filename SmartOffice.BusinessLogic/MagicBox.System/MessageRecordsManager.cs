@@ -86,7 +86,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="ToUser"></param>
         /// <param name="Subject"></param>
         /// <param name="message"></param>
-        public static void SendMessage(int ToUser, string subject, string content, string toMailAddress = null, string keyword1 = null, string keyword2 = null)
+        public static void SendMessage(int ToUser, string subject, string content, string toMailAddress = null, string currentDate = null)
         {
             try
             {
@@ -108,14 +108,15 @@ namespace MagicBox.BusinessLogic
                 //推送站内消息
                 SendInternalMessage(mr.DocEntry, parser);
 
-                if (string.IsNullOrEmpty(keyword1) == false && string.IsNullOrEmpty(keyword2) == false)
+                if (string.IsNullOrEmpty(currentDate) == false)
                 {
-                    PushWechatManager.SendAlertMessageToWx(ToUser, mr.DocEntry, subject, keyword1, keyword2, content);
+                    PushWechatManager.SendAlertMessageToWx(ToUser, mr.DocEntry, subject, currentDate, content);
                 }
                 if (string.IsNullOrEmpty(toMailAddress) == false)
                 {
-                    //var email = new MagicBox.Common.Email();
-                    //email.SendAsync()
+                    var email = new MagicBox.Common.Email();
+                    content = content + "\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n--------------------------------------\r\n此邮件由系统自动发出请务回复，若有疑问请联系相关人员。";
+                    email.SendAsync(toMailAddress, null, subject, content, true);
                 }
             }
             catch (Exception ex)
@@ -438,13 +439,12 @@ namespace MagicBox.BusinessLogic
         /// <param name="ToUser">发送人</param>
         /// <param name="MessageRecordsEntry">消息记录的单据号</param>
         /// <param name="subject">标题</param>
-        /// <param name="keyword1">内容项1</param>
-        /// <param name="keyword2">内容项2</param>
+        /// <param name="currentDate">内容项2</param>
         /// <param name="Content">内容</param>
         /// <param name="template_id">模板Id</param>
         /// <returns></returns>
         public static string SendAlertMessageToWx(int ToUser, int MessageRecordsEntry,
-            string subject, string keyword1, string keyword2, string Content = null,
+            string subject, string currentDate, string Content = null,
             string template_id = "TM00541")
         {
             var tuple = GetWechatConfig();//获取微信配置信息
@@ -457,8 +457,8 @@ namespace MagicBox.BusinessLogic
                 .Replace("{miniprogramAppId}", tuple.Item3)//跳小程序所需数据，不需跳小程序可不用传该数据
                 .Replace("{DocEntry}", MessageRecordsEntry.ToString())
                 .Replace("{first}", replace("尊敬的用户，您好\r\n此消息由系统自动发出，请您尽快处理以下内容"))
-                .Replace("{keyword1}", replace(keyword1))
-                .Replace("{keyword2}", replace(keyword2))
+                .Replace("{keyword1}", replace(subject))
+                .Replace("{keyword2}", replace(currentDate))
                 .Replace("{remark}", "\\r\\n" + replace(Content) + "\\r\\n");
 
             var ac = MagicBox.WeChat.SDK.GetWeChatAccessToken(tuple.Item1, tuple.Item2);

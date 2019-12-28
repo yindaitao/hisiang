@@ -52,9 +52,29 @@ namespace MagicBox.Models
         MagicBoxEnumerator.emAlertType  AlertType { get; set; }
         
         /// <summary>
-        /// 展示方式
+        /// 展示方式（处理类型为提醒时有效）
         /// </summary>
         MagicBoxEnumerator.emShowType?  ShowType { get; set; }
+        
+        /// <summary>
+        /// 提醒人员方式(展示方式为二维表时有效)
+        /// </summary>
+        MagicBoxEnumerator.emAlertUserType?  AlertUserType { get; set; }
+        
+        /// <summary>
+        /// 人员列名
+        /// </summary>
+        System.String  ColNameForUser { get; set; }
+        
+        /// <summary>
+        /// 内容列名
+        /// </summary>
+        System.String  ColNameForContent { get; set; }
+        
+        /// <summary>
+        /// 邮件列名
+        /// </summary>
+        System.String  ColNameForEmail { get; set; }
         
         /// <summary>
         /// 频率类型
@@ -75,16 +95,6 @@ namespace MagicBox.Models
         /// 是否正在运行
         /// </summary>
         MagicBoxEnumerator.emYesOrNo  isRunning { get; set; }
-        
-        /// <summary>
-        /// 启动时间
-        /// </summary>
-        System.DateTime?  StartDate { get; set; }
-        
-        /// <summary>
-        /// 停止时间
-        /// </summary>
-        System.DateTime?  StopDate { get; set; }
         
         #endregion
         #region Collection

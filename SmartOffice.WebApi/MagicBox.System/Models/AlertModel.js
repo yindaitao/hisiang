@@ -473,7 +473,7 @@ define([], function () {
 				}
 			}, self.AlertType);
 			
-			//展示方式
+			//展示方式（处理类型为提醒时有效）
 			self.ShowType = ko.observable(entity.ShowType);
 			self.ShowType.subscribe(function (oldValue) {
 				//todo
@@ -487,6 +487,66 @@ define([], function () {
 					}
 				}
 			}, self.ShowType);
+			
+			//提醒人员方式(展示方式为二维表时有效)
+			self.AlertUserType = ko.observable(entity.AlertUserType);
+			self.AlertUserType.subscribe(function (oldValue) {
+				//todo
+			}, self.AlertUserType, "beforeChange");
+			self.AlertUserType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AlertUserType);
+			
+			//人员列名
+			self.ColNameForUser = ko.observable(entity.ColNameForUser);
+			self.ColNameForUser.subscribe(function (oldValue) {
+				//todo
+			}, self.ColNameForUser, "beforeChange");
+			self.ColNameForUser.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ColNameForUser);
+			
+			//内容列名
+			self.ColNameForContent = ko.observable(entity.ColNameForContent);
+			self.ColNameForContent.subscribe(function (oldValue) {
+				//todo
+			}, self.ColNameForContent, "beforeChange");
+			self.ColNameForContent.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ColNameForContent);
+			
+			//邮件列名
+			self.ColNameForEmail = ko.observable(entity.ColNameForEmail);
+			self.ColNameForEmail.subscribe(function (oldValue) {
+				//todo
+			}, self.ColNameForEmail, "beforeChange");
+			self.ColNameForEmail.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ColNameForEmail);
 			
 			//频率类型
 			self.FrequencyType = ko.observable(entity.FrequencyType);
@@ -547,37 +607,7 @@ define([], function () {
 					}
 				}
 			}, self.isRunning);
-			
-			//启动时间
-			self.StartDate = ko.observable(entity.StartDate);
-			self.StartDate.subscribe(function (oldValue) {
-				//todo
-			}, self.StartDate, "beforeChange");
-			self.StartDate.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.StartDate);
-			
-			//停止时间
-			self.StopDate = ko.observable(entity.StopDate);
-			self.StopDate.subscribe(function (oldValue) {
-				//todo
-			}, self.StopDate, "beforeChange");
-			self.StopDate.subscribe(function (newValue) {
-				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
-						self.UIStatus("Modify");
-						self.Status(true);
-						myModel.Status(true);
-					}
-				}
-			}, self.StopDate);
-					
+				
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

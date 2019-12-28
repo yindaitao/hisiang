@@ -253,7 +253,7 @@ namespace SmartOffice.WindowsServices.Alert
                             var dt = db.ExecuteDataTable(alert.QueryString);
                             if (dt.Rows.Count > 0)
                             {
-                                sendMessage(alert.AlertLines, dt);
+                                sendMessage(alert.Name, dt, alert.ColNameForUser, alert.ColNameForContent, alert.ColNameForEmail);
                             }
                             #endregion
                         }
@@ -311,9 +311,8 @@ namespace SmartOffice.WindowsServices.Alert
                             toUser = line.UserId,
                             subject = subject,
                             content = content,
-                            keyword1 = subject,
-                            keyword2 = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff")
-
+                            currentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"),
+                            toMailAddress = line.isEmail == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes ? line.EmailAddress : null
                         };
                         var requestJson = JsonConvert.SerializeObject(entity);
                         Logger.Writer($"===============================================================\r\n推送内容：\r\n" + requestJson);
@@ -335,9 +334,53 @@ namespace SmartOffice.WindowsServices.Alert
             }
         }
 
-        private void sendMessage(IAlertLines alertLines, DataTable dt)
+        /// <summary>
+        /// 根据表格数据发送消息
+        /// </summary>
+        /// <param name="subject"></param>
+        /// <param name="dt"></param>
+        /// <param name="colNameForUserId"></param>
+        /// <param name="colNameForContent"></param>
+        private void sendMessage(string subject, DataTable dt, string colNameForUserId, string colNameForContent, string colNameForEmail)
         {
+            var oaURL = ConfigurationManager.AppSettings["SOUrl"];
+            var oaUser = ConfigurationManager.AppSettings["SOUser"];
+            var oaPwd = ConfigurationManager.AppSettings["SOPwd"];
+            var headers = new WebHeaderCollection();
+            headers.Add("Authorization", "Basic bWFnaWM6MTIzNA==");
+            if (WebApiMethod.Login(oaURL + "/Token", oaUser, oaPwd, headers))
+            {
 
+                foreach (DataRow row in dt.Rows)
+                {
+                    try
+                    {
+                        var entity = new SendMessageEntity
+                        {
+                            toUser = Convert.ToInt32(row[colNameForUserId].ToString()),
+                            subject = subject,
+                            content = row[colNameForContent].ToString(),
+                            currentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"),
+                            toMailAddress = colNameForEmail == null ? null : row[colNameForEmail].ToString()
+                        };
+                        var requestJson = JsonConvert.SerializeObject(entity);
+                        Logger.Writer($"===============================================================\r\n推送内容：\r\n" + requestJson);
+                        var resultJson = WebApiMethod.PostMethod(oaURL + "/api/MessageRecords/SendMessage", requestJson, "application/json", true);
+                        Logger.Writer($"OA操作结果\r\n{resultJson}\r\n===============================================================");
+
+                        var result = JsonConvert.DeserializeObject<WebApiResponse>(resultJson);
+                        if (result.RecordCount <= 0)
+                        {
+                            throw new Exception(result.data.ToString());
+                        }
+
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Writer($"给【{row[colNameForUserId].ToString()}】推送内容时发生错误：{ex.Message}");
+                    }
+                }
+            }
         }
         #endregion
 
