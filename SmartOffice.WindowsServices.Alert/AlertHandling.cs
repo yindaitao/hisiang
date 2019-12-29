@@ -123,6 +123,7 @@ namespace SmartOffice.WindowsServices.Alert
             }
         }
 
+        #region 
         /// <summary>
         /// 获取配置信息指定的频率
         /// </summary>
@@ -228,6 +229,7 @@ namespace SmartOffice.WindowsServices.Alert
             }
             return result;
         }
+        #endregion 
 
         /// <summary>
         /// 执行警报
@@ -249,21 +251,50 @@ namespace SmartOffice.WindowsServices.Alert
                         #region 需要提醒内容
                         if (alert.ShowType == emShowType.Matrix)
                         {
-                            #region 表格显示
-                            var dt = db.ExecuteDataTable(alert.QueryString);
-                            if (dt.Rows.Count > 0)
+                            var dt = db.ExecuteDataTable(alert.QueryString); if (dt.Rows.Count > 0)
                             {
-                                sendMessage(alert.Name, dt, alert.ColNameForUser, alert.ColNameForContent, alert.ColNameForEmail);
+                                switch (alert.AlertUserType)
+                                {
+                                    case emAlertUserType.ByMatrix:
+                                        #region 按表格内容发送文件内容
+                                        sendMessage(alert.Name, dt, alert.ColNameForUser, alert.ColNameForContent, alert.ColNameForEmail);
+                                        #endregion
+                                        break;
+                                    case emAlertUserType.BySpecify:
+                                        #region 按指定人员发送表格数据
+                                        //在站内消息和微信都显示一个合计数据，邮件显示明细数据
+                                        var content = $"您【{dt.Rows.Count.ToString()}】条数据未处理，请及时登陆进行进行操作处理。";
+                                        sendMessage(alert.AlertLines, alert.Name, content, dt);
+                                        #endregion
+                                        break;
+                                    case emAlertUserType.ByEmail:
+                                        #region 给指定邮箱发邮件文本或表格
+                                        //显示查询语句详细内容
+                                        sendMessage(alert.EmailAddress, alert.Name, dt);
+                                        #endregion
+                                        break;
+                                }
                             }
-                            #endregion
                         }
                         else
                         {
-                            #region 文本提示
-                            var result = db.ExecuteScalar(alert.QueryString);
-                            if (result != null)
+                            #region 按文本内容显示
+                            var content = db.ExecuteScalar(alert.QueryString);
+                            if (content != null)
                             {
-                                sendMessage(alert.AlertLines, alert.Name, result.ToString());
+                                switch (alert.AlertUserType)
+                                {
+                                    case emAlertUserType.BySpecify:
+                                        #region 按指定人员 
+                                        sendMessage(alert.AlertLines, alert.Name, content.ToString());
+                                        #endregion
+                                        break;
+                                    case emAlertUserType.ByEmail:
+                                        #region 按指定邮箱发送邮件                                      
+                                        sendMessage(alert.EmailAddress, alert.Name, content.ToString());
+                                        #endregion
+                                        break;
+                                }
                             }
                             #endregion
                         }
@@ -287,13 +318,15 @@ namespace SmartOffice.WindowsServices.Alert
             }
         }
 
+        #region 发送消息
+
         /// <summary>
-        /// 发送文件消息内容
+        /// 按指定人员发送文本消息内容
         /// </summary>
         /// <param name="alertLines"></param>
         /// <param name="subject"></param>
         /// <param name="content"></param>
-        private void sendMessage(IAlertLines alertLines, string subject, string content)
+        private void sendMessage(IAlertLines alertLines, string subject, string content, DataTable dt = null)
         {
             var oaURL = ConfigurationManager.AppSettings["SOUrl"];
             var oaUser = ConfigurationManager.AppSettings["SOUser"];
@@ -311,20 +344,11 @@ namespace SmartOffice.WindowsServices.Alert
                             toUser = line.UserId,
                             subject = subject,
                             content = content,
-                            currentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"),
-                            toMailAddress = line.isEmail == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes ? line.EmailAddress : null
+                            WechatCurrentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"),
+                            toMailAddress = line.isEmail == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes ? line.EmailAddress : null,
+                            dtForEmail = dt
                         };
-                        var requestJson = JsonConvert.SerializeObject(entity);
-                        Logger.Writer($"===============================================================\r\n推送内容：\r\n" + requestJson);
-                        var resultJson = WebApiMethod.PostMethod(oaURL + "/api/MessageRecords/SendMessage", requestJson, "application/json", true);
-                        Logger.Writer($"OA操作结果\r\n{resultJson}\r\n===============================================================");
-
-                        var result = JsonConvert.DeserializeObject<WebApiResponse>(resultJson);
-                        if (result.RecordCount <= 0)
-                        {
-                            throw new Exception(result.data.ToString());
-                        }
-
+                        SendToSO(oaURL, entity);
                     }
                     catch (Exception ex)
                     {
@@ -335,7 +359,7 @@ namespace SmartOffice.WindowsServices.Alert
         }
 
         /// <summary>
-        /// 根据表格数据发送消息
+        /// 根据表格数据发送文本消息
         /// </summary>
         /// <param name="subject"></param>
         /// <param name="dt"></param>
@@ -360,20 +384,10 @@ namespace SmartOffice.WindowsServices.Alert
                             toUser = Convert.ToInt32(row[colNameForUserId].ToString()),
                             subject = subject,
                             content = row[colNameForContent].ToString(),
-                            currentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"),
+                            WechatCurrentDate = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff"),
                             toMailAddress = colNameForEmail == null ? null : row[colNameForEmail].ToString()
                         };
-                        var requestJson = JsonConvert.SerializeObject(entity);
-                        Logger.Writer($"===============================================================\r\n推送内容：\r\n" + requestJson);
-                        var resultJson = WebApiMethod.PostMethod(oaURL + "/api/MessageRecords/SendMessage", requestJson, "application/json", true);
-                        Logger.Writer($"OA操作结果\r\n{resultJson}\r\n===============================================================");
-
-                        var result = JsonConvert.DeserializeObject<WebApiResponse>(resultJson);
-                        if (result.RecordCount <= 0)
-                        {
-                            throw new Exception(result.data.ToString());
-                        }
-
+                        SendToSO(oaURL, entity);
                     }
                     catch (Exception ex)
                     {
@@ -382,6 +396,77 @@ namespace SmartOffice.WindowsServices.Alert
                 }
             }
         }
+
+        /// <summary>
+        /// 按指邮箱地址发送消息内容
+        /// </summary>
+        /// <param name="alertLines"></param>
+        /// <param name="subject"></param>
+        /// <param name="content"></param>
+        private void sendMessage(string emailAddress, string subject, string content)
+        {
+            var oaURL = ConfigurationManager.AppSettings["SOUrl"];
+            var oaUser = ConfigurationManager.AppSettings["SOUser"];
+            var oaPwd = ConfigurationManager.AppSettings["SOPwd"];
+            var headers = new WebHeaderCollection();
+            headers.Add("Authorization", "Basic bWFnaWM6MTIzNA==");
+            if (WebApiMethod.Login(oaURL + "/Token", oaUser, oaPwd, headers))
+            {
+                var entity = new SendMessageEntity
+                {
+                    subject = subject,
+                    content = content,
+                    toMailAddress = emailAddress
+                };
+                SendToSO(oaURL, entity);
+            }
+        }
+
+        /// <summary>
+        /// 按指邮箱地址发送消息内容
+        /// </summary>
+        /// <param name="alertLines"></param>
+        /// <param name="subject"></param>
+        /// <param name="content"></param>
+        private void sendMessage(string emailAddress, string subject, DataTable dt)
+        {
+            var oaURL = ConfigurationManager.AppSettings["SOUrl"];
+            var oaUser = ConfigurationManager.AppSettings["SOUser"];
+            var oaPwd = ConfigurationManager.AppSettings["SOPwd"];
+            var headers = new WebHeaderCollection();
+            headers.Add("Authorization", "Basic bWFnaWM6MTIzNA==");
+            if (WebApiMethod.Login(oaURL + "/Token", oaUser, oaPwd, headers))
+            {
+                var entity = new SendMessageEntity
+                {
+                    subject = subject,
+                    toMailAddress = emailAddress,
+                    dtForEmail = dt
+                };
+                SendToSO(oaURL, entity);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="SOUrl"></param>
+        /// <param name="entity"></param>
+        private void SendToSO(string SOUrl, SendMessageEntity entity)
+        {
+            var requestJson = JsonConvert.SerializeObject(entity);
+            Logger.Writer($"===============================================================\r\n推送内容：\r\n" + requestJson);
+            var resultJson = WebApiMethod.PostMethod(SOUrl + "/api/MessageRecords/SendAlertMessage", requestJson, "application/json", true);
+            Logger.Writer($"OA操作结果\r\n{resultJson}\r\n===============================================================");
+
+            var result = JsonConvert.DeserializeObject<WebApiResponse>(resultJson);
+            if (result.RecordCount <= 0)
+            {
+                throw new Exception(result.data.ToString());
+            }
+        }
+        #endregion
+
         #endregion
 
         public void Stop()

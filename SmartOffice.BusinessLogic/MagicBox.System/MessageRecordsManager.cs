@@ -5,6 +5,7 @@ using System.Linq;
 using MagicBox.Models;
 using MagicBox.Log;
 using MagicBox.Common.WebApi;
+using System.IO;
 
 namespace MagicBox.BusinessLogic
 {
@@ -81,42 +82,85 @@ namespace MagicBox.BusinessLogic
         }
 
         /// <summary>
-        /// 发送消息记录
+        /// 发送警报消息记录
         /// </summary>
-        /// <param name="ToUser"></param>
-        /// <param name="Subject"></param>
-        /// <param name="message"></param>
-        public static void SendMessage(int ToUser, string subject, string content, string toMailAddress = null, string currentDate = null)
+        /// <param name="entity">外部发送消息的实体</param>
+        public static void SendAlertMessage(SendMessageEntity entity)
         {
             try
             {
-                #region write alert message quanue
-                var mr = new MessageRecords();
-                mr.To = ToUser;
-                mr.Subject = subject;
-                mr.Content = content;
-                mr.isRead = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
-                mr.MessageType = MagicBoxEnumerator.emMessageType.System;
-                mr.MessageDate = DateTime.Now;
-                mr.CreatorId = -1;
-                mr.CreateDate = DateTime.Now;
-                var parser = new BusinessObjectParser();
-                var amSaveResult = parser.Save<IMessageRecords>(mr);
-                if (amSaveResult.ResultFlag == false) throw new Exception(amSaveResult.ResultMessage);
-                #endregion
-
-                //推送站内消息
-                SendInternalMessage(mr.DocEntry, parser);
-
-                if (string.IsNullOrEmpty(currentDate) == false)
+                #region 接收人为空，则不给站内和微信推送消息
+                if (entity.toUser != null)
                 {
-                    PushWechatManager.SendAlertMessageToWx(ToUser, mr.DocEntry, subject, currentDate, content);
+                    #region write alert message quanue
+                    var mr = new MessageRecords();
+                    mr.To = entity.toUser.Value;
+                    mr.Subject = entity.subject;
+                    mr.Content = entity.content;
+                    mr.isRead = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                    mr.MessageType = MagicBoxEnumerator.emMessageType.System;
+                    mr.MessageDate = DateTime.Now;
+                    mr.CreatorId = -1;
+                    mr.CreateDate = DateTime.Now;
+                    var parser = new BusinessObjectParser();
+                    var amSaveResult = parser.Save<IMessageRecords>(mr);
+                    if (amSaveResult.ResultFlag == false) throw new Exception(amSaveResult.ResultMessage);
+                    #endregion
+
+                    //推送站内消息
+                    SendInternalMessage(mr.DocEntry, parser);
+
+                    if (string.IsNullOrEmpty(entity.WechatCurrentDate) == false)
+                    {
+                        PushWechatManager.SendAlertMessageToWx(entity.toUser.Value, mr.DocEntry, entity.subject, entity.WechatCurrentDate, entity.content);
+                    }
                 }
-                if (string.IsNullOrEmpty(toMailAddress) == false)
+                #endregion
+                if (string.IsNullOrEmpty(entity.toMailAddress) == false)
                 {
                     var email = new MagicBox.Common.Email();
-                    content = content + "\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n--------------------------------------\r\n此邮件由系统自动发出请务回复，若有疑问请联系相关人员。";
-                    email.SendAsync(toMailAddress, null, subject, content, true);
+                    var body = string.Empty;
+                    IList<System.Net.Mail.Attachment> attachments = null;
+                    body = entity.subject + "\r\n\r\n";
+                    if (entity.dtForEmail != null)
+                    {
+                        #region table
+                        //把表格转换成HTML二维表
+                        body += $@"<table style='border-collapse: collapse;margin: 0 auto;text-align: center;'>
+                                    <thead>
+                                    <tr style='border-collapse: collapse;margin: 0 auto;text-align: center;background-color:chocolate;border:1px solid black;'>";
+                        #region columns
+                        foreach (System.Data.DataColumn col in dtForEmail.Columns)
+                        {
+                            body += $"<th style= 'width:100;border-right:1px solid black;'>{col.ColumnName}</th>";
+                        }
+                        #endregion
+                        body += $@"</tr></thead><tbody>";
+                        #region rows
+                        foreach (System.Data.DataRow row in dtForEmail.Rows)
+                        {
+                            body += "<tr style='border:1px solid black;'>";
+                            foreach (System.Data.DataColumn col in dtForEmail.Columns)
+                            {
+                                body += $"<td style='border-right:1px solid black;'>{row[col].ToString()}</td>";
+                            }
+                            body += "</tr>";
+                        }
+                        #endregion
+                        body += $@"</tbody></table> <br><br><br>";
+                        #endregion
+                        var excelStream = MagicBox.Common.Export.Excel.ExportToStream(entity.dtForEmail);
+                        var attachment = new System.Net.Mail.Attachment(excelStream, entity.subject, System.Net.Mime.MediaTypeNames.Application.Octet);
+                        attachments = new List<System.Net.Mail.Attachment>();
+                        attachments.Add(attachment);
+                    }
+                    else
+                    {
+                        body += entity.content + "\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n";
+                    }
+                    body += "--------------------------------------\r\n";
+                    body += "此邮件由系统自动发出请务回复，若有疑问请联系相关人员。";
+                    email.SendAsync(entity.toMailAddress, entity.subject, body, true, attachments);
                 }
             }
             catch (Exception ex)

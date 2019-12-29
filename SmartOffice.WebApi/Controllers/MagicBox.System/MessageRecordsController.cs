@@ -60,13 +60,13 @@ namespace SmartOffice.WebApi.Controllers.MagicBox.System
         /// </summary>
         [Zip]
         [HttpPost]
-        [Route("api/MessageRecords/SendMessage")]
-        public WebApiResponse SendMessage(SendMessageEntity entity)
+        [Route("api/MessageRecords/SendAlertMessage")]
+        public WebApiResponse SendAlertMessage(SendMessageEntity entity)
         {
             try
             {
                 var manager = new MessageRecordsManager();
-                MessageRecordsManager.SendMessage(entity.toUser, entity.subject, entity.content, entity.toMailAddress, entity.currentDate);
+                MessageRecordsManager.SendAlertMessage(entity);
                 return new WebApiResponse
                 {
                     RecordCount = 1,

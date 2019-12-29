@@ -134,13 +134,22 @@
                                                 <label class="control-label">提醒人员方式</label>
                                             </div>
                                             <div class="col-sm-6">
+                                                <!-- ko if:Alert.ShowType() === 'Matrix' -->
                                                 <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emAlertUserType,optionsText:'Name',
+                                                        data-bind="options:Enumerator.emAlertUserTypeOnlyMatrix,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:Alert.AlertUserType,
-                                                                optionsCaption:'请选择',
-
-                                                " />
+                                                                optionsCaption:'请选择'">
+                                                </select>
+                                                <!-- /ko -->
+                                                <!-- ko if:Alert.ShowType() === 'Text' -->
+                                                <select class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emAlertUserTypeOnlyText,optionsText:'Name',
+                                                        optionsValue:'Code',
+                                                        value:Alert.AlertUserType,
+                                                        optionsCaption:'请选择'">
+                                                </select>
+                                                <!-- /ko -->
                                             </div>
                                         </div>
                                         <div class="col-sm-9">
