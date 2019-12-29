@@ -263,7 +263,7 @@ namespace SmartOffice.WindowsServices.Alert
                                     case emAlertUserType.BySpecify:
                                         #region 按指定人员发送表格数据
                                         //在站内消息和微信都显示一个合计数据，邮件显示明细数据
-                                        var content = $"您【{dt.Rows.Count.ToString()}】条数据未处理，请及时登陆进行进行操作处理。";
+                                        var content = $"您有【{dt.Rows.Count.ToString()}】条数据未处理，请及时登陆进行进行操作处理。";
                                         sendMessage(alert.AlertLines, alert.Name, content, dt);
                                         #endregion
                                         break;

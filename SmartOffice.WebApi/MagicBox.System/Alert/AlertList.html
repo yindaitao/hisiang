@@ -24,36 +24,60 @@
                                     <thead>
                                         <tr>
                                             <th width="20">#</th>
-                                            <th width="100" data-field="Code">编码</th>
+                                            <th width="60" data-field="Code">编码</th>
                                             <th width="150" data-field="Name">名称</th>
                                             <th width="50" data-field="Activated">可用</th>
-                                            <th width="120" data-field="Remarks">备注</th>
+                                            <th width="50" data-field="isRunning">运行</th>
+                                            <th width="70" data-field="AlertType">处理类型</th>
+                                            <th width="70" data-field="ShowType">展示方式</th>
+                                            <th width="70" data-field="AlertUserType">提醒人员方式</th>
+                                            <th width="200" data-field="Remarks">备注</th>
                                             <th width="60" data-field="Creator">创建人</th>
-                                            <th width="80" data-field="CreateDate">创建时间</th>
-                                            <th width="60" data-field="Updator">更新人</th>
-                                            <th width="80" data-field="UpdateDate">更新时间</th>
+                                            <th width="180" data-field="CreateDate">创建时间</th>
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:AlertList">
                                         <tr>
                                             <td width="20" data-bind="text:$index()+1" data-edit="false"></td>
-                                            <td width="100">
+                                            <td width="60">
                                                 <a href="#" data-bind="text:Code,click:$parent.showDetail"></a>
                                             </td>
                                             <td width="150">
                                                 <a href="#" data-bind="text:Name,click:$parent.showDetail"></a>
                                             </td>
                                             <td width="50">
-                                                <select class="MagicBox-GridView-Select"
+                                                <select disabled class="MagicBox-GridView-Select"
                                                         data-bind="options:Enumerator.emYesOrNo,
                                                                             optionsText:'Name',optionsValue:'Code',
                                                                             value:Activated"></select>
                                             </td>
-                                            <td width="120" data-bind="text:Remarks"></td>
+                                            <td width="50">
+                                                <select disabled class="MagicBox-GridView-Select"
+                                                        data-bind="options:Enumerator.emYesOrNo,
+                                                                            optionsText:'Name',optionsValue:'Code',
+                                                                            value:isRunning"></select>
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="MagicBox-GridView-Select"
+                                                        data-bind="options:Enumerator.emAlertType,
+                                                                            optionsText:'Name',optionsValue:'Code',
+                                                                            value:AlertType"></select>
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="MagicBox-GridView-Select"
+                                                        data-bind="options:Enumerator.emShowType,
+                                                                            optionsText:'Name',optionsValue:'Code',
+                                                                            value:ShowType"></select>
+                                            </td>
+                                            <td width="80">
+                                                <select disabled class="MagicBox-GridView-Select"
+                                                        data-bind="options:Enumerator.emAlertUserType,
+                                                                            optionsText:'Name',optionsValue:'Code',
+                                                                            value:AlertUserType"></select>
+                                            </td>
+                                            <td width="200" data-bind="text:Remarks"></td>
                                             <td width="60" data-bind="text:Creator"></td>
-                                            <td width="80" data-bind="text:CreateDate"></td>
-                                            <td width="60" data-bind="text:Updator"></td>
-                                            <td width="80" data-bind="text:UpdateDate"></td>
+                                            <td width="180" data-bind="text:CreateDate"></td>
                                         </tr>
                                     </tbody>
                                 </table>
