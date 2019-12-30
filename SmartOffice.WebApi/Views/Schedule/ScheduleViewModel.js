@@ -116,23 +116,22 @@ define(['Enumerator', 'ScheduleModel'],
                                                     console.log(time3, time4);
                                                     if (time1 < time3) {
                                                         if (time2 >= time3) {
-                                                            app.message("该排班的时间与已有排班重合，请重新选择");
-                                                            return false;
+                                                            console.log("该排班的时间与已有排班重合，请重新选择");
                                                         } else {
-                                                            self.checkUserUse(false);
                                                             console.log("该排版的时间与已有排班不重合");
+                                                            self.checkUserUse(false);
+                                                            return;
                                                         }
                                                     } else if (time1 > time3) {
                                                         if (time1 <= time4) {
-                                                            app.message("该排班的时间与已有排班重合，请重新选择");
-                                                            return false;
+                                                            console.log("该排班的时间与已有排班重合，请重新选择");
                                                         } else {
-                                                            self.checkUserUse(false);
                                                             console.log("该排班的时间与已有排班不重合");
+                                                            self.checkUserUse(false);
+                                                            return;
                                                         }
                                                     } else if (time1 === time3 || time2 === time4) {
-                                                        app.message("该排班的时间与已有排班重合，请重新选择");
-                                                        return false;
+                                                        console.log("该排班的时间与已有排班重合，请重新选择");
                                                     }
                                                 }
                                             }
@@ -466,7 +465,6 @@ define(['Enumerator', 'ScheduleModel'],
                                     line.UserId(selectedData.UserId);
                                     line.UserName(selectedData.UserName);
                                     if (self.checkUserUse() === true) {
-                                        console.log("$$$$$$$$$$&&&&&&&&&&");
                                         self.checkUser(line);
                                     }
                                 },
