@@ -48,6 +48,15 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new GooutManager();
+                //外出添加前验证
+                if (Entity.UIStatus == Enumerator.emUIStatus.New)
+                {
+                    var response = manager.ValidateBeforeSave(Entity, CurrentUserId);
+                    if (response.RecordCount <= 0)
+                    {
+                        return response;
+                    }
+                }
                 return manager.Save(Entity, CurrentUserId);
             }
             catch (Exception ex)
