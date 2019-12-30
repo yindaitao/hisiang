@@ -126,10 +126,10 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                             var uiStatus = self.Collection.UIStatus();
                             var status = self.Collection.Status();
 
-                            if (self.Collection.Amount() > 0 && self.Collection.CollectionType() === 'NoNeedPay') {
-                                app.message("需要支付的金额不为零，不能选择无需支付");
-                                self.Collection.CollectionType("");
-                            }
+                            //if (self.Collection.Amount() > 0 && self.Collection.CollectionType() === 'NoNeedPay') {
+                            //    app.message("需要支付的金额不为零，不能选择无需支付");
+                            //    self.Collection.CollectionType("");
+                            //}
 
                             //self.Collection.ReimbursementAmount(self.sum.costAmountTotal());
                             //self.Collection.WriteOffAmount(self.sum.writeOffAmountTotal());
@@ -218,24 +218,24 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
-                                if (Common.Utilities.isEmpty(self.Collection.VoucherNo()) && self.Collection.Amount>0) {
+                                if (Common.Utilities.isEmpty(self.Collection.VoucherNo()) && self.Collection.Amount() > 0 && self.Collection.CollectionType() !== 'NoNeedPay') {
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
                                 if (Common.Utilities.isEmpty(self.Collection.PayDate())) {
                                     self.Collection.PayDate((new Date()).format("yyyy-MM-dd"));
                                 }
-                                if (self.Collection.Amount() > 0) {
+                                if (self.Collection.Amount() > 0 && self.Collection.CollectionType() !== 'NoNeedPay') {
                                     if (Common.Utilities.isEmpty(self.Collection.BankName())) {
                                         app.message("请选择受理银行！");
                                         return false;
                                     }
                                 }
-                                if (self.Collection.Amount() > 0 && self.Collection.CollectionType() === 'NoNeedPay') {
-                                    app.message("需要支付的金额不为零，不能选择无需支付");
-                                    self.Collection.CollectionType("");
-                                    return false;
-                                }
+                                //if (self.Collection.Amount() > 0 && self.Collection.CollectionType() === 'NoNeedPay') {
+                                //    app.message("需要支付的金额不为零，不能选择无需支付");
+                                //    self.Collection.CollectionType("");
+                                //    return false;
+                                //}
                                 app.loading(true);
                                 self.Collection.Canceled("No");
                                 self.Collection.Closed("Yes");
