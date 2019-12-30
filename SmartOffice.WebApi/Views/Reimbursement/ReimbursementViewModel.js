@@ -314,7 +314,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                 app.message("请选择报销类型");
                                 return false;
                             }
-                            if (self.Reimbursement.Amount() > 0) {
+                            if (self.Reimbursement.Amount() > 0 && self.Reimbursement.PaymentType() !== 'NoNeedPay') {
                                 if (Common.Utilities.isEmpty(self.Reimbursement.PayType())) {
                                     app.message("请选择支付方式");
                                     return false;

@@ -293,7 +293,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                 app.message("请选择报销类型");
                                 return false;
                             }
-                            if (self.BusinessTravel.Amount() > 0) {
+                            if (self.BusinessTravel.Amount() > 0 && self.BusinessTravel.PaymentType() !== 'NoNeedPay') {
                                 if (Common.Utilities.isEmpty(self.BusinessTravel.PayType())) {
                                     app.message("请选择支付方式");
                                     return false;
@@ -495,7 +495,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
-                                if (Common.Utilities.isEmpty(self.BusinessTravel.VoucherNo()) && self.BusinessTravel.Amount > 0 && self.BusinessTravel.PaymentType() !== 'NoNeedPay') {
+                                if (Common.Utilities.isEmpty(self.BusinessTravel.VoucherNo()) && self.BusinessTravel.Amount() > 0 && self.BusinessTravel.PaymentType() !== 'NoNeedPay') {
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }

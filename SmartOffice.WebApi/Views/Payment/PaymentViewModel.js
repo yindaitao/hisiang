@@ -251,14 +251,14 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
                                 //完结前验证
-                                if (Common.Utilities.isEmpty(self.Payment.VoucherNo()) && self.Payment.Amount > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
+                                if (Common.Utilities.isEmpty(self.Payment.VoucherNo()) && self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
                                     app.message("凭证号不能为空！");
                                     return false;
                                 }
                                 if (Common.Utilities.isEmpty(self.Payment.PayDate())) {
                                     self.Payment.PayDate((new Date()).format("yyyy-MM-dd"));
                                 }
-                                if (self.Payment.Amount() > 0) {
+                                if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
                                     if (Common.Utilities.isEmpty(self.Payment.BankName())) {
                                         app.message("请选择受理银行！");
                                         return false;
@@ -307,7 +307,7 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewModel'],
                                 app.message("请选择报销类型");
                                 return false;
                             }
-                            if (self.Payment.Amount() > 0) {
+                            if (self.Payment.Amount() > 0 && self.Payment.PaymentType() !== 'NoNeedPay') {
                                 if (Common.Utilities.isEmpty(self.Payment.PayType())) {
                                     app.message("请选择支付方式");
                                     return false;

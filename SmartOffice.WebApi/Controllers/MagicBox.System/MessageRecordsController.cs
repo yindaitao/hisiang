@@ -20,7 +20,6 @@ namespace SmartOffice.WebApi.Controllers.MagicBox.System
         /// <summary>
         /// 获取数据
         /// </summary>
-        [Zip]
         [HttpPost]
         [Route("api/MessageRecords/GetMessageRecords")]
         public WebApiResponse GetMessageRecords(WebApiRequest request)
@@ -39,7 +38,6 @@ namespace SmartOffice.WebApi.Controllers.MagicBox.System
         /// <summary>
         /// 获取数据
         /// </summary>
-        [Zip]
         [HttpPost]
         [Route("api/MessageRecords/Save")]
         public WebApiResponse Save(List<MessageRecords> Entities)
