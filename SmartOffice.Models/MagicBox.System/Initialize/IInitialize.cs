@@ -65,10 +65,15 @@ namespace MagicBox.Models
         /// 事假代码
         /// </summary>
         System.String  PersonalLeave { get; set; }
-        
+
+        /// <summary>
+        /// 关于我们链接
+        /// </summary>
+        System.String AboutUs { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

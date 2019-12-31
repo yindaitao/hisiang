@@ -215,7 +215,17 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("PersonalLeave"); }
             set { this.SetPropertyValue<System.String>("PersonalLeave", value); }
         }
-        
+
+        /// <summary>
+        /// 关于我们链接
+        /// </summary>
+        [PropertyMapping(FieldName = "AboutUs", DbType = typeof(String))]
+        public System.String AboutUs
+        {
+            get { return this.GetPropertyValue<System.String>("AboutUs"); }
+            set { this.SetPropertyValue<System.String>("AboutUs", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

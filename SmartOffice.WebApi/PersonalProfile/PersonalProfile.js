@@ -14,6 +14,8 @@
         self.modelId = options.modelId;
 
         self.PersonalProfile = {
+            SickLeave: ko.observable(),
+            PersonLeave: ko.observable(),
             yearHoliday: {
                 holidays: ko.observable(),
                 restDays: ko.observable()
@@ -50,97 +52,42 @@
                 late: ko.observable(),
                 early: ko.observable(),
                 absence: ko.observable()
-            }
+            },
+            StandardAttendanceCount: ko.observable(),
+            ActualAttendanceCount: ko.observable(),
+            LeaveWithSalaryLast: ko.observable(),
+            LeaveWithSalaryTotal: ko.observable()
         };
+        self.currentDate = ko.observable(),
 
         /*-------------------------------------------------------------------------------*/
         self.initialize = function () {
             try {
 
-                //获取我的年假及剩余天数
+                //获取当前用户当前月份的考勤汇总
                 {
-                    Common.Utilities.ajax("api/HolidayType/GetRestDays", '01', function (res) {
+                    self.currentDate((new Date()).format("yyyy-MM"));
+                    var ajaxJson = {
+                        ARDate: self.currentDate()
+                    };
+                    Common.Utilities.ajax("api/AttendanceRecord/GetAttendanceRecordsBySelectMonth", JSON.stringify(ajaxJson), function (res) {
                         if (res.RecordCount > 0) {
-                            self.PersonalProfile.yearHoliday.holidays(res.data.holidays);
-                            self.PersonalProfile.yearHoliday.restDays(res.data.restDays);
-                        }
-                    }, function (error) {
-                        app.message(error);
-                    });
-                }
-
-                //获取我的亲情假及剩余天数
-                {
-                    Common.Utilities.ajax("api/HolidayType/GetRestDays", '03', function (res) {
-                        if (res.RecordCount > 0) {
-                            self.PersonalProfile.famliyHoliday.holidays(res.data.holidays);
-                            self.PersonalProfile.famliyHoliday.restDays(res.data.restDays);
-                        }
-                    }, function (error) {
-                        app.message(error);
-                    });
-                }
-
-                //获取我的病假及剩余天数
-                {
-                    Common.Utilities.ajax("api/HolidayType/GetRestDays", '05', function (res) {
-                        if (res.RecordCount > 0) {
-                            self.PersonalProfile.diseaeHoliday.holidays(res.data.holidays);
-                            self.PersonalProfile.diseaeHoliday.restDays(res.data.restDays);
-                        }
-                    }, function (error) {
-                        app.message(error);
-                    });
-                }
-
-                //获取指定用户的请假时长
-                {
-                    Common.Utilities.ajax("api/HolidayType/GetCurrentMonthLeave", null, function (res) {
-                        if (res.RecordCount > 0) {
-                            self.PersonalProfile.leave.hours(res.data.hours);
-                            self.PersonalProfile.leave.days(res.data.days);
-                        }
-                    }, function (error) {
-                        app.message(error);
-                    });
-                }
-
-                //获取指定用户当前月份的请假时长
-                {
-                    Common.Utilities.ajax("api/HolidayType/GetCurrentMonthLeave", null, function (res) {
-                        if (res.RecordCount > 0) {
-                            self.PersonalProfile.leave.hours(res.data.hours);
-                            self.PersonalProfile.leave.days(res.data.days);
-                        }
-                    }, function (error) {
-                        app.message(error);
-                    });
-                }
-
-                //获取指定用户当前月份的加班时长及餐补
-                {
-                    Common.Utilities.ajax("api/HolidayType/GetCurrentMonthExtraWorkAndMeals", null, function (res) {
-                        if (res.RecordCount > 0) {
-                            self.PersonalProfile.extraWork.G.hours(res.data[0].hours);
-                            self.PersonalProfile.extraWork.G.meals(res.data[0].meals);
-                            self.PersonalProfile.extraWork.H.hours(res.data[1].hours);
-                            self.PersonalProfile.extraWork.H.meals(res.data[1].meals);
-                            self.PersonalProfile.extraWork.R.hours(res.data[2].hours);
-                            self.PersonalProfile.extraWork.R.meals(res.data[2].meals);
-                        }
-                    }, function (error) {
-                        app.message(error);
-                    });
-                }
-                //获取指定用户当前月份的外出次数，出差天数，迟到，早退，旷工
-                {
-                    Common.Utilities.ajax("api/HolidayType/GetCurrentMonthGooutAndTrip", null, function (res) {
-                        if (res.RecordCount > 0) {
-                            self.PersonalProfile.goout(res.data.Goout);
-                            self.PersonalProfile.trip(res.data.Trip);
+                            self.PersonalProfile.SickLeave(res.data.SickLeave);
+                            self.PersonalProfile.PersonLeave(res.data.PersonLeave);
+                            //年假，亲情假，带薪病假
+                            self.PersonalProfile.LeaveWithSalaryLast(res.data.LeaveWithSalaryLast);
+                            self.PersonalProfile.LeaveWithSalaryTotal(res.data.LeaveWithSalaryTotal);
                             self.PersonalProfile.workRecord.late(res.data.Late);
                             self.PersonalProfile.workRecord.early(res.data.Early);
-                            self.PersonalProfile.workRecord.absence(res.data.Absence);
+                            self.PersonalProfile.workRecord.absence(res.data.NeglectWork);
+                            self.PersonalProfile.extraWork.G.hours(res.data.GExtraWorkHours);
+                            self.PersonalProfile.extraWork.G.meals(res.data.GExtraWorkMeal);
+                            self.PersonalProfile.extraWork.H.hours(res.data.RExtraWorkHours);
+                            self.PersonalProfile.extraWork.H.meals(res.data.RExtraWorkMeal);
+                            self.PersonalProfile.extraWork.R.hours(res.data.HExtraWorkHours);
+                            self.PersonalProfile.extraWork.R.meals(res.data.HExtraWorkMeal);
+                            self.PersonalProfile.StandardAttendanceCount(res.data.StandardAttendanceCount);
+                            self.PersonalProfile.ActualAttendanceCount(res.data.ActualAttendanceCount);
                         }
                     }, function (error) {
                         app.message(error);
