@@ -265,6 +265,21 @@ define([], function () {
 				}
 			}, self.Month);
 			
+			//考勤统计方式
+			self.AttendanceMode = ko.observable(entity.AttendanceMode);
+			self.AttendanceMode.subscribe(function (oldValue) {
+				//todo
+			}, self.AttendanceMode, "beforeChange");
+			self.AttendanceMode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AttendanceMode);
+			
 			//计薪开始日期
 			self.StartDate = ko.observable(entity.StartDate);
 			self.StartDate.subscribe(function (oldValue) {
@@ -294,6 +309,21 @@ define([], function () {
 					}
 				}
 			}, self.EndDate);
+			
+			//计薪结束日期归属
+			self.EndDateBelong = ko.observable(entity.EndDateBelong);
+			self.EndDateBelong.subscribe(function (oldValue) {
+				//todo
+			}, self.EndDateBelong, "beforeChange");
+			self.EndDateBelong.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EndDateBelong);
 			
 			//病假代码
 			self.SickLeave = ko.observable(entity.SickLeave);
@@ -339,6 +369,23 @@ define([], function () {
                     }
                 }
             }, self.AboutUs);
+					
+			}, self.PersonalLeave);
+			
+			//年假代码
+			self.Annualeave = ko.observable(entity.Annualeave);
+			self.Annualeave.subscribe(function (oldValue) {
+				//todo
+			}, self.Annualeave, "beforeChange");
+			self.Annualeave.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Annualeave);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

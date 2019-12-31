@@ -2,7 +2,7 @@ using System;
 using MagicBox;
 using MagicBox.Core;
 
-namespace MagicBox.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 初始化
@@ -47,6 +47,11 @@ namespace MagicBox.Models
         System.Decimal  Month { get; set; }
         
         /// <summary>
+        /// 考勤统计方式
+        /// </summary>
+        Enumerator.emAttendanceMode  AttendanceMode { get; set; }
+        
+        /// <summary>
         /// 计薪开始日期
         /// </summary>
         System.Int32  StartDate { get; set; }
@@ -55,6 +60,11 @@ namespace MagicBox.Models
         /// 计薪结束日期
         /// </summary>
         System.Int32  EndDate { get; set; }
+        
+        /// <summary>
+        /// 计薪结束日期归属
+        /// </summary>
+        Enumerator.emEndDateBelong?  EndDateBelong { get; set; }
         
         /// <summary>
         /// 病假代码
@@ -71,6 +81,12 @@ namespace MagicBox.Models
         /// </summary>
         System.String AboutUs { get; set; }
 
+        
+        /// <summary>
+        /// 年假代码
+        /// </summary>
+        System.String  Annualeave { get; set; }
+        
         #endregion
         #region Collection
 

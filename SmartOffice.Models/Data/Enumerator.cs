@@ -1009,6 +1009,37 @@ namespace SmartOffice
             C
 
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        public enum emAttendanceMode
+        {
+
+            [Value("N")]
+            [Description("按自然月")]
+            NaturalMonth,
+
+            [Value("A")]
+            [Description("灵活配置")]
+            Agile,
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public enum emEndDateBelong
+        {
+
+            [Value("L")]
+            [Description("归属上一月")]
+            LastMonth,
+
+            [Value("N")]
+            [Description("归属下一月")]
+            NextMonth,
+
+        }
     }
 }
 
