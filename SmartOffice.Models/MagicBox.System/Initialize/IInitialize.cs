@@ -75,21 +75,25 @@ namespace SmartOffice.Models
         /// 事假代码
         /// </summary>
         System.String  PersonalLeave { get; set; }
-
-        /// <summary>
-        /// 关于我们链接
-        /// </summary>
-        System.String AboutUs { get; set; }
-
         
         /// <summary>
         /// 年假代码
         /// </summary>
         System.String  Annualeave { get; set; }
         
+        /// <summary>
+        /// 关于我们链接
+        /// </summary>
+        System.String  AboutUs { get; set; }
+        
+        /// <summary>
+        /// 年假延长至日期
+        /// </summary>
+        System.String  ExtendToDate { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }

@@ -353,23 +353,6 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-            }, self.PersonalLeave);
-
-            //关于我们链接
-            self.AboutUs = ko.observable(entity.AboutUs);
-            self.AboutUs.subscribe(function (oldValue) {
-                //todo
-            }, self.AboutUs, "beforeChange");
-            self.AboutUs.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.AboutUs);
-					
 			}, self.PersonalLeave);
 			
 			//年假代码
@@ -386,6 +369,36 @@ define([], function () {
 					}
 				}
 			}, self.Annualeave);
+			
+			//关于我们链接
+			self.AboutUs = ko.observable(entity.AboutUs);
+			self.AboutUs.subscribe(function (oldValue) {
+				//todo
+			}, self.AboutUs, "beforeChange");
+			self.AboutUs.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AboutUs);
+			
+			//年假延长至日期
+			self.ExtendToDate = ko.observable(entity.ExtendToDate);
+			self.ExtendToDate.subscribe(function (oldValue) {
+				//todo
+			}, self.ExtendToDate, "beforeChange");
+			self.ExtendToDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ExtendToDate);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

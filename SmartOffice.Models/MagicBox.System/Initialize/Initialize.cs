@@ -237,7 +237,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("PersonalLeave"); }
             set { this.SetPropertyValue<System.String>("PersonalLeave", value); }
         }
-
+        
+        /// <summary>
+        /// 年假代码
+        /// </summary>
+        [PropertyMapping(FieldName = "Annualeave", DbType = typeof(String))]
+        public System.String Annualeave
+        {
+            get { return this.GetPropertyValue<System.String>("Annualeave"); }
+            set { this.SetPropertyValue<System.String>("Annualeave", value); }
+        }
+        
         /// <summary>
         /// 关于我们链接
         /// </summary>
@@ -247,15 +257,15 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("AboutUs"); }
             set { this.SetPropertyValue<System.String>("AboutUs", value); }
         }
-
+        
         /// <summary>
-        /// 年假代码
+        /// 年假延长至日期
         /// </summary>
-        [PropertyMapping(FieldName = "Annualeave", DbType = typeof(String))]
-        public System.String Annualeave
+        [PropertyMapping(FieldName = "ExtendToDate", DbType = typeof(String))]
+        public System.String ExtendToDate
         {
-            get { return this.GetPropertyValue<System.String>("Annualeave"); }
-            set { this.SetPropertyValue<System.String>("Annualeave", value); }
+            get { return this.GetPropertyValue<System.String>("ExtendToDate"); }
+            set { this.SetPropertyValue<System.String>("ExtendToDate", value); }
         }
         
         /// <summary>
