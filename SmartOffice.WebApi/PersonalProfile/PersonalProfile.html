@@ -11,7 +11,31 @@
                     <div class="PersonalProfile-frame text-right">
                         <div class="row">
                             <div class="col-sm-4">
-                                <label class="control-label">我的年假</label>
+                                <label class="control-label">我的病假</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="input-class">
+                                    <input class="form-control input-text input-xs"
+                                           type="text" disabled="disabled" placeholder="天数"
+                                           data-bind="value:PersonalProfile.SickLeave,valueUpdate:'afterkeydown'" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label class="control-label">事假</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="input-class">
+                                    <input class="form-control input-text input-xs"
+                                           type="text" disabled="disabled" placeholder="天数"
+                                           data-bind="value:PersonalProfile.PersonLeave,valueUpdate:'afterkeydown'" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label class="control-label">年假</label>
                             </div>
                             <div class="col-sm-3">
                                 <div class="input-class">
@@ -68,13 +92,25 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-4">
-                                <label class="control-label">请假时长</label>
+                                <label class="control-label">请假合计</label>
                             </div>
                             <div class="col-sm-3">
                                 <div class="input-class">
                                     <input class="form-control input-text input-xs"
                                            type="text" disabled="disabled" placeholder="天数"
-                                           data-bind="value:PersonalProfile.leave.days,valueUpdate:'afterkeydown'" />
+                                           data-bind="value:PersonalProfile.LeaveWithSalaryLast,valueUpdate:'afterkeydown'" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <label class="control-label">带薪假总数</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="input-class">
+                                    <input class="form-control input-text input-xs"
+                                           type="text" disabled="disabled" placeholder="天数"
+                                           data-bind="value:PersonalProfile.LeaveWithSalaryTotal,valueUpdate:'afterkeydown'" />
                                 </div>
                             </div>
                         </div>
@@ -90,14 +126,14 @@
                                                data-bind="value:'工作日',valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
-                                <div class="col-sm-2">
+                                <div class="col-sm-3">
                                     <div class="input-class">
                                         <input class="form-control input-text input-xs"
                                                type="text" disabled="disabled" placeholder="小时"
                                                data-bind="value:PersonalProfile.extraWork.G.hours,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
-                                <div class="col-sm-2">
+                                <div class="col-sm-3">
                                     <div class="input-class">
                                         <input class="form-control input-text input-xs"
                                                type="text" disabled="disabled" placeholder="餐补"
@@ -154,27 +190,25 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">外出</label>
-                                </div>
-                                <div class="col-sm-2">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs"
-                                               type="text" disabled="disabled" placeholder="外出次数"
-                                               data-bind="value:PersonalProfile.goout,valueUpdate:'afterkeydown'" />
-                                    </div>
+                                <label class="control-label">应出勤天数</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="input-class">
+                                    <input class="form-control input-text input-xs"
+                                           type="text" disabled="disabled" placeholder="天数"
+                                           data-bind="value:PersonalProfile.StandardAttendanceCount,valueUpdate:'afterkeydown'" />
                                 </div>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="col-sm-4">
-                                <div class="col-sm-4">
-                                    <label class="control-label">出差</label>
-                                </div>
-                                <div class="col-sm-2">
-                                    <div class="input-class">
-                                        <input class="form-control input-text input-xs"
-                                               type="text" disabled="disabled" placeholder="出差天数"
-                                               data-bind="value:PersonalProfile.trip,valueUpdate:'afterkeydown'" />
-                                    </div>
+                                <label class="control-label">实际出勤</label>
+                            </div>
+                            <div class="col-sm-3">
+                                <div class="input-class">
+                                    <input class="form-control input-text input-xs"
+                                           type="text" disabled="disabled" placeholder="天数"
+                                           data-bind="value:PersonalProfile.ActualAttendanceCount,valueUpdate:'afterkeydown'" />
                                 </div>
                             </div>
                         </div>

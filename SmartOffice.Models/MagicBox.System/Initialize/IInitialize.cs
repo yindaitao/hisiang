@@ -75,6 +75,12 @@ namespace SmartOffice.Models
         /// 事假代码
         /// </summary>
         System.String  PersonalLeave { get; set; }
+
+        /// <summary>
+        /// 关于我们链接
+        /// </summary>
+        System.String AboutUs { get; set; }
+
         
         /// <summary>
         /// 年假代码
@@ -83,7 +89,7 @@ namespace SmartOffice.Models
         
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

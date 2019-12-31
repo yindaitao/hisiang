@@ -40,9 +40,9 @@
                                     <span class="glyphicon glyphicon-paperclip"></span>
                                 </button>
                                 <!-- /ko -->
-                                <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'&&SalaryStatus.Closed()==='Yes'&&SalaryStatus.DocStatus()==='Close'-->
+                                <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'--><!--&&SalaryStatus.Closed()==='Yes'&&SalaryStatus.DocStatus()==='Close'-->
                                 <span data-bind="text:SalaryStatus.ApproveComments"></span>
-                                <span class="label label-success label-tag-lg">审批通过，等待财务付款</span>
+                                <span class="label label-success label-tag-lg">已审核通过</span>
                                 <!-- /ko -->
                                 <!-- ko if: SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open') -->
                                 <span class="label label-warning label-tag-lg">已拒绝</span>
@@ -79,13 +79,19 @@
                 </div>
                 <div class="viewform-footer">
                     <div class="col-sm-12">
-                        <div class="col-sm-4 text-left">
-                            <!-- ko if:SalaryStatus.Approve()==='No'-->
+                        <div class="col-sm-8 text-left">
+                            <!-- ko if:SalaryStatus.Approve()==='No' || (SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open'))-->
                             <button type="button" class="btn btn-danger btn-sm" data-bind="click:sbumitApproveEvent">提交审核</button>
-                            <button type="button" class="btn btn-default btn-sm" data-bind="click:editSomebodySalaryEvent,enable:SalaryGridView.isSelected ">修改工资数据</button>
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:editSomebodySalaryEvent,enable:SalaryGridView.isSelected ">修改工资数据</button>
+                            <!-- /ko -->
+                            <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'&&(SalaryStatus.Closed()!=='Yes'||SalaryStatus.DocStatus()!=='Close')-->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="">薪酬费用</button>
+                            <button type="button" class="btn btn-success btn-sm" data-bind="">社保费用</button>
+                            <button type="button" class="btn btn-success btn-sm" data-bind="">公积金费用</button>
+                            <button type="button" class="btn btn-success btn-sm" data-bind="">代缴个税</button>
                             <!-- /ko -->
                         </div>
-                        <div class="col-sm-4 col-sm-offset-4 text-right">
+                        <div class="col-sm-4 text-right">
                             <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
                         </div>
                     </div>

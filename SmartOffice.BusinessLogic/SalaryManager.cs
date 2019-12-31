@@ -64,6 +64,35 @@ namespace SmartOffice.BusinessLogic
                 data = entity
             };
         }
+
+        /// <summary>
+        /// 获取工资审核提交的内容
+        /// </summary>
+        /// <param name="CurrentUserId"></param>
+        /// <param name="YearMonth"></param>
+        /// <returns></returns>
+        public WebApiResponse GetSalaryApproveContent(int CurrentUserId, string YearMonth)
+        {
+            var user = UserManager.GetUser(CurrentUserId);
+            var parser = new BusinessObjectParser();
+            var content = parser.ExecuteScalar($"EXEC SP_SalaryApproveContent '{user.CompanyId}','{YearMonth}'");
+            if (content == null || string.IsNullOrEmpty(content.ToString()))
+            {
+                return new WebApiResponse
+                {
+                    RecordCount = 0,
+                    data = "error"
+                };
+            }
+            else
+            {
+                return new WebApiResponse
+                {
+                    RecordCount = 1,
+                    data = content
+                };
+            }
+        }
     }
 
     /// <summary>

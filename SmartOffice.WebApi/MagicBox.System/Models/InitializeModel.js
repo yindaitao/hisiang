@@ -353,6 +353,23 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
+            }, self.PersonalLeave);
+
+            //关于我们链接
+            self.AboutUs = ko.observable(entity.AboutUs);
+            self.AboutUs.subscribe(function (oldValue) {
+                //todo
+            }, self.AboutUs, "beforeChange");
+            self.AboutUs.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.AboutUs);
+					
 			}, self.PersonalLeave);
 			
 			//年假代码
