@@ -194,7 +194,7 @@ namespace MagicBox.BusinessLogic
         /// 获取报表菜单
         /// </summary>
         /// <returns></returns>
-        public IList<MenuManager.TreeMenu> GetTreeMenu()
+        public IList<MenuManager.TreeMenu> GetTreeMenu(int currentUserId)
         {
             var manager = new MenuManager();
             var cri = new Criteria();
@@ -211,7 +211,39 @@ namespace MagicBox.BusinessLogic
             con.BracketCloseNum = 1;
 
             var result = manager.GetTreeMenu(null, "-1", cri.Conditions);
+
+            #region 检查报表是否有权限
+            var response = this.GetRecordsForCompany(new Criteria(), currentUserId);
+            if (response.RecordCount <= 0) throw new Exception(response.data.ToString());
+            var reports = response.data as IList<Report>;
+            CheckReportAuth(result, reports);
+            #endregion
+
             return result;
+        }
+
+        /// <summary>
+        /// 检查报表是否有权限
+        /// </summary>
+        /// <param name="result"></param>
+        /// <param name="reports"></param>
+        public void CheckReportAuth(IList<MenuManager.TreeMenu> result, IList<Report> reports)
+        {
+            for (var i = 0; i < result.Count; i++)
+            {
+                var item = result[i];
+                if (item.MenuDataType == MagicBoxEnumerator.emMenuDataType.Report)
+                {
+                    var menu = reports.Where(key => key.DocEntry.ToString() == item.MenuDataCode).FirstOrDefault();
+                    if (menu == null)
+                    {
+                        result.Remove(item);
+                    }
+                }
+                if (item.MenuDataType == MagicBoxEnumerator.emMenuDataType.Collection)
+                    CheckReportAuth(item.children, reports);
+            }
+
         }
 
         #region private methods
@@ -302,7 +334,16 @@ namespace MagicBox.BusinessLogic
                 }
                 if (rp.ParameterType == MagicBoxEnumerator.emParameterType.AnyValue)
                 {
-                    if (rp.SelectValue.StartsWith("T-SQL:"))
+                    if (rp.SelectValue != null && rp.SelectValue.StartsWith("T-SQL:"))
+                    {
+                        var sql = rp.SelectValue.Substring(6);
+                        var sqlValue = parser.ExecuteScalar(sql);
+                        if (sqlValue != null) rp.SelectValue = sqlValue.ToString();
+                    }
+                }
+                if (rp.ParameterType == MagicBoxEnumerator.emParameterType.Datatime)
+                {
+                    if (rp.SelectValue != null && rp.SelectValue.StartsWith("T-SQL:"))
                     {
                         var sql = rp.SelectValue.Substring(6);
                         var sqlValue = parser.ExecuteScalar(sql);
