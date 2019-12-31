@@ -85,18 +85,36 @@ define(['Enumerator', 'LeaveModel'],
                                 break;
                         }
                     }
+
+                    self.Leave.EndDate.subscribe(function (oldvalue) {
+                        let TimeLength = new Date(self.Leave.EndDate()).valueOf() - new Date(self.Leave.BeginDate()).valueOf();
+                        if (self.Leave.LeaveHoursText() === 'Hour') {
+                            self.Leave.LeaveHours(parseFloat(TimeLength / (60 * 60 * 1000)).toFixed(1));
+                        }
+                        if (self.Leave.LeaveHoursText() === 'Day') {
+                            self.Leave.LeaveHours(parseFloat(TimeLength / (24 * 3600 * 1000)).toFixed(1));
+                        }
+                        if (self.Leave.LeaveHoursText() === 'Week') {
+                            self.Leave.LeaveHours(parseFloat(TimeLength / (24 * 3600 * 1000)).toFixed(1));
+                        }
+                        if (self.Leave.LeaveHoursText() === 'Month') {
+                            self.Leave.LeaveHours(parseFloat(TimeLength / (24 * 3600 * 1000)).toFixed(1));
+                        }
+
+                    });
+
                     //gridView 加载数据状态
                     ko.computed(function () {
                         if (flagData() === true) {
-                            if (self.Leave.UIStatus() === "New" ||
-                                (self.Leave.Approve() === "Yes" && self.Leave.ApproveStatus() === "Rejected") ||
-                                (self.Leave.Canceled() === "No" && self.Leave.Closed() === "No" && self.Leave.Approve() === "No") ||
+                            if (
+                                self.Leave.Canceled() === "Yes" ||
+                                (self.Leave.Approve() === "Yes" && self.Leave.ApproveStatus() === "Pending") ||
+                                (self.Leave.Approve() === "Yes" && self.Leave.ApproveStatus() === "Approved") ||
                                 (self.Leave.Canceled() === "Yes" && self.Leave.Closed() === "No" && self.Leave.Approve() === "No")
                             ) {
-                                self.OrderDisable(false);
-                            } else {
                                 self.OrderDisable(true);
-
+                            } else {
+                                self.OrderDisable(false);
                             }
                             app.loading(false);
                         }
@@ -107,56 +125,56 @@ define(['Enumerator', 'LeaveModel'],
 
                     {
                         //计算请假时长
-                        ko.computed(function () {
-                            if (!Common.Utilities.isEmpty(self.Leave.EndDate()) && !Common.Utilities.isEmpty(self.Leave.BeginDate())) {
-                                var endTime = self.Leave.EndDate();
-                                var startTime = self.Leave.BeginDate();
-                                if (self.Leave.LeaveHoursText() === 'Hour') {
-                                    if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
-                                        if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
-                                            if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
-                                                endTime = endTime + ':00';
-                                                startTime = startTime + ':00';
-                                            } else {
-                                                self.Leave.BeginDate("");
-                                                self.Leave.EndDate("");
-                                                self.Leave.LeaveHours(0);
-                                                app.message("当请假时长为小时，只能请一天");
-                                                return;
-                                            }
-                                        } else {
-                                            self.Leave.BeginDate("");
-                                            self.Leave.EndDate("");
-                                            self.Leave.LeaveHours(0);
-                                            app.message("当请假时长为小时，只能请一天");
-                                            return;
-                                        }
-                                    } else {
-                                        self.Leave.BeginDate("");
-                                        self.Leave.EndDate("");
-                                        self.Leave.LeaveHours(0);
-                                        app.message("当请假时长为小时，只能请一天");
-                                        return;
-                                    }
-                                } else if (self.Leave.LeaveHoursText() === 'Day') {
-                                    endTime = endTime + ' 00:00:00';
-                                    startTime = startTime + ' 00:00:00';
-                                } else if (self.Leave.LeaveHoursText() === 'Week') {
-                                    endTime = endTime + ' 00:00:00';
-                                    startTime = startTime + ' 00:00:00';
-                                } else if (self.Leave.LeaveHoursText() === 'Month') {
-                                    endTime = endTime + '-01 00:00:00';
-                                    startTime = startTime + '-01 00:00:00';
-                                }
-                                endTime = endTime.replace(/-/g, '/');
-                                var time2 = new Date(endTime);
-                                time2 = time2.getTime();
-                                startTime = startTime.replace(/-/g, '/');
-                                var time1 = new Date(startTime);
-                                time1 = time1.getTime();
-                                self.computeHours(endTime, startTime);
-                            }
-                        });
+                        //ko.computed(function () {
+                        //    if (!Common.Utilities.isEmpty(self.Leave.EndDate()) && !Common.Utilities.isEmpty(self.Leave.BeginDate())) {
+                        //        var endTime = self.Leave.EndDate();
+                        //        var startTime = self.Leave.BeginDate();
+                        //        if (self.Leave.LeaveHoursText() === 'Hour') {
+                        //            if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
+                        //                if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
+                        //                    if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
+                        //                        endTime = endTime + ':00';
+                        //                        startTime = startTime + ':00';
+                        //                    } else {
+                        //                        self.Leave.BeginDate("");
+                        //                        self.Leave.EndDate("");
+                        //                        self.Leave.LeaveHours(0);
+                        //                        app.message("当请假时长为小时，只能请一天");
+                        //                        return;
+                        //                    }
+                        //                } else {
+                        //                    self.Leave.BeginDate("");
+                        //                    self.Leave.EndDate("");
+                        //                    self.Leave.LeaveHours(0);
+                        //                    app.message("当请假时长为小时，只能请一天");
+                        //                    return;
+                        //                }
+                        //            } else {
+                        //                self.Leave.BeginDate("");
+                        //                self.Leave.EndDate("");
+                        //                self.Leave.LeaveHours(0);
+                        //                app.message("当请假时长为小时，只能请一天");
+                        //                return;
+                        //            }
+                        //        } else if (self.Leave.LeaveHoursText() === 'Day') {
+                        //            endTime = endTime + ' 00:00:00';
+                        //            startTime = startTime + ' 00:00:00';
+                        //        } else if (self.Leave.LeaveHoursText() === 'Week') {
+                        //            endTime = endTime + ' 00:00:00';
+                        //            startTime = startTime + ' 00:00:00';
+                        //        } else if (self.Leave.LeaveHoursText() === 'Month') {
+                        //            endTime = endTime + '-01 00:00:00';
+                        //            startTime = startTime + '-01 00:00:00';
+                        //        }
+                        //        endTime = endTime.replace(/-/g, '/');
+                        //        var time2 = new Date(endTime);
+                        //        time2 = time2.getTime();
+                        //        startTime = startTime.replace(/-/g, '/');
+                        //        var time1 = new Date(startTime);
+                        //        time1 = time1.getTime();
+                        //        self.computeHours(endTime, startTime);
+                        //    }
+                        //});
                     }
 
                 }
@@ -259,7 +277,7 @@ define(['Enumerator', 'LeaveModel'],
                             }
                         }, function (error) {
                             app.message(error);
-                    });
+                        });
                     var endTimeH = parseInt(endTime.slice(11, 13));
                     var BeginTimeH = parseInt(startTime.slice(11, 13));
                     if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
@@ -491,34 +509,59 @@ define(['Enumerator', 'LeaveModel'],
                         app.message(e);
                     }
                 };
+                //保存前验证
+                self.ValidateBeforeSave = function (myself, event, callback) {
+                    if (Common.Utilities.isEmpty(self.Leave.HolidayTypeName())) {
+                        app.message("请选择请假类型");
+                        return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.Leave.BeginDate())) {
+                        app.message("请选择开始日期");
+                        return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.Leave.EndDate())) {
+                        app.message("请选择结束日期");
+                        return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.Leave.Cause())) {
+                        app.message("请输入请假事由");
+                        return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.Leave.CompanyName())) {
+                        app.message("请选择所属公司");
+                        return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.Leave.OrganizationName())) {
+                        app.message("请选择所属部门");
+                        return false;
+                    }
+                    if (self.Leave.LeaveHours() <= 0) {
+                        app.message("请假时长不得小于等于0");
+                        return false;
+                    }
+                    //if (self.isSalary() === 'Yes') {
+                    //    if (self.salaryDays() < self.Leave.LeaveHours()) {
+                    //        app.message("请假时长不得大于剩余带薪假天数");
+                    //        return false;
+                    //    }
+                    //}
+                    if (self.Leave.LeaveHoursText() === 'Hour') {
+                        if (new Date(self.Leave.EndDate()).format("yyyy-MM-dd") !== new Date(self.Leave.BeginDate()).format("yyyy-MM-dd")) {
+                            app.message("按小时请假不允许跨天");
+                            return false;
+                        }
+                    }
+                    //return false;
+                    self.saveEvent(myself, event, callback);
+                };
 
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.Leave.HolidayTypeName())) {
-                            app.message("请选择请假类型");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Leave.BeginDate())) {
-                            app.message("请选择开始日期");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Leave.EndDate())) {
-                            app.message("请输选择结束日期");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Leave.Cause())) {
-                            app.message("请输入请假事由");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Leave.CompanyName())) {
-                            app.message("请输选择所属公司");
-                            return false;
-                        }
-                        if (Common.Utilities.isEmpty(self.Leave.OrganizationName())) {
-                            app.message("请输选择所属部门");
-                            return false;
+                        if (self.Leave.Approve() === 'Yes' && self.Leave.ApproveStatus() === 'Rejected') {
+                            self.Leave.Approve("No");
+                            self.Leave.ApproveStatus("");
                         }
                         self.Leave.Canceled("No");
                         Common.Utilities.ajax("api/Leave/Save", ko.toJSON(self.Leave),
@@ -564,7 +607,7 @@ define(['Enumerator', 'LeaveModel'],
                         self.Leave.ApproveStatus("Pending");
                         self.Leave.ApproveComments(parseInt(self.Leave.ApproveComments()) + 1);
                         self.Leave.UIStatus("Modify");
-                        self.saveEvent('approvalyes', null, null);
+                        self.ValidateBeforeSave('approvalyes', null, null);
                     } catch (e) {
                         app.message(e);
                     }
@@ -573,6 +616,8 @@ define(['Enumerator', 'LeaveModel'],
                 //添加事件
                 self.newEvent = function () {
                     try {
+                        self.OrderDisable(false);
+                        self.isSave(true);
                         CreateNewObject(myModel.Leave, "", self.Leave);
                     } catch (e) {
                         app.message(e);

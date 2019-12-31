@@ -65,5 +65,44 @@ namespace SmartOffice.BusinessLogic
                 data = entity
             };
         }
+
+        /// <summary>
+        /// 保存前验证
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse ValidateBeforeSave(Trip Entity, int currentUserId)
+        {
+            if (string.IsNullOrEmpty(Entity.BeginDate.ToString()))
+            {
+                throw new Exception("开始时间不允许为NUll");
+            }
+            if (string.IsNullOrEmpty(Entity.EndDate.ToString()))
+            {
+                throw new Exception("结束时间不允许为NUll");
+            }
+            var User = UserManager.GetUser(currentUserId);
+            string strSql = "exec P_ValidateSaveData 'C','" + Entity.BeginDate + "','" + Entity.EndDate + "'," + currentUserId + ",'" + User.CompanyId + "'";
+            var psrser = new BusinessObjectParser();
+            var Tab = psrser.ExecuteDataTable(strSql);
+            if (Tab == null || Tab.Rows.Count <= 0)
+            {
+                throw new Exception("验证失败,数据为NULL");
+            }
+            if (string.IsNullOrEmpty(Tab.Rows[0]["Status"].ToString()))
+            {
+                throw new Exception("验证失败,状态数据为NULL");
+            }
+            if (Tab.Rows[0]["Status"].ToString() == "Y")
+            {
+                return new WebApiResponse() { RecordCount = 1, data = 'Y' };
+            }
+            if (Tab.Rows[0]["Status"].ToString() == "N")
+            {
+                return new WebApiResponse() { RecordCount = 0, data = Tab.Rows[0]["RetMsg"].ToString() };
+            }
+            return new WebApiResponse() { RecordCount = 0, data = "验证无效" };
+        }
     }
 }

@@ -17,12 +17,14 @@
                     <div class="Leave-frame">
                         <div class="row">
                             <div class="col-sm-6">
+                                <!--ko if:Leave.Canceled()!=='Yes'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:Leave.Approve()==='No'||Common.Utilities.isEmpty(Leave.Approve())||(Leave.Approve()==='Yes'&&Leave.ApproveStatus()==='Rejected')-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:ValidateBeforeSave ,enable:isSave">保 存</button>
                                 <!-- /ko -->
+                                <!-- /ko-->
                             </div>
                             <div class="col-sm-6 text-right">
                                 <!-- ko if:Leave.Canceled()==='Yes'-->
@@ -47,36 +49,34 @@
                         <hr>
                         <div class="row" data-bind="allDisable:OrderDisable">
                             <div class="row">
-                                <div class="col-md-6">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">单据号</label>
-                                    </div>
-                                    <div class="col-sm-6">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Leave.DocEntry,valueUpdate:'afterkeydown'" />
-                                        </div>
+                                <div class="col-sm-2">
+                                    <label class="control-label">单据号</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="input-class">
+                                        <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="单据号" data-bind="value:Leave.DocEntry,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">请假类型</label>
-                                    </div>
-                                    <div class="col-sm-4">
-                                        <div class="input-class">
-                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
+                                <div class="col-sm-2">
+                                    <label class="control-label">请假类型</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="input-class">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox',
                                                                                        bindField:Leave.HolidayTypeName,
                                                                                        bindTitle:'请假类型',
                                                                                        selectEvent:selectHolidayType.bind(null,null),
                                                                                        changedEvent:changeHolidayType.bind($data)">
-                                            </my-inputselectbox>
-                                        </div>
+                                        </my-inputselectbox>
                                     </div>
-                                    <div class="col-sm-4">
-                                        <!-- ko if:isSalary()==='Yes' -->
-                                        <label class="control-label">还有<span class="badge badge-danger" data-bind="text:salaryDays">2</span>天数带薪假</label>
-                                        <!-- /ko -->
-                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <!-- ko if:isSalary()==='Yes' -->
+                                    <label class="control-label">还有<span class="badge badge-danger" data-bind="text:salaryDays">2</span>天数带薪假</label>
+                                    <!-- /ko -->
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-2">
@@ -126,7 +126,7 @@
                                         <!-- /ko -->
                                         <!-- ko if:Leave.LeaveHoursText() === 'Day' || Leave.LeaveHoursText() === 'Week' -->
                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-EndDate',
-                                                       bindField:Leave.EndDate,bindTitle:'结束日期'">
+                                                       bindField:Leave.EndDate,bindTitle:'结束日期',bindSelectType:'Day'">
                                         </my-inputdatebox>
                                         <!-- /ko -->
                                         <!-- ko if:Leave.LeaveHoursText() === 'Hour' -->
@@ -144,7 +144,7 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="input-class">
-                                        <input id="inputHours" class="form-control input-text input-xs" type="text" disabled placeholder="请假时长" data-bind="value:Leave.LeaveHours,valueUpdate:'afterkeydown'" />
+                                        <input id="inputHours" class="form-control input-text input-xs" type="text" placeholder="请假时长" disabled data-bind="value:Leave.LeaveHours,valueUpdate:'afterkeydown'" />
                                     </div>
                                 </div>
                             </div>

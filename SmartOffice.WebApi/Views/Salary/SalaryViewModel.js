@@ -7,8 +7,8 @@
         SalaryDetailViewModel: "Views/Salary/SalaryDetailViewModel"
     }
 });
-define(['Enumerator',  'SalaryStatusModel', 'SalaryDetailViewModel'],
-    function (Enumerator,  SalaryStatusModel, SalaryDetailViewModel) {
+define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
+    function (Enumerator, SalaryStatusModel, SalaryDetailViewModel) {
         var SalaryViewModel = function (app, options) {
             var self = this;
 
@@ -76,31 +76,37 @@ define(['Enumerator',  'SalaryStatusModel', 'SalaryDetailViewModel'],
 
             //按钮事件
             {
+                //获取薪资状态表数据
+                var getSalaryStatusData = function (value) {
+                    var criteria = {
+                        type: options.Method,
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "Year", Operation: "EQUAL", ConditionValue: value.substr(0, 4), Relationship: "AND" },
+                                { FieldName: "Month", Operation: "EQUAL", ConditionValue: value.substr(value.length - 2, 2), Relationship: "AND" }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/Salary/GetRecords", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            Common.Utilities.InitNewObject(myModel.SalaryStatus, response.data[0], self.SalaryStatus);
+                        } else {
+                            self.SalaryStatus.Approve("No");
+                            self.SalaryStatus.Canceled("No");
+                        }
+                        flagData(true);
+                    }, function (error) {
+                        flagData(false);
+                        app.message(error);
+                    });
+                }
+
                 //日期变化时
                 self.dataChangedEvent = function (value) {
                     try {
-                        //获取薪资
-                        var criteria = {
-                            type: options.Method,
-                            Parameter: {
-                                Conditions: [
-                                    { FieldName: "Year", Operation: "EQUAL", ConditionValue: self.currentYearMonth().substr(0, 4), Relationship: "AND" },
-                                    { FieldName: "Month", Operation: "EQUAL", ConditionValue: self.currentYearMonth().substr(self.currentYearMonth().length - 2, 2), Relationship: "AND" }
-                                ]
-                            }
-                        };
-                        Common.Utilities.ajax("api/Salary/GetRecords", JSON.stringify(criteria), function (response) {
-                            if (response.RecordCount >= 1) {
-                                Common.Utilities.InitNewObject(myModel.SalaryStatus, response.data[0], self.SalaryStatus);
-                            } else {
-                                self.SalaryStatus.Approve("No");
-                                self.SalaryStatus.Canceled("No");
-                            }
-                            flagData(true);
-                        }, function (error) {
-                            flagData(false);
-                            app.message(error);
-                        });
+
+                        //获取薪资状态表数据
+                        getSalaryStatusData(value);
 
                         //获取薪资明细
                         self.fields([]);
@@ -179,12 +185,19 @@ define(['Enumerator',  'SalaryStatusModel', 'SalaryDetailViewModel'],
                 self.sbumitApproveEvent = function () {
                     try {
                         app.loading(true);
+
+                        //获取提交内容的系统给出的提示内容
+                        var result = Common.Utilities.ajaxAsync("api/Salary/GetSalaryApproveContent", self.currentYearMonth());
+                        if (result.RecordCount >= 1) {
+                            self.SalaryStatus.Remarks(result.data);
+                        }
+
                         var htmlContent = Common.Utilities.getHtmlString("Views/Salary/SalaryApprove.html");
                         //使用正则全部匹配
                         var reg = new RegExp("HtmlStringTemplate", "g");
                         var newString = self.modelId;
                         htmlContent = htmlContent.replace(reg, newString);
-                       
+
                         var args = {
                             init: {
                                 title: "工资表审批",
@@ -201,8 +214,9 @@ define(['Enumerator',  'SalaryStatusModel', 'SalaryDetailViewModel'],
                                         //执行成功
                                         function (response) {
                                             if (response.RecordCount >= 1) {
-                                                console.log("保存");
-                                                
+
+                                                //获取薪资状态表数据
+                                                getSalaryStatusData(self.currentYearMonth());
                                             }
                                             else {
                                                 app.message(response.data);

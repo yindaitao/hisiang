@@ -26,13 +26,15 @@
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
-                                            <th width="70" data-field="EmployeeId">工号</th>
-                                            <th width="100" data-field="EmployeeName">姓名</th>
+                                            <th width="50" data-field="EmployeeId">工号</th>
+                                            <th width="70" data-field="ForeignName">英文名</th>
+                                            <th width="70" data-field="EmployeeName">姓名</th>
                                             <th width="50" data-field="Sex">性别</th>
-                                            <th width="120" data-field="WriteJobTitle">岗位</th>
-                                            <th width="70" data-field="EmployeeStatus">状态</th>
-                                            <th width="100" data-field="ForeignName">英文名</th>
                                             <th width="120" data-field="OrganizationName">部门</th>
+                                            <th width="60" data-field="EmployeeStatus">状态</th>
+                                            <th width="100" data-field="StartDate">入职日期</th>
+                                            <th width="100" data-field="TermDate">离职日期</th>
+                                            <th width="100" data-field="WriteJobTitle">岗位</th>
                                             <th width="120" data-field="Mobile1">移动电话</th>
                                             <th width="200" data-field="OfficeEmail">邮箱</th>
                                             <th width="120" data-field="Phone">办公电话</th>
@@ -48,10 +50,11 @@
                                     <tbody data-bind="foreach:EmployeeList">
                                         <tr>
                                             <td width="30" data-bind="text:$index()+1"></td>
-                                            <td width="70">
+                                            <td width="50">
                                                 <a href="#" data-bind="text:EmployeeId,click:$parent.showDetail"></a>
                                             </td>
-                                            <td width="100" data-bind="text:EmployeeName"></td>
+                                            <td width="70" data-bind="text:ForeignName"></td>
+                                            <td width="70" data-bind="text:EmployeeName"></td>
                                             <td width="50">
                                                 <select class="form-control input-xs" disabled data-bind="options:Enumerator.emSex,optionsText:'Name',
                                                                 optionsValue:'Code',
@@ -59,16 +62,17 @@
                                                                 optionsCaption:'请选择'">
                                                 </select>
                                             </td>
-                                            <td width="100" data-bind="text:WriteJobTitle"></td>
-                                            <td width="70">
+                                            <td width="120" data-bind="text:OrganizationName"></td>
+                                            <td width="60">
                                                 <select class="form-control input-xs" disabled data-bind="options:Enumerator.emEmployeeStatus,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:EmployeeStatus,
                                                                 optionsCaption:'请选择'">
                                                 </select>
                                             </td>
-                                            <td width="200" data-bind="text:ForeignName"></td>
-                                            <td width="120" data-bind="text:OrganizationName"></td>
+                                            <td width="100" data-bind="text:StartDate"></td>
+                                            <td width="100" data-bind="text:TermDate"></td>
+                                            <td width="100" data-bind="text:WriteJobTitle"></td>
                                             <td width="120" data-bind="text:Mobile1"></td>
                                             <td width="100" data-bind="text:OfficeEmail"></td>
                                             <td width="100" data-bind="text:Phone"></td>

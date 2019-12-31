@@ -1,4 +1,4 @@
-Alter PROC SP_SalaryCalculate
+ALTER PROC [dbo].[SP_SalaryCalculate]
 	@CompanyId nvarchar(50),
 	@YearMonth nvarchar(7)
 As
@@ -54,12 +54,12 @@ Begin
 		FROM AttendanceRecord t0
 		Where T0.Canceled = 'N' And T0.[ARDateYear] =SUBSTRING(@YearMonth,0,5) And T0.ARDateMonth = SUBSTRING(@YearMonth,6,2)
 
-		SELECT @ARCounter = Count(*) 
+		SELECT @ARPCounter = Count(*) 
 		FROM AttendanceRecord t0
 		Where T0.Canceled = 'N' And T0.Closed = 'Y' And T0.DocStatus = 'C'
 			 And T0.[ARDateYear] =SUBSTRING(@YearMonth,0,5) And T0.ARDateMonth = SUBSTRING(@YearMonth,6,2)
 
-		IF @ARCounter =0 OR @ARCounter <> @ARPCounter
+		IF @ARCounter = 0 OR @ARCounter <> @ARPCounter
 		Begin
 			Set @message = '【'+@YearMonth+'】月份的考勤数据未确认，请先确认考勤';
 			Throw 520000,@message,1
@@ -401,6 +401,7 @@ Begin
 		SELECT ERROR_NUMBER() AS ErrorNumber,ERROR_MESSAGE() AS ErrorMessage;
 	End CATCH
 End
+
 
 go 
 
