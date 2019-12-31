@@ -9,6 +9,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using MagicBox.Models;
+using SmartOffice.Models;
 
 namespace MagicBox.BusinessLogic
 {

@@ -13,6 +13,7 @@ using MagicBox.BusinessLogic;
 using MagicBox.Common.WebApi;
 using MagicBox.Models;
 using Microsoft.Owin.Security.Cookies;
+using SmartOffice.Models;
 
 namespace MagicBox.Controllers
 {
