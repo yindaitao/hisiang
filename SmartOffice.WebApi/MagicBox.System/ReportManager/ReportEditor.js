@@ -3,12 +3,11 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ReportModel: "MagicBox.System/Models/ReportModel",
-        ReportParameterEditor: "/MagicBox.System/ReportManager/ReportParameterEditor",
+        ReportModel: "MagicBox.System/Models/ReportModel"
     },
 });
-define(['Enumerator', 'ReportModel', 'ReportParameterEditor'],
-    function (Enumerator, ReportModel, ReportParameterEditor) {
+define(['Enumerator', 'ReportModel'],
+    function (Enumerator, ReportModel) {
         var reportEditor = function (app, options) {
             var self = this;
 
@@ -80,9 +79,6 @@ define(['Enumerator', 'ReportModel', 'ReportParameterEditor'],
 
             //有需要保存的数据
             self.isSave = myModel.Status;
-
-            //是否可以配置参数 保存完以后才能配置
-            //self.isConfig = false;
 
             self.Report = new myModel.Report({});
 
@@ -177,6 +173,16 @@ define(['Enumerator', 'ReportModel', 'ReportParameterEditor'],
                 }
             }
 
+
+            //上传文件
+            self.uploadComplatedEvent = function (obj, files) {
+                try {
+                    obj.TemplateFilePath(files[0].filePath);
+                    obj.TemplateName(files[0].rawFileName);
+                } catch (e) {
+                    app.message(e);
+                }
+            };
 
         }
         return reportEditor;

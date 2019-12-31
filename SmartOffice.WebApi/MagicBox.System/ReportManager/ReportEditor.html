@@ -14,14 +14,32 @@
                 <div class="viewform-body">
                     <div class="ReportEditor-frame">
                         <div class="row">
-                            <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
-                            <button type="button" class="btn btn-default" data-bind="click:reportParaSettingEvent,enable:isSave()===false&&Report.UIStatus()!='New'">
-                                参数配置
-                            </button>
+                            <div class="col-sm-4">
+                                <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
+                                <button type="button" class="btn btn-default" data-bind="click:reportParaSettingEvent,enable:isSave()===false&&Report.UIStatus()!='New'">
+                                    参数配置
+                                </button>
+                            </div>
+                            <div class="col-sm-8">
+                                <div class="col-sm-4" data-bind="visible:Common.Utilities.isEmpty(Report.TemplateName())">
+                                    <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(Report.TemplateName())"
+                                               params="element:'HtmlStringTemplate-upload'
+                                                                                ,title:'模板（格式）文件'
+                                                                                ,autoClosedUploadForm:true
+                                                                                ,successCallback:uploadComplatedEvent.bind(Report,Report)">
+                                    </my-upload>
+                                </div>
+                                <div class="col-sm-12" data-bind="visible:Common.Utilities.isEmpty(Report.TemplateName())===false">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">模板（格式）文件</label>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <a data-bind="text:Report.TemplateName,attr:{href:Report.TemplateFilePath()},visible:Common.Utilities.isEmpty(Report.TemplateName())===false" target="view_window"></a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="row">
-                            <hr />
-                        </div>
+                        <hr />
                         <div class="row">
                             <textarea class="form-control input-xs"
                                       wrap="hard" rows="20" placeholder="查询语句"
@@ -37,7 +55,7 @@
                             多选字段用IN() 且 不加''单引号 例：ResourceId IN ({编号}) OR {编号}=''
                         </div>
                     </div>
-                    
+
                 </div>
             </div>
         </div>

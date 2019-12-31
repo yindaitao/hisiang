@@ -40,10 +40,20 @@ namespace MagicBox.Models
         /// 报表内容
         /// </summary>
         System.String  ReportContent { get; set; }
-        
+
+        /// <summary>
+        /// 模板（格式）文件名称
+        /// </summary>
+        System.String TemplateName { get; set; }
+
+        /// <summary>
+        /// 模板（格式）文件
+        /// </summary>
+        System.String TemplateFilePath { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 报表参数集合
         /// </summary>

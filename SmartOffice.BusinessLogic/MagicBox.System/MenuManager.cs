@@ -66,7 +66,7 @@ namespace MagicBox.BusinessLogic
                 con.Relationship = Relationship.AND;
                 foreach (var menu in result.BusinessObjects)
                 {
-                    #region
+                    #region 拼装查询条件
                     con = cri.Conditions.New();
                     if (result.BusinessObjects.FirstOrDefault() == menu)
                     {
@@ -88,30 +88,67 @@ namespace MagicBox.BusinessLogic
                 var resultAuth = parser.Search<IAuthorization>(cri);
                 if (resultAuth.ResultFlag == false) throw new Exception(resultAuth.ResultMessage);
                 #endregion
-                if (resultAuth.BusinessObjects.Count <= 0) return new WebApiResponse
+                if (resultAuth.BusinessObjects.Count <= 0)
                 {
-                    RecordCount = 0,
-                    data = new List<string>()
-                };
-                #region 获取有权限的菜单
-                cri = new Criteria();
-                foreach (var menu in resultAuth.BusinessObjects)
-                {
-                    con = cri.Conditions.New();
-                    con.FieldName = "Code";
-                    con.Operation = emOperateSymbol.EQUAL;
-                    con.ConditionValue = menu.AuthorizationCode;
-                    if (result.BusinessObjects.LastOrDefault() != menu)
-                        con.Relationship = Relationship.OR;
+                    return new WebApiResponse
+                    {
+                        RecordCount = 0,
+                        data = new List<string>()
+                    };
                 }
+                #region 按报表检查菜单模块
+                cri = new Criteria();
+                foreach (var line in AuthMenus)
+                {
+                    if (line.MenuDataType != MagicBoxEnumerator.emMenuDataType.Report) continue;
 
-                var _sort = cri.Sorts.New();
-                _sort.FieldName = "VisOrder";
-                _sort.type = SortType.Ascending;
-                var resultMenu = parser.Search<IMenu>(cri);
-                if (resultMenu.ResultFlag == false)
-                    throw new Exception(resultMenu.ResultMessage);
-                AuthMenus = resultMenu.BusinessObjects;
+                    con = cri.Conditions.New();
+                    con.FieldName = "DocEntry";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = line.MenuDataCode;
+                    con.Relationship = Relationship.OR;
+                }
+                var fristCon = cri.Conditions.FirstOrDefault();
+                if (fristCon != null)
+                {
+                    fristCon.BracketOpenNum = 1;
+                    var lastCon = cri.Conditions.LastOrDefault();
+                    if (lastCon != null)
+                    {
+                        lastCon.BracketCloseNum = 1;
+                        lastCon.Relationship = Relationship.AND;
+                    }
+                    con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = oUser.CompanyId;
+                    con.Relationship = Relationship.AND;
+                }
+                if (cri.Conditions.Count > 0)
+                {
+                    var resultReport = parser.Search<IReport>(cri);
+                    if (resultReport.ResultFlag == false) throw new Exception(resultReport.ResultMessage);
+                    for (var i = 0; i < AuthMenus.Count; i++)
+                    {
+                        var am = AuthMenus[i];
+                        var aum = resultReport.BusinessObjects.Where(key => key.DocEntry.ToString() == am.Code).FirstOrDefault();
+                        if (aum == null)
+                        {
+                            AuthMenus.Remove(am);
+                        }
+                    }
+                }
+                #endregion
+                #region 按权限模块检查菜单权限
+                for (var i = 0; i < AuthMenus.Count; i++)
+                {
+                    var am = AuthMenus[i];
+                    var aum = resultAuth.BusinessObjects.Where(key => key.AuthorizationCode == am.Code).FirstOrDefault();
+                    if (aum == null)
+                    {
+                        AuthMenus.Remove(am);
+                    }
+                }
                 #endregion
                 #endregion
             }
@@ -147,8 +184,8 @@ namespace MagicBox.BusinessLogic
                     MenuType = menu.MenuType,
                     MenuDataType = menu.MenuDataType,
                     MenuDataCode = menu.MenuDataCode,
-                    Icon=menu.Icon,
-                    Remarks=menu.Remarks
+                    Icon = menu.Icon,
+                    Remarks = menu.Remarks
                 };
                 GetTreeMenu(treeMenu.children, menu.Code, cons);
                 treeList.Add(treeMenu);
@@ -166,7 +203,7 @@ namespace MagicBox.BusinessLogic
         {
             var cri = new Criteria();
             var con = cri.Conditions.New();
-            
+
             if (parent == "-1")
             {
                 con.BracketOpenNum = 1;
@@ -227,7 +264,7 @@ namespace MagicBox.BusinessLogic
             public IList<TreeMenu> children { get { return _children; } }
         }
 
-        public WebApiResponse UpdateMenu(Menu menu,int CurrentUserId)
+        public WebApiResponse UpdateMenu(Menu menu, int CurrentUserId)
         {
             var cri = new Criteria();
             var con = cri.Conditions.New();
@@ -239,7 +276,7 @@ namespace MagicBox.BusinessLogic
             Menu entity = result.BusinessObjects[0];
             entity.Activated = menu.Activated;
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-            var res= this.Save(entity, CurrentUserId);
+            var res = this.Save(entity, CurrentUserId);
             return res;
         }
     }

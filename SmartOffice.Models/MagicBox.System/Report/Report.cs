@@ -16,13 +16,13 @@ namespace MagicBox.Models
         /// 报表
         /// </summary>
 		[Newtonsoft.Json.JsonIgnore]
-		[PropertyMapping(PropertyType = true, TableName = "Report")]
+        [PropertyMapping(PropertyType = true, TableName = "Report")]
         public override string TableName
         {
             get { return "Report"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 单据编号
         /// </summary>
@@ -32,7 +32,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
             set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
         }
-        
+
         /// <summary>
         /// 单据编码
         /// </summary>
@@ -42,7 +42,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("DocNum"); }
             set { this.SetPropertyValue<System.String>("DocNum", value); }
         }
-        
+
         /// <summary>
         /// 对象
         /// </summary>
@@ -52,7 +52,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ObjectType"); }
             set { this.SetPropertyValue<System.String>("ObjectType", value); }
         }
-        
+
         /// <summary>
         /// 创建人Id
         /// </summary>
@@ -62,7 +62,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32>("CreatorId"); }
             set { this.SetPropertyValue<System.Int32>("CreatorId", value); }
         }
-        
+
         /// <summary>
         /// 创建人名称
         /// </summary>
@@ -72,7 +72,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Creator"); }
             set { this.SetPropertyValue<System.String>("Creator", value); }
         }
-        
+
         /// <summary>
         /// 创建时间
         /// </summary>
@@ -83,7 +83,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.DateTime>("CreateDate"); }
             set { this.SetPropertyValue<System.DateTime>("CreateDate", value); }
         }
-        
+
         /// <summary>
         /// 更新人Id
         /// </summary>
@@ -93,7 +93,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.Int32?>("UpdatorId"); }
             set { this.SetPropertyValue<System.Int32?>("UpdatorId", value); }
         }
-        
+
         /// <summary>
         /// 更新人名称
         /// </summary>
@@ -103,7 +103,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Updator"); }
             set { this.SetPropertyValue<System.String>("Updator", value); }
         }
-        
+
         /// <summary>
         /// 更新时间
         /// </summary>
@@ -114,7 +114,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.DateTime?>("UpdateDate"); }
             set { this.SetPropertyValue<System.DateTime?>("UpdateDate", value); }
         }
-        
+
         /// <summary>
         /// 数据版本
         /// </summary>
@@ -154,7 +154,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
         /// 取消
         /// </summary>
@@ -165,7 +165,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Canceled"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Canceled", value); }
         }
-        
+
         /// <summary>
         /// 关闭
         /// </summary>
@@ -176,7 +176,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Closed"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("Closed", value); }
         }
-        
+
         /// <summary>
         /// 单据状态
         /// </summary>
@@ -187,7 +187,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<MagicBoxEnumerator.emDocStatus>("DocStatus"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emDocStatus>("DocStatus", value); }
         }
-        
+
         /// <summary>
         /// 报表名称
         /// </summary>
@@ -197,7 +197,7 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ReportName"); }
             set { this.SetPropertyValue<System.String>("ReportName", value); }
         }
-        
+
         /// <summary>
         /// 报表内容
         /// </summary>
@@ -207,7 +207,27 @@ namespace MagicBox.Models
             get { return this.GetPropertyValue<System.String>("ReportContent"); }
             set { this.SetPropertyValue<System.String>("ReportContent", value); }
         }
-        
+
+        /// <summary>
+        /// 模板（格式）文件名称
+        /// </summary>
+        [PropertyMapping(FieldName = "TemplateName", DbType = typeof(String))]
+        public System.String TemplateName
+        {
+            get { return this.GetPropertyValue<System.String>("TemplateName"); }
+            set { this.SetPropertyValue<System.String>("TemplateName", value); }
+        }
+
+        /// <summary>
+        /// 模板（格式）文件
+        /// </summary>
+        [PropertyMapping(FieldName = "TemplateFilePath", DbType = typeof(String))]
+        public System.String TemplateFilePath
+        {
+            get { return this.GetPropertyValue<System.String>("TemplateFilePath"); }
+            set { this.SetPropertyValue<System.String>("TemplateFilePath", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>
@@ -255,7 +275,7 @@ namespace MagicBox.Models
         }
         #endregion
         #region Collection
-        
+
         /// <summary>
         /// 报表参数集合
         /// </summary>
@@ -264,17 +284,17 @@ namespace MagicBox.Models
         /// 报表参数集合
         /// </summary>
         public IReportParameters ReportParameters { get { return _ReportParameters; } }
-        
+
         #endregion
         /// <summary>
         /// 报表构造函数
         /// </summary>
         public Report()
         {
-            
-            _ReportParameters = new ReportParameters(this);            
+
+            _ReportParameters = new ReportParameters(this);
             base.SetPropertyValue<IReportParameters>("ReportParameters", _ReportParameters);
-            
+
             this.ObjectType = "Report";
         }
     }

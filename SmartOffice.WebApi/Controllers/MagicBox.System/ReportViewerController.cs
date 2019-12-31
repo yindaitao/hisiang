@@ -58,7 +58,7 @@ namespace MagicBox.Controllers
             try
             {
                 var manager = new ReportViewerManager();
-                return manager.GetTreeMenu();
+                return manager.GetTreeMenu(CurrentUserId);
             }
             catch (Exception ex)
             {
