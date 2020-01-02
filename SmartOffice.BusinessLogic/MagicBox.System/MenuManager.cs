@@ -131,7 +131,8 @@ namespace MagicBox.BusinessLogic
                     for (var i = 0; i < AuthMenus.Count; i++)
                     {
                         var am = AuthMenus[i];
-                        var aum = resultReport.BusinessObjects.Where(key => key.DocEntry.ToString() == am.Code).FirstOrDefault();
+                        if (am.MenuDataType != MagicBoxEnumerator.emMenuDataType.Report) continue;
+                        var aum = resultReport.BusinessObjects.Where(key => key.DocEntry.ToString() == am.MenuDataCode).FirstOrDefault();
                         if (aum == null)
                         {
                             AuthMenus.Remove(am);
