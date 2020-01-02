@@ -374,8 +374,8 @@ define([], function () {
 			self.Annualeave = ko.observable(entity.Annualeave);
 			self.Annualeave.subscribe(function (oldValue) {
 				//todo
-			}, self.Annualeave, "beforeChange");
-			self.Annualeave.subscribe(function (newValue) {
+			}, self.ExtendToDate, "beforeChange");
+			self.ExtendToDate.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -383,7 +383,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Annualeave);
+			}, self.ExtendToDate);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
