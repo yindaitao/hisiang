@@ -507,52 +507,65 @@ namespace MagicBox.BusinessLogic
                 else
                 {
                     var filePath = urlconvertor(report.TemplateFilePath);
+                    var fi = new FileInfo(filePath);
 
-                    stream = new MemoryStream();
-                    using (var fs = new FileStream(filePath, FileMode.Open))
-                    {
-                        var buffer = new byte[fs.Length];
-                        var result = fs.Read(buffer, 0, Convert.ToInt32(fs.Length));
-                        stream.Write(buffer, 0, buffer.Length);
-                    }
-                    /*
+                    var newFile = Environment.SpecialFolder.InternetCache + Guid.NewGuid().ToString("N") + "." + fi.Extension;
+                    File.Copy(filePath, newFile);
+
                     //按模板格式导出
-                    using (var excelDoc = SpreadsheetDocument.Open(stream, true))
+                    using (var excelDoc = SpreadsheetDocument.Open(newFile, true))
                     {
                         var sheets = excelDoc.WorkbookPart.Workbook.Descendants<Sheet>().ToList();
-                        UInt32 rowIndex = 0;
+                        UInt32 rowIndex = 1;
                         foreach (var sheet in sheets)
                         {
+                            var cols = new Dictionary<string, string>();
                             var wsp = (WorksheetPart)excelDoc.WorkbookPart.GetPartById(sheet.Id);
                             var wsheet = wsp.Worksheet;
+                            var sheetData = wsheet.GetFirstChild<SheetData>();
+
+                            #region 判断标题行是第几行
                             foreach (var row in wsheet.Descendants<Row>())
                             {
-                                rowIndex = row.RowIndex;
-                                var cell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
-
-                                var AColumn = GetCellValue(excelDoc.WorkbookPart, cell);
-                                if (string.IsNullOrEmpty(AColumn) == false) continue;
-
-                                var ocellA = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
-                                SetCellValue(ocellA, "/");
-
-                            }
-                            foreach (var row in table.Rows)
-                            {
-                                var newrow = new Row();
-                                newrow.RowIndex = (UInt32)rowIndex + 1;//第一行，第二行为标题行
-
-                                sheet.AppendChild(newrow);
+                                int colIndex = 1;
                                 foreach (DataColumn col in table.Columns)
                                 {
-                                    var cell = newrow.Descendants<Cell>().Where(c => c.CellReference == "A" + newrow.RowIndex).FirstOrDefault(); ;
-                                    SetCellValue(cell, row[col]);
+                                    rowIndex = row.RowIndex;
+                                    var colName = IntToMoreChar(colIndex);
+                                    var cell = row.Descendants<Cell>().Where(c => c.CellReference == colName + row.RowIndex).FirstOrDefault();
+                                    var cellValue = GetCellValue(excelDoc.WorkbookPart, cell);
+                                    if (col.ColumnName != cellValue) continue;
+                                    cols.Add(colName, cellValue);
+                                    colIndex++;
                                 }
+                                if (cols.ContainsValue(null)) continue;
+                            }
+                            #endregion
+                            if (cols.Count != table.Columns.Count) throw new Exception("模板设置的列表与数据列表不匹配");
+                            foreach (DataRow row in table.Rows)
+                            {
+                                var newrow = new Row() { RowIndex = (UInt32)rowIndex + 1 };
+                                sheetData.AppendChild(newrow);
+
+                                foreach (var col in cols)
+                                {
+                                    var cell = new Cell();
+                                    SetCellValue(cell, row[col.Value]);
+                                    newrow.AppendChild(cell);
+
+                                }
+                                rowIndex++;
                             }
                         }
                         excelDoc.WorkbookPart.Workbook.Save();
+                        excelDoc.Close();
                     }
-                    */
+
+                    //把压缩好的文件转换到内存流中
+                    byte[] data = File.ReadAllBytes(newFile);
+                    stream = new MemoryStream(data);
+
+                    File.Delete(newFile);
                 }
                 return stream;
             }
@@ -562,6 +575,7 @@ namespace MagicBox.BusinessLogic
             }
         }
 
+        #region excel
         private string urlconvertor(string imagesurl1)
         {
             string tmpRootDir = System.Web.HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
@@ -570,6 +584,60 @@ namespace MagicBox.BusinessLogic
             return imagesurl2;
         }
 
+        private int MoreCharToInt(string value)
+        {
+            int rtn = 0;
+            int powIndex = 0;
+
+            for (int i = value.Length - 1; i >= 0; i--)
+            {
+                int tmpInt = value[i];
+                tmpInt -= 64;
+
+                rtn += (int)Math.Pow(26, powIndex) * tmpInt;
+                powIndex++;
+            }
+
+            return rtn;
+        }
+
+        private string IntToMoreChar(int value)
+        {
+            string rtn = string.Empty;
+            List<int> iList = new List<int>();
+
+            //To single Int
+            while (value / 26 != 0 || value % 26 != 0)
+            {
+                iList.Add(value % 26);
+                value /= 26;
+            }
+
+            //Change 0 To 26
+            for (int j = 0; j < iList.Count - 1; j++)
+            {
+                if (iList[j] == 0)
+                {
+                    iList[j + 1] -= 1;
+                    iList[j] = 26;
+                }
+            }
+
+            //Remove 0 at last
+            if (iList[iList.Count - 1] == 0)
+            {
+                iList.Remove(iList[iList.Count - 1]);
+            }
+
+            //To String
+            for (int j = iList.Count - 1; j >= 0; j--)
+            {
+                char c = (char)(iList[j] + 64);
+                rtn += c.ToString();
+            }
+
+            return rtn;
+        }
         /// <summary>
         /// 获取单元格的值
         /// </summary>
@@ -618,18 +686,19 @@ namespace MagicBox.BusinessLogic
             return value;
         }
 
-
         /// <summary>
         /// 获取单元格的值
         /// </summary>
         /// <param name="wbPart"></param>
         /// <param name="theCell"></param>
         /// <returns></returns>
-        internal static void SetCellValue(Cell theCell, string value)
+        internal static void SetCellValue(Cell theCell, object value)
         {
-            theCell.CellValue = new CellValue(value);
+            var cellValue = "";
+            if (value != null) cellValue = value.ToString();
+            theCell.CellValue = new CellValue(cellValue);
         }
-
+        #endregion
 
         /// <summary>
         /// 根据报表参数 展示可选择表

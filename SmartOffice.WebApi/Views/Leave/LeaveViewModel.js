@@ -129,7 +129,7 @@ define(['Enumerator', 'LeaveModel'],
                         //    if (!Common.Utilities.isEmpty(self.Leave.EndDate()) && !Common.Utilities.isEmpty(self.Leave.BeginDate())) {
                         //        var endTime = self.Leave.EndDate();
                         //        var startTime = self.Leave.BeginDate();
-                        //        if (self.Leave.LeaveHoursText() === 'Hour') {
+                        //        if (self.Leave.LeaveHoursText() === 'Hour' && self.Leave.UIStatus() === 'New') {
                         //            if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
                         //                if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
                         //                    if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
