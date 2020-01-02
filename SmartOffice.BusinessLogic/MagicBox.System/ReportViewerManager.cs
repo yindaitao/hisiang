@@ -625,7 +625,7 @@ namespace MagicBox.BusinessLogic
         /// <param name="wbPart"></param>
         /// <param name="theCell"></param>
         /// <returns></returns>
-        internal static void SetCellValue(Cell theCell, object value)
+        internal static void SetCellValue(Cell theCell, string value)
         {
             theCell.CellValue = new CellValue(value);
         }
