@@ -15,7 +15,7 @@
                     <div class="row">
                         <button type="button" class="btn btn-default" data-bind="click:saveEvent,enable:isSave()">保存</button>
                         <hr />
-                        <div id="HtmlStringTemplate-gridview" class="DeliveryReturnRequestList-gridview">
+                        <div id="HtmlStringTemplate-gridview" class="ReportParameterEditor-gridview">
                             <table>
                                 <thead>
                                     <tr>
@@ -48,7 +48,9 @@
                                         <td width="80">
                                             <input type="text" data-bind="value:SelectFieldName,valueUpdate:'afterkeydown'">
                                         </td>
-                                        <td data-bind="text:Remarks"></td>
+                                        <td>
+                                            <input type="text" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                        </td>
 
                                     </tr>
                                 </tbody>

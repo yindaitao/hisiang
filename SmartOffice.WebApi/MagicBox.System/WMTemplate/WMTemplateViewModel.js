@@ -3,7 +3,7 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        WMTemplateModel: "Views/Models/WMTemplateModel"
+        WMTemplateModel: "MagicBox.System/Models/WMTemplateModel"
     }
 });
 define(['Enumerator', 'WMTemplateModel'],

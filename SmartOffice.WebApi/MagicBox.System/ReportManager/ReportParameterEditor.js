@@ -10,7 +10,7 @@ define(['Enumerator', 'ReportModel',],
     function (Enumerator, ReportModel) {
         var ReportParameterEditorViewModel = function (app, options) {
             var self = this;
-            
+
             //模块信息
             self.myName = "ReportParameterEditor";
 
@@ -20,7 +20,7 @@ define(['Enumerator', 'ReportModel',],
             //ViewModel初始化
             self.initialize = function () {
                 try {
-                    
+
                     switch (options.Method) {
                         case "New":
                             //创建新订单
@@ -107,38 +107,8 @@ define(['Enumerator', 'ReportModel',],
             //保存
             self.saveEvent = function () {
                 try {
-                    //var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/ReportManager/ReportNameDialog.html");
-                    ////使用正则全部匹配
-                    //var reg = new RegExp("HtmlStringTemplate", "g");
-                    //var newString = self.modelId;
-                    //htmlContent = htmlContent.replace(reg, newString);
 
-                    //var args = {
-                    //    init: {
-                    //        title: "请输入报名名称",
-                    //        data: {
-                    //            reportName: self.Report.ReportName(),
-                    //        },
-                    //        htmlContent: htmlContent,
-                    //    },
-                    //    bindEventHandle: {
-                    //        confirm: function () {
-                    //            var thisSelf = this;
-
-                    //            self.Report.ReportName(thisSelf.reportName);
-
-                                save();
-
-                    //            thisSelf.closing();
-                    //        },
-                    //        cancel: function () {
-                    //            var thisSelf = this;
-                    //            thisSelf.closing();
-                    //        }
-                    //    }
-                    //};
-
-                    //Common.message.ShowCustomer(app, args);
+                    save();
 
                 } catch (e) {
                     app.message(e);
@@ -153,23 +123,16 @@ define(['Enumerator', 'ReportModel',],
                 app.loading(true);
                 Common.Utilities.ajax("api/ReportViewer/Save", JSON.stringify(reportObject), function (response) {
                     Common.Utilities.InitNewObject(myModel.Report, response.data, self.Report);
-                    app.message("successfully");
+                    toastr.success('保存成功!');
+                    app.loading(false);
+                    self.isSave(false);
                 }, function (error) {
                     app.message(error);
                 });
             }
 
-            //保存参数
-            self.reportSettingEvent = function () {
-                try {
-
-                } catch (e) {
-                    app.message(e);
-                }
-            }
-
-
             self.ReportGridView = new MagicBox.GridView();
+
             //新增
             //添加行、删除行
             ///添加行事件

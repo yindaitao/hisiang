@@ -3,7 +3,7 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        PrintReportModel: "Views/Models/PrintReportModel"
+        PrintReportModel: "MagicBox.System/Models/PrintReportModel"
     }
 });
 define(['Enumerator', 'PrintReportModel'],

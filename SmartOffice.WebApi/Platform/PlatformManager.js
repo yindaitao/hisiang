@@ -25,6 +25,8 @@
         RoleListViewModel: "/MagicBox.System/Role/RoleListViewModel",
         BusinessObjectListViewModel: "/MagicBox.System/BusinessObject/BusinessObjectListViewModel",
         AlertListViewModel: "/MagicBox.System/Alert/AlertListViewModel",
+        PrintReportListViewModel: "MagicBox.System/PrintReport/PrintReportListViewModel",
+        WMTemplateListViewModel: "MagicBox.System/WMTemplate/WMTemplateListViewModel",
         /*=====================================================================================*/
         router: "router"
     }
@@ -34,14 +36,14 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
     /*=====================================================================================*/
     "router", 'ApprovalStageListViewModel', 'ApprovalTemplateListViewModel', 'ApprovalNoteListViewModel',
     "ChatViewModel", "firstPageViewModel", "CompanyListViewModel", "MessageRecordsListModel", "RoleListViewModel", "BusinessObjectListViewModel",
-    'AlertListViewModel'
+    'AlertListViewModel', 'PrintReportListViewModel', 'WMTemplateListViewModel'
 ],
     function (Layout, MagicBoxGridview, Menu, UserListViewModel, ChangedPassword, OrganizationListViewModel, Authorization
         , ReportManager, ReportEditor, ReportViewer, InitializeViewModel, Debug, PersonalProfile
         /*=====================================================================================*/
         , router, ApprovalStageListViewModel, ApprovalTemplateListViewModel, ApprovalNoteListViewModel,
         ChatViewModel, firstPageViewModel, CompanyListViewModel, MessageRecordsListModel, RoleListViewModel, BusinessObjectListViewModel,
-        AlertListViewModel
+        AlertListViewModel, PrintReportListViewModel, WMTemplateListViewModel
     ) {
         return function Platform(app) {
             var self = this;
@@ -262,18 +264,18 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                 }
                             });
                             break;
-                        //case "MessageRecordsList":
-                        //    //消息记录
-                        //    app.register({
-                        //        modelId: modelId,
-                        //        modelType: ModelCode,
-                        //        htmlURL: "MagicBox.System/MessageRecords/MessageRecordsList.html",
-                        //        factory: MessageRecordsListModel,
-                        //        initialize: function (mySelf) {
-                        //            mySelf.initialize();
-                        //        }
-                        //    });
-                        //    break;
+                        case "MessageRecordsList":
+                            //消息记录
+                            app.register({
+                                modelId: modelId,
+                                modelType: ModelCode,
+                                htmlURL: "MagicBox.System/MessageRecords/MessageRecordsList.html",
+                                factory: MessageRecordsListModel,
+                                initialize: function (mySelf) {
+                                    mySelf.initialize();
+                                }
+                            });
+                            break;
                         case "RoleList":
                             //角色
                             app.register({
@@ -305,6 +307,30 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                 modelType: ModelCode,
                                 htmlURL: "MagicBox.System/Alert/AlertList.html",
                                 factory: AlertListViewModel,
+                                initialize: function (mySelf) {
+                                    mySelf.initialize();
+                                }
+                            });
+                            break;
+                        case "PrintTemplateList":
+                            //打印
+                            app.register({
+                                modelId: modelId,
+                                modelType: ModelCode,
+                                htmlURL: "MagicBox.System/PrintReport/PrintReportList.html",
+                                factory: PrintReportListViewModel,
+                                initialize: function (mySelf) {
+                                    mySelf.initialize();
+                                }
+                            });
+                            break;
+                        case "WMTemplateList":
+                            //微信消息模板
+                            app.register({
+                                modelId: modelId,
+                                modelType: ModelCode,
+                                htmlURL: "MagicBox.System/WMTemplate/WMTemplateList.html",
+                                factory: WMTemplateListViewModel,
                                 initialize: function (mySelf) {
                                     mySelf.initialize();
                                 }

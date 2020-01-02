@@ -333,6 +333,7 @@ define(['Enumerator', 'ReportModel'],
                                                 Selected: function (parent, event) {
                                                     try {
                                                         var Dialog = parent.Dialog;
+                                                        console.log(Dialog);
                                                         //根据para表里的参数名称赋值
                                                         var paraValue = "";
                                                         for (var i in parent.selectedList()) {
@@ -382,6 +383,7 @@ define(['Enumerator', 'ReportModel'],
                                                 },
                                                 selectedLineEvent: function (parent, line) {
                                                     var Dialog = parent.Dialog;
+                                                    console.log(Dialog);
                                                     //根据para表里的参数名称赋值
                                                     Dialog.ParameterValue(line[Dialog.SelectFieldName()]);
                                                     parent.eventHandle.cancel(parent);

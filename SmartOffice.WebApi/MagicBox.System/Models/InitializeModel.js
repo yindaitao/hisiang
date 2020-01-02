@@ -369,9 +369,7 @@ define([], function () {
                     }
                 }
             }, self.AboutUs);
-					
-			}, self.PersonalLeave);
-			
+
 			//年假代码
 			self.Annualeave = ko.observable(entity.Annualeave);
 			self.Annualeave.subscribe(function (oldValue) {

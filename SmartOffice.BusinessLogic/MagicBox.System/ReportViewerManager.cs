@@ -1,4 +1,6 @@
-﻿using MagicBox.Common.WebApi;
+﻿using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
+using MagicBox.Common.WebApi;
 using MagicBox.Core;
 using MagicBox.Models;
 using Newtonsoft.Json;
@@ -252,9 +254,9 @@ namespace MagicBox.BusinessLogic
         /// </summary>
         /// <param name="ReportId"></param>
         /// <returns></returns>
-        private string GetReportContent(int ReportId)
+        private IReport GetReportObject(int ReportId)
         {
-            var ReportContent = string.Empty;
+            IReport report = null;
             var cri = new Criteria();
             var con = cri.Conditions.New();
             con.FieldName = "DocEntry";
@@ -264,15 +266,14 @@ namespace MagicBox.BusinessLogic
             var result = parser.Search<IReport>(cri);
             if (result.ResultFlag)
             {
-                if (result.BusinessObjects.Count <= 0)
-                    throw new Exception("此报表不存在，请联系系统管理员！");
-                ReportContent = result.BusinessObjects.FirstOrDefault().ReportContent;
+                if (result.BusinessObjects.Count <= 0) throw new Exception("此报表不存在，请联系系统管理员！");
+                report = result.BusinessObjects.FirstOrDefault();
             }
             else
             {
                 throw new Exception("获取报表内容时错误：" + result.ResultMessage);
             }
-            return ReportContent;
+            return report;
         }
 
         /// <summary>
@@ -462,12 +463,12 @@ namespace MagicBox.BusinessLogic
                 //把JSON字符串转换成报表参数
                 var reportParameter = JsonConvert.DeserializeObject<ReportSetting>(request.Parameter.ToString());
                 //获取报表内容
-                var SQL = GetReportContent(reportParameter.ReportId);
-                if (SQL == null) return null;
+                var report = GetReportObject(reportParameter.ReportId);
+                if (report.ReportContent == null) return null;
                 //分支
                 var branchId = UserManager.GetUser(CurrentUserId).CompanyId;
                 //获取报表数据
-                var table = ReportData(SQL, reportParameter.ReportParameters, CurrentUserId, branchId, Organization);
+                var table = ReportData(report.ReportContent, reportParameter.ReportParameters, CurrentUserId, branchId, Organization);
 
                 return ConvertToReportResult(table, request);
             }
@@ -491,14 +492,68 @@ namespace MagicBox.BusinessLogic
                 var reportParameter = JsonConvert.DeserializeObject<ReportSetting>(request.Parameter.ToString());
 
                 //报表内容
-                var SQL = GetReportContent(reportParameter.ReportId);
-                if (SQL == null) return null;
+                var report = GetReportObject(reportParameter.ReportId);
+                if (report.ReportContent == null) return null;
                 //分支
                 var branchId = UserManager.GetUser(CurrentUserId).OrganizationCode;
                 //数据
-                var table = ReportData(SQL, reportParameter.ReportParameters, CurrentUserId, branchId);
-                //生成Excel
-                var stream = MagicBox.Common.Export.Excel.ExportToStream(table);
+                var table = ReportData(report.ReportContent, reportParameter.ReportParameters, CurrentUserId, branchId);
+                MemoryStream stream = null;
+                if (string.IsNullOrEmpty(report.TemplateFilePath))
+                {
+                    //生成Excel
+                    stream = MagicBox.Common.Export.Excel.ExportToStream(table);
+                }
+                else
+                {
+                    var filePath = urlconvertor(report.TemplateFilePath);
+
+                    stream = new MemoryStream();
+                    using (var fs = new FileStream(filePath, FileMode.Open))
+                    {
+                        var buffer = new byte[fs.Length];
+                        var result = fs.Read(buffer, 0, Convert.ToInt32(fs.Length));
+                        stream.Write(buffer, 0, buffer.Length);
+                    }
+                    /*
+                    //按模板格式导出
+                    using (var excelDoc = SpreadsheetDocument.Open(stream, true))
+                    {
+                        var sheets = excelDoc.WorkbookPart.Workbook.Descendants<Sheet>().ToList();
+                        UInt32 rowIndex = 0;
+                        foreach (var sheet in sheets)
+                        {
+                            var wsp = (WorksheetPart)excelDoc.WorkbookPart.GetPartById(sheet.Id);
+                            var wsheet = wsp.Worksheet;
+                            foreach (var row in wsheet.Descendants<Row>())
+                            {
+                                rowIndex = row.RowIndex;
+                                var cell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+
+                                var AColumn = GetCellValue(excelDoc.WorkbookPart, cell);
+                                if (string.IsNullOrEmpty(AColumn) == false) continue;
+
+                                var ocellA = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                                SetCellValue(ocellA, "/");
+
+                            }
+                            foreach (var row in table.Rows)
+                            {
+                                var newrow = new Row();
+                                newrow.RowIndex = (UInt32)rowIndex + 1;//第一行，第二行为标题行
+
+                                sheet.AppendChild(newrow);
+                                foreach (DataColumn col in table.Columns)
+                                {
+                                    var cell = newrow.Descendants<Cell>().Where(c => c.CellReference == "A" + newrow.RowIndex).FirstOrDefault(); ;
+                                    SetCellValue(cell, row[col]);
+                                }
+                            }
+                        }
+                        excelDoc.WorkbookPart.Workbook.Save();
+                    }
+                    */
+                }
                 return stream;
             }
             catch (Exception ex)
@@ -506,6 +561,76 @@ namespace MagicBox.BusinessLogic
                 throw ex;
             }
         }
+
+        private string urlconvertor(string imagesurl1)
+        {
+            string tmpRootDir = System.Web.HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
+            string imagesurl2 = tmpRootDir + imagesurl1; //转换成相对路径
+            imagesurl2 = imagesurl2.Replace(@"/", @"\");
+            return imagesurl2;
+        }
+
+        /// <summary>
+        /// 获取单元格的值
+        /// </summary>
+        /// <param name="wbPart"></param>
+        /// <param name="theCell"></param>
+        /// <returns></returns>
+        internal static string GetCellValue(WorkbookPart wbPart, Cell theCell)
+        {
+            if (theCell == null) return null;
+            string value = theCell.InnerText;
+            if (theCell.DataType != null)
+            {
+                switch (theCell.DataType.Value)
+                {
+                    case CellValues.SharedString:
+                        var stringTable = wbPart.GetPartsOfType<SharedStringTablePart>().FirstOrDefault();
+                        if (stringTable != null)
+                        {
+                            value = stringTable.SharedStringTable.
+                              ElementAt(int.Parse(value)).InnerText;
+                        }
+                        break;
+                    case CellValues.Date:
+                        value = theCell.InnerText;
+                        value = DateTime.FromOADate((double.Parse(value))).ToString("yyyy-MM-dd HH:mm:ss.fff");
+                        break;
+                    case CellValues.Number:
+                        value = theCell.InnerText;
+                        break;
+                    case CellValues.String:
+                        value = theCell.InnerText;
+                        break;
+                    case CellValues.Boolean:
+                        switch (value)
+                        {
+                            case "0":
+                                value = "FALSE";
+                                break;
+                            default:
+                                value = "TRUE";
+                                break;
+                        }
+                        break;
+                }
+            }
+            return value;
+        }
+
+
+        /// <summary>
+        /// 获取单元格的值
+        /// </summary>
+        /// <param name="wbPart"></param>
+        /// <param name="theCell"></param>
+        /// <returns></returns>
+        internal static void SetCellValue(Cell theCell, object value)
+        {
+            theCell.CellValue = new CellValue(value);
+        }
+
+
         /// <summary>
         /// 根据报表参数 展示可选择表
         /// </summary>

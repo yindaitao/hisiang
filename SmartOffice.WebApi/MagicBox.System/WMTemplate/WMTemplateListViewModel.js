@@ -3,32 +3,33 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        PrintReportModel: "Views/Models/PrintReportModel",
-        PrintReportViewModel: "Views/PrintReport/PrintReportViewModel"
+        WMTemplateModel: "MagicBox.System/Models/WMTemplateModel",
+        WMTemplateViewModel: "MagicBox.System/WMTemplate/WMTemplateViewModel"
     }
 });
-define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
-    function (Enumerator, PrintReportModel, PrintReportViewModel) {
-        var PrintReportListViewModel = function (app, options) {
+define(['Enumerator', 'WMTemplateModel', 'WMTemplateViewModel'],
+    function (Enumerator, WMTemplateModel, WMTemplateViewModel) {
+        var WMTemplateListViewModel = function (app, options) {
             var self = this;
 
             //模块信息
-            self.myName = "PrintReportListInfo";
+            self.myName = "WMTemplateListInfo";
 
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var myModel = new PrintReportModel();
+            var myModel = new WMTemplateModel();
 
             //列表
-            self.PrintReportGridView = new MagicBox.GridView();
+            self.WMTemplateGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.PrintTemplateList = ko.observableArray();
+            self.WMTemplateList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [];
+            self.Conditions = [
+            ];
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -38,7 +39,7 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
                 try {
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.PrintReportGridView.loading();
+                        var State = self.WMTemplateGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -46,16 +47,16 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
                     });
 
                     //gridView 初始化
-                    self.PrintReportGridView.initializer({
-                        objectName: "PrintReportGridView",
+                    self.WMTemplateGridView.initializer({
+                        objectName: "WMTemplateGridView",
                         tableId: self.modelId + "-gridview"
                     });
 
                     //gridView 加载数据
-                    self.PrintReportGridView.dataLoading({
-                        url: "api/PrintReport/GetRecords",
-                        model: myModel.PrintReport,
-                        models: self.PrintTemplateList,
+                    self.WMTemplateGridView.dataLoading({
+                        url: "api/WMTemplate/GetRecords",
+                        model: myModel.WMTemplate,
+                        models: self.WMTemplateList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions
@@ -74,13 +75,13 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
                     var args = {
                         app: app,
                         Method: "New",
-                        BusinessObjectName: "PrintReport",
-                        BusinessObjectType: PrintReportViewModel,
-                        html: "Views/PrintReport/PrintReport.html",
-                        Models: self.PrintTemplateList,
+                        BusinessObjectName: "WMTemplate",
+                        BusinessObjectType: WMTemplateViewModel,
+                        html: "MagicBox.System/WMTemplate/WMTemplate.html",
+                        Models: self.WMTemplateList,
                         baseObject: null,
                         callback: function () {
-                            self.PrintReportGridView.refresh();
+                            self.WMTemplateGridView.refresh();
                         }
                     };
                     Common.Utilities.show(args);
@@ -102,10 +103,10 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
                     }
 
                     //gridView 加载数据
-                    self.PrintReportGridView.dataLoading({
-                        url: "api/PrintReport/GetRecords",
-                        model: myModel.PrintReport,
-                        models: self.PrintTemplateList,
+                    self.WMTemplateGridView.dataLoading({
+                        url: "api/WMTemplate/GetRecords",
+                        model: myModel.WMTemplate,
+                        models: self.WMTemplateList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions
@@ -121,10 +122,10 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
-                    self.PrintReportGridView.dataLoading({
-                        url: "api/PrintReport/GetRecords",
-                        model: myModel.PrintReport,
-                        models: self.PrintTemplateList,
+                    self.WMTemplateGridView.dataLoading({
+                        url: "api/WMTemplate/GetRecords",
+                        model: myModel.WMTemplate,
+                        models: self.WMTemplateList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions
@@ -138,7 +139,7 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
             //导出
             self.exportEvent = function () {
                 try {
-                    var data = ko.toJS(self.PrintTemplateList());
+                    var data = ko.toJS(self.WMTemplateList());
                     Common.Utilities.downloadForJS(data);
                 } catch (e) {
                     app.message(e);
@@ -153,12 +154,12 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
                 if (self.isSave()) {
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                         if (result) {
-                            app.PrintTemplateListClose()(args);
+                            app.WMTemplateListClose()(args);
                         }
                     });
                 }
                 else {
-                    app.PrintTemplateListClose(args);
+                    app.WMTemplateListClose(args);
                 }
             };
 
@@ -169,10 +170,10 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
                     var args = {
                         app: app,
                         Method: "Search",
-                        BusinessObjectName: "PrintReport",
-                        BusinessObjectType: PrintReportViewModel,
-                        html: "Views/PrintReport/PrintReport.html",
-                        Models: self.PrintTemplateList,
+                        BusinessObjectName: "WMTemplate",
+                        BusinessObjectType: WMTemplateViewModel,
+                        html: "MagicBox.System/WMTemplate/WMTemplate.html",
+                        Models: self.WMTemplateList,
                         baseObject: line
                     };
                     Common.Utilities.show(args);
@@ -182,5 +183,5 @@ define(['Enumerator', 'PrintReportModel', 'PrintReportViewModel'],
             };
 
         };
-        return PrintReportListViewModel;
+        return WMTemplateListViewModel;
     });

@@ -3,11 +3,12 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        ReportModel: "MagicBox.System/Models/ReportModel"
+        ReportModel: "MagicBox.System/Models/ReportModel",
+        ReportParameterEditor: "/MagicBox.System/ReportManager/ReportParameterEditor"
     },
 });
-define(['Enumerator', 'ReportModel'],
-    function (Enumerator, ReportModel) {
+define(['Enumerator', 'ReportModel', 'ReportParameterEditor'],
+    function (Enumerator, ReportModel, ReportParameterEditor) {
         var reportEditor = function (app, options) {
             var self = this;
 
@@ -144,7 +145,9 @@ define(['Enumerator', 'ReportModel'],
                     app.loading(true);
                     Common.Utilities.ajax("api/ReportViewer/Save", JSON.stringify(reportObject), function (response) {
                         Common.Utilities.InitNewObject(myModel.Report, response.data, self.Report);
-                        app.message("successfully");
+                        toastr.success('保存成功!');
+                        app.loading(false);
+                        self.isSave(false);
                     }, function (error) {
                         app.message(error);
                     });
@@ -159,12 +162,13 @@ define(['Enumerator', 'ReportModel'],
                     //debugger
                     var args = {
                         app: app,
+                        modelForm: true,
                         Method: "Open",
                         BusinessObjectName: "ReportParameterEditor",
-                        BusinessObjectType: requirejs("ReportParameterEditor"),
+                        BusinessObjectType: ReportParameterEditor,
                         html: "MagicBox.System/ReportManager/ReportParameterEditor.html",
                         Models: null,
-                        baseObject: menu,
+                        baseObject: menu
                     };
 
                     Common.Utilities.show(args);

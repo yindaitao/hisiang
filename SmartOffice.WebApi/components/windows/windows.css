@@ -101,6 +101,8 @@
     cursor: pointer;
     background: 0 0;
     border: 0;
+    margin-top: 3px;
+    margin-right: 5px;
 }
 
 .viewform-title {

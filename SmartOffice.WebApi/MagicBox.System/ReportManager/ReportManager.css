@@ -9,3 +9,7 @@
 .ReportEditor-frame {
     width: 800px;
 }
+
+.ReportParameterEditor-gridview {
+    height: 200px;
+}
