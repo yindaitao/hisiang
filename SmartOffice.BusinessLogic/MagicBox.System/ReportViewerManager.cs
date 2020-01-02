@@ -575,6 +575,7 @@ namespace MagicBox.BusinessLogic
             }
         }
 
+        #region excel
         private string urlconvertor(string imagesurl1)
         {
             string tmpRootDir = System.Web.HttpContext.Current.Server.MapPath(System.Web.HttpContext.Current.Request.ApplicationPath.ToString());//获取程序根目录
@@ -685,7 +686,6 @@ namespace MagicBox.BusinessLogic
             return value;
         }
 
-
         /// <summary>
         /// 获取单元格的值
         /// </summary>
@@ -698,7 +698,7 @@ namespace MagicBox.BusinessLogic
             if (value != null) cellValue = value.ToString();
             theCell.CellValue = new CellValue(cellValue);
         }
-
+        #endregion
 
         /// <summary>
         /// 根据报表参数 展示可选择表
