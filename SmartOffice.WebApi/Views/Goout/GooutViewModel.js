@@ -97,10 +97,10 @@ define(['Enumerator', 'GooutModel'],
                             console.log("^&*&(^%^#@!@#$%^&*()(*&^%$#@!@#$%^&");
                             console.log(self.Goout.GooutHoursText());
                             console.log(self.Goout.UIStatus());
-                            if (!Common.Utilities.isEmpty(self.Goout.EndDate()) && !Common.Utilities.isEmpty(self.Goout.BeginDate()) && self.Goout.Hours() === 0) {
+                            if (!Common.Utilities.isEmpty(self.Goout.EndDate()) && !Common.Utilities.isEmpty(self.Goout.BeginDate())) {
                                 var endTime = self.Goout.EndDate();
                                 var startTime = self.Goout.BeginDate();
-                                if (self.Goout.GooutHoursText() === 'Hour') {
+                                if (self.Goout.GooutHoursText() === 'Hour' && self.Goout.UIStatus() === 'New') {
                                     if (endTime.slice(0, 4) === startTime.slice(0, 4)) {
                                         if (endTime.slice(5, 7) === startTime.slice(5, 7)) {
                                             if (endTime.slice(8, 10) === startTime.slice(8, 10)) {
