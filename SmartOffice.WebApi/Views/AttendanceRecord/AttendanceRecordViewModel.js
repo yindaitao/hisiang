@@ -84,8 +84,6 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
 
                     //获取模板下载路径
                     Common.Utilities.ajax("api/AttendanceRecord/GetImportTemplatePath", {}, function (response) {
-                        console.log("模板路径");
-                        console.log(response);
                         self.ImportTemplatePath(response);
                     }, function (error) {
 
@@ -212,8 +210,6 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         { FieldName: "SelectOrgType", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgType(), Relationship: "AND" },
                         { FieldName: "SelectDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
                     ];
-                    console.log(fieldValue);
-                    console.log(columnName);
                     if (!Common.Utilities.isEmpty(fieldValue)) {
                         if (Common.Utilities.isEmpty(columnName.Code)) {
                             app.message("请选择查询依据的字段名称");
@@ -288,6 +284,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                             Common.Utilities.ajax("api/AttendanceRecord/CloseDocStatus", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate() }), function (response) {
                                 if (response.RecordCount > 0) {
                                     toastr.success("存档成功");
+                                    self.AttendanceRecordGridView.refresh();
                                 }
                             }, function (error) {
                                 app.message(error);
@@ -333,8 +330,6 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
 
                 //单项发送确认
                 self.SendOneOption = function (item) {
-                    console.log("看下参数数据");
-                    console.log(item);
                     app.message("确认第" + parseInt(item.SendCount() + 1) + "次发送" + item.UserName() + "【" + item.ARDate() + "月份】的考勤数据?", "YesNo", function (result) {
                         if (result) {
                             app.loading(true);
@@ -384,6 +379,25 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                     });
                 };
 
+                //按月批量删除
+                self.DelateByMonth = function () {
+                    if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectDate())) {
+                        toastr.error("请选择月份");
+                        return false;
+                    }
+                    app.message("确认要批量删除【" + self.AttendanceRecord.SelectDate() + "月份】的考勤数据？", "YesNo", function (result) {
+                        if (result) {
+                            Common.Utilities.ajax("api/AttendanceRecord/DelateByMonth", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate() }), function (response) {
+                                if (response.RecordCount > 0) {
+                                    toastr.success("批量删除成功");
+                                    self.AttendanceRecordGridView.refresh();
+                                }
+                            }, function (error) {
+                                app.message(error);
+                            });
+                        }
+                    });
+                };
             }
 
             //漏斗事件
@@ -428,7 +442,6 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                                         var thisSelf = this;
                                         var element = $(treeId + ".tree .selectedItem");
                                         var line = ko.dataFor(element[0]);
-                                        console.log(line);
 
                                         obj.SelectOrgCode(line.code());
                                         obj.SelectOrgName(line.name());
@@ -468,7 +481,12 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
             //导入成功事件
             {
                 self.ImportSuccessEvent = function (file, value) {
-                    console.log("33333333333333333");
+                    if (file.RecordCount > 0) {
+                        toastr.success("导入成功");
+                        self.AttendanceRecordGridView.refresh();
+                    } else {
+                        toastr.error(file.data);
+                    }
                 };
             }
 
