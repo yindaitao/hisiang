@@ -102,11 +102,6 @@ namespace SmartOffice.Models
         System.String  Country { get; set; }
         
         /// <summary>
-        /// 是否参与考勤
-        /// </summary>
-        Enumerator.emYesOrNo  IsJoinAttendance { get; set; }
-        
-        /// <summary>
         /// 性别
         /// </summary>
         Enumerator.emSex?  Sex { get; set; }
