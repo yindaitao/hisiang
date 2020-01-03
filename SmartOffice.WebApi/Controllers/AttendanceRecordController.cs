@@ -63,8 +63,8 @@ namespace SmartOffice.Controllers
                         rawFileName = file.OldFileName,
                         newFileName = fileInfo.Name
                     });
-                    var manager = new ReimbursementRequestManager();
-                    var list = "上传成功了";// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
+                    var manager = new AttendanceRecordManager();
+                    var list = manager.ParserExcelData(fileInfo.FullName, CurrentUserId);// new List<AttendanceRecord>();// manager.GetFullUserInfo(fileInfo.FullName);
                     return new WebApiResponse()
                     {
                         RecordCount = 1,
@@ -220,6 +220,26 @@ namespace SmartOffice.Controllers
             {
                 var manager = new AttendanceRecordManager();
                 return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 批量删除
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/DelateByMonth")]
+        public WebApiResponse DelateByMonth(AttendanceRecord Entity)
+        {
+            try
+            {
+                var manager = new AttendanceRecordManager();
+                return manager.DelateByMonth(Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
