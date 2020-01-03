@@ -221,12 +221,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 月份
         /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "InvDate", DbType = typeof(DateTime))]
-        public System.DateTime? InvDate
+        [PropertyMapping(FieldName = "InvDate", DbType = typeof(String))]
+        public System.String InvDate
         {
-            get { return this.GetPropertyValue<System.DateTime?>("InvDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("InvDate", value); }
+            get { return this.GetPropertyValue<System.String>("InvDate"); }
+            set { this.SetPropertyValue<System.String>("InvDate", value); }
         }
 
         /// <summary>

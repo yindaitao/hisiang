@@ -154,7 +154,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 月份
         /// </summary>
-        System.DateTime? InvDate { get; set; }
+        System.String InvDate { get; set; }
 
         /// <summary>
         /// 所属公司Id
