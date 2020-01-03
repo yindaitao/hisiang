@@ -285,6 +285,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.SalaryDate((new Date()).format("yyyy-MM"));
 
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
@@ -342,11 +343,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     return false;
                                 }
                             }
-                            if (self.ReimbursementRequest.CostTypeType() === "Salary") {
-                                if (Common.Utilities.isEmpty(self.ReimbursementRequest.SalaryDate())) {
-                                    app.message("请选择薪资月份");
-                                    return false;
-                                }
+                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.SalaryDate())) {
+                                app.message("请选择月份");
+                                return false;
                             }
                             if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvCompanyId())) {
                                 app.message("请选择所属分公司");
