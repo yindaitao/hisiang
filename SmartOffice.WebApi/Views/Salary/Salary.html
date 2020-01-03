@@ -14,11 +14,25 @@
                 <div class="viewform-body">
                     <div class="Salary">
                         <div class="row">
-                            <div class="col-sm-4">
-                                <div class="col-sm-3">
-                                    <label class="control-label">请选择日期</label>
+                            <div class="col-sm-5">
+                                <div class="col-sm-2">
+                                    <label class="control-label">薪酬方案</label>
                                 </div>
-                                <div class="col-sm-6">
+                                <div class="col-sm-8">
+                                    <select class="form-control input-xs"
+                                            data-bind="options:solutionList,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:currentSolutionId,
+                                                                optionsCaption:'请选择',
+                                                                event: {change: selectSolutionChangedEvent.bind(currentSolutionId(),currentSolutionId)}" >
+                                        </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <div class="col-sm-5">
+                                    <label class="control-label">薪酬月份</label>
+                                </div>
+                                <div class="col-sm-7">
                                     <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
                                                                                  ,bindField:currentYearMonth
                                                                                  ,bindSelectType:'Month'
@@ -32,7 +46,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryCalculateEvent">薪资计算</button>
                                 <!-- /ko -->
                             </div>
-                            <div class="col-sm-7 text-right">
+                            <div class="col-sm-4 text-right">
                                 <!--ko if:SalaryStatus.Canceled()==='No'-->
                                 <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Pending'-->
                                 <span class="label label-info label-tag-lg">审批中</span>

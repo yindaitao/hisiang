@@ -515,6 +515,15 @@ namespace SmartOffice.BusinessLogic
             rEntity.RExtraWorkMeal = string.IsNullOrEmpty(ret.Rows[0]["周末加班费用"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["周末加班费用"].ToString());
             rEntity.SickLeave = string.IsNullOrEmpty(ret.Rows[0]["病假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["病假"].ToString());
             rEntity.StandardAttendanceCount = string.IsNullOrEmpty(ret.Rows[0]["应出勤天数"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["应出勤天数"].ToString());
+            rEntity.SumNianJia = string.IsNullOrEmpty(ret.Rows[0]["年假总数"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["年假总数"].ToString());
+            rEntity.SumDaiXinBingJia = string.IsNullOrEmpty(ret.Rows[0]["带薪病假总数"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["带薪病假总数"].ToString());
+            rEntity.SumQinQingJia = string.IsNullOrEmpty(ret.Rows[0]["亲情假总数"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["亲情假总数"].ToString());
+            rEntity.LastNianJia = string.IsNullOrEmpty(ret.Rows[0]["年假剩余"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["年假剩余"].ToString());
+            rEntity.LastDaiXinBingJia = string.IsNullOrEmpty(ret.Rows[0]["带薪病假剩余"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["带薪病假剩余"].ToString());
+            rEntity.LastQinQingJia = string.IsNullOrEmpty(ret.Rows[0]["亲情假剩余"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["亲情假剩余"].ToString());
+            rEntity.UseNianJia = string.IsNullOrEmpty(ret.Rows[0]["请年假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["请年假"].ToString());
+            rEntity.UseDaiXinBingJia = string.IsNullOrEmpty(ret.Rows[0]["请带薪病假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["请带薪病假"].ToString());
+            rEntity.UseQinQingJia = string.IsNullOrEmpty(ret.Rows[0]["请亲情假"].ToString()) ? 0 : Convert.ToDecimal(ret.Rows[0]["请亲情假"].ToString());
             #endregion
             return new WebApiResponse() { RecordCount = 1, data = rEntity };
         }
@@ -823,6 +832,15 @@ namespace SmartOffice.BusinessLogic
         /// 餐补次数合计(次数)
         /// </summary>
         public decimal? MealsTotal { get; set; }
+        public decimal? SumNianJia { get; set; }
+        public decimal? SumDaiXinBingJia { get; set; }
+        public decimal? SumQinQingJia { get; set; }
+        public decimal? LastNianJia { get; set; }
+        public decimal? LastDaiXinBingJia { get; set; }
+        public decimal? LastQinQingJia { get; set; }
+        public decimal? UseNianJia { get; set; }
+        public decimal? UseDaiXinBingJia { get; set; }
+        public decimal? UseQinQingJia { get; set; }
     }
     #endregion
 }
