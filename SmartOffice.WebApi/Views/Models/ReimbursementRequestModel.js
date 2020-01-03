@@ -1265,6 +1265,21 @@ define([], function () {
                 }
             }, self.Remarks);
 
+            //月份
+            self.InvDate = ko.observable(entity.InvDate);
+            self.InvDate.subscribe(function (oldValue) {
+                //todo
+            }, self.InvDate, "beforeChange");
+            self.InvDate.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.InvDate);
+
             //审批次数
             self.ApprovalCount = ko.observable(entity.ApprovalCount);
             self.ApprovalCount.subscribe(function (oldValue) {

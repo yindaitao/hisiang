@@ -165,6 +165,7 @@ namespace SmartOffice.BusinessLogic
                     requestEntity.Attachments = Entity.Attachments;
                     requestEntity.FinalState = Enumerator.emFinalState.Finish;
                     requestEntity.PayDate = Entity.PayDate;
+                    requestEntity.InvDate = Entity.InvDate;
                     #region 使用备用金
                     if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
                     {

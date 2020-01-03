@@ -1,5 +1,6 @@
 ALTER PROC [dbo].[SP_SalaryCalculate]
 	@CompanyId nvarchar(50),
+	@SolutionId nvarchar(50),
 	@YearMonth nvarchar(7)
 As
 Begin
@@ -106,16 +107,17 @@ Begin
 
 		--薪资状态表
 		Insert Into SalaryStatus (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Approve,ApproveStatus,ApproveComments,ApproveNoteEntry,Remarks,[Year],[Month])
-			Values ((select Count(*) from SalaryStatus),(select Count(*) from SalaryStatus),'SalaryStatus',-1,GetDate(),null,null,1,@CompanyId,'N','N','O','N',null,null,null,null,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2))
+			Values ((select MAX(DocEntry) + 1 from SalaryStatus),(select MAX(DocEntry) + 1 from SalaryStatus),'SalaryStatus',-1,GetDate(),null,null,1,@CompanyId,'N','N','O','N',null,null,null,null,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2))
 
 		--获取需要发薪水的人员（在职，已离职，临时）
 		Insert Into Salary (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Remarks,[Year],[Month],EmployeeId)
-			Select ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocEntry
-				,ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocNum
+			Select ROW_NUMBER() over(order by T0.employeeId) + (Select Max(DocEntry) + 1 From Salary) DocEntry
+				,ROW_NUMBER() over(order by T0.employeeId) + (Select Max(DocEntry) + 1 From Salary) DocNum
 				,'Salary',-1,getdate(),null,null,1,T0.CompanyId,'N','N','O',null
 				,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2),T0.EmployeeId
 			From Employee T0
-			Where T0.Activated = 'Y' And T0.CompanyId = @CompanyId
+				INNER JOIN [SalarySolutionLine] T1 On T0.EmployeeId = T1.EmployeeId
+			Where T0.Activated = 'Y' And T1.DocEntry = @SolutionId And T0.CompanyId = @CompanyId
 				And (T0.TermDate >= @StartDate Or ISNULL(T0.TermDate,'') = '') 	
 
 		Insert Into SalaryLine (DocEntry,LineNum,ObjType,VisOrder,[Version],Remarks,LineStatus,Closed,Canceled,FieldCode,FieldName,[Value])
@@ -123,6 +125,7 @@ Begin
 				,ROW_NUMBER() Over(partition by T0.DocEntry Order by T1.VisOrder),1,null,'O','N','N',T1.FieldCode,T1.FieldName,0
 			From Salary T0,SalaryItem T1
 			Where T0.CompanyId = @CompanyId And T1.CompanyId = @CompanyId
+				And T1.BaseEntry = @SolutionId
 				And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
 			Order by T0.DocEntry,T1.VisOrder
 	
@@ -135,7 +138,7 @@ Begin
 		From Salary T0
 			LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
 			LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode
-		Where T0.CompanyId = @CompanyId 
+		Where T0.CompanyId = @CompanyId And T2.BaseEntry = @SolutionId
 			And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
 			And t2.SalaryItemType = '7'
 
@@ -152,15 +155,14 @@ Begin
 			LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
 			LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode
 			LEFT JOIN EmployeeSalary T4 On T0.EmployeeId = T4.EmployeeId And T2.Value = T4.SBICode
-		Where T0.CompanyId = @CompanyId 
+		Where T0.CompanyId = @CompanyId And T2.BaseEntry = @SolutionId
 			And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
 			And t2.SalaryItemType = '2'
 
 	
 		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 5
 		------------------------------------------------------------------------------------------
-		print '3 记件/记时数据'
-
+		
 	
 		------------------------------------------------------------------------------------------
 		Insert Into #RunLog (RowId,Content,StartDate) Values (6,N'获取上月结存数据',GETDATE())
@@ -177,12 +179,12 @@ Begin
 						From Salary T0
 							LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
 							LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode
-						Where T0.CompanyId = @CompanyId 
+						Where T0.CompanyId = @CompanyId And T2.BaseEntry = @SolutionId
 							And T0.[YEAR] =SUBSTRING(@ProivousMonth,0,5) And T0.[Month] = SUBSTRING(@ProivousMonth,6,2)
 							And t2.SalaryItemType = '4'
 
 						) T3 On T0.CompanyId = T3.CompanyId And T0.EmployeeId = T3.EmployeeId And T1.FieldCode = T3.FieldCode
-		Where T0.CompanyId = @CompanyId 
+		Where T0.CompanyId = @CompanyId  And T2.BaseEntry = @SolutionId
 			And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
 			And t2.SalaryItemType = '4'
 	
@@ -198,7 +200,7 @@ Begin
 		Declare Attendance Cursor For 
 			Select FieldCode,Value 
 			From SalaryItem T0
-			Where T0.CompanyId = @CompanyId And T0.SalaryItemType = '5'
+			Where T0.CompanyId = @CompanyId And T0.BaseEntry = @SolutionId And T0.SalaryItemType = '5'
 		Open Attendance
 		Fetch Next From Attendance Into @FieldCode,@value
 		While @@FETCH_STATUS = 0 
@@ -214,7 +216,7 @@ Begin
 						From Salary T0
 							LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
 							LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode
-						Where T0.CompanyId = '''+@CompanyId+''' And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
+						Where T0.CompanyId = '''+@CompanyId+''' And T2.BaseEntry = '''+@SolutionId+''' And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
 							And T2.[SalaryItemType] = ''5'' And T2.FieldCode = '''+ @FieldCode +'''
 						'
 			--print @SQL
@@ -250,7 +252,7 @@ Begin
 							From Salary T0
 								LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
 								LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode
-							Where T0.CompanyId = '''+@CompanyId+''' And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
+							Where T0.CompanyId = '''+@CompanyId+''' And T2.BaseEntry = '''+@SolutionId+''' And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
 						) T0
 					Pivot
 					(
@@ -288,7 +290,7 @@ Begin
 			From Salary T0
 				LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
 				LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode
-			Where T0.CompanyId = @CompanyId And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
+			Where T0.CompanyId = @CompanyId And T2.BaseEntry = @SolutionId And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
 				And T2.SalaryItemType = '6'	
 			Group by T1.FieldCode,T1.FieldName,t2.Value
 		Open FormulaCursor
@@ -405,8 +407,9 @@ End
 
 go 
 
-Alter PROC SP_SalaryShow
+ALTER PROC [dbo].[SP_SalaryShow]
 	@CompanyId nvarchar(50),
+	@SolutionId nvarchar(50),
 	@YearMonth nvarchar(7)
 AS
 BEGIN
@@ -423,7 +426,7 @@ BEGIN
 							LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
 							LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode
 							LEFT JOIN Employee T3 On T0.EmployeeId = T3.EmployeeId
-						Where T0.CompanyId = '''+@CompanyId+''' And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
+						Where T0.CompanyId = '''+@CompanyId+''' And T2.BaseEntry = '''+@SolutionId+''' And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
 					) T0
 				Pivot
 				(
@@ -438,7 +441,7 @@ BEGIN
 		From Salary T0
 			LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
 			LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode
-		Where T0.CompanyId = @CompanyId And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
+		Where T0.CompanyId = @CompanyId And T2.BaseEntry = @SolutionId And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
 			And T2.IsVisible ='Y'
 		group by T1.LineNum,T1.FieldName
 	) T0
@@ -447,7 +450,6 @@ BEGIN
 
 	EXEC(@SQL)
 END
-
 Go
 
 Alter PROC SP_SalaryApproveContent

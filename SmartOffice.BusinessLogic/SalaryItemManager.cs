@@ -22,12 +22,22 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(SalaryItem entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
-
+            var user = UserManager.GetUser(currentUserId, parser);
             var cri = new Criteria();
             var con = cri.Conditions.New();
+            con.FieldName = "CompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = user.CompanyId;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
             con.FieldName = "FieldCode";
             con.Operation = emOperateSymbol.EQUAL;
             con.ConditionValue = entity.FieldCode;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "BaseEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.BaseEntry.ToString();
             if (entity.UIStatus == Enumerator.emUIStatus.Modify)
             {
                 con.Relationship = Relationship.AND;

@@ -285,6 +285,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.InvDate((new Date()).format("yyyy-MM"));
 
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
@@ -341,6 +342,10 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     app.message("请选择费用车辆");
                                     return false;
                                 }
+                            }
+                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvDate())) {
+                                app.message("请选择月份");
+                                return false;
                             }
                             if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvCompanyId())) {
                                 app.message("请选择所属分公司");

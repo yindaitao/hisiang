@@ -150,7 +150,12 @@ namespace SmartOffice.Models
         /// 币种
         /// </summary>
         System.String  Currency { get; set; }
-        
+
+        /// <summary>
+        /// 月份
+        /// </summary>
+        System.DateTime? InvDate { get; set; }
+
         /// <summary>
         /// 所属公司Id
         /// </summary>

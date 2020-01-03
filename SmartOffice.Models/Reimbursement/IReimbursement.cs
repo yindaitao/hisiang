@@ -52,6 +52,11 @@ namespace SmartOffice.Models
         System.String OrganizationName { get; set; }
 
         /// <summary>
+        /// 月份
+        /// </summary>
+        System.DateTime? InvDate { get; set; }
+
+        /// <summary>
         /// 审批次数
         /// </summary>
         System.Int32? ApprovalCount { get; set; }

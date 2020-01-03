@@ -101,17 +101,30 @@
                                                     </div>
                                                 </div>
                                                 <div class="row">
-                                                    <div class="col-sm-2">
-                                                        <label class="control-label">费用类型</label>
-                                                    </div>
-                                                    <div class="col-sm-10">
-                                                        <div class="input-class">
-                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                    <div class="col-md-6">
+                                                        <div class="col-sm-4">
+                                                            <label class="control-label">费用类型</label>
+                                                        </div>
+                                                        <div class="col-sm-8">
+                                                            <div class="input-class">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
                                                                    ,bindField:Reimbursement.CostTypeName
                                                                    ,bindTitle:'费用类型'
                                                                    ,selectEvent:selectCostTypeNameEvent.bind(Reimbursement,Reimbursement,null)
                                                                    ,changedEvent:changeCostTypeNameEvent.bind(Reimbursement,Reimbursement)">
-                                                            </my-inputselectbox>
+                                                                </my-inputselectbox>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="col-sm-4">
+                                                            <label class="control-label">月份</label>
+                                                        </div>
+                                                        <div class="col-sm-8">
+                                                            <div class="input-class">
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox8',
+                                                       bindField:Reimbursement.InvDate,bindTitle:'月份',bindSelectType:'Month'"></my-inputdatebox>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
