@@ -219,14 +219,14 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
-        /// 薪资月份
+        /// 月份
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "SalaryDate", DbType = typeof(DateTime))]
-        public System.DateTime? SalaryDate
+        [PropertyMapping(FieldName = "InvDate", DbType = typeof(DateTime))]
+        public System.DateTime? InvDate
         {
-            get { return this.GetPropertyValue<System.DateTime?>("SalaryDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("SalaryDate", value); }
+            get { return this.GetPropertyValue<System.DateTime?>("InvDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("InvDate", value); }
         }
 
         /// <summary>
