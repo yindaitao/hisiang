@@ -152,9 +152,9 @@ namespace SmartOffice.Models
         System.String  Currency { get; set; }
 
         /// <summary>
-        /// 薪资月份
+        /// 月份
         /// </summary>
-        System.DateTime? SalaryDate { get; set; }
+        System.DateTime? InvDate { get; set; }
 
         /// <summary>
         /// 所属公司Id
