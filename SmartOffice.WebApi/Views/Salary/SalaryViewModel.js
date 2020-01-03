@@ -40,7 +40,14 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
             //有需要保存的数据
             self.isSave = true;
 
+            //选择行
             self.selectedRowCount = ko.observable(-1);
+
+            //薪酬方案列表
+            self.solutionList = ko.observableArray();
+
+            //选择选择的方案
+            self.currentSolutionId = ko.observable();
 
             var flagData = ko.observable(false);
 
@@ -57,7 +64,27 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                         models: self.results
                     });
 
-                    flagData(true);
+                    var criteria = {
+                        type: "Search",
+                        Parameter: {
+                            Conditions: [
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
+                            ]
+                        }
+                    };
+                    Common.Utilities.ajax("api/SalarySolution/GetRecords", JSON.stringify(criteria), function (response) {
+                        if (response.RecordCount >= 1) {
+                            for (var i = 0; i < response.RecordCount; i++) {
+                                var solution = response.data[i];
+                                self.solutionList.push({ Code: solution.DocEntry, Name: solution.SolutionName });
+                            }
+                            self.currentSolutionId(response.data[0]);
+                        }
+                        flagData(true);
+                    }, function (error) {
+                        flagData(false);
+                        app.message(error);
+                    });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
@@ -108,6 +135,11 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                         //获取薪资状态表数据
                         getSalaryStatusData(value);
 
+                        var obj = {
+                            solution: self.currentSolutionId(),
+                            date: value
+                        };
+
                         //获取薪资明细
                         self.fields([]);
                         self.results([]);
@@ -117,9 +149,36 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                             type: "POST",
                             dataType: "json",
                             contentType: "application/json",
-                            data: value
+                            data: JSON.stringify(obj)
                         };
                         self.SalaryGridView.dataLoading(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //选择薪酬方案
+                self.selectSolutionChangedEvent = function (value) {
+                    try {
+                        if (Common.Utilities.isEmpty(self.currentYearMonth()) === false) {
+                            self.fields([]);
+                            self.results([]);
+
+                            var obj = {
+                                solution: self.currentSolutionId(),
+                                date: self.currentYearMonth()
+                            };
+
+                            //报表没有参数
+                            var args = {
+                                url: "api/Salary/SalaryCalculate",
+                                type: "POST",
+                                dataType: "json",
+                                contentType: "application/json",
+                                data: JSON.stringify(obj)
+                            };
+                            self.SalaryGridView.dataLoading(args);
+                        }
                     } catch (e) {
                         app.message(e);
                     }
@@ -128,19 +187,29 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                 //重新计算，刷新
                 self.salaryCalculateEvent = function () {
                     try {
+                        if (Common.Utilities.isEmpty(self.currentSolutionId())) {
+                            app.message("请选择薪酬方案");
+                            return;
+                        }
                         if (Common.Utilities.isEmpty(self.currentYearMonth())) {
                             app.message("请选择计算薪资的月份");
                             return;
                         }
                         self.fields([]);
                         self.results([]);
+
+                        var obj = {
+                            solution: self.currentSolutionId(),
+                            date: self.currentYearMonth()
+                        };
+
                         //报表没有参数
                         var args = {
                             url: "api/Salary/SalaryCalculate",
                             type: "POST",
                             dataType: "json",
                             contentType: "application/json",
-                            data: self.currentYearMonth()
+                            data: JSON.stringify(obj)
                         };
                         self.SalaryGridView.dataLoading(args);
                     } catch (e) {
@@ -186,8 +255,13 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                     try {
                         app.loading(true);
 
+                        var obj = {
+                            solution: self.currentSolutionId(),
+                            date: self.currentYearMonth()
+                        };
+
                         //获取提交内容的系统给出的提示内容
-                        var result = Common.Utilities.ajaxAsync("api/Salary/GetSalaryApproveContent", self.currentYearMonth());
+                        var result = Common.Utilities.ajaxAsync("api/Salary/GetSalaryApproveContent", obj);
                         if (result.RecordCount >= 1) {
                             self.SalaryStatus.Remarks(result.data);
                         }

@@ -69,13 +69,14 @@ namespace SmartOffice.BusinessLogic
         /// 获取工资审核提交的内容
         /// </summary>
         /// <param name="CurrentUserId"></param>
+        /// <param name="Solution"></param>
         /// <param name="YearMonth"></param>
         /// <returns></returns>
-        public WebApiResponse GetSalaryApproveContent(int CurrentUserId, string YearMonth)
+        public WebApiResponse GetSalaryApproveContent(int CurrentUserId, string Solution, string YearMonth)
         {
             var user = UserManager.GetUser(CurrentUserId);
             var parser = new BusinessObjectParser();
-            var content = parser.ExecuteScalar($"EXEC SP_SalaryApproveContent '{user.CompanyId}','{YearMonth}'");
+            var content = parser.ExecuteScalar($"EXEC SP_SalaryApproveContent '{user.CompanyId}','{Solution}','{YearMonth}'");
             if (content == null || string.IsNullOrEmpty(content.ToString()))
             {
                 return new WebApiResponse
@@ -103,11 +104,11 @@ namespace SmartOffice.BusinessLogic
         /// <summary>
         /// 获取薪资数据
         /// 1、判断当前月份是否存在，如果不存在，则提示当前月份未生成薪资数据。
-        /// 2、
         /// </summary>
         /// <param name="CurrentUserId"></param>
-        /// <param name="YearMonht"></param>
-        public ReportResult GetSalaryDetail(int CurrentUserId, string YearMonth)
+        /// <param name="Solution"></param>
+        /// <param name="YearMonth"></param>
+        public ReportResult GetSalaryDetail(int CurrentUserId, string Solution, string YearMonth)
         {
             var user = UserManager.GetUser(CurrentUserId);
             var cri = new Criteria();
@@ -126,7 +127,7 @@ namespace SmartOffice.BusinessLogic
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var salary = result.BusinessObjects.FirstOrDefault();
             if (salary == null) throw new Exception($"【{YearMonth}】未生成薪资数据，请生成薪资数据");
-            var dt = parser.ExecuteDataTable($"EXEC SP_SALARYSHOW '{user.CompanyId}','{YearMonth}'");
+            var dt = parser.ExecuteDataTable($"EXEC SP_SALARYSHOW '{user.CompanyId}','{Solution}','{YearMonth}'");
 
             return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
         }
@@ -137,21 +138,22 @@ namespace SmartOffice.BusinessLogic
         /// 2、判断计件工资数据是否已审核
         /// </summary>
         /// <param name="CurrentUserId"></param>
+        /// <param name="Solution"></param>
         /// <param name="YearMonth"></param>
         /// <returns></returns>
-        public ReportResult SalaryCalculate(int CurrentUserId, string YearMonth)
+        public ReportResult SalaryCalculate(int CurrentUserId, string Solution, string YearMonth)
         {
             var user = UserManager.GetUser(CurrentUserId);
             var parser = new BusinessObjectParser();
             //计算薪资
-            var resultDT = parser.ExecuteDataTable($"EXEC SP_SALARYCALCULATE '{user.CompanyId}','{YearMonth}'");
+            var resultDT = parser.ExecuteDataTable($"EXEC SP_SALARYCALCULATE '{user.CompanyId}','{Solution}','{YearMonth}'");
             if (resultDT.Columns[0].ColumnName == "ErrorNumber")
             {
                 throw new Exception(resultDT.Rows[0]["ErrorMessage"].ToString());
             }
 
             //显示数据
-            var dt = parser.ExecuteDataTable($"EXEC SP_SALARYSHOW '{user.CompanyId}','{YearMonth}'");
+            var dt = parser.ExecuteDataTable($"EXEC SP_SALARYSHOW '{user.CompanyId}','{Solution}','{YearMonth}'");
 
             return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
         }

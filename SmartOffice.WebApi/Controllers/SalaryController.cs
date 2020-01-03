@@ -52,7 +52,8 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new SalaryManager();
-                return manager.GetSalaryDetail(CurrentUserId, request.Parameter.ToString());
+                var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
+                return manager.GetSalaryDetail(CurrentUserId, entity.solution, entity.date);
             }
             catch (Exception ex)
             {
@@ -72,7 +73,8 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new SalaryManager();
-                return manager.SalaryCalculate(CurrentUserId, request.Parameter.ToString());
+                var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
+                return manager.SalaryCalculate(CurrentUserId, entity.solution, entity.date);
             }
             catch (Exception ex)
             {
@@ -106,12 +108,12 @@ namespace SmartOffice.WebApi.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("api/Salary/GetSalaryApproveContent")]
-        public WebApiResponse GetSalaryApproveContent([FromBody]string YearAndMonth)
+        public WebApiResponse GetSalaryApproveContent(SalaryCalculate entity)
         {
             try
             {
                 var manager = new SalaryStatusManager();
-                return manager.GetSalaryApproveContent(CurrentUserId, YearAndMonth);
+                return manager.GetSalaryApproveContent(CurrentUserId, entity.solution, entity.date);
             }
             catch (Exception ex)
             {
@@ -139,5 +141,10 @@ namespace SmartOffice.WebApi.Controllers
             }
         }
 
+    }
+    public class SalaryCalculate
+    {
+        public string solution { get; set; }
+        public string date { get; set; }
     }
 }
