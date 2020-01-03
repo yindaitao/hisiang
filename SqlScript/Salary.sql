@@ -106,12 +106,12 @@ Begin
 
 		--薪资状态表
 		Insert Into SalaryStatus (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Approve,ApproveStatus,ApproveComments,ApproveNoteEntry,Remarks,[Year],[Month])
-			Values ((select Count(*) from SalaryStatus),(select Count(*) from SalaryStatus),'SalaryStatus',-1,GetDate(),null,null,1,@CompanyId,'N','N','O','N',null,null,null,null,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2))
+			Values ((select MAX(DocEntry) + 1 from SalaryStatus),(select MAX(DocEntry) + 1 from SalaryStatus),'SalaryStatus',-1,GetDate(),null,null,1,@CompanyId,'N','N','O','N',null,null,null,null,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2))
 
 		--获取需要发薪水的人员（在职，已离职，临时）
 		Insert Into Salary (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Remarks,[Year],[Month],EmployeeId)
-			Select ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocEntry
-				,ROW_NUMBER() over(order by T0.employeeId) + (Select count(*) From Salary) DocNum
+			Select ROW_NUMBER() over(order by T0.employeeId) + (Select Max(DocEntry) + 1 From Salary) DocEntry
+				,ROW_NUMBER() over(order by T0.employeeId) + (Select Max(DocEntry) + 1 From Salary) DocNum
 				,'Salary',-1,getdate(),null,null,1,T0.CompanyId,'N','N','O',null
 				,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2),T0.EmployeeId
 			From Employee T0
@@ -401,6 +401,7 @@ Begin
 		SELECT ERROR_NUMBER() AS ErrorNumber,ERROR_MESSAGE() AS ErrorMessage;
 	End CATCH
 End
+
 
 
 go 
