@@ -620,6 +620,10 @@ namespace SmartOffice
             [Value("F")]
             [Description("差旅费用")]
             Traffic,
+
+            [Value("A")]
+            [Description("薪资费用")]
+            Salary,
         }
 
         /// <summary>

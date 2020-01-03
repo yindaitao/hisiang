@@ -83,6 +83,7 @@ namespace MagicBox.BusinessLogic
                                     newObj.InvCompanyId = request.InvCompanyId;
                                     newObj.InvOrganizationCode = request.InvOrganizationCode;
                                     newObj.IsDepleteMangement = request.IsDepleteMangement;
+                                    newObj.SalaryDate = request.SalaryDate;
 
                                     foreach (var oldLine in request.ReimbursementRequestLines)
                                     {

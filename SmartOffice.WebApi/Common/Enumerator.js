@@ -203,6 +203,7 @@ var Enumerator = {
         { Code: "BackupCash", Value: "B", Name: "备用金", },
         { Code: "Vehicle", Value: "V", Name: "车辆费用", },
         { Code: "Traffic", Value: "F", Name: "差旅费用", },
+        { Code: "Salary", Value: "A", Name: "薪资费用", },
     ]),
 
     //金额数量管理

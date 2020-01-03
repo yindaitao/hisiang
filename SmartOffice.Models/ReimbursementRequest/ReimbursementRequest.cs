@@ -239,7 +239,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("OrganizationName"); }
             set { this.SetPropertyValue<System.String>("OrganizationName", value); }
         }
-        
+
+        /// <summary>
+        /// 薪资月份
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "SalaryDate", DbType = typeof(DateTime))]
+        public System.DateTime? SalaryDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("SalaryDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("SalaryDate", value); }
+        }
+
         /// <summary>
         /// 备注
         /// </summary>

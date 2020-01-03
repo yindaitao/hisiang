@@ -1265,6 +1265,21 @@ define([], function () {
                 }
             }, self.Remarks);
 
+            //薪资月份
+            self.SalaryDate = ko.observable(entity.SalaryDate);
+            self.SalaryDate.subscribe(function (oldValue) {
+                //todo
+            }, self.SalaryDate, "beforeChange");
+            self.SalaryDate.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.SalaryDate);
+
             //审批次数
             self.ApprovalCount = ko.observable(entity.ApprovalCount);
             self.ApprovalCount.subscribe(function (oldValue) {
