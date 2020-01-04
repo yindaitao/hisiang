@@ -146,7 +146,7 @@ define(['Enumerator', 'SalaryItemModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
- 
+
                         Common.Utilities.ajax("api/SalaryItem/Save", ko.toJSON(self.SalaryItem),
                             //执行成功
                             function (response) {
@@ -188,17 +188,66 @@ define(['Enumerator', 'SalaryItemModel'],
 
                 //上一条
                 self.previousEvent = function () {
+                    try {
+                        var VisOrder = self.SalaryItem.VisOrder() - 1;
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                Conditions: [
+                                    { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalaryItem.SolutionId(), Relationship: "AND" },
+                                    { FieldName: "VisOrder", Operation: "EQUAL", ConditionValue: VisOrder, Relationship: "AND" }
+                                ]
+                            }
+                        };
+                        Common.Utilities.ajax("api/SalaryItem/GetRecords", JSON.stringify(criteria), function (response) {
+                            if (response.RecordCount >= 1) {
+                                Common.Utilities.InitNewObject(myModel.SalaryItem, response.data[0], self.SalaryItem);
 
-                    var docEntry = self.SalaryItem.DocEntry() - 1;
-                    dataloading(docEntry);
+                                options.baseObject["DocEntry"](self.SalaryItem.SolutionId());
+                                options.baseObject["SolutionName"] = function () { return self.SalaryItem.SolutionName(); };
+
+                            }
+                            flagData(true);
+                        }, function (error) {
+                            flagData(false);
+                            app.message(error);
+                        });
+                    }
+                    catch (e) {
+                        app.message(e);
+                    }
                 }
 
                 //下一条
                 self.nextEvent = function () {
+                    try {
+                        var VisOrder = self.SalaryItem.VisOrder() + 1;
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                Conditions: [
+                                    { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalaryItem.SolutionId(), Relationship: "AND" },
+                                    { FieldName: "VisOrder", Operation: "EQUAL", ConditionValue: VisOrder, Relationship: "AND" }
+                                ]
+                            }
+                        };
+                        Common.Utilities.ajax("api/SalaryItem/GetRecords", JSON.stringify(criteria), function (response) {
+                            if (response.RecordCount >= 1) {
+                                Common.Utilities.InitNewObject(myModel.SalaryItem, response.data[0], self.SalaryItem);
 
-                    var docEntry = self.SalaryItem.DocEntry() + 1;
-                    dataloading(docEntry);
+                                options.baseObject["DocEntry"](self.SalaryItem.SolutionId());
+                                options.baseObject["SolutionName"] = function () { return self.SalaryItem.SolutionName(); };
 
+                            }
+                            flagData(true);
+                        }, function (error) {
+                            flagData(false);
+                            app.message(error);
+                        });
+                    }
+                    catch (e) {
+                        app.message(e);
+                    }
                 }
 
             }
