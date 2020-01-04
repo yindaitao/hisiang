@@ -227,7 +227,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("EmployeeName"); }
             set { this.SetPropertyValue<System.String>("EmployeeName", value); }
         }
-        
+
+        /// <summary>
+        /// 方案编码
+        /// </summary>
+        [PropertyMapping(FieldName = "SolutionId", DbType = typeof(Int32))]
+        public System.Int32 SolutionId
+        {
+            get { return this.GetPropertyValue<System.Int32>("SolutionId"); }
+            set { this.SetPropertyValue<System.Int32>("SolutionId", value); }
+        }
+
+        /// <summary>
+        /// 方案名称
+        /// </summary>
+        [PropertyMapping(FieldName = "SolutionName", DbType = typeof(String), IsLink = true, LinkTable = "SalarySolution", ShowField = "SolutionName", LeftField = "SolutionId", RightField = "DocEntry")]
+        public System.String SolutionName
+        {
+            get { return this.GetPropertyValue<System.String>("SolutionName"); }
+            set { this.SetPropertyValue<System.String>("SolutionName", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

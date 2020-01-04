@@ -83,8 +83,8 @@ define(['Enumerator', 'SalaryItemModel'],
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.SalaryItem, response.data[0], self.SalaryItem);
 
-                        options.baseObject["DocEntry"](self.SalaryItem.BaseEntry());
-                        options.baseObject["SolutionName"] = function () { return self.SalaryItem.BaseName(); }
+                        options.baseObject["DocEntry"](self.SalaryItem.SolutionId());
+                        options.baseObject["SolutionName"] = function () { return self.SalaryItem.SolutionName(); };
 
                     }
                     flagData(true);
@@ -121,8 +121,8 @@ define(['Enumerator', 'SalaryItemModel'],
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
-                bindUIModel.BaseEntry(options.baseObject.DocEntry());
-                bindUIModel.BaseName(options.baseObject.SolutionName());
+                bindUIModel.SolutionId(options.baseObject.DocEntry());
+                bindUIModel.SolutionName(options.baseObject.SolutionName());
             };
 
             //事件处理

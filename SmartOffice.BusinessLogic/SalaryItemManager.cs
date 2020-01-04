@@ -35,9 +35,9 @@ namespace SmartOffice.BusinessLogic
             con.ConditionValue = entity.FieldCode;
             con.Relationship = Relationship.AND;
             con = cri.Conditions.New();
-            con.FieldName = "BaseEntry";
+            con.FieldName = "SolutionId";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = entity.BaseEntry.ToString();
+            con.ConditionValue = entity.SolutionId.ToString();
             if (entity.UIStatus == Enumerator.emUIStatus.Modify)
             {
                 con.Relationship = Relationship.AND;

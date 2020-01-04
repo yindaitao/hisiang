@@ -281,11 +281,11 @@ define([], function () {
 			}, self.Remarks);
 			
 			//方案编码
-			self.BaseEntry = ko.observable(entity.BaseEntry);
-			self.BaseEntry.subscribe(function (oldValue) {
+            self.SolutionId = ko.observable(entity.SolutionId);
+            self.SolutionId.subscribe(function (oldValue) {
 				//todo
-			}, self.BaseEntry, "beforeChange");
-			self.BaseEntry.subscribe(function (newValue) {
+            }, self.SolutionId, "beforeChange");
+            self.SolutionId.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -293,14 +293,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BaseEntry);
+            }, self.SolutionId);
 			
 			//方案名称
-			self.BaseName = ko.observable(entity.BaseName);
-			self.BaseName.subscribe(function (oldValue) {
+            self.SolutionName = ko.observable(entity.SolutionName);
+            self.SolutionName.subscribe(function (oldValue) {
 				//todo
-			}, self.BaseName, "beforeChange");
-			self.BaseName.subscribe(function (newValue) {
+            }, self.SolutionName, "beforeChange");
+            self.SolutionName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -308,7 +308,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.BaseName);
+            }, self.SolutionName);
 			
 			//顺序号
 			self.VisOrder = ko.observable(entity.VisOrder);

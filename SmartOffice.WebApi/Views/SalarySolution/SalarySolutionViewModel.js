@@ -97,7 +97,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                                                 data: {
                                                     LoadChildren: "NoLoad",
                                                     Conditions: [
-                                                        { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.SalarySolution.DocEntry() }
+                                                        { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalarySolution.DocEntry() }
                                                     ],
                                                     Sorts: [
                                                         { FieldName: "VisOrder", type: "Ascending" }
