@@ -50,10 +50,20 @@ namespace SmartOffice.Models
         /// 同行人名称
         /// </summary>
         System.String  EmployeeName { get; set; }
-        
+
+        /// <summary>
+        /// 方案编码
+        /// </summary>
+        System.Int32 SolutionId { get; set; }
+
+        /// <summary>
+        /// 方案名称
+        /// </summary>
+        System.String SolutionName { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 工资表-员工集合
         /// </summary>

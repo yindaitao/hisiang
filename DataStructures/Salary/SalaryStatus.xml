@@ -54,6 +54,9 @@
       <Field Name="Year" Description="年度" DbType="nvarchar(4)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="Yes" IsNoNull="Yes"/>
       <Field Name="Month" Description="月份" DbType="nvarchar(2)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="Yes" IsNoNull="Yes"/>
 
+      <Field Name="SolutionId" Description="方案编码" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="SolutionName" Description="方案名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="SalarySolution" ShowField="SolutionName" LeftField="SolutionId"  RightField="DocEntry"/>
+
     </Table>
   </TableStructure>
   <ObjectStructure>

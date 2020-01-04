@@ -191,21 +191,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 方案编码
         /// </summary>
-        [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(Int32))]
-        public System.Int32? BaseEntry
+        [PropertyMapping(FieldName = "SolutionId", DbType = typeof(Int32))]
+        public System.Int32 SolutionId
         {
-            get { return this.GetPropertyValue<System.Int32?>("BaseEntry"); }
-            set { this.SetPropertyValue<System.Int32?>("BaseEntry", value); }
+            get { return this.GetPropertyValue<System.Int32>("SolutionId"); }
+            set { this.SetPropertyValue<System.Int32>("SolutionId", value); }
         }
         
         /// <summary>
         /// 方案名称
         /// </summary>
-        [PropertyMapping(FieldName = "BaseName", DbType = typeof(String), IsLink = true, LinkTable = "SalarySolution", ShowField = "SolutionName", LeftField = "BaseEntry", RightField = "DocEntry")]
-        public System.String BaseName
+        [PropertyMapping(FieldName = "SolutionName", DbType = typeof(String), IsLink = true, LinkTable = "SalarySolution", ShowField = "SolutionName", LeftField = "SolutionId", RightField = "DocEntry")]
+        public System.String SolutionName
         {
-            get { return this.GetPropertyValue<System.String>("BaseName"); }
-            set { this.SetPropertyValue<System.String>("BaseName", value); }
+            get { return this.GetPropertyValue<System.String>("SolutionName"); }
+            set { this.SetPropertyValue<System.String>("SolutionName", value); }
         }
         
         /// <summary>

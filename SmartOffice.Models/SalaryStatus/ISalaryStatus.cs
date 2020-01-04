@@ -40,10 +40,20 @@ namespace SmartOffice.Models
         /// 月份
         /// </summary>
         System.String  Month { get; set; }
-        
+
+        /// <summary>
+        /// 方案编码
+        /// </summary>
+        System.Int32 SolutionId { get; set; }
+
+        /// <summary>
+        /// 方案名称
+        /// </summary>
+        System.String SolutionName { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }
