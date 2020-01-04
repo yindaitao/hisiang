@@ -110,6 +110,44 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     flagData(true);
                                 }
                                 break;
+                            case "CreateNewRequest"://系统数据直接创建新订单
+                                {
+                                    CreateNewObject(myModel.ReimbursementRequest, "", self.ReimbursementRequest);
+                                    self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
+                                    self.ReimbursementRequest.ReimbursementType("Share");
+                                    self.ReimbursementRequest.ShareType("Part");
+                                    self.ReimbursementRequestLineGridView.addRow({
+                                        DocEntry: self.ReimbursementRequest.DocEntry(),
+                                        LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                                        VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                                        Currency: "CNY",
+                                        DocDate: (new Date()).format("yyyy-MM-dd"),
+                                        UIStatus: "New"
+                                    });
+                                    ko.utils.arrayForEach(options.baseObject.Data, function (item, index) {
+                                        var totalAmount = 0;
+                                        for (var _item in item["Data"]) {
+                                            totalAmount += parseFloat(item["Data"][_item]);
+                                        }
+                                        self.ReimbursementRequestLineGridView3.addRow({
+                                            DocEntry: self.ReimbursementRequest.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                            VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
+                                            InvCompanyCode: app.user.company(),
+                                            InvCompanyName: app.user.companyname(),
+                                            DocDate: (new Date()).format("yyyy-MM-dd"),
+                                            Amount: totalAmount,
+                                            Count: 1,
+                                            EmployeeId: item["工号"],
+                                            EmployeeName: item["员工"],
+                                            InvOrganizationCode: item["部门"],
+                                            InvOrganizationName: item["部门名称"],
+                                            UIStatus: "New"
+                                        });
+                                    });
+                                    flagData(true);
+                                }
+                                break;
                             default:// case "Search"://根据单据号加载
                                 {
                                     dataloading();
@@ -775,7 +813,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         console.log("reimbursementRequestDividing.UIStatus() === 'New'");
                                         console.log(self.ReimbursementRequest.ReimbursementRequestDividingLines());
                                     }
-                                    
+
                                 });
                                 self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                             } else {

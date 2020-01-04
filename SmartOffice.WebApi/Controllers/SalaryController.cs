@@ -141,6 +141,25 @@ namespace SmartOffice.WebApi.Controllers
             }
         }
 
+        /// <summary>
+        /// 报表列信息
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [Route("api/Salary/GetTablesFields")]
+        [HttpPost]
+        public WebApiResponse GetTablesFields(WebApiRequest request)
+        {
+            try
+            {
+                return new WebApiResponse() { RecordCount = 1, data = request.Parameter };
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
     }
     public class SalaryCalculate
     {

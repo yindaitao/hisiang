@@ -333,6 +333,98 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
 
             }
 
+            //选择报销计数字段
+            {
+                self.selectFieldsEvent = function (obj, conditions) {
+                    try {
+                        var conds = [];
+                        /*获取表格表头-开始*/
+                        var tds = $("#" + self.modelId + "Form").find(".MagicBox-GridView").find("thead > tr:first > th");
+                        var fields = [{ Code: "", Name: "", emType: "", emName: "" }];
+                        var name;
+                        for (var i = 0; i < tds.length; i++) {
+                            var description = $("#" + self.modelId + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ")").text().trim();
+                            if (description === "#" || description === '') continue;
+                            conds.push({ FieldName: description });
+                        }
+                        /*获取表格表头-结束*/
+                        var args = {
+                            url: "api/Salary/GetTablesFields",
+                            isSingle: false,
+                            title: "请选择报销计数字段",
+                            searchField: "FieldName",
+                            primaryKey: "FieldName",
+                            init: {
+                                fields: [
+                                    { name: "FieldName", description: "项目名称", width: 120 }
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.FieldName = ko.observable(entity.FieldName);
+                            },
+                            searchCriteria: conds,
+                            selectedCallBack: function (selectedData) {
+                                /*打开普通报销-开始*/
+                                //打开原始单据
+                                var AimArrData = []; var RemarksText = "";
+                                ko.utils.arrayForEach(self.results(), function (item, index) {
+                                    let newItem = {};
+                                    ko.utils.arrayForEach(selectedData, function (_item, _index) {
+                                        newItem[_item.FieldName] = item[_item.FieldName];
+                                    });
+                                    var AimTotal = 0;
+                                    RemarksText = "";
+                                    for (var _item in newItem) {
+                                        AimTotal += parseFloat(newItem[_item]);
+                                        RemarksText += _item + ',';
+                                    }
+                                    if (AimTotal > 0) {
+                                        let _newItem = {};
+                                        _newItem["工号"] = item["工号"];
+                                        _newItem["员工"] = item["员工"];
+                                        _newItem["部门"] = item["部门"];
+                                        _newItem["部门名称"] = item["部门名称"];
+                                        _newItem["Data"] = newItem;
+                                        AimArrData.push(_newItem);
+                                    }
+                                });
+
+                                if (AimArrData.length <= 0) {
+                                    toastr.error("没有可分摊数据");
+                                    return false;
+                                }
+                                RemarksText = "【" + self.currentYearMonth() + "】" + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
+                                try {
+                                    app.loading(true);
+                                    var args = {
+                                        app: app,
+                                        Method: "CreateNewRequest",
+                                        BusinessObjectName: 'ReimbursementRequest',
+                                        BusinessObjectType: requirejs('ReimbursementRequestViewModel'),
+                                        html: 'Views/ReimbursementRequest/ReimbursementRequest.html',
+                                        Models: null,
+                                        baseObject: { Data: AimArrData, RemarksText: RemarksText },
+                                        baseFrom: "SalaryList"
+                                    };
+                                    Common.Utilities.show(args);
+                                } catch (e) {
+                                    app.message(e);
+                                }
+                                /*打开普通报销-结束*/
+                            },
+                            noSelectedValueCallBack: function () {
+
+                            }
+                        };
+                        Common.ChooseFormList.show(app, args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+            };
+
             //关闭
             self.closing = function (data, event) {
                 var args = {
