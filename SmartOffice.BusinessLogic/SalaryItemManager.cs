@@ -22,32 +22,35 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse Save(SalaryItem entity, int currentUserId)
         {
             var parser = new BusinessObjectParser();
-            var user = UserManager.GetUser(currentUserId, parser);
-            var cri = new Criteria();
-            var con = cri.Conditions.New();
-            con.FieldName = "CompanyId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = user.CompanyId;
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "FieldCode";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = entity.FieldCode;
-            con.Relationship = Relationship.AND;
-            con = cri.Conditions.New();
-            con.FieldName = "SolutionId";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = entity.SolutionId.ToString();
-            if (entity.UIStatus == Enumerator.emUIStatus.Modify)
+            if (entity.UIStatus != Enumerator.emUIStatus.Delete)
             {
+                var user = UserManager.GetUser(currentUserId, parser);
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "CompanyId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = user.CompanyId;
                 con.Relationship = Relationship.AND;
                 con = cri.Conditions.New();
-                con.FieldName = "DocEntry";
-                con.Operation = emOperateSymbol.NOT_EQUAL;
-                con.ConditionValue = entity.DocEntry;
+                con.FieldName = "FieldCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.FieldCode;
+                con.Relationship = Relationship.AND;
+                con = cri.Conditions.New();
+                con.FieldName = "SolutionId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = entity.SolutionId.ToString();
+                if (entity.UIStatus == Enumerator.emUIStatus.Modify)
+                {
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "DocEntry";
+                    con.Operation = emOperateSymbol.NOT_EQUAL;
+                    con.ConditionValue = entity.DocEntry;
+                }
+                var result = parser.SearchCounter<ISalaryItem>(cri);
+                if (result > 0) throw new Exception($"【{entity.FieldCode}】项目代码在系统中已存在，请更换一个");
             }
-            var result = parser.SearchCounter<ISalaryItem>(cri);
-            if (result > 0) throw new Exception($"【{entity.FieldCode}】项目代码在系统中已存在，请更换一个");
             return base.Save(entity, currentUserId, parser);
         }
     }
