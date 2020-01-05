@@ -28,6 +28,20 @@
           <ValidValue Name="Share" Value="S" Description="分摊类别"/>
         </ValidDataType>
       </Field>
+      <Field Name="Type" Description="费用类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emCostType" Description="费用类型">
+          <ValidValue Name="Person" Value="P" Description="个人费用"/>
+          <ValidValue Name="Share" Value="S" Description="分摊费用"/>
+          <ValidValue Name="Other" Value="O" Description="部门费用"/>
+          <ValidValue Name="Internal" Value="T" Description="内部往来费用"/>
+          <ValidValue Name="BackupCash" Value="B" Description="备用金"/>
+          <ValidValue Name="Vehicle" Value="V" Description="车辆费用"/>
+          <ValidValue Name="Traffic" Value="F" Description="差旅费用"/>
+          <ValidValue Name="Salary" Value="A" Description="薪资费用"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="CompanyId" Description="付费的客户公司Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
     </Table>
   </TableStructure>
   <ObjectStructure>

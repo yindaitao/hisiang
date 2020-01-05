@@ -350,7 +350,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                         /*获取表格表头-结束*/
                         var args = {
                             url: "api/Salary/GetTablesFields",
-                            isSingle: false,
+                            isSingle: true,
                             title: "请选择报销计数字段",
                             searchField: "FieldName",
                             primaryKey: "FieldName",
@@ -369,9 +369,11 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                 /*打开普通报销-开始*/
                                 //打开原始单据
                                 var AimArrData = []; var RemarksText = "";
-                                ko.utils.arrayForEach(self.results(), function (item, index) {
+                                self.results().forEach(function (item, index) {
                                     let newItem = {};
-                                    ko.utils.arrayForEach(selectedData, function (_item, _index) {
+                                    ko.utils.arrayForEach([selectedData], function (_item, _index) {
+                                        console.log("能进来天涯");
+                                        console.log(_item);
                                         newItem[_item.FieldName] = item[_item.FieldName];
                                     });
                                     var AimTotal = 0;
@@ -395,6 +397,46 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                     toastr.error("没有可分摊数据");
                                     return false;
                                 }
+
+                                //加载报销类型数据
+                                var criCT = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: [
+                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                                            { FieldName: "Type", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" }
+                                        ]
+                                    }
+                                };
+                                var responseCostType = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criCT);
+                                if (responseCostType.RecordCount <= 0) {
+                                    toastr.error("无可用报销类型");
+                                    return false;
+                                }
+                                var CTCode = responseCostType.data[0].Code;
+                                var CTName = responseCostType.data[0].Name;
+                                //加载报销明细-费用类型
+                                var criRT = {
+                                    type: "Search",
+                                    Parameter: {
+                                        LoadChildren: "NoLoad",
+                                        Conditions: [
+                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
+                                            { FieldName: "Type", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" }
+                                        ]
+                                    }
+                                };
+                                var responseReimbursementType = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criRT);
+                                if (responseReimbursementType.RecordCount <= 0) {
+                                    toastr.error("无可用费用类型");
+                                    return false;
+                                }
+                                var RTCode = responseReimbursementType.data[0].ReimbursementTypeCode;
+                                var RTName = responseReimbursementType.data[0].ReimbursementTypeName;
+                                var Type = "Salary";
                                 RemarksText = "【" + self.currentYearMonth() + "】" + RemarksText.toString().substr(0, RemarksText.length - 1) + "分摊报销";
                                 try {
                                     app.loading(true);
@@ -405,7 +447,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                         BusinessObjectType: requirejs('ReimbursementRequestViewModel'),
                                         html: 'Views/ReimbursementRequest/ReimbursementRequest.html',
                                         Models: null,
-                                        baseObject: { Data: AimArrData, RemarksText: RemarksText },
+                                        baseObject: { Data: AimArrData, RemarksText: RemarksText, RqDate: self.currentYearMonth(), CTCode: CTCode, CTName: CTName, RTCode: RTCode, RTName: RTName, Type: Type },
                                         baseFrom: "SalaryList"
                                     };
                                     Common.Utilities.show(args);
