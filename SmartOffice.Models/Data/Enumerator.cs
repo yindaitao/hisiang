@@ -10,6 +10,22 @@ namespace SmartOffice
     {
 
         /// <summary>
+        /// 薪资项目类型
+        /// </summary>
+        public enum emSalaryType
+        {
+
+            [Value("S")]
+            [Description("薪资项目")]
+            Salary,
+
+            [Value("I")]
+            [Description("社保或公积金")]
+            Insure,
+
+        }
+
+        /// <summary>
         /// 类型
         /// </summary>
         public enum emSalaryItemType

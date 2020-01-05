@@ -2,6 +2,12 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //薪资类型
+    emSalaryType: ko.observableArray([
+        { Code: "Salary", Value: "S", Name: "薪资项目", },
+        { Code: "Insure", Value: "I", Name: "社保或公积金", },
+    ]),
+
     //处理类型
     emAlertType: ko.observableArray([
         { Code: "Option", Value: "O", Name: "操作", },

@@ -517,7 +517,22 @@ define([], function () {
 					}
 				}
 			}, self.SolutionName);
-					
+
+            //薪资类型
+            self.SalaryType = ko.observable(entity.SalaryType);
+            self.SalaryType.subscribe(function (oldValue) {
+                //todo
+            }, self.SalaryType, "beforeChange");
+            self.SalaryType.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.SalaryType);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

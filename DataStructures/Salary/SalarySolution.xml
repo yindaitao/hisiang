@@ -38,6 +38,13 @@
 
       <Field Name="SolutionName" Description="方案名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
+      <Field Name="SalaryType" Description="薪资类型" DbType="char" PSize="1" SSize="" DefaultValue="S" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emSalaryType" Description="薪资类型">
+          <ValidValue Name="Salary" Value="S" Description="薪资"/>
+          <ValidValue Name="Insure" Value="I" Description="社保或公积金"/>
+        </ValidDataType>
+      </Field>
+
     </Table>
     <Table Name="SalarySolutionLine" Description="薪酬方案-员工" Type="DocumentLine"  ClassName="SalarySolutionLine" CollectionClassName="SalarySolutionLines">
       <Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>

@@ -35,10 +35,15 @@ namespace SmartOffice.Models
         /// 方案名称
         /// </summary>
         System.String  SolutionName { get; set; }
-        
+
+        /// <summary>
+        /// 薪资类型
+        /// </summary>
+        Enumerator.emSalaryType SalaryType { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 薪酬方案-员工集合
         /// </summary>

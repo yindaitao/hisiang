@@ -197,7 +197,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SolutionName"); }
             set { this.SetPropertyValue<System.String>("SolutionName", value); }
         }
-        
+
+        /// <summary>
+        /// 薪资类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "SalaryType", DbType = typeof(String), DefaultValue = "S")]
+        public Enumerator.emSalaryType SalaryType
+        {
+            get { return this.GetPropertyValue<Enumerator.emSalaryType>("SalaryType"); }
+            set { this.SetPropertyValue<Enumerator.emSalaryType>("SalaryType", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

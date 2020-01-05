@@ -29,12 +29,22 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="col-sm-2">
-                                        <label class="control-label">方案</label>
+                                        <label class="control-label">方案名称</label>
+                                    </div>
+                                    <div class="col-sm-9">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="方案名称" data-bind="value:SalarySolution.SolutionName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">方案名称</label>
                                     </div>
                                     <div class="col-sm-6">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="方案" data-bind="value:SalarySolution.SolutionName,valueUpdate:'afterkeydown'" />
-                                        </div>
+                                        <select class="form-control input-xs"
+                                                data-bind="options:Enumerator.emSalaryType,optionsText:'Name',optionsValue:'Code',value:SalarySolution.SalaryType">
+                                        </select>
                                     </div>
                                 </div>
                             </div>
