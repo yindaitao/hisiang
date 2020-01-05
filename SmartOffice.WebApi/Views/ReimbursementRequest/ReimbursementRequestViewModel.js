@@ -116,14 +116,21 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     self.ReimbursementRequest.Remarks(options.baseObject.RemarksText);
                                     self.ReimbursementRequest.ReimbursementType("Share");
                                     self.ReimbursementRequest.ShareType("Part");
+                                    self.ReimbursementRequest.CostTypeCode(options.baseObject.CTCode);
+                                    self.ReimbursementRequest.CostTypeName(options.baseObject.CTName);
+                                    self.ReimbursementRequest.CostTypeType(options.baseObject.Type);
+                                    self.ReimbursementRequest.InvDate(options.baseObject.RqDate);
                                     self.ReimbursementRequestLineGridView.addRow({
                                         DocEntry: self.ReimbursementRequest.DocEntry(),
                                         LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                         VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
                                         Currency: "CNY",
                                         DocDate: (new Date()).format("yyyy-MM-dd"),
+                                        ReimbursementTypeName: options.baseObject.RTName,
+                                        ReimbursementTypeCode: options.baseObject.RTCode,
                                         UIStatus: "New"
                                     });
+                                    var RqTotalAmount = 0;
                                     ko.utils.arrayForEach(options.baseObject.Data, function (item, index) {
                                         var totalAmount = 0;
                                         for (var _item in item["Data"]) {
@@ -136,15 +143,21 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             InvCompanyCode: app.user.company(),
                                             InvCompanyName: app.user.companyname(),
                                             DocDate: (new Date()).format("yyyy-MM-dd"),
-                                            Amount: totalAmount,
+                                            Amount: parseFloat(totalAmount).toFixed(2),
                                             Count: 1,
                                             EmployeeId: item["工号"],
                                             EmployeeName: item["员工"],
                                             InvOrganizationCode: item["部门"],
                                             InvOrganizationName: item["部门名称"],
+
                                             UIStatus: "New"
                                         });
+                                        RqTotalAmount += parseFloat(totalAmount);
                                     });
+                                    self.ReimbursementRequest.ReimbursementRequestLines()[0].Amount(parseFloat(RqTotalAmount).toFixed(2));
+                                    console.log("看传过来的数据");
+                                    console.log(self.ReimbursementRequest.CostTypeCode());
+                                    console.log(self.ReimbursementRequest.CostTypeName());
                                     flagData(true);
                                 }
                                 break;
