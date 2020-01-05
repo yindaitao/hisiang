@@ -111,18 +111,19 @@ Begin
 		--薪资状态表
 		Insert Into SalaryStatus (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Approve,ApproveStatus,ApproveComments,ApproveNoteEntry,Remarks,[Year],[Month],SolutionId)
 			Values ((select ISNULL(MAX(DocEntry),0) + 1 from SalaryStatus),(select ISNULL(MAX(DocEntry),0) + 1 from SalaryStatus),'SalaryStatus',-1,GetDate(),null,null,1,@CompanyId,'N','N','O','N',null,null,null,null,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2),@SolutionId)
-
+			
 		--获取需要发薪水的人员（在职，已离职，临时）
 		Insert Into Salary (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Remarks,[Year],[Month],EmployeeId,SolutionId)
-			Select ROW_NUMBER() over(order by T0.employeeId) + (Select ISNULL(MAX(DocEntry),0) + 1 From Salary) DocEntry
-				,ROW_NUMBER() over(order by T0.employeeId) + (Select ISNULL(MAX(DocEntry),0) + 1 From Salary) DocNum
-				,'Salary',-1,getdate(),null,null,1,T0.CompanyId,'N','N','O',null
-				,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2),T0.EmployeeId
-				,@SolutionId
-			From Employee T0
-				INNER JOIN [SalarySolutionLine] T1 On T0.EmployeeId = T1.EmployeeId
-			Where T0.Activated = 'Y' And T1.DocEntry = @SolutionId And T0.CompanyId = @CompanyId
-				And (T0.TermDate >= @StartDate Or ISNULL(T0.TermDate,'') = '') 	
+			Select ROW_NUMBER() over(order by T1.EmployeeId) + (Select ISNULL(MAX(DocEntry),0) + 1 From Salary) DocEntry
+							,ROW_NUMBER() over(order by T1.EmployeeId) + (Select ISNULL(MAX(DocEntry),0) + 1 From Salary) DocNum
+							,'Salary',-1,getdate(),null,null,1,T0.CompanyId,'N','N','O',null
+							,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2),T1.EmployeeId
+							,@SolutionId
+			From AttendanceRecord t0
+				LEFT JOIN Employee  T1 On T0.UserId = T1.UserId And T0.CompanyId = T1.CompanyId
+				LEFT JOIN SalarySolutionLine T2 On T1.EmployeeId = T2.EmployeeId 
+			where T0.CompanyId = @CompanyId And T2.DocEntry = @SolutionId
+				And t0.ARDateYear =SUBSTRING(@YearMonth,0,5) and t0.ARDateMonth = SUBSTRING(@YearMonth,6,2)
 
 		Insert Into SalaryLine (DocEntry,LineNum,ObjType,VisOrder,[Version],Remarks,LineStatus,Closed,Canceled,FieldCode,FieldName,[Value])
 			Select T0.DocEntry,ROW_NUMBER() Over(partition by T0.DocEntry Order by T1.VisOrder),'Salary'
@@ -422,6 +423,7 @@ Begin
 		SELECT ERROR_NUMBER() AS ErrorNumber,ERROR_MESSAGE() AS ErrorMessage;
 	End CATCH
 End
+
 
 go 
 
