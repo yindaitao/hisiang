@@ -607,7 +607,37 @@ define([], function () {
 					}
 				}
 			}, self.EmployeeName);
-					
+
+            //方案编码
+            self.SolutionId = ko.observable(entity.SolutionId);
+            self.SolutionId.subscribe(function (oldValue) {
+                //todo
+            }, self.SolutionId, "beforeChange");
+            self.SolutionId.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.SolutionId);
+
+            //方案名称
+            self.SolutionName = ko.observable(entity.SolutionName);
+            self.SolutionName.subscribe(function (oldValue) {
+                //todo
+            }, self.SolutionName, "beforeChange");
+            self.SolutionName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.SolutionName);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

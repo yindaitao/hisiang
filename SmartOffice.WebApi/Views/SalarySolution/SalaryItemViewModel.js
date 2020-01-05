@@ -127,31 +127,14 @@ define(['Enumerator', 'SalaryItemModel'],
 
             //事件处理
             {
-                //作废事件
-                self.cancelEvent = function () {
+                //删除事件
+                self.deleteEvent = function () {
                     try {
                         app.message("确认要作废此数据？", "YesNo", function (result) {
                             if (result) {
                                 app.loading(true);
-                                self.SalaryItem.Canceled("Yes");
-                                self.SalaryItem.UIStatus("Modify");
-                                Common.Utilities.ajax("api/SalaryItem/Save", ko.toJSON(self.SalaryItem),
-                                    //执行成功
-                                    function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.SalaryItem, response.data, self.SalaryItem);
-                                            toastr.success('作废成功!');
-                                            self.closing();
-                                        }
-                                        else {
-                                            app.message(response.data);
-                                        }
-                                    },
-                                    //执行错误
-                                    function (e) {
-                                        app.message(e);
-                                    }
-                                );
+                                self.SalaryItem.UIStatus("Delete");
+                                self.saveEvent();
                             }
                         });
                     } catch (e) {
@@ -163,10 +146,6 @@ define(['Enumerator', 'SalaryItemModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        //if (Common.Utilities.isEmpty(self.SalaryItem.HolidayTypeName())) {
-                        //    app.message("请选择请假类型");
-                        //    return false;
-                        //}
 
                         Common.Utilities.ajax("api/SalaryItem/Save", ko.toJSON(self.SalaryItem),
                             //执行成功
@@ -178,7 +157,6 @@ define(['Enumerator', 'SalaryItemModel'],
                                         dataloading(response.data.DocEntry);
                                     }
                                     self.isSave(true);
-                                    console.log("------------------");
                                     if (options.callback) {
                                         options.callback();
                                     }
@@ -210,17 +188,66 @@ define(['Enumerator', 'SalaryItemModel'],
 
                 //上一条
                 self.previousEvent = function () {
+                    try {
+                        var VisOrder = self.SalaryItem.VisOrder() - 1;
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                Conditions: [
+                                    { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalaryItem.SolutionId(), Relationship: "AND" },
+                                    { FieldName: "VisOrder", Operation: "EQUAL", ConditionValue: VisOrder, Relationship: "AND" }
+                                ]
+                            }
+                        };
+                        Common.Utilities.ajax("api/SalaryItem/GetRecords", JSON.stringify(criteria), function (response) {
+                            if (response.RecordCount >= 1) {
+                                Common.Utilities.InitNewObject(myModel.SalaryItem, response.data[0], self.SalaryItem);
 
-                    var docEntry = self.SalaryItem.DocEntry() - 1;
-                    dataloading(docEntry);
+                                options.baseObject["DocEntry"](self.SalaryItem.SolutionId());
+                                options.baseObject["SolutionName"] = function () { return self.SalaryItem.SolutionName(); };
+
+                            }
+                            flagData(true);
+                        }, function (error) {
+                            flagData(false);
+                            app.message(error);
+                        });
+                    }
+                    catch (e) {
+                        app.message(e);
+                    }
                 }
 
                 //下一条
                 self.nextEvent = function () {
+                    try {
+                        var VisOrder = self.SalaryItem.VisOrder() + 1;
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                Conditions: [
+                                    { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalaryItem.SolutionId(), Relationship: "AND" },
+                                    { FieldName: "VisOrder", Operation: "EQUAL", ConditionValue: VisOrder, Relationship: "AND" }
+                                ]
+                            }
+                        };
+                        Common.Utilities.ajax("api/SalaryItem/GetRecords", JSON.stringify(criteria), function (response) {
+                            if (response.RecordCount >= 1) {
+                                Common.Utilities.InitNewObject(myModel.SalaryItem, response.data[0], self.SalaryItem);
 
-                    var docEntry = self.SalaryItem.DocEntry() + 1;
-                    dataloading(docEntry);
+                                options.baseObject["DocEntry"](self.SalaryItem.SolutionId());
+                                options.baseObject["SolutionName"] = function () { return self.SalaryItem.SolutionName(); };
 
+                            }
+                            flagData(true);
+                        }, function (error) {
+                            flagData(false);
+                            app.message(error);
+                        });
+                    }
+                    catch (e) {
+                        app.message(e);
+                    }
                 }
 
             }

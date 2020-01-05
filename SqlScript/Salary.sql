@@ -111,18 +111,19 @@ Begin
 		--薪资状态表
 		Insert Into SalaryStatus (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Approve,ApproveStatus,ApproveComments,ApproveNoteEntry,Remarks,[Year],[Month],SolutionId)
 			Values ((select ISNULL(MAX(DocEntry),0) + 1 from SalaryStatus),(select ISNULL(MAX(DocEntry),0) + 1 from SalaryStatus),'SalaryStatus',-1,GetDate(),null,null,1,@CompanyId,'N','N','O','N',null,null,null,null,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2),@SolutionId)
-
+			
 		--获取需要发薪水的人员（在职，已离职，临时）
 		Insert Into Salary (DocEntry,DocNum,ObjType,CreatorId,CreateDate,UpdatorId,UpdateDate,[Version],CompanyId,Canceled,Closed,DocStatus,Remarks,[Year],[Month],EmployeeId,SolutionId)
-			Select ROW_NUMBER() over(order by T0.employeeId) + (Select ISNULL(MAX(DocEntry),0) + 1 From Salary) DocEntry
-				,ROW_NUMBER() over(order by T0.employeeId) + (Select ISNULL(MAX(DocEntry),0) + 1 From Salary) DocNum
-				,'Salary',-1,getdate(),null,null,1,T0.CompanyId,'N','N','O',null
-				,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2),T0.EmployeeId
-				,@SolutionId
-			From Employee T0
-				INNER JOIN [SalarySolutionLine] T1 On T0.EmployeeId = T1.EmployeeId
-			Where T0.Activated = 'Y' And T1.DocEntry = @SolutionId And T0.CompanyId = @CompanyId
-				And (T0.TermDate >= @StartDate Or ISNULL(T0.TermDate,'') = '') 	
+			Select ROW_NUMBER() over(order by T1.EmployeeId) + (Select ISNULL(MAX(DocEntry),0) + 1 From Salary) DocEntry
+							,ROW_NUMBER() over(order by T1.EmployeeId) + (Select ISNULL(MAX(DocEntry),0) + 1 From Salary) DocNum
+							,'Salary',-1,getdate(),null,null,1,T0.CompanyId,'N','N','O',null
+							,SUBSTRING(@YearMonth,0,5),SUBSTRING(@YearMonth,6,2),T1.EmployeeId
+							,@SolutionId
+			From AttendanceRecord t0
+				LEFT JOIN Employee  T1 On T0.UserId = T1.UserId And T0.CompanyId = T1.CompanyId
+				LEFT JOIN SalarySolutionLine T2 On T1.EmployeeId = T2.EmployeeId 
+			where T0.CompanyId = @CompanyId And T2.DocEntry = @SolutionId
+				And t0.ARDateYear =SUBSTRING(@YearMonth,0,5) and t0.ARDateMonth = SUBSTRING(@YearMonth,6,2)
 
 		Insert Into SalaryLine (DocEntry,LineNum,ObjType,VisOrder,[Version],Remarks,LineStatus,Closed,Canceled,FieldCode,FieldName,[Value])
 			Select T0.DocEntry,ROW_NUMBER() Over(partition by T0.DocEntry Order by T1.VisOrder),'Salary'
@@ -292,21 +293,21 @@ Begin
 		Print N'公式SQL插入临时表'
 		Insert Into #RunLog (RowId,Content,StartDate) Values (9,N'公式SQL插入临时表',GETDATE())
 	
-		CREATE TABLE #SalaryTempSQL (RowId INT,FieldCode Nvarchar(50),FieldName Nvarchar(200),[SQL] Nvarchar(max))
+		CREATE TABLE #SalaryTempSQL (RowId INT,FieldCode Nvarchar(50),FieldName Nvarchar(200),[SQL] Nvarchar(max),VisOrder int)
 		--公式计算
 		SET @SQL=''
-		Declare @FieldName nvarchar(200),@RowId INT
+		Declare @FieldName nvarchar(200),@RowId INT,@VisOrder int
 		SET @RowId = 1;
 		Declare FormulaCursor Cursor For 
-			Select T1.FieldCode,T1.FieldName,t2.Value
+			Select T1.FieldCode,T1.FieldName,T2.Value,T2.VisOrder
 			From Salary T0
 				LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
 				LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
 			Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
 				And T2.SalaryItemType = '6'	
-			Group by T1.FieldCode,T1.FieldName,t2.Value
+			Group by T1.FieldCode,T1.FieldName,T2.Value,T2.VisOrder
 		Open FormulaCursor
-		Fetch Next From FormulaCursor Into @FieldCode,@FieldName,@value
+		Fetch Next From FormulaCursor Into @FieldCode,@FieldName,@value,@VisOrder
 		while @@FETCH_STATUS=0
 		BEGIN
 		
@@ -321,9 +322,9 @@ Begin
 			--print '-----------------------------------------------------------------'
 			--print @SQL
 
-			Insert Into #SalaryTempSQL (RowId,FieldCode,FieldName,[SQL]) VALUES (@RowId,@FieldCode,@FieldName,@SQL)
+			Insert Into #SalaryTempSQL (RowId,FieldCode,FieldName,[SQL],VisOrder) VALUES (@RowId,@FieldCode,@FieldName,@SQL,@VisOrder)
 			SET @RowId=@RowId+1;
-			Fetch Next From FormulaCursor Into @FieldCode,@FieldName,@value
+			Fetch Next From FormulaCursor Into @FieldCode,@FieldName,@value,@VisOrder
 		END
 		close FormulaCursor
 		deallocate FormulaCursor
@@ -332,9 +333,11 @@ Begin
 		------------------------------------------------------------------------------------------
 	
 		------------------------------------------------------------------------------------------
+		/*
 		Print N'公式SQL调整执行的先后顺序'
 		Insert Into #RunLog (RowId,Content,StartDate) Values (10,N'公式SQL调整执行的先后顺序',GETDATE())
 	
+		
 		--克隆公式SQL表
 		Select * Into #SalaryFormulaTemp From #SalaryTempSQL
 	
@@ -378,8 +381,10 @@ Begin
 		END
 		close SalaryFormulaCursor1
 		deallocate SalaryFormulaCursor1
+		
 	
 		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 10
+		*/
 		------------------------------------------------------------------------------------------
 	
 		------------------------------------------------------------------------------------------
@@ -387,7 +392,7 @@ Begin
 		Insert Into #RunLog (RowId,Content,StartDate) Values (11,N'按顺序执行SQL语句',GETDATE())
 	
 		Declare RunSQLCursor Cursor For
-			Select FieldCode,FieldName,[SQL] From #SalaryFormulaTemp order by RowId
+			Select FieldCode,FieldName,[SQL] From #SalaryTempSQL order by VisOrder
 		Open RunSQLCursor
 		Fetch Next From RunSQLCursor Into @FieldCode,@FieldName,@SQL
 		while @@FETCH_STATUS=0
@@ -420,8 +425,6 @@ Begin
 End
 
 
-
-
 go 
 
 ALTER PROC [dbo].[SP_SalaryShow]
@@ -438,11 +441,12 @@ BEGIN
 				Select *
 				From 
 					(
-						Select T0.EmployeeId [工号],T3.EmployeeName [员工],T1.FieldName,T1.Value
+						Select T0.EmployeeId [工号],T3.EmployeeName [员工],T3.OrganizationCode [部门],T4.Name [部门名称],T1.FieldName,T1.Value
 						From Salary T0
 							LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
 							LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
 							LEFT JOIN Employee T3 On T0.EmployeeId = T3.EmployeeId
+							LEFT JOIN Organization T4 On T3.OrganizationCode=T4.Code
 						Where T0.CompanyId = '''+@CompanyId+''' And T0.SolutionId = '''+@SolutionId+''' And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
 					) T0
 				Pivot
@@ -460,14 +464,13 @@ BEGIN
 			LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
 		Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
 			And T2.IsVisible ='Y'
-		group by T1.LineNum,T1.FieldName
+		group by T1.LineNum,T1.FieldName,T2.VisOrder
 	) T0
 	SET @SQL = SUBSTRING(@SQL,0,len(@SQL))
 	SET @SQL = @SQL + ')  ) PVT '
-
+	Print @sql
 	EXEC(@SQL)
 END
-
 Go
 
 ALTER PROC [dbo].[SP_SalaryApproveContent]
