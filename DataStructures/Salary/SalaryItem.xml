@@ -56,8 +56,8 @@
       <Field Name="Value" Description="值" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
 
       <Field Name="SBIName" Description="工资构成（基本项目）" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="SalaryBaseItem" ShowField="Name" LeftField="Value"  RightField="Code"/>/>
-      
-      <Field Name="IsVisible" Description="是否可见" DbType="char" PSize="1" SSize="" DefaultValue="Y" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+
+      <Field Name="IsVisible" Description="允许个人查看此数据" DbType="char" PSize="1" SSize="" DefaultValue="Y" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>
           <ValidValue Name="No" Value="N" Description="否"/>

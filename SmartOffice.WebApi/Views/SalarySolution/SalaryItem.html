@@ -41,6 +41,13 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="col-sm-6 text-right">
+                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:SalaryItem.IsVisible,
+                                                          bindTitle:'允许个人查看此数据'">
+                                    </my-inputcheckbox>
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
@@ -52,13 +59,6 @@
                                             <input class="form-control input-text input-xs" type="text" placeholder="项目代码" data-bind="value:SalaryItem.FieldCode,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-sm-6">
-                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                          bindTrueValue:'Yes',
-                                                          bindField:SalaryItem.IsVisible,
-                                                          bindTitle:'可见'">
-                                    </my-inputcheckbox>
                                 </div>
                             </div>
                             <div class="row">
