@@ -40,6 +40,14 @@
           <ValidValue Name="Salary" Value="A" Description="薪资费用"/>
         </ValidDataType>
       </Field>
+      <Field Name="DirectDataFromType" Description="直接数据来源类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emDirectDataFromType" Description="直接数据来源类型">
+          <ValidValue Name="Personal" Value="P" Description="代缴个税"/>
+          <ValidValue Name="Accumulation " Value="C" Description="公积金费用"/>
+          <ValidValue Name="Social" Value="O" Description="社保费用"/>
+          <ValidValue Name="Salary" Value="A" Description="薪资费用"/>
+        </ValidDataType>
+      </Field>
       <Field Name="CompanyId" Description="付费的客户公司Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
     </Table>

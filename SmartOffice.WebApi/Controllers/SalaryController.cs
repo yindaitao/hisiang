@@ -142,6 +142,26 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 回写生成的报销单据
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [Route("api/Salary/SaveRequestDocEntry")]
+        [HttpPost]
+        public WebApiResponse SaveRequestDocEntry(SalaryStatus Entity)
+        {
+            try
+            {
+                var manager = new SalaryStatusManager();
+                return manager.SaveRequestDocEntry(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 报表列信息
         /// </summary>
         /// <param name="Entity"></param>

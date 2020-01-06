@@ -40,20 +40,40 @@ namespace SmartOffice.Models
         /// 月份
         /// </summary>
         System.String  Month { get; set; }
-
+        
         /// <summary>
         /// 方案编码
         /// </summary>
-        System.Int32 SolutionId { get; set; }
-
+        System.Int32  SolutionId { get; set; }
+        
         /// <summary>
         /// 方案名称
         /// </summary>
-        System.String SolutionName { get; set; }
-
+        System.String  SolutionName { get; set; }
+        
+        /// <summary>
+        /// 薪资费用单据编码
+        /// </summary>
+        System.Int32?  SalaryRequestDocEntry { get; set; }
+        
+        /// <summary>
+        /// 社保费用单据编码
+        /// </summary>
+        System.Int32?  SocialRequestDocEntry { get; set; }
+        
+        /// <summary>
+        /// 公积金单据编码
+        /// </summary>
+        System.Int32?  AccumulationRequestDocEntry { get; set; }
+        
+        /// <summary>
+        /// 代缴个税单据编码
+        /// </summary>
+        System.Int32?  PersonalRequestDocEntry { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }

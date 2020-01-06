@@ -369,37 +369,97 @@ define([], function () {
 					}
 				}
 			}, self.Month);
-
-            //方案编码
-            self.SolutionId = ko.observable(entity.SolutionId);
-            self.SolutionId.subscribe(function (oldValue) {
-                //todo
-            }, self.SolutionId, "beforeChange");
-            self.SolutionId.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.SolutionId);
-
-            //方案名称
-            self.SolutionName = ko.observable(entity.SolutionName);
-            self.SolutionName.subscribe(function (oldValue) {
-                //todo
-            }, self.SolutionName, "beforeChange");
-            self.SolutionName.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.SolutionName);
-
+			
+			//方案编码
+			self.SolutionId = ko.observable(entity.SolutionId);
+			self.SolutionId.subscribe(function (oldValue) {
+				//todo
+			}, self.SolutionId, "beforeChange");
+			self.SolutionId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SolutionId);
+			
+			//方案名称
+			self.SolutionName = ko.observable(entity.SolutionName);
+			self.SolutionName.subscribe(function (oldValue) {
+				//todo
+			}, self.SolutionName, "beforeChange");
+			self.SolutionName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SolutionName);
+			
+			//薪资费用单据编码
+			self.SalaryRequestDocEntry = ko.observable(entity.SalaryRequestDocEntry);
+			self.SalaryRequestDocEntry.subscribe(function (oldValue) {
+				//todo
+			}, self.SalaryRequestDocEntry, "beforeChange");
+			self.SalaryRequestDocEntry.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SalaryRequestDocEntry);
+			
+			//社保费用单据编码
+			self.SocialRequestDocEntry = ko.observable(entity.SocialRequestDocEntry);
+			self.SocialRequestDocEntry.subscribe(function (oldValue) {
+				//todo
+			}, self.SocialRequestDocEntry, "beforeChange");
+			self.SocialRequestDocEntry.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.SocialRequestDocEntry);
+			
+			//公积金单据编码
+			self.AccumulationRequestDocEntry = ko.observable(entity.AccumulationRequestDocEntry);
+			self.AccumulationRequestDocEntry.subscribe(function (oldValue) {
+				//todo
+			}, self.AccumulationRequestDocEntry, "beforeChange");
+			self.AccumulationRequestDocEntry.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AccumulationRequestDocEntry);
+			
+			//代缴个税单据编码
+			self.PersonalRequestDocEntry = ko.observable(entity.PersonalRequestDocEntry);
+			self.PersonalRequestDocEntry.subscribe(function (oldValue) {
+				//todo
+			}, self.PersonalRequestDocEntry, "beforeChange");
+			self.PersonalRequestDocEntry.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.PersonalRequestDocEntry);
+					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

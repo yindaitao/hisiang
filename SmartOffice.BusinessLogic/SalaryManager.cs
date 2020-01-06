@@ -94,6 +94,78 @@ namespace SmartOffice.BusinessLogic
                 };
             }
         }
+
+        /// <summary>
+        /// 回写自动生成报销单据的单号
+        /// </summary>
+        /// <param name="entity">实体</param>
+        /// <param name="CurrentUserId">当前用户主键</param>
+        /// <returns></returns>
+        public WebApiResponse SaveRequestDocEntry(SalaryStatus entity, int CurrentUserId)
+        {
+            if (string.IsNullOrEmpty(entity.SolutionId.ToString()))
+            {
+                throw new Exception("无薪资方案数据");
+            }
+            if (string.IsNullOrEmpty(entity.Year))
+            {
+                throw new Exception("无计薪年份");
+            }
+            if (string.IsNullOrEmpty(entity.Month))
+            {
+                throw new Exception("无计薪月份");
+            }
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "SolutionId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.SolutionId;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "Year";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.Year;
+            con.Relationship = Relationship.AND;
+            con = cri.Conditions.New();
+            con.FieldName = "Month";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity.Month;
+            con.Relationship = Relationship.AND;
+            var parser = new BusinessObjectParser();
+            var ret = parser.Search<SalaryStatus>(cri);
+            if (!ret.ResultFlag)
+            {
+                throw new Exception("异常:" + ret.ResultMessage.ToString());
+            }
+            var _Entity = ret.BusinessObjects.FirstOrDefault();
+            if (string.IsNullOrEmpty(_Entity.DocEntry.ToString()))
+            {
+                throw new Exception("数据查询异常");
+            }
+            if (entity.Remarks == "A")
+            {
+                _Entity.SalaryRequestDocEntry = entity.SalaryRequestDocEntry;
+            }
+            if (entity.Remarks == "P")
+            {
+                _Entity.PersonalRequestDocEntry = entity.PersonalRequestDocEntry;
+            }
+            if (entity.Remarks == "C")
+            {
+                _Entity.AccumulationRequestDocEntry = entity.AccumulationRequestDocEntry;
+            }
+            if (entity.Remarks == "O")
+            {
+                _Entity.SocialRequestDocEntry = entity.SocialRequestDocEntry;
+            }
+            _Entity.UIStatus = Enumerator.emUIStatus.Modify;
+            var retSave = parser.Save<SalaryStatus>(_Entity);
+            if (!retSave.ResultFlag)
+            {
+                throw new Exception("异常,请联系管理员。原因:" + retSave.ResultMessage.ToString());
+            }
+            return new WebApiResponse() { RecordCount = 1, data = "回写成功" };
+        }
     }
 
     /// <summary>

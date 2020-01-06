@@ -155,9 +155,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         RqTotalAmount += parseFloat(totalAmount);
                                     });
                                     self.ReimbursementRequest.ReimbursementRequestLines()[0].Amount(parseFloat(RqTotalAmount).toFixed(2));
-                                    console.log("看传过来的数据");
-                                    console.log(self.ReimbursementRequest.CostTypeCode());
-                                    console.log(self.ReimbursementRequest.CostTypeName());
                                     flagData(true);
                                 }
                                 break;
@@ -226,8 +223,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     {
                         //总计金额
                         ko.computed(function () {
-                            console.log("line computed");
-
                             self.sum.qtyTotal(0)
                             self.sum.amountTotal(0);
                             self.sum.costAmountTotal(0);
@@ -238,7 +233,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             //费用明细
                             for (var i in self.ReimbursementRequest.ReimbursementRequestLines()) {
                                 var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
-                                console.log("line computed ReimbursementRequestLine");
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
@@ -248,7 +242,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             //分摊明细
                             for (var i in self.ReimbursementRequest.ReimbursementRequestDividingLines()) {
                                 var line = self.ReimbursementRequest.ReimbursementRequestDividingLines()[i];
-                                console.log("line computed ReimbursementRequestDividingLines");
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
@@ -259,7 +252,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             //冲销明细
                             for (var i in self.ReimbursementRequest.ReimbursementRequestRepaymentLines()) {
                                 var line = self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[i];
-                                console.log("line computed ReimbursementRequestRepaymentLines");
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.writeOffBorrowTotal((self.sum.writeOffBorrowTotal() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
                                     self.sum.writeOffAmountTotal((self.sum.writeOffAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
@@ -555,7 +547,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         //执行成功
                         function (response) {
                             if (response.RecordCount >= 1) {
-                                console.log("保存");
                                 dataloading(response.data.DocEntry);
                                 if (options.Method === "Search") {
                                     if (options.callback) {
@@ -565,6 +556,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 else {
                                     if (self.baseFrom() !== "approveNote") {
                                         options.Models.splice(0, 0, new myModel.ReimbursementRequest(response.data));
+                                    }
+                                    if (options.callback) {
+                                        options.callback(response.data.DocEntry);
                                     }
                                     self.isSave(false);
                                 }
@@ -814,7 +808,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     //下拉款值改变时，将分摊明细表清空
                     self.selectChange = function (value) {
                         try {
-                            console.log(value);
                             if (value !== "Share") {
                                 self.ReimbursementRequest.ShareType("");
                                 DeleteDataList3 = [];
@@ -871,7 +864,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     }
                                     self.selectedList([]);
                                 }
-                                console.log("选择了" + self.selectedList().length);
                             } catch (e) {
                                 app.message(e);
                             }
@@ -890,7 +882,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         }
                                     };
                                 }
-                                console.log("选择了" + self.selectedList().length);
                             } catch (e) {
                                 app.message(e);
                             }

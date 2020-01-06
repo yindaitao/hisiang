@@ -169,6 +169,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 直接数据来源类型
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "DirectDataFromType", DbType = typeof(String))]
+        public Enumerator.emDirectDataFromType? DirectDataFromType
+        {
+            get { return this.GetPropertyValue<Enumerator.emDirectDataFromType?>("DirectDataFromType"); }
+            set { this.SetPropertyValue<Enumerator.emDirectDataFromType?>("DirectDataFromType", value); }
+        }
+        
+        /// <summary>
         /// 付费的客户公司Id
         /// </summary>
         [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String))]
