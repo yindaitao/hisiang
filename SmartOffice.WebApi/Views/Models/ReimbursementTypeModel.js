@@ -250,6 +250,21 @@ define([], function () {
 				}
 			}, self.Type);
 			
+			//直接数据来源类型
+			self.DirectDataFromType = ko.observable(entity.DirectDataFromType);
+			self.DirectDataFromType.subscribe(function (oldValue) {
+				//todo
+			}, self.DirectDataFromType, "beforeChange");
+			self.DirectDataFromType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DirectDataFromType);
+			
 			//付费的客户公司Id
 			self.CompanyId = ko.observable(entity.CompanyId);
 			self.CompanyId.subscribe(function (oldValue) {

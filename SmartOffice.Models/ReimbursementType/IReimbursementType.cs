@@ -42,6 +42,11 @@ namespace SmartOffice.Models
         Enumerator.emCostType?  Type { get; set; }
         
         /// <summary>
+        /// 直接数据来源类型
+        /// </summary>
+        Enumerator.emDirectDataFromType?  DirectDataFromType { get; set; }
+        
+        /// <summary>
         /// 付费的客户公司Id
         /// </summary>
         System.String  CompanyId { get; set; }

@@ -49,6 +49,9 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
             //选择选择的方案
             self.currentSolutionId = ko.observable();
 
+            //选择的薪酬方案的类型
+            self.currentSolutionType = ko.observable();
+
             var flagData = ko.observable(false);
 
             //ViewModel初始化
@@ -76,7 +79,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                         if (response.RecordCount >= 1) {
                             for (var i = 0; i < response.RecordCount; i++) {
                                 var solution = response.data[i];
-                                self.solutionList.push({ Code: solution.DocEntry, Name: solution.SolutionName });
+                                self.solutionList.push({ Code: solution.DocEntry, Name: solution.SolutionName, Type: solution.SalaryType });
                             }
                             self.currentSolutionId(response.data[0]);
                         }
@@ -160,6 +163,11 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                 //选择薪酬方案
                 self.selectSolutionChangedEvent = function (value) {
                     try {
+                        ko.utils.arrayForEach(self.solutionList(), function (item, index) {
+                            if (item.Code === self.currentSolutionId()) {
+                                self.currentSolutionType(item.Type);
+                            }
+                        });
                         if (Common.Utilities.isEmpty(self.currentYearMonth()) === false) {
                             self.fields([]);
                             self.results([]);
@@ -168,7 +176,6 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                 solution: self.currentSolutionId(),
                                 date: self.currentYearMonth()
                             };
-
                             //报表没有参数
                             var args = {
                                 url: "api/Salary/SalaryCalculate",
@@ -301,10 +308,6 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                             app.message(e);
                                         }
                                     );
-
-                                    //
-                                    console.log("提交审批");
-
                                     thisSelf.closing();
                                 },
                                 cancel: function () {
@@ -335,13 +338,15 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
 
             //选择报销计数字段
             {
+                self.selectFieldsEventA = function () { self.selectFieldsEvent("A", null); };
+                self.selectFieldsEventP = function () { self.selectFieldsEvent("P", null); };
+                self.selectFieldsEventC = function () { self.selectFieldsEvent("C", null); };
+                self.selectFieldsEventO = function () { self.selectFieldsEvent("O", null); };
                 self.selectFieldsEvent = function (obj, conditions) {
                     try {
                         var conds = [];
                         /*获取表格表头-开始*/
                         var tds = $("#" + self.modelId + "Form").find(".MagicBox-GridView").find("thead > tr:first > th");
-                        var fields = [{ Code: "", Name: "", emType: "", emName: "" }];
-                        var name;
                         for (var i = 0; i < tds.length; i++) {
                             var description = $("#" + self.modelId + "Form").find(".MagicBox-GridView").find("thead > tr > th:eq(" + i + ")").text().trim();
                             if (description === "#" || description === '') continue;
@@ -372,8 +377,6 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                 self.results().forEach(function (item, index) {
                                     let newItem = {};
                                     ko.utils.arrayForEach([selectedData], function (_item, _index) {
-                                        console.log("能进来天涯");
-                                        console.log(_item);
                                         newItem[_item.FieldName] = item[_item.FieldName];
                                     });
                                     var AimTotal = 0;
@@ -405,11 +408,23 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                         LoadChildren: "NoLoad",
                                         Conditions: [
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
-                                            { FieldName: "Type", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" }
+                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                                            //{ FieldName: "Type", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" }
                                         ]
                                     }
                                 };
+                                if (obj === 'A') {
+                                    criCT.Parameter.Conditions.push({ FieldName: "DirectDataFromType", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" });
+                                }
+                                if (obj === 'P') {
+                                    criCT.Parameter.Conditions.push({ FieldName: "DirectDataFromType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" });
+                                }
+                                if (obj === 'C') {
+                                    criCT.Parameter.Conditions.push({ FieldName: "DirectDataFromType", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" });
+                                }
+                                if (obj === 'O') {
+                                    criCT.Parameter.Conditions.push({ FieldName: "DirectDataFromType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" });
+                                }
                                 var responseCostType = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criCT);
                                 if (responseCostType.RecordCount <= 0) {
                                     toastr.error("无可用报销类型");
@@ -424,11 +439,23 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                         LoadChildren: "NoLoad",
                                         Conditions: [
                                             { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
-                                            { FieldName: "Type", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" }
+                                            { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" }
+                                            //{ FieldName: "Type", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" }
                                         ]
                                     }
                                 };
+                                if (obj === 'A') {
+                                    criRT.Parameter.Conditions.push({ FieldName: "DirectDataFromType", Operation: "EQUAL", ConditionValue: "A", Relationship: "AND" });
+                                }
+                                if (obj === 'P') {
+                                    criRT.Parameter.Conditions.push({ FieldName: "DirectDataFromType", Operation: "EQUAL", ConditionValue: "P", Relationship: "AND" });
+                                }
+                                if (obj === 'C') {
+                                    criRT.Parameter.Conditions.push({ FieldName: "DirectDataFromType", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" });
+                                }
+                                if (obj === 'O') {
+                                    criRT.Parameter.Conditions.push({ FieldName: "DirectDataFromType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" });
+                                }
                                 var responseReimbursementType = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criRT);
                                 if (responseReimbursementType.RecordCount <= 0) {
                                     toastr.error("无可用费用类型");

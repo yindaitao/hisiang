@@ -24,8 +24,8 @@
                                                                 optionsValue:'Code',
                                                                 value:currentSolutionId,
                                                                 optionsCaption:'请选择',
-                                                                event: {change: selectSolutionChangedEvent.bind(currentSolutionId(),currentSolutionId)}" >
-                                        </select>
+                                                                event: {change: selectSolutionChangedEvent.bind(currentSolutionId(),currentSolutionId)}">
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-sm-2">
@@ -99,10 +99,14 @@
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:editSomebodySalaryEvent,enable:SalaryGridView.isSelected ">修改工资数据</button>
                             <!-- /ko -->
                             <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'&&(SalaryStatus.Closed()!=='Yes'||SalaryStatus.DocStatus()!=='Close')-->
-                            <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEvent">薪酬费用</button>
-                            <button type="button" class="btn btn-success btn-sm" data-bind="">社保费用</button>
-                            <button type="button" class="btn btn-success btn-sm" data-bind="">公积金费用</button>
-                            <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEvent">代缴个税</button>
+                            <!--ko if:currentSolutionType()==='Salary'-->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventA">薪酬费用</button>
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventP">代缴个税</button>
+                            <!--/ko-->
+                            <!--ko if:currentSolutionType()==='Insure'-->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventO">社保费用</button>
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventC">公积金费用</button>
+                            <!--/ko-->
                             <!-- /ko -->
                         </div>
                         <div class="col-sm-4 text-right">

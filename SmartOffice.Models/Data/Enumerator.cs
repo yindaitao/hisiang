@@ -1060,6 +1060,30 @@ namespace SmartOffice
             NextMonth,
 
         }
+
+        /// <summary>
+        /// 直接数据来源类型
+        /// </summary>
+        public enum emDirectDataFromType
+        {
+
+            [Value("P")]
+            [Description("代缴个税")]
+            Personal,
+
+            [Value("C")]
+            [Description("公积金费用")]
+            Accumulation,
+
+            [Value("O")]
+            [Description("社保费用")]
+            Social,
+
+            [Value("A")]
+            [Description("薪资费用")]
+            Salary,
+
+        }
     }
 }
 
