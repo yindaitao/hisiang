@@ -555,6 +555,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     if (self.baseFrom() !== "approveNote") {
                                         options.Models.splice(0, 0, new myModel.ReimbursementRequest(response.data));
                                     }
+                                    if (options.callback) {
+                                        options.callback(response.data.DocEntry);
+                                    }
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');

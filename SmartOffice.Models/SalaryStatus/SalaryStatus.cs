@@ -233,7 +233,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 年度
         /// </summary>
-        [PropertyMapping(FieldName = "Year", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "Year", DbType = typeof(String), IsUnionKey = true)]
         public System.String Year
         {
             get { return this.GetPropertyValue<System.String>("Year"); }
@@ -243,13 +243,13 @@ namespace SmartOffice.Models
         /// <summary>
         /// 月份
         /// </summary>
-        [PropertyMapping(FieldName = "Month", DbType = typeof(String))]
+        [PropertyMapping(FieldName = "Month", DbType = typeof(String), IsUnionKey = true)]
         public System.String Month
         {
             get { return this.GetPropertyValue<System.String>("Month"); }
             set { this.SetPropertyValue<System.String>("Month", value); }
         }
-
+        
         /// <summary>
         /// 方案编码
         /// </summary>
@@ -259,7 +259,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("SolutionId"); }
             set { this.SetPropertyValue<System.Int32>("SolutionId", value); }
         }
-
+        
         /// <summary>
         /// 方案名称
         /// </summary>
@@ -269,7 +269,47 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SolutionName"); }
             set { this.SetPropertyValue<System.String>("SolutionName", value); }
         }
-
+        
+        /// <summary>
+        /// 薪资费用单据编码
+        /// </summary>
+        [PropertyMapping(FieldName = "SalaryRequestDocEntry", DbType = typeof(Int32))]
+        public System.Int32? SalaryRequestDocEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("SalaryRequestDocEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("SalaryRequestDocEntry", value); }
+        }
+        
+        /// <summary>
+        /// 社保费用单据编码
+        /// </summary>
+        [PropertyMapping(FieldName = "SocialRequestDocEntry", DbType = typeof(Int32))]
+        public System.Int32? SocialRequestDocEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("SocialRequestDocEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("SocialRequestDocEntry", value); }
+        }
+        
+        /// <summary>
+        /// 公积金单据编码
+        /// </summary>
+        [PropertyMapping(FieldName = "AccumulationRequestDocEntry", DbType = typeof(Int32))]
+        public System.Int32? AccumulationRequestDocEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("AccumulationRequestDocEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("AccumulationRequestDocEntry", value); }
+        }
+        
+        /// <summary>
+        /// 代缴个税单据编码
+        /// </summary>
+        [PropertyMapping(FieldName = "PersonalRequestDocEntry", DbType = typeof(Int32))]
+        public System.Int32? PersonalRequestDocEntry
+        {
+            get { return this.GetPropertyValue<System.Int32?>("PersonalRequestDocEntry"); }
+            set { this.SetPropertyValue<System.Int32?>("PersonalRequestDocEntry", value); }
+        }
+        
         /// <summary>
         /// UI状态
         /// </summary>
