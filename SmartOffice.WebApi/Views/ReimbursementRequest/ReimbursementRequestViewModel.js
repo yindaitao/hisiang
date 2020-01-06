@@ -394,9 +394,11 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     return false;
                                 }
                             }
-                            if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvDate())) {
-                                app.message("请选择月份");
-                                return false;
+                            if (self.ReimbursementRequest.CostTypeType() === 'Salary' || self.ReimbursementRequest.CostTypeType() === 'A') {
+                                if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvDate())) {
+                                    app.message("请选择月份");
+                                    return false;
+                                }
                             }
                             if (Common.Utilities.isEmpty(self.ReimbursementRequest.InvCompanyId())) {
                                 app.message("请选择所属分公司");
