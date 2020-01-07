@@ -136,6 +136,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         for (var _item in item["Data"]) {
                                             totalAmount += parseFloat(item["Data"][_item]);
                                         }
+
+                                        RqTotalAmount += totalAmount;
                                         self.ReimbursementRequestLineGridView3.addRow({
                                             DocEntry: self.ReimbursementRequest.DocEntry(),
                                             LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestDividingLines().concat(DeleteDataList3)),
@@ -143,18 +145,17 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             InvCompanyCode: app.user.company(),
                                             InvCompanyName: app.user.companyname(),
                                             DocDate: (new Date()).format("yyyy-MM-dd"),
-                                            Amount: parseFloat(totalAmount).toFixed(2),
+                                            Amount: totalAmount,
                                             Count: 1,
                                             EmployeeId: item["工号"],
                                             EmployeeName: item["员工"],
                                             InvOrganizationCode: item["部门"],
                                             InvOrganizationName: item["部门名称"],
-
                                             UIStatus: "New"
                                         });
-                                        RqTotalAmount += parseFloat(totalAmount);
+
                                     });
-                                    self.ReimbursementRequest.ReimbursementRequestLines()[0].Amount(parseFloat(RqTotalAmount).toFixed(2));
+                                    self.ReimbursementRequest.ReimbursementRequestLines()[0].Amount(RqTotalAmount.toFixed(2));
                                     flagData(true);
                                 }
                                 break;

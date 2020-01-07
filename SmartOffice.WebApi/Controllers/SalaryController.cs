@@ -94,7 +94,7 @@ namespace SmartOffice.WebApi.Controllers
             try
             {
                 var manager = new SalaryManager();
-                return manager.GetRecordsForCurrentUser(request, CurrentUserId);
+                return manager.GetRecordsForCompany(request, CurrentUserId);
             }
             catch (Exception ex)
             {
