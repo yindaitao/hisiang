@@ -187,6 +187,28 @@ namespace SmartOffice.Controllers
             }
         }
 
+
+        /// <summary>
+        /// 生成空（可维护）考勤表
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/AttendanceRecord/CreateNullAttendanceRecord")]
+        public WebApiResponse CreateNullAttendanceRecord(AttendanceRecord Entity)
+        {
+            try
+            {
+                var manager = new AttendanceRecordManager();
+                return manager.CreateNullAttendanceRecord(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+
         /// <summary>
         /// 存档
         /// </summary>
