@@ -177,7 +177,7 @@ Begin
 		Insert Into #RunLog (RowId,Content,StartDate) Values (6,N'获取上月结存数据',GETDATE())
 	
 		Declare @ProivousMonth nvarchar(7)
-		SET @ProivousMonth = DATEADD(month,-1,Cast(@YearMonth+'-01'AS datetime))
+		SET @ProivousMonth = Convert(nvarchar(7),DATEADD(month,-1,Cast(@YearMonth+'-01'AS datetime)),121)
 		Update T1 SET T1.Value = ISNULL(t3.Value,0)
 		From Salary T0
 			LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
@@ -190,9 +190,8 @@ Begin
 							LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
 						Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId
 							And T0.[YEAR] =SUBSTRING(@ProivousMonth,0,5) And T0.[Month] = SUBSTRING(@ProivousMonth,6,2)
-							And t2.SalaryItemType = '4'
 
-						) T3 On T0.CompanyId = T3.CompanyId And T0.EmployeeId = T3.EmployeeId And T1.FieldCode = T3.FieldCode
+						) T3 On T0.CompanyId = T3.CompanyId And T0.EmployeeId = T3.EmployeeId And T2.Value = T3.FieldCode
 		Where T0.CompanyId = @CompanyId  And T0.SolutionId = @SolutionId
 			And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
 			And t2.SalaryItemType = '4'
@@ -240,10 +239,51 @@ Begin
 	
 		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 7
 		------------------------------------------------------------------------------------------
+
+		------------------------------------------------------------------------------------------
+		Print N'获取绩效业绩数据'
+		Insert Into #RunLog (RowId,Content,StartDate) Values (8,N'获取绩效业绩数据',GETDATE())
+
+		SET @SQL = ''
+		SET @FieldCode = ''
+		SET @value  = ''
+
+		--考勤数据
+		Declare Performance Cursor For 
+			Select FieldCode,Value 
+			From SalaryItem T0
+			Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId And T0.SalaryItemType = '3'
+		Open Performance
+		Fetch Next From Performance Into @FieldCode,@value
+		While @@FETCH_STATUS = 0 
+		BEGIN
+
+			SET @SQL = '
+						Update T1 SET T1.Value = ISNULL((Select TT0.'+@value+'
+													From Performance TT0
+														left join Employee TT1 On TT0.EmployeeId = TT1.EmployeeId
+													Where TT0.CompanyId = '''+@CompanyId+''' And TT0.[YEAR] = SUBSTRING('''+@YearMonth+''',0,5) And TT0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
+														And TT1.EmployeeId = T0.EmployeeId
+													),0)
+						From Salary T0
+							LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+							LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
+						Where T0.CompanyId = '''+@CompanyId+''' And T0.SolutionId = '''+@SolutionId+''' And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
+							And T2.[SalaryItemType] = ''3'' And T2.FieldCode = '''+ @FieldCode +'''
+						'
+			--print @SQL
+			EXEC(@SQL)
 	
+			Fetch Next From Performance Into @FieldCode,@value
+		END
+		Close Performance
+		Deallocate Performance
+
+		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 8
+		------------------------------------------------------------------------------------------
 		------------------------------------------------------------------------------------------
 		Print N'转换为行，开始计算公式'
-		Insert Into #RunLog (RowId,Content,StartDate) Values (8,N'转换为行，开始计算公式',GETDATE())
+		Insert Into #RunLog (RowId,Content,StartDate) Values (9,N'转换为行，开始计算公式',GETDATE())
 
 		--转换行为后续公式
 		SET @SQL=''
@@ -278,7 +318,7 @@ Begin
 				LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
 			Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId
 				And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
-			group by T1.LineNum,T1.FieldCode
+			group by T1.VisOrder,T1.LineNum,T1.FieldCode
 		) T0
 		SET @SQL = SUBSTRING(@SQL,0,len(@SQL))
 		SET @SQL = @SQL + ') ) PVT '
@@ -286,12 +326,12 @@ Begin
 		EXEC(@SQL)
 
 	
-		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 8
+		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 9
 		------------------------------------------------------------------------------------------
 	
 		------------------------------------------------------------------------------------------
 		Print N'公式SQL插入临时表'
-		Insert Into #RunLog (RowId,Content,StartDate) Values (9,N'公式SQL插入临时表',GETDATE())
+		Insert Into #RunLog (RowId,Content,StartDate) Values (10,N'公式SQL插入临时表',GETDATE())
 	
 		CREATE TABLE #SalaryTempSQL (RowId INT,FieldCode Nvarchar(50),FieldName Nvarchar(200),[SQL] Nvarchar(max),VisOrder int)
 		--公式计算
@@ -305,7 +345,7 @@ Begin
 				LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
 			Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
 				And T2.SalaryItemType = '6'	
-			Group by T1.FieldCode,T1.FieldName,T2.Value,T2.VisOrder
+			Group by T2.VisOrder,T1.FieldCode,T1.FieldName,T2.Value
 		Open FormulaCursor
 		Fetch Next From FormulaCursor Into @FieldCode,@FieldName,@value,@VisOrder
 		while @@FETCH_STATUS=0
@@ -329,62 +369,7 @@ Begin
 		close FormulaCursor
 		deallocate FormulaCursor
 	
-		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 9
-		------------------------------------------------------------------------------------------
-	
-		------------------------------------------------------------------------------------------
-		/*
-		Print N'公式SQL调整执行的先后顺序'
-		Insert Into #RunLog (RowId,Content,StartDate) Values (10,N'公式SQL调整执行的先后顺序',GETDATE())
-	
-		
-		--克隆公式SQL表
-		Select * Into #SalaryFormulaTemp From #SalaryTempSQL
-	
-		Declare @RowId1 int,@FieldCode1 nvarchar(50),@FieldName1 nvarchar(200),@SQL1 nvarchar(max)
-		Declare @RowId2 int,@FieldCode2 nvarchar(50),@FieldName2 nvarchar(200),@SQL2 nvarchar(max)
-		Declare SalaryFormulaCursor1 Cursor For 
-			Select RowId,FieldCode,FieldName,SQL From #SalaryTempSQL
-		Open SalaryFormulaCursor1
-		Fetch Next From SalaryFormulaCursor1 Into @RowId1,@FieldCode1,@FieldName1,@SQL1
-		while @@FETCH_STATUS=0
-		BEGIN
-		
-			Declare SalaryFormulaCursor2 Cursor For 
-			Select RowId,FieldCode,FieldName,SQL From #SalaryTempSQL
-			Open SalaryFormulaCursor2
-			Fetch Next From SalaryFormulaCursor2 Into @RowId2,@FieldCode2,@FieldName2,@SQL2
-			while @@FETCH_STATUS=0
-			BEGIN
-				IF @FieldCode1 <> @FieldCode2
-				BEGIN
-
-					Declare @flag int
-					Select @flag =charindex(@FieldCode1,@SQL2)
-					--print cast(@RowId1 AS nvarchar(max)) + '  ' + cast(@RowId2 AS nvarchar(max))
-					--print @FieldCode1 + '    ' + @FieldCode2 + ' --  ' + cast(@flag AS nvarchar(max)) 
-					IF @flag > 0
-					BEGIN
-
-						Update #SalaryFormulaTemp SET RowId=-9999 Where RowId = @RowId2
-						Update #SalaryFormulaTemp SET RowId=@RowId2 Where RowId = @RowId1
-						Update #SalaryFormulaTemp SET RowId=@RowId1 Where RowId = -9999
-				
-					END
-				END
-				Fetch Next From SalaryFormulaCursor2 Into @RowId2,@FieldCode2,@FieldName2,@SQL2
-			END
-			close SalaryFormulaCursor2
-			deallocate SalaryFormulaCursor2
-
-			Fetch Next From SalaryFormulaCursor1 Into @RowId1,@FieldCode1,@FieldName1,@SQL1
-		END
-		close SalaryFormulaCursor1
-		deallocate SalaryFormulaCursor1
-		
-	
 		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 10
-		*/
 		------------------------------------------------------------------------------------------
 	
 		------------------------------------------------------------------------------------------
@@ -424,6 +409,351 @@ Begin
 	End CATCH
 End
 
+GO
+
+/*
+	薪资数据重新进行计算，原来人员数据不变
+*/
+Alter PROC [dbo].[SP_SalaryRecalculate]
+	@CompanyId nvarchar(50),
+	@SolutionId nvarchar(50),
+	@YearMonth nvarchar(7)
+As
+Begin
+	Begin TRY
+
+		Begin TRAN
+
+		
+		Declare @message nvarchar(max)
+
+		--Declare @YearMonth nvarchar(7)
+		--SET @YearMonth = '2019-11'
+
+		--创建临时表，记录执行远程及时间
+		Create Table #RunLog(RowId int,Content nvarchar(max),StartDate datetime,EndDate Datetime,UsedTime int)
+
+		Declare @StartDate datetime
+		Declare @EndDate datetime
+	
+		------------------------------------------------------------------------------------------
+		Print N'获取配置数据'
+		Insert Into #RunLog (RowId,Content,StartDate) Values (1,N'获取配置数据',GETDATE())
+
+		--获取配置数据
+		Declare @AttendanceMode char(1),@EndDateBelong char(1),@StartDay nvarchar(2),@EndDay nvarchar(2)
+		Select @AttendanceMode=AttendanceMode,@EndDateBelong=EndDateBelong,@StartDay=StartDate,@EndDay=EndDate 
+		From Initialize 
+		Where CompanyId = @CompanyId
+
+		--计算计薪开始日期和结束日期
+		IF(@AttendanceMode='A')
+		BEGIN
+			--配置
+			IF(@EndDateBelong = 'N')
+			BEGIN
+				--下一个月
+				SET @StartDate = @YearMonth+'-'+@StartDay
+				SET @EndDate = Convert(nvarchar(7),DATEADD(month,1,@YearMonth+'-01'),120)+'-'+@EndDay		
+			END
+		END
+		BEGIN
+			SET @StartDate = @YearMonth+'-'+@StartDay
+			SET @EndDate = Convert(nvarchar(7),DATEADD(month,1,@YearMonth+'-01'),120)+'-'+@EndDay
+		END
+
+		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 1
+		------------------------------------------------------------------------------------------		
+		Declare @ARCounter int,@ARPCounter int
+		SET @ARCounter =0
+		SET @ARPCounter=0
+		--判断考勤数据是否已进行审核
+		SELECT @ARCounter = Count(*) 
+		FROM AttendanceRecord t0
+		Where T0.Canceled = 'N' And T0.[ARDateYear] =SUBSTRING(@YearMonth,0,5) And T0.ARDateMonth = SUBSTRING(@YearMonth,6,2)
+
+		SELECT @ARPCounter = Count(*) 
+		FROM AttendanceRecord t0
+		Where T0.Canceled = 'N' And T0.Closed = 'Y' And T0.DocStatus = 'C'
+			 And T0.[ARDateYear] =SUBSTRING(@YearMonth,0,5) And T0.ARDateMonth = SUBSTRING(@YearMonth,6,2)
+
+		IF @ARCounter = 0 OR @ARCounter <> @ARPCounter
+		Begin
+			Set @message = '【'+@YearMonth+'】月份的考勤数据未确认，请先确认考勤';
+			Throw 520000,@message,1
+		End
+
+		------------------------------------------------------------------------------------------
+		Print N'获取薪酬方案里的固定值'
+		Insert Into #RunLog (RowId,Content,StartDate) Values (4,N'获取薪酬方案里的固定值',GETDATE())
+
+		Update T1 SET T1.Value = ISNULL(T2.Value,0)
+		From Salary T0
+			LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+			LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
+		Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId
+			And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
+			And t2.SalaryItemType = '7'
+
+	
+		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 4
+		------------------------------------------------------------------------------------------
+		------------------------------------------------------------------------------------------
+		Print N'获取员工薪资数据'
+		Insert Into #RunLog (RowId,Content,StartDate) Values (5,N'获取员工薪资数据',GETDATE())
+	
+
+		----获取员工薪资数据的固定值（员工薪资数据）
+		Update T1 SET T1.Value = ISNULL(t4.Amount,0)
+		From Salary T0
+			LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+			LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId 
+			LEFT JOIN EmployeeSalary T4 On T0.EmployeeId = T4.EmployeeId And T2.Value = T4.SBICode
+		Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId
+			And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
+			And t2.SalaryItemType = '2'
+
+	
+		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 5
+		------------------------------------------------------------------------------------------
+		
+	
+		------------------------------------------------------------------------------------------
+		Print N'获取上月结存数据'
+		Insert Into #RunLog (RowId,Content,StartDate) Values (6,N'获取上月结存数据',GETDATE())
+	
+		Declare @ProivousMonth nvarchar(7)
+		SET @ProivousMonth = Convert(nvarchar(7),DATEADD(month,-1,Cast(@YearMonth+'-01'AS datetime)),121)
+		Update T1 SET T1.Value = ISNULL(t3.Value,0)
+		From Salary T0
+			LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+			LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
+			LEFT JOIN (
+
+						Select T0.CompanyId,T0.EmployeeId,T1.FieldCode,T1.Value
+						From Salary T0
+							LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+							LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
+						Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId
+							And T0.[YEAR] =SUBSTRING(@ProivousMonth,0,5) And T0.[Month] = SUBSTRING(@ProivousMonth,6,2)
+
+						) T3 On T0.CompanyId = T3.CompanyId And T0.EmployeeId = T3.EmployeeId And T2.Value = T3.FieldCode
+		Where T0.CompanyId = @CompanyId  And T0.SolutionId = @SolutionId
+			And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
+			And t2.SalaryItemType = '4'
+	
+		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 6
+		------------------------------------------------------------------------------------------
+		------------------------------------------------------------------------------------------
+		Print N'获取考勤数据'
+		Insert Into #RunLog (RowId,Content,StartDate) Values (7,N'获取考勤数据',GETDATE())
+
+		Declare @SQL nvarchar(max)
+		Declare @FieldCode nvarchar(50),@value nvarchar(max)
+
+		--考勤数据
+		Declare Attendance Cursor For 
+			Select FieldCode,Value 
+			From SalaryItem T0
+			Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId And T0.SalaryItemType = '5'
+		Open Attendance
+		Fetch Next From Attendance Into @FieldCode,@value
+		While @@FETCH_STATUS = 0 
+		BEGIN
+
+			SET @SQL = '
+						Update T1 SET T1.Value = (Select TT0.'+@value+'
+													From AttendanceRecord TT0
+														left join Employee TT1 On TT0.UserId = TT1.UserId
+													Where TT0.CompanyId = '''+@CompanyId+''' And TT0.ARDateYear = SUBSTRING('''+@YearMonth+''',0,5) And TT0.ARDateMonth = SUBSTRING('''+@YearMonth+''',6,2)
+														And TT1.EmployeeId = T0.EmployeeId
+													)
+						From Salary T0
+							LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+							LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
+						Where T0.CompanyId = '''+@CompanyId+''' And T0.SolutionId = '''+@SolutionId+''' And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
+							And T2.[SalaryItemType] = ''5'' And T2.FieldCode = '''+ @FieldCode +'''
+						'
+			--print @SQL
+			EXEC(@SQL)
+	
+			Fetch Next From Attendance Into @FieldCode,@value
+		END
+		Close Attendance
+		Deallocate Attendance
+
+	
+		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 7
+		------------------------------------------------------------------------------------------
+
+		------------------------------------------------------------------------------------------
+		Print N'获取绩效业绩数据'
+		Insert Into #RunLog (RowId,Content,StartDate) Values (8,N'获取绩效业绩数据',GETDATE())
+
+		SET @SQL = ''
+		SET @FieldCode = ''
+		SET @value  = ''
+
+		--考勤数据
+		Declare Performance Cursor For 
+			Select FieldCode,Value 
+			From SalaryItem T0
+			Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId And T0.SalaryItemType = '3'
+		Open Performance
+		Fetch Next From Performance Into @FieldCode,@value
+		While @@FETCH_STATUS = 0 
+		BEGIN
+
+			SET @SQL = '
+						Update T1 SET T1.Value = ISNULL((Select TT0.'+@value+'
+													From Performance TT0
+														left join Employee TT1 On TT0.EmployeeId = TT1.EmployeeId
+													Where TT0.CompanyId = '''+@CompanyId+''' And TT0.[YEAR] = SUBSTRING('''+@YearMonth+''',0,5) And TT0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
+														And TT1.EmployeeId = T0.EmployeeId
+													),0)
+						From Salary T0
+							LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+							LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
+						Where T0.CompanyId = '''+@CompanyId+''' And T0.SolutionId = '''+@SolutionId+''' And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
+							And T2.[SalaryItemType] = ''3'' And T2.FieldCode = '''+ @FieldCode +'''
+						'
+			--print @SQL
+			EXEC(@SQL)
+	
+			Fetch Next From Performance Into @FieldCode,@value
+		END
+		Close Performance
+		Deallocate Performance
+
+		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 8
+		------------------------------------------------------------------------------------------
+		------------------------------------------------------------------------------------------
+		Print N'转换为行，开始计算公式'
+		Insert Into #RunLog (RowId,Content,StartDate) Values (9,N'转换为行，开始计算公式',GETDATE())
+
+		--转换行为后续公式
+		SET @SQL=''
+		SET @SQL = '
+					IF Object_Id(''V_SalaryFormulaTemp'') > 0
+					BEGIN
+						DROP View V_SalaryFormulaTemp
+					END'
+		EXEC(@SQL)
+		SET @SQL='
+					Create View V_SalaryFormulaTemp
+					AS
+					Select *
+					From 
+						(
+							Select T0.docentry,T0.employeeId,T1.FieldCode,T1.Value
+							From Salary T0
+								LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+								LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
+							Where T0.CompanyId = '''+@CompanyId+''' And T0.SolutionId = '''+@SolutionId+''' And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
+						) T0
+					Pivot
+					(
+						sum(T0.Value)
+						For T0.FieldCode in ('
+
+		Select 
+			@SQL=@SQL + '['+ T0.FieldCode + '],'
+		From (
+			Select T1.FieldCode
+			From Salary T0
+				LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+			Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId
+				And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
+			group by T1.VisOrder,T1.LineNum,T1.FieldCode
+		) T0
+		SET @SQL = SUBSTRING(@SQL,0,len(@SQL))
+		SET @SQL = @SQL + ') ) PVT '
+		Print @SQL
+		EXEC(@SQL)
+
+	
+		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 9
+		------------------------------------------------------------------------------------------
+	
+		------------------------------------------------------------------------------------------
+		Print N'公式SQL插入临时表'
+		Insert Into #RunLog (RowId,Content,StartDate) Values (10,N'公式SQL插入临时表',GETDATE())
+	
+		CREATE TABLE #SalaryTempSQL (RowId INT,FieldCode Nvarchar(50),FieldName Nvarchar(200),[SQL] Nvarchar(max),VisOrder int)
+		--公式计算
+		SET @SQL=''
+		Declare @FieldName nvarchar(200),@RowId INT,@VisOrder int
+		SET @RowId = 1;
+		Declare FormulaCursor Cursor For 
+			Select T1.FieldCode,T1.FieldName,T2.Value,T2.VisOrder
+			From Salary T0
+				LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+				LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
+			Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
+				And T2.SalaryItemType = '6'	
+			Group by T2.VisOrder,T1.FieldCode,T1.FieldName,T2.Value
+		Open FormulaCursor
+		Fetch Next From FormulaCursor Into @FieldCode,@FieldName,@value,@VisOrder
+		while @@FETCH_STATUS=0
+		BEGIN
+		
+			SET @SQL='Update T1 SET T1.Value = (Select '+ @value + ' From V_SalaryFormulaTemp  Where DocEntry = T0.DocEntry)
+			From Salary T0
+				LEFT JOIN SalaryLine T1 On T0.DocEntry = T1.DocEntry
+			Where T0.CompanyId = '''+@CompanyId+''' And T0.SolutionId = '''+@SolutionId+'''  
+				And T0.[YEAR] =SUBSTRING('''+@YearMonth+''',0,5) And T0.[Month] = SUBSTRING('''+@YearMonth+''',6,2)
+				And T1.FieldCode = '''+@FieldCode+''''
+			--print '-----------------------------------------------------------------'
+			--print '------'+ @FieldName +'-------------------------------------------'
+			--print '-----------------------------------------------------------------'
+			--print @SQL
+
+			Insert Into #SalaryTempSQL (RowId,FieldCode,FieldName,[SQL],VisOrder) VALUES (@RowId,@FieldCode,@FieldName,@SQL,@VisOrder)
+			SET @RowId=@RowId+1;
+			Fetch Next From FormulaCursor Into @FieldCode,@FieldName,@value,@VisOrder
+		END
+		close FormulaCursor
+		deallocate FormulaCursor
+	
+		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 10
+		------------------------------------------------------------------------------------------
+	
+		------------------------------------------------------------------------------------------
+		Print N'按顺序执行SQL语句'
+		Insert Into #RunLog (RowId,Content,StartDate) Values (11,N'按顺序执行SQL语句',GETDATE())
+	
+		Declare RunSQLCursor Cursor For
+			Select FieldCode,FieldName,[SQL] From #SalaryTempSQL order by VisOrder
+		Open RunSQLCursor
+		Fetch Next From RunSQLCursor Into @FieldCode,@FieldName,@SQL
+		while @@FETCH_STATUS=0
+		BEGIN
+			print @FieldCode + ' -- ' + @FieldName
+			print @SQL
+			EXEC(@SQL)
+			Fetch Next From RunSQLCursor Into @FieldCode,@FieldName,@SQL
+		End
+		close RunSQLCursor
+		deallocate RunSQLCursor
+
+	
+		UPDATE #RunLog SET EndDate = GETDATE(),UsedTime = DATEDIFF(MS,StartDate,GETDATE()) Where RowId = 11
+		------------------------------------------------------------------------------------------
+
+		Insert Into #RunLog (Content,UsedTime) Values (N'合计用时',(SELECT SUM(UsedTime) FROM #RunLog))
+
+		SELECT * FROM #RunLog
+
+		COMMIT TRAN
+	End TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0
+		Begin
+			Rollback Tran
+		End
+		SELECT ERROR_NUMBER() AS ErrorNumber,ERROR_MESSAGE() AS ErrorMessage;
+	End CATCH
+End
 
 go 
 
@@ -464,13 +794,14 @@ BEGIN
 			LEFT JOIN SalaryItem T2 On T1.FieldCode = T2.FieldCode And T0.SolutionId = T2.SolutionId
 		Where T0.CompanyId = @CompanyId And T0.SolutionId = @SolutionId And T0.[YEAR] =SUBSTRING(@YearMonth,0,5) And T0.[Month] = SUBSTRING(@YearMonth,6,2)
 			And T2.IsVisible ='Y'
-		group by T1.LineNum,T1.FieldName,T2.VisOrder
+		group by T2.VisOrder,T1.LineNum,T1.FieldName
 	) T0
 	SET @SQL = SUBSTRING(@SQL,0,len(@SQL))
 	SET @SQL = @SQL + ')  ) PVT '
 	Print @sql
 	EXEC(@SQL)
 END
+
 Go
 
 ALTER PROC [dbo].[SP_SalaryApproveContent]

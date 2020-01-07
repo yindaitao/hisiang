@@ -56,9 +56,6 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-4 text-right">
-                                        <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保存</button>
-                                    </div>
                             </div>
                             <div class="row">
                                 <div id="HtmlStringTemplate-gridview" class="SalaryDetail-gridview">
@@ -135,12 +132,16 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    <div class="row">
+                        <div class="col-sm-6 text-left">
+                            <button type="button" class="btn btn-success" data-bind="click:saveEvent ,enable:isSave">保存</button>
+                        </div>
+                        <div class="col-sm-6 text-right">
+                            <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                        </div>
+                    </div>
                 </div>
-
-
             </div>
         </div>
     </div>

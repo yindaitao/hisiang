@@ -83,6 +83,27 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 重新计算薪资数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/SalaryRecalculate")]
+        public ReportResult SalaryRecalculate(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<SalaryCalculate>(request.Parameter.ToString());
+                return manager.SalaryRecalculate(CurrentUserId, entity.solution, entity.date);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取工资项目明细
         /// </summary>
         /// <param name="request"></param>
@@ -122,11 +143,31 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
-        /// 保存
+        /// 工资项目数据修改
         /// </summary>
         /// <param name="Entity"></param>
         /// <returns></returns>
         [Route("api/Salary/Save")]
+        [HttpPost]
+        public WebApiResponse Save(List<SalaryLine> entities)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                return manager.Save(entities, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 工资表审核
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [Route("api/Salary/Approve")]
         [HttpPost]
         public WebApiResponse Save(SalaryStatus Entity)
         {

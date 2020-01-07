@@ -106,6 +106,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Request", "Request", "{1789
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Salary", "Salary", "{101D5D9B-F2D4-4F32-A353-DEB5A2128796}"
 	ProjectSection(SolutionItems) = preProject
+		DataStructures\Salary\Performance.xml = DataStructures\Salary\Performance.xml
 		DataStructures\Salary\Salary.xml = DataStructures\Salary\Salary.xml
 		DataStructures\Salary\SalaryBaseItem.xml = DataStructures\Salary\SalaryBaseItem.xml
 		DataStructures\Salary\SalaryItem.xml = DataStructures\Salary\SalaryItem.xml

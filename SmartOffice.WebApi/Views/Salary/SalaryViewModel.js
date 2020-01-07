@@ -194,7 +194,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                     }
                 }
 
-                //重新计算，刷新
+                //计算，刷新
                 self.salaryCalculateEvent = function () {
                     try {
                         if (Common.Utilities.isEmpty(self.currentSolutionId())) {
@@ -216,6 +216,39 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                         //报表没有参数
                         var args = {
                             url: "api/Salary/SalaryCalculate",
+                            type: "POST",
+                            dataType: "json",
+                            contentType: "application/json",
+                            data: JSON.stringify(obj)
+                        };
+                        self.SalaryGridView.dataLoading(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //重新计算，刷新
+                self.salaryRecalculateEvent = function () {
+                    try {
+                        if (Common.Utilities.isEmpty(self.currentSolutionId())) {
+                            app.message("请选择薪酬方案");
+                            return;
+                        }
+                        if (Common.Utilities.isEmpty(self.currentYearMonth())) {
+                            app.message("请选择计算薪资的月份");
+                            return;
+                        }
+                        self.fields([]);
+                        self.results([]);
+
+                        var obj = {
+                            solution: self.currentSolutionId(),
+                            date: self.currentYearMonth()
+                        };
+
+                        //报表没有参数
+                        var args = {
+                            url: "api/Salary/SalaryRecalculate",
                             type: "POST",
                             dataType: "json",
                             contentType: "application/json",
@@ -294,7 +327,7 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                 confirm: function () {
                                     var thisSelf = this;
 
-                                    Common.Utilities.ajax("api/Salary/Save", ko.toJSON(self.SalaryStatus),
+                                    Common.Utilities.ajax("api/Salary/Approve", ko.toJSON(self.SalaryStatus),
                                         //执行成功
                                         function (response) {
                                             if (response.RecordCount >= 1) {

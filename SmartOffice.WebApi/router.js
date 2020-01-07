@@ -46,7 +46,8 @@
         CollectionRequestListViewModel: "Views/CollectionRequest/CollectionRequestListViewModel",
         CollectionListViewModel: "Views/Collection/CollectionListViewModel",
         SalaryBaseItemViewModel: "Views/SalaryBaseItem/SalaryBaseItemViewModel",
-        SalaryViewModel: "Views/Salary/SalaryViewModel"
+        SalaryViewModel: "Views/Salary/SalaryViewModel",
+        PerformanceViewModel: "Views/Performance/PerformanceViewModel"
     }
 });
 define([
@@ -95,6 +96,7 @@ define([
     'CollectionListViewModel',
     'SalaryBaseItemViewModel',
     'SalaryViewModel',
+    'PerformanceViewModel',
     'Views/Common.js'
 
 ], function (
@@ -142,7 +144,8 @@ define([
     CollectionRequestListViewModel,
     CollectionListViewModel,
     SalaryBaseItemViewModel,
-    SalaryViewModel
+    SalaryViewModel,
+    PerformanceViewModel
 ) {
     return new function () {
         var self = this;
@@ -705,6 +708,19 @@ define([
                         }
                     });
                     break;
+                case "Performance":
+                    //业绩绩效数据
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Performance/Performance.html",
+                        factory: PerformanceViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+
 
 
                 default:

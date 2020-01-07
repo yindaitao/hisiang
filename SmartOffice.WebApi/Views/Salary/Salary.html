@@ -41,9 +41,10 @@
                                     </my-inputdatebox>
                                 </div>
                             </div>
-                            <div class="col-sm-1 text-center">
+                            <div class="col-sm-2 text-center">
                                 <!-- ko if:SalaryStatus.Approve()==='No'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryCalculateEvent">薪资计算</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:salaryRecalculateEvent,enable:results()!==null && results().length > 0">重算</button>
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-4 text-right">

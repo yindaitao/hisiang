@@ -4,6 +4,7 @@ using MagicBox.Core;
 using MagicBox.Log;
 using SmartOffice.Models;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 
@@ -205,6 +206,38 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 薪资项目数据修改
+        /// </summary>
+        /// <param name="EntityList"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse Save(List<SalaryLine> EntityList, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                foreach (var EntitiyLists in EntityList)
+                {
+                    var result = parser.Save<ISalaryLine>(EntitiyLists);
+                    if (!result.ResultFlag) throw new Exception(result.ResultMessage.ToString());
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = EntityList.Count,
+                    data = EntityList
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+
+        }
+
+        /// <summary>
         /// 薪资计算
         /// 1、判断当前月份的考勤数据是否已审核
         /// 2、判断计件工资数据是否已审核
@@ -219,6 +252,32 @@ namespace SmartOffice.BusinessLogic
             var parser = new BusinessObjectParser();
             //计算薪资
             var resultDT = parser.ExecuteDataTable($"EXEC SP_SALARYCALCULATE '{user.CompanyId}','{Solution}','{YearMonth}'");
+            if (resultDT.Columns[0].ColumnName == "ErrorNumber")
+            {
+                throw new Exception(resultDT.Rows[0]["ErrorMessage"].ToString());
+            }
+
+            //显示数据
+            var dt = parser.ExecuteDataTable($"EXEC SP_SALARYSHOW '{user.CompanyId}','{Solution}','{YearMonth}'");
+
+            return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
+        }
+
+        /// <summary>
+        /// 薪资计算
+        /// 1、判断当前月份的考勤数据是否已审核
+        /// 2、判断计件工资数据是否已审核
+        /// </summary>
+        /// <param name="CurrentUserId"></param>
+        /// <param name="Solution"></param>
+        /// <param name="YearMonth"></param>
+        /// <returns></returns>
+        public ReportResult SalaryRecalculate(int CurrentUserId, string Solution, string YearMonth)
+        {
+            var user = UserManager.GetUser(CurrentUserId);
+            var parser = new BusinessObjectParser();
+            //计算薪资
+            var resultDT = parser.ExecuteDataTable($"EXEC [SP_SalaryRecalculate] '{user.CompanyId}','{Solution}','{YearMonth}'");
             if (resultDT.Columns[0].ColumnName == "ErrorNumber")
             {
                 throw new Exception(resultDT.Rows[0]["ErrorMessage"].ToString());

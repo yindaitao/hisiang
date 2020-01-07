@@ -269,6 +269,8 @@
     <Compile Include="Payment\PaymentDividingLines.cs" />
     <Compile Include="Payment\PaymentLine.cs" />
     <Compile Include="Payment\PaymentLines.cs" />
+    <Compile Include="Performance\IPerformance.cs" />
+    <Compile Include="Performance\Performance.cs" />
     <Compile Include="PettyCashDetails\IPettyCashDetails.cs" />
     <Compile Include="PettyCashDetails\PettyCashDetails.cs" />
     <Compile Include="PettyCash\IPettyCash.cs" />

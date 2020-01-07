@@ -193,22 +193,19 @@ define(['Enumerator', 'VatModel'],
             self.searchEvent = function (columnName, fieldValue) {
                 try {
                     var conds = [];
+                    self.Conditions = [];
                     if (!Common.Utilities.isEmpty(fieldValue)) {
                         if (Common.Utilities.isEmpty(columnName.Code)) {
                             app.message("请选择查询依据的字段名称");
                             return;
                         }
-                        conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+
+                        conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
+
                     }
-                    var fieldName = columnName.Code;
-                    var a = "p";
-                    var b = "s";
-                    if (fieldName == "DataType" && fieldValue.indexOf("个") >= 0) {
-                        fieldValue = a;
-                    } else if (fieldName == "DataType" && fieldValue.indexOf("分") >= 0) {
-                        fieldValue = b;
-                    }
-                    self.Conditions.push({ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
+                    ko.utils.arrayForEach(conds, function (item, index) {
+                        self.Conditions.push(item);
+                    });
 
                     //gridView 加载数据
                     self.VatGridView.dataLoading({
@@ -243,51 +240,9 @@ define(['Enumerator', 'VatModel'],
                             ]
                         },
                     });
-                    console.log(cons);
                 } catch (e) {
                     app.message(e);
                 }
-            }
-
-            //根据指定的对象类型和对象内容，打开指定的单据
-            var openDocument = function (app, BusinessOrderType, baseObject) {
-                var registerModelId = app.newGuid(BusinessOrderType);
-                //注册业务模块
-                app.register({
-                    modelId: registerModelId,
-                    modelType: BusinessOrderType,//name
-                    htmlURL: "Views/" + BusinessOrderType + BusinessOrderType + ".html",
-                    factory: require(BusinessOrderType),
-                    initialize: function (mySelf) {
-                        mySelf.initialize();
-                    },
-                });
-                var args = {
-                    modelId: registerModelId,
-                    Method: "Search",//New And Search
-                    BaseObject: baseObject,
-                }
-                app["navigateTo" + BusinessOrderType](args);
-            }
-
-            //双击行显示对应的来源单据
-            self.sourceOrderdblClick = function (data, event) {
-                self.openOrder(data);
-
-            }
-
-            //双击行显示对应的资金主数据
-            self.statementdblClick = function (data, event) {
-                self.openOrder(data)
-            }
-
-            self.openOrder = function (line) {
-                var BusinessOrderType = line.BaseType();
-                var args = { DocEntry: line.BaseEntry };
-                if (BusinessOrderType === "Vat") {
-                    args = { DocEntry: line.BaseEntry }
-                }
-                self.openDocument(app, BusinessOrderType, args);
             }
 
             //导出
@@ -302,6 +257,7 @@ define(['Enumerator', 'VatModel'],
                     app.message(e);
                 }
             }
+
             //关闭
             self.closing = function (data, event) {
                 var args = {

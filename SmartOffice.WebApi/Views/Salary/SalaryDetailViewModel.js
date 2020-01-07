@@ -129,22 +129,23 @@ define(['Enumerator', 'SalaryModel'],
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        //if (Common.Utilities.isEmpty(self.Salary.HolidayTypeName())) {
-                        //    app.message("请选择请假类型");
-                        //    return false;
-                        //}
+                        var handleDataList = [];
 
-                        Common.Utilities.ajax("api/Salary/Save", ko.toJSON(self.Salary),
+                        for (var i in self.Salary.SalaryLines()) {
+                            var line = self.Salary.SalaryLines()[i];
+                            if (line.UIStatus() === "New" || line.UIStatus() === "Modify") {
+
+                                handleDataList.push(line);
+                            }
+                        }
+
+                        Common.Utilities.ajax("api/Salary/Save", ko.toJSON(handleDataList),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    dataloading(response.data);
-
-                                    self.isSave(true);
-                                    console.log("api/Salary/Save");
-                                    if (options.callback) {
-                                        options.callback();
-                                    }
+                                    self.isSave(false);
+                                    //gridView 加载数据
+                                    dataloading(null);
                                     toastr.success('保存成功!');
                                     app.loading(false);
                                 }
