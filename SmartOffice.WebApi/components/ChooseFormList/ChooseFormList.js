@@ -9,7 +9,6 @@
 define(function () {
     return function ChooseFormList(app, options) {
         var self = this;
-
         self.myName = "ChooseFormListInfo";
 
         //模块Id

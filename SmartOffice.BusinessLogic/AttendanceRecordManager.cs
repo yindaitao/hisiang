@@ -241,6 +241,93 @@ namespace SmartOffice.BusinessLogic
             }
         }
 
+        public WebApiResponse CreateNullAttendanceRecord(AttendanceRecord entity, int CurrentUserId)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(entity.ARDate))
+                {
+                    throw new Exception("请选择生成考勤月份");
+                }
+                if (string.IsNullOrEmpty(entity.Remarks))
+                {
+                    throw new Exception("请选择公司或者部门或者人员");
+                }
+                string[] DepInfo = entity.Remarks.Split('#');
+                if (string.IsNullOrEmpty(DepInfo[0]))
+                {
+                    throw new Exception("请选择公司或者部门或者人员");
+                }
+                if (string.IsNullOrEmpty(DepInfo[1]))
+                {
+                    throw new Exception("请选择公司或者部门或者人员");
+                }
+                var parser = new BusinessObjectParser();
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "UserId";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = CurrentUserId;
+                var seaUserInfo = parser.Search<IUser>(cri);
+                if (!seaUserInfo.ResultFlag)
+                {
+                    throw new Exception("数据异常:" + seaUserInfo.ResultMessage.ToString());
+                }
+                var UEntity = seaUserInfo.BusinessObjects.FirstOrDefault();
+
+                #region 查询组织架构下所有用户
+                string SelOrgCode = string.Empty;
+                string SelOrgType = string.Empty;
+                string SelDate = string.Empty;
+                SelOrgCode = DepInfo[0];
+                SelOrgType = DepInfo[1];
+
+                List<User> listUser = new List<User>();
+                if (SelOrgType == "Organization" || SelOrgType == "Department" || SelOrgType == "Branch")
+                {
+                    var response = new UserManager().GetAllUserListForOrganization(SelOrgCode);
+                    if (response.RecordCount > 0)
+                    {
+                        listUser = Newtonsoft.Json.JsonConvert.DeserializeObject<List<User>>(Newtonsoft.Json.JsonConvert.SerializeObject(response.data).ToString());
+                    }
+                }
+                if (SelOrgType == "User")
+                {
+                    listUser.Add(new User() { UserId = Convert.ToInt32(SelOrgCode) });
+                }
+                string allUserId = string.Empty;
+                foreach (var item in listUser)
+                {
+                    allUserId += item.UserId.ToString() + ",";
+                }
+                if (allUserId.Contains(','))
+                {
+                    allUserId = allUserId.Substring(0, allUserId.Length - 1);
+                }
+                #endregion
+
+
+                #region 执行存储过程
+                string strSql = @"exec SP_AttendanceRecordTotalLineNull '" + UEntity.CompanyId + "','" + allUserId + "','M','" + Convert.ToDateTime(entity.ARDate + "-01").ToString("yyyy-MM") + "'," + CurrentUserId + "";
+                DataTable Tab = parser.ExecuteDataTable(strSql);
+                #endregion
+
+                return new WebApiResponse() { RecordCount = 1, data = "完成" };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("异常:" + ex.Message.ToString());
+            }
+
+            return new WebApiResponse();
+        }
+
+        /// <summary>
+        /// 存档考勤
+        /// </summary>
+        /// <param name="ARDate">存档月份</param>
+        /// <param name="currentUserId">当前操作用户</param>
+        /// <returns></returns>
         public WebApiResponse CloseDocStatus(string ARDate, int currentUserId)
         {
             try

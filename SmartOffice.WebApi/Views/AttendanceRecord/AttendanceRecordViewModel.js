@@ -122,7 +122,7 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         toastr.error("请选择需要生成考勤的月份");
                         return false;
                     }
-                    if (parseInt(new Date().getMonth() + 1) < parseInt(self.AttendanceRecord.SelectDate().split('-')[1])) {
+                    if (new Date().valueOf() < new Date(self.AttendanceRecord.SelectDate() + '-01')) {
                         toastr.error("选择月份不得大于当前月份");
                         return false;
                     }
@@ -154,6 +154,23 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                     });
                 };
 
+                //创建每人空排版记录
+                self.CreateNullAttendanceRecord = function () {
+                    if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectDate())) {
+                        toastr.error("请选择需要生成考勤的月份");
+                        return false;
+                    }
+                    if (new Date().valueOf() < new Date(self.AttendanceRecord.SelectDate() + '-01')) {
+                        toastr.error("选择月份不得大于当前月份");
+                        return false;
+                    }
+                    if (Common.Utilities.isEmpty(self.AttendanceRecord.SelectOrgCode())) {
+                        toastr.error("请选择分公司或者部门、或者个人");
+                        return false;
+                    }
+                    self.doCreateNull();
+                };
+
                 self.doCreate = function (isHas) {
                     let MsgContent = "确认要生成【" + self.AttendanceRecord.SelectDate() + "月份】的考勤数据？";
                     if (isHas) {
@@ -164,6 +181,42 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                         if (result) {
                             app.loading(true);
                             Common.Utilities.ajax("api/AttendanceRecord/CreateAttendanceRecord", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate() }), function (response) {
+                                toastr.success("生成成功");
+                                app.loading(false);
+                                //加载数据
+                                //gridView 加载数据
+                                self.AttendanceRecord.SelectOrgCode(app.user.company());
+                                self.AttendanceRecord.SelectOrgName(app.user.companyname());
+                                self.AttendanceRecord.SelectOrgType("Organization");
+                                self.AttendanceRecordGridView.dataLoading({
+                                    url: "api/AttendanceRecord/GetRecords",
+                                    model: myModel.AttendanceRecord,
+                                    models: self.AttendanceRecordList,
+                                    data: {
+                                        LoadChildren: "Load",
+                                        Conditions: [
+                                            { FieldName: "SelectOrgCode", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgCode(), Relationship: "AND" },
+                                            { FieldName: "SelectOrgType", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectOrgType(), Relationship: "AND" },
+                                            { FieldName: "SelectDate", Operation: "EQUAL", ConditionValue: self.AttendanceRecord.SelectDate(), Relationship: "AND" }
+                                        ]
+                                    }
+                                });
+
+
+                            }, function (error) {
+                                app.message(error);
+                                app.loading(false);
+                            });
+                        }
+                    });
+                };
+
+                self.doCreateNull = function () {
+                    let MsgContent = "确认要生成【" + self.AttendanceRecord.SelectDate() + "月份】的考勤数据？";
+                    app.message(MsgContent, "YesNo", function (result) {
+                        if (result) {
+                            app.loading(true);
+                            Common.Utilities.ajax("api/AttendanceRecord/CreateNullAttendanceRecord", JSON.stringify({ ARDate: self.AttendanceRecord.SelectDate(), Remarks: self.AttendanceRecord.SelectOrgCode() + '#' + self.AttendanceRecord.SelectOrgType() }), function (response) {
                                 toastr.success("生成成功");
                                 app.loading(false);
                                 //加载数据
@@ -405,8 +458,8 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                 {
                     //选择部门
                     self.selectDepartmentEvent = function (obj) {
+                        app.loading(true);
                         try {
-                            app.loading(true);
                             var treeId = "#" + self.modelId + "-Organizationtree";
                             MagicBox.Tree.initializer(treeId);
                             var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
