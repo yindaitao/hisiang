@@ -331,9 +331,11 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                                     return false;
                                 }
                             }
-                            if (Common.Utilities.isEmpty(self.Reimbursement.InvDate())) {
-                                app.message("请选择月份");
-                                return false;
+                            if (self.Reimbursement.CostTypeType() === 'Salary' || self.Reimbursement.CostTypeType() === 'A') {
+                                if (Common.Utilities.isEmpty(self.Reimbursement.InvDate())) {
+                                    app.message("请选择月份");
+                                    return false;
+                                }
                             }
                             if (Common.Utilities.isEmpty(self.Reimbursement.InvCompanyId())) {
                                 app.message("请选择所属分公司");

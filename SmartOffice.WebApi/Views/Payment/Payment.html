@@ -298,26 +298,91 @@
 
 
                             <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
-                                <li class="active" data-bind="visible:Payment.Invoice()==='Yes'&&Payment.InvoiceFirst()==='Yes'">
-                                    <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">发票信息</a>
-                                </li>
-
-                                <li data-bind="visible:(Payment.ReimbursementType()==='Share'||Payment.ReimbursementType()==='Other')&&isDividing()">
+                                <li class="active" data-bind="visible:(Payment.ReimbursementType()==='Share'||Payment.ReimbursementType()==='Other')&&isDividing()">
                                     <a href="#HtmlStringTemplate-Terms-tabinfo">分摊明细</a>
                                 </li>
-
+                                <li data-bind="visible:Payment.Invoice()==='Yes'&&Payment.InvoiceFirst()==='Yes'">
+                                    <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">发票信息</a>
+                                </li>
                             </ul>
                             <div class="tab-content">
-
+                                <!--分摊明细-->
+                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade in active"
+                                     data-bind="visible:(Payment.ReimbursementType()==='Share'||Payment.ReimbursementType()==='Other')&&isDividing()">
+                                    <div class="panel-tab">
+                                        <div class="row">
+                                            <div id="HtmlStringTemplate-gridview" class="PaymentLines-gridview">
+                                                <table>
+                                                    <thead>
+                                                        <tr>
+                                                            <th width="30">#</th>
+                                                            <th width="120">部门</th>
+                                                            <th width="120">姓名</th>
+                                                            <th width="120">数量</th>
+                                                            <th width="120">金额</th>
+                                                            <th width="120">分摊日期</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="_tbody" data-bind="foreach:Payment.PaymentDividingLines">
+                                                        <tr>
+                                                            <td width="30" data-bind="text:$index()+1"></td>
+                                                            <td width="120">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-InvOrganizationName-'+($index()+1)
+                                                                                   ,bindField:$data.InvOrganizationName
+                                                                                   ,bindTitle:'选择部门'
+                                                                                   ,selectEvent:$parent.selectLineDepartmentEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeLineDepartmentEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false
+                                                                                   ">
+                                                                </my-inputselectbox>
+                                                            </td>
+                                                            <td width="120">
+                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
+                                                                                   ,bindField:$data.EmployeeName
+                                                                                   ,bindTitle:'选择人员'
+                                                                                   ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeUserEvent.bind($data,$data)
+                                                                                   ,enable:$parent.OrderDisable()===false
+                                                                                   ">
+                                                                </my-inputselectbox>
+                                                            </td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" />
+                                                            </td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
+                                                            </td>
+                                                            <td width="120">
+                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1)
+                                                                                 ,bindField:DocDate
+                                                                                 ,bindTitle:'分摊日期'
+                                                                                 ,enable:$parent.OrderDisable()===false">
+                                                                </my-inputdatebox>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                    <tfoot>
+                                                        <tr>
+                                                            <td colspan="3"></td>
+                                                            <td data-bind="text:sum.qtyTotal"></td>
+                                                            <td data-bind="text:sum.amountTotal"></td>
+                                                            <td></td>
+                                                        </tr>
+                                                    </tfoot>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                                 <!--发票信息-->
-                                <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active">
+                                <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent1,enable:Payment.PaymentLines().length<=0">添加行</button>
                                                 <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent1">删除行</button>
                                             </div>
-                                            <div id="HtmlStringTemplate-gridview" class="PaymentLines-gridview">
+                                            <div id="HtmlStringTemplate-gridview1" class="PaymentLines-gridview">
                                                 <table>
                                                     <thead>
                                                         <tr>
@@ -330,7 +395,7 @@
                                                             <th width="100">附件</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody data-bind="foreach:Payment.PaymentLines">
+                                                    <tbody id="_tbody" data-bind="foreach:Payment.PaymentLines">
                                                         <tr>
                                                             <th width="30" data-bind="text:$index()+1"></th>
                                                             <td width="120">
@@ -382,74 +447,7 @@
                                     </div>
                                 </div>
 
-                                <!--分摊明细-->
-                                <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade"
-                                     data-bind="visible:(Payment.ReimbursementType()==='Share'||Payment.ReimbursementType()==='Other')&&isDividing()">
-                                    <div class="panel-tab">
-                                        <div class="row">
-                                            <div id="HtmlStringTemplate-gridview" class="PaymentLines-gridview">
-                                                <table>
-                                                    <thead>
-                                                        <tr>
-                                                            <th width="30">#</th>
-                                                            <th width="120">部门</th>
-                                                            <th width="120">姓名</th>
-                                                            <th width="120">数量</th>
-                                                            <th width="120">金额</th>
-                                                            <th width="120">分摊日期</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody data-bind="foreach:Payment.PaymentDividingLines">
-                                                        <tr>
-                                                            <td width="30" data-bind="text:$index()+1"></td>
-                                                            <td width="120">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-InvOrganizationName-'+($index()+1)
-                                                                                   ,bindField:$data.InvOrganizationName
-                                                                                   ,bindTitle:'选择部门'
-                                                                                   ,selectEvent:$parent.selectLineDepartmentEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeLineDepartmentEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false
-                                                                                   ">
-                                                                </my-inputselectbox>
-                                                            </td>
-                                                            <td width="120">
-                                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
-                                                                                   ,bindField:$data.EmployeeName
-                                                                                   ,bindTitle:'选择人员'
-                                                                                   ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeUserEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false
-                                                                                   ">
-                                                                </my-inputselectbox>
-                                                            </td>
-                                                            <td width="120">
-                                                                <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" />
-                                                            </td>
-                                                            <td width="120">
-                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
-                                                            </td>
-                                                            <td width="120">
-                                                                <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1)
-                                                                                 ,bindField:DocDate
-                                                                                 ,bindTitle:'分摊日期'
-                                                                                 ,enable:$parent.OrderDisable()===false">
-                                                                </my-inputdatebox>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                    <tfoot>
-                                                        <tr>
-                                                            <td colspan="3"></td>
-                                                            <td data-bind="text:sum.qtyTotal"></td>
-                                                            <td data-bind="text:sum.amountTotal"></td>
-                                                            <td></td>
-                                                        </tr>
-                                                    </tfoot>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+
 
                             </div>
                             <div class="row">
