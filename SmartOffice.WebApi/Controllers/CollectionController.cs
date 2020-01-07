@@ -37,6 +37,25 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 获取单据下一个编号
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet]
+        [Route("api/Collection/GetMaxDocEntry")]
+        public int GetMaxDocEntry()
+        {
+            try
+            {
+                var manager = new CollectionManager();
+                return manager.GetMaxDocEntry();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>

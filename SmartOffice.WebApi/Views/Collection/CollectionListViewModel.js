@@ -103,6 +103,28 @@ define(['Enumerator', 'CollectionModel', 'CollectionViewModel'],
                 }
             }
 
+            //添加事件
+            self.newEvent = function () {
+                try {
+                    app.loading(true);
+                    var args = {
+                        app: app,
+                        BusinessObjectName: "Collection",
+                        BusinessObjectType: CollectionViewModel,
+                        html: "Views/Collection/Collection.html",
+                        Method: "New",//New And Search
+                        Models: self.CollectionList,
+                        baseObject: null,
+                        callback: function () {
+                            self.CollectionListGridView.refresh();
+                        }
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
             //删除事件
             self.deleteEvent = function () {
                 try {
