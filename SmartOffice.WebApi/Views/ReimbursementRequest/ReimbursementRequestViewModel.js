@@ -609,14 +609,27 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            self.ReimbursementRequestLineGridView.addRow({
-                                DocEntry: self.ReimbursementRequest.DocEntry(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                                VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
-                                Currency: "CNY",
-                                DocDate: (new Date()).format("yyyy-MM-dd"),
-                                UIStatus: "New"
-                            });
+                            if (Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList))<=1) {
+                                self.ReimbursementRequestLineGridView.addRow({
+                                    DocEntry: self.ReimbursementRequest.DocEntry(),
+                                    LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                                    Currency: "CNY",
+                                    DocDate: (new Date()).format("yyyy-MM-dd"),
+                                    UIStatus: "New"
+                                });
+                            } else if (Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)) > 1) {
+                                self.ReimbursementRequestLineGridView.addRow({
+                                    DocEntry: self.ReimbursementRequest.DocEntry(),
+                                    LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                                    VisOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
+                                    ReimbursementTypeCode: self.ReimbursementRequest.ReimbursementRequestLines()[0].ReimbursementTypeCode(),
+                                    ReimbursementTypeName: self.ReimbursementRequest.ReimbursementRequestLines()[0].ReimbursementTypeName(),
+                                    Currency: "CNY",
+                                    DocDate: (new Date()).format("yyyy-MM-dd"),
+                                    UIStatus: "New"
+                                });
+                            }
                         } catch (e) {
                             app.message(e);
                         }
