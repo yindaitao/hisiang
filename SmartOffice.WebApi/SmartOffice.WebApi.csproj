@@ -323,6 +323,9 @@
     <Content Include="Views\AccountingCompany\AccountingCompanyList.html" />
     <Content Include="Views\AccountingCompany\AccountingCompanyListViewModel.js" />
     <Content Include="Views\AccountingCompany\AccountingCompanyViewModel.js" />
+    <Content Include="Views\EmpBaseSalary\EmpBaseSalary.css" />
+    <Content Include="Views\EmpBaseSalary\EmpBaseSalary.html" />
+    <Content Include="Views\EmpBaseSalary\EmpBaseSalaryViewModel.js" />
     <Content Include="Views\Performance\Performance.css" />
     <Content Include="Views\Performance\Performance.html" />
     <Content Include="Views\Performance\PerformanceViewModel.js" />

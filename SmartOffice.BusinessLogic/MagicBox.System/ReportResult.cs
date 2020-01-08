@@ -43,6 +43,10 @@ namespace MagicBox.BusinessLogic
     public class Field
     {
         /// <summary>
+        /// 索引
+        /// </summary>
+        public int index { get; set; }
+        /// <summary>
         /// 字段名称
         /// </summary>
         public string Name { get; set; }

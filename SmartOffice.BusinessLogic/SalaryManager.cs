@@ -206,6 +206,19 @@ namespace SmartOffice.BusinessLogic
         }
 
         /// <summary>
+        /// 获取员工基本薪资各项值
+        /// </summary>
+        /// <param name="UserName">模糊查询姓名</param>
+        /// <param name="Organization">模糊查询部门名称</param>
+        /// <returns></returns>
+        public ReportResult GetEmpBaseSalaryRecords(string UserName, string Organization)
+        {
+            var parser = new BusinessObjectParser();
+            var dt = parser.ExecuteDataTable($"EXEC P_GetEveryEmployeeBaseSalaryItem '{UserName}','{Organization}'");
+            return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
+        }
+
+        /// <summary>
         /// 薪资项目数据修改
         /// </summary>
         /// <param name="EntityList"></param>

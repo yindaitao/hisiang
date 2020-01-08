@@ -1,0 +1,89 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">员工基本薪资</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="EmpBaseSalary">
+                        <div class="row">
+                            <!--查询分类-->
+                            <div class="col-sm-4">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="input-group">
+                                            <div class="input-group-btn">
+                                                <select class="form-control input-sm" style="width:auto;">
+                                                    <option selected>请选择</option>
+                                                    <option>姓名</option>
+                                                    <option>部门</option>
+                                                </select>
+                                            </div>
+                                            <input class="form-control input-sm" type="text" placeholder="请输入关键字" />
+                                            <span class="input-group-btn">
+                                                <button class="btn btn-default  btn-sm">查询</button>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-1">&nbsp;</div>
+                            <!--保存按钮-->
+                            <div class="col-sm-1">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <button class="btn btn-default  btn-sm">保存</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="EmpBaseSalary-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="20"></th>
+                                            <!-- ko foreach:fields-->
+                                            <th width="80" data-bind="text:Name"></th>
+                                            <!-- /ko -->
+
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:results">
+                                        <tr>
+                                            <td data-bind="text:$index()+1"></td>
+                                            <!-- ko foreach:{data:$parent.fields,as:'ColName'}-->
+                                            <td>
+                                                <!--ko if:ColName.index<4-->
+                                                <span data-bind="text:$parent[ColName.Name]"></span>
+                                                <!--/ko-->
+                                                <!--ko if:ColName.index>=4-->
+                                                <!--data-bind="text:$parent[ColName.Name]"-->
+                                                <!--<span data-bind="text:$parentContext.$index()"></span>,<span data-bind="text:ColName.index"></span>-->
+                                                <input class="form-control input-xs" type="text" data-bind="value:$parent[ColName.Name],valueUpdate:'afterkeydown',event:{change:function(){console.log($parentContext.$index());console.log(ColName.index);console.log($parent[ColName.Name]);}}" />
+                                                <!--/ko-->
+                                            </td>
+                                            <!-- /ko -->
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

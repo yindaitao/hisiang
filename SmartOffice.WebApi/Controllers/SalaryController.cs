@@ -41,6 +41,27 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 员工基本薪资维护
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/GetEmpBaseSalaryRecords")]
+        public ReportResult GetEmpBaseSalaryRecords(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateEmpBaseSalary>(request.Parameter.ToString());
+                return manager.GetEmpBaseSalaryRecords(entity.UserName, entity.Organization);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取数据
         /// </summary>
         /// <param name="request"></param>
@@ -226,5 +247,11 @@ namespace SmartOffice.WebApi.Controllers
     {
         public string solution { get; set; }
         public string date { get; set; }
+    }
+
+    public class UpdateEmpBaseSalary
+    {
+        public string UserName { get; set; }
+        public string Organization { get; set; }
     }
 }
