@@ -45,9 +45,10 @@ namespace SmartOffice.BusinessLogic
                 }
                 var UEntity = seaUserInfo.BusinessObjects.FirstOrDefault();
 
-                var SearchCriteria = Newtonsoft.Json.JsonConvert.DeserializeObject<UICriteria>(request.Parameter.ToString());
-                cri = new Criteria();
-                MagicBoxSystemUtilities.CreateCriteria(cri, SearchCriteria);
+                //var SearchCriteria = Newtonsoft.Json.JsonConvert.DeserializeObject<UICriteria>(request.Parameter.ToString());
+                //cri = new Criteria();
+                //MagicBoxSystemUtilities.CreateCriteria(cri, SearchCriteria);
+                cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
 
                 string SelOrgCode = string.Empty;
                 string SelOrgType = string.Empty;
