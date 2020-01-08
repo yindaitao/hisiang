@@ -4,6 +4,7 @@ using MagicBox.Core;
 using MagicBox.Log;
 using SmartOffice.Models;
 using System;
+using System.Linq;
 
 namespace SmartOffice.BusinessLogic
 {
@@ -12,6 +13,55 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class SalaryItemManager : DocumentData<SalaryItem>
     {
+        /// <summary>
+        /// 给工资项目排序
+        /// </summary>
+        /// <param name="SolutionId"></param>
+        /// <returns></returns>
+        public WebApiResponse VisOrderSalaryItem(WebApiRequest request, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            Criteria cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+            var user = UserManager.GetUser(currentUserId, parser);
+            var temp = cri.Conditions.LastOrDefault();
+            if (temp != null)
+            {
+                temp.Relationship = Relationship.AND;
+            }
+            var con = cri.Conditions.New();
+            con.FieldName = "CompanyId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = user.CompanyId;
+            con.Relationship = Relationship.AND;
+            var sort = cri.Sorts.New();
+            sort.FieldName = "VisOrder";
+            sort.type = SortType.Ascending;
+            var result = parser.Search<ISalaryItem>(cri);
+            if (result.BusinessObjects.Count > 0)
+            {
+                var resultn = result.BusinessObjects.ToList();
+                var index = 0;
+                parser.BeginTransaction();
+                try
+                {
+                    foreach (var item in resultn)
+                    {
+                        index = index + 1;
+                        item.VisOrder = index;
+                        if (item.Status == emBusinessObjectStatus.Original) continue;
+                        parser.Save<ISalaryItem>(item);
+                    }
+                    parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                    return new WebApiResponse() { RecordCount = resultn.Count, data = "排序成功" };
+                }
+                catch (Exception)
+                {
+                    parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                }
+            }
+            return new WebApiResponse() { RecordCount = 1, data = "排序成功" };
+        }
+
         /// <summary>
         /// 添加单据
         /// 进审批流程

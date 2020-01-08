@@ -293,7 +293,6 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         }
                     }
 
-
                     //分摊明细选择组织机构
                     {
                         var eachOrganization = function (obj) {
@@ -513,7 +512,7 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
 
                 }
 
-                //
+                //工资项目事件
                 {
 
                     //添加工资项目事件
@@ -539,30 +538,56 @@ define(['Enumerator', 'SalarySolutionModel', 'SalaryItemModel', 'SalaryItemViewM
                         }
                     }
 
-
-                    //打开订单详情模块
-                    self.showSalaryItemDetail = function (line) {
+                    //重新排序工资项目事件
+                    self.VisOrderSalaryItemEvent = function () {
+                        app.loading(true);
                         try {
-                            app.loading(true);
-                            var args = {
-                                app: app,
-                                modelForm: true,
-                                BusinessObjectName: "SalaryItem",
-                                BusinessObjectType: SalaryItemViewModel,
-                                html: "Views/SalarySolution/SalaryItem.html",
-                                Method: "Search",
-                                Models: self.SalaryItemList,
-                                baseObject: line,
-                                callback: function () {
-                                    self.SalaryItemGridView.refresh();
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    Conditions: [
+                                        { FieldName: "SolutionId", Operation: "EQUAL", ConditionValue: self.SalarySolution.DocEntry(), Relationship: "AND" }
+                                    ]
                                 }
                             };
-                            Common.Utilities.show(args);
+                            Common.Utilities.ajax("api/SalaryItem/VisOrderSalaryItem", JSON.stringify(criteria), function (res) {
+                                app.message("排序成功");
+                                app.loading(false);
+                            }, function (error) {
+                                app.message(error);
+                            });
+
                         } catch (e) {
                             app.message(e);
                         }
-                    };
+                    }
                 }
+
+
+
+
+                //打开订单详情模块
+                self.showSalaryItemDetail = function (line) {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            modelForm: true,
+                            BusinessObjectName: "SalaryItem",
+                            BusinessObjectType: SalaryItemViewModel,
+                            html: "Views/SalarySolution/SalaryItem.html",
+                            Method: "Search",
+                            Models: self.SalaryItemList,
+                            baseObject: line,
+                            callback: function () {
+                                self.SalaryItemGridView.refresh();
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
             }
 
             //漏斗

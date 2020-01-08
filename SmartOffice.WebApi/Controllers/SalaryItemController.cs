@@ -38,6 +38,25 @@ namespace SmartOffice.WebApi.Controllers
         }
 
         /// <summary>
+        /// 给工资项目排序
+        /// </summary>
+        /// <param name="SolutionId"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/SalaryItem/VisOrderSalaryItem")]
+        public WebApiResponse VisOrderSalaryItem(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new SalaryItemManager();
+                return manager.VisOrderSalaryItem(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>
