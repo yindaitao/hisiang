@@ -215,12 +215,12 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 bindUIModel.DocStatus("Open");
                 bindUIModel.Approve("Yes");
                 bindUIModel.ApproveStatus("Approved");
-                bindUIModel.Amount(0);
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Collection"));
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
                 bindUIModel.DocDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.PayDate((new Date()).format("yyyy-MM-dd"));
 
                 bindUIModel.CompanyId(app.user.company());
                 bindUIModel.CompanyName(app.user.companyname());
