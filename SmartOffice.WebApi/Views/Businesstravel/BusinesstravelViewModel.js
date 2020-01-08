@@ -451,7 +451,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                     }
                                 }
                                 else {
-                                    options.Models.splice(0, 0, new myModel.Borrow(response.data));
+                                    options.Models.splice(0, 0, new myModel.BusinessTravel(response.data));
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');

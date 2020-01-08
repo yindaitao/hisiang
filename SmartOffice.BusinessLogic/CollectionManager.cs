@@ -96,7 +96,10 @@ namespace SmartOffice.BusinessLogic
                 if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
                 #endregion
                 var requestEntity = searResult.BusinessObjects.FirstOrDefault();
-                if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
+                if (Entity.BaseEntry != "-999")
+                {
+                    if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
+                }
                 #region 作废
                 if (method == emSaveMethod.Canceled)
                 {
@@ -107,9 +110,12 @@ namespace SmartOffice.BusinessLogic
                 #region 完结
                 if (method == emSaveMethod.Finish)
                 {
-                    requestEntity.Attachments = Entity.Attachments;
-                    requestEntity.FinalState = Enumerator.emFinalState.Finish;
-                    requestEntity.PayDate = Entity.PayDate;
+                    if (Entity.BaseEntry != "-999")
+                    {
+                        requestEntity.Attachments = Entity.Attachments;
+                        requestEntity.FinalState = Enumerator.emFinalState.Finish;
+                        requestEntity.PayDate = Entity.PayDate;
+                    }
                     #region 使用备用金
                     if (Entity.CollectionType == null) throw new Exception("请选择哪个账户收款");
                     if (Entity.CollectionType == Enumerator.emCollectionType.OtherCash)
@@ -120,8 +126,10 @@ namespace SmartOffice.BusinessLogic
                 }
                 #endregion
                 var secResult = parser.Save<ICollectionRequest>(requestEntity);
-                if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
-
+                if (Entity.BaseEntry != "-999")
+                {
+                    if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
+                }
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
             catch (Exception ex)

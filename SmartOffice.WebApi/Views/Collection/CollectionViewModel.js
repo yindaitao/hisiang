@@ -75,7 +75,22 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                     /*-------------------------------------------------------------*/
 
                     //初始化数据
-                    dataloading();
+                    {
+                        switch (options.Method) {
+                            case "New"://创建新订单
+                                {
+                                    CreateNewObject(myModel.Collection, "", self.Collection);
+
+                                    flagData(true);
+                                }
+                                break;
+                            default:// case "Search"://根据单据号加载
+                                {
+                                    dataloading();
+                                }
+                                break;
+                        }
+                    }
 
 
                     //gridView 加载数据状态
@@ -121,19 +136,20 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                             self.sum.writeOffBorrowTotal(0);
                             self.sum.writeOffAmountTotal(0);
 
+                            self.sum.costAmountTotal(self.Collection.Amount());
+                            self.sum.costQtyTotal(1);
 
                             //记录状态
                             var uiStatus = self.Collection.UIStatus();
                             var status = self.Collection.Status();
 
-                            //if (self.Collection.Amount() > 0 && self.Collection.CollectionType() === 'NoNeedPay') {
-                            //    app.message("需要支付的金额不为零，不能选择无需支付");
-                            //    self.Collection.CollectionType("");
-                            //}
-
-                            //self.Collection.ReimbursementAmount(self.sum.costAmountTotal());
-                            //self.Collection.WriteOffAmount(self.sum.writeOffAmountTotal());
-                            //self.Collection.Amount((self.sum.costAmountTotal() - self.sum.writeOffAmountTotal()).Digits2());
+                            for (var i in self.Collection.CollectionLines()) {
+                                var line = self.Collection.CollectionLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    line.Amount(self.Collection.Amount());
+                                    line.Count(1);
+                                }
+                            }
 
                             //回写状态
                             self.Collection.UIStatus(uiStatus);
@@ -194,6 +210,12 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
+                bindUIModel.Canceled("No");
+                bindUIModel.Closed("No");
+                bindUIModel.DocStatus("Open");
+                bindUIModel.Approve("Yes");
+                bindUIModel.ApproveStatus("Approved");
+                bindUIModel.Amount(0);
                 bindUIModel.DocEntry(Common.Utilities.GetMaxDocEntry("Collection"));
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
@@ -204,6 +226,11 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.InvOrganizationCode(app.user.organization());
                 bindUIModel.InvOrganizationName(app.user.organizationname());
+                bindUIModel.InvOrganizationName(app.user.organizationname());
+                bindUIModel.BaseType("-999");
+                bindUIModel.BaseEntry("-999");
+
+                bindUIModel.Version(1);
 
             };
 
@@ -266,7 +293,9 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                 self.Collection.Closed("Yes");
                                 self.Collection.DocStatus("Close");
                                 self.Collection.FinalState("Finish");
-                                self.Collection.UIStatus("Modify");
+                                if (self.Collection.UIStatus()!=='New') {
+                                    self.Collection.UIStatus("Modify");
+                                }
                                 self.saveEvent();
                             }
                         });
@@ -320,7 +349,7 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                                     }
                                 }
                                 else {
-                                    options.Models.splice(0, 0, new myModel.Borrow(response.data));
+                                    options.Models.splice(0, 0, new myModel.Collection(response.data));
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
@@ -359,6 +388,50 @@ define(['Enumerator', 'CollectionModel', 'JournalEntryViewModel'],
                         app.message(e);
                     }
                 };
+
+                //gridview(发票信息)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList = [];
+
+                    //添加行
+                    self.newLineEvent = function () {
+                        try {
+                            self.CollectionLineGridView.addRow({
+                                DocEntry: self.Collection.DocEntry(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.Collection.CollectionLines().concat(DeleteDataList)),
+                                VisOrder: Common.Utilities.GetNextLineNum(self.Collection.CollectionLines().concat(DeleteDataList)),
+                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                Amount: self.sum.costAmountTotal(),
+                                Count: "1",
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent = function () {
+                        try {
+                            var line = self.CollectionRequestLineGridView.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList.push(line);
+                                self.CollectionRequest.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.CollectionRequestLineGridView.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
 
 
                 //银行水单上传文件
