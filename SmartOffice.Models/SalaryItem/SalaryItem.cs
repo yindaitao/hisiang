@@ -192,10 +192,10 @@ namespace SmartOffice.Models
         /// 方案编码
         /// </summary>
         [PropertyMapping(FieldName = "SolutionId", DbType = typeof(Int32))]
-        public System.Int32 SolutionId
+        public System.Int32? SolutionId
         {
-            get { return this.GetPropertyValue<System.Int32>("SolutionId"); }
-            set { this.SetPropertyValue<System.Int32>("SolutionId", value); }
+            get { return this.GetPropertyValue<System.Int32?>("SolutionId"); }
+            set { this.SetPropertyValue<System.Int32?>("SolutionId", value); }
         }
         
         /// <summary>
@@ -270,7 +270,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 是否可见
+        /// 允许个人查看此数据
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "IsVisible", DbType = typeof(String), DefaultValue = "Y")]
@@ -278,6 +278,17 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsVisible"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsVisible", value); }
+        }
+        
+        /// <summary>
+        /// 是否允许终端显示
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsShowInClient", DbType = typeof(String), DefaultValue = "Y")]
+        public Enumerator.emYesOrNo IsShowInClient
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsShowInClient"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsShowInClient", value); }
         }
         
         /// <summary>

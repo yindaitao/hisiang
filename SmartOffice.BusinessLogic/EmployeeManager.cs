@@ -21,6 +21,8 @@ namespace SmartOffice.BusinessLogic
             ApproveObjectEvent += EmployeeManager_ApproveObjectEvent;
         }
 
+
+
         private void EmployeeManager_ApproveObjectEvent(Employee diEntity, FlowEntity approveNote)
         {
             try
@@ -34,6 +36,35 @@ namespace SmartOffice.BusinessLogic
             {
                 Logger.Writer(ex);
             }
+        }
+
+        /// <summary>
+        /// 获取指定员工
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <param name="iParser"></param>
+        /// <returns></returns>
+        public static IEmployee GetEmployee(int userId, BusinessObjectParser iParser = null)
+        {
+            var cri = new Criteria();
+            cri.PageIndex = 1;
+            cri.RowsPerPage = 1;
+            var con = cri.Conditions.New();
+            con.FieldName = "UserId";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = userId;
+            BusinessObjectParser parser = null;
+            if (iParser == null)
+                parser = new BusinessObjectParser();
+            else
+                parser = iParser;
+            var result = parser.Search<IEmployee>(cri);
+            if (result.ResultFlag)
+            {
+                return result.BusinessObjects.FirstOrDefault();
+            }
+            else
+                throw new Exception(result.ResultMessage);
         }
 
         /// <summary>
