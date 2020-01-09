@@ -47,7 +47,8 @@
         CollectionListViewModel: "Views/Collection/CollectionListViewModel",
         SalaryBaseItemViewModel: "Views/SalaryBaseItem/SalaryBaseItemViewModel",
         SalaryViewModel: "Views/Salary/SalaryViewModel",
-        PerformanceViewModel: "Views/Performance/PerformanceViewModel"
+        PerformanceViewModel: "Views/Performance/PerformanceViewModel",
+        EmpBaseSalaryViewModel: "Views/EmpBaseSalary/EmpBaseSalaryViewModel"
     }
 });
 define([
@@ -97,8 +98,8 @@ define([
     'SalaryBaseItemViewModel',
     'SalaryViewModel',
     'PerformanceViewModel',
+    'EmpBaseSalaryViewModel',
     'Views/Common.js'
-
 ], function (
     ReimbursementRequestListViewModel,
     ReimbursementListViewModel,
@@ -145,7 +146,8 @@ define([
     CollectionListViewModel,
     SalaryBaseItemViewModel,
     SalaryViewModel,
-    PerformanceViewModel
+    PerformanceViewModel,
+    EmpBaseSalaryViewModel
 ) {
     return new function () {
         var self = this;
@@ -720,9 +722,18 @@ define([
                         }
                     });
                     break;
-
-
-
+                case "EmpBaseSalary": 
+                    //员工基本薪资
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/EmpBaseSalary/EmpBaseSalary.html",
+                        factory: EmpBaseSalaryViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
                 default:
                     app.message("正在建设中……");
                     return;

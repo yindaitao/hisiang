@@ -779,11 +779,14 @@ namespace MagicBox.BusinessLogic
             result.RecordCount = dt.Rows.Count;
             #region 字段
             var fields = new List<Field>();
+            var index = 0;
             foreach (var col in dt.Columns)
             {
                 var field = new Field();
                 field.Name = col.ToString();
+                field.index = index;
                 fields.Add(field);
+                index++;
             }
             result.fields = fields;
             #endregion
