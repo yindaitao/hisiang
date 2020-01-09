@@ -14,6 +14,14 @@
                 <div class="viewform-body">
                     <div class="EmpBaseSalary">
                         <div class="row">
+                            <!--薪资项目-->
+                            <div class="col-sm-2">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <select class="form-control input-sm" style="width:auto;" data-bind="options: Enumerator.emSalaryType,optionsText: 'Name', optionsValue:'Value',value: selectedSalaryItemTypeValue,event:{change:SelectSalaryTypeChange()}"></select>
+                                    </div>
+                                </div>
+                            </div>
                             <!--查询分类-->
                             <div class="col-sm-4">
                                 <div class="row">

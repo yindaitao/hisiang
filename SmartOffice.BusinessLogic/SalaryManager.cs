@@ -211,11 +211,11 @@ namespace SmartOffice.BusinessLogic
         /// <param name="UserName">模糊查询姓名</param>
         /// <param name="Organization">模糊查询部门名称</param>
         /// <returns></returns>
-        public ReportResult GetEmpBaseSalaryRecords(string UserName, string Organization, int CurrentUserId)
+        public ReportResult GetEmpBaseSalaryRecords(string UserName, string Organization, string SalaryType, int CurrentUserId)
         {
             var parser = new BusinessObjectParser();
             var user = UserManager.GetUser(CurrentUserId);
-            var dt = parser.ExecuteDataTable($"EXEC P_GetEveryEmployeeBaseSalaryItem  '{user.CompanyId}','{UserName}','{Organization}'");
+            var dt = parser.ExecuteDataTable($"EXEC P_GetEveryEmployeeBaseSalaryItem  '{user.CompanyId}','{UserName}','{Organization}','{SalaryType}'");
             return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
         }
 
