@@ -20,15 +20,12 @@
                                     <div class="col-sm-12">
                                         <div class="input-group">
                                             <div class="input-group-btn">
-                                                <select class="form-control input-sm" style="width:auto;">
-                                                    <option selected>请选择</option>
-                                                    <option>姓名</option>
-                                                    <option>部门</option>
+                                                <select class="form-control input-sm" style="width:auto;" data-bind="options: SearchType,optionsText: 'name', optionsValue:'id',value: selectedValue, optionsCaption: '请选择'">
                                                 </select>
                                             </div>
-                                            <input class="form-control input-sm" type="text" placeholder="请输入关键字" />
+                                            <input class="form-control input-sm" type="text" placeholder="请输入关键字" data-bind="value:KeyValue,valueUpdate:'afterkeydown'" />
                                             <span class="input-group-btn">
-                                                <button class="btn btn-default  btn-sm">查询</button>
+                                                <button class="btn btn-default  btn-sm" data-bind="click:search">查询</button>
                                             </span>
                                         </div>
                                     </div>
@@ -36,10 +33,11 @@
                             </div>
                             <div class="col-sm-1">&nbsp;</div>
                             <!--保存按钮-->
-                            <div class="col-sm-1">
+                            <div class="col-sm-2">
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <button class="btn btn-default  btn-sm">保存</button>
+                                        <button class="btn btn-default  btn-sm" data-bind="click: save,enable:isEnable()">保存</button>
+                                        <button class="btn btn-default  btn-sm" data-bind="click: refresh">刷新</button>
                                     </div>
                                 </div>
                             </div>
@@ -54,7 +52,6 @@
                                             <!-- ko foreach:fields-->
                                             <th width="80" data-bind="text:Name"></th>
                                             <!-- /ko -->
-
                                         </tr>
                                     </thead>
                                     <tbody data-bind="foreach:results">
@@ -68,7 +65,7 @@
                                                 <!--ko if:ColName.index>=4-->
                                                 <!--data-bind="text:$parent[ColName.Name]"-->
                                                 <!--<span data-bind="text:$parentContext.$index()"></span>,<span data-bind="text:ColName.index"></span>-->
-                                                <input class="form-control input-xs" type="text" data-bind="value:$parent[ColName.Name],valueUpdate:'afterkeydown',event:{change:function(){console.log($parentContext.$index());console.log(ColName.index);console.log($parent[ColName.Name]);}}" />
+                                                <input class="form-control input-xs" type="text" data-bind="value:$parent[ColName.Name],valueUpdate:'afterkeydown',event:{change:$parentContext.$parent.InputChangeEvent.bind($data,$parentContext.$index(),ColName.index,$parent[ColName.Name])},attr:{id:$parentContext.$index()+ColName.Name}" />
                                                 <!--/ko-->
                                             </td>
                                             <!-- /ko -->

@@ -211,10 +211,11 @@ namespace SmartOffice.BusinessLogic
         /// <param name="UserName">模糊查询姓名</param>
         /// <param name="Organization">模糊查询部门名称</param>
         /// <returns></returns>
-        public ReportResult GetEmpBaseSalaryRecords(string UserName, string Organization)
+        public ReportResult GetEmpBaseSalaryRecords(string UserName, string Organization, int CurrentUserId)
         {
             var parser = new BusinessObjectParser();
-            var dt = parser.ExecuteDataTable($"EXEC P_GetEveryEmployeeBaseSalaryItem '{UserName}','{Organization}'");
+            var user = UserManager.GetUser(CurrentUserId);
+            var dt = parser.ExecuteDataTable($"EXEC P_GetEveryEmployeeBaseSalaryItem  '{user.CompanyId}','{UserName}','{Organization}'");
             return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
         }
 
@@ -302,6 +303,154 @@ namespace SmartOffice.BusinessLogic
             return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
         }
 
-    }
+        /// <summary>
+        /// 维护员工基本薪资
+        /// </summary>
+        /// <param name="list">修改数据列表</param>
+        /// <param name="CurrentUserId">当前操作用户</param>
+        /// <returns></returns>
+        public WebApiResponse SaveEmpBaseSalarys(List<EmpBaseSalary> list, int CurrentUserId)
+        {
+            var user = UserManager.GetUser(CurrentUserId);
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            var parser = new BusinessObjectParser();
+            parser.BeginTransaction();
+            try
+            {
+                decimal Amount = 0m;//循环公用
+                EmployeeSalary empEntity = null;
+                //Action1:删除、添加、更新
+                foreach (var item in list)
+                {
+                    #region 根据名称查询出项目编码
+                    cri = new Criteria();
+                    con = cri.Conditions.New();
+                    con.FieldName = "Name";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = item.optName;
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "Activated";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = "Y";
+                    con.Relationship = Relationship.AND;
+                    con = cri.Conditions.New();
+                    con.FieldName = "CompanyId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = user.CompanyId;
+                    var ret = parser.Search<SalaryBaseItem>(cri);
+                    if (!ret.ResultFlag)
+                    {
+                        throw new Exception("异常:" + ret.ResultMessage.ToString());
+                    }
+                    var entity = ret.BusinessObjects.FirstOrDefault();
+                    if (entity == null)
+                    {
+                        throw new Exception("第" + (item.pIndex + 1) + "行," + item.optName + "找不到对应的Code");
+                    }
+                    #endregion
 
+                    #region 查询出EmployeeSalary
+                    cri = new Criteria();
+                    con = cri.Conditions.New();
+                    con.FieldName = "EmployeeId";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = item.EmployeeId;
+                    con.Relationship = Relationship.AND;
+                    //con = cri.Conditions.New();
+                    //con.FieldName = "SBICode";
+                    //con.Operation = emOperateSymbol.EQUAL;
+                    //con.ConditionValue = entity.Code;
+                    var retEmp = parser.Search<EmployeeSalary>(cri);
+                    if (!retEmp.ResultFlag)
+                    {
+                        throw new Exception("查询员工薪资项目异常:" + retEmp.ResultMessage.ToString());
+                    }
+                    var empEntityList = retEmp.BusinessObjects.ToList();
+                    if (empEntityList != null && empEntityList.Count > 0)
+                    {
+                        empEntity = empEntityList.FindAll(c => c.SBICode == entity.Code).FirstOrDefault();
+                    }
+                    #endregion
+
+                    //验证数值
+                    try
+                    {
+                        Amount = Convert.ToDecimal(item.optValue);
+
+                    }
+                    catch (Exception)
+                    {
+                        throw new Exception("第" + (item.pIndex + 1) + "行," + item.optName + "填写内容错误，应为数值类型");
+                    }
+
+                    //如果修改后值为0，表中查无数据→继续循环
+                    if (Amount <= 0 && empEntity == null)
+                    {
+                        continue;
+                    }
+                    //如果修改后的值为0，表中有该项数据→删除表中的这项数据
+                    if (Amount <= 0 && empEntity != null)
+                    {
+                        empEntity.UIStatus = Enumerator.emUIStatus.Delete;
+                        var retDelete = parser.Save<EmployeeSalary>(empEntity);
+                        if (!retDelete.ResultFlag)
+                        {
+                            throw new Exception("删除数据异常:" + retDelete.ResultMessage.ToString() + ",发生位置[第" + (item.pIndex + 1) + "行," + item.optName + "单元格]");
+                        }
+                        continue;
+                    }
+                    //如果修改后的值大于0，表中查无数据→新增一条数据
+                    if (Amount > 0 && empEntity == null)
+                    {
+                        #region 查询出最大编号
+                        var maxNum = (empEntityList == null || empEntityList.Count <= 0) ? 1 : empEntityList.OrderByDescending(c => c.LineNum).FirstOrDefault().LineNum;
+                        #endregion
+                        var newEntity = new EmployeeSalary();
+                        newEntity.Amount = Amount;
+                        newEntity.EmployeeId = item.EmployeeId;
+                        newEntity.LineNum = (maxNum + 1);
+                        newEntity.VisibleOrder = (maxNum + 1);
+                        newEntity.SBICode = entity.Code;
+                        newEntity.UIStatus = Enumerator.emUIStatus.New;
+                        var retSave = parser.Save<EmployeeSalary>(newEntity);
+                        if (!retSave.ResultFlag)
+                        {
+                            throw new Exception("保存数据异常:" + retSave.ResultMessage.ToString() + ",发生位置[第" + (item.pIndex + 1) + "行," + item.optName + "单元格]");
+                        }
+                        continue;
+                    }
+                    //如果修改后的数据值大于0，表中查询有数据→更新该条数据
+                    if (Amount > 0 && empEntity != null)
+                    {
+                        empEntity.UIStatus = Enumerator.emUIStatus.Modify;
+                        empEntity.Amount = Amount;
+                        var retUpdate = parser.Save<EmployeeSalary>(empEntity);
+                        if (!retUpdate.ResultFlag)
+                        {
+                            throw new Exception("更新数据异常:" + retUpdate.ResultMessage.ToString() + ",发生位置[第" + (item.pIndex + 1) + "行," + item.optName + "单元格]");
+                        }
+                        continue;
+                    }
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw new Exception("异常:" + ex.Message.ToString()); ;
+            }
+            return new WebApiResponse() { RecordCount = list.Count, data = "保存成功" };
+        }
+
+    }
+    public class EmpBaseSalary
+    {
+        public int pIndex { get; set; }
+        public int cIndex { get; set; }
+        public string optName { get; set; }
+        public string EmployeeId { get; set; }
+        public string optValue { get; set; }
+    }
 }

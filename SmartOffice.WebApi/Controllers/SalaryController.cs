@@ -53,12 +53,25 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new SalaryManager();
                 var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateEmpBaseSalary>(request.Parameter.ToString());
-                return manager.GetEmpBaseSalaryRecords(entity.UserName, entity.Organization);
+                return manager.GetEmpBaseSalaryRecords(entity.UserName, entity.Organization, CurrentUserId);
             }
             catch (Exception ex)
             {
                 throw new MyHttpException(ex);
             }
+        }
+
+        /// <summary>
+        /// 员工基本薪资维护
+        /// </summary>
+        /// <param name="list">列表</param>
+        /// <returns></returns>
+        [HttpPost]
+        [Route("api/Salary/SaveEmpBaseSalarys")]
+        public WebApiResponse SaveEmpBaseSalarys(List<EmpBaseSalary> list)
+        {
+            var manager = new SalaryManager();
+            return manager.SaveEmpBaseSalarys(list, CurrentUserId);
         }
 
         /// <summary>
