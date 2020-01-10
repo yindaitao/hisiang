@@ -107,7 +107,7 @@ namespace SmartOffice.WindowsServices.Alert
                         var alert = obj.alert;
                         long Delaytime = GetDelaytime(alert);//延迟时间                        
                         long Period = GetFrequecy(alert);//间隔时间                        
-                        var tc = new Timer(Running, alert, Delaytime, Period);
+                        var tc = new Timer(Running, obj, Delaytime, Period);
                         obj.myTimer = tc;
                         GC.Collect();
                     }
@@ -124,27 +124,72 @@ namespace SmartOffice.WindowsServices.Alert
         }
 
         #region 
+
         /// <summary>
         /// 获取配置信息指定的频率
         /// </summary>
         /// <returns></returns>
-        private long GetFrequecy(MagicBox.Models.IAlert alert)
+        private long GetFrequecy(MagicBox.Models.IAlert alert, bool isNext = false)
         {
-            double Milliseconds = 0;
-            if (alert.IntervalType == null) return long.Parse(Milliseconds.ToString("F0"));
-            switch (alert.IntervalType)
+            try
             {
-                case emIntervalType.Hour:
-                    Milliseconds = 60 * 60 * 1000;
-                    break;
-                case emIntervalType.Minute:
-                    Milliseconds = 60 * 1000;
-                    break;
-                case emIntervalType.Second:
-                    Milliseconds = 1000;
-                    break;
+                double Milliseconds = 0;
+                double frequency = 1;
+                switch (alert.FrequencyType)
+                {
+                    case emFrequencyType.Year:
+                        if (isNext)
+                        {
+                            var startDate = Convert.ToDateTime(Convert.ToDateTime(DateTime.Now.AddYears(1).Year.ToString() + "-" + alert.Frequency));
+                            var ts = startDate - DateTime.Now;
+                            Milliseconds = ts.TotalMilliseconds;
+                        }
+                        break;
+                    case emFrequencyType.Month:
+                        if (isNext)
+                        {
+                            var currentDate = DateTime.Now.AddMonths(1);
+                            var startDate = Convert.ToDateTime(Convert.ToDateTime(currentDate.Year.ToString() + "-" + currentDate.Month.ToString() + "-" + alert.Frequency));
+                            var ts = startDate - DateTime.Now;
+                            Milliseconds = ts.TotalMilliseconds;
+                        }
+                        break;
+                    case emFrequencyType.Week:
+                        if (isNext)
+                        {
+                            var startDate = Convert.ToDateTime(DateTime.Now.AddDays(7).ToString("yyyy-MM-dd") + alert.Frequency.Substring(1));
+                            var ts = startDate - DateTime.Now;
+                            Milliseconds = ts.TotalMilliseconds;
+                        }
+                        break;
+                    case emFrequencyType.Day:
+                        Milliseconds = 24 * 60 * 60 * 1000;
+                        break;
+                    case emFrequencyType.Interval:
+                        switch (alert.IntervalType)
+                        {
+                            case emIntervalType.Hour:
+                                Milliseconds = 60 * 60 * 1000;
+                                break;
+                            case emIntervalType.Minute:
+                                Milliseconds = 60 * 1000;
+                                break;
+                            case emIntervalType.Second:
+                                Milliseconds = 1000;
+                                break;
+                        }
+                        frequency = Convert.ToDouble(string.IsNullOrEmpty(alert.Frequency) ? "0" : alert.Frequency);
+                        break;
+                    default:
+                        Milliseconds = 0;
+                        break;
+                }
+                return long.Parse((Milliseconds * frequency).ToString("F0"));
             }
-            return long.Parse((Milliseconds * Convert.ToInt32(alert.Frequency)).ToString("F0"));
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
 
         /// <summary>
@@ -243,8 +288,9 @@ namespace SmartOffice.WindowsServices.Alert
                 {
                     isRunning = true;
 
-
-                    var alert = (state as MagicBox.Models.Alert);
+                    var obj = state as stateObj;
+                    var alert = obj.alert;
+                    //var alert = (state as MagicBox.Models.Alert);
                     var db = MagicBox.Database.DatabaseFactory.CreateDatabase();
                     if (alert.AlertType == emAlertType.Alert)
                     {
@@ -305,6 +351,19 @@ namespace SmartOffice.WindowsServices.Alert
                         #region 无需提醒，只需执行即可
                         var result = db.ExecuteScalar(alert.QueryString);
                         #endregion
+                    }
+
+
+                    switch (alert.FrequencyType)
+                    {
+                        case emFrequencyType.Year:
+                        case emFrequencyType.Month:
+                        case emFrequencyType.Week:
+                            //间隔时间
+                            long Period = GetFrequecy(alert, true);
+                            Logger.Writer(alert.Name + "新的间隔时间：" + Period.ToString());
+                            obj.myTimer.Change(0, Period);
+                            break;
                     }
 
 
