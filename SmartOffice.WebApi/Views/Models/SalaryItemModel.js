@@ -281,11 +281,11 @@ define([], function () {
 			}, self.Remarks);
 			
 			//方案编码
-            self.SolutionId = ko.observable(entity.SolutionId);
-            self.SolutionId.subscribe(function (oldValue) {
+			self.SolutionId = ko.observable(entity.SolutionId);
+			self.SolutionId.subscribe(function (oldValue) {
 				//todo
-            }, self.SolutionId, "beforeChange");
-            self.SolutionId.subscribe(function (newValue) {
+			}, self.SolutionId, "beforeChange");
+			self.SolutionId.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -293,14 +293,14 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-            }, self.SolutionId);
+			}, self.SolutionId);
 			
 			//方案名称
-            self.SolutionName = ko.observable(entity.SolutionName);
-            self.SolutionName.subscribe(function (oldValue) {
+			self.SolutionName = ko.observable(entity.SolutionName);
+			self.SolutionName.subscribe(function (oldValue) {
 				//todo
-            }, self.SolutionName, "beforeChange");
-            self.SolutionName.subscribe(function (newValue) {
+			}, self.SolutionName, "beforeChange");
+			self.SolutionName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -308,7 +308,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-            }, self.SolutionName);
+			}, self.SolutionName);
 			
 			//顺序号
 			self.VisOrder = ko.observable(entity.VisOrder);
@@ -400,7 +400,7 @@ define([], function () {
 				}
 			}, self.SBIName);
 			
-			//是否可见
+			//允许个人查看此数据
 			self.IsVisible = ko.observable(entity.IsVisible);
 			self.IsVisible.subscribe(function (oldValue) {
 				//todo
@@ -414,6 +414,21 @@ define([], function () {
 					}
 				}
 			}, self.IsVisible);
+			
+			//是否允许终端显示
+			self.IsShowInClient = ko.observable(entity.IsShowInClient);
+			self.IsShowInClient.subscribe(function (oldValue) {
+				//todo
+			}, self.IsShowInClient, "beforeChange");
+			self.IsShowInClient.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.IsShowInClient);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

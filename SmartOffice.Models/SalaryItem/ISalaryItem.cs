@@ -7,78 +7,83 @@ namespace SmartOffice.Models
     /// <summary>
     /// 薪酬项目
     /// </summary>
-    public interface ISalaryItem : IBusinessObjectBase, IDocument
+    public interface ISalaryItem : IBusinessObjectBase , IDocument
     {
         #region properties
-
+        
         /// <summary>
         /// 创建人名称
         /// </summary>
-        System.String Creator { get; set; }
-
+        System.String  Creator { get; set; }
+        
         /// <summary>
         /// 更新人名称
         /// </summary>
-        System.String Updator { get; set; }
-
+        System.String  Updator { get; set; }
+        
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>
-        System.String CompanyId { get; set; }
-
+        System.String  CompanyId { get; set; }
+        
         /// <summary>
         /// 付费的客户公司
         /// </summary>
-        System.String CompanyName { get; set; }
-
+        System.String  CompanyName { get; set; }
+        
         /// <summary>
         /// 方案编码
         /// </summary>
-        System.Int32 SolutionId { get; set; }
-
+        System.Int32?  SolutionId { get; set; }
+        
         /// <summary>
         /// 方案名称
         /// </summary>
-        System.String SolutionName { get; set; }
-
+        System.String  SolutionName { get; set; }
+        
         /// <summary>
         /// 顺序号
         /// </summary>
-        System.Int32 VisOrder { get; set; }
-
+        System.Int32  VisOrder { get; set; }
+        
         /// <summary>
         /// 字段名称
         /// </summary>
-        System.String FieldCode { get; set; }
-
+        System.String  FieldCode { get; set; }
+        
         /// <summary>
         /// 项目名称
         /// </summary>
-        System.String FieldName { get; set; }
-
+        System.String  FieldName { get; set; }
+        
         /// <summary>
         /// 类型
         /// </summary>
-        Enumerator.emSalaryItemType SalaryItemType { get; set; }
-
+        Enumerator.emSalaryItemType  SalaryItemType { get; set; }
+        
         /// <summary>
         /// 值
         /// </summary>
-        System.String Value { get; set; }
-
+        System.String  Value { get; set; }
+        
         /// <summary>
         /// 工资构成（基本项目）
         /// </summary>
-        System.String SBIName { get; set; }
-
+        System.String  SBIName { get; set; }
+        
         /// <summary>
-        /// 是否可见
+        /// 允许个人查看此数据
         /// </summary>
-        Enumerator.emYesOrNo IsVisible { get; set; }
-
+        Enumerator.emYesOrNo  IsVisible { get; set; }
+        
+        /// <summary>
+        /// 是否允许终端显示
+        /// </summary>
+        Enumerator.emYesOrNo  IsShowInClient { get; set; }
+        
         #endregion
         #region Collection
-
+		
         #endregion
     }
 }

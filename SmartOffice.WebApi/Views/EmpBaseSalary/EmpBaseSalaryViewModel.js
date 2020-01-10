@@ -41,6 +41,9 @@ define(['Enumerator'],
             //列表
             self.EmpBaseSalaryGridView = new MagicBox.GridView();
 
+            //薪酬方案类型
+            self.selectedSalaryItemTypeValue = ko.observable("Salary");
+
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -57,7 +60,8 @@ define(['Enumerator'],
 
                     var obj = {
                         UserName: "",
-                        Organization: ""
+                        Organization: "",
+                        SalaryType: self.selectedSalaryItemTypeValue()
                     };
 
                     self.fields([]);
@@ -152,7 +156,8 @@ define(['Enumerator'],
                     }
                     var obj = {
                         UserName: UserName,
-                        Organization: Organization
+                        Organization: Organization,
+                        SalaryType: self.selectedSalaryItemTypeValue()
                     };
                     app.loading(true);
                     self.fields([]);
@@ -176,7 +181,8 @@ define(['Enumerator'],
                     self.KeyValue("");
                     var obj = {
                         UserName: "",
-                        Organization: ""
+                        Organization: "",
+                        SalaryType: self.selectedSalaryItemTypeValue()
                     };
                     app.loading(true);
                     self.fields([]);
@@ -194,6 +200,37 @@ define(['Enumerator'],
                     app.loading(false);
                 };
             }
+            //薪资类型选择改变
+            self.SelectSalaryTypeChange = function () {
+                var UserName = "", Organization = "";
+                if (self.selectedValue() === "Username" && !Common.Utilities.isEmpty(self.KeyValue())) {
+                    UserName = self.KeyValue();
+                    Organization = "";
+                }
+                if (self.selectedValue() === "Organization" && !Common.Utilities.isEmpty(self.KeyValue())) {
+                    UserName = "";
+                    Organization = self.KeyValue();
+                }
+                var obj = {
+                    UserName: UserName,
+                    Organization: Organization,
+                    SalaryType: self.selectedSalaryItemTypeValue()
+                };
+                app.loading(true);
+                self.fields([]);
+                self.results([]);
+                //报表没有参数
+                var args = {
+                    url: "api/Salary/GetEmpBaseSalaryRecords",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: "application/json",
+                    data: JSON.stringify(obj)
+                };
+                self.EmpBaseSalaryGridView.dataLoading(args);
+                self.isEnable(false);
+                app.loading(false);
+            };
             //关闭
             self.closing = function (data, event) {
                 var args = {

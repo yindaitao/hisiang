@@ -167,6 +167,40 @@ namespace SmartOffice.BusinessLogic
             }
             return new WebApiResponse() { RecordCount = 1, data = "回写成功" };
         }
+
+        /// <summary>
+        /// 获取某人某月薪资明细
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="CurrentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse GetPeopleRecords(WebApiRequest request, int CurrentUserId)
+        {
+            var employee = EmployeeManager.GetEmployee(CurrentUserId);
+            var parser = new BusinessObjectParser();
+            try
+            {
+                var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
+                foreach (var item in cri.Conditions)
+                {
+                    if (item.FieldName == "EmployeeId")
+                    {
+                        item.ConditionValue = employee.EmployeeId;
+                    }
+                }
+                var ret = parser.Search<Salary>(cri);
+                if (!ret.ResultFlag)
+                {
+                    throw new Exception("数据查询异常:" + ret.ResultMessage.ToString());
+                }
+                var list = ret.BusinessObjects.ToList();
+                return new WebApiResponse() { RecordCount = list.Count, data = list };
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("异常:" + ex.Message.ToString());
+            }
+        }
     }
 
     /// <summary>
@@ -211,11 +245,11 @@ namespace SmartOffice.BusinessLogic
         /// <param name="UserName">模糊查询姓名</param>
         /// <param name="Organization">模糊查询部门名称</param>
         /// <returns></returns>
-        public ReportResult GetEmpBaseSalaryRecords(string UserName, string Organization, int CurrentUserId)
+        public ReportResult GetEmpBaseSalaryRecords(string UserName, string Organization, string SalaryType, int CurrentUserId)
         {
             var parser = new BusinessObjectParser();
             var user = UserManager.GetUser(CurrentUserId);
-            var dt = parser.ExecuteDataTable($"EXEC P_GetEveryEmployeeBaseSalaryItem  '{user.CompanyId}','{UserName}','{Organization}'");
+            var dt = parser.ExecuteDataTable($"EXEC P_GetEveryEmployeeBaseSalaryItem  '{user.CompanyId}','{UserName}','{Organization}','{SalaryType}'");
             return ReportViewerManager.ConvertToReportResult(dt, new MagicBox.Common.WebApi.WebApiRequest());
         }
 
