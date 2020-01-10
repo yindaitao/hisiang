@@ -609,7 +609,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            if (Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList))<=1) {
+                            if (Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)) <= 1) {
                                 self.ReimbursementRequestLineGridView.addRow({
                                     DocEntry: self.ReimbursementRequest.DocEntry(),
                                     LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
@@ -840,9 +840,17 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                             } else {
                                 console.log("不需要清空分摊明细");
+                               
                             }
                         } catch (e) {
                             app.message(e);
+                        }
+                    }
+                    //分摊类型为全员分摊
+                    self.changeShareType = function () {
+                        if (self.ReimbursementRequest.ShareType() === "All") {
+                            self.ReimbursementRequest.InvOrganizationCode("seajet");
+                            self.ReimbursementRequest.InvOrganizationName("总公司");
                         }
                     }
 
@@ -2028,7 +2036,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         if (self.ReimbursementRequest.ReimbursementRequestLines().length > 1) {
                                             self.changeReim(line);
                                         }
-                                    } 
+                                    }
                                 } else {
                                     line.ReimbursementTypeCode(null);
                                     line.ReimbursementTypeName(null);
