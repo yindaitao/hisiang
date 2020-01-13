@@ -434,23 +434,18 @@ define(['Enumerator', 'ScheduleModel'],
                                 primaryKey: "Code",
                                 init: {
                                     fields: [
-                                        { name: "CompanyId", description: "公司Id", width: 80 },
                                         { name: "CompanyName", description: "公司", width: 80 },
-                                        { name: "OrganizationCode", description: "部门Id", width: 80 },
                                         { name: "OrganizationName", description: "部门", width: 80 },
-                                        { name: "UserId", description: "编码", width: 80 },
                                         { name: "UserName", description: "名称", width: 200 }
                                     ]
                                 },
                                 model: function (branch) {
                                     var myself = this;
                                     myself.Choosed = ko.observable(false);
-                                    myself.CompanyId = ko.observable(branch.CompanyId);
-                                    myself.OrganizationCode = ko.observable(branch.OrganizationCode);
                                     myself.CompanyName = ko.observable(branch.CompanyName);
                                     myself.OrganizationName = ko.observable(branch.OrganizationName);
-                                    myself.UserId = ko.observable(branch.UserId);
                                     myself.UserName = ko.observable(branch.UserName);
+                                    myself.UserId = ko.observable(branch.UserId);
                                     myself.Type = ko.observable(branch.Type);
                                 },
                                 searchCriteria: {
@@ -458,8 +453,6 @@ define(['Enumerator', 'ScheduleModel'],
                                     Conditions: conds
                                 },
                                 selectedCallBack: function (selectedData) {
-                                    line.CompanyId(selectedData.CompanyId);
-                                    line.OrganizationCode(selectedData.OrganizationCode);
                                     line.CompanyName(selectedData.CompanyName);
                                     line.OrganizationName(selectedData.OrganizationName);
                                     line.UserId(selectedData.UserId);
@@ -470,8 +463,6 @@ define(['Enumerator', 'ScheduleModel'],
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {
-                                        line.CompanyId(null);
-                                        line.OrganizationCode(null);
                                         line.CompanyName(null);
                                         line.OrganizationName(null);
                                         line.UserId(null);
@@ -507,8 +498,6 @@ define(['Enumerator', 'ScheduleModel'],
                             var response = Common.Utilities.ajaxAsync("api/User/GetUsers", criteria);
                             if (response.RecordCount >= 1) {
                                 if (response.RecordCount === 1) {
-                                    line.CompanyId(response.data[0].CompanyId);
-                                    line.OrganizationCode(response.data[0].Code);
                                     line.CompanyName(response.data[0].CompanyName);
                                     line.OrganizationName(response.data[0].Name);
                                     line.UserId(response.data[0].UserId);
@@ -517,8 +506,6 @@ define(['Enumerator', 'ScheduleModel'],
                                     self.SelectProjectEvent(conditions);
                                 }
                             } else {
-                                line.CompanyId(null);
-                                line.OrganizationCode(null);
                                 line.CompanyName(null);
                                 line.OrganizationName(null);
                                 line.UserId(null);
