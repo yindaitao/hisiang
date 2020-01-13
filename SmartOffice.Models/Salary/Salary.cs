@@ -227,7 +227,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("EmployeeName"); }
             set { this.SetPropertyValue<System.String>("EmployeeName", value); }
         }
-
+        
         /// <summary>
         /// 方案编码
         /// </summary>
@@ -237,7 +237,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32>("SolutionId"); }
             set { this.SetPropertyValue<System.Int32>("SolutionId", value); }
         }
-
+        
         /// <summary>
         /// 方案名称
         /// </summary>
@@ -247,7 +247,7 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("SolutionName"); }
             set { this.SetPropertyValue<System.String>("SolutionName", value); }
         }
-
+        
         /// <summary>
         /// UI状态
         /// </summary>

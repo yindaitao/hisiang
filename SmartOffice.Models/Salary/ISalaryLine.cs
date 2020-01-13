@@ -26,6 +26,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.Decimal  Value { get; set; }
         
+        /// <summary>
+        /// 是否允许终端显示
+        /// </summary>
+        Enumerator.emYesOrNo  IsShowInClient { get; set; }
+        
         #endregion
         #region Collection
 		

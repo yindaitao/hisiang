@@ -147,6 +147,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否允许终端显示
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsShowInClient", DbType = typeof(String), DefaultValue = "Y")]
+        public Enumerator.emYesOrNo IsShowInClient
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsShowInClient"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsShowInClient", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
