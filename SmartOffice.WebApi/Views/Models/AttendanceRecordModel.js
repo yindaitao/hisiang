@@ -1506,6 +1506,21 @@ define([], function () {
 				}
 			}, self.Early);
 			
+			//出差天数
+			self.GooutDays = ko.observable(entity.GooutDays);
+			self.GooutDays.subscribe(function (oldValue) {
+				//todo
+			}, self.GooutDays, "beforeChange");
+			self.GooutDays.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.GooutDays);
+			
 			//应出勤天数
 			self.StandardAttendanceCount = ko.observable(entity.StandardAttendanceCount);
 			self.StandardAttendanceCount.subscribe(function (oldValue) {

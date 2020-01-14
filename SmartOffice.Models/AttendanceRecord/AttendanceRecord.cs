@@ -373,6 +373,16 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 出差天数
+        /// </summary>
+        [PropertyMapping(FieldName = "GooutDays", DbType = typeof(Decimal))]
+        public System.Decimal GooutDays
+        {
+            get { return this.GetPropertyValue<System.Decimal>("GooutDays"); }
+            set { this.SetPropertyValue<System.Decimal>("GooutDays", value); }
+        }
+        
+        /// <summary>
         /// 应出勤天数
         /// </summary>
         [PropertyMapping(FieldName = "StandardAttendanceCount", DbType = typeof(Decimal))]

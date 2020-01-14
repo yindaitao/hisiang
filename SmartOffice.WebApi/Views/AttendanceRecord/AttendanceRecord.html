@@ -92,6 +92,7 @@
                                             <th width="70" data-field="Absence">旷工</th>
                                             <th width="70" data-field="Late">迟到</th>
                                             <th width="70" data-field="Early">早退</th>
+                                            <th width="70" data-field="GooutDays">出差天数</th>
                                             <th width="80" data-field="StandardAttendanceCount">应出勤天数</th>
                                             <th width="120" data-field="ActualAttendanceCount">实际出勤天数</th>
                                             <th width="70" data-field="GExtraWorkHours">上班延时(小时)</th>
@@ -145,6 +146,9 @@
                                             </td>
                                             <td width="70" data-bind="text:Early">
                                                 <input class="form-control input-xs" type="text" placeholder="早退" data-bind="value:Early,valueUpdate:'afterkeydown',enable:(Closed()==='No'&&DocStatus()==='Open')||IsConfirm()==='Yes'">
+                                            </td>
+                                            <td width="70" data-bind="text:GooutDays">
+                                                <input class="form-control input-xs" type="text" placeholder="出差天数" data-bind="value:GooutDays,valueUpdate:'afterkeydown',enable:(Closed()==='No'&&DocStatus()==='Open')||IsConfirm()==='Yes'">
                                             </td>
                                             <td width="80" data-bind="text:StandardAttendanceCount">
                                                 <input class="form-control input-xs" type="text" placeholder="应出勤天" data-bind="value:StandardAttendanceCount,valueUpdate:'afterkeydown',enable:(Closed()==='No'&&DocStatus()==='Open')||IsConfirm()==='Yes'">
