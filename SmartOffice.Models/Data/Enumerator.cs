@@ -511,6 +511,10 @@ namespace SmartOffice
         public enum emPayType
         {
 
+            [Value("I")]
+            [Description("银行转入(收款)")]
+            BankToIn,
+
             [Value("A")]
             [Description("转账给申请人")]
             ToRequestUser,

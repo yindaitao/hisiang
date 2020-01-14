@@ -97,6 +97,10 @@ namespace SmartOffice.BusinessLogic
             {
                 PayTypeName = "无需支付";
             }
+            else if (entity.PayType == Enumerator.emPayType.BankToIn)
+            {
+                PayTypeName = "银行转入(收款)";
+            }
             //审核内容
             var content = $@"{approveCount}收款申请：{entity.DocEntry.ToString()};
 收款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
