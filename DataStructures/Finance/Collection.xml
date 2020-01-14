@@ -78,6 +78,7 @@
       
       <Field Name="PayType" Description="支付方式" DbType="char" PSize="1" SSize="" DefaultValue="B" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emPayType" Description="支付方式">
+          <ValidValue Name="BankToIn" Value="I" Description="银行转入(收款)"/>
           <ValidValue Name="ToRequestUser" Value="A" Description="转账给申请人"/>
           <ValidValue Name="ToThirdUser" Value="W" Description="转账给第三人(需备注)"/>
           <ValidValue Name="BankToUser" Value="B" Description="银行转账(需备注)"/>

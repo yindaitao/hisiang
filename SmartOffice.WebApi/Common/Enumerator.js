@@ -113,6 +113,7 @@ var Enumerator = {
 
     //支付方式
     emPayType: ko.observableArray([
+        { Code: "BankToIn", Value: "I", Name: "银行转入(收款)", },
         { Code: "ToRequestUser", Value: "A", Name: "转账给申请人", },
         { Code: "ToThirdUser", Value: "W", Name: "转账给第三人(需备注)", },
         { Code: "BankToUser", Value: "B", Name: "银行转账(需备注)", },
