@@ -1451,7 +1451,7 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel'],
                                 url: "api/Bank/GetRecords",
                                 isSingle: true,
                                 title: "请选择银行",
-                                searchField: "名称",
+                                searchField: "开户名",
                                 primaryKey: "BankName",
                                 init: {
                                     fields: [
