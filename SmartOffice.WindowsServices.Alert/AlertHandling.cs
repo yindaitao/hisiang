@@ -362,7 +362,7 @@ namespace SmartOffice.WindowsServices.Alert
                             //间隔时间
                             long Period = GetFrequecy(alert, true);
                             Logger.Writer(alert.Name + "新的间隔时间：" + Period.ToString());
-                            obj.myTimer.Change(0, Period);
+                            obj.myTimer.Change(Period, 0);
                             break;
                     }
 
