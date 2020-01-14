@@ -760,13 +760,18 @@ namespace SmartOffice.BusinessLogic
                         //}
                         impo.Early = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                         #endregion
-                        #region 应勤天数:Col-H
+                        #region 出差次数:Col-H
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "H" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         impo.StandardAttendanceCount = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                         #endregion
-                        #region 实际天数:Col-I
+                        #region 应勤天数:Col-I
                         ocell = row.Descendants<Cell>().Where(c => c.CellReference == "I" + row.RowIndex).FirstOrDefault();
+                        BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                        impo.GooutDays = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                        #endregion
+                        #region 实际天数:Col-J
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "J" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         if (string.IsNullOrEmpty(BaseCode))
                         {
@@ -774,8 +779,8 @@ namespace SmartOffice.BusinessLogic
                         }
                         impo.ActualAttendanceCount = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                         #endregion
-                        #region 上班延时:Col-J
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "J" + row.RowIndex).FirstOrDefault();
+                        #region 上班延时:Col-K
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "K" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         //if (string.IsNullOrEmpty(BaseCode))
                         //{
@@ -783,33 +788,33 @@ namespace SmartOffice.BusinessLogic
                         //}
                         impo.GExtraWorkHours = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                         #endregion
-                        #region 上餐次数:Col-K
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "K" + row.RowIndex).FirstOrDefault();
+                        #region 上餐次数:Col-L
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "L" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         impo.GExtraWorkMeal = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                         #endregion
-                        #region 周末加时:Col-L
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "L" + row.RowIndex).FirstOrDefault();
+                        #region 周末加时:Col-M
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "M" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         impo.RExtraWorkHours = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                         #endregion
-                        #region 周餐次数:Col-M
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "M" + row.RowIndex).FirstOrDefault();
+                        #region 周餐次数:Col-N
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "N" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         impo.RExtraWorkMeal = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                         #endregion
-                        #region 法定加时:Col-N
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "N" + row.RowIndex).FirstOrDefault();
+                        #region 法定加时:Col-O
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "O" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         impo.HExtraWorkHours = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                         #endregion
-                        #region 法餐次数:Col-O
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "O" + row.RowIndex).FirstOrDefault();
+                        #region 法餐次数:Col-P
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "P" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         impo.HExtraWorkMeal = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                         #endregion
-                        #region 餐补次数:Col-P
-                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "P" + row.RowIndex).FirstOrDefault();
+                        #region 餐补次数:Col-Q
+                        ocell = row.Descendants<Cell>().Where(c => c.CellReference == "Q" + row.RowIndex).FirstOrDefault();
                         BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                         impo.Meals = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
                         #endregion
