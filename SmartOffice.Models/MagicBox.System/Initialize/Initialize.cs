@@ -269,6 +269,27 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 累计是否清除
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "CumulIsClear", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo CumulIsClear
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("CumulIsClear"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("CumulIsClear", value); }
+        }
+        
+        /// <summary>
+        /// 累计清除月份
+        /// </summary>
+        [PropertyMapping(FieldName = "CumulClearMonth", DbType = typeof(String), DefaultValue = "01")]
+        public System.String CumulClearMonth
+        {
+            get { return this.GetPropertyValue<System.String>("CumulClearMonth"); }
+            set { this.SetPropertyValue<System.String>("CumulClearMonth", value); }
+        }
+        
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

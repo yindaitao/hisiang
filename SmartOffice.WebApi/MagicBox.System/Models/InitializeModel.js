@@ -353,26 +353,41 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-            }, self.PersonalLeave);
-
-            //关于我们链接
-            self.AboutUs = ko.observable(entity.AboutUs);
-            self.AboutUs.subscribe(function (oldValue) {
-                //todo
-            }, self.AboutUs, "beforeChange");
-            self.AboutUs.subscribe(function (newValue) {
-                if (self.UIStatus() !== undefined) {
-                    if (self.UIStatus() === "Original") {
-                        self.UIStatus("Modify");
-                        self.Status(true);
-                        myModel.Status(true);
-                    }
-                }
-            }, self.AboutUs);
-
+			}, self.PersonalLeave);
+			
 			//年假代码
 			self.Annualeave = ko.observable(entity.Annualeave);
 			self.Annualeave.subscribe(function (oldValue) {
+				//todo
+			}, self.Annualeave, "beforeChange");
+			self.Annualeave.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Annualeave);
+			
+			//关于我们链接
+			self.AboutUs = ko.observable(entity.AboutUs);
+			self.AboutUs.subscribe(function (oldValue) {
+				//todo
+			}, self.AboutUs, "beforeChange");
+			self.AboutUs.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AboutUs);
+			
+			//年假延长至日期
+			self.ExtendToDate = ko.observable(entity.ExtendToDate);
+			self.ExtendToDate.subscribe(function (oldValue) {
 				//todo
 			}, self.ExtendToDate, "beforeChange");
 			self.ExtendToDate.subscribe(function (newValue) {
@@ -384,6 +399,36 @@ define([], function () {
 					}
 				}
 			}, self.ExtendToDate);
+			
+			//累计是否清除
+			self.CumulIsClear = ko.observable(entity.CumulIsClear);
+			self.CumulIsClear.subscribe(function (oldValue) {
+				//todo
+			}, self.CumulIsClear, "beforeChange");
+			self.CumulIsClear.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CumulIsClear);
+			
+			//累计清除月份
+			self.CumulClearMonth = ko.observable(entity.CumulClearMonth);
+			self.CumulClearMonth.subscribe(function (oldValue) {
+				//todo
+			}, self.CumulClearMonth, "beforeChange");
+			self.CumulClearMonth.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CumulClearMonth);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

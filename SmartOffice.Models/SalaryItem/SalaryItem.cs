@@ -270,7 +270,7 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
-        /// 允许个人查看此数据
+        /// 是否允许在薪资表显示
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "IsVisible", DbType = typeof(String), DefaultValue = "Y")]
@@ -289,6 +289,17 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsShowInClient"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsShowInClient", value); }
+        }
+        
+        /// <summary>
+        /// 期末是否清除
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "CumulIsClear", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo CumulIsClear
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("CumulIsClear"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("CumulIsClear", value); }
         }
         
         /// <summary>
