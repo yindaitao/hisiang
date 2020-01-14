@@ -473,6 +473,7 @@
                                                         <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent3">删除行</button>
                                                     </div>
                                                     <div class="col-sm-3">
+                                                        <!-- ko if:ReimbursementRequest.ShareType()==='Part'-->
                                                         <my-buttonfile id="HtmlStringTemplate-upload"
                                                                        params="element:'HtmlStringTemplate-upload'
                                                                            ,title:'导入数据'
@@ -480,7 +481,10 @@
                                                                            ,successCallback:excelImportToGridView3Event" style="display:inline-block">
                                                             上传附件
                                                         </my-buttonfile>
+                                                        <!-- /ko -->
+                                                        <!-- ko if:ReimbursementRequest.ShareType()==='All'-->
                                                         <button type="button" class="btn btn-xs btn-default" data-bind="click:selectOrganizationEvent">按组织机构</button>
+                                                        <!-- /ko -->
                                                     </div>
                                                     <div class="col-sm-3">
                                                         <div class="input-group">
