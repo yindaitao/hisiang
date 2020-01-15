@@ -78,6 +78,26 @@ namespace SmartOffice.Controllers
             }
         }
 
+        // <summary>
+        // 批量完结保存
+        // </summary>
+        // <param name = "request" ></ param >
+        // < returns ></ returns >
+        [HttpPost]
+        [Route("api/Reimbursement/batchFinalSave")]
+        public WebApiResponse batchFinalSave(List<Reimbursement> reimbursements)
+        {
+            try
+            {
+                var manager = new ReimbursementManager();
+                    return manager.batchFinalSave(reimbursements,CurrentUserId);//完结处理
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
         /// <summary>
         /// 保存
         /// </summary>

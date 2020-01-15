@@ -1,0 +1,33 @@
+﻿
+.ReimbursementList {
+    width: 850px;
+}
+
+.ReimbursementList-gridview {
+    height: 500px;
+}
+
+.Reimbursement-frame {
+    width: 950px;
+}
+
+.ReimbursementLines-gridview {
+    height: 150px;
+}
+
+.ReimbursementStatements-gridview {
+    height: 150px;
+}
+
+.ReimbursementImage {
+    height: 92px !important;
+    width: 92px !important;
+}
+
+.Bankreceipt {
+    height: 76px;
+    width: 76px;
+    float: right;
+    position: absolute;
+    left: 80px;
+}
