@@ -5,10 +5,11 @@
         Enumerator: "Common/Enumerator",
         ReimbursementModel: "Views/Models/ReimbursementModel",
         ReimbursementViewModel: "Views/Reimbursement/ReimbursementViewModel",
+        batchFinal: "Views/Reimbursement/batchFinal",
     },
 });
-define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
-    function (Enumerator, ReimbursementModel, ReimbursementViewModel) {
+define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel','batchFinal'],
+    function (Enumerator, ReimbursementModel, ReimbursementViewModel, batchFinal) {
         var ReimbursementListViewModel = function (app, options) {
             var self = this;
 
@@ -316,6 +317,26 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel'],
                             ]
                         };
                         Common.BusinessLogic.print(options);
+                        app.loading(false);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //批量完结
+                self.finalEvent = function () {
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            BusinessObjectName: "Reimbursement",
+                            BusinessObjectType: batchFinal,
+                            html: "Views/Reimbursement/batchFinal.html",
+                            Method: "New",//New And Search
+                            Models: self.ReimbursementList,
+                            baseObject: self.selectedList
+                        };
+                        Common.Utilities.show(args);
                         app.loading(false);
                     } catch (e) {
                         app.message(e);

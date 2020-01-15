@@ -113,6 +113,98 @@ namespace SmartOffice.BusinessLogic
             };
         }
 
+        /// <summary>
+        /// 批量完结操作
+        /// </summary>
+        /// <param name="reimbursements">实体</param>
+        /// <param name="currentUserId">当前用户</param>
+        /// <returns></returns>
+        public WebApiResponse batchFinalSave(List<Reimbursement> reimbursements, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                parser.BeginTransaction();
+                var newUIEntities = new List<object>();
+                foreach (var Entity in reimbursements)
+                {
+                    #region 重新获取凭证号，并做更新
+                    if (Entity.Amount > 0 && Entity.PaymentType != Enumerator.emPaymentType.NoNeedPay)
+                    {
+                        BankVoucherNoOut<IReimbursement>(Entity, parser);
+                    }
+                    #endregion
+                    var result = parser.Save(Entity);
+                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                    newUIEntities.Add(Entity);
+                    #region write back request order
+                    var cri = new Criteria();
+                    var con = cri.Conditions.New();
+                    con.FieldName = "DocEntry";
+                    con.ConditionType = emConditionType.FieldValue;
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = Entity.BaseEntry;
+                    con.Relationship = Relationship.AND;
+                    var searResult = parser.Search<IReimbursementRequest>(cri);
+                    if (searResult.ResultFlag == false) throw new Exception("查询业务对象时错误：" + searResult.ResultMessage);
+                    #endregion
+                    var requestEntity = searResult.BusinessObjects.FirstOrDefault();
+                    if (requestEntity == null) throw new Exception("申请单据不存在，请检查");
+                    #region 完结
+                    requestEntity.Attachments = Entity.Attachments;
+                    requestEntity.FinalState = Enumerator.emFinalState.Finish;
+                    requestEntity.PayDate = Entity.PayDate;
+                    requestEntity.InvDate = Entity.InvDate;
+                    #region 使用备用金
+                    if (Entity.PaymentType == Enumerator.emPaymentType.OtherCash)
+                    {
+                        PettyCashOut(Entity.BankCode, Entity.Amount, Entity.ObjectType, Entity.DocEntry.ToString(), currentUserId, parser, Entity.Commiession, Entity.Remarks);
+                    }
+                    #endregion
+                    #region 有冲销借款，重新计算借款剩余情况
+                    if (Entity.IsRepaymentBorrow == Enumerator.emYesOrNo.Yes)
+                    {
+                        foreach (var item in Entity.ReimbursementRepaymentLines)
+                        {
+                            #region 借款单回写
+                            var borrowEntity = GetBorrowInfo(item.BaseEntry, parser);
+                            borrowEntity.OpenAmount -= item.Amount;
+                            if (borrowEntity.OpenAmount < 0)
+                            {
+                                throw new Exception("本次还款金额大于未还金额，请检查");
+                            }
+                            if (borrowEntity.OpenAmount == 0)
+                            {
+                                borrowEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                borrowEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            }
+                            var _retSaveBorrow = parser.Save<IBorrow>(borrowEntity);
+                            if (_retSaveBorrow.ResultFlag == false) throw new Exception("错误:" + _retSaveBorrow.ResultMessage);
+                            #endregion
+                        }
+                    }
+                    #endregion
+                    //如果记账公司和收款公司属于内部公司，收款公司无需再申请收款，直接自动生成收款单
+                    var receResult = AutoReceipt(Entity, currentUserId, parser);
+                    if (receResult.RecordCount < 0) throw new Exception(receResult.data.ToString());
+                    #endregion
+                    var secResult = parser.Save<IReimbursementRequest>(requestEntity);
+                    if (secResult.ResultFlag == false) { throw new Exception("错误:" + secResult.ResultMessage); }
+                }
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                return new WebApiResponse
+                {
+                    RecordCount = newUIEntities.Count,
+                    data = newUIEntities
+                };
+            }
+            catch (Exception ex)
+            {
+                parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                throw ex;
+            }
+        }
+
 
         /// <summary>
         /// 作废、完结操作
