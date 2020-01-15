@@ -41,6 +41,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel'],
                 self.ReimbursementListGridView.initializer({
                     objectName: "ReimbursementListGridView",
                     tableId: self.modelId + "-gridview",
+                    isNavigator: true,
                 });
 
                 //初始化数据
