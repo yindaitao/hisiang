@@ -42,6 +42,13 @@
       <Field Name="Annualeave" Description="年假代码" DbType="nvarchar(30)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="AboutUs" Description="关于我们链接" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="ExtendToDate" Description="年假延长至日期" DbType="nvarchar(30)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="CumulIsClear" Description="累计是否清除" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="CumulIsClear" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="CumulClearMonth" Description="累计清除月份" DbType="nvarchar(30)" PSize="" SSize="" DefaultValue="01" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
     </Table>
   </TableStructure>
   <ObjectStructure>

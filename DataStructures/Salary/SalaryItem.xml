@@ -69,7 +69,12 @@
           <ValidValue Name="No" Value="N" Description="否"/>
         </ValidDataType>
       </Field>
-      
+      <Field Name="CumulIsClear" Description="期末是否清除" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="CumulIsClear" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
       <!--<Field Name="IsEdit" Description="是否可编辑" DbType="char" PSize="1" SSize="" DefaultValue="Y" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>

@@ -78,12 +78,21 @@
                                             <input class="form-control input-text input-xs" type="text" placeholder="项目名称" data-bind="value:SalaryItem.FieldName,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="col-sm-3 col-sm-pull-2">
+                                        <label class="control-label">期末是否清除</label>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <select class="form-control input-xs" data-bind="options:Enumerator.emYesOrNo,optionsText:'Name',optionsValue:'Code',value:SalaryItem.CumulIsClear" />
+                                    </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-6">
                                     <div class="col-sm-2">
-                                        <label class="control-label">项目名称</label>
+                                        <label class="control-label">项目类型</label>
                                     </div>
                                     <div class="col-sm-6">
                                         <select class="form-control input-xs"

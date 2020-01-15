@@ -91,6 +91,16 @@ namespace SmartOffice.Models
         /// </summary>
         System.String  ExtendToDate { get; set; }
         
+        /// <summary>
+        /// 累计是否清除
+        /// </summary>
+        Enumerator.emYesOrNo  CumulIsClear { get; set; }
+        
+        /// <summary>
+        /// 累计清除月份
+        /// </summary>
+        System.String  CumulClearMonth { get; set; }
+        
         #endregion
         #region Collection
 		

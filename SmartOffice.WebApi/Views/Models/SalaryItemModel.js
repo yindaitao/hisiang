@@ -400,7 +400,7 @@ define([], function () {
 				}
 			}, self.SBIName);
 			
-			//允许个人查看此数据
+			//是否允许在薪资表显示
 			self.IsVisible = ko.observable(entity.IsVisible);
 			self.IsVisible.subscribe(function (oldValue) {
 				//todo
@@ -429,6 +429,21 @@ define([], function () {
 					}
 				}
 			}, self.IsShowInClient);
+			
+			//期末是否清除
+			self.CumulIsClear = ko.observable(entity.CumulIsClear);
+			self.CumulIsClear.subscribe(function (oldValue) {
+				//todo
+			}, self.CumulIsClear, "beforeChange");
+			self.CumulIsClear.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CumulIsClear);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);

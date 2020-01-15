@@ -72,7 +72,7 @@ namespace SmartOffice.Models
         System.String  SBIName { get; set; }
         
         /// <summary>
-        /// 允许个人查看此数据
+        /// 是否允许在薪资表显示
         /// </summary>
         Enumerator.emYesOrNo  IsVisible { get; set; }
         
@@ -80,6 +80,11 @@ namespace SmartOffice.Models
         /// 是否允许终端显示
         /// </summary>
         Enumerator.emYesOrNo  IsShowInClient { get; set; }
+        
+        /// <summary>
+        /// 期末是否清除
+        /// </summary>
+        Enumerator.emYesOrNo  CumulIsClear { get; set; }
         
         #endregion
         #region Collection
