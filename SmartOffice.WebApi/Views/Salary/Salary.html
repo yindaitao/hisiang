@@ -97,7 +97,6 @@
                         <div class="col-sm-8 text-left">
                             <!-- ko if:SalaryStatus.Approve()==='No' || (SalaryStatus.ApproveStatus()==='Rejected'&&(SalaryStatus.Closed()==='No' && SalaryStatus.DocStatus()==='Open'))-->
                             <button type="button" class="btn btn-danger btn-sm" data-bind="click:sbumitApproveEvent">提交审核</button>
-                            <button type="button" class="btn btn-success btn-sm" data-bind="click:editSomebodySalaryEvent,enable:SalaryGridView.isSelected ">修改工资数据</button>
                             <!-- /ko -->
                             <!-- ko if:SalaryStatus.Approve()==='Yes'&&SalaryStatus.ApproveStatus()==='Approved'&&(SalaryStatus.Closed()!=='Yes'||SalaryStatus.DocStatus()!=='Close')-->
                             <!--ko if:currentSolutionType()==='Salary'-->
@@ -109,6 +108,7 @@
                             <button type="button" class="btn btn-success btn-sm" data-bind="click:selectFieldsEventC">公积金费用</button>
                             <!--/ko-->
                             <!-- /ko -->
+                            <button type="button" class="btn btn-success btn-sm" data-bind="click:editSomebodySalaryEvent,enable:SalaryGridView.isSelected ">修改工资数据</button>
                         </div>
                         <div class="col-sm-4 text-right">
                             <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>

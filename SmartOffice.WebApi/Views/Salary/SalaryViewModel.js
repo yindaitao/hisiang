@@ -281,6 +281,12 @@ define(['Enumerator', 'SalaryStatusModel', 'SalaryDetailViewModel'],
                                 },
                                 Month: function () {
                                     return self.currentYearMonth().substr(self.currentYearMonth().length - 2, 2);
+                                },
+                                IsApproved: function () {
+                                    if (self.SalaryStatus.Approve() === "Yes") {
+                                        return true;
+                                    }
+                                    return false;
                                 }
                             },
                             callback: function () {
