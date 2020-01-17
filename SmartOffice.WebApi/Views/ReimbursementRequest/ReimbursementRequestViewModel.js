@@ -120,6 +120,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     self.ReimbursementRequest.CostTypeName(options.baseObject.CTName);
                                     self.ReimbursementRequest.CostTypeType(options.baseObject.Type);
                                     self.ReimbursementRequest.InvDate(options.baseObject.RqDate);
+                                    self.ReimbursementRequest.InvCompanyId(options.baseObject.InvComCode);
+                                    self.ReimbursementRequest.InvCompanyName(options.baseObject.InvComName);
                                     self.ReimbursementRequestLineGridView.addRow({
                                         DocEntry: self.ReimbursementRequest.DocEntry(),
                                         LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestLines().concat(DeleteDataList)),
