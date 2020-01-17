@@ -239,7 +239,7 @@ namespace SmartOffice.WindowsServices.Alert
                 case emFrequencyType.Week:
                     #region week
                     var preWeek = Convert.ToInt32(alert.Frequency.Substring(0, 1));//星期几,每周一
-                    var curWeek = (Convert.ToInt32(DateTime.Now.DayOfWeek.ToString("D")) + 1);//当前是周几
+                    var curWeek = (Convert.ToInt32(DateTime.Now.DayOfWeek.ToString("D")));//当前是周几
                     double day;
                     if (preWeek >= curWeek)
                     {
