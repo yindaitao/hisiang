@@ -26,4 +26,16 @@ namespace MagicBox.BusinessLogic
         public IList<OrganizationUser> children { get { return _children; } }
     }
 
+    public class OrganizationTreeList
+    {
+        public string code { get; set; }
+        public string name { get; set; }
+        public string type { get; set; }
+        public string parent { get; set; }
+        public string remark { get; set; }
+        public Enumerator.emYesOrNo Activated { get; set; }
+
+        public IList<OrganizationTreeList> children { get; set; }
+    }
+
 }

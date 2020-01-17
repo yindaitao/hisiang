@@ -3,6 +3,7 @@ using MagicBox.Core;
 using MagicBox.Models;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -250,5 +251,43 @@ namespace MagicBox.BusinessLogic
             return organizationList;
         }
 
+        /// <summary>
+        /// 获取树列表
+        /// </summary>
+        /// <param name="Parentid"></param>
+        /// <param name="isWithUser"></param>
+        /// <returns></returns>
+        public static IList<OrganizationTreeList> GetOrganizationTree(int CurrentUserId, string Parentid = "0", string isWithUser = "N")
+        {
+            var parser = new BusinessObjectParser();
+            var user = UserManager.GetUser(CurrentUserId);
+            var tab = parser.ExecuteDataTable("exec P_GetOrganizationTree '" + Parentid + "','" + isWithUser + "','" + user.CompanyId + "'");
+            if (tab == null || tab.Rows.Count <= 0)
+            {
+                return null;
+            }
+            return GetOrganizationTreeList(tab, Parentid);
+        }
+
+        private static List<OrganizationTreeList> GetOrganizationTreeList(DataTable list, string ParentId = "0")
+        {
+            List<OrganizationTreeList> nList = new List<OrganizationTreeList>();
+            var seachTab = list.AsEnumerable().Where(c => c.Field<string>("ParentId") == ParentId);
+            foreach (var item in seachTab)
+            {
+                var ou = new OrganizationTreeList
+                {
+                    code = item["Code"].ToString(),
+                    name = item["Name"].ToString(),
+                    parent = item["ParentId"].ToString(),
+                    type = item["Type"].ToString(),
+                    remark = item["Remarks"].ToString(),
+                    Activated = item["Activated"].ToString() == "Y" ? Core.Data.Enumerator.emYesOrNo.Yes : Core.Data.Enumerator.emYesOrNo.No,
+                    children = GetOrganizationTreeList(list, item["Code"].ToString())
+                };
+                nList.Add(ou);
+            }
+            return nList;
+        }
     }
 }

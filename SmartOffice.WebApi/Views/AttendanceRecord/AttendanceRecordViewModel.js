@@ -478,7 +478,9 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                                     ]
                                 }
                             };
-
+                            //api/Organization/GetOrganizationTreeList
+                            //api/Authorization/GetOrganizations
+                            //var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTreeList", { ParentId: "-1", IsWithUser: "Y" });
                             var result = Common.Utilities.ajaxAsync("api/Authorization/GetOrganizations", criteria);
                             var organizationUser = ko.mapping.fromJS(result);
 
