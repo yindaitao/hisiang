@@ -57,7 +57,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row">
+                            <div class="row" data-bind="allDisable:Disable">
                                 <div id="HtmlStringTemplate-gridview" class="SalaryDetail-gridview">
                                     <table>
                                         <thead>
@@ -72,7 +72,7 @@
                                             <tr>
                                                 <th width="30" data-bind="text:$index()+1"></th>
                                                 <td width="150">
-                                                    <input type="text" class="input-xs" data-bind="value:FieldName" />
+                                                    <input type="text" class="input-xs" data-bind="value:FieldName,enable:false" />
                                                 </td>
                                                 <td width="100">
                                                     <input type="text" class="input-xs isnumber" data-bind="value:Value,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
@@ -91,7 +91,7 @@
                                 </div>
                                 <div class="col-sm-10">
                                     <textarea class="form-control input-xs" rows="3" placeholder="备注"
-                                              data-bind="value:Salary.Remarks,valueUpdate:'afterkeydown'"></textarea>
+                                              data-bind="value:Salary.Remarks,valueUpdate:'afterkeydown',enable:Disable()===false"></textarea>
                                 </div>
                             </div>
                             <hr />

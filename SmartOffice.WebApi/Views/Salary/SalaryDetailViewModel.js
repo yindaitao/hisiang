@@ -28,6 +28,9 @@ define(['Enumerator', 'SalaryModel'],
             //列表
             self.SalaryLinesGridView = new MagicBox.GridView();
 
+            //是否可编辑
+            self.Disable = ko.observable(false);
+
             var flagData = ko.observable(false);
 
             //ViewModel初始化
@@ -63,7 +66,10 @@ define(['Enumerator', 'SalaryModel'],
                             app.loading(true);
                         }
                     });
-
+                    //判断是否可编辑
+                    if (options.baseObject.IsApproved() === true) {
+                        self.Disable(true);
+                    }
                 }
                 catch (e) {
                     app.message(e);
@@ -138,33 +144,60 @@ define(['Enumerator', 'SalaryModel'],
                                 handleDataList.push(line);
                             }
                         }
-
-                        Common.Utilities.ajax("api/Salary/Save", ko.toJSON(handleDataList),
-                            //执行成功
-                            function (response) {
-                                if (response.RecordCount >= 1) {
-                                    self.isSave(false);
-                                    //gridView 加载数据
-                                    dataloading(null);
-                                    toastr.success('保存成功!');
-                                    app.loading(false);
+                        if (handleDataList.length > 0) {
+                            Common.Utilities.ajax("api/Salary/Save", ko.toJSON(handleDataList),
+                                //执行成功
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        self.isSave(false);
+                                        //gridView 加载数据
+                                        dataloading(null);
+                                        toastr.success('保存成功!');
+                                        app.loading(false);
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
+                                    }
+                                    else {
+                                        app.message(response.data);
+                                    }
+                                },
+                                //执行错误
+                                function (e) {
+                                    app.message(e);
                                 }
-                                else {
-                                    app.message(response.data);
+                            );
+                        }
+                        if (self.Salary.UIStatus() === 'Modify') {
+                            Common.Utilities.ajax("api/Salary/SaveMain", ko.toJSON(self.Salary),
+                                //执行成功
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        self.isSave(false);
+                                        //gridView 加载数据
+                                        dataloading(null);
+                                        toastr.success('保存成功!');
+                                        app.loading(false);
+                                        if (options.callback) {
+                                            options.callback();
+                                        }
+                                    }
+                                    else {
+                                        app.message(response.data);
+                                    }
+                                },
+                                //执行错误
+                                function (e) {
+                                    app.message(e);
                                 }
-                            },
-                            //执行错误
-                            function (e) {
-                                app.message(e);
-                            }
-                        );
+                            );
+                        }
+                        app.loading(false);
                     } catch (e) {
                         app.message(e);
                     }
-                }
-
+                };
             }
-
-        }
+        };
         return SalaryDetailViewModel;
     });

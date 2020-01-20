@@ -53,7 +53,7 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new SalaryManager();
                 var entity = Newtonsoft.Json.JsonConvert.DeserializeObject<UpdateEmpBaseSalary>(request.Parameter.ToString());
-                return manager.GetEmpBaseSalaryRecords(entity.UserName, entity.Organization,entity.SalaryType, CurrentUserId);
+                return manager.GetEmpBaseSalaryRecords(entity.UserName, entity.Organization, entity.SalaryType, CurrentUserId);
             }
             catch (Exception ex)
             {
@@ -189,6 +189,52 @@ namespace SmartOffice.WebApi.Controllers
             {
                 var manager = new SalaryManager();
                 return manager.Save(entities, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
+        /// 工资数据修改
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        [Route("api/Salary/SaveMain")]
+        [HttpPost]
+        public WebApiResponse SaveMain(Salary entity)
+        {
+            try
+            {
+                var manager = new SalaryManager();
+                #region 新对象
+                var _Entity = new Salary();
+                _Entity.Canceled = entity.Canceled;
+                _Entity.Closed = entity.Closed;
+                _Entity.CompanyId = entity.CompanyId;
+                _Entity.CompanyName = entity.CompanyName;
+                _Entity.CreateDate = entity.CreateDate;
+                _Entity.Creator = entity.Creator;
+                _Entity.CreatorId = entity.CreatorId;
+                _Entity.DocEntry = entity.DocEntry;
+                _Entity.DocNum = entity.DocNum;
+                _Entity.DocStatus = entity.DocStatus;
+                _Entity.EmployeeId = entity.EmployeeId;
+                _Entity.EmployeeName = entity.EmployeeName;
+                _Entity.Month = entity.Month;
+                _Entity.ObjectType = entity.ObjectType;
+                _Entity.Remarks = entity.Remarks;
+                _Entity.SolutionId = entity.SolutionId;
+                _Entity.SolutionName = entity.SolutionName;
+                _Entity.UIStatus = entity.UIStatus;
+                _Entity.UpdateDate = entity.UpdateDate;
+                _Entity.Updator = entity.Updator;
+                _Entity.UpdatorId = entity.UpdatorId;
+                _Entity.Version = entity.Version;
+                _Entity.Year = entity.Year;
+                #endregion
+                return manager.Save(_Entity, CurrentUserId);
             }
             catch (Exception ex)
             {
