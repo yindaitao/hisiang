@@ -52,19 +52,16 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel','batchFinal
                             app.loading(true);
                     });
 
+                    var cons = [
+                        { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                        { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
+                        { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                    ];
+
+                    self.Conditions = cons;
+
                     //gridView 加载数据
-                    self.ReimbursementListGridView.dataLoading({
-                        url: "api/Reimbursement/GetRecords",
-                        model: myReimbursementModel.Reimbursement,
-                        models: self.ReimbursementList,
-                        data: {
-                            LoadChildren: "NoLoad",
-                            Conditions: self.Conditions,
-                            Sorts: [
-                                { FieldName: "DocEntry", type: "Descending" }
-                            ]
-                        },
-                    });
+                    gridViewLoadData(cons);
 
                     /*-------------------------------------------------------------*/
                     //TODO
@@ -99,6 +96,31 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel','batchFinal
                         }
                     };
                     Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
+            //选择状态
+            ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+            self.noFinalCheckbox = ko.observable("Yes");
+            self.FinalCheckbox = ko.observable("No");
+
+            //选择审批状态
+            self.selectFinalEvent = function (arg1, arg2) {
+                try {
+                    var cons = [];
+                    if (self.noFinalCheckbox() === "Yes") {
+                        cons.push({ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND"  });
+                        cons.push({ FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                        cons.push({ FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" });
+                    }
+                    if (self.FinalCheckbox() === "Yes") {
+                        cons = [];
+                    }
+                    gridViewLoadData(cons);
+
                 } catch (e) {
                     app.message(e);
                 }
@@ -223,6 +245,24 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel','batchFinal
                 } catch (e) {
                     app.message(e);
                 }
+            }
+
+            var gridViewLoadData = function (cons) {
+                //记录下条件
+                self.Conditions = cons;
+                //gridView 加载数据
+                self.ReimbursementListGridView.dataLoading({
+                    url: "api/Reimbursement/GetRecords",
+                    model: myReimbursementModel.Reimbursement,
+                    models: self.ReimbursementList,
+                    data: {
+                        LoadChildren: "NoLoad",
+                        Conditions: cons,
+                        Sorts: [
+                            { FieldName: "DocEntry", type: "Descending" }
+                        ]
+                    },
+                });
             }
 
             //导出
