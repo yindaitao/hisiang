@@ -268,25 +268,13 @@
                                             <div class="col-sm-4 text-right">
                                                 <label class="control-label">凭证号</label>
                                             </div>
-                                            <div class="col-sm-4">
+                                            <div class="col-sm-8">
                                                 <div class="input-class">
                                                     <input class="form-control input-text input-xs" type="text" placeholder="凭证号" disabled
                                                            data-bind="value:Reimbursement.VoucherNo,valueUpdate:'afterkeydown',css:{requireVerification:Common.Utilities.isEmpty(Reimbursement.VoucherNo())}" />
                                                 </div>
                                             </div>
                                             <!-- /ko -->
-                                            <!-- ko if:Reimbursement.Amount() === 0 || Reimbursement.PaymentType() === 'NoNeedPay'-->
-                                            <div class="col-sm-4 text-right">
-                                                <label class="control-label">处理日期</label>
-                                            </div>
-                                            <!-- /ko -->
-                                            <div class="col-sm-4">
-                                                <div>
-                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
-                                                       bindField:Reimbursement.PayDate,bindTitle:'处理日期'">
-                                                    </my-inputdatebox>
-                                                </div>
-                                            </div>
                                         </div>
                                         <!-- ko if:Reimbursement.Amount() > 0 && Reimbursement.PaymentType() !== 'NoNeedPay'-->
                                         <div class="row">
@@ -322,8 +310,19 @@
                                             <div class="col-sm-8">
                                                 <input class="form-control input-xs isNumber" type="text" placeholder="手续费" data-bind="value:Reimbursement.Commiession">
                                             </div>
-                                            
-
+                                        </div>
+                                        <!-- /ko -->
+                                        <div class="row">
+                                            <div class="col-sm-4 text-right">
+                                                <label class="control-label">处理日期</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div>
+                                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox',
+                                                       bindField:Reimbursement.PayDate,bindTitle:'处理日期'">
+                                                    </my-inputdatebox>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-4 col-sm-offset-3" data-bind="visible:Common.Utilities.isEmpty(Reimbursement.Attachments())">
@@ -346,7 +345,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <!-- /ko -->
+
                                     </div>
                                 </div>
                             </div>

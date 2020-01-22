@@ -8,7 +8,7 @@
         batchFinal: "Views/Reimbursement/batchFinal",
     },
 });
-define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel','batchFinal'],
+define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel', 'batchFinal'],
     function (Enumerator, ReimbursementModel, ReimbursementViewModel, batchFinal) {
         var ReimbursementListViewModel = function (app, options) {
             var self = this;
@@ -111,12 +111,21 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel','batchFinal
             self.selectFinalEvent = function (arg1, arg2) {
                 try {
                     var cons = [];
-                    if (self.noFinalCheckbox() === "Yes") {
-                        cons.push({ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND"  });
+                    if (self.noFinalCheckbox() === "Yes" && self.FinalCheckbox() === "No") {
+                        cons.push({ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
                         cons.push({ FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
                         cons.push({ FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" });
                     }
-                    if (self.FinalCheckbox() === "Yes") {
+                    if (self.FinalCheckbox() === "Yes" && self.noFinalCheckbox() === "Yes") {
+                        cons = [];
+                    }
+                    if (self.FinalCheckbox() === "Yes" && self.noFinalCheckbox() === "No") {
+                        cons = [];
+                        cons.push({ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                        cons.push({ FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                        cons.push({ FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" });
+                    }
+                    if (self.FinalCheckbox() === "No" && self.noFinalCheckbox() === "No") {
                         cons = [];
                     }
                     gridViewLoadData(cons);
