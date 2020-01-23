@@ -34,7 +34,13 @@
           <ValidValue Name="User" Value="UR" Description="用户账号"/>
         </ValidDataType>
       </Field>
-      <Field Name="IsCFO" Description="是否首席财务官" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+      <Field Name="IsCFO" Description="是否首席财务官/财务总监" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+        <ValidDataType Name="emYesOrNo" Description="">
+          <ValidValue Name="Yes" Value="Y" Description="是"/>
+          <ValidValue Name="No" Value="N" Description="否"/>
+        </ValidDataType>
+      </Field>
+      <Field Name="IsFinanceManager" Description="是否财务经理/主管" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
         <ValidDataType Name="emYesOrNo" Description="">
           <ValidValue Name="Yes" Value="Y" Description="是"/>
           <ValidValue Name="No" Value="N" Description="否"/>

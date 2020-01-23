@@ -17,48 +17,7 @@ namespace SmartOffice.BusinessLogic
     /// </summary>
     public class PaymentManager : DocumentData<Payment>
     {
-        /// <summary>
-        /// 获取当前用户未清的数据
-        /// </summary>
-        /// <param name="currentUserId"></param>
-        /// <returns></returns>
-        public WebApiResponse GetPaymentList(WebApiRequest request, int currentUserId)
-        {
-            var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-
-            var con = cri.Conditions.New();
-            con.FieldName = "Canceled";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "N";
-            con.Relationship = Relationship.AND;
-
-            con = cri.Conditions.New();
-            con.FieldName = "Closed";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "Y";
-            con.Relationship = Relationship.AND;
-
-            con = cri.Conditions.New();
-            con.FieldName = "DocStatus";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = "C";
-            con.Relationship = Relationship.AND;
-
-            con = cri.Conditions.New();
-            con.FieldName = "IsPettyCash";
-            con.Operation = emOperateSymbol.NOT_EQUAL;
-            con.ConditionValue = "Y";
-            con.Relationship = Relationship.AND;
-
-            con = cri.Conditions.New();
-            con.FieldName = "OpenAmount";
-            con.Operation = emOperateSymbol.GRATER_THAN;
-            con.ConditionValue = 0;
-            con.Relationship = Relationship.AND;
-
-            return GetRecordsForCurrentUser(cri, currentUserId);
-        }
-
+        
         /// <summary>
         /// 公司内部自动生成收款单
         /// </summary>
@@ -94,7 +53,7 @@ namespace SmartOffice.BusinessLogic
             con.Relationship = Relationship.AND;
             var searResult2 = parser.Search<IAccountingCompany>(cria);
             var searResult1A = searResult2.BusinessObjects.First();
-
+            //内部
             if (searResult1B.BPType == Enumerator.emBPType.BranchOffice)
             {
                 var collection = new Collection();
@@ -105,8 +64,7 @@ namespace SmartOffice.BusinessLogic
                 collection.DocDate = Entity.DocDate;
                 collection.BPCode = searResult1A.BPCode;
                 collection.BPName = searResult1A.BPName;
-                collection.CompanyId = searResult1B.InvCompanyId;
-                collection.CompanyName = searResult1B.InvCompanyName;
+                collection.CompanyId = Entity.CompanyId;
                 collection.Bank = Entity.Bank;
                 collection.AccountName = Entity.AccountName;
                 collection.AccountCode = Entity.AccountCode;

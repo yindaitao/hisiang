@@ -28,7 +28,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new CollectionManager();
-                return manager.GetRecordsForCompany(request, CurrentUserId);
+                return manager.GetCollectionList(request, CurrentUserId);
             }
             catch (Exception ex)
             {

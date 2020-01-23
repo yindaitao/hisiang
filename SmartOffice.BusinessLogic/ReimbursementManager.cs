@@ -75,6 +75,7 @@ namespace SmartOffice.BusinessLogic
             var searResult2 = parser.Search<IAccountingCompany>(cria);
             var searResult1A = searResult2.BusinessObjects.First();
 
+            //内部
             if (searResult1B.BPType == Enumerator.emBPType.BranchOffice)
             {
                 var collection = new Collection();
@@ -85,8 +86,7 @@ namespace SmartOffice.BusinessLogic
                 collection.DocDate = Entity.DocDate;
                 collection.BPCode = searResult1A.BPCode;
                 collection.BPName = searResult1A.BPName;
-                collection.CompanyId = Entity.InvCompanyId;
-                collection.CompanyName = Entity.InvCompanyName;
+                collection.CompanyId = Entity.CompanyId;
                 collection.Bank = Entity.Bank;
                 collection.AccountName = Entity.AccountName;
                 collection.AccountCode = Entity.AccountCode;

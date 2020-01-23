@@ -2,13 +2,16 @@
 .ReimbursementList {
     width: 850px;
 }
-
 .ReimbursementList-gridview {
     height: 500px;
 }
 
 .Reimbursement-frame {
     width: 950px;
+}
+
+.Reimbursement-batch-frame {
+    width: 650px;
 }
 
 .ReimbursementLines-gridview {

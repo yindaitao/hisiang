@@ -57,9 +57,14 @@ namespace MagicBox.Models
         MagicBoxEnumerator.emUserType  UserType { get; set; }
 
         /// <summary>
-        /// 是否首席财务官
+        /// 是否首席财务官/总监
         /// </summary>
         MagicBoxEnumerator.emYesOrNo IsCFO { get; set; }
+
+        /// <summary>
+        /// 是否财务经理/主管
+        /// </summary>
+        MagicBoxEnumerator.emYesOrNo IsFinanceManager { get; set; }
 
         /// <summary>
         /// 是否财务人员

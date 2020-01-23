@@ -196,7 +196,7 @@ namespace MagicBox.Models
         }
 
         /// <summary>
-        /// 是否首席财务官
+        /// 是否首席财务官/总监
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "IsCFO", DbType = typeof(String), DefaultValue = "N")]
@@ -204,6 +204,17 @@ namespace MagicBox.Models
         {
             get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsCFO"); }
             set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsCFO", value); }
+        }
+
+        /// <summary>
+        /// 是否财务经理/主管
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsFinanceManager", DbType = typeof(String), DefaultValue = "N")]
+        public MagicBoxEnumerator.emYesOrNo IsFinanceManager
+        {
+            get { return this.GetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsFinanceManager"); }
+            set { this.SetPropertyValue<MagicBoxEnumerator.emYesOrNo>("IsFinanceManager", value); }
         }
 
         /// <summary>

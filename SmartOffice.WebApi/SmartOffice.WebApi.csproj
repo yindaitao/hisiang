@@ -331,7 +331,6 @@
     <Content Include="Views\Performance\PerformanceViewModel.js" />
     <Content Include="Views\Models\PerformanceModel.js" />
     <Content Include="Views\Models\SalaryStatusModel.js" />
-    <Content Include="Views\Reimbursement\batchFinal.css" />
     <Content Include="Views\Reimbursement\batchFinal.html" />
     <Content Include="Views\Reimbursement\batchFinal.js" />
     <Content Include="Views\Salary\Salary.css" />

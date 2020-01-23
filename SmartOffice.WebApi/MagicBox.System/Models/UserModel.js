@@ -295,7 +295,7 @@ define([], function () {
 				}
 			}, self.UserType);
 
-            //是否首席财务官
+            //是否首席财务官/总监
             self.IsCFO = ko.observable(entity.IsCFO);
             self.IsCFO.subscribe(function (oldValue) {
                 //todo
@@ -309,6 +309,21 @@ define([], function () {
                     }
                 }
             }, self.IsCFO);
+
+            //是否财务经理/主管
+            self.IsFinanceManager = ko.observable(entity.IsFinanceManager);
+            self.IsFinanceManager.subscribe(function (oldValue) {
+                //todo
+            }, self.IsFinanceManager, "beforeChange");
+            self.IsFinanceManager.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.IsFinanceManager);
 
             //是否财务人员
             self.IsFinance = ko.observable(entity.IsFinance);
