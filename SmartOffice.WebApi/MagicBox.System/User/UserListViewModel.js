@@ -46,8 +46,9 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         models: self.UserList,
                         data: {
                             LoadChildren: "NoLoad",
-                            Conditions: [{ FieldName: "UserId", Operation: "GRATER_THAN", ConditionValue: 1, Relationship: "AND" },
-                                         { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }]
+                            Conditions: [
+                                { FieldName: "UserId", Operation: "GRATER_THAN", ConditionValue: 1, Relationship: "AND" },
+                            ]
                         }
                     });
 
@@ -107,7 +108,7 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         type: "Search",
                         Parameter: {
                             Conditions: [
-                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: userId}
+                                { FieldName: "UserId", Operation: "EQUAL", ConditionValue: userId }
                             ]
                         }
                     };
@@ -117,7 +118,7 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
 
                             var User = response.data[0];
                             //User.Activated = "No";
-                            response.data[0].UIStatus="Delete";
+                            response.data[0].UIStatus = "Delete";
                             Common.Utilities.ajax("/api/User/Save", ko.toJSON(User), function (response) {
                                 if (response.RecordCount >= 1) {
                                     //gridView 加载数据
@@ -132,7 +133,7 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                                             ]
                                         }
                                     });
-                                    toastr.success('删除成功!');app.loading(false);
+                                    toastr.success('删除成功!'); app.loading(false);
                                 }
                                 else {
                                     throw response.data;
@@ -186,12 +187,8 @@ define(['Enumerator', 'UserModel', 'UserViewModel'],
                         }
                     }
 
-                    var con = [{ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" },
-                               { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }];
-                    if (!!!fieldValue) {
-                        con = [{ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }];
-                    }
-
+                    var con = [{ FieldName: fieldName, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" }];
+                 
                     //gridView 加载数据
                     self.UserListGridView.dataLoading({
                         url: "/api/User/GetUsers",
