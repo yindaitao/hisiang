@@ -326,11 +326,17 @@
     <Content Include="Views\EmpBaseSalary\EmpBaseSalary.css" />
     <Content Include="Views\EmpBaseSalary\EmpBaseSalary.html" />
     <Content Include="Views\EmpBaseSalary\EmpBaseSalaryViewModel.js" />
+    <Content Include="Views\Models\WorkReportModel.js" />
     <Content Include="Views\Performance\Performance.css" />
     <Content Include="Views\Performance\Performance.html" />
     <Content Include="Views\Performance\PerformanceViewModel.js" />
     <Content Include="Views\Models\PerformanceModel.js" />
     <Content Include="Views\Models\SalaryStatusModel.js" />
+    <Content Include="Views\WorkReport\WorkReport.css" />
+    <Content Include="Views\WorkReport\WorkReport.html" />
+    <Content Include="Views\WorkReport\WorkReportList.html" />
+    <Content Include="Views\WorkReport\WorkReportListViewModel.js" />
+    <Content Include="Views\WorkReport\WorkReportViewModel.js" />
     <Content Include="Views\Reimbursement\batchFinal.html" />
     <Content Include="Views\Reimbursement\batchFinal.js" />
     <Content Include="Views\Salary\Salary.css" />
@@ -834,6 +840,7 @@
     <Compile Include="Controllers\CollectionController.cs" />
     <Compile Include="Controllers\PaymentController.cs" />
     <Compile Include="Controllers\PerformanceController.cs" />
+    <Compile Include="Controllers\WorkReportController.cs" />
     <Compile Include="Controllers\SalaryBaseItemController.cs" />
     <Compile Include="Controllers\SalaryItemController.cs" />
     <Compile Include="Controllers\SalaryController.cs" />

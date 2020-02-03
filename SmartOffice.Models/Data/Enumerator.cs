@@ -10,6 +10,26 @@ namespace SmartOffice
     {
 
         /// <summary>
+        /// 汇报类型
+        /// </summary>
+        public enum emReportTypes
+        {
+
+            [Value("D")]
+            [Description("日报")]
+            Daily,
+
+            [Value("W")]
+            [Description("周报")]
+            Weekly,
+
+            [Value("M")]
+            [Description("月报")]
+            Monthly,
+
+        }
+
+        /// <summary>
         /// 薪资项目类型
         /// </summary>
         public enum emSalaryType
