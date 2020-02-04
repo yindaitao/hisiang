@@ -112,9 +112,11 @@ div[data-date] > span[class="input-group-addon"] {
 div[class='page-content'] .panel {
     margin-bottom: 10px;
 }
+
 div[class='page-content'] .page-header {
     margin: 0px 0 10px !important;
 }
+
     div[class='page-content'] .page-header > h3 {
         margin-top: 5px;
         margin-bottom: 5px;
@@ -130,4 +132,8 @@ div[class='page-content'] .page-header {
     font-family: Microsoft Yahei;
     width: 85px;
     text-align: center;
+}
+
+.form-control[disabled] {
+    cursor: text !important;
 }

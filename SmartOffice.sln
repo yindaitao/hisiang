@@ -163,6 +163,15 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WinServices", "WinServices"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.UnitTest", "SmartOffice.UnitTest\SmartOffice.UnitTest.csproj", "{CE59A3F1-3B4F-478A-B001-102F9F65988C}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CRM", "CRM", "{645C0CC3-8EC9-4242-A7A8-5E6F8B702BD4}"
+	ProjectSection(SolutionItems) = preProject
+		DataStructures\CRM\Authority.xml = DataStructures\CRM\Authority.xml
+		DataStructures\CRM\Contact.xml = DataStructures\CRM\Contact.xml
+		DataStructures\CRM\Contract.xml = DataStructures\CRM\Contract.xml
+		DataStructures\CRM\Customer.xml = DataStructures\CRM\Customer.xml
+		DataStructures\CRM\Event.xml = DataStructures\CRM\Event.xml
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -202,6 +211,7 @@ Global
 		{442715BF-41E4-4A07-B92D-10E2344E0E68} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
 		{69AA744B-543F-4777-9408-BB4F1C9294E1} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
 		{DA203CB3-844C-4E16-8095-135C15ED574E} = {0F3C4D88-A23F-4373-AF60-4B2770CE6412}
+		{645C0CC3-8EC9-4242-A7A8-5E6F8B702BD4} = {11E37FE2-FA62-4165-BBDA-071C890B8390}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {666CEBB7-804C-4C55-83FC-7CFACC6C4C2A}
