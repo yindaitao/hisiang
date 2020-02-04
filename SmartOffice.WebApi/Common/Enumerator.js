@@ -4,9 +4,9 @@ var Enumerator = {
 
     //汇报类型
     emReportTypes: ko.observableArray([
-        { Code: "Daily", Name: "日报", },
-        { Code: "Weekly", Name: "周报", },
-        { Code: "Monthly", Name: "月报", },
+        { Code: "Daily", Value: "D", Name: "日报", },
+        { Code: "Weekly", Value: "W", Name: "周报", },
+        { Code: "Monthly", Value: "M", Name: "月报", },
     ]),
 
     //薪资类型

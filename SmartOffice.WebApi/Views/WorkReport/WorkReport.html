@@ -42,107 +42,212 @@
                             </div>
                         </div>
                         <hr>
+
                         <div class="row">
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">汇报类型</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            <select class="form-control input-xs"
-                                                    data-bind="options:Enumerator.emWorkReportTypes,
-                                                                optionsText:'Name',
+                            <div class="col-md-12">
+                                <div class="col-sm-2">
+                                    <label class="control-label">汇报类型</label>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="input-class">
+                                        <select class="form-control input-xs"
+                                                data-bind="options:Enumerator.emReportTypes,optionsText:'Name',
                                                                 optionsValue:'Code',
-                                                                value:WorkReport.WorkReportType,
+                                                                value:WorkReport.ReportTypes,
                                                                 optionsCaption:'请选择'" />
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                            <li class="active">
+                                <a href="#HtmlStringTemplate-tabinfo-1">完成工作</a>
+                            </li>
+                            <li>
+                                <a href="#HtmlStringTemplate-tabinfo-3">未完成工作</a>
+                            </li>
+                            <li>
+                                <a href="#HtmlStringTemplate-tabinfo-4">需要协调工作</a>
+                            </li>
+                            <li>
+                                <a href="#HtmlStringTemplate-tabinfo-5">工作汇报</a>
+                            </li>
+                            <li>
+                                <a href="#HtmlStringTemplate-tabinfo-6">汇报对象</a>
+                            </li>
+
+                        </ul>
+                        <div class="tab-content">
+                            <!--岗位信息-->
+                            <div id="HtmlStringTemplate-tabinfo-1" class="tab-pane fade in active">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <!--<div class="col-sm-2">
+                                                <label class="control-label">完成工作</label>
+                                            </div>
+                                            <div class="col-sm-9">-->
+                                                <div class="input-class">
+                                                    <!--<input class="form-control input-text input-xs" type="text" placeholder="完成工作" data-bind="value:WorkReport.Finished,valueUpdate:'afterkeydown'" />-->
+                                                    <my-richeditor id="HtmlStringTemplate-richeditor"
+                                                                   params="element:'HtmlStringTemplate-richeditor'
+                                                               ,bindText:WorkReport.Finished">
+                                                    </my-richeditor>
+                                                <!--</div>-->
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+
+
+
+
+                                </div>
+                            </div>
+
+
+
+                            <div id="HtmlStringTemplate-tabinfo-3" class="tab-pane fade">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">未完成工作</label>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <!--<input class="form-control input-text input-xs" type="text" placeholder="未完成工作" data-bind="value:WorkReport.NotFinished,valueUpdate:'afterkeydown'" />-->
+                                                <div class="input-class">
+
+                                                    <my-richeditor id="HtmlStringTemplate-richeditor-1"
+                                                                   params="element:'HtmlStringTemplate-richeditor'
+                                                               ,bindText:WorkReport.NotFinished">
+                                                    </my-richeditor>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">完成工作</label>
-                                    </div>
-                                    <div class="col-sm-9">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="完成工作" data-bind="value:WorkReport.Finished,valueUpdate:'afterkeydown'" />
+                            <div id="HtmlStringTemplate-tabinfo-4" class="tab-pane fade">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">需要协调工作</label>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <div class="input-class">
+                                                    <my-richeditor id="HtmlStringTemplate-richeditor-2"
+                                                                   params="element:'HtmlStringTemplate-richeditor'
+                                                               ,bindText:WorkReport.NeedTeamWork">
+                                                    </my-richeditor>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-
-                                <!--<div class="col-md-4">
-            <div class="col-sm-4">
-                <label class="control-label">内容</label>
-            </div>
-            <div class="col-sm-7">
-                <div class="input-class">
-                    <input class="form-control input-text input-xs" type="text" placeholder="内容" data-bind="value:WorkReport.Content,valueUpdate:'afterkeydown'" />
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="col-sm-4">
-                <label class="control-label">处罚类型</label>
-            </div>
-            <div class="col-sm-7">
-                <div class="input-class">
-                    <select class="form-control input-xs"
-                            data-bind="options:Enumerator.emWorkReportType,
-                                        optionsText:'Name',
-                                        optionsValue:'Code',
-                                        value:WorkReport.WorkReportType,
-                                        optionsCaption:'请选择'" />
-                </div>
-            </div>
-        </div>-->
                             </div>
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">未完成工作</label>
-                                    </div>
-                                    <div class="col-sm-9">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="未完成工作" data-bind="value:WorkReport.NotFinished,valueUpdate:'afterkeydown'" />
+                            <div id="HtmlStringTemplate-tabinfo-5" class="tab-pane fade">
+                                <div class="panel-tab">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-sm-2">
+                                                <label class="control-label">工作汇报</label>
+                                            </div>
+                                            <div class="col-sm-9">
+                                                <div class="input-class">
+
+                                                    <my-richeditor id="HtmlStringTemplate-richeditor-3"
+                                                                   params="element:'HtmlStringTemplate-richeditor'
+                                                               ,bindText:WorkReport.WorkReportText">
+                                                    </my-richeditor>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
 
 
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">需要协调工作</label>
-                                    </div>
-                                    <div class="col-sm-9">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="需要协调工作" data-bind="value:WorkReport.NeedTeamWork,valueUpdate:'afterkeydown'" />
+                            <div id="HtmlStringTemplate-tabinfo-6" class="tab-pane fade">
+                                <div class="panel-tab">
+
+                                    <!--表格-->
+                                    <!--<div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade">-->
+                                    <div class="row">
+                                        <div class="row">
+                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                            <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                        </div>
+                                        <hr />
+                                        <div id="HtmlStringTemplate-gridview" class="WorkReportLines-gridview">
+                                            <table>
+                                                <thead>
+                                                    <tr>
+                                                        <th width="30">#</th>
+                                                        <th width="100">单据编号</th>
+                                                        <th width="120">行号</th>
+                                                        <th width="100">汇报接收人名称</th>
+                                                        <th width="100">汇报接收人代码</th>
+
+                                                    </tr>
+                                                </thead>
+                                                <tbody data-bind="foreach:WorkReport.WorkReportLines">
+                                                    <tr>
+                                                        <th width="30" data-bind="text:$index()+1"></th>
+
+                                                        <td width="100">
+                                                            <input type="text" class="input-xs" data-bind="value:DocEntry,valueUpdate:'afterkeydown'" />
+                                                        </td>
+                                                        <td width="120">
+                                                            <input type="text" class="input-xs" data-bind="value:LineNum,valueUpdate:'afterkeydown'" />
+                                                        </td>
+                                                        <td width="100">
+                                                            <!--<input type="text" class="input-xs" data-bind="value:EmployeeId,valueUpdate:'afterkeydown'" />-->
+                                                            <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder1-'+($index()+1)
+                                                                   ,bindField:EmployeeName
+                                                                   ,bindTitle:'人'
+                                                                   ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
+                                                                   ,changedEvent:$parent.changeUserEvent.bind($data,$data)
+                                                                   ">
+                                    </my-inputselectbox>-->
+                                                            <!--<my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                               ,bindField:EmployeeId
+                                               ,bindTitle:'汇报对象'
+                                               ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
+                                               ,changedEvent:$parent.changeUserEvent.bind($data,$data)">
+                                    </my-inputselectbox>-->
+
+                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder1-'+($index()+1)
+                                                                                   ,bindField:EmployeeName
+                                                                                   ,bindTitle:'汇报对象'
+                                                                                   ,selectEvent:$parent.selectedUserEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeUserEvent.bind($data,$data)
+                                                                                   ">
+                                                            </my-inputselectbox>
+                                                        </td>
+                                                        <td width="100">
+                                                            <input type="text" class="input-xs" data-bind="value:EmployeeId,valueUpdate:'afterkeydown'" disabled="disabled" />
+                                                        </td>
+
+
+                                                    </tr>
+                                                </tbody>
+                                            </table>
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
 
-
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="col-sm-2">
-                                        <label class="control-label">工作汇报</label>
-                                    </div>
-                                    <div class="col-sm-9">
-                                        <div class="input-class">
-                                            <input class="form-control input-text input-xs" type="text" placeholder="工作汇报" data-bind="value:WorkReport.WorkReportText,valueUpdate:'afterkeydown'" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="col-sm-2">
@@ -155,107 +260,23 @@
                                     </div>
                                 </div>
 
-                            </div>
 
 
-
-
-
-
-
-
-                            
-
-                            
-
-
-                            <!--<div class="row">
-                                <div class="col-md-4">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">附件</label>
-                                    </div>
-                                    <div class="col-sm-7">
-                                        <div class="input-class">
-                                            
-                                            <my-upload id="HtmlStringTemplate-upload" data-bind="visible:Common.Utilities.isEmpty(WorkReport.Attachment())"
-                                                       params="element:'HtmlStringTemplate-upload'
-                                                                                ,title:'附件'
-                                                                                ,autoClosedUploadForm:true
-                                                                                ,successCallback:uploadComplatedEvent">
-                                            </my-upload>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>-->
-
-
-
-
-
-                            <!--表格-->
-                            <!--<div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade">-->
-                            <div class="row">
-                                <div class="row">
-                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
-                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
-                                </div>
-                                <hr />
-                                <div id="HtmlStringTemplate-gridview" class="WorkReportLines-gridview">
-                                    <table>
-                                        <thead>
-                                            <tr>
-                                                <th width="30">#</th>
-                                                <th width="100">单据编号</th>
-                                                <th width="120">行号</th>
-                                                <th width="100">汇报接收人名称</th>
-                                                <th width="100">汇报接收人名称</th>
-
-                                            </tr>
-                                        </thead>
-                                        <tbody data-bind="foreach:WorkReport.WorkReportLines">
-                                            <tr>
-                                                <th width="30" data-bind="text:$index()+1"></th>
-
-                                                <td width="100">
-                                                    <input type="text" class="input-xs" data-bind="value:DocEntry,valueUpdate:'afterkeydown'" />
-                                                </td>
-                                                <td width="120">
-                                                    <input type="text" class="input-xs" data-bind="value:LineNum,valueUpdate:'afterkeydown'" />
-                                                </td>
-                                                <td width="100">
-                                                    <!--<input type="text" class="input-xs" data-bind="value:EmployeeId,valueUpdate:'afterkeydown'" />-->
-                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-SalesOrder1-'+($index()+1)
-                                                                                   ,bindField:EmployeeName
-                                                                                   ,bindTitle:'人'
-                                                                                   ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeUserEvent.bind($data,$data)
-                                                                                   ">
-                                                    </my-inputselectbox>
-                                                </td>
-                                                <td width="100">
-                                                    <input type="text" class="input-xs" data-bind="value:EmployeeName,valueUpdate:'afterkeydown'" />
-                                                </td>
-
-
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
 
 
 
 
 
                                 <!--<div class="row">
-                                    <div class="col-sm-1">
-                                        <label class="control-label">备注</label>
-                                    </div>
-                                    <div class="col-sm-11">
-                                        <div class="input-class">
-                                            <textarea class="form-control input-xs" rows="4" data-bind="value:WorkReport.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
-                                        </div>
-                                    </div>
-                                </div>-->
+            <div class="col-sm-1">
+                <label class="control-label">备注</label>
+            </div>
+            <div class="col-sm-11">
+                <div class="input-class">
+                    <textarea class="form-control input-xs" rows="4" data-bind="value:WorkReport.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                </div>
+            </div>
+        </div>-->
                                 <div class="row">
                                     <div class="col-sm-2">
                                         <div class="col-sm-5">
@@ -291,17 +312,18 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+
                         </div>
 
-                <div class="viewform-footer">
-                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                        <div class="viewform-footer">
+                            <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                        </div>
+
+
+                    </div>
                 </div>
-
-
             </div>
         </div>
     </div>
-        </div>
     <!-- /ko -->
 </div>
