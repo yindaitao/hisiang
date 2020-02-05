@@ -251,6 +251,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 名称(选择私人费用时需要填)
+        /// </summary>
+        [PropertyMapping(FieldName = "PersonName", DbType = typeof(String))]
+        public System.String PersonName
+        {
+            get { return this.GetPropertyValue<System.String>("PersonName"); }
+            set { this.SetPropertyValue<System.String>("PersonName", value); }
+        }
+
+        /// <summary>
         /// 备注
         /// </summary>
         [PropertyMapping(FieldName = "Remarks", DbType = typeof(String))]

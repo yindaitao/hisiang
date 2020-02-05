@@ -94,19 +94,34 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="row">
-                                        <div class="col-sm-2">
-                                            <label class="control-label">报销类型</label>
-                                        </div>
-                                        <div class="col-sm-10">
-                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReimbursementRequest.ReimbursementType())}">
-                                                <select class="form-control input-xs"
-                                                        data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
+                                        <div class="col-md-6">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">报销类型</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(ReimbursementRequest.ReimbursementType())}">
+                                                    <select class="form-control input-xs"
+                                                            data-bind="options:Enumerator.emReimbursementType,optionsText:'Name',
                                                                 optionsValue:'Code',
                                                                 value:ReimbursementRequest.ReimbursementType,
                                                                 optionsCaption:'请选择',
                                                         ,event: {change: selectChange.bind(ReimbursementRequest.ReimbursementType(),ReimbursementRequest.ReimbursementType())}" />
+                                                </div>
                                             </div>
                                         </div>
+                                        <!-- ko if:ReimbursementRequest.ReimbursementType()==='Person' -->
+                                        <div class="col-md-6">
+                                            <div class="col-sm-4">
+                                                <label class="control-label">名称</label>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="input-class">
+                                                    <input class="form-control input-xs" type="text" placeholder="名称" data-bind="value:ReimbursementRequest.PersonName,valueUpdate:'afterkeydown'">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- /ko -->
+
                                     </div>
                                     <div class="row" data-bind="visible:ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Other'">
                                         <div class="col-sm-2">

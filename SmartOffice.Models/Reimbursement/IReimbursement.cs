@@ -57,6 +57,11 @@ namespace SmartOffice.Models
         System.String InvDate { get; set; }
 
         /// <summary>
+        /// 名称(选择私人费用时需要填)
+        /// </summary>
+        System.String PersonName { get; set; }
+
+        /// <summary>
         /// 审批次数
         /// </summary>
         System.Int32? ApprovalCount { get; set; }
