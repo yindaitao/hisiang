@@ -1249,6 +1249,21 @@ define([], function () {
 				}
 			}, self.Nation);
 			
+			//是否私人记账
+			self.PrivateRequest = ko.observable(entity.PrivateRequest);
+			self.PrivateRequest.subscribe(function (oldValue) {
+				//todo
+			}, self.PrivateRequest, "beforeChange");
+			self.PrivateRequest.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original"){
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.PrivateRequest);
+			
 			//婚姻状况
 			self.MaritalStatus = ko.observable(entity.MaritalStatus);
 			self.MaritalStatus.subscribe(function (oldValue) {

@@ -432,6 +432,17 @@ namespace SmartOffice.Models
         }
         
         /// <summary>
+        /// 是否私人记账
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "PrivateRequest", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo PrivateRequest
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("PrivateRequest"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("PrivateRequest", value); }
+        }
+        
+        /// <summary>
         /// 婚姻状况
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
