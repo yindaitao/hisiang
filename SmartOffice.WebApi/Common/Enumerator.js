@@ -2,6 +2,13 @@
 //绑定到下拉列表框
 var Enumerator = {
 
+    //汇报类型
+    emReportTypes: ko.observableArray([
+        { Code: "Daily", Value: "D", Name: "日报", },
+        { Code: "Weekly", Value: "W", Name: "周报", },
+        { Code: "Monthly", Value: "M", Name: "月报", },
+    ]),
+
     //薪资类型
     emSalaryType: ko.observableArray([
         { Code: "Salary", Value: "S", Name: "薪资项目", },

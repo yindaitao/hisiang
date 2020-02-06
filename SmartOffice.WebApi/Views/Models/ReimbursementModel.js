@@ -1204,6 +1204,21 @@ define([], function () {
                 }
             }, self.InvDate);
 
+            //名称(选择私人费用时需要填)
+            self.PersonName = ko.observable(entity.PersonName);
+            self.PersonName.subscribe(function (oldValue) {
+                //todo
+            }, self.PersonName, "beforeChange");
+            self.PersonName.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.PersonName);
+
             //审批次数
             self.ApprovalCount = ko.observable(entity.ApprovalCount);
             self.ApprovalCount.subscribe(function (oldValue) {

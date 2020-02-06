@@ -372,6 +372,12 @@
     <Compile Include="VehicleManagement\VehicleManagement.cs" />
     <Compile Include="WorkRecord\IWorkRecord.cs" />
     <Compile Include="WorkRecord\WorkRecord.cs" />
+    <Compile Include="WorkReport\IWorkReport.cs" />
+    <Compile Include="WorkReport\IWorkReportLine.cs" />
+    <Compile Include="WorkReport\IWorkReportLines.cs" />
+    <Compile Include="WorkReport\WorkReport.cs" />
+    <Compile Include="WorkReport\WorkReportLine.cs" />
+    <Compile Include="WorkReport\WorkReportLines.cs" />
     <Compile Include="WriteOffForBorrow\IWriteOffForBorrow.cs" />
     <Compile Include="WriteOffForBorrow\WriteOffForBorrow.cs" />
   </ItemGroup>

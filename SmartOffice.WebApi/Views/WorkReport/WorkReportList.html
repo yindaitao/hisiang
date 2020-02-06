@@ -1,0 +1,102 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">汇报</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="WorkReportList">
+                        <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,newEvent:newEvent
+                                            ,searchEvent:searchEvent
+                                            ,deleteEvent:deleteEvent
+                                            ,exportEvent:exportEvent
+                                            ,advancedSearchEvent:advancedSearchEvent"></my-listfromtoolbar>
+                        <hr>
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="WorkReportList-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="70" data-field="DocEntry">单据编号</th>
+                                            <th width="100" data-field="DocNum">单据编码</th>
+                                            <th width="100" data-field="ReportTypes" data-emtype="Yes" data-emname="emReportTypes">汇报类型</th>
+                                            <!--<th width="100" data-field="Finished">完成工作</th>
+    <th width="200" data-field="NotFinished">未完成工作</th>
+    <th width="100" data-field="NeedTeamWork">需要协调工作</th>
+    <th width="120" data-field="WorkReportText">工作汇报</th>
+    <th width="100" data-field="Remarks">备注</th>
+
+    <th width="100" data-field="PeopleReadNum">批阅人数</th>
+    <th width="100" data-field="ExecutePeriod">执行期数</th>-->
+
+
+
+
+
+
+                                            <th width="60" data-field="Creator">创建人</th>
+                                            <th width="100" data-field="CreateDate">创建时间</th>
+                                            <th width="60" data-field="Updator">更新人</th>
+                                            <th width="100" data-field="UpdateDate">更新时间</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:WorkReportList">
+                                        <tr>
+                                            <td width="30" data-bind="text:$index()+1"></td>
+                                            <td width="70">
+                                                <a href="#" data-bind="text:DocEntry,click:$parent.showDetail"></a>
+                                            </td>
+                                            <td width="100" data-bind="text:DocNum"></td>
+
+                                            <td width="100">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emReportTypes,optionsText:'Name',optionsValue:'Code',value:ReportTypes" />
+                                            </td>
+
+
+                                            <!--<td width="100" data-bind="text:Finished"></td>
+    <td width="200" data-bind="text:NotFinished"></td>
+    <td width="100" data-bind="text:NeedTeamWork"></td>
+    <td width="120" data-bind="text:WorkReportText"></td>
+
+    <td width="100" data-bind="text:Remarks"></td>
+
+
+    <td width="100" data-bind="text:PeopleReadNum"></td>
+    <td width="100" data-bind="text:ExecutePeriod"></td>-->
+
+
+
+
+
+
+                                            <td width="60" data-bind="text:Creator"></td>
+                                            <td width="100" data-bind="text:CreateDate"></td>
+                                            <td width="60" data-bind="text:Updator"></td>
+                                            <td width="100" data-bind="text:UpdateDate"></td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

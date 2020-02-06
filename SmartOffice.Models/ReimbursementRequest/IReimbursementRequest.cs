@@ -157,6 +157,11 @@ namespace SmartOffice.Models
         System.String InvDate { get; set; }
 
         /// <summary>
+        /// 名称(选择私人费用时需要填)
+        /// </summary>
+        System.String PersonName { get; set; }
+
+        /// <summary>
         /// 所属公司Id
         /// </summary>
         System.String  InvCompanyId { get; set; }
