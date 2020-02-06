@@ -1,0 +1,29 @@
+﻿<div class="row">
+    <div class="col-sm-2">
+        <h4>会议地址</h4>
+    </div>
+    <div class="col-sm-10">
+        <div class="input-group">
+            <input type="text" class="form-control input-sm"
+                   data-bind="value:MeetingUrl()+MeetingId()" />
+            <span class="input-group-btn">
+                <button type="button" class="btn btn-sm btn-default btn-glyphicon"
+                        data-bind="click:eventHandle.copy" title="复制到粘贴板中">
+                    <i class="glyphicon glyphicon-copy"></i>
+                </button>
+            </span>
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <p>
+        <h3>请复制上面的地址并发送给参与会议的人员。</h3>
+    </p>
+    <p>
+        <h4>建议使用Chrome浏览器打开 <a target="view_window" href="https://dl.google.com/tag/s/appguid%3D%7B8A69D345-D564-463C-AFF1-A69D9E530F96%7D%26iid%3D%7B76BE7CB3-47FF-CD7E-66DA-04AAC39EE0D9%7D%26lang%3Dzh-CN%26browser%3D4%26usagestats%3D1%26appname%3DGoogle%2520Chrome%26needsadmin%3Dprefers%26ap%3Dx64-stable-statsdef_1%26installdataindex%3Dempty/update2/installers/ChromeSetup.exe">谷歌浏览器</a></h4>
+    </p>
+</div>
+<div class="row text-center">
+    <button class="btn btn-success" data-bind="click:eventHandle.start">开始会议</button>
+</div>

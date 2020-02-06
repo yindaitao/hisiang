@@ -17,7 +17,7 @@ define(['Enumerator', 'UserModel'], function (Enumerator, UserModel) {
 
         //当前用户的待为事项、审批、未读消息
         {
-            { 
+            {
                 //未读的警报记录
                 self.unreadRecordAlertCounter = ko.observable(0);
 
