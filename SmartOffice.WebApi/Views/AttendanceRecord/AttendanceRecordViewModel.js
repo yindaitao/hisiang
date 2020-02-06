@@ -381,6 +381,8 @@ define(['Enumerator', 'AttendanceRecordModel', 'AttendanceRecordDetailLineViewMo
                     });
                 };
 
+                //,enable:(Closed()==='No'&&DocStatus()==='Open')||IsConfirm()==='Yes'【标记是否可以编辑】
+
                 //单项发送确认
                 self.SendOneOption = function (item) {
                     app.message("确认第" + parseInt(item.SendCount() + 1) + "次发送" + item.UserName() + "【" + item.ARDate() + "月份】的考勤数据?", "YesNo", function (result) {
