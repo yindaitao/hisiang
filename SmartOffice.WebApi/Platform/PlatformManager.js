@@ -607,11 +607,10 @@ define(['Layout', 'MagicBoxGridview', 'Menu', 'UserListViewModel', 'ChangedPassw
                                 input.setAttribute('readonly', 'readonly'); // 防止手机上弹出软键盘
                                 input.setAttribute('value', val);
                                 document.body.appendChild(input);
-                                // input.setSelectionRange(0, 9999);
                                 input.select();
                                 var res = document.execCommand('copy');
                                 document.body.removeChild(input);
-                                console.log('复制成功');
+                                toastr.success('复制成功!');
                             }
 
                         },
